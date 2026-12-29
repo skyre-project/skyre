@@ -52,8 +52,8 @@ extern "C" char DAT_141a3eb88[];
 extern "C" float DAT_1417ed69c;
 extern "C" float DAT_141b5be28;
 
-extern "C" void sub_140e28f50(void* a1, void* a2, void* a3, void* a4);
-extern "C" void* GFxPathData_EdgesIterator_ctor(void* a1, void* a2);  // 140e24520
+extern "C" void sub_140e28f50(void* source, void* firstOut, void* secondOut, void* thirdOut);
+extern "C" void* GFxPathData_EdgesIterator_ctor(void* self, void* pathDataPathsIterator);  // 140e24520
 
 namespace {
 struct Block24 {

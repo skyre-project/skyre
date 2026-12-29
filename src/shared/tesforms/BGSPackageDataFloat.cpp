@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 #include <stddef.h>
 struct BGSSaveGameBuffer;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int a5);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int elementSize, int a5);  // 140639f00
 extern "C" char DAT_1418c4700[];
 extern "C" char DAT_1418c5518[];
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

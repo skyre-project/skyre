@@ -29,7 +29,7 @@ struct Blob32 {
 };
 }
 
-extern "C" long long sub_1405fa8a0(int a1, long long a2, long long a3) {
+extern "C" long long sub_1405fa8a0(int a1, long long key /* src: GUESS (medium) */, long long a3) {
     // retail: ONE record at rsp+0x28 {tag +0, holder +8 (3 slots), holder +0x20 (4 slots)}; sub_1405fbe40 constructs all of it through &v7
     struct {
         int v7;
@@ -38,7 +38,7 @@ extern "C" long long sub_1405fa8a0(int a1, long long a2, long long a3) {
     } rec7;
     int& v7 = rec7.v7;
     BSStringRecord_InitEmpty(&v7);
-    if (BNETRequestList_Take(((Struct_1405fa8a0_DAT_1432049c0*)g_pRequester)->unk08, (void*)a2, &v7))
+    if (BNETRequestList_Take(((Struct_1405fa8a0_DAT_1432049c0*)g_pRequester)->unk08, (void*)key, &v7))
         sub_1405f9920(g_pRequester, a1, &v7, (void*)a3);
     return 0;
 }

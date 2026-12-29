@@ -9,7 +9,7 @@ struct BGSSaveGameBuffer;
 // Opaque_1405c1650_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405c1650_unused2;
 
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int a5);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int elementSize, int a5);  // 140639f00
 extern "C" unsigned DAT_1420b4890;
 extern "C" int DAT_1420b4880;
 extern "C" char DAT_1420b4888[];

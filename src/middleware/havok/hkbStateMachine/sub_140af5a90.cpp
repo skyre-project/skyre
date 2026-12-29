@@ -331,7 +331,7 @@ __forceinline void copyList(Out16* out, Arr6& a, char* self, char* graph) {
 }  // namespace
 
 struct Opaque_140af5a90_p2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, int p3, int p4, unsigned int p5, char p6, char p7, void* p8,
+extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, int p3, int p4, unsigned int toStateId /* src: GUESS (medium) */, char ignoreEvents /* src: GUESS (medium) */, char ignoreToState /* src: GUESS (medium) */, void* p8,
                               long long* p9, Out16* p10) {
     char* node = 0;
     char* r = (char*)hkbStateMachine_getNestedStateMachineTemplate(self, p2, self->sCurrentStateIndexAndEntered >> 1);
@@ -343,7 +343,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
         A.data = 0;
         A.size = 0;
         A.cap = 0x80000000;
-        hkbStateMachine_findValidTransitions_f5610(self, node, (long long)(unsigned)p3, p4, p5, p6, p7, p9, &A);
+        hkbStateMachine_findValidTransitions_f5610(self, node, (long long)(unsigned)p3, p4, toStateId, ignoreEvents, ignoreToState, p9, &A);
         if (A.size != 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             unsigned u = (unsigned)(A.size * 4 + 0x7f) & 0xffffff80;
@@ -396,12 +396,12 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* p2, in
     A.data = 0;
     A.size = 0;
     A.cap = 0x80000000;
-    hkbStateMachine_collectTransitionsInList(self, node, (short)(unsigned short)id, p3, p5, p6, p7, 0, p9, &A);
+    hkbStateMachine_collectTransitionsInList(self, node, (short)(unsigned short)id, p3, toStateId, ignoreEvents, ignoreToState, 0, p9, &A);
     Arr6 B;
     B.data = 0;
     B.size = 0;
     B.cap = 0x80000000;
-    hkbStateMachine_collectTransitionsInList(self, node, -1, p3, p5, p6, p7, 1, p9, &B);
+    hkbStateMachine_collectTransitionsInList(self, node, -1, p3, toStateId, ignoreEvents, ignoreToState, 1, p9, &B);
 
     bool okA = firstOk((char*)self, (char*)graph, A);
     bool okB = firstOk((char*)self, (char*)graph, B);

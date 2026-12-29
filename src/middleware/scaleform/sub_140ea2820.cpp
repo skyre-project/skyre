@@ -19,7 +19,7 @@ struct Struct_140ea2820_node {
 static_assert(sizeof(Struct_140ea2820_node) == 0x38, "Struct_140ea2820_node layout");
 }
 
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* a1, unsigned short* a2, short a3, short a4);  // 140ea0510
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short a3, short a4);  // 140ea0510
 
 extern "C" void sub_140ea2820(GFxGlyphSlotQueue* a1, Struct_140ea0ae0* a2, char a3, int16_t a4) {
     Struct_140ea2820* info = a2->unk10;

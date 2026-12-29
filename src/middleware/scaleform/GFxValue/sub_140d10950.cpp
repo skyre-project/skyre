@@ -121,10 +121,10 @@ struct Obj;
 extern "C" void GHashSetBase_setRawCapacity(void* a, __int64 b, __int64 c);  // 140d14ee0
 extern "C" __int64 GHashNode_GASString_GASMember_GASStringHashFunctor_assign(void* a, Struct_140d11ae0* b);
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 
-extern "C" __int64 sub_140d10950(long long* object /* src: GUESS (low) */, __int64 a2, Struct_140d11ae0* a3, __int64 hashValue /* src: GUESS (medium) */) {
+extern "C" __int64 sub_140d10950(long long* object /* src: GUESS (low) */, __int64 pmemAddr /* src: GUESS (medium) */, Struct_140d11ae0* pair /* src: GUESS (low) */, __int64 hashValue /* src: GUESS (medium) */) {
     Struct_140d10950_t* t = (Struct_140d10950_t*)*object;
     __int64 newCapacity;
     __int64 result;
@@ -135,7 +135,7 @@ extern "C" __int64 sub_140d10950(long long* object /* src: GUESS (low) */, __int
     } else {
         newCapacity = 8;
     }
-    GHashSetBase_setRawCapacity(object, a2, newCapacity);
+    GHashSetBase_setRawCapacity(object, pmemAddr, newCapacity);
 L6:
     Struct_140d10950_t* tb = (Struct_140d10950_t*)*object;
     unsigned __int64 slotIndex = (unsigned __int64)hashValue & tb->unk08;
@@ -145,10 +145,10 @@ L6:
     __int64 unk10 = unk00->unk10;
     if (unk10 == (__int64)-2) {
         unk00->unk10 = -1;
-        Struct_140d10950_obj* obj = (Struct_140d10950_obj*)*(long long*)a3->unk00;
+        Struct_140d10950_obj* obj = (Struct_140d10950_obj*)*(long long*)pair->unk00;
         unk00->unk18 = (char*)obj;
         ++obj->unk10;
-        char* src = (char*)a3->unk08;
+        char* src = (char*)pair->unk08;
         GASValue_ctor_0b700((char*)&unk00->unk20, src);
         result = (unsigned char)src[1];
         ((char*)unk00)[0x21] = result;
@@ -168,7 +168,7 @@ L6:
             ++((Struct_140d10950_o*)o)->unk10;
             GASValue_ctor_0b700((char*)&freeEntry->unk20, (char*)&unk00->unk20);
             freeEntry->unk21 = ((char*)unk00)[0x21];
-            result = GHashNode_GASString_GASMember_GASStringHashFunctor_assign(&unk00->unk18, a3);
+            result = GHashNode_GASString_GASMember_GASStringHashFunctor_assign(&unk00->unk18, pair);
             unk00->unk10 = freeIndex;
         } else {
             unsigned long long* chainLink = (unsigned long long*)&((Struct_140d10950_unk10_el*)(((Struct_140d10950_v11_2*)tableData)->unk10))[naturalIndex];
@@ -181,13 +181,13 @@ L6:
             GASValue_ctor_0b700((char*)&freeEntry->unk20, (char*)&unk00->unk20);
             freeEntry->unk21 = ((char*)unk00)[0x21];
             *chainLink = freeIndex;
-            Struct_140d10950_o2* o2 = (Struct_140d10950_o2*)*(long long*)a3->unk00;
+            Struct_140d10950_o2* o2 = (Struct_140d10950_o2*)*(long long*)pair->unk00;
             ++o2->unk10;
             Struct_140d10950_old* old = (Struct_140d10950_old*)unk00->unk18;
             if ((old->unk10)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)old);
             unk00->unk18 = (char*)o2;
-            unsigned char* src = (unsigned char*)a3->unk08;
+            unsigned char* src = (unsigned char*)pair->unk08;
             GASValue_assign((unsigned char*)&unk00->unk20, src);
             result = src[1];
             ((char*)unk00)[0x21] = result;

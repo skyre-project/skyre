@@ -1,7 +1,7 @@
 // name: hkListAgent3::registerAgent3  // src: GUESS (confidence: medium) (fills the agent functions (sub_140c31090) and registers them for any type against 9)
 // sub_140c31020: zero-init a local 0x98-byte frame, call sub_140c31090 on its head, then forward to sub_140b34f20(a1, buf, -1, 9).
 extern "C" void hkListAgent3_initAgentFunc(void* p);  // 140c31090
-extern "C" int hkpCollisionDispatcher_registerAgent3(long long param_1, unsigned int* param_2, int param_3, int param_4);  // 140b34f20
+extern "C" int hkpCollisionDispatcher_registerAgent3(long long self, unsigned int* funcs, int typeA, int typeB);  // 140b34f20
 
 namespace {
 struct Frame98 {

@@ -15,9 +15,9 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);
 extern "C" char* NiControllerSequence_InterpArrayItem_ctor(char* a);
-extern "C" long long NiControllerSequence_IDTag_dtor(char* a1);
-extern "C" void NiControllerSequence_ReleaseMembers(void** a1);
-extern "C" char** NiControllerSequence_IDTag_ctor(char** a1);
+extern "C" long long NiControllerSequence_IDTag_dtor(char* self);
+extern "C" void NiControllerSequence_ReleaseMembers(void** members);
+extern "C" char** NiControllerSequence_IDTag_ctor(char** self);
 extern "C" void operator_delete_array_sized(void* ptr, size_t size) noexcept;
 // 1415a7f50
 namespace {

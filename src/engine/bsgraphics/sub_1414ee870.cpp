@@ -12,7 +12,7 @@ struct Opaque_1414ee870_srcRef;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __m128i DAT_141b3d490;
 
-extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
+extern "C" long long ReleaseRefCountedSlot_54ed0(void* refSlot);  // 141554ed0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" void BSTSmartPointer_Assign_54fe0(void* self, NiSourceTexture* p);  // 141554fe0
 

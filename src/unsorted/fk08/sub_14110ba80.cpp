@@ -129,12 +129,12 @@ static_assert(sizeof(Struct_14110ba80_a3) == 0x70, "Struct_14110ba80_a3 layout")
 
 extern "C" void sub_140b58bc0(char* a);
 extern "C" void sub_140b58c00(char* a);
-extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
-extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, hkpProcessCollisionInput* a2, __int64 a3);  // 140c05d80
-extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent_postMidphase(HavokNarrowPhaseJob* a1, void* a2, void* a3, void* a4);  // 140c064a0
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
+extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* entry, hkpProcessCollisionInput* input, __int64 output);  // 140c05d80
+extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent_postMidphase(HavokNarrowPhaseJob* entry, void* input, void* shapeKeyTrackConsumer, void* output);  // 140c064a0
 extern "C" void hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* a1, char* a2, HavokNarrowPhaseJob* a3, LPCRITICAL_SECTION a4);  // 1410dbcb0
 extern "C" char* sub_14110c3a0(char* a);
-extern "C" long long hkPhysicsCommandMachineProcess(void* a1, unsigned char* a2, int a3);  // 1411246c0
+extern "C" long long hkPhysicsCommandMachineProcess(void* world, unsigned char* commands, int numBytes);  // 1411246c0
 
 extern "C" char vtbl_141820b98[];
 extern "C" char vtbl_141a98158[];

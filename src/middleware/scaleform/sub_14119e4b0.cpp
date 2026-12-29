@@ -76,10 +76,10 @@ typedef uint8_t u8;
 
 extern "C" int crt_sprintf(char* dst, const char* fmt, ...);  // 140226ba0
 extern "C" void png_do_background(unsigned* ri, B* row, long long tv, long long bg, long long bg1, long long gt, long long gfrom, long long gto, long long g16, long long g16from, long long g16to, B shift);  // 14119bd50
-extern "C" void png_do_dither(unsigned* ri, unsigned char* row, long long p1, long long p2);  // 14119cf80
+extern "C" void png_do_dither(unsigned* ri, unsigned char* row, long long palette_lookup, long long dither_lookup);  // 14119cf80
 extern "C" void png_do_expand(unsigned* ri, unsigned char* row, void* tv);  // 14119d130
 extern "C" void png_do_expand_palette(unsigned* ri, unsigned char* row, long long pal, long long trans, int num_trans);  // 14119d5a0
-extern "C" void png_do_gamma(unsigned* ri, unsigned char* row, long long p1, long long p2, B shift);  // 14119d800
+extern "C" void png_do_gamma(unsigned* ri, unsigned char* row, long long gamma_table, long long gamma_16_table, B shift);  // 14119d800
 extern "C" void png_do_gray_to_rgb(unsigned* ri, unsigned char* row);  // 14119dca0
 extern "C" void png_do_read_filler(unsigned* ri, unsigned char* row, unsigned int filler, unsigned int flags);  // 14119de60
 extern "C" void png_do_read_invert_alpha(unsigned* ri, unsigned char* row);  // 14119e270
@@ -92,7 +92,7 @@ extern "C" void png_warning_a16f0(char* obj, const char* s);  // 1411a16f0
 extern "C" void png_do_bgr(unsigned* ri, unsigned char* row);  // 1411a70e0
 extern "C" void InvertChannelBytes(unsigned* ri, unsigned char* row);  // 1411a71e0
 extern "C" void sub_1411a72b0(unsigned* ri, unsigned char* row);
-extern "C" void png_do_strip_channel(u32* a1, u8* a2, int a3);  // 1411a7320
+extern "C" void png_do_strip_channel(u32* rowInfo, u8* rowBytes, int flags);  // 1411a7320
 extern "C" void sub_1411a75d0(unsigned* ri, unsigned char* row);
 
 extern "C" void sub_14119e4b0(Struct_14119e4b0_png* png) {

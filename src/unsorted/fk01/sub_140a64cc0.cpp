@@ -29,7 +29,7 @@ struct Variant {
 };
 }
 
-extern "C" long long BSScript_TypeTraits_TESWeather_ExtractFromVariable(int* a1);  // 140a648d0
+extern "C" long long BSScript_TypeTraits_TESWeather_ExtractFromVariable(int* srcPtr);  // 140a648d0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0

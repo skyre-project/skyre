@@ -110,8 +110,8 @@ struct Struct_14078d190_entry {
 static_assert(sizeof(Struct_14078d190_entry) == 0x18, "Struct_14078d190_entry layout");
 }
 extern "C" void ExtraDataList_SetInteraction(char* self, long long* p);  // 1401739a0
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570

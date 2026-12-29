@@ -31,9 +31,9 @@ struct Struct_140e91490_v4 {
 static_assert(sizeof(Struct_140e91490_v4) == 0x20, "Struct_140e91490_v4 layout");
 }
 
-extern "C" void GTessellator_connectPendingToLeft(void* a1, GTessellator__ScanChainType* a2, unsigned int a3);  // 140e8f500
-extern "C" void GTessellator_growMonotone(GTessellator* a1, void* a2, unsigned int a3);  // 140e91320
-extern "C" void GTessellator_connectPendingToRight(void* a1, GTessellator__ScanChainType* a2, unsigned int a3);  // 140e8fa10
+extern "C" void GTessellator_connectPendingToLeft(void* self, GTessellator__ScanChainType* chain, unsigned int targetVertex);  // 140e8f500
+extern "C" void GTessellator_growMonotone(GTessellator* self, void* tessellatorMonotoneType, unsigned int vertex);  // 140e91320
+extern "C" void GTessellator_connectPendingToRight(void* self, GTessellator__ScanChainType* chain, unsigned int targetVertex);  // 140e8fa10
 
 extern "C" void sub_140e91490(GTessellator* self, GTessellator__ScanChainType* chain, unsigned int vertex) {
     if (!chain)

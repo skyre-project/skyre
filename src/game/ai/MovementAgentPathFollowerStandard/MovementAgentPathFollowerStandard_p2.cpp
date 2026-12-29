@@ -220,42 +220,42 @@ static_assert(sizeof(Struct_1411ce290_self) == 0x110, "Struct_1411ce290_self lay
 }
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* a1, void* a2, float a3, void* a4, void* a5);  // 1411d9020
-extern "C" void* BSPathingSolution_FindClosestPointOnPathXY(void* a1, void* a2, float a3, void* a4, void* a5);  // 1411d9050
-extern "C" void* PathFollowerStateUpdateData_ctor(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, float a7, float a8);  // 1412455b0
-extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
-extern "C" bool MovementAgentPathFollowerStandard_ShouldRotateAtGoal(MovementAgentPathFollowerStandard* a1);  // 1411d16a0
+extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* self, void* a2, float a3, void* a4, void* a5);  // 1411d9020
+extern "C" void* BSPathingSolution_FindClosestPointOnPathXY(void* self, void* a2, float a3, void* a4, void* a5);  // 1411d9050
+extern "C" void* PathFollowerStateUpdateData_ctor(void* self, void* a2, void* refCounter, void* owner, void* a5, void* a6, float a7, float a8);  // 1412455b0
+extern "C" bool IMovementState_CanStrafe(long long* self);  // 1411d69f0
+extern "C" bool MovementAgentPathFollowerStandard_ShouldRotateAtGoal(MovementAgentPathFollowerStandard* self);  // 1411d16a0
 extern "C" unsigned long long sub_141245e50(char* a, char* b, float c, float d, float e, char* f);
 extern "C" unsigned long long PathFollower_SetTargetLocation(char* a, char* b, char* c, float d, unsigned long long e);  // 141246b70
 extern "C" unsigned int PathFollowerStateTurnToAngle_Init(char* a, char* b);  // 141246900
 extern "C" void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection(char* req, float* outVec);  // 141246500
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
-extern "C" void** MovementAgentPathFollowerStandard_ctor_d25d0(void** a1);  // 1411d25d0
+extern "C" void** MovementAgentPathFollowerStandard_ctor_d25d0(void** self);  // 1411d25d0
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" void EmptyDtor(char* a);  // 141218890
-extern "C" int* MovementCorrection_assign(int* a1, int* a2);  // 141218990
+extern "C" int* MovementCorrection_assign(int* dst, int* src);  // 141218990
 extern "C" bool sub_141234bd0(void* a1, IMovementSelectIdle* a2, void* a3, void* a4, void* a5);
 struct MemoryManager;
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" char* PathIdleData_ctor(char* a1);  // 1411d26a0
-extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** a1, volatile long* a2);  // 1411d28e0
-extern "C" char* IdleResultMovementData_assign(char* a1, char* a2);  // 1411d2950
+extern "C" char* PathIdleData_ctor(char* self);  // 1411d26a0
+extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** slot, volatile long* newObj);  // 1411d28e0
+extern "C" char* IdleResultMovementData_assign(char* dst, char* src);  // 1411d2950
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" bool MovementAgentPathFollowerStandard_IsReadyToPlayEndIdle(MovementAgentPathFollowerStandard* self);  // 1411d11e0
 extern "C" bool MovementAgentPathFollowerStandard_ShouldRotateTowardsPath(MovementAgentPathFollowerStandard* self);  // 1411d1240
 extern "C" bool MovementAgentPathFollowerStandard_PickPathEndIdle(char* self);  // 1411d0630
-extern "C" bool MovementAgentPathFollowerStandard_PickPathStartIdle(MovementAgentPathFollowerStandard* a1);  // 1411d0ee0
-extern "C" long long MovementAgentPathFollowerStandard_StartPlayStartIdleState(MovementAgentPathFollowerStandard* a1, long long a2);  // 1411d0380
-extern "C" unsigned long long MovementAgentPathFollowerStandard_StartMovingTowardsHalfwayPoint(MovementAgentPathFollowerStandard* a1, char* a2);  // 1411d0080
-extern "C" void sub_1411d1c80(MovementAgentPathFollowerStandard* a1, void* a2, unsigned int a3);
-extern "C" long long MovementAgentPathFollowerStandard_PlayActionAtNode(MovementAgentPathFollowerStandard* a1, char* a2, unsigned int a3);  // 1411d1e20
-extern "C" long long MovementAgentPathFollowerStandard_SetNextActionParameter(MovementAgentPathFollowerStandard* a1);  // 1411d2230
+extern "C" bool MovementAgentPathFollowerStandard_PickPathStartIdle(MovementAgentPathFollowerStandard* self);  // 1411d0ee0
+extern "C" long long MovementAgentPathFollowerStandard_StartPlayStartIdleState(MovementAgentPathFollowerStandard* self, long long a2);  // 1411d0380
+extern "C" unsigned long long MovementAgentPathFollowerStandard_StartMovingTowardsHalfwayPoint(MovementAgentPathFollowerStandard* self, char* a2);  // 1411d0080
+extern "C" void sub_1411d1c80(MovementAgentPathFollowerStandard* self, void* a2, unsigned int recordIndex);
+extern "C" long long MovementAgentPathFollowerStandard_PlayActionAtNode(MovementAgentPathFollowerStandard* self, char* a2, unsigned int index);  // 1411d1e20
+extern "C" long long MovementAgentPathFollowerStandard_SetNextActionParameter(MovementAgentPathFollowerStandard* self);  // 1411d2230
 extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(MovementAgentPathFollowerStandard* self);  // 1411d2350
-extern "C" long long MovementAgentPathFollowerStandard_StartPlayingEndIdle(MovementAgentPathFollowerStandard* a1, char* a2);  // 1411cfef0
-extern "C" unsigned int MovementAgentPathFollowerStandard_StartRotatingTowardsGoal(char* a1);  // 1411cfff0
+extern "C" long long MovementAgentPathFollowerStandard_StartPlayingEndIdle(MovementAgentPathFollowerStandard* self, char* a2);  // 1411cfef0
+extern "C" unsigned int MovementAgentPathFollowerStandard_StartRotatingTowardsGoal(char* self);  // 1411cfff0
 extern "C" float MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(MovementAgentPathFollowerStandard* self);  // 1411d1bb0
-extern "C" void PathFollowerStateUpdateData_dtor(char* a1);  // 1411d2870
+extern "C" void PathFollowerStateUpdateData_dtor(char* self);  // 1411d2870
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_143350a10[];
 extern "C" char DAT_14331c458[];
@@ -310,7 +310,7 @@ struct ScrapArray {
 };
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" void* CheckEndReachedFunctorMapper_ctor(void* self, void* a2, void* a3, void* a4);  // 1411d2490
+extern "C" void* CheckEndReachedFunctorMapper_ctor(void* self, void* paramReachedFunctor, void* goalReachedFunctor, void* stoppedMovingFunctor);  // 1411d2490
 extern "C" bool BSPathingSolution_IsValid(char* p);  // 1411d7a50
 extern "C" void ICheckEndReachedFunctorMapper_dtor(void** a);  // 1412456c0
 extern "C" void* vtbl_141abe4b0[];

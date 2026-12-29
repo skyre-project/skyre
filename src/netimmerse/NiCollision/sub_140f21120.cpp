@@ -35,11 +35,11 @@ extern "C" void NiCollisionData_CreateWorldVertices(void* self);  // 140f23900
 extern "C" void NiCollisionData_UpdateWorldVertices(void* self);  // 140f23910
 extern "C" unsigned int NiCollisionData_TestCollisionProcessing(NiCollisionData* a, void* b, void* c);  // 140f23d90
 extern "C" void NiCollisionData_CreateOBB(NiCollisionData*, unsigned int);  // 140f23fd0
-extern "C" long long NiCollisionData_TestOBBCollisions(void* a1, float a2, void* a3, void* a4, void* a5, int a6, int a7);  // 140f24010
+extern "C" long long NiCollisionData_TestOBBCollisions(void* self, float deltaTime, void* pkTestData, void* a4, void* a5, int iMaxDepth, int iTestMaxDepth);  // 140f24010
 extern "C" unsigned int NiCollisionData_GetCollisionTestType(char* a1, NiCollisionTarget* a2);  // 140f241d0
-extern "C" char NiCollisionUtils_BoundingVolumeTestIntersect(float a1, NiAVObject* a2, NiAVObject* a3);  // 140f247c0
-extern "C" long long sub_140f24aa0(float f, void* a2, NiCollisionTarget* a3, void* a4);
-extern "C" char NiCollisionUtils_TriToBndVolTestIntersect(float a1, NiCollisionRecord* a2, void* a3, void* a4);  // 140f24da0
+extern "C" char NiCollisionUtils_BoundingVolumeTestIntersect(float a1, NiAVObject* objA, NiAVObject* objB);  // 140f247c0
+extern "C" long long sub_140f24aa0(float f, void* listA, NiCollisionTarget* listB, void* outFound);
+extern "C" char NiCollisionUtils_TriToBndVolTestIntersect(float a1, NiCollisionRecord* a2, void* a3, void* hitFlag);  // 140f24da0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Struct_140f20b20* contactA /* src: GUESS (medium) */, Struct_140f20b20* contactB /* src: GUESS (medium) */, Struct_140f20b20* hitFlag /* src: GUESS (medium) */) {

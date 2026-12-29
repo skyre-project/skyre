@@ -19,7 +19,7 @@ struct Struct_140ef37e0_vec {
 static_assert(sizeof(Struct_140ef37e0_vec) == 0x10, "Struct_140ef37e0_vec layout");
 }
 
-extern "C" NiSourceTexture* NiSourceTexture_Create_f3980(void* holder, const char* name, void* vec, bool a4, bool a5);  // 140ef3980
+extern "C" NiSourceTexture* NiSourceTexture_Create_f3980(void* holder, const char* name, void* vec, bool flagBit3, bool flagBit5);  // 140ef3980
 
 namespace {
 // Takes a reference on a refcounted string holder (count lives at +0x10).

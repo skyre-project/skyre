@@ -77,8 +77,8 @@ struct Struct_14081a600_record {
     unsigned char _pad_A7[0x1];
 };
 }
-extern "C" long long* CombatGroup_FindClosestMemberToLocation(CombatGroup* a1, unsigned* p, long long a2, float);  // 14081bac0
-extern "C" unsigned long long CombatDialogueManager_StartDialogue_17110(unsigned long long param_1, long long* param_2, unsigned long long param_3, int param_4, int param_5, char param_6, long long* param_7);  // 140817110
+extern "C" long long* CombatGroup_FindClosestMemberToLocation(CombatGroup* self, unsigned* p, long long exclude, float);  // 14081bac0
+extern "C" unsigned long long CombatDialogueManager_StartDialogue_17110(unsigned long long self, long long* speaker, unsigned long long target, int type, int subtype, char interrupts, long long* combat);  // 140817110
 extern "C" unsigned long long DAT_1432543f0;
 extern "C" bool CombatGroup_IsTarget_18c50(char* self, void* key);  // 140818c50
 extern "C" char* DAT_143230778;
@@ -115,10 +115,10 @@ struct Entry;
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* a1, char** a2, char** a3, int a4);  // 1405651c0
-extern "C" void CombatGroup_UpdateSearchLocations(char* a1);  // 14081dac0
-extern "C" void CombatGroup_ComputeSearchArea(char* a1);  // 14081e070
-extern "C" void CombatGroup_BuildSearchTeleportDoorArray(char* a1);  // 14081e850
+extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* self, char** a2, char** a3, int a4);  // 1405651c0
+extern "C" void CombatGroup_UpdateSearchLocations(char* self);  // 14081dac0
+extern "C" void CombatGroup_ComputeSearchArea(char* self);  // 14081e070
+extern "C" void CombatGroup_BuildSearchTeleportDoorArray(char* self);  // 14081e850
 extern "C" void CombatGroup_AddSearchLocation(char* self, Entry* e, float dur, float start);  // 14081ec40
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" float DAT_1420a3a30;

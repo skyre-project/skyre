@@ -21,7 +21,7 @@ struct Struct_140afe9b0_a2 {
 };
 static_assert(sizeof(Struct_140afe9b0_a2) == 0x10, "Struct_140afe9b0_a2 layout");
 }
-extern "C" void hkbAttachmentManager_update(const void* a1, float a2, const void* a3, bool a4);
+extern "C" void hkbAttachmentManager_update(const void* self, float timestep, const void* characters, bool fixUp);
 
 // sub_140afe9b0  name: hkbAttachmentSceneModifier::modify  // src: LE_MAP (?modify@hkbAttachmentSceneModifier@@UAEXAAUhkbSceneCharacters@@M@Z, matched by vtable slot 0x3 of hkbAttachmentSceneModifier)
 // sub_140afe9b0: forwards to sub_140afc330 if inner object, weight, and array count are valid.

@@ -44,7 +44,7 @@ struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" NiStream* NiStream_ctor(void* p);  // 140ee3980
-extern "C" void NiStream_dtor_e3be0(void* param_1);  // 140ee3be0
+extern "C" void NiStream_dtor_e3be0(void* self);  // 140ee3be0
 extern "C" unsigned char NiStream_Load_e4230(void** self, void* p, unsigned n);  // 140ee4230
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14331c6b8[];

@@ -1,8 +1,8 @@
 // name: IngredientItem::~IngredientItem  // src: FO4_PDB (order: between 14014eaf0 and 14014edb0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 321, here 324)
 // sub_14014ec60 -- IngredientItem::~IngredientItem()
 
-extern "C" void MagicItem_dtor_500c0(char* a1);  // 1401500c0
-extern "C" void EnchantmentItem_ClearData_51700(char* param_1);  // 140151700
+extern "C" void MagicItem_dtor_500c0(char* self);  // 1401500c0
+extern "C" void EnchantmentItem_ClearData_51700(char* self);  // 140151700
 extern "C" void* BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
 extern "C" void BaseFormComponent_dtor_db6d0(void** a);  // 1401db6d0
 extern "C" void TESForm_ClearData(void* self);  // 1401e36b0

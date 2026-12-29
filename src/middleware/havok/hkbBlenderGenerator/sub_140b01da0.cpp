@@ -17,10 +17,10 @@ extern "C" void* hkbBlenderGenerator_ctor(void* a, void* b);  // 140b01500
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" void* sub_140b01da0(hkbBlenderGenerator* a1) {
+extern "C" void* sub_140b01da0(hkbBlenderGenerator* blender /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b01da0_p* p = (Struct_140b01da0_p*)obj->blockAlloc(0xA0);
     p->unk08 = 0xA0;
-    return hkbBlenderGenerator_ctor(p, a1);
+    return hkbBlenderGenerator_ctor(p, blender);
 }

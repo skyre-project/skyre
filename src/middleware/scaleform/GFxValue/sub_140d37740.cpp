@@ -184,23 +184,23 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GFxValue_UpdateTransform(void* a1);  // 140cf5210
 extern "C" bool IsMatrix4x4Valid(float* a1);  // 140d012c0
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" int GASString_GetCharAt(char*** a1, int a2);  // 140d0a410
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" int GASString_GetCharAt(char*** self, int index);  // 140d0a410
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
-extern "C" Struct_140d0ac40* GASString_ToLower(long long* a1, void** a2);
+extern "C" Struct_140d0ac40* GASString_ToLower(long long* self, void** out);
 extern "C" bool Scaleform_GFx_NumberUtil_IsNaN(double a1);  // 140d0d400
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, GASEnvironment* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" unsigned long long GASValue_ToUInt32(char* v, long long env);  // 140d0eff0
-extern "C" void GFxASCharacter_EnsureGeomDataCreated(void* a1);  // 140d32580
-extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* a1, long long* a2);  // 140d35390
-extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(void* a1, void* a2);  // 140d36b00
+extern "C" void GFxASCharacter_EnsureGeomDataCreated(void* self);  // 140d32580
+extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* self, long long* newname);  // 140d35390
+extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(void* self, void* movieRoot);  // 140d36b00
 extern "C" void GFxCharacter_SetPerspectiveFOV(void* a1, float a2);  // 140d383a0
-extern "C" void GFxMovieRoot_AddTopmostLevelCharacter(void* a1, void* a2);  // 140d42f50
-extern "C" void GFxMovieRoot_RemoveTopmostLevelCharacter(char* a1, long long a2);  // 140d4ffc0
+extern "C" void GFxMovieRoot_AddTopmostLevelCharacter(void* root, void* ch);  // 140d42f50
+extern "C" void GFxMovieRoot_RemoveTopmostLevelCharacter(char* self, long long character);  // 140d4ffc0
 
 namespace {
 struct Matrix3F {
@@ -221,12 +221,13 @@ static __forceinline bool is_inf_bits(double d, uint64_t* slot) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d37740(GFxASCharacter* a1, GASEnvironment* a2, GASString* a3, GASValue* a4, GASPropFlags* a5) {
     uint64_t v65;
     Matrix3F mat;
 
-    GASStringNode* v5 = a3->pNode;
-    if ((v5->HashFlags & 0x20000000) == 0) {
+    GASStringNode* node = a3->pNode;
+    if ((node->HashFlags & 0x20000000) == 0) {
         if (!(uint32_t)GASString_GetLength((long long*)a3) || (uint32_t)GASString_GetCharAt((char***)a3, 0) != 0x5F)
             goto LABEL_84;
         GASString_ToLower((long long*)a3, (void**)&v65);

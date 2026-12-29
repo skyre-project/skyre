@@ -69,7 +69,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSResourceNiBinaryStream_ctor_011e0(void* self, void* path, bool a3, void* a4);  // 140f011e0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* param_1);  // 140f014c0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);  // 140f014c0
 extern "C" void sub_140d6f0e0(void* a1, void* buf, unsigned int idx);
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
 extern "C" int BSResourceNiBinaryStream_GetLine(void* self, void* buf, unsigned int n, int delim);  // 140f01720
@@ -113,7 +113,7 @@ extern "C" char DAT_14197bae8[];
 extern "C" char DAT_141b58908[];
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long size, const char* src);
 extern "C" __declspec(dllimport) char* strtok_s(char* str, const char* delim, char** ctx);
-extern "C" char BSTHashMap_Insert_0e3d0(void* a1, void* a2, void* a3);
+extern "C" char BSTHashMap_Insert_0e3d0(void* map, void* key, void* value);
 struct MemoryManager;
 extern "C" int sscanf_d6b20(char* Buffer, const char* Format, ...);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);

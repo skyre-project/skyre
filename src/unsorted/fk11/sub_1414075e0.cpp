@@ -23,9 +23,9 @@ struct Struct_1414075e0_mem {
 static_assert(sizeof(Struct_1414075e0_mem) == 0x20, "Struct_1414075e0_mem layout");
 }
 
-extern "C" bool bnet_Json_ReadArray_Entitlements(char** a1, char* a2, void (*a3)(void*, void*, char*, char*), int64_t* a4, bool a5, bool a6);  // 1413ce1a0
+extern "C" bool bnet_Json_ReadArray_Entitlements(char** a1, char* path, void (*a3)(void*, void*, char*, char*), int64_t* a4, bool a5, bool a6);  // 1413ce1a0
 extern "C" void* Delete_FixedVector_ce580(long long* a1);  // 1413ce580
-extern "C" char ReadJsonString_06510(const char** a1, char* a2, unsigned long long a3, char a4, char a5);  // 141406510
+extern "C" char ReadJsonString_06510(const char** context, char* name, unsigned long long out, char optional, char nullable);  // 141406510
 extern "C" char bnet_Entitlements_Converter_ConvertMapping(const char* a1, __int64 a2, char* a3, const char* a4);  // 14143b100
 
 extern "C" void* (*DAT_143356368)(size_t);

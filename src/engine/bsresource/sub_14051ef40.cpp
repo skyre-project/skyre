@@ -19,10 +19,10 @@ struct Struct_14051ef40_entry {
 static_assert(sizeof(Struct_14051ef40_entry) == 0x28, "Struct_14051ef40_entry layout");
 }
 
-extern "C" long long* BSResource_EntryDB_AssignHandle(void* a1, void* a2);  // 14051e690
+extern "C" long long* BSResource_EntryDB_AssignHandle(void* slot, void* newObj);  // 14051e690
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" unsigned int BSResource_AcquireCachedResource(void* a1, void* a2, void* a3, void* a4, void* a5);  // 14051f660
-extern "C" void ReadBitArrayFromStream(void* a1, unsigned long long a2, unsigned long long a3, void* a4);  // 14051d2a0
+extern "C" unsigned int BSResource_AcquireCachedResource(void* unused, void* cacheSlot, void* a3, void* factory, void* outRef);  // 14051f660
+extern "C" void ReadBitArrayFromStream(void* streamPtr, unsigned long long unusedArg2, unsigned long long unusedArg3, void* outHolder);  // 14051d2a0
 
 namespace {
 

@@ -63,7 +63,7 @@ extern "C" float DAT_1420ced88;
 extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
 extern "C" void* PathFollowerStateTurnToAngle_ctor(PathFollowerStateTurnToAngle*);  // 141246880
-extern "C" int PathFollowerStateTurnToAngle_Update(PathFollowerStateTurnToAngle* a1, char* a2, char* a3);  // 141246930
+extern "C" int PathFollowerStateTurnToAngle_Update(PathFollowerStateTurnToAngle* self, char* a2, char* a3);  // 141246930
 extern "C" char DAT_143350908[];
 extern "C" char Actor_IsFacingTarget(void* a, void* b);  // 1412445e0
 extern "C" void ComputeAimAngles_442d0(void* a, void* b, float* c);  // 1412442d0

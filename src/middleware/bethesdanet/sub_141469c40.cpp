@@ -30,9 +30,9 @@ struct Guard {
 };
 }
 
-extern "C" Pair16* sub_141469c40(Struct_141469c40_self* self, Pair16* out, void** a3, unsigned long long a4) {
+extern "C" Pair16* sub_141469c40(Struct_141469c40_self* self, Pair16* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    Pair16* src = (Pair16*)bnet_std_Functional_ctor_5da00(&g.t, &self->unk08, a3, a4);
+    Pair16* src = (Pair16*)bnet_std_Functional_ctor_5da00(&g.t, &self->unk08, buffer, room);
     out->a = src->a;
     out->b = src->b;
     src->a = 0;

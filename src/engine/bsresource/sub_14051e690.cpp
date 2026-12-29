@@ -13,7 +13,7 @@ struct Struct_14051e690_manager {
 static_assert(sizeof(Struct_14051e690_manager) == 0x37C, "Struct_14051e690_manager layout");
 }
 
-extern "C" void BSResource_EntryBucketQueue_Push(void* param_1, void* param_2, unsigned int param_3);  // 14051fe80
+extern "C" void BSResource_EntryBucketQueue_Push(void* param_1, void* entry, unsigned int param_3);  // 14051fe80
 extern "C" long long DAT_1432035e8;
 
 // Lock-free swap of a refcounted pointer slot; releases the old object and calls sub_14051fe80 on last ref.

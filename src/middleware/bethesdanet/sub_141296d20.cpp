@@ -17,8 +17,8 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" char ContentRecord_Clear(char* a1);  // 1412985c0
-extern "C" int* std_shared_ptr_ctor_999e0(void** a1, void* a2);  // 1412999e0
+extern "C" char ContentRecord_Clear(char* self);  // 1412985c0
+extern "C" int* std_shared_ptr_ctor_999e0(void** self, void* object);  // 1412999e0
 
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
@@ -108,10 +108,10 @@ struct ObjB0 : BasePart {
 
 }  // namespace
 
-extern "C" void** sub_141296d20(void** a1, Rec* a2) {
-    ArgGuard ag{a2};
+extern "C" void** sub_141296d20(void** a1, Rec* src /* src: GUESS (medium) */) {
+    ArgGuard ag{src};
     Rec tmp;
-    ObjB0* obj = new ObjB0(BSPlatform_ContentId_ContentId_Copy(&tmp, a2));
+    ObjB0* obj = new ObjB0(BSPlatform_ContentId_ContentId_Copy(&tmp, src));
     a1[0] = nullptr;
     a1[1] = nullptr;
     std_shared_ptr_ctor_999e0(a1, obj);

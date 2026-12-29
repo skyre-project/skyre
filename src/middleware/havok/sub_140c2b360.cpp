@@ -12,10 +12,10 @@ extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void hkStringPtr_dtor(char* a, long long unused1, long long unused2);  // 140aa77d0
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, __int64 aw2);  // 140aaf000
-extern "C" long long hkPackfileWriter_setContents(void** a1, void* a2, void* a3, void* a4);  // 140c59040
-extern "C" void* hkBinaryPackfileWriter_ctor(void* a1, void* a2);  // 140c753c0
+extern "C" long long hkPackfileWriter_setContents(void** self, void* object, void* klass, void* addListen);  // 140c59040
+extern "C" void* hkBinaryPackfileWriter_ctor(void* a1, void* options);  // 140c753c0
 extern "C" void hkBinaryPackfileWriter_dtor_75450(void** a);  // 140c75450
-extern "C" int hkBinaryPackfileWriter_save(void* a1, void* a2, void* a3);  // 140c75470
+extern "C" int hkBinaryPackfileWriter_save(void* self, void* stream, void* options);  // 140c75470
 
 extern "C" void* DAT_1432738e0;
 extern "C" void* DAT_14325a898;

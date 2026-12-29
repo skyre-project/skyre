@@ -14,15 +14,15 @@ extern "C" char* hkRefPtr_ctor(char* a, char* b);  // 140c5a8f0
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
 
 struct Opaque_140c6e5c0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_140c6e5c0(Struct_140c6d970* self /* src: GUESS (medium) */, char* a2, Opaque_140c6e5c0_a3* object /* src: GUESS (low) */) {
-    char* v4 = a2;
+extern "C" unsigned int sub_140c6e5c0(Struct_140c6d970* self /* src: GUESS (medium) */, char* klass /* src: GUESS (low) */, Opaque_140c6e5c0_a3* object /* src: GUESS (low) */) {
+    char* v4 = klass;
     char* typeAttribute;
     char* idAttribute;
     char* v9;
     unsigned int result;
     long long v11;
     long long v12;
-    if (!a2) {
+    if (!klass) {
         typeAttribute = Reader_getAttribute((char*)self, "type");
         if (!typeAttribute)
             return 1;

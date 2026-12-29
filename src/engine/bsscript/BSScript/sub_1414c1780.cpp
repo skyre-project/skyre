@@ -38,7 +38,7 @@ struct SaveMsgCtx {
 }  // namespace
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" unsigned int sub_1414c39f0(BSTCommonLLMessageQueue* a1, void* a2);
+extern "C" unsigned int sub_1414c39f0(BSTCommonLLMessageQueue* self, void* a2);
 extern "C" int sub_1414c37e0(void* a1, void* a2);
 
 extern "C" bool sub_1414c1780(Struct_1414c1780_vm* vm /* src: GUESS (medium) */, BSStorage* akStorage /* src: FO4_PDB */ /* name src: FO4_PDB */) {

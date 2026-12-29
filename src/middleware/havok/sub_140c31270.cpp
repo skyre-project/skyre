@@ -267,19 +267,19 @@ extern "C" const float DAT_141b5be44;
 extern "C" const __m128 DAT_141b5c730;
 extern "C" const __m128i DAT_141820e50;
 
-extern "C" void hkpProcessCollisionOutputBackup_ctor(void* a1, void* a2);  // 140c31ac0
-extern "C" unsigned char* hkPredGskAgent3_process(Agent3BodyInput* a1, char* a2, unsigned char* a3, __m128* a4, Struct_140c2f410* a5);
-extern "C" void hkpProcessCollisionOutputBackup_rollbackOutput(void* a1, uint64_t a2, uint64_t a3, void* a4, void* a5);  // 140c31fb0
-extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
+extern "C" void hkpProcessCollisionOutputBackup_ctor(void* self, void* output);  // 140c31ac0
+extern "C" unsigned char* hkPredGskAgent3_process(Agent3BodyInput* a1, char* entry, unsigned char* cache, __m128* separatingNormal, Struct_140c2f410* output);
+extern "C" void hkpProcessCollisionOutputBackup_rollbackOutput(void* self, uint64_t bodyA, uint64_t bodyB, void* output, void* contactMgr);  // 140c31fb0
+extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* simpleConstraintContactMgr, void* simulationIsland);  // 140c2f990
 extern "C" long long hkAgent1nMachine_Create(long long* a1);  // 140c9caf0
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
-extern "C" __int64 hkpGsk_getClosestPoint(__int64 a1, unsigned char* a2, __m128* a3, __m128* a4);  // 140c977d0
-extern "C" long long hkAgent1nMachine_Destroy(unsigned long long* a1, char* a2, long long a3, long long a4);  // 140c9cbf0
+extern "C" __int64 hkpGsk_getClosestPoint(__int64 input, unsigned char* cache, __m128* normalOut, __m128* pointOnB);  // 140c977d0
+extern "C" long long hkAgent1nMachine_Destroy(unsigned long long* track, char* dispatcher, long long contactMgr, long long owner);  // 140c9cbf0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
 extern "C" void hkAgent1nMachine_Process(void* a1, void* a2, uint64_t a3, void* a4, void* a5);  // 140c9df80
 
-extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput* a2, Struct_140c31270_a3* a3, __m128* a4, Struct_140c2f410* a5) {
+extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput* entry /* src: GUESS (medium) */, Struct_140c31270_a3* cache /* src: GUESS (medium) */, __m128* a4, Struct_140c2f410* output /* src: GUESS (medium) */) {
     Struct_140c31270_timerTls* timerTls = (Struct_140c31270_timerTls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c31270_curTimer* curTimer = (Struct_140c31270_curTimer*)timerTls->unk08;
     if ((uint64_t)curTimer < timerTls->unk18) {
@@ -291,7 +291,7 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
 
     Struct_140c31270_shapeB* shapeB = (Struct_140c31270_shapeB*)*(uint64_t*)a1->unk08;
     alignas(16) unsigned char streamWorkspace[0x20F0];
-    hkpProcessCollisionOutputBackup_ctor(streamWorkspace, a5);
+    hkpProcessCollisionOutputBackup_ctor(streamWorkspace, output);
 
     int v12 = 0;
     MapPointsContactMgr mgrLocal;
@@ -301,7 +301,7 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
     __m128 transformBuf[4];
     Struct_140c31270_nextEntry* nextEntry;
 
-    if ((((unsigned char*)a3)[0xB] & 0x20) == 0)
+    if ((((unsigned char*)cache)[0xB] & 0x20) == 0)
         goto LABEL_15;
 
     for (;;) {
@@ -329,11 +329,11 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
         localInput.aabb2 = v16;
         localInput.extra80 = v18;
 
-        nextEntry = (Struct_140c31270_nextEntry*)hkPredGskAgent3_process(&localInput, (char*)a2, (unsigned char*)a3, a4, a5);
+        nextEntry = (Struct_140c31270_nextEntry*)hkPredGskAgent3_process(&localInput, (char*)entry, (unsigned char*)cache, a4, output);
         localInput.contactMgr = mgrLocal.childMgr;
 
         if (!mgrLocal.invalid) {
-            if (!((unsigned char*)a3)[0xE] || (((unsigned char*)a3)[0xB] & 0x40) != 0)
+            if (!((unsigned char*)cache)[0xE] || (((unsigned char*)cache)[0xB] & 0x40) != 0)
                 break;
 
             Struct_140c31270_rootB* rootB = (Struct_140c31270_rootB*)a1->unk08;
@@ -351,11 +351,11 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
                 break;
         }
 
-        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, a5, (void*)a1->unk20);
-        hkPredGskAgent3_cleanup((char*)a2, (unsigned char*)a3, (void*)a1->unk20, a5->unk08);
-        ((unsigned char*)a3)[0xB] &= ~0x20u;
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, output, (void*)a1->unk20);
+        hkPredGskAgent3_cleanup((char*)entry, (unsigned char*)cache, (void*)a1->unk20, output->unk08);
+        ((unsigned char*)cache)[0xB] &= ~0x20u;
 
-        Struct_140c31270_v24* v24 = (Struct_140c31270_v24*)&a3->unk0C;
+        Struct_140c31270_v24* v24 = (Struct_140c31270_v24*)&cache->unk0C;
         if (v24 != nullptr) {
             v24->unk00 = 0;
             v24->unk10 = 0;
@@ -363,7 +363,7 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
             *(uint32_t*)&v24->unk10 = 0;
             ((Struct_140c31270_v24_2*)v24)->unk14 = 0x80000000u;
         }
-        hkAgent1nMachine_Create((long long*)&a3->unk14);
+        hkAgent1nMachine_Create((long long*)&cache->unk14);
         *(uint16_t*)v24 = 0x19;
         mgrLocal.vftable = vtbl_141820b98;
 
@@ -376,12 +376,12 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
             streamTls->unk08 = (uint64_t)&curStream->unk10;
         }
 
-        int16_t count = a3->unk0C;
-        a3->unk0C = count - 1;
+        int16_t count = cache->unk0C;
+        cache->unk0C = count - 1;
         if (count >= 0)
             goto LABEL_20;
 
-        a3->unk0C = 0x19;
+        cache->unk0C = 0x19;
         hkTransform_setMulInverseMul_a4460(transformBuf, (const __m128*)((Struct_140c31270_unk00*)a1->unk00)->unk10, (const __m128*)((Struct_140c31270_unk00*)a1->unk08)->unk10);
 
         Struct_140c31270_bodyA* bodyA = (Struct_140c31270_bodyA*)a1->unk00;
@@ -392,7 +392,7 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
         rayInput.motionA = bodyA->unk10;
         rayInput.tolerance = ((Struct_140c31270_unk18*)a1->unk18)->unk10;
 
-        if (!(uint32_t)hkpGsk_getClosestPoint((__int64)&rayInput, (unsigned char*)a3, a4, &hitOut)) {
+        if (!(uint32_t)hkpGsk_getClosestPoint((__int64)&rayInput, (unsigned char*)cache, a4, &hitOut)) {
         LABEL_20:
             *(uint32_t*)&((Struct_140c31270_a4*)a4)->unk0C = 0xFEFFFFEEu;
             int64_t numShapes = shapeB->unk70;
@@ -423,7 +423,7 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
             }
             idxBuf[numShapes] = -1;
 
-            hkAgent1nMachine_Process(&a3->unk14, a1, (uint64_t)&shapeB->unk28, idxBuf, a5);
+            hkAgent1nMachine_Process(&cache->unk14, a1, (uint64_t)&shapeB->unk28, idxBuf, output);
 
             hkMemoryRouter* lifoFree = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int32_t alignedSize = (allocSize + 0xF) & ~0xF;
@@ -432,17 +432,17 @@ extern "C" uint64_t sub_140c31270(Struct_140c31270_a1* a1, hkpAgent3ProcessInput
             else
                 lifoFree->stack.cur = buf;
 
-            nextEntry = (Struct_140c31270_nextEntry*)&a3->unk24;
+            nextEntry = (Struct_140c31270_nextEntry*)&cache->unk24;
             break;
         }
 
-        hkAgent1nMachine_Destroy((unsigned long long*)&a3->unk14, *(char**)a1->unk18, a1->unk20, (long long)a5->unk08);
-        ((unsigned char*)a3)[0xB] |= 0x20u;
-        *(uint32_t*)&a3->unk0C = 0;
-        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, a5, (void*)a1->unk20);
+        hkAgent1nMachine_Destroy((unsigned long long*)&cache->unk14, *(char**)a1->unk18, a1->unk20, (long long)output->unk08);
+        ((unsigned char*)cache)[0xB] |= 0x20u;
+        *(uint32_t*)&cache->unk0C = 0;
+        hkpProcessCollisionOutputBackup_rollbackOutput(streamWorkspace, a1->unk00, a1->unk08, output, (void*)a1->unk20);
     }
 
-    ((unsigned char*)a3)[0xB] |= 0x40u;
+    ((unsigned char*)cache)[0xB] |= 0x40u;
     Struct_140c31270_endTls* endTls = (Struct_140c31270_endTls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c31270_curEnd* curEnd = (Struct_140c31270_curEnd*)endTls->unk08;
     if ((uint64_t)curEnd < endTls->unk18) {

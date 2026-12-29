@@ -23,7 +23,7 @@ struct Opaque_140c2fac0_a4;
 // Opaque_140c31830_subRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c31830_subRef;
 extern "C" unsigned char* hkPredGskAgent3_cleanup_Jump(Opaque_140c2fac0_a1* a1, unsigned char* a2, Opaque_140c2fac0_a3* a3, Opaque_140c2fac0_a4* a4);
-extern "C" long long hkAgent1nMachine_Destroy(unsigned long long* a1, char* a2, long long a3, long long a4);  // 140c9cbf0
+extern "C" long long hkAgent1nMachine_Destroy(unsigned long long* track, char* dispatcher, long long contactMgr, long long owner);  // 140c9cbf0
 
 // Dispatch on the flag bit at +0xb; both paths are tail calls, so the parameters are passed through unchanged.
 extern "C" void* sub_140c31830(Opaque_140c2fac0_a1* self /* src: GUESS (low) */, Struct_140c31830_rec* rec /* src: GUESS (low) */, Opaque_140c2fac0_a3* userData /* src: GUESS (low) */, Opaque_140c2fac0_a4* userParam /* src: GUESS (low) */, Opaque_140c31830_subRef* subRef /* src: GUESS (low) */) {

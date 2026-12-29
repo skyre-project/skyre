@@ -23,7 +23,7 @@ extern "C" char DAT_1420bce00[];
 extern "C" void hkpWorld_removeEntityBatch(hkpWorld* self, void** ents, int n);  // 140b55500
 extern "C" void sub_140b61f30(char* a, char* b);
 extern "C" void hkArrayUtil_AppendElements8(void* arr, void* alloc, void* ent, int n);  // 140b5ce10
-extern "C" uint64_t hkpWorldCallbackUtil_fireWorldRemoveAll(hkpWorld* a1);  // 140b6c3f0
+extern "C" uint64_t hkpWorldCallbackUtil_fireWorldRemoveAll(hkpWorld* self);  // 140b6c3f0
 
 namespace {
 struct Scratch {

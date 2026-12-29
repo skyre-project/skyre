@@ -12,15 +12,15 @@ struct Struct_141387f50_self {
 static_assert(sizeof(Struct_141387f50_self) == 0x10, "Struct_141387f50_self layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_86340(void* tmp, void* src, void* a3, unsigned long long a4);  // 141386340
+extern "C" void** bnet_std_Functional_ctor_86340(void* tmp, void* src, void* buffer, unsigned long long room);  // 141386340
 
-extern "C" void* sub_141387f50(Struct_141387f50_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_141387f50(Struct_141387f50_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     try {
         struct Tmp {
             void* obj;
             void (*fn)(void*);
         } t;
-        unsigned long long* v5 = (unsigned long long*)bnet_std_Functional_ctor_86340(&t, &self->unk08, a3, a4);
+        unsigned long long* v5 = (unsigned long long*)bnet_std_Functional_ctor_86340(&t, &self->unk08, buffer, room);
         out[0] = v5[0];
         out[1] = v5[1];
         v5[0] = 0;

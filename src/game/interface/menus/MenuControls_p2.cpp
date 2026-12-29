@@ -91,9 +91,9 @@ struct Elem {
 }
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" bool sub_140cf9700(char* a1, int a2, unsigned int a3, void* a4);
-extern "C" void* KeyEventQueue_AddEntry(void* a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned char a6);  // 141172b70
-extern "C" void* BSInputEventPool_AddMouseEvent(void* a1, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);  // 141172c40
+extern "C" bool sub_140cf9700(char* self, int slotIndex, unsigned int a3, void* a4);
+extern "C" void* KeyEventQueue_AddEntry(void* self, unsigned int eventType, unsigned int keyCode, unsigned int pressed, unsigned int wideChar, unsigned char modifiers);  // 141172b70
+extern "C" void* BSInputEventPool_AddMouseEvent(void* self, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);  // 141172c40
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420bb388;

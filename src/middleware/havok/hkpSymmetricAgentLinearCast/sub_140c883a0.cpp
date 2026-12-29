@@ -9,7 +9,7 @@ extern "C" char DAT_141a19ad8[];
 extern "C" float DAT_141867468;
 
 struct Opaque_140c883a0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c883a0(long long a1, hkpCdBody* a2, Opaque_140c883a0_a3* a3, long long a4, long long a5) {
+extern "C" void* sub_140c883a0(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, Opaque_140c883a0_a3* bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, long long a5) {
     struct {
         void* vt;
         float f;
@@ -18,5 +18,5 @@ extern "C" void* sub_140c883a0(long long a1, hkpCdBody* a2, Opaque_140c883a0_a3*
     b.vt = hkpSymmetricAgentFlipCollector_vftable;
     b.x = a5;
     b.f = kFloat_3p40282e38;
-    return hkpMultiSphereTriangleAgent_getClosestPoints(a1, a3, a2, a4, &b);
+    return hkpMultiSphereTriangleAgent_getClosestPoints(a1, bodyA, bodyB, input, &b);
 }

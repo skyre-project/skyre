@@ -18,14 +18,14 @@ struct SrcArr {
 };
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" unsigned int sub_1410f1270(void* a1, void* data, int count, void* a3, void* a4);
+extern "C" unsigned int sub_1410f1270(void* a1, void* data, int count, void* direction, void* a4);
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_1410f12b0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410f12b0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_1410f12b0(hkgpConvexHull* self, SrcArr* object /* src: GUESS (low) */, Opaque_1410f12b0_a3* a3, Opaque_1410f12b0_a4* a4) {
+extern "C" unsigned int sub_1410f12b0(hkgpConvexHull* self, SrcArr* object /* src: GUESS (low) */, Opaque_1410f12b0_a3* direction /* src: GUESS (medium) */, Opaque_1410f12b0_a4* config /* src: GUESS (low) */) {
     if (object->stride == 0x10)
-        return sub_1410f1270(self, object->data, object->count, a3, a4);
+        return sub_1410f1270(self, object->data, object->count, direction, config);
     unsigned int* data = object->data;
     int count = object->count;
     ArrData d;
@@ -49,7 +49,7 @@ extern "C" unsigned int sub_1410f12b0(hkgpConvexHull* self, SrcArr* object /* sr
     }
     count = d.count;
     void* p = count ? d.ptr : 0;
-    unsigned int r = sub_1410f1270(self, p, count, a3, a4);
+    unsigned int r = sub_1410f1270(self, p, count, direction, config);
     d.count = 0;
     if (d.cap >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(d.ptr, (unsigned int)((unsigned int)(d.cap & 0x3fffffff) << 4));

@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 extern "C" __int64 std_Tree_Json_Value_CZString_Json_Value_Freenode(__int64 a1, char* a2);  // 140a7e730
-extern "C" void std_Tree_val_Rrotate_7f6c0(void* a1, void* a2);  // 140a7f6c0
+extern "C" void std_Tree_val_Rrotate_7f6c0(void* self, void* whereNode);  // 140a7f6c0
 extern "C" __declspec(noreturn) void std_Xlength_error_a6ca9(const char* msg);
 
 namespace {

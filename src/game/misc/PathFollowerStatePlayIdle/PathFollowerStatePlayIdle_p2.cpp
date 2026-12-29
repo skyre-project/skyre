@@ -61,8 +61,8 @@ static_assert(sizeof(Struct_141245800_ctx) == 0x38, "Struct_141245800_ctx layout
 extern "C" char DAT_143350a30[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" long long operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void IMovementState_GetTransform(void* a1, char* a2);  // 1411d66f0
-extern "C" bool sub_141218e70(char* a1, float* a2);
+extern "C" void IMovementState_GetTransform(void* self, char* a2);  // 1411d66f0
+extern "C" bool sub_141218e70(char* self, float* vec);
 namespace {
 struct NiTransformBuf {
     float rot[9];

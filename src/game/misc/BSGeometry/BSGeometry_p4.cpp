@@ -14,8 +14,8 @@ struct Opaque_140fea1d0_held;
 
 // Opaque_140fea1d0_partitionTmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fea1d0_partitionTmp;
-extern "C" long long sub_140fea340(NiObject* self, BSTriShape* a2, float a3);
-extern "C" unsigned char BSGeometry_InterpolateSkinPartitions(void* self, BSGeometry* a2, float a3, int n);  // 140fea5d0
+extern "C" long long sub_140fea340(NiObject* self, BSTriShape* a2, float blend);
+extern "C" unsigned char BSGeometry_InterpolateSkinPartitions(void* self, BSGeometry* other, float weight, int n);  // 140fea5d0
 namespace {
 struct Hold {
     void* p;

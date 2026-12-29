@@ -43,9 +43,9 @@ extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" unsigned char TESQuest_GetActive(char* a);  // 1403d0720
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" __int64 GFxValue_SetString(char* a1, char* a2);  // 14093cf80
-extern "C" void MapMarker_AddDescriptionItem(char* a1, char* a2, void* a3, void* a4);  // 14099ab10
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" __int64 GFxValue_SetString(char* self, char* a2);  // 14093cf80
+extern "C" void MapMarker_AddDescriptionItem(char* descriptions, char* a2, void* a3, void* movieView);  // 14099ab10
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -140,9 +140,9 @@ __forceinline char* get_entry_str(ItemEntry* e) {
 
 }  // namespace
 
-extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned int a3, void* a4) {
+extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned int a3, void* movieView /* src: GUESS (medium) */) {
     unsigned int flags = a1->unk08;
-    if (((flags & 0x8F) - 6) > 2 || !a4)
+    if (((flags & 0x8F) - 6) > 2 || !movieView)
         return;
 
     ItemEntry* entry = &a2->data[a3];
@@ -156,7 +156,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
     // fills vals[1] (rbp-0x31). The draft had a separate, uninitialised record here (type flag 0x40 by chance ->
     // release of a garbage object).
     OutPair& v37 = *reinterpret_cast<OutPair*>(&vals[1]);
-    (*(void (**)(void*, OutPair*))(*(uint64_t*)a4 + 0x70))(a4, &v37);
+    (*(void (**)(void*, OutPair*))(*(uint64_t*)movieView + 0x70))(movieView, &v37);
 
     char* refPtr = ref.p;
     if (entry->type18 == 1) {
@@ -188,7 +188,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
                     p = alt;
                 char* s = SkipIDTagPrefix(p);
                 GFxTempVal tmp((int*)s);
-                MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, a4);
+                MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, movieView);
             }
         } else {
             unsigned int lastValid = 0xFFFFFFFF;
@@ -201,7 +201,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
                             ItemEntry* cur2 = &a2->data[a3];
                             char* s = get_entry_str(cur2);
                             GFxTempVal tmp((int*)s);
-                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, a4);
+                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, movieView);
                         }
                     }
                     a3 = a2->data[a3].nextIdx20;
@@ -232,7 +232,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* a1, ItemArray* a2, unsigned i
                     if ((*(unsigned char (**)(char*, void*))(*(uint64_t*)subObj + 0x20))(subObj, DAT_14219d848)) {
                         if ((unsigned char)obj->everCleared != 0) {
                             GFxTempVal tmp(sCleared);
-                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, a4);
+                            MapMarker_AddDescriptionItem((char*)&v37, nullptr, &tmp, movieView);
                         }
                     }
                 }

@@ -103,7 +103,7 @@ extern "C" void std_vector_dtor_0a340(void*);  // 14130a340
 extern "C" void DestroyObject_b6db0(void*);  // 1413b6db0
 extern "C" void bnet_DeleteObject_a8fe0(void*);  // 1412a8fe0
 extern "C" void bnet_DeleteObject_b61e0(void*);  // 1413b61e0
-extern "C" void* bnet_Account_RetrieveExternalAccountRequest_ctor(void* mem, void* a2, void* a3, void* cb);  // 141436220
+extern "C" void* bnet_Account_RetrieveExternalAccountRequest_ctor(void* mem, void* req, void* a3, void* cb);  // 141436220
 extern "C" long long* bnet_MakeHttpTask(void* out, void* in, void*);  // 1413e55a0
 extern "C" void bnet_TaskList_AddTask(void* self, void* pair);  // 141382d60
 
@@ -129,7 +129,7 @@ struct Holder {
 };
 }
 
-extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* a2, void* a3, long long* a4, long long* a5) {
+extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* req /* src: GUESS (medium) */, void* a3, long long* a4, long long* callback /* src: GUESS (low) */) {
     bnet_TaskList_ctor(self);
     char* unk18 = (char*)&self->unk18;
     self->unk00 = vtbl_141ae8860;
@@ -152,10 +152,10 @@ extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* a2, void* a3, 
     self->unk00 = vtbl_141b05848;
     *(void**)unk18 = vtbl_141b05898;
     sub->vtbl = vtbl_141b058a8;
-    self->unk148 = a5[0];
-    self->unk150 = a5[1];
-    a5[0] = 0;
-    a5[1] = 0;
+    self->unk148 = callback[0];
+    self->unk150 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     self->unk158 = 0;
     self->unk160 = 0;
     self->unk168 = *a4;
@@ -182,7 +182,7 @@ extern "C" void* sub_1413b6370(Struct_1413b6370_self* self, void* a2, void* a3, 
     q->unk00 = vtbl_141ad7ed8;
     FnOwner callbackHolder = {(char*)q, bnet_DeleteObject_a8fe0};
     void* r = g_bnet_ModDetails_dtor_pItem(0x23040);
-    FnOwner v14 = {bnet_Account_RetrieveExternalAccountRequest_ctor(r, a2, a3, &callbackHolder), bnet_DeleteObject_b61e0};
+    FnOwner v14 = {bnet_Account_RetrieveExternalAccountRequest_ctor(r, req, a3, &callbackHolder), bnet_DeleteObject_b61e0};
     Holder holder;
     holder.a = 0;
     holder.b = 0;

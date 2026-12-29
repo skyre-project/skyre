@@ -48,8 +48,8 @@ struct Struct_140c879e0_a2 {
 static_assert(sizeof(Struct_140c879e0_a2) == 0x18, "Struct_140c879e0_a2 layout");
 }
 
-extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* a1, __m128* a2, float* a3, __m128* a4, char* a5);  // 140c93a60
-extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(__m128* a1, float* a2);  // 140c938a0
+extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* point, __m128* vertices, float* cache, __m128* result, char* featureOut);  // 140c93a60
+extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(__m128* vertices, float* cache);  // 140c938a0
 
 extern "C" void sub_140c879e0(hkpCdBody* a1, hkpCdBody* a2, void* a3, hkpCdBodyPairCollector* a4) {
     (void)a3;

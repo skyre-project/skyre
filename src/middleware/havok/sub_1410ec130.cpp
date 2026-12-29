@@ -20,7 +20,7 @@ extern "C" const float DAT_1417fde5c;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void** hkGeometryUtility_CreateConvexGeometry(void* a1, void* a2, void* a3);  // 141113320
+extern "C" void** hkGeometryUtility_CreateConvexGeometry(void* points, void* geometryOut, void* planes);  // 141113320
 
 namespace {
 
@@ -64,7 +64,7 @@ struct StridedVerts {
 }  // namespace
 
 struct Opaque_1410ec130_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_1410ec130(const float* verts, int numVerts, Opaque_1410ec130_a3* a3, ArrData* outArr, int a5, int a6, char scaleVerts) {
+extern "C" void sub_1410ec130(const float* verts, int numVerts, Opaque_1410ec130_a3* planes /* src: GUESS (medium) */, ArrData* outArr, int a5, int a6, char scaleVerts) {
     (void)a5;
     (void)a6;
 
@@ -106,7 +106,7 @@ extern "C" void sub_1410ec130(const float* verts, int numVerts, Opaque_1410ec130
         src.stride = 12;
     }
 
-    hkGeometryUtility_CreateConvexGeometry(&src, &geom, a3);
+    hkGeometryUtility_CreateConvexGeometry(&src, &geom, planes);
 
     void* oldData = outArr->data;
     outArr->data = geom.a.d.data;

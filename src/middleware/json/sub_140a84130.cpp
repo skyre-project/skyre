@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140a84130_v16) == 0x38, "Struct_140a84130_v16 layout
 }
 
 extern "C" __declspec(dllimport) void free(void* p);
-extern "C" long long std_Tree_Json_Value_CZString_Json_Value_clear(long long* a1);  // 140a81560
-extern "C" char* std_Tree_Json_Value_CZString_Json_Value_Extract(void* a1, char* node);  // 140a7e8b0
+extern "C" long long std_Tree_Json_Value_CZString_Json_Value_clear(long long* self);  // 140a81560
+extern "C" char* std_Tree_Json_Value_CZString_Json_Value_Extract(void* tree, char* node);  // 140a7e8b0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 

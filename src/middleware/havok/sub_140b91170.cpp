@@ -40,7 +40,7 @@ struct LocalCtx {
 extern "C" __int64 sub_140b91170(
     Struct_140b91060* a1,
     uint64_t a2,
-    __m128* a3,
+    __m128* blk /* src: GUESS (low) */,
     __m128* a4,
     uint64_t a5,
     Struct_140b91170_a6* a6) {
@@ -52,14 +52,14 @@ extern "C" __int64 sub_140b91170(
     *(uint64_t*)&a1->unk80 = a2;
     *(uint64_t*)&a1->unk68 = 0;
     *(uint32_t*)&a1->unk64 = a6->unk08;
-    a1->unk18 = a3;
+    a1->unk18 = blk;
 
-    uint8_t* v6 = (uint8_t*)a3[2].m128_u64[0];
+    uint8_t* v6 = (uint8_t*)blk[2].m128_u64[0];
     ctx.v0 = _mm_setzero_ps();
-    a1->unk20 = kFloat_1_copy10 / a3[1].m128_f32[3];
+    a1->unk20 = kFloat_1_copy10 / blk[1].m128_f32[3];
 
-    float scale = a3[1].m128_f32[3] * kFloat_1p525879em5;
-    __m128 origin = a3[1];
+    float scale = blk[1].m128_f32[3] * kFloat_1p525879em5;
+    __m128 origin = blk[1];
     __m128 p0 = a4[0];
     __m128 p1 = a4[1];
 

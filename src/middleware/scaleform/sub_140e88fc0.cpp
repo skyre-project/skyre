@@ -9,8 +9,8 @@ extern "C" long long GStrokerAA_calcRoundJoin(void*, void*, void*, void*);  // 1
 extern "C" long long GStrokerAA_calcMiterJoin(void*, void*, void*, void*, int);  // 140e89ca0
 
 // fwdwidth fix: retail forwards r8/r9 untouched (no 32-bit op) into sub_140e89060 (movss xmm7,[r8]; movss xmm13,[r9+4]), which uses it as a 64-bit pointer -- widened from int.
-extern "C" long long sub_140e88fc0(unsigned int* self, GStrokeVertexType* strokeVertexType, float* a3, float* a4, GStrokerAA__WidthsType* strokerAAWidthsType, GStrokerAA__JoinParamType* joinParamType) {
-    GStrokerAA_calcJoinParam(self, strokeVertexType, a3, a4, strokerAAWidthsType, joinParamType);
+extern "C" long long sub_140e88fc0(unsigned int* self, GStrokeVertexType* strokeVertexType, float* corner /* src: GUESS (medium) */, float* next /* src: GUESS (medium) */, GStrokerAA__WidthsType* strokerAAWidthsType, GStrokerAA__JoinParamType* joinParamType) {
+    GStrokerAA_calcJoinParam(self, strokeVertexType, corner, next, strokerAAWidthsType, joinParamType);
     int r = *self;
     if (r >= 0) {
         if (r <= 2)

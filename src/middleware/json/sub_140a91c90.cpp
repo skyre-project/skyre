@@ -14,16 +14,16 @@ extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(Vec* v, char* where, const void* val);  // 14010e7e0
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
-extern "C" long long* std_write_78a60(long long* a1, unsigned char a2);  // 140a78a60
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
+extern "C" long long* std_write_78a60(long long* stream, unsigned char a2);  // 140a78a60
 extern "C" std::ostream* std_Insert_string(std::ostream* os, const char* s, size_t n);  // 140a7a870
-extern "C" long long Json_Value_at_7da10(long long** a1, unsigned int a2);  // 140a7da10
-extern "C" bool Json_StyledStreamWriter_isMultineArray_873a0(char* a1, void* a2);  // 140a873a0
-extern "C" unsigned int Json_Value_size(void* a1);  // 140a8ef90
-extern "C" void Json_StyledStreamWriter_unindent(void* a1);  // 140a8f810
-extern "C" void Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(void* a1, void* a2);  // 140a929c0
+extern "C" long long Json_Value_at_7da10(long long** a1, unsigned int idx);  // 140a7da10
+extern "C" bool Json_StyledStreamWriter_isMultineArray_873a0(char* self, void* array);  // 140a873a0
+extern "C" unsigned int Json_Value_size(void* self);  // 140a8ef90
+extern "C" void Json_StyledStreamWriter_unindent(void* self);  // 140a8f810
+extern "C" void Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(void* self, void* root);  // 140a929c0
 extern "C" void Json_StyledStreamWriter_writeCommentBeforeValue(void* a1, Struct_140a87210* a2);  // 140a93150
-extern "C" void Json_StyledStreamWriter_writeValue(void* a1, void* a2);  // 140a945b0
+extern "C" void Json_StyledStreamWriter_writeValue(void* self, void* value);  // 140a945b0
 extern "C" void* Json_StyledStreamWriter_writeWithIndent(void* a1p, void* a2p);  // 140a95590
 extern "C" void operator_delete_sized(void* ptr);  // 1415a743c
 

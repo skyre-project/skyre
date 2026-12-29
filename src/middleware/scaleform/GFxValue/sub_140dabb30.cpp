@@ -46,13 +46,13 @@ extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" __int64* GASString_Substring(char*** a1, __int64* a2, int a3, int a4);  // 140d0ab60
-extern "C" Struct_140d0ac40* GASString_ToLower(long long* a1, void** a2);
+extern "C" Struct_140d0ac40* GASString_ToLower(long long* self, void** out);
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" void GASEnvironment_LogScriptWarning(char* a1, const char* a2, ...);  // 140d2bd90
-extern "C" char GFxMovieRoot_FindExportedResource(void* a1, void* a2, void* a3, void* a4);  // 140d47d20
-extern "C" void** GASRectangleObject_GetProperties_ac1e0(void* a1, char* a2);  // 140dac1e0
-extern "C" void GASBitmapData_SetImage(void** a1, char* a2, void* a3, void* a4);  // 140dacec0
-extern "C" long long GFxLoaderImpl_LoadMovieImage(const char* a1, void* a2, void* a3, void* a4);  // 140df5fc0
+extern "C" void GASEnvironment_LogScriptWarning(char* self, const char* pfmt, ...);  // 140d2bd90
+extern "C" char GFxMovieRoot_FindExportedResource(void* self, void* localDef, void* pdata, void* symbol);  // 140d47d20
+extern "C" void** GASRectangleObject_GetProperties_ac1e0(void* self, char* ctx);  // 140dac1e0
+extern "C" void GASBitmapData_SetImage(void** self, char* environment, void* pimg, void* pmovieDef);  // 140dacec0
+extern "C" long long GFxLoaderImpl_LoadMovieImage(const char* url, void* loader, void* log, void* heap);  // 140df5fc0
 
 namespace {
 __forceinline void ReleaseASStr(__int64 s) {
@@ -61,6 +61,7 @@ __forceinline void ReleaseASStr(__int64 s) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140dabb30(GASEnvironment* environment, long long* linkageId) {
     void** result = 0;
     GFxASCharacter* v5_obj = (GFxASCharacter*)environment->Target;
@@ -115,8 +116,8 @@ extern "C" void** sub_140dabb30(GASEnvironment* environment, long long* linkageI
         pdata.p1 = 0;
         void* symbol;
         GString_ctor_fc860(&symbol, *(const char**)*linkageId);
-        char* v29 = GASEnvironment_GetMovieRoot((char*)environment);
-        bool failed = (GFxMovieRoot_FindExportedResource(v29, localDef, &pdata, &symbol) == 0);
+        char* movieRoot = GASEnvironment_GetMovieRoot((char*)environment);
+        bool failed = (GFxMovieRoot_FindExportedResource(movieRoot, localDef, &pdata, &symbol) == 0);
         uintptr_t buf = (uintptr_t)symbol & ~(uintptr_t)3;
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dabb30_buf*)buf)->unk08[0], -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)buf);

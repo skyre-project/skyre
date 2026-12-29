@@ -15,9 +15,9 @@ struct ArrData {
 extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned int ReadPackedInt(char* a1);  // 140c68470
+extern "C" unsigned int ReadPackedInt(char* self);  // 140c68470
 extern "C" unsigned int hkBinaryTagfileReader_ReadPackedInt32(char* a1);  // 140c685d0
-extern "C" void* Reader_readString(char* a1);  // 140c6a500
+extern "C" void* Reader_readString(char* reader);  // 140c6a500
 
 namespace {
 struct MemberDesc {
@@ -37,16 +37,16 @@ struct ClassDesc {
 };
 }
 
-extern "C" unsigned int sub_140c69a30(Struct_140c68730* a1) {
+extern "C" unsigned int sub_140c69a30(Struct_140c68730* reader /* src: GUESS (medium) */) {
     ClassDesc desc;
     desc.members.data = nullptr;
     desc.members.size = 0;
     desc.members.capAndFlags = 0x80000000;
 
-    desc.name = Reader_readString((char*)a1);
-    desc.version = ReadPackedInt((char*)a1);
+    desc.name = Reader_readString((char*)reader);
+    desc.version = ReadPackedInt((char*)reader);
 
-    void* ctx = a1->unk28;
+    void* ctx = reader->unk28;
     long long dummy;  // home-slot out param (rsp+0x70), 8 bytes
     int* check = (*(int*(__fastcall**)(void*, long long*))(*(uintptr_t*)ctx + 0x30))(ctx, &dummy);
 
@@ -54,15 +54,15 @@ extern "C" unsigned int sub_140c69a30(Struct_140c68730* a1) {
     if (*check == 0) {
         result = 1;
     } else {
-        int parentIdx = ReadPackedInt((char*)a1);
+        int parentIdx = ReadPackedInt((char*)reader);
         void* parentObj;
-        if (parentIdx >= 0 && (parentObj = ((void**)a1->unk38)[parentIdx]) != nullptr) {
+        if (parentIdx >= 0 && (parentObj = ((void**)reader->unk38)[parentIdx]) != nullptr) {
             desc.parent = (*(void*(__fastcall**)(void*))(*(uintptr_t*)parentObj + 0x10))(parentObj);
         } else {
             desc.parent = nullptr;
         }
 
-        int numMembers = ReadPackedInt((char*)a1);
+        int numMembers = ReadPackedInt((char*)reader);
         int curCap = desc.members.capAndFlags & 0x3FFFFFFF;
         if (curCap < numMembers) {
             int newCap = curCap * 2;
@@ -79,20 +79,20 @@ extern "C" unsigned int sub_140c69a30(Struct_140c68730* a1) {
             intptr_t offset = 0;
             do {
                 MemberDesc* m = (MemberDesc*)((char*)desc.members.data + offset);
-                m->name = Reader_readString((char*)a1);
-                int f = hkBinaryTagfileReader_ReadPackedInt32((char*)a1);
+                m->name = Reader_readString((char*)reader);
+                int f = hkBinaryTagfileReader_ReadPackedInt32((char*)reader);
                 m->flags = f;
-                m->offset = (f & 0x20) ? (int)ReadPackedInt((char*)a1) : 0;
+                m->offset = (f & 0x20) ? (int)ReadPackedInt((char*)reader) : 0;
 
                 void* tname;
                 if ((unsigned int)((m->flags & 0xF) - 8) <= 1) {
-                    tname = Reader_readString((char*)a1);
+                    tname = Reader_readString((char*)reader);
                 } else {
                     tname = nullptr;
                 }
                 m->typeName = tname;
                 if (tname) {
-                    void* c = a1->unk28;
+                    void* c = reader->unk28;
                     (*(void(__fastcall**)(void*, void*))(*(uintptr_t*)c + 0x48))(c, tname);
                 }
                 ++i;
@@ -100,10 +100,10 @@ extern "C" unsigned int sub_140c69a30(Struct_140c68730* a1) {
             } while (i < desc.members.size);
         }
 
-        void* c = a1->unk28;
+        void* c = reader->unk28;
         void* created = (*(void*(__fastcall**)(void*, ClassDesc*))(*(uintptr_t*)c + 0x18))(c, &desc);
 
-        ArrData* arr = (ArrData*)&a1->unk38;
+        ArrData* arr = (ArrData*)&reader->unk38;
         if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, arr, 8);
         }

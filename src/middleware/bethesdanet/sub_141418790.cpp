@@ -1,7 +1,7 @@
 // name: bnet::DeleteSharedStateLock_141418790  // src: GUESS (confidence: medium) (runs the destructor bnet::SharedStateLock::~SharedStateLock and frees the object)
 // sub_141418790: if a1 non-null, run sub_141462140(a1), then dispatch a1 through the global hook at DAT_143356370 if enabled.
 #include "global_names.h"  // global names
-extern "C" void* sub_141462140(void* a1);
+extern "C" void* sub_141462140(void* self);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 

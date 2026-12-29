@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_14141f3c0_obj) == 0x340, "Struct_14141f3c0_obj layou
 }
 
 extern "C" void* bnet_DeleteObject_1c400(void* a1);  // 14141c400
-extern "C" void* bnet_CallbackParams_CallbackParams_MessageMove(void* a1v, void* a2v);  // 14141ce60
-extern "C" long long* bnet_std_Functional_assign_1d8f0(long long* a1, long long* a2);  // 14141d8f0
+extern "C" void* bnet_CallbackParams_CallbackParams_MessageMove(void* self, void* sourceMessage);  // 14141ce60
+extern "C" long long* bnet_std_Functional_assign_1d8f0(long long* target, long long* source);  // 14141d8f0
 
 extern "C" void*(__fastcall* DAT_143356368)(size_t);
 extern "C" char vtbl_141b12e48[];

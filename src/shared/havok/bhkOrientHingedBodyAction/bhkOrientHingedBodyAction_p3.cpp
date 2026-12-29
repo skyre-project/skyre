@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1410c0620_serialData) == 0x38, "Struct_1410c0620_ser
 struct RefObj;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" DWORD DAT_14325a844;
-extern "C" void* hkOrientHingedBodyAction_ctor(void* a1, void* a2, const void* a3, const void* a4, int a5, int a6, void* a7);  // 1410ee090
+extern "C" void* hkOrientHingedBodyAction_ctor(void* self, void* a2, const void* hingeAxis, const void* hingePoint, int a5, int a6, void* flag);  // 1410ee090
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 namespace {
 struct TagScope {

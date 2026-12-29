@@ -31,6 +31,7 @@ extern "C" __declspec(dllimport) int mbstowcs_s(size_t*, wchar_t*, size_t, const
 extern "C" void hkStackTracer_DebugOutput(const char*);  // 140ab31d0
 extern "C" void* DAT_1420be0b0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ab33c0(Struct_140ab33c0_a1* a1) {
     wchar_t DstBuf[268];
     size_t PtNumOfCharConverted;
@@ -46,9 +47,9 @@ extern "C" void sub_140ab33c0(Struct_140ab33c0_a1* a1) {
     if (*(HMODULE*)a1) {
         a1->unk10 = 1;
         a1->unk18 = (void*)GetProcAddress(*(HMODULE*)a1, "SymInitialize");
-        void* v7 = (void*)GetProcAddress(*(HMODULE*)a1, "SymRefreshModuleList");
-        a1->unk20 = v7;
-        if (!v7)
+        void* procAddress = (void*)GetProcAddress(*(HMODULE*)a1, "SymRefreshModuleList");
+        a1->unk20 = procAddress;
+        if (!procAddress)
             hkStackTracer_DebugOutput("Havok StackTracer: Could not load symbol SymRefreshModuleList from dbghelp.dll, version too old, but"
                                       " will continue without it.\r\n");
         a1->unk28 = (void*)GetProcAddress(*(HMODULE*)a1, "SymGetOptions");

@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140639b90_addr) == 0x8, "Struct_140639b90_addr layou
 extern "C" char* DAT_143223e60;
 extern "C" void SaveGameDataToFileFunction(NiBinaryStream*, void*, int);  // 140614140
 extern "C" void BGSNumericIDIndex_SetNumericID(unsigned char* d, unsigned v);  // 140632d10
-extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* param_1, unsigned param_2, void* param_3, void* param_4);  // 14063a070
+extern "C" void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* self, unsigned minCapacity, void* unusedFirst, void* unusedSecond);  // 14063a070
 extern "C" void SaveGameWarning(const char*, unsigned long long, void*, void*);  // 140614100
 extern "C" char str_141907d18[];
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250

@@ -50,10 +50,10 @@ extern "C" GFxTextParagraphFormat* GFxTextParagraphFormat_assign(char* dst, char
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
-extern "C" void* GASValue_ctor_0b700(void* p1, void* p2);  // 140d0b700
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aba0(char* a1, long long* a2);  // 140d6aba0
-extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, void* a3);  // 140d6d860
+extern "C" void* GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aba0(char* self, long long* stringContext);  // 140d6aba0
+extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, void* src);  // 140d6d860
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(void* out, char* o);  // 140d0bb00
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" long long GASStringManager_CreateStringNode_09c80(char* pool, const char* str);  // 140d09c80

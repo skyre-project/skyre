@@ -65,16 +65,16 @@ extern "C" char* DAT_1431df300;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" float TESHavokUtilities_GetDamageForImpact(float a1, float a2);  // 140405310
-extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(char* a1);  // 140405c30
+extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(char* self);  // 140405c30
 extern "C" void Actor_HitMe(char* self, float* hd);  // 1406ca640
-extern "C" char* AIProcess_GetCharController(AIProcess* a1);  // 140722110
-extern "C" void GrenadeProjectile_ReportCollision(NiAVObject* a1, char* a2, void* a3, void* a4);  // 1407ec1f0
+extern "C" char* AIProcess_GetCharController(AIProcess* self);  // 140722110
+extern "C" void GrenadeProjectile_ReportCollision(NiAVObject* self, char* a2, void* a3, void* a4);  // 1407ec1f0
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void HitData_InitializeImpactData(char* hd, TESObjectREFR* target, char* source, float mag, void* event);  // 1407f0330
-extern "C" float bhkRigidBody_GetInverseMass(char* a1);  // 140b4f4b0
+extern "C" float bhkRigidBody_GetInverseMass(char* self);  // 140b4f4b0
 
 namespace {
 

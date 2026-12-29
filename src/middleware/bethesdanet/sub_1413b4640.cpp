@@ -11,7 +11,7 @@ struct Struct_1413b4640_a1 {
 static_assert(sizeof(Struct_1413b4640_a1) == 0x10, "Struct_1413b4640_a1 layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_b3060(void* tmp, void* p, void* a3, unsigned long long a4);  // 1413b3060
+extern "C" void** bnet_std_Functional_ctor_b3060(void* tmp, void* p, void* buffer, unsigned long long room);  // 1413b3060
 
 namespace {
 struct Tmp {
@@ -23,9 +23,9 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_1413b4640(Struct_1413b4640_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1413b4640(Struct_1413b4640_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
-    void** v = bnet_std_Functional_ctor_b3060(&t, &self->unk08, a3, a4);
+    void** v = bnet_std_Functional_ctor_b3060(&t, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

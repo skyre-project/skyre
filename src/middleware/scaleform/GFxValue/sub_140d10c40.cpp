@@ -72,8 +72,8 @@ static_assert(sizeof(Struct_140d10c40_v2) == 0x10, "Struct_140d10c40_v2 layout")
 }
 typedef unsigned long long u64;
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
-extern "C" u64 sub_140d10c40(u64* a1, u64* a2) {
-    Struct_140d10c40_v2* hashTable = (Struct_140d10c40_v2*)*a1;
+extern "C" u64 sub_140d10c40(u64* members /* src: GUESS (medium) */, u64* a2) {
+    Struct_140d10c40_v2* hashTable = (Struct_140d10c40_v2*)*members;
     if (!hashTable)
         return 0xFFFFFFFFFFFFFFFFull;
     u64 unk08 = hashTable->unk08;
@@ -97,7 +97,7 @@ extern "C" u64 sub_140d10c40(u64* a1, u64* a2) {
         result = entry[0];
         if (entry[0] == 0xFFFFFFFFFFFFFFFFull)
             return 0xFFFFFFFFFFFFFFFFull;
-        hashTable = (Struct_140d10c40_v2*)*a1;
+        hashTable = (Struct_140d10c40_v2*)*members;
         entry = (u64*)&((Struct_140d10c40_unk10_el*)(((Struct_140d10c40_v2_2*)hashTable)->unk10))[result];
     }
     return result;

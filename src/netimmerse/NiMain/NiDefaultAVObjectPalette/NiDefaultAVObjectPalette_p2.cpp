@@ -76,10 +76,10 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" char NiDefaultAVObjectPalette_Insert(char* a1, unsigned long long* a2, unsigned long long* a3);  // 140f004d0
+extern "C" char NiDefaultAVObjectPalette_Insert(char* self, unsigned long long* a2, unsigned long long* value);  // 140f004d0
 extern "C" void NiAVObjectPalette_LinkObject();  // 140f0a910
-extern "C" char BSTScatterTable_BSFixedString_u64_InsertOrAssign_00670(void* a1, void* a2, void* a3, void* a4);  // 140f00670
-extern "C" void NiTObjectArray_Destroy(void* a1);  // 140f008f0
+extern "C" char BSTScatterTable_BSFixedString_u64_InsertOrAssign_00670(void* table, void* key, void* val, void* a4);  // 140f00670
+extern "C" void NiTObjectArray_Destroy(void* self);  // 140f008f0
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" char DAT_1420cf088[];

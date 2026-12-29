@@ -50,7 +50,7 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void NiPosData_ReplaceAnim(void* p, void* a2, int a3, int a4);  // 140f71860
+extern "C" void NiPosData_ReplaceAnim(void* p, void* dataPtr, int uiNumKeys, int eType);  // 140f71860
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a54250[];

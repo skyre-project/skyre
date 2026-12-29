@@ -44,7 +44,7 @@ extern "C" char DAT_141a36470[];
 extern "C" char DAT_141a364f8[];
 extern "C" char DAT_141a365a0[];
 extern "C" char DAT_141a36140[];
-extern "C" char GASExternalInterfaceCtorFunction_GlobalCtor(void* a1);  // 140dc2d50
+extern "C" char GASExternalInterfaceCtorFunction_GlobalCtor(void* fnCall);  // 140dc2d50
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30

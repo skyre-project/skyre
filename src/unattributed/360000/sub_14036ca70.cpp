@@ -12,7 +12,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void* Effect_ctor(void* elem, EffectSetting* a2, float a3, int a4, int a5);  // 1401482b0
+extern "C" void* Effect_ctor(void* elem, EffectSetting* setting, float magnitude, int duration, int area);  // 1401482b0
 
 extern "C" unsigned sub_14036ca70(clib::BSTArray<void>* array /* src: GUESS (medium) */, EffectSetting* arg /* src: GUESS (low) */, float scale /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
     void* allocFunctor[3];  // src: GUESS (medium) allocator functor scratch

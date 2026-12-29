@@ -7,12 +7,12 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" hkbDetectCloseToGroundModifier* hkbDetectCloseToGroundModifier_ctor_078c0(hkbDetectCloseToGroundModifier* self, void* a1);  // 140b078c0
+extern "C" hkbDetectCloseToGroundModifier* hkbDetectCloseToGroundModifier_ctor_078c0(hkbDetectCloseToGroundModifier* self, void* mod);  // 140b078c0
 
-extern "C" hkbDetectCloseToGroundModifier* sub_140b07af0(hkbDetectCloseToGroundModifier* a1) {
+extern "C" hkbDetectCloseToGroundModifier* sub_140b07af0(hkbDetectCloseToGroundModifier* mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkbDetectCloseToGroundModifier* r = (hkbDetectCloseToGroundModifier*)obj->blockAlloc(0x78);
     r->memSizeAndFlags = 0x78;
-    return hkbDetectCloseToGroundModifier_ctor_078c0(r, a1);
+    return hkbDetectCloseToGroundModifier_ctor_078c0(r, mod);
 }

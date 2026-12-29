@@ -591,8 +591,8 @@ char* Archive::GetFileNameForFileEntry(unsigned long long ptr /* src: GUESS (med
 
 // sub_140eba4b8  name: Archive::~Archive  // src: COMMUNITY (CrashLogger; the code agrees: this-adjusting thunk that tail-calls the Archive destructor)
 // sub_140eba4b8 -- this-adjustor thunk: step back 0x180 bytes to the primary base and tail-call sub_140eba4d0.
-long long Archive::dtor(unsigned a2) {
+long long Archive::dtor(unsigned flags /* src: GUESS (medium) */) {
     SKD_FN(140eba4b8);
     unsigned long long self = (unsigned long long)this;
-    return Archive_dtor((void*)(self - 0x180), a2);
+    return Archive_dtor((void*)(self - 0x180), flags);
 }

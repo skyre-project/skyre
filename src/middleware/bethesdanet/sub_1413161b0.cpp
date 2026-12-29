@@ -31,7 +31,7 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int cat, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" int CompareStrings_8ec10(const char* a, const char* b);  // 14128ec10
-extern "C" void Capitalize(char* a1);  // 14128f090
+extern "C" void Capitalize(char* text);  // 14128f090
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 

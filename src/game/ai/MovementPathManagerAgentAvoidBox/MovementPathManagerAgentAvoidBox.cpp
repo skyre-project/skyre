@@ -154,8 +154,8 @@ struct Struct_14122f740_a1 {
 };
 static_assert(sizeof(Struct_14122f740_a1) == 0x98, "Struct_14122f740_a1 layout");
 }
-extern "C" MovementPathManagerAgent* MovementPathManagerAgent_ctor(MovementPathManagerAgent* a1);  // 1411d30f0
-extern "C" void BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" MovementPathManagerAgent* MovementPathManagerAgent_ctor(MovementPathManagerAgent* self);  // 1411d30f0
+extern "C" void BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" void dtor_1411d3120(void* a1);
 extern "C" void dtor_1411b6680(void* a1);
@@ -235,7 +235,7 @@ extern "C" void* DAT_143230010;
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" bool MovementAvoidBoxResultSignal_TryGet(char* src, char* dst);  // 141230670
-extern "C" bool MovementAvoidBoxManager_RemoveOperation(char* a1, int a2);  // 141210d10
+extern "C" bool MovementAvoidBoxManager_RemoveOperation(char* self, int id);  // 141210d10
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 namespace {
 struct LockGuard {

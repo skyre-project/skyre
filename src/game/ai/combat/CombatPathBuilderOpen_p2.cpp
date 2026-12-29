@@ -16,8 +16,8 @@
 namespace {
 struct Rec;
 }
-extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* a1, Struct_1411b6f20* a2);  // 1404f3a10
-extern "C" bool CombatPathBuilder_ConstructPath(char* a1, char* a2);  // 1408df780
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, Struct_1411b6f20* src);  // 1404f3a10
+extern "C" bool CombatPathBuilder_ConstructPath(char* self, char* search);  // 1408df780
 extern "C" void CombatPathingRequest_FinishedSearch(...);  // 1408e4e70
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 namespace {
@@ -33,10 +33,10 @@ extern "C" void* BSPathingLocation_ctor_b6600(void* self, void* src);  // 1411b6
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long long* out);  // 1411b6fc0
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void);  // 1411c1290
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);  // 141203cd0
+extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];

@@ -7,18 +7,18 @@ namespace {
 struct VObj;
 }
 
-extern "C" void BNetAccountMenu_OnLoginError(unsigned a1);  // 14057bcb0
+extern "C" void BNetAccountMenu_OnLoginError(unsigned error);  // 14057bcb0
 extern "C" void BNetAccountMenu_ShowSpinner(long long a1);  // 14057ce90
 extern "C" unsigned char LoginMenu_StartLegalDocuments();  // 14057cf30
-extern "C" long long BNetAccountMenu_OnLegalDocuments(long long a1, long long a2, long long* a3);  // 14057d050
+extern "C" long long BNetAccountMenu_OnLegalDocuments(long long error, long long a2, long long* srcArr);  // 14057d050
 extern "C" void BNetAccountMenu_ShowLoginPage(bool a1);  // 14057d2a0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
-extern "C" __int64 BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments(char* a1, unsigned char a2, char* a3);  // 141253c40
+extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
+extern "C" __int64 BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments(char* self, unsigned char a2, char* a3);  // 141253c40
 
 extern "C" char vtbl_1418efa90[];
 extern "C" char DAT_141b58020[];

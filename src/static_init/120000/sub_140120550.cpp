@@ -36,7 +36,7 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void sub_14011e180(void* p, const char*);
-extern "C" void sub_140120550(Struct_140120550_self* self, const char* a2) {
-    sub_14011e180(self->unk08, a2);
+extern "C" void sub_140120550(Struct_140120550_self* self, const char* src /* src: GUESS (medium) */) {
+    sub_14011e180(self->unk08, src);
     *(char**)&self->unk08 += 0xf8;
 }

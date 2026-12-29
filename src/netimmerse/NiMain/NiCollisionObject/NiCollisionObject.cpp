@@ -58,7 +58,7 @@ extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
 extern "C" char DAT_141b4af80[];

@@ -52,7 +52,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void** DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" long long hkpConvexVerticesShape_getOriginalVertices(void* a1, char* a2);  // 140c3abd0
+extern "C" long long hkpConvexVerticesShape_getOriginalVertices(void* self, char* verticesOut);  // 140c3abd0
 
 struct Opaque_1410efd80_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* a1, Struct_1410efd80_a2* a2) {

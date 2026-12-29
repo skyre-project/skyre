@@ -9,8 +9,8 @@
 struct Opaque_140922b60_a2;
 struct IAllocatorFunctor;
 extern "C" unsigned char EffectItem_IsHostile(char* a);
-extern "C" char MagicItem_AddEffect_1e750(__int64* a1, void* a2);
-extern "C" unsigned char CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetHasKnownMatchedEffect(void* a1, unsigned int a2);
+extern "C" char MagicItem_AddEffect_1e750(__int64* array, void* item);
+extern "C" unsigned char CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetHasKnownMatchedEffect(void* self, unsigned int index);
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);

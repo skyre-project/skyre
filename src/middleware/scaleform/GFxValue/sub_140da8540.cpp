@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140da8540_unkF0) == 0x528, "Struct_140da8540_unkF0 l
 }
 extern "C" void* GASRectangleObject_ctor(void* a, void* b);  // 140da7eb0
 
-extern "C" GASObject* sub_140da8540(GASRectangleCtorFunction* a1, GASEnvironment* a2) {
-    GASEnvironment* p = a2;
+extern "C" GASObject* sub_140da8540(GASRectangleCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
+    GASEnvironment* p = environment;
     void* obj = ((Struct_140da8540_unkF0*)(*(int64_t*)&p->StringContext_pContext))->unk520;
     void* result = (*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
     if (result)
-        return (GASObject*)GASRectangleObject_ctor(result, a2);
+        return (GASObject*)GASRectangleObject_ctor(result, environment);
     return (GASObject*)result;
 }

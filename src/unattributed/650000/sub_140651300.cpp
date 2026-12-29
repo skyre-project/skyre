@@ -26,11 +26,11 @@ struct Opaque_140651300_hInstance;
 // Opaque_140651300_unusedArg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140651300_unusedArg2;
 
-extern "C" __int64 sub_1401fff20(char* a1);
+extern "C" __int64 sub_1401fff20(char* self);
 extern "C" bool Main_Init();  // 140652ab0
 extern "C" char MainInitializeAfterDataLoad(void);  // 140653b40
-extern "C" int PlacementMode_Exit(char a1);  // 140654030
-extern "C" void BSShaderAccumulator_ClearSunOcclusionTests(char* a1);  // 1415210e0
+extern "C" int PlacementMode_Exit(char popStack);  // 140654030
+extern "C" void BSShaderAccumulator_ClearSunOcclusionTests(char* self);  // 1415210e0
 extern "C" void Main_PerformGameReset(void*);  // 14065b6c0
 extern "C" void Main_Shutdown(void);  // 140654610
 

@@ -12,10 +12,10 @@ struct Struct_140544640_array {
 static_assert(sizeof(Struct_140544640_array) == 0x18, "Struct_140544640_array layout");
 }
 
-extern "C" long long sub_1405446e0(void* a1);
+extern "C" long long sub_1405446e0(void* recordHolder);
 extern "C" void sub_140544a10(void* p);
 extern "C" void ReleaseElementArray(void* p);  // 1405445c0
-extern "C" void* BSTSmallArray_Clear_44820(void* a1);  // 140544820
+extern "C" void* BSTSmallArray_Clear_44820(void* rec);  // 140544820
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30

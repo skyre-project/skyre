@@ -36,7 +36,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
-extern "C" void* sub_141421560(Struct_141421560_self* self, char a2) {
+extern "C" void* sub_141421560(Struct_141421560_self* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = bnet_RetryRequestTask_vftable;
     self->unk18 = bnet_RetryRequestTask_vftable_for_IJobCollection;
     self->unk178 = bnet_RetryRequestTask_vftable_for_Observable;
@@ -53,7 +53,7 @@ extern "C" void* sub_141421560(Struct_141421560_self* self, char a2) {
     CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
     self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x1d0);
     return self;
 }

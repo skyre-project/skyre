@@ -158,7 +158,7 @@ static_assert(sizeof(Struct_1408aff80_self) == 0x8, "Struct_1408aff80_self layou
 }
 // Opaque_1408aff80_thread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408aff80_thread;
-extern "C" int ConditionalChildSelector_SelectChild(void* a1, const CombatBehaviorTreeNode* a2, int a3);
+extern "C" int ConditionalChildSelector_SelectChild(void* self, const CombatBehaviorTreeNode* list, int startIndex);
 extern "C" CombatBehaviorThread_1408aff80* CombatBehavior_CreateChildThread(void* a, unsigned int b, char c);
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);
 extern "C" void CombatBehaviorThread_Ascend(void* a);

@@ -28,7 +28,7 @@ struct Struct_1415c4db0_child {
 static_assert(sizeof(Struct_1415c4db0_child) == 0x60, "Struct_1415c4db0_child layout");
 }
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
-extern "C" void sub_1415f5af0(char* a1);
+extern "C" void sub_1415f5af0(char* self);
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" char vtbl_141b58190[];
 extern "C" char vtbl_141b59b80[];

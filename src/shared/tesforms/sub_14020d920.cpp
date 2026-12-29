@@ -12,7 +12,7 @@ extern "C" const char* DAT_142079528;
 extern "C" unsigned char DAT_1420795b0;
 
 extern "C" LocalizedStringTable* BGSLocalizedStrings_GetOrCreateStringTable(void* map, void* name, const char* ext, unsigned char cache);  // 1402102a0
-extern "C" void StringFileInfo_ResolveID_11980(LocalizedStringTable* a1, unsigned int a2, void* a3, unsigned int a4);  // 140211980
+extern "C" void StringFileInfo_ResolveID_11980(LocalizedStringTable* table, unsigned int id, void* buf, unsigned int bufCap);  // 140211980
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90

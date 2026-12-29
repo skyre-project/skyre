@@ -143,8 +143,8 @@ extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(char* buf, unsigned long
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(char* buf, unsigned long long v, void* a3, void* a4);  // 140639cd0
 extern "C" long long BGSSaveGameBuffer_SaveFormID_39a80(char* buf, unsigned v, unsigned long long r8);  // 140639a80
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned long long r8);  // 140639b90
-extern "C" long long CachedValues_SaveGame(char* a1, char* buf);  // 140738910
-extern "C" long long ActorPackage_SaveGame(char* a1, char* buf);  // 1406e0680
+extern "C" long long CachedValues_SaveGame(char* self, char* buf);  // 140738910
+extern "C" long long ActorPackage_SaveGame(char* self, char* buf);  // 1406e0680
 extern "C" void AITimer_SaveGame(char* self, char* buf);  // 140736e90
 extern "C" void AITimeStamp_SaveGame(char* self, char* buf);  // 140736f90
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
@@ -159,7 +159,7 @@ extern "C" void PathingStreamSaveGame_dtor(char* obj);  // 1407ac2b0
 extern "C" void AIProcess_SaveCharController(char* self, char* buf);  // 1407287b0
 extern "C" void* ActorKnowledge_SaveGame(char* self, char* buf);  // 1407c40d0
 extern "C" char** GetEmptyUserEvent();  // 140545380
-extern "C" char Actor_ShouldSaveAnimationData(char* a1);  // 14067d8c0
+extern "C" char Actor_ShouldSaveAnimationData(char* self);  // 14067d8c0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

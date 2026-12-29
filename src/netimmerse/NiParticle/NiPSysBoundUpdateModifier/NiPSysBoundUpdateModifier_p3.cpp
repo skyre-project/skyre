@@ -12,7 +12,7 @@
 #include "types/Struct_NiPSysBoundUpdateModifier_skipBounds_el.h"
 struct BSStripPSysData;
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
-extern "C" long long NiBound_Merge(void* a1, void* a2);  // 140efeca0
+extern "C" long long NiBound_Merge(void* self, void* srcSphere);  // 140efeca0
 extern "C" unsigned short BSStripPSysData_GetPointCount(char* data, unsigned short idx);  // 140fbe0d0
 extern "C" void* sub_140fbe250(void* data, unsigned short idx, unsigned short sub);
 extern "C" float sub_140fbe220(BSStripPSysData* data, unsigned short idx, unsigned short sub);

@@ -73,7 +73,7 @@ struct BGSMoviePlayer : public MoviePlayer {
     SKD_METHOD char CheckContinuePlaying(char forceStop /* src: GUESS (medium) */); // sub_140644960
     SKD_METHOD BSEventNotifyControl ProcessEvent(void** head /* src: GUESS (medium) list head */); // sub_1406449d0
     SKD_METHOD BGSMoviePlayer* DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */);       // sub_140644b20
-    SKD_METHOD bool PlayMovie(__int64 movieName /* src: GUESS (low) */, unsigned char a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */, unsigned char a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */, unsigned char a7 /* src: GUESS (low) */, char skipMovieLoad /* src: GUESS (medium) */, char arg9 /* src: GUESS (low) */, char arg10 /* src: GUESS (low) */); // sub_1411b3b50
+    SKD_METHOD bool PlayMovie(__int64 movieName /* src: GUESS (low) */, unsigned char a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */, unsigned char a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */, unsigned char a7 /* src: GUESS (low) */, char skipMovieLoad /* src: GUESS (medium) */, char hookPre /* src: GUESS (low) */, char hookPost /* src: GUESS (low) */); // sub_1411b3b50
     static SKD_METHOD void Destroy();                   // sub_140644660
     static SKD_METHOD long long CreateInstance();       // sub_1406444f0
     SKD_METHOD long long ExecutePendingCallback(long long value /* src: GUESS (low) */); // sub_1411b4430

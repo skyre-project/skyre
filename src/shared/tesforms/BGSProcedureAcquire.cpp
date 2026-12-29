@@ -96,7 +96,7 @@ extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 struct Struct_14044bcd0;
 extern "C" void BGSProcessContext_SetNodeSucceeded(char* a);  // 1404965e0
 extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
-extern "C" bool BGSProcedureAcquireExecState_SetTargetIfValid(void* a1, BGSPackageDataObjectList* a2, void* a3, bool a4, bool a5, bool a6);  // 14045e340
+extern "C" bool BGSProcedureAcquireExecState_SetTargetIfValid(void* self, BGSPackageDataObjectList* targetList, void* actorSlot, bool a4, bool a5, bool a6);  // 14045e340
 namespace {
 struct RefGuard {
     char* p;
@@ -113,10 +113,10 @@ struct RefGuard {
 }
 extern "C" long long BGSProcedureAcquire_ProcessHigh(char* owner /* src: GUESS (medium) */, char** ctx /* src: GUESS (medium) */);  // 14045db50
 typedef unsigned long long u64;
-extern "C" void BGSProcedureAcquire_SubProcessActivate(char* a1, u64* a2);  // 14045dd80
-extern "C" void BGSProcedureAcquire_SubProcessSneakAndActivate(char* a1, u64* a2);  // 14045df30
+extern "C" void BGSProcedureAcquire_SubProcessActivate(char* self, u64* args);  // 14045dd80
+extern "C" void BGSProcedureAcquire_SubProcessSneakAndActivate(char* self, u64* a2);  // 14045df30
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, long long p3, long long p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, long long target, long long p4);  // 1406f5520
 namespace {
 struct RefGuard_14045db50 {
     char* p;

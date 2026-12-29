@@ -41,14 +41,14 @@ struct Frame {
 };
 }
 
-extern "C" unsigned int sub_14095cde0(Struct_14095cde0_a1* menu /* src: GUESS (medium) */, long long a2, int functionId /* src: GUESS (medium) */, Struct_14095cde0_a4* movieObject /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_14095cde0(Struct_14095cde0_a1* menu /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, int functionId /* src: GUESS (medium) */, Struct_14095cde0_a4* movieObject /* src: GUESS (medium) */) {
     Frame f;
     f.v11 = 0;
     f.v12 = 0;
     char* unk10 = menu->unk10;
     void* functionHandler = menu ? (void*)&menu->unk40 : (void*)0;
     (*(void (**)(void*, void*, void*, void*))(*(char**)unk10 + 0x78))(unk10, &f.v11, functionHandler, (void*)(__int64)functionId);
-    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, (void*)a2, &f.v11,
+    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, (void*)key, &f.v11,
                                        (movieObject->unk08 & 0x8F) == 8);
     return f.v12 >> 6;
 }

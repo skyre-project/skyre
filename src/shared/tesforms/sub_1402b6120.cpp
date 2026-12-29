@@ -27,7 +27,7 @@ extern "C" void hkpMoppCode_dtor_b6050(void* s);  // 1402b6050
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" long long NiPointerRelease_b5fc0(void* a1);  // 1402b5fc0
+extern "C" long long NiPointerRelease_b5fc0(void* smartPtr);  // 1402b5fc0
 
 namespace {
 struct TagGuard {

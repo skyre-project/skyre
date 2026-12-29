@@ -53,7 +53,7 @@ extern "C" void BaseFormComponent_dtor_daab0(void* a);  // 1401daab0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* TESActorBase_dtor_cb6e0(TESNPC* p);  // 1403cb6e0
-extern "C" void BSSimpleList_Clear_cd740(void* a1, void* a2, long long a3);  // 1403cd740
+extern "C" void BSSimpleList_Clear_cd740(void* list, void* callback, long long callbackArg);  // 1403cd740
 extern "C" void BSTEventSource_UnregisterSink(void* a, void* b);  // 1403cd9e0
 
 // sub_1403afeb0  name: TESActorBase::GetSex  // src: FO4_PDB (TESActorBase::GetSex, confidence: high; stands at the same place in 4 paired functions; 3 neighbours of the same source file paired; size 1.0; callees same 0, other 0)

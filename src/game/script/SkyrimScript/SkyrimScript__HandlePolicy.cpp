@@ -149,7 +149,7 @@ static_assert(sizeof(Struct_1409b9b00_entry2) == 0x18, "Struct_1409b9b00_entry2 
 namespace {
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" long long SkyrimScript_GetAlias(unsigned short a1, unsigned int a2);  // 1409bb520
+extern "C" long long SkyrimScript_GetAlias(unsigned short a1, unsigned int formID);  // 1409bb520
 extern "C" unsigned long long DAT_1431e0190;
 #include "skd_ints.h"
 #include "global_names.h"  // global names

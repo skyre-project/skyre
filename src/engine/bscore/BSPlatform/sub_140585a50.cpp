@@ -20,7 +20,7 @@ struct AllocFunctorLocal {
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* elem, const void* a2);  // 140584ba0
+extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* elem, const void* other);  // 140584ba0
 
 extern "C" unsigned sub_140585a50(clib::BSTArray<void>* array /* src: GUESS (medium) */, BSPlatform__BSUserContent* arg /* src: GUESS (low) */) {
     AllocFunctorLocal allocator;  // src: GUESS (medium)

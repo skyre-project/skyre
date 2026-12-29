@@ -73,14 +73,14 @@ extern "C" float DAT_1418c1514;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);
 extern "C" char* hkpRigidBodyCinfo_ctor(char* a1);
-extern "C" int hkpFirstPersonGun_sweepSphere(hkpWorld* a1, __m128* a2, float a3, __m128* a4, __m128* a5);
+extern "C" int hkpFirstPersonGun_sweepSphere(hkpWorld* world, __m128* start, float radius, __m128* end, __m128* out);
 extern "C" __m128* hkpFirstPersonGun_CalcAimVelocity(const __m128* a1, const __m128* a2, const __m128* a3, float a4, __m128* a5);
 extern "C" void hkQueue_hkpRigidBody_setCapacity(long long* a1, int a2);
-extern "C" long long hkpInertiaTensorComputer_setShapeVolumeMassProperties(long long a1, float a2, void* a3);
+extern "C" long long hkpInertiaTensorComputer_setShapeVolumeMassProperties(long long shape, float mass, void* bodyInfo);
 
 // sub_140ba7190  name: hkpBallGun::fireGun  // src: LE_MAP (?fireGun@hkpBallGun@@UAEXPAVhkpWorld@@ABVhkTransform@@@Z, matched by vtable slot 0x4 of hkpBallGun)
 // sub_140ba7190: spawns and queues a Havok sphere rigid body in hkpWorld
-void hkpBallGun::fireGun_140ba7190(hkpWorld* a2, void* a3__p) {
+void hkpBallGun::fireGun_140ba7190(hkpWorld* world /* src: GUESS (medium) */, void* a3__p) {
     SKD_FN(140ba7190);
     const __m128* a3 = (const __m128*)a3__p;
     __m128 dir = a3[0];
@@ -117,11 +117,11 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* a2, void* a3__p) {
     cinfo.vec20 = v10;
     cinfo.friction = kFloat_0p4;
 
-    if (hkpFirstPersonGun_sweepSphere(a2, &p1, rad, &p2, cinfo.transform)) {
+    if (hkpFirstPersonGun_sweepSphere(world, &p1, rad, &p2, cinfo.transform)) {
         __m128 s = _mm_set_ss(this->bulletVelocity);
         cinfo.linVel = _mm_mul_ps(_mm_shuffle_ps(s, s, 0), dir);
     } else {
-        hkpFirstPersonGun_CalcAimVelocity(&cinfo.vec20, cinfo.transform, (const __m128*)((const char*)a2 + 0x20), this->bulletVelocity, &cinfo.linVel);
+        hkpFirstPersonGun_CalcAimVelocity(&cinfo.vec20, cinfo.transform, (const __m128*)((const char*)world + 0x20), this->bulletVelocity, &cinfo.linVel);
     }
 
     rot = cinfo.transform[0];
@@ -149,7 +149,7 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* a2, void* a3__p) {
         }
     }
 
-    a2->addEntity((long long*)body, 1);
+    world->addEntity((long long*)body, 1);
 
     RingBuffer* rb = (RingBuffer*)this->addedBodies;
     int cap = rb->capacity;
@@ -178,7 +178,7 @@ void hkpBallGun::fireGun_140ba7190(hkpWorld* a2, void* a3__p) {
         }
         if (oldBody->unk10 != 0) {
             unsigned char outByte;
-            a2->RemoveEntity(&outByte, (char*)oldBody);
+            world->RemoveEntity(&outByte, (char*)oldBody);
         }
         hkReferencedObject_RemoveReference((RefObj*)oldBody);
     }

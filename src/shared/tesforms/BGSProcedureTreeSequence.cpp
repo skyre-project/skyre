@@ -67,13 +67,13 @@ static_assert(sizeof(Struct_14048b360_state) == 0x18, "Struct_14048b360_state la
 extern "C" void BGSProcedureTreeBranch_dtor(void*);  // 14048a880
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 typedef uint64_t u64;
-extern "C" void BGSProcedureTreeOneChildExecState_SetChildState(char* a1, u64 a2, u64** a3);  // 14048b140
-extern "C" long long ApplyFlagOverrides(long long** a1, char* a2);  // 14048cfd0
+extern "C" void BGSProcedureTreeOneChildExecState_SetChildState(char* self, u64 apChildState, u64** arContext);  // 14048b140
+extern "C" long long ApplyFlagOverrides(long long** a1, char* treeProc);  // 14048cfd0
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" char* ConditionCheckParams_ctor(char* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(char* self, char* form);  // 1404a6710
-extern "C" bool TESCondition_IsTrue_a6e70(void* a1, void* a2);  // 1404a6e70
+extern "C" bool TESCondition_IsTrue_a6e70(void* self, void* context);  // 1404a6e70
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
 extern "C" char* AIProcess_GetActorPackage(void* a);  // 1407220d0
 namespace {

@@ -16,8 +16,8 @@ extern "C" long long hkKdTree_CastRay(void*, void*, void*, void*, void*, void*, 
 
 struct Opaque_1411654a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1411654a0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_1411654a0(__m128* gskInput /* src: GUESS (medium) */, Opaque_1411654a0_a2* a2, Opaque_1411654a0_a3* a3, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, long long a7) {
+extern "C" long long sub_1411654a0(__m128* gskInput /* src: GUESS (medium) */, Opaque_1411654a0_a2* origin /* src: GUESS (medium) */, Opaque_1411654a0_a3* direction /* src: GUESS (medium) */, float value0 /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, float tolerance /* src: GUESS (medium) */, long long collector /* src: GUESS (medium) */) {
     __m128 pathStart = gskInput[3];
     __m128 pathDirection = _mm_sub_ps(gskInput[4], gskInput[3]);
-    return hkKdTree_CastRay(*(void**)gskInput, *(void**)gskInput, ((Struct_1411654a0_a1*)gskInput)->unk20, &pathDirection, &pathStart, a2, a3, value0, value1, tolerance, a7);
+    return hkKdTree_CastRay(*(void**)gskInput, *(void**)gskInput, ((Struct_1411654a0_a1*)gskInput)->unk20, &pathDirection, &pathStart, origin, direction, value0, value1, tolerance, collector);
 }

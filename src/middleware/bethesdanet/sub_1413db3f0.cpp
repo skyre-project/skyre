@@ -16,15 +16,15 @@ static_assert(sizeof(Struct_1413db3f0_p) == 0x1C8, "Struct_1413db3f0_p layout");
 extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
 extern "C" void sha256_init(void*);  // 1414443d0
 
-extern "C" void* sub_1413db3f0(void* a1) {
-    Struct_1413db3f0_p* p = (Struct_1413db3f0_p*)a1;
+extern "C" void* sub_1413db3f0(void* dest /* src: GUESS (medium) */) {
+    Struct_1413db3f0_p* p = (Struct_1413db3f0_p*)dest;
     p->unk1A0 = 0;
     p->unk1A8 = 0;
     p->unk1B0 = 0;
     p->unk1B8 = 0;
     p->unk1C0 = 0;
     p->unk1A8 = *(volatile long long*)&p->unk1A0;
-    crt_memset(a1, 0, 0x1a0);
-    sha256_init(a1);
-    return a1;
+    crt_memset(dest, 0, 0x1a0);
+    sha256_init(dest);
+    return dest;
 }

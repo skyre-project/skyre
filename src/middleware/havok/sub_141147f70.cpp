@@ -22,7 +22,7 @@ struct ArrData {
 }  // namespace
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" float hkgpMesh_squaredDistanceToPoint(void* a1, void* a2, __m128* a3, bool* a4);  // 141143300
+extern "C" float hkgpMesh_squaredDistanceToPoint(void* a1, void* point, __m128* a3, bool* out);  // 141143300
 
 extern "C" __m128 xmmword_1419BA670;
 extern "C" float DAT_141b5be14;

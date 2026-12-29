@@ -64,7 +64,7 @@ struct Value {
 };
 
 }
-extern "C" bool BSScatterTable_Insert_688d0(void* a1, const void* a2, const void* a3);
+extern "C" bool BSScatterTable_Insert_688d0(void* table, const void* keyPtr, const void* value);
 
 namespace {
 // the class destructor, run from a local object so that its call is covered by the unwind state

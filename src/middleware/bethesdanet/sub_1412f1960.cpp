@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1412f1960_v13) == 0x1A78, "Struct_1412f1960_v13 layo
 
 extern "C" unsigned char bnet_Library_IsRunning(void* self);  // 1412fce70
 extern "C" void sub_1412f1770(void* self, unsigned long long tag, void* obj);
-extern "C" void* bnet_TitleStorageRequest_ctor(void* a1, long long, const wchar_t* a3);  // 14137f8a0
+extern "C" void* bnet_TitleStorageRequest_ctor(void* self, long long, const wchar_t* callback);  // 14137f8a0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_DeleteObject_f1640(void** p);  // 1412f1640
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0

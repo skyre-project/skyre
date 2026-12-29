@@ -7,7 +7,7 @@
 
 extern "C" char* (*DAT_143356368)(size_t);
 extern "C" char* bnet_Messages_Message_Message_Move(void* a1, void* a2);  // 14137c780
-extern "C" long long std_vector_Change_array_7e690(char* a1, char* a2, long long a3, long long a4);  // 14137e690
+extern "C" long long std_vector_Change_array_7e690(char* self, char* items, long long size, long long capacity);  // 14137e690
 
 namespace {
 struct Elem18C0 {

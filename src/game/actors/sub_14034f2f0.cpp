@@ -21,9 +21,9 @@ extern "C" __declspec(dllimport) unsigned long strtoul(const char*, char**, int)
 extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d780
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void* SettingCollectionList_Setting_GetPtr(void* a1, const char* a2);  // 14036d8e0
+extern "C" void* SettingCollectionList_Setting_GetPtr(void* self, const char* apID);  // 14036d8e0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" void* Setting_assign(char* a1, const char* a2);  // 140fc2390
+extern "C" void* Setting_assign(char* self, const char* value);  // 140fc2390
 extern "C" int Setting_DataType(const void* name);  // 140fc25d0
 
 namespace {

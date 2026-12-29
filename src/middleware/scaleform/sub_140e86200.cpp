@@ -18,11 +18,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 typedef void* (*PFnRealloc)(void*, void*, unsigned long long);
 typedef void* (*PFnAlloc)(void*, void*, unsigned int, int*);
 
-extern "C" void* sub_140e86200(Struct_140e86200_self* a1, unsigned long long a2) {
+extern "C" void* sub_140e86200(Struct_140e86200_self* a1, unsigned long long idx /* src: GUESS (low) */) {
     Struct_140e86200_self* self = a1;
     unsigned long long cap = self->unk10;
     void* result;
-    if (a2 >= cap) {
+    if (idx >= cap) {
         void* arr = self->unk18;
         if (arr) {
             void* mgr = GMemory_pGlobalHeap;
@@ -38,7 +38,7 @@ extern "C" void* sub_140e86200(Struct_140e86200_self* a1, unsigned long long a2)
     int v9 = 0x86;
     GMemoryHeap* mgr2 = GMemory_pGlobalHeap;
     result = (*(PFnAlloc*)(*(char**)mgr2 + 0x70))(mgr2, a1, 0x1000, &v9);
-    ((void**)self->unk18)[a2] = result;
+    ((void**)self->unk18)[idx] = result;
     self->unk08 += 1;
     return result;
 }

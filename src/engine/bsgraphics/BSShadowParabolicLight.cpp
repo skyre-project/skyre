@@ -445,7 +445,7 @@ extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void* BSMultiBoundShape_ctor(char* self);  // 140fe4fb0
 extern "C" long long* NiCullingProcess_ctor_04740(long long* s, long long owner);  // 140f04740
 extern "C" void NiCullingProcess_SetFrustum(char* self, void* src);  // 140f04850
-extern "C" char BSMultiBoundSphere_WithinFrustum(float* a1, char* a2);  // 140fe5770
+extern "C" char BSMultiBoundSphere_WithinFrustum(float* self, char* aPlanes);  // 140fe5770
 extern "C" void NiCullingProcess_dtor_04720(void** a);  // 140f04720
 extern "C" void* vtbl_1418003e0[];
 extern "C" void* vtbl_1417fffb8[];

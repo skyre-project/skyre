@@ -35,8 +35,8 @@ struct Rec {
 };
 }
 
-extern "C" long long GCompoundShape_BeginPath_629a0(long long a1, int a2, int a3, int a4, float a5, float a6);  // 140e629a0
-extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long a2);  // 140e2bf20
+extern "C" long long GCompoundShape_BeginPath_629a0(long long shape, int lStyle, int rStyle, int lineStyle, float startX, float startY);  // 140e629a0
+extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);  // 140e2bf20
 extern "C" void GFxSwfPathData_PathsIterator_ReadNext(void*);  // 140e2a5f0
 extern "C" void GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(void*, void*, int);  // 140e27e20
 extern "C" void GCompoundShape_AddCurve(void*, float, float, float, float);  // 140e62780

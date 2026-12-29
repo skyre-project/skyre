@@ -33,10 +33,10 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(char* a1, int a2, void** a3);  // 1409b5d90
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreateSceneFragments(char* self, int id, void** out);  // 1409b5d90
 extern "C" char BSScatterTable_Insert_b6330(char* map, const unsigned int* key, void* val, void* out);  // 1409b6330
-extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(char* a1);  // 1409b8f50
-extern "C" void ReleaseRefCountedObject_b90e0(char* a1);  // 1409b90e0
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(char* record);  // 1409b8f50
+extern "C" void ReleaseRefCountedObject_b90e0(char* self);  // 1409b90e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040

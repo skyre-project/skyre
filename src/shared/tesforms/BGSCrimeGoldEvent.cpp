@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" int DAT_14219e55c;
 struct IAllocatorFunctor;
 namespace {

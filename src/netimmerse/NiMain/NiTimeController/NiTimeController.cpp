@@ -28,7 +28,7 @@ extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 typedef int (*CountFn)(void*, void*, int, int*, int);
 typedef __int64 (*TailFn)(void*, void*);
@@ -41,7 +41,7 @@ struct Flags {
 }
 extern "C" char vtbl_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" void NiObjectNET_PrependController(NiObjectNET* self, NiTimeController* p2);  // 140eeb2d0
+extern "C" void NiObjectNET_PrependController(NiObjectNET* self, NiTimeController* newController);  // 140eeb2d0
 extern "C" void NiTimeController_StartAnimations(NiNode* self);  // 140ef84e0
 extern "C" float crt_fmodf(float, float);  // 1415a988e
 extern "C" __declspec(thread) int boot_tls9cc;

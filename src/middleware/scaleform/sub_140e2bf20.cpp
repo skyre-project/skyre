@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140e2bf20_self) == 0x20, "Struct_140e2bf20_self layo
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" unsigned long long sub_140e2bf20(Struct_140e2bf20_self* a1, unsigned long long a2) {
+extern "C" unsigned long long sub_140e2bf20(Struct_140e2bf20_self* a1, unsigned long long idx /* src: GUESS (medium) */) {
     Struct_140e2bf20_self* self = a1;
     unsigned long long cap = self->unk10;
-    if (a2 >= cap) {
+    if (idx >= cap) {
         void* ptr = self->unk18;
         void* nv;
         if (ptr) {
@@ -32,7 +32,7 @@ extern "C" unsigned long long sub_140e2bf20(Struct_140e2bf20_self* a1, unsigned 
     }
     int flag = 0x8a;
     void* r = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x800, &flag);
-    ((void**)self->unk18)[a2] = r;
+    ((void**)self->unk18)[idx] = r;
     ++self->unk08;
     return (unsigned long long)r;
 }

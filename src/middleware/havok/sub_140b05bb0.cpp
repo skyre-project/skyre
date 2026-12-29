@@ -55,7 +55,7 @@ struct Struct_140b05bb0_v13 {
 static_assert(sizeof(Struct_140b05bb0_v13) == 0x60, "Struct_140b05bb0_v13 layout");
 }
 extern "C" void sub_140ac8fc0(char* a, char* b);  // retail passes rdx = v6 (2026-11-12)
-extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, hkpEntity* obj, int p3, int p4);  // 140b56fd0
+extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, hkpEntity* obj, int p3, int flag);  // 140b56fd0
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" void hkpWorld_lock(char* a);  // 140b58b50
 extern "C" void hkbSharedEventQueue_Enqueue(char* self, void* k, char* p, char* q);  // 140acaf90

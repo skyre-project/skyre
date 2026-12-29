@@ -16,7 +16,7 @@ struct ScrapArr;
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
-extern "C" void sub_14148d3d0(void* a, unsigned int v4, unsigned int n);
+extern "C" void sub_14148d3d0(void* a, unsigned int idx, unsigned int n);
 
 extern "C" long long sub_14148c050(Struct_14148c050_srcVec* srcVec /* src: GUESS (medium) */, Struct_14148d3d0* dstVec /* src: GUESS (medium) */) {
     unsigned int srcCount;  // src: GUESS (high)

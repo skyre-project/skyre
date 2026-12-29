@@ -27,7 +27,7 @@ struct Struct_140ad8670_v3 {
 };
 static_assert(sizeof(Struct_140ad8670_v3) == 0x38, "Struct_140ad8670_v3 layout");
 }
-extern "C" void* hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(char* p, int idx, void* a2, void* outp, void* a3);  // 140ad8530
+extern "C" void* hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(char* p, int idx, void* skeleton, void* outp, void* poseWorldOut);  // 140ad8530
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -39,20 +39,21 @@ struct OutRec {
 }
 
 struct Opaque_140ad8670_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ad8670(Struct_140ad84b0** a1, hkaSkeleton* skeleton, Opaque_140ad8670_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140ad8670(Struct_140ad84b0** a1, hkaSkeleton* skeleton, Opaque_140ad8670_a3* poseWorldOut /* src: GUESS (medium) */) {
     Struct_140ad84b0* track = *a1;
     int unk32;
     if (track->unk04 <= 2)
         unk32 = 0;
     else
         unk32 = (short)track->unk32;
-    char* v6 = (char*)track + (short)track->unk34;
+    char* poseLocal = (char*)track + (short)track->unk34;
     volatile int boneCount = unk32 + 1;
     OutRec o;
     o.lo = (unk32 + 0x20) >> 5;
-    o.p = (char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, v6, unk32);
+    o.p = (char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, poseLocal, unk32);
     o.ctl = o.lo | 0x80000000;
-    void* result = hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(v6, unk32, skeleton, &o, a3);
+    void* result = hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(poseLocal, unk32, skeleton, &o, poseWorldOut);
     o.lo = 0;
     if (o.ctl >= 0)
         return ((void* (*)(hkMemoryAllocator*, char*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, o.p, (unsigned)(o.ctl & 0x3fffffff) << 2);

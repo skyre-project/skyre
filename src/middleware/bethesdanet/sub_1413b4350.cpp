@@ -39,7 +39,7 @@ struct SPtr {
     volatile long* c;
 };
 
-extern "C" char* bnet_HttpResponseInfo_ctor(char* a1, char* a2);  // 141378cc0
+extern "C" char* bnet_HttpResponseInfo_ctor(char* self, char* other);  // 141378cc0
 extern "C" void** bnet_unknown_GetShared(char* self, void* out);  // 141305a60
 extern "C" void** bnet_SharedOperation_GetUser(char* self, void* out);  // 141305700
 extern "C" char bnet_User_ClearSession_IfSame(char* self, void** a2);  // 141306ae0

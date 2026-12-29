@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1412d93c0_v7) == 0xC, "Struct_1412d93c0_v7 layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_PublishContentRequest_ctor(void* self, void* pair, void* x, void* y);  // 141365940
 
-extern "C" void* sub_1412d93c0(void** a1, void** a2, void* a3) {
+extern "C" void* sub_1412d93c0(void** a1, void** a2, void* callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_1412d93c0_v7* controlBlock = (Struct_1412d93c0_v7*)a1[1];
     union {
@@ -35,5 +35,5 @@ extern "C" void* sub_1412d93c0(void** a1, void** a2, void* a3) {
     void* collectionId = *a2;
     v12.s.b = controlBlock;
     v12.s.a = sessionObject;
-    return bnet_Mods_PublishContentRequest_ctor(memory, &v12, collectionId, a3);
+    return bnet_Mods_PublishContentRequest_ctor(memory, &v12, collectionId, callback);
 }

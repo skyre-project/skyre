@@ -10,14 +10,14 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" char* bnet_Mods_ContentBase_ctor(char* a1);  // 14134f4e0
+extern "C" char* bnet_Mods_ContentBase_ctor(char* self);  // 14134f4e0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" long long std_vector_Reallocate_03c00(long long* a1, long long a2);  // 141403c00
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" long long std_vector_Reallocate_03c00(long long* self, long long capacity);  // 141403c00
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
-extern "C" void bnet_Vector5768_EmplaceReallocate(void* a1, void* a2);  // 1413f6620
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_Vector5768_EmplaceReallocate(void* self, void* where);  // 1413f6620
 extern "C" __declspec(noreturn) void std_vector_Xlen_04340();
 
 extern "C" unsigned int DAT_1420d5040;

@@ -201,9 +201,9 @@ struct Struct_140195680_unkB0 {
 static_assert(sizeof(Struct_140195680_unkB0) == 0x61, "Struct_140195680_unkB0 layout");
 }
 extern "C" __int64 BSModelDB_OutputCache(__int64 a1, int a2);  // 140fc9820
-extern "C" void BSThread_Close(void* a1);  // 140ce4190
-extern "C" void BSTHashMap_Clear_9acd0(char* a1);  // 14019acd0
-extern "C" void BSTHashMap_VisitAndClear(char* self, void* fn, bool freeArr, unsigned long long a4);  // 140199a40
+extern "C" void BSThread_Close(void* self);  // 140ce4190
+extern "C" void BSTHashMap_Clear_9acd0(char* table);  // 14019acd0
+extern "C" void BSTHashMap_VisitAndClear(char* self, void* fn, bool freeArr, unsigned long long ignoredKey);  // 140199a40
 extern "C" void EmptyFunction_9cf60(void*, void*);  // 14019cf60
 extern "C" int DAT_14369a278;
 namespace {
@@ -328,7 +328,7 @@ typedef unsigned long long u64;
 // Locks this+0x98, forwards (this+0x10, &a2) to sub_1401998c0, then unlocks this+0x98 if non-null.
 // Opaque_1401966e0_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401966e0_arg;
-extern "C" unsigned long long sub_1401998c0(void* param_1, void* param_2);
+extern "C" unsigned long long sub_1401998c0(void* queue, void* activeWorldCell);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
 extern "C" long long BSPrecisionTimer_GetTimer(void);  // 140ce43d0
@@ -620,8 +620,8 @@ extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void EHVectorConstructorIterator(void*, unsigned long long, unsigned long long, void*, void*);  // 1415a7fc4
 extern "C" char* sub_14019a080(char* a);
 extern "C" unsigned long long* NiPointer_ctor_7b050(unsigned long long* self);  // 14017b050
-extern "C" __int64 ReleaseRefObject_9ae90(volatile signed __int32** a1);  // 14019ae90
-extern "C" __int64 ReleaseRefCountedPtr_473f0(volatile long** a1);  // 1401473f0
+extern "C" __int64 ReleaseRefObject_9ae90(volatile signed __int32** objSlot);  // 14019ae90
+extern "C" __int64 ReleaseRefCountedPtr_473f0(volatile long** pointer);  // 1401473f0
 extern "C" char BSScatterTable_Insert_99bc0(long long, void*, void*, void*);  // 140199bc0
 extern "C" char vtbl_1417ef048[], vtbl_1417ef0e8[], vtbl_1417ef108[], vtbl_1417ef1a8[];
 namespace {
@@ -765,6 +765,7 @@ long long ModelLoader::Construct_1401952c0() {
 }
 
 // sub_140195680  name: ModelLoader::~ModelLoader  // src: FO4_PDB (order: between 1401952c0 and 140196070; position, no other candidate close, 2 direct neighbours paired; FO4 size 163, here 250)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140195680: shutdown routine that sets TLS tag 0x59, releases a semaphore and tears down two sub-objects.
 void ModelLoader::Destruct_140195680() {
     SKD_FN(140195680);
@@ -783,9 +784,9 @@ void ModelLoader::Destruct_140195680() {
             ((PolymorphicObject*)subObjB)->DeletingDtor(1);
     }
     BSTHashMap_Clear_9acd0((char*)&self->unk70[0]);
-    u64 a4;  // src: GUESS (low)
-    BSTHashMap_VisitAndClear((char*)&self->unk40[0], (void*)EmptyFunction_9cf60, true, a4);
-    BSTHashMap_VisitAndClear((char*)&self->unk10[0], (void*)EmptyFunction_9cf60, true, a4);
+    u64 ignoredKey;  // src: GUESS (low)
+    BSTHashMap_VisitAndClear((char*)&self->unk40[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->unk10[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
     (*(void**)&ModelLoader_pInstance) = 0;
 }
 

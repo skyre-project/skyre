@@ -28,9 +28,9 @@ struct Struct_140dcc5b0_t {
 static_assert(sizeof(Struct_140dcc5b0_t) == 0x10, "Struct_140dcc5b0_t layout");
 }
 
-extern "C" void* GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void** a1, long long a2, unsigned long long a3);  // 140dcea60
+extern "C" void* GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void** self, long long heapOwner, unsigned long long count);  // 140dcea60
 
-extern "C" void sub_140dcc5b0(void** a1, long long a2, uint64_t** a3, uint64_t a4) {
+extern "C" void sub_140dcc5b0(void** a1, long long heapOwner /* src: GUESS (medium) */, uint64_t** a3, uint64_t a4) {
     Struct_140dcc5b0_t* t = (Struct_140dcc5b0_t*)*a1;
     uint64_t new_cap;
     if (t) {
@@ -41,7 +41,7 @@ extern "C" void sub_140dcc5b0(void** a1, long long a2, uint64_t** a3, uint64_t a
     } else {
         new_cap = 8;
     }
-    GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, a2, new_cap);
+    GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, heapOwner, new_cap);
 
 insert:
     Struct_140dcc5b0_t* table = (Struct_140dcc5b0_t*)*a1;

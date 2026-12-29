@@ -9,7 +9,7 @@ struct Struct_14146f920_self {
 };
 static_assert(sizeof(Struct_14146f920_self) == 0x398, "Struct_14146f920_self layout");
 }
-extern "C" long long bnet_AsyncOperationProxy_IsPending(char* a1);  // 1412ed8d0
+extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 extern "C" void bnet_AsyncOperationProxy_Cancel(void* p);  // 1412ed610
 
 extern "C" void sub_14146f920(Struct_14146f920_self* self) {

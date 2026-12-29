@@ -19,7 +19,7 @@ struct JsonVal {
 };
 }  // namespace
 
-extern "C" bool sub_1413ee540(char** p1, void* p2, void* p3, bool p4, bool p5) {
+extern "C" bool sub_1413ee540(char** p1, void* p2, void* p3, bool optional /* src: GUESS (medium) */, bool nullable /* src: GUESS (medium) */) {
     JsonVal val = {0, 0};
     int iVar2 = bnet_JsonNode_ReadStringView(p1[1], p2, &val.a);
     if (iVar2 == 0) {
@@ -30,13 +30,13 @@ extern "C" bool sub_1413ee540(char** p1, void* p2, void* p3, bool p4, bool p5) {
     char* uVar3;
     const char* fmt;
     if (iVar2 == 0x22) {
-        if (p5)
+        if (nullable)
             return false;
         uVar5 = p1[0];
         fmt = "%s: \"%s\" was null in JSON";
         uVar3 = p1[3];
     } else {
-        if (p4)
+        if (optional)
             return false;
         uVar5 = p1[0];
         uVar3 = p1[3];

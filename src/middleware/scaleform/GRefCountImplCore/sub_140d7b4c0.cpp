@@ -155,9 +155,9 @@ __forceinline void GFree(void* p) {
 }
 
 extern "C" const char* GFxGetShortFilename(void* p);  // 140e15b70
-extern "C" long long* Scaleform_String_ctor(long long* a1, const char* Src, const char* a3, const char* a4);  // 140cfc790
+extern "C" long long* Scaleform_String_ctor(long long* self, const char* Src, const char* pdata2, const char* pdata3);  // 140cfc790
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
-extern "C" GFxResourceBinding* GFxResourceBinding_ctor(void* a1, void* a2);  // 140e152b0
+extern "C" GFxResourceBinding* GFxResourceBinding_ctor(void* a1, void* pheap);  // 140e152b0
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 extern "C" GVClass_141a3dc40* GMutex_ctor(long long* self, unsigned char a, unsigned char b);  // 140e13690
 extern "C" long long* GWaitCondition_ctor(long long* out);  // 140e13960

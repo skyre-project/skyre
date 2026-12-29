@@ -24,7 +24,7 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void NiAVObject_AccumulateOffsetScale(NiAVObject* p1, void* a2, void* a3);  // 14153ae40: NiAVObject::AccumulateOffsetScale
+extern "C" void NiAVObject_AccumulateOffsetScale(NiAVObject* self, void* offset, void* scale);  // 14153ae40: NiAVObject::AccumulateOffsetScale
 extern "C" long long BSShaderManager_SetRenderMode(void* p);  // 1414ec290: BSShaderManager::SetRenderMode
 
 namespace {

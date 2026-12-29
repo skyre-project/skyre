@@ -19,7 +19,7 @@ extern "C" char DAT_141a5c690[];
 struct NiRefObject;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void BSAnimNote_CopyMembers(void* self, void* obj, long long a2);  // 140f8a7b0
+extern "C" void BSAnimNote_CopyMembers(void* self, void* obj, long long arCloneData);  // 140f8a7b0
 extern "C" __declspec(dllimport) int strncmp(const char* a, const char* b, size_t n);
 extern "C" __declspec(dllimport) int strncpy_s(char* d, size_t n, const char* s, size_t c);
 extern "C" unsigned char BSAnimNote_ParseTextKey(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */);  // 140f8a810

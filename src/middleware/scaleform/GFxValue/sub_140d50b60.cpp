@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140d50b60_a1) == 0x28, "Struct_140d50b60_a1 layout")
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void GArrayDataBase_Reserve_50380(void** a1, char* a2, unsigned long long a3);  // 140d50380
+extern "C" void GArrayDataBase_Reserve_50380(void** self, char* pheapAddr, unsigned long long newCapacity);  // 140d50380
 
 extern "C" void sub_140d50b60(Struct_140d50b60_a1* self) {
     if ((self->unk00 & 1) != 0) {

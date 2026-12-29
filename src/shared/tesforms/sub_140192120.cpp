@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct TESForm;
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];

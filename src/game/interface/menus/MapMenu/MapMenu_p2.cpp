@@ -106,7 +106,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, i
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 struct IUIMessageData;
 struct UIMessageQueue;
-extern "C" long long MapMenu_RegisterHandlers(char* a1, char a2, int a3);  // 14099bbf0
+extern "C" long long MapMenu_RegisterHandlers(char* self, char enable, int mask);  // 14099bbf0
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" UIMessageQueue* DAT_1421a05c0;
@@ -132,7 +132,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);  // 140f1f810
 extern "C" void NiPick_dtor(char* self);  // 140f1f8d0
-extern "C" unsigned long long NiPick_PickObjects(int* param_1, void* param_2, void* param_3, char param_4);  // 140f1f920
+extern "C" unsigned long long NiPick_PickObjects(int* self, void* param_2, void* param_3, char resetCount);  // 140f1f920
 namespace {
 struct Scrap {
     int d[4];
@@ -224,11 +224,11 @@ extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
 extern "C" unsigned char TESWorldSpace_IsPointInBorderRegion(char* self, float* pt);  // 140312f10
 extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);  // 1406abb10
-extern "C" bool PlayerCharacter_CanFastTravel(char* a1, bool a2);  // 140744320
+extern "C" bool PlayerCharacter_CanFastTravel(char* self, bool quiet);  // 140744320
 extern "C" unsigned int GetSetting_bFlyingMountFastTravelCruiseEnabled_GENERAL(void* self);  // 14075e140
-extern "C" void MenuControls_UnregisterHandler(char* a1, char* a2);  // 14095f580
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" void MenuControls_UnregisterHandler(char* self, char* eventHandler);  // 14095f580
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" char* sub_14099a4d0(char* a);
 extern "C" FastTravelConfirmCallback* FastTravelConfirmCallback_delete(void* self, char flags);  // 14099f8c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

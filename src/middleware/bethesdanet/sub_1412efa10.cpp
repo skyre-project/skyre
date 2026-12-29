@@ -17,7 +17,7 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void** bnet_DownloadToFileRequest_ctor_78090(void** a1, void* a2, void* a3, void* a4);  // 141378090
+extern "C" void** bnet_DownloadToFileRequest_ctor_78090(void** self, void* download, void* a3, void* callback);  // 141378090
 
 namespace {
 struct ScopedHolder {
@@ -31,10 +31,10 @@ struct ScopedHolder {
 };
 }
 
-extern "C" void* sub_1412efa10(void* a1, void* a2, void* a3, void* a4) {
+extern "C" void* sub_1412efa10(void* a1, void* download /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (medium) */) {
     void** mem = (void**)g_bnet_ModDetails_dtor_pItem(0x23040);
     ScopedHolder h;
-    h.ptr = bnet_DownloadToFileRequest_ctor_78090(mem, a2, a3, a4);
+    h.ptr = bnet_DownloadToFileRequest_ctor_78090(mem, download, a3, callback);
     h.deleter = bnet_DeleteObject_ede90;
     Struct_1412efa10_ctx* ctx = (Struct_1412efa10_ctx*)bnet_GetGlobalContext();
     bnet_Network_StartRequest(ctx->unk1A70, a1, &h);

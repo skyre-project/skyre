@@ -31,12 +31,12 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" void GFxMovieView_CreateString(void* a, Tmp* b, const char* c);  // 14116f100
 extern "C" void ContentMenu_ShowEULA(Struct_14056ffd0* self, unsigned edx);  // 140572190
 
-extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) */, unsigned char* a2) {
+extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) */, unsigned char* src /* src: GUESS (medium) */) {
     try {
         BSStr s;
         s.data = nullptr;
         s.len = 0;
-        BSString_Set_0d710(&s, (const char*)a2, 0);
+        BSString_Set_0d710(&s, (const char*)src, 0);
         const char* unk148 = str_Empty_19;
         char* data = s.data;
         char* v5;

@@ -2,7 +2,7 @@
 // sub_140c56874: adjustor thunk (-0x20) to sub_140c56880
 #include "types/hkpMeshShape.h"
 #include "skd_derived.h"
-extern "C" long long hkpMeshShape_dtor_56880(hkpMeshShape* a1, char a2);  // 140c56880
+extern "C" long long hkpMeshShape_dtor_56880(hkpMeshShape* self, char flags);  // 140c56880
 
 extern "C" long long sub_140c56874(hkpShapeContainer* self, char flags) {
     return hkpMeshShape_dtor_56880(SKD_DERIVED(hkpMeshShape, self), flags);

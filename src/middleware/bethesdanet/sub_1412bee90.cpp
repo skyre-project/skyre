@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1412bee90_payload) == 0x60, "Struct_1412bee90_payloa
 }
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
-extern "C" char* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(char* a1, char* a2, int* a3, long long* a4, char** a5);  // 1412c1750
+extern "C" char* std_Ref_count_obj_BSPlatform_BNet_ContentQuery_ctor(char* self, char* a2, int* a3, long long* a4, char** a5);  // 1412c1750
 extern "C" void BSPlatform_BNet_ContentQuery_AddRequest(void* a1, void* a2);  // 1412c1180
 
 extern "C" void* vtbl_141adec18;

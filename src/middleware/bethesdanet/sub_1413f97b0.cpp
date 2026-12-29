@@ -26,7 +26,7 @@ struct Struct_1413f97b0_s {
 };
 static_assert(sizeof(Struct_1413f97b0_s) == 0x28, "Struct_1413f97b0_s layout");
 }
-extern "C" void FixedString_Append_fc280(void* a1, const char* a2, unsigned long long a3);  // 1413fc280
+extern "C" void FixedString_Append_fc280(void* self, const char* text, unsigned long long length);  // 1413fc280
 
 namespace {
 struct MoveFin {
@@ -40,9 +40,9 @@ struct MoveFin {
 };
 }
 
-extern "C" void* sub_1413f97b0(void* self, void* a2) {
+extern "C" void* sub_1413f97b0(void* self, void* other /* src: GUESS (medium) */) {
     Struct_1413f97b0_d* d = (Struct_1413f97b0_d*)self;
-    Struct_1413f97b0_s* s = (Struct_1413f97b0_s*)a2;
+    Struct_1413f97b0_s* s = (Struct_1413f97b0_s*)other;
     d->unk00 = 0;
     d->unk08 = 0;
     d->unk10 = 0;
@@ -51,7 +51,7 @@ extern "C" void* sub_1413f97b0(void* self, void* a2) {
     d->unk08 = d->unk00;
     MoveFin g(((char*)s));
     if (s->unk10 != s->unk00) {
-        if (self != a2) {
+        if (self != other) {
             d->unk00 = s->unk00;
             d->unk08 = s->unk08;
             d->unk10 = s->unk10;

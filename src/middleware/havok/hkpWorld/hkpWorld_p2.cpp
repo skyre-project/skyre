@@ -225,7 +225,7 @@ void* hkpWorld::addConstraint(void* item__p) {
 
 // sub_140b5a960  name: hkpWorld::getPenetrations  // src: LE_MAP (?getPenetrations@hkpWorld@@QBEXPBVhkpCollidable@@ABUhkpCollisionInput@@AAVhkpCdBodyPairCollector@@@Z, matched by unique string "LthkpWorld::getPenetrations")
 // sub_140b5a960: hkpWorld::getPenetrations
-void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4) {
+void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPairCollector* collector /* src: GUESS (low) */) {
     SKD_FN(140b5a960);
     Struct_140b5a960_a2* a2 = (Struct_140b5a960_a2*)a2__p;
     Struct_140b5a960_tls* tls = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
@@ -284,8 +284,8 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* a3, hkpCdBodyPair
                         char* disp = (char*)a3->dispatcher;
                         uint8_t agentIdx = ((uint8_t(*)[32])((Struct_agentTable*)disp)->unk2B0)[row][typeB];
                         (*(void(__fastcall**)(void**, void**, char*, char*))((char*)&((Struct_140b5a960_disp_el*)((Struct_140b5a960_disp_h*)disp)->unkAB8)[(size_t)agentIdx]))(
-                            (void**)a2, other, (char*)a3, (char*)a4);
-                        if ((uint8_t)a4->earlyOut != 0)
+                            (void**)a2, other, (char*)a3, (char*)collector);
+                        if ((uint8_t)collector->earlyOut != 0)
                             break;
                     }
                 }

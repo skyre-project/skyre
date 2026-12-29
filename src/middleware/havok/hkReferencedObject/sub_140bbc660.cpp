@@ -50,6 +50,7 @@ extern "C" void hkReferencedObject_RemoveReference(void*);  // 140aa2770
 extern "C" void hkaAnimationBinding_ctor(void*, void*, void*);  // 140bbd0a0
 
 struct Opaque_140bbc660_arg;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_140bbc660(hkbCharacter* self, BSSynchronizedClipGenerator* other, Opaque_140bbc660_arg* arg) {
     hkbAnimationBindingSet* tbl = (hkbAnimationBindingSet*)self->animationBindingSet;
     if (!tbl) {
@@ -67,17 +68,17 @@ extern "C" unsigned sub_140bbc660(hkbCharacter* self, BSSynchronizedClipGenerato
     char** arr = (char**)tbl->bindings.data;
     Struct_140bbc660_e2* e2 = (Struct_140bbc660_e2*)arr[s2];
     if (!e2) return 0;
-    hkaAnimationBinding* v1 = (hkaAnimationBinding*)((Struct_140bbc660_s1*)arr[s1])->unk10;
-    if (!v1) return 0;
+    hkaAnimationBinding* animationBinding = (hkaAnimationBinding*)((Struct_140bbc660_s1*)arr[s1])->unk10;
+    if (!animationBinding) return 0;
     Struct_140bbc660_v1* v2 = (Struct_140bbc660_v1*)e2->unk10;
     if (!v2) {
         Struct_140bbc660_x* x = (Struct_140bbc660_x*)self->setup;
-        if (x) *(void**)&e2->unk10 = hkaMirroredAnimation_createMirroredBinding(x->unk20, v1, other->syncAnimPrefix);
+        if (x) *(void**)&e2->unk10 = hkaMirroredAnimation_createMirroredBinding(x->unk20, animationBinding, other->syncAnimPrefix);
         hkaAnimationBinding_ctor(*ARRAY_ELEMENT(void*, tbl->bindings.data, s2), other->syncAnimPrefix, arg);
     } else {
-        if (v1->animation) hkReferencedObject_AddReference((hkReferencedObject*)v1->animation, self, &arr[s1]);
+        if (animationBinding->animation) hkReferencedObject_AddReference((hkReferencedObject*)animationBinding->animation, self, &arr[s1]);
         if (v2->unk18) hkReferencedObject_RemoveReference(v2->unk18);
-        v2->unk18 = v1->animation;
+        v2->unk18 = animationBinding->animation;
     }
     return 1;
 }

@@ -29,8 +29,8 @@ struct TESDataHandler;
 struct IAllocatorFunctor;
 
 extern "C" char TESDataHandler_CheckModsLoaded(TESDataHandler* owner, char checkFlag);  // 1401bfa00
-extern "C" unsigned long long WritePluginsFile(long long* param_1, Opaque_1401c0550_reserved2* p2, Opaque_1401c0550_reserved3* p3, void* p4);
-extern "C" void ArchiveManager_OpenMasterArchives_c09c0(long long* param_1, char param_2, Opaque_1401c09c0_unused_r8* p3, Opaque_1401c09c0_unused_r9* p4);
+extern "C" unsigned long long WritePluginsFile(long long* pluginList, Opaque_1401c0550_reserved2* p2, Opaque_1401c0550_reserved3* p3, void* written_slot);
+extern "C" void ArchiveManager_OpenMasterArchives_c09c0(long long* names, char onlyStarred, Opaque_1401c09c0_unused_r8* unused_r8, Opaque_1401c09c0_unused_r9* unused_r9);
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -41,7 +41,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
-extern "C" Struct_140352f10* SendUIMessage_6eb60(char* a1, int a2, char a3);  // 14116eb60
+extern "C" Struct_140352f10* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" bool BSSystemUtility_CallVirtualSlot8(void* a);  // 1415993d0
 extern "C" bool ReturnFalse_99440(void* a);  // 141599440

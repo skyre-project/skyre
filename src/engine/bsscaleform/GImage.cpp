@@ -17,7 +17,7 @@ extern "C" GImage* GImage_CreateImage(unsigned int, int, int, void*);
 extern "C" int GFxPngReadData(void*, long long);
 extern "C" void png_destroy_read_struct(void*, void*, int);
 extern "C" void GRefCountNTSImpl_Release(void*);
-extern "C" void PngErrorCallback(void* Buf, const char* a2);
+extern "C" void PngErrorCallback(void* Buf, const char* message);
 extern "C" long long png_read_data_869b0(PngReadContext* rcx, long long a2, long long a3);
 extern "C" char str_141a9ce40[];
 extern "C" long long* qword_143275AE0;

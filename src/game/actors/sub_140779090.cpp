@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140779090_entry) == 0xE0, "Struct_140779090_entry la
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool CombatGroup_AddTarget(void* self, Actor* target);  // 140818870
 extern "C" bool CombatGroup_IsTarget_18c50(void* self, Character* key);  // 140818c50
-extern "C" unsigned long long CombatGroup_AddMember(void* param_1, Actor* param_2);  // 140818f00
+extern "C" unsigned long long CombatGroup_AddMember(void* self, Actor* newObj);  // 140818f00
 extern "C" int* CombatManager_CreateCombatGroup(NiTPrimitiveArray* self);  // 140854230
 extern "C" bool CombatUtilities_IsInAttackRange(Actor* self, TESObjectREFR* key, float range);  // 14086b3d0
 extern "C" char DAT_1420a4530[];  // game setting; its float value at +8 (0x1420a4538, 512.0)

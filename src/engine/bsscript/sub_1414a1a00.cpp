@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
-extern "C" void sub_141492d30(void* a1, void* a2, unsigned int a3);
+extern "C" void sub_141492d30(void* head, void* out, unsigned int a3);
 extern "C" void BSScript_UnlinkedTypes_Function_SetFromFunction(void* a1, void* a2, void* a3, BSScript__ErrorLogger* a4);  // 1414d9f40
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 

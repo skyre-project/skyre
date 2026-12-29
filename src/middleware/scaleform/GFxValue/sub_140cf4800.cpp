@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_140cf4800_v12) == 0xF8, "Struct_140cf4800_v12 layout
 }
 extern "C" char* crt_strchr_a97e0(const char* s, int c);  // 1415a97e0: strchr
 extern "C" void crt_report_rangecheckfailure();  // 1415a8630: __report_rangecheckfailure
-extern "C" void GFxMovieRoot_GFxValue2ASValue(char* a1, char* arg, void* out);  // 140cf4ee0
+extern "C" void GFxMovieRoot_GFxValue2ASValue(char* root, char* arg, void* out);  // 140cf4ee0
 extern "C" void GASPagedStack_GASValue_32_PushPage(void* stackTop);  // 140cf6b80
 extern "C" void GASPagedStack_GASValue_32_PopPage(void* stackTop);  // 140cf69d0
 extern "C" void GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
@@ -114,7 +114,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80
 extern "C" void GFxValue_ReleaseManagedValue(GFxValue* v);  // 140cf6e60
 extern "C" char* GASEnvironment_OperatorNew_2c5e0(char* ctx, void* scope, void* key, unsigned argc, int x);  // 140d2c5e0
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(void* tmp, void* obj);  // 140d0bb00
-extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, char* ctx, void* val, GFxValue* a2);  // 140cf3700
+extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, char* ctx, void* val, GFxValue* tag);  // 140cf3700
 extern "C" char* GASValue_ToObject(void* tmp, long long*);  // 140d0e3b0
 
 typedef char* (*CtxFn)(void*);
@@ -135,34 +135,35 @@ __forceinline static void relKey(long long k) {
         GASStringNode_ReleaseNode((void*)k);
 }
 
-extern "C" void sub_140cf4800(GFxMovieRoot* a1, GFxValue* a2, const char* a3, char* a4, unsigned a5) {
-    unsigned v5 = a5;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxValue* tag /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, char* a4, unsigned argumentCount /* src: GUESS (medium) */) {
+    unsigned v5 = argumentCount;
     char tmp[32];
     char v40[256];
     Struct_140cf4800_key* key;
-    GFxSprite* v8 = a1->pLevel0Movie;
-    Struct_140cf4800_v12* v12 = (Struct_140cf4800_v12*)(*(CtxFn*)(*(char**)v8 + 0xe0))(v8);
+    GFxSprite* v8 = root->pLevel0Movie;
+    Struct_140cf4800_v12* env = (Struct_140cf4800_v12*)(*(CtxFn*)(*(char**)v8 + 0xe0))(v8);
     char* v29;
-    if (!a3) {
-        Struct_140cf4800_c* c = (Struct_140cf4800_c*)v12->unkF0;
-        v29 = GASEnvironment_OperatorNew_2c5e0((char*)v12, c->unk550, &c->unk18, 0, -1);
+    if (!str) {
+        Struct_140cf4800_c* c = (Struct_140cf4800_c*)env->unkF0;
+        v29 = GASEnvironment_OperatorNew_2c5e0((char*)env, c->unk550, &c->unk18, 0, -1);
         void* t = GASValue_ctor_0bb00(tmp, v29);
-        GFxMovieRoot_ASValue2GFxValue(a1, (char*)v12, t, a2);
+        GFxMovieRoot_ASValue2GFxValue(root, (char*)env, t, tag);
         GASValue_dtor(tmp);
         relRef(v29);
         return;
     }
-    if (a5 && (int)(a5 - 1) > -1) {
-        long long n = a5;
-        char* p = (char*)&((GFxValue*)a4)[(int)(a5 - 1)];
+    if (argumentCount && (int)(argumentCount - 1) > -1) {
+        long long n = argumentCount;
+        char* p = (char*)&((GFxValue*)a4)[(int)(argumentCount - 1)];
         do {
             tmp[0] = 0;
-            GFxMovieRoot_GFxValue2ASValue((char*)a1, p, tmp);
-            v12->unk10 += 0x20;
-            unsigned long long top = v12->unk10;
-            if (top >= v12->unk20) {
-                GASPagedStack_GASValue_32_PushPage(&v12->unk10);
-                top = v12->unk10;
+            GFxMovieRoot_GFxValue2ASValue((char*)root, p, tmp);
+            env->unk10 += 0x20;
+            unsigned long long top = env->unk10;
+            if (top >= env->unk20) {
+                GASPagedStack_GASValue_32_PushPage(&env->unk10);
+                top = env->unk10;
             }
             GASValue_ctor_0b700((void*)top, tmp);
             GASValue_dtor(tmp);
@@ -170,12 +171,12 @@ extern "C" void sub_140cf4800(GFxMovieRoot* a1, GFxValue* a2, const char* a3, ch
             --n;
         } while (n);
     }
-    char* dot = crt_strchr_a97e0(a3, 0x2e);
-    Struct_140cf4800_ctxf0* ctxf0 = (Struct_140cf4800_ctxf0*)v12->unkF0;
+    char* dot = crt_strchr_a97e0(str, 0x2e);
+    Struct_140cf4800_ctxf0* ctxf0 = (Struct_140cf4800_ctxf0*)env->unkF0;
     if (!dot) {
-        key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(ctxf0->unk4F8, a3);
+        key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(ctxf0->unk4F8, str);
         ++key->unk10;
-        v29 = GASEnvironment_OperatorNew_2c5e0((char*)v12, v12->unkF0->unk550, &key, a5, -1);
+        v29 = GASEnvironment_OperatorNew_2c5e0((char*)env, env->unkF0->unk550, &key, argumentCount, -1);
         relKey((long long)key);
     } else {
         Struct_140cf4800_v18* v18 = ctxf0->unk550;
@@ -184,13 +185,13 @@ extern "C" void sub_140cf4800(GFxMovieRoot* a1, GFxValue* a2, const char* a3, ch
             v18 = ctxf0->unk550;
         }
         unsigned long long lim = 0x100;
-        const char* path = a3;
+        const char* path = str;
         for (;;) {
             char* d = crt_strchr_a97e0(path, 0x2e);
             if (!d) {
-                key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(v12->unkF0->unk4F8, path);
+                key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(env->unkF0->unk4F8, path);
                 ++key->unk10;
-                v29 = GASEnvironment_OperatorNew_2c5e0((char*)v12, v18, &key, a5, -1);
+                v29 = GASEnvironment_OperatorNew_2c5e0((char*)env, v18, &key, argumentCount, -1);
                 relKey((long long)key);
                 relRef((char*)v18);
                 break;
@@ -206,12 +207,12 @@ extern "C" void sub_140cf4800(GFxMovieRoot* a1, GFxValue* a2, const char* a3, ch
             v40[n2] = 0;
             path = next;
             tmp[0] = 0;
-            key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(v12->unkF0->unk4F8, v40);
+            key = (Struct_140cf4800_key*)GASStringManager_CreateStringNode_09c80(env->unkF0->unk4F8, v40);
             ++key->unk10;
-            if (!(*(GetMemberFn*)(v18->unk20)->unk58)(&v18->unk20, &v12->unkF0, (long long*)&key, tmp)) {
-                if (a2->Type & 0x40)
-                    GFxValue_ReleaseManagedValue(a2);
-                a2->Type = 0;
+            if (!(*(GetMemberFn*)(v18->unk20)->unk58)(&v18->unk20, &env->unkF0, (long long*)&key, tmp)) {
+                if (tag->Type & 0x40)
+                    GFxValue_ReleaseManagedValue(tag);
+                tag->Type = 0;
                 relKey((long long)key);
                 GASValue_dtor(tmp);
                 relRef((char*)v18);
@@ -230,19 +231,19 @@ extern "C" void sub_140cf4800(GFxMovieRoot* a1, GFxValue* a2, const char* a3, ch
     }
     if (v29) {
         void* t = GASValue_ctor_0bb00(tmp, v29);
-        GFxMovieRoot_ASValue2GFxValue(a1, (char*)v12, t, a2);
+        GFxMovieRoot_ASValue2GFxValue(root, (char*)env, t, tag);
         GASValue_dtor(tmp);
     } else {
-        if (a2->Type & 0x40)
-            GFxValue_ReleaseManagedValue(a2);
-        a2->Type = 0;
+        if (tag->Type & 0x40)
+            GFxValue_ReleaseManagedValue(tag);
+        tag->Type = 0;
     }
-    if (a5) {
+    if (argumentCount) {
         do {
-            GASValue_dtor((void*)v12->unk10);
-            v12->unk10 -= 0x20;
-            if ((unsigned long long)v12->unk10 < v12->unk18)
-                GASPagedStack_GASValue_32_PopPage(&v12->unk10);
+            GASValue_dtor((void*)env->unk10);
+            env->unk10 -= 0x20;
+            if ((unsigned long long)env->unk10 < env->unk18)
+                GASPagedStack_GASValue_32_PopPage(&env->unk10);
             --v5;
         } while (v5);
     }

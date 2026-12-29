@@ -16,7 +16,7 @@ struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int NiFloatKey_LoadBinary(void* a1, NiStream* a2);  // 140f6eb80
+extern "C" int NiFloatKey_LoadBinary(void* self, NiStream* stream);  // 140f6eb80
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiLinFloatKey_ctor(void* p);  // 1402a8af0
 extern "C" void EmptyFunction_a8bb0(void* p);  // 1402a8bb0

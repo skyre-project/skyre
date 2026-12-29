@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_1409c9b90_val) == 0x20, "Struct_1409c9b90_val layout
 struct Stream;
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" int ScatterTable_Serialize(void* a1, void* a2);  // 1409c9940
-extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a1, unsigned int a2);  // 1409cf9b0
+extern "C" int ScatterTable_Serialize(void* self, void* a2);  // 1409c9940
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* self, unsigned int a2);  // 1409cf9b0
 
 struct StreamBuf {
     char pad0[0x10];

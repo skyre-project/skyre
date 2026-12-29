@@ -55,9 +55,9 @@ extern "C" float DAT_141b5be28;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int param_2, void* param_3, void* param_4, float param_5);  // 140ac9010
-extern "C" __m128* hkaRagdollInstance_getPoseModelSpace(hkaRagdollInstance* a1, long long a2, __m128* a3);  // 140bf4090
-extern "C" unsigned hkaPoseMatchingUtility_findBestCandidatePoseIndex(char* a1, void* a2, float* a3);  // 140bf54a0
+extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int count, void* param_3, void* arr, float param_5);  // 140ac9010
+extern "C" __m128* hkaRagdollInstance_getPoseModelSpace(hkaRagdollInstance* self, long long poseModelSpace, __m128* worldFromModel);  // 140bf4090
+extern "C" unsigned hkaPoseMatchingUtility_findBestCandidatePoseIndex(char* self, void* poseModelSpace, float* error);  // 140bf54a0
 
 namespace {
 __forceinline void* lifoAlloc(int numBones, int& outSize) {

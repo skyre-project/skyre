@@ -3,7 +3,7 @@
 // relocating the current occupant to the next free slot (and relinking its chain when it was a foreign entry).
 // The value's own hash is value ^ (value >> 6).
 
-extern "C" void GHashSetBase_setRawCapacity_085d0(void* a1, void* a2, unsigned long long n);  // 140d085d0
+extern "C" void GHashSetBase_setRawCapacity_085d0(void* self, void* heapOwner, unsigned long long n);  // 140d085d0
 
 namespace {
 struct Entry {

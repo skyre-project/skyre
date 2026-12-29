@@ -35,24 +35,24 @@ extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* guar
 extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(void* guard);  // 140205810
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
-extern "C" char* BSTScatterTable_Init(char* a1, unsigned int a2);  // 1403ddd80
+extern "C" char* BSTScatterTable_Init(char* table, unsigned int requested);  // 1403ddd80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void* sub_140166cf0(void* self);
 extern "C" long long ExtraDataList_GetLinkedRef(char* self, long long param_2);  // 140167450
-extern "C" void* ExtraDataList_GetLocation(void* p1);  // 14016a1f0
+extern "C" void* ExtraDataList_GetLocation(void* self);  // 14016a1f0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char BSScatterTable_Insert_059c0(char* set, unsigned* key, unsigned char* val, void* scratch);  // 1402059c0
-extern "C" unsigned BSTArray_Elem12_Append(QueuedPromoteReferencesTask* a1, char* a2);  // 1402041d0
-extern "C" unsigned sub_1403def40(QueuedPromoteQuestTask* a1, int a2, BGSLocation* a3);
+extern "C" unsigned BSTArray_Elem12_Append(QueuedPromoteReferencesTask* self, char* a2);  // 1402041d0
+extern "C" unsigned sub_1403def40(QueuedPromoteQuestTask* self, int value, BGSLocation* key);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char TESDataHandler_IsFormIDCreated(char* a, unsigned b);  // 1401c3680
-extern "C" void ExtraDataList_SetLinkedRef(void* self, long long param_2, long long param_3);  // 1401675c0
+extern "C" void ExtraDataList_SetLinkedRef(void* self, long long value, long long key);  // 1401675c0
 extern "C" char* TESObjectREFR_GetContainer(void* self);  // 1402e8660
-extern "C" long long TESObjectREFR_AddReferenceItem(char* a1, unsigned* a2, int a3, unsigned char a4, char a5);  // 1402e7b60
-extern "C" void TESObjectREFR_MarkAsPickedUp(char* a1);  // 1402f38a0
+extern "C" long long TESObjectREFR_AddReferenceItem(char* self, unsigned* a2, int a3, unsigned char a4, char a5);  // 1402e7b60
+extern "C" void TESObjectREFR_MarkAsPickedUp(char* self);  // 1402f38a0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
-extern "C" void BSScrapArray_Clear_05d10(char* a1);  // 140205d10
-extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* a1);  // 140204250
+extern "C" void BSScrapArray_Clear_05d10(char* self);  // 140205d10
+extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* self);  // 140204250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" volatile long DAT_14331f568;

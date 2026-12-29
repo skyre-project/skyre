@@ -4,9 +4,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b10480[];
 
-extern "C" void* sub_141409ce0(void* a1, char a2) {
-    *(void**)a1 = bnet_CustomData_Value_vftable;
-    if (a2 & 1)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x18);
-    return a1;
+extern "C" void* sub_141409ce0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = bnet_CustomData_Value_vftable;
+    if (flags & 1)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x18);
+    return self;
 }

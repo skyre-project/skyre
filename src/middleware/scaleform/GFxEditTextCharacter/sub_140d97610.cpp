@@ -121,17 +121,17 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
-extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
+extern "C" void* GString_Substring(unsigned long long* str, void** out, unsigned long long start, unsigned long long end);  // 140cff530
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" long GFxResource_AddRef_077d0(char* obj);  // 140d077d0
-extern "C" char GFxMovieRoot_FindExportedResource(void* a1, void* a2, void* a3, void* a4);  // 140d47d20
-extern "C" void GASEnvironment_LogScriptWarning(char* a1, const char* a2, ...);  // 140d2bd90
-extern "C" GASBitmapData* GFx_LoadBitmap_GString(GASEnvironment* a1, unsigned long long* a2);  // 140dabe60
+extern "C" char GFxMovieRoot_FindExportedResource(void* self, void* localDef, void* pdata, void* symbol);  // 140d47d20
+extern "C" void GASEnvironment_LogScriptWarning(char* self, const char* pfmt, ...);  // 140d2bd90
+extern "C" GASBitmapData* GFx_LoadBitmap_GString(GASEnvironment* environment, unsigned long long* srcStr);  // 140dabe60
 extern "C" char* GFxShapeWithStyles_ctor_249e0(void* p, unsigned int flags);  // 140e249e0
-extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
+extern "C" long long GFxShapeWithStyles_SetToImage(char* self, char* pimage, char bilinear);  // 140e2b960
 extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370
-extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
+extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 
 namespace {

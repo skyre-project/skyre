@@ -10,16 +10,16 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkbAttributeModifier* hkbAttributeModifier_ctor(hkbAttributeModifier* a, hkbAttributeModifier* b);  // 140b05d70
 
-extern "C" hkbAttributeModifier* sub_140b05e80(hkbAttributeModifier* a1) {
-    if (a1->variableBindingSet) {
+extern "C" hkbAttributeModifier* sub_140b05e80(hkbAttributeModifier* mod /* src: GUESS (medium) */) {
+    if (mod->variableBindingSet) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         hkbAttributeModifier* v4 = (hkbAttributeModifier*)(char*)obj->blockAlloc(0x60);
         v4->memSizeAndFlags = 0x60;
-        return hkbAttributeModifier_ctor(v4, a1);
+        return hkbAttributeModifier_ctor(v4, mod);
     } else {
-        a1->cloneState = 3;
-        a1->AddReference();
-        return a1;
+        mod->cloneState = 3;
+        mod->AddReference();
+        return mod;
     }
 }

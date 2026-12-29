@@ -23,9 +23,9 @@ struct Guard {
 
 extern "C" void* bnet_std_Functional_ctor_0bbb0(void* g, void* src, void**, unsigned long long);  // 14130bbb0
 
-extern "C" void* sub_14130ef70(Struct_14130ef70_self* self, void* out, void** a3, unsigned long long a4) {
+extern "C" void* sub_14130ef70(Struct_14130ef70_self* self, void* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    long long* v = (long long*)bnet_std_Functional_ctor_0bbb0(&g, &self->unk08, a3, a4);
+    long long* v = (long long*)bnet_std_Functional_ctor_0bbb0(&g, &self->unk08, buffer, room);
     long long* o = (long long*)out;
     o[0] = v[0];
     o[1] = v[1];

@@ -28,8 +28,8 @@ struct Struct_140e63ac0_p {
 static_assert(sizeof(Struct_140e63ac0_p) == 0x40, "Struct_140e63ac0_p layout");
 }
 
-extern "C" void* sub_140e63ac0(Struct_140e63ac0_p* a1) {
-    Struct_140e63ac0_p* p = a1;
+extern "C" void* sub_140e63ac0(Struct_140e63ac0_p* mesh /* src: GUESS (low) */) {
+    Struct_140e63ac0_p* p = mesh;
     p->unk18 = 0;
     p->unk20 = 0;
     p->unk28 = 0;
@@ -39,5 +39,5 @@ extern "C" void* sub_140e63ac0(Struct_140e63ac0_p* a1) {
     *(int64_t*)((Struct_140e63ac0_p_2*)p)->unk04 = -1;
     p->unk0C = -1;
     p->unk10 = 0;
-    return a1;
+    return mesh;
 }

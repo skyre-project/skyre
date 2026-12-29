@@ -6,7 +6,7 @@
 #include <string.h>
 #include <stddef.h>
 
-extern "C" void sub_140bc8920(void* a1);
+extern "C" void sub_140bc8920(void* self);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

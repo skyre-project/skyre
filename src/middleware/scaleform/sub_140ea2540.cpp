@@ -73,8 +73,8 @@ static_assert(sizeof(Struct_140ea2540_p) == 0x38, "Struct_140ea2540_p layout");
 
 extern "C" float crt_logf(float x);  // 1415a993c: logf
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" __int64 GHashSetBase_Clear_9ebb0(__int64* a1);  // 140e9ebb0
-extern "C" __int64 GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_CheckExpand(char*** a1, void* a2);  // 140e9e790
+extern "C" __int64 GHashSetBase_Clear_9ebb0(__int64* table);  // 140e9ebb0
+extern "C" __int64 GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_CheckExpand(char*** self, void* pheapAddr);  // 140e9e790
 
 extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     if (!newSize)

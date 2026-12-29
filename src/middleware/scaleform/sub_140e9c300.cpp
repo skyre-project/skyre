@@ -6,8 +6,8 @@
 #include <stdint.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e9f630
-extern "C" void GArrayUnsafeBase_float_Reserve(void* a1, unsigned long long a2, unsigned long long a3);  // 140e9f6d0
+extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f630
+extern "C" void GArrayUnsafeBase_float_Reserve(void* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f6d0
 
 namespace {
 struct ImageData {
@@ -33,9 +33,9 @@ struct ByteArray {
 };
 }  // namespace
 
-extern "C" void sub_140e9c300(BlurRegion* a1, float a2, FloatArray* a3, ByteArray* a4) {
-    int height = a1->height;
-    int width = a1->width;
+extern "C" void sub_140e9c300(BlurRegion* pack /* src: GUESS (low) */, float a2, FloatArray* a3, ByteArray* a4) {
+    int height = pack->height;
+    int width = pack->width;
 
     float s = (0.62f > a2) ? 0.62f : a2;
     int pad = (int)ceilf(s) + 3;
@@ -78,7 +78,7 @@ extern "C" void sub_140e9c300(BlurRegion* a1, float a2, FloatArray* a3, ByteArra
         }
 
         for (int x = 0; x < width; ++x) {
-            unsigned char px = a1->img->pixels[(unsigned int)(x + a1->x) + (unsigned long long)(unsigned int)(a1->img->stride * (y + a1->y))];
+            unsigned char px = pack->img->pixels[(unsigned int)(x + pack->x) + (unsigned long long)(unsigned int)(pack->img->stride * (y + pack->y))];
             float val = (float)px * B + w1 * b1 + w2 * b2 + w3 * b3;
             w3 = w2;
             w2 = w1;
@@ -107,7 +107,7 @@ extern "C" void sub_140e9c300(BlurRegion* a1, float a2, FloatArray* a3, ByteArra
         }
 
         memcpy(
-            &a1->img->pixels[(unsigned int)a1->x + (unsigned long long)(unsigned int)(a1->img->stride * (y + a1->y))],
+            &pack->img->pixels[(unsigned int)pack->x + (unsigned long long)(unsigned int)(pack->img->stride * (y + pack->y))],
             &a4->data[pad],
             (unsigned int)width);
     }

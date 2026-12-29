@@ -11,11 +11,11 @@ struct Struct_14146d480_self {
 static_assert(sizeof(Struct_14146d480_self) == 0x18, "Struct_14146d480_self layout");
 }
 
-extern "C" void* bnet_Connection_Start_Forward_87800(void* self, void* out, void* v, void* a4, long long a5);  // 141487800
+extern "C" void* bnet_Connection_Start_Forward_87800(void* self, void* out, void* v, void* runner, long long source);  // 141487800
 
 // fwdwidth fix: retail forwards r9 untouched (no 32-bit op) into sub_141487800 -> sub_1414809a0 (mov rdi,r9 qword), which uses it as a 64-bit pointer -- widened from int.
-extern "C" void* sub_14146d480(Struct_14146d480_self* self, void* out, const __m128i* a3, void* a4, long long a5) {
+extern "C" void* sub_14146d480(Struct_14146d480_self* self, void* out, const __m128i* a3, void* runner /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
     __m128i argumentCopy = *a3;
-    bnet_Connection_Start_Forward_87800(&self->unk10, out, &argumentCopy, a4, a5);
+    bnet_Connection_Start_Forward_87800(&self->unk10, out, &argumentCopy, runner, source);
     return out;
 }

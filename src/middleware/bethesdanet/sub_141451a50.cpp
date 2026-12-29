@@ -7,9 +7,9 @@
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
-extern "C" long long* std_Uninitialized_move_0x1F8(long long* a1, long long* a2, long long* a3);  // 141452070
-extern "C" long long* FixedString_FixedString_Move_524f0(long long* a1, long long* a2);  // 1414524f0
-extern "C" long long std_vector_Change_array_55750(char* a1, char* a2, long long a3, long long a4);  // 141455750
+extern "C" long long* std_Uninitialized_move_0x1F8(long long* a1, long long* a2, long long* dest);  // 141452070
+extern "C" long long* FixedString_FixedString_Move_524f0(long long* self, long long* other);  // 1414524f0
+extern "C" long long std_vector_Change_array_55750(char* self, char* items, long long size, long long capacity);  // 141455750
 extern "C" __declspec(noreturn) void std_vector_Xlen_56500(void);
 
 namespace {

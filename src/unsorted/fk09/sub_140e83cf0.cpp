@@ -11,7 +11,7 @@ struct PagedPath;
 
 extern "C" void GStrokePath_ClosePolygon(void* self, char a2);  // 140e823a0
 extern "C" unsigned long long GArrayPagedBase_GStrokeVertexType_allocatePage(void* a1, unsigned long long a2);  // 140e82700
-extern "C" void StrokePath_BuildOutline(void* a1, void* a2, char a3);  // 140e83880
+extern "C" void StrokePath_BuildOutline(void* self, void* shapeOut, char forceBoth);  // 140e83880
 extern "C" double crt_sqrt(double x);  // 1415a9a9e
 
 namespace {
@@ -94,7 +94,7 @@ __forceinline void PushVertex(PagedVerts* path, float x, float y) {
 
 }  // namespace
 
-extern "C" void sub_140e83cf0(TessContext* context /* src: GUESS (low) */, CompoundShape* shape /* src: GUESS (low) */, int styleFilter /* src: GUESS (low) */, Opaque_140e83cf0_a4* outline /* src: GUESS (low) */, char a5) {
+extern "C" void sub_140e83cf0(TessContext* context /* src: GUESS (low) */, CompoundShape* shape /* src: GUESS (low) */, int styleFilter /* src: GUESS (low) */, Opaque_140e83cf0_a4* outline /* src: GUESS (low) */, char forceBoth /* src: GUESS (medium) */) {
     PagedVerts* path = &context->path;
     path->size = 0;
     path->flag20 = 0;
@@ -123,8 +123,8 @@ extern "C" void sub_140e83cf0(TessContext* context /* src: GUESS (low) */, Compo
                 continue;
             }
             if (path->size != 0) {
-                GStrokePath_ClosePolygon(path, a5 ^ 1);
-                StrokePath_BuildOutline(context, outline, a5);
+                GStrokePath_ClosePolygon(path, forceBoth ^ 1);
+                StrokePath_BuildOutline(context, outline, forceBoth);
                 path->size = 0;
                 path->flag20 = 0;
             }
@@ -138,7 +138,7 @@ extern "C" void sub_140e83cf0(TessContext* context /* src: GUESS (low) */, Compo
     }
 
     if (path->size > 1) {
-        GStrokePath_ClosePolygon(path, a5 ^ 1);
-        StrokePath_BuildOutline(context, outline, a5);
+        GStrokePath_ClosePolygon(path, forceBoth ^ 1);
+        StrokePath_BuildOutline(context, outline, forceBoth);
     }
 }

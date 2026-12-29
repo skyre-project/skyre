@@ -17,7 +17,7 @@ struct Struct_141203cd0_self {
 };
 static_assert(sizeof(Struct_141203cd0_self) == 0x48, "Struct_141203cd0_self layout");
 }
-extern "C" void BSPathingLocation_ctor_b6600(Struct_1411b6600* a1, void* a2);
+extern "C" void BSPathingLocation_ctor_b6600(Struct_1411b6600* self, void* a2);
 
 extern "C" Struct_1411b6600* sub_141203cd0(Struct_1411b6600* self /* src: GUESS (high) */, Struct_1411b6ab0* arLocation /* name src: FO4_PDB */, unsigned int* arTangent /* name src: FO4_PDB */) {
     BSPathingLocation_ctor_b6600(self, arLocation);  // src: GUESS (low)

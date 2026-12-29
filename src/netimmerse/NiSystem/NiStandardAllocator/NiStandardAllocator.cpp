@@ -72,7 +72,7 @@ extern "C" void* NiSmallObjectAllocator_ctor(void* p, unsigned int size);  // 14
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void ClearEntriesAndDeleteCriticalSection(void*);  // 140eb0700
 extern "C" void sub_140eacd60(void* a);
-extern "C" void FreeSmallBlock_b0b90(void* a1, void* a2, unsigned long long a3);
+extern "C" void FreeSmallBlock_b0b90(void* table, void* addr, unsigned long long slotIndex);
 
 // sub_140eaea50  name: NiStandardAllocator::`scalar deleting destructor'  // src: FO4_PDB (NiStandardAllocator::`scalar deleting destructor', vtable sim 0.73)
 // sub_140eaea50: NiAllocator scalar deleting dtor (set vftable; if (flags&1) free(this, 8); return this)

@@ -2,10 +2,10 @@
 // sub_140f2d620: dispatches interval overlap cases or computes triangle centroid fallback
 #include <stdint.h>
 
-extern "C" void TriangleSweep_FindEdgeContact(void* a1, float* a2, float* a3, float* a4, float* a5);  // 140f2bf40
-extern "C" void sub_140f2c290(void* a1, float* a2, float* a3);
-extern "C" void TriangleSweep_FindEdgeFaceContact(void* a1, float* a2, float* a3);  // 140f2c830
-extern "C" void TriangleSweep_FindFaceContact(void* a1);  // 140f2cdd0
+extern "C" void TriangleSweep_FindEdgeContact(void* test, float* begin, float* end, float* otherBegin, float* otherEnd);  // 140f2bf40
+extern "C" void sub_140f2c290(void* self, float* a2, float* a3);
+extern "C" void TriangleSweep_FindEdgeFaceContact(void* test, float* begin, float* end);  // 140f2c830
+extern "C" void TriangleSweep_FindFaceContact(void* test);  // 140f2cdd0
 
 namespace {
 struct TriOverlapCtx {

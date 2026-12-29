@@ -13,7 +13,7 @@ struct Opaque_1409bf770_unused;
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
-extern "C" void ClearRefCountedEntryArray(void* a1);  // 1409c0c40
+extern "C" void ClearRefCountedEntryArray(void* table);  // 1409c0c40
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

@@ -10,13 +10,13 @@ struct Obj_sub_1410551c0 {
     void* __vftable;
 };
 }
-extern "C" void* sub_1410551c0(Obj_sub_1410551c0* a1, char a2) {
+extern "C" void* sub_1410551c0(Obj_sub_1410551c0* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        a1->__vftable = hkConstraintCinfo_vftable;
-        hkConstraintCinfo_SetData((char*)a1, nullptr);
-        if ((a2 & 1) != 0)
-            ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x38);
-        return a1;
+        self->__vftable = hkConstraintCinfo_vftable;
+        hkConstraintCinfo_SetData((char*)self, nullptr);
+        if ((flags & 1) != 0)
+            ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x38);
+        return self;
     } catch (...) {
         throw;
     }

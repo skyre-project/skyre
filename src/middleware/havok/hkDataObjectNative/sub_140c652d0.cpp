@@ -14,8 +14,8 @@ extern "C" void hkClassMemberAccessor_ctor_b0160(char* a, char* b, void* c);  //
 extern "C" unsigned long long hkClassMemberAccessor_getAddress(char* a);  // 140ab01f0
 
 struct Opaque_140c652d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned long long sub_140c652d0(Struct_140c652d0_a1* self /* src: GUESS (medium) */, Opaque_140c652d0_a2* a2) {
+extern "C" unsigned long long sub_140c652d0(Struct_140c652d0_a1* self /* src: GUESS (medium) */, Opaque_140c652d0_a2* memberName /* src: GUESS (medium) */) {
     char accessor[24];
-    hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->unk10, a2);
+    hkClassMemberAccessor_ctor_b0160(accessor, (char*)&self->unk10, memberName);
     return hkClassMemberAccessor_getAddress(accessor);
 }

@@ -89,7 +89,7 @@ extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharact
 extern "C" float* GFxCharacter_GetLevelMatrix(void* ch, void* m);  // 140d33ca0
 extern "C" GFxSprite* GFxMovieRoot_GetModalClip(char* root, unsigned int ctrl);  // 140d486c0
 extern "C" void GFxMovieRoot_InitFocusKeyInfo(char* root, void* group, void* key, unsigned char includeFocusEnabled, void* out);  // 140d4aa40
-extern "C" void GFxMovieRoot_ProcessFocusKey(char* root, unsigned int a2, void* key, void* group);  // 140d4cae0
+extern "C" void GFxMovieRoot_ProcessFocusKey(char* root, unsigned int event, void* key, void* group);  // 140d4cae0
 
 namespace {
 

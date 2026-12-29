@@ -57,7 +57,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* ModelLoader_BoundObjectInfo_ctor(void* out, void* a, TESObjectREFR* obj);  // 140195780
 extern "C" int TESModelDB_Request(TESModel* obj, void* a2, QueuedFile* a3, void* a4);  // 1401d15a0
-extern "C" void NiPointer_Release_9adc0(void* a1);  // 14019adc0
+extern "C" void NiPointer_Release_9adc0(void* objSlot);  // 14019adc0
 extern "C" char vtbl_1417eab50[];
 extern "C" char vtbl_1417e1408[];
 namespace {

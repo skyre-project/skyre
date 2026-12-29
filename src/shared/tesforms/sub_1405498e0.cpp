@@ -15,18 +15,18 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" AnimationClipDataSingleton* AnimationClipDataSingleton_ctor(AnimationClipDataSingleton* a1);  // 14053ebf0
-extern "C" char* AnimationSetDataSingleton_ctor(void* a1);  // 140542d30
+extern "C" AnimationClipDataSingleton* AnimationClipDataSingleton_ctor(AnimationClipDataSingleton* self);  // 14053ebf0
+extern "C" char* AnimationSetDataSingleton_ctor(void* self);  // 140542d30
 extern "C" long long BGSFootIkRaycastInterfaceDB_ctor_4a6e0();  // 14054a6e0
-extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderSingleton_ctor(void* a1);  // 14054c7e0
-extern "C" char* sub_14054f690(void* a1);
-extern "C" BSLimbIKModifierUtility* BSLimbIKModifierUtility_ctor(void* a1);  // 140552760
+extern "C" BGSGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGeneratorHolderSingleton_ctor(void* self);  // 14054c7e0
+extern "C" char* sub_14054f690(void* self);
+extern "C" BSLimbIKModifierUtility* BSLimbIKModifierUtility_ctor(void* self);  // 140552760
 extern "C" void hkbRagdollDriver_setPhysicsToAnimationScale(float a1);  // 140ac8fe0
 extern "C" void BSTSingletonSDM_DeferredUpdate_Create();  // 140bc1950
 extern "C" void EmptyFunction_de4c0();  // 140bde4c0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" void BSFixedString_Release(void* a1);  // 140eb1100
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c

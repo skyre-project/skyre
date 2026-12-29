@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_1415f9ba0_record) == 0x30, "Struct_1415f9ba0_record 
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* __cdecl crt_memmove(void** dst, const void** src, size_t size);  // 1415a97f2
-extern "C" __int64 RemovePointerFromArray_e7470(char* a1, void* a2);  // 1415e7470
+extern "C" __int64 RemovePointerFromArray_e7470(char* self, void* item);  // 1415e7470
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" long long* std_vector_T_Emplace_reallocate_34660(long long* v, long long* pos, long long* val);  // 140134660

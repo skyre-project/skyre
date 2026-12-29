@@ -36,7 +36,7 @@ struct NiTransform;
 // Opaque_141235c30_itemPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141235c30_itemPtr;
 extern "C" float NiPoint3_GetZAngleFromVector(void* v);  // 140edbdc0
-extern "C" void IMovementState_GetTransform(void* a1, NiTransform* a2);  // 1411d66f0
+extern "C" void IMovementState_GetTransform(void* self, NiTransform* a2);  // 1411d66f0
 extern "C" bool MovementUtils_ComputeSpeedForSlowDownDistance(float a1, float a2, float a3, void* a4, void* a5);  // 14120f140
 extern "C" float DAT_1420d4398;
 extern "C" float DAT_1420d4ac0;

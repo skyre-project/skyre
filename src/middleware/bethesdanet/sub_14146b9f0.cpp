@@ -10,10 +10,10 @@ struct Struct_14146b9f0_a1 {
 };
 static_assert(sizeof(Struct_14146b9f0_a1) == 0x18, "Struct_14146b9f0_a1 layout");
 }
-extern "C" void sub_14147b9b0(void* a1, long long a2, void* a3, void** a4, long long a5);
+extern "C" void sub_14147b9b0(void* self, long long result, void* unk70, void** unk60, long long callback);
 // fwdwidth fix: retail forwards r9 untouched (no 32-bit op) into sub_14147b9b0 (mov r15,r9; mov rax,[r15]), which uses it as a 64-bit pointer -- widened from int.
-extern "C" long long sub_14146b9f0(Struct_14146b9f0_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (low) */, __m128i* a3, void** a4, long long a5) {
+extern "C" long long sub_14146b9f0(Struct_14146b9f0_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (low) */, __m128i* a3, void** a4, long long callback /* src: GUESS (medium) */) {
     __m128i v7 = *a3;
-    sub_14147b9b0(&self->unk10, out, &v7, a4, a5);
+    sub_14147b9b0(&self->unk10, out, &v7, a4, callback);
     return out;
 }

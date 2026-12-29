@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140d65b60_v7) == 0x50, "Struct_140d65b60_v7 layout")
 }
 
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
-extern "C" void* GFxFontHandle_ctor(unsigned* t, void* p2, char* p3, void* p4, unsigned p5, char* p6);  // 140d5a280
+extern "C" void* GFxFontHandle_ctor(unsigned* t, void* p2, char* p3, void* str, unsigned p5, char* p6);  // 140d5a280
 extern "C" long long GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
-extern "C" void GFxFontManager_SetIMECandidateFont(void* a1, void* a2);  // 140dfc530
+extern "C" void GFxFontManager_SetIMECandidateFont(void* self, void* newRef);  // 140dfc530
 extern "C" char DAT_141a2c350[];
 
 extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {

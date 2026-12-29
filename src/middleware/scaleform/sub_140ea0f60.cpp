@@ -15,10 +15,10 @@ struct Struct_140ea0f60_unk90 {
 };
 }
 
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* a1, unsigned short* a2, short a3, short a4);  // 140ea0510
-extern "C" long long GFxGlyphSlotQueue_packGlyph(char* a1, unsigned a2, unsigned a3, char* a4);  // 140ea0dc0
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short a3, short a4);  // 140ea0510
+extern "C" long long GFxGlyphSlotQueue_packGlyph(char* self, unsigned glyphWidth, unsigned glyphHeight, char* a4);  // 140ea0dc0
 
-extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth /* src: GUESS (medium) */, unsigned a3, Struct_140ea0ae0* glyphSlot /* src: GUESS (medium) */) {
+extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth /* src: GUESS (medium) */, unsigned glyphHeight /* src: GUESS (medium) */, Struct_140ea0ae0* glyphSlot /* src: GUESS (medium) */) {
     Struct_140ea2820* unk10 = glyphSlot->unk10;
     if (!unk10->unk00) {
         unsigned unk44 = glyphSlot->unk44;
@@ -94,7 +94,7 @@ extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth 
             }
         }
     }
-    long long result = GFxGlyphSlotQueue_packGlyph((char*)self, glyphWidth, a3, (char*)glyphSlot->unk10);
+    long long result = GFxGlyphSlotQueue_packGlyph((char*)self, glyphWidth, glyphHeight, (char*)glyphSlot->unk10);
     unsigned short cx = glyphSlot->unk46;
     if (!result) {
         // retail: inc, store, and only compare against 0x10 on this path

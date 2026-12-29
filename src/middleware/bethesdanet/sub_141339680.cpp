@@ -30,11 +30,11 @@ struct Slot {
 };
 }
 
-extern "C" void** sub_141339680(Struct_141339680_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_141339680(Struct_141339680_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     void* unk08 = self->unk08;
     Blob g((char*)&self->unk10);
     Slot s;
-    void** functional = bnet_std_Functional_ctor_32570(&s, &unk08, a3, a4);
+    void** functional = bnet_std_Functional_ctor_32570(&s, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

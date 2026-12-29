@@ -30,14 +30,14 @@ extern "C" void* DAT_143356370;
 extern "C" void* bnet_UgcBundleQuery_BuildAddress(void* buf, void* src);  // 141367a70
 extern "C" void bnet_Mods_SearchContentListRequest_Base_ctor(void* self, unsigned int n, unsigned long long v, unsigned long long z, const wchar_t* s, bool b1, bool b2);  // 141367130
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
-extern "C" void bnet_Request_AddLanguageHeader(void* self, unsigned int a2);  // 1413d4160
+extern "C" void bnet_Request_AddLanguageHeader(void* self, unsigned int platform);  // 1413d4160
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" void* sub_141367380(void* self, unsigned int a2, Struct_141367380_a3* a3, const wchar_t* a4) {
+extern "C" void* sub_141367380(void* self, unsigned int platform /* src: GUESS (medium) */, Struct_141367380_a3* query /* src: GUESS (medium) */, const wchar_t* a4) {
     unsigned long long urlStorage[506];
     unsigned long long ck;
     ck = security_cookie ^ (unsigned long long)&ck;
-    Struct_141367380_v8* address = (Struct_141367380_v8*)bnet_UgcBundleQuery_BuildAddress(urlStorage, a3);
+    Struct_141367380_v8* address = (Struct_141367380_v8*)bnet_UgcBundleQuery_BuildAddress(urlStorage, query);
     unsigned long long unk20 = ((unsigned long long*)address)[0];
     if (((unsigned long long*)address)[2] == unk20)
         unk20 = (unsigned long long)&address->unk20;
@@ -51,8 +51,8 @@ extern "C" void* sub_141367380(void* self, unsigned int a2, Struct_141367380_a3*
     }
     *(char**)self = DAT_141af8150;
     bnet_Request_AddStandardHeaders(self);
-    if (*(char*)&a3->unk158)
-        bnet_Request_AddLanguageHeader(self, a2);
+    if (*(char*)&query->unk158)
+        bnet_Request_AddLanguageHeader(self, platform);
     crt_security_check_cookie(ck ^ (unsigned long long)&ck);
     return self;
 }

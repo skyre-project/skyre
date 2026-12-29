@@ -61,20 +61,20 @@ struct BGSSaveGameBuffer {
     unsigned int writtenSize;
 };
 extern "C" const char* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
-extern "C" uint16_t TESActorBase_GetSex(void* a1);  // 1403afeb0
+extern "C" uint16_t TESActorBase_GetSex(void* self);  // 1403afeb0
 extern "C" unsigned int GetGlobal_23450(void* a1);  // 140623450
-extern "C" unsigned int sub_140624d30(void* a1);
+extern "C" unsigned int sub_140624d30(void* self);
 extern "C" char* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* a);  // 140639900
 extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);  // 140639920
-extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* a1, NiBinaryStream* a2);  // 140639990
+extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* self, NiBinaryStream* apFile);  // 140639990
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char* s, unsigned int a3);  // 140639b90
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned int n, unsigned int a4, unsigned int a5);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned int n, unsigned int elementSize, unsigned int a5);  // 140639f00
 extern "C" void BSGraphics_SetupBufferedScreenshot(void** a1, unsigned int a2);  // 140665d30
-extern "C" void sub_140665eb0(void* a1, unsigned int a2, NiBinaryStream* a3);
+extern "C" void sub_140665eb0(void* objPtr, unsigned int a2, NiBinaryStream* callbackObj);
 extern "C" uint16_t Actor_GetLevel(void* a);  // 1406797a0
-extern "C" __int64 CharacterProgression_GetLevelInfo(void* a1, unsigned int* a2, float* a3);  // 14078dc60
-extern "C" long long sub_14153c960(void* a1, void* a2);
-extern "C" void* crt_memset(void* a1, int Val, size_t Size);  // 1415a97f8
+extern "C" __int64 CharacterProgression_GetLevelInfo(void* self, unsigned int* outValue, float* outFloat);  // 14078dc60
+extern "C" long long sub_14153c960(void* holder, void* out);
+extern "C" void* crt_memset(void* dest, int Val, size_t Size);  // 1415a97f8
 extern "C" char* DAT_1420b53d8;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" PlayerCharacter* DAT_143230778;

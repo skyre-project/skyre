@@ -4,7 +4,7 @@
 #include "types/Struct_14117ae60.h"
 #include <stdint.h>
 
-extern "C" long long BSScaleformImageLoader_LoadProtocolImage(void* a1, void* a2, unsigned long long a3);  // 14117b660
+extern "C" long long BSScaleformImageLoader_LoadProtocolImage(void* self, void* a2, unsigned long long new_count);  // 14117b660
 
 // body: MUDCRAB (unmapped/support/Obj117b390.cpp)
 extern "C" void sub_14117b390(Struct_14117acc0* container /* src: GUESS (low) */, Struct_14117acc0* otherContainer /* src: GUESS (low) */) {

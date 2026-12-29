@@ -28,7 +28,7 @@ struct BSStr;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" char BNETRequestList_CancelRequest(int a1, const char* a2, long long* a3, int* a4, long long* a5);  // 1405fd110
+extern "C" char BNETRequestList_CancelRequest(int key, const char* name, long long* head, int* a4, long long* a5);  // 1405fd110
 extern "C" char DAT_141b58020[];
 
 namespace {
@@ -38,7 +38,7 @@ struct StrGuard {
 };
 }
 
-extern "C" __int64 sub_1405f69e0(Struct_1405f69e0_a1* self /* src: GUESS (medium) */, unsigned a2, const char* a3, BSStr* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_1405f69e0(Struct_1405f69e0_a1* self /* src: GUESS (medium) */, unsigned key /* src: GUESS (medium) */, const char* a3, BSStr* object /* src: GUESS (low) */) {
     Struct_1405f69e0_v7* unk08 = (Struct_1405f69e0_v7*)&self->unk08;
     // splitlocal_fix: retail stack record rsp+0x38..0x4c {v12 +0x0, v14 +0x10} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x20];
@@ -53,7 +53,7 @@ extern "C" __int64 sub_1405f69e0(Struct_1405f69e0_a1* self /* src: GUESS (medium
     foundLength = 0;
     char* unk18 = (char*)&self->unk18;
     EnterCriticalSection((LPCRITICAL_SECTION)unk18);
-    unsigned char keyAndName = BNETRequestList_CancelRequest(a2, a3, (long long*)unk08, v12, (long long*)&unk08->unk08);
+    unsigned char keyAndName = BNETRequestList_CancelRequest(key, a3, (long long*)unk08, v12, (long long*)&unk08->unk08);
     if (unk18)
         LeaveCriticalSection((LPCRITICAL_SECTION)unk18);
     if (keyAndName) {

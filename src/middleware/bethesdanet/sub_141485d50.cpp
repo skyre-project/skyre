@@ -20,7 +20,7 @@ struct Guard {
 };
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_7e920(void* tmp, void* p, void* a3, void* a4);  // 14147e920
+extern "C" unsigned long long* bnet_std_Functional_ctor_7e920(void* tmp, void* p, void* out, void* a4);  // 14147e920
 
 extern "C" unsigned long long* sub_141485d50(Struct_141485d50_self* self, unsigned long long* out /* src: GUESS (medium) */, void* a3, void* a4) {
     Guard g;

@@ -80,7 +80,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
 struct Opaque_140b196f0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b196f0(hkbTwistModifier* a1, void** context /* name src: FO4_PDB */, Opaque_140b196f0_a3* inOut /* name src: FO4_PDB */) {
+extern "C" void sub_140b196f0(hkbTwistModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, Opaque_140b196f0_a3* inOut /* name src: FO4_PDB */) {
     Struct_140b196f0_Value* Value = (Struct_140b196f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b196f0_v7* v7 = (Struct_140b196f0_v7*)Value->unk08;
     if ((unsigned long long)v7 < (unsigned long long)Value->unk18) {
@@ -94,7 +94,7 @@ extern "C" void sub_140b196f0(hkbTwistModifier* a1, void** context /* name src: 
         if (p) {
             Struct_140b196f0_q* q = (Struct_140b196f0_q*)p->unk20;
             if (q)
-                hkbTwistModifierUtils_modifyInternal(a1, inOut, q->unk38, Value);
+                hkbTwistModifierUtils_modifyInternal(modifier, inOut, q->unk38, Value);
         }
     }
     Struct_140b196f0_r* r = (Struct_140b196f0_r*)TlsGetValue(hkMonitorStream_m_instance);

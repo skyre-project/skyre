@@ -28,8 +28,8 @@ struct Struct_NiTransformData_rotKeys {
 }
 namespace {
 }
-extern "C" void NiAnimationKey_LoadBinary(void* a1, NiStream* a2);
-extern "C" long long NiQuaternion_LoadBinary(void* a1, NiStream* a2);
+extern "C" void NiAnimationKey_LoadBinary(void* self, NiStream* a2);
+extern "C" long long NiQuaternion_LoadBinary(void* self, NiStream* stream);
 struct NiStream;
 extern "C" int NiAnimationKey_SaveBinary(void* evaluator /* src: GUESS (low) */, void* base /* src: GUESS (low) */);
 extern "C" int NiQuaternion_SaveBinary(void* quat /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (low) */);

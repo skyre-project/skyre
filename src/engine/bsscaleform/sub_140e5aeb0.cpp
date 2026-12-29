@@ -58,8 +58,8 @@ struct Struct_140e5aeb0_entry {
 static_assert(sizeof(Struct_140e5aeb0_entry) == 0x8, "Struct_140e5aeb0_entry layout");
 }
 extern "C" long long ReleaseRefCountedEntryArray(void*);  // 140e5b230
-extern "C" long long GHashSet_SetCapacity_ec690(void* a1, void* a2, unsigned long long n);  // 140dec690
-extern "C" unsigned long long* GHashSetBase_GHashNode_GFxFontKey_GString_add(unsigned long long** a1, long long a2, unsigned char* e, unsigned long long h);  // 140e573a0
+extern "C" long long GHashSet_SetCapacity_ec690(void* table, void* heap, unsigned long long n);  // 140dec690
+extern "C" unsigned long long* GHashSetBase_GHashNode_GFxFontKey_GString_add(unsigned long long** self, long long heapOwner, unsigned char* e, unsigned long long h);  // 140e573a0
 
 extern "C" unsigned long long* sub_140e5aeb0(Struct_140deb840* table /* src: GUESS (medium) */, Struct_140deb840* ctx /* src: GUESS (low) */, Struct_140e5aeb0_blockTable* blockTable /* src: GUESS (medium) */) {
     unsigned long long* result;  // src: GUESS (medium) (return value, also the scan cursor)

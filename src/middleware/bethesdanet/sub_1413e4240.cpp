@@ -83,14 +83,14 @@ struct LockGuard {
 };
 }
 
-extern "C" void FixedString_Append_47460(char* a1, const char* a2, unsigned long long a3);  // 141347460
+extern "C" void FixedString_Append_47460(char* self, const char* text, unsigned long long length);  // 141347460
 extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250
 extern "C" void bnet_TaskList_TakeNewTasks_Thunk(void* a1);  // 141382d40
 extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
-extern "C" long long HttpConnection_Close(char* a1);  // 1413d2d70
+extern "C" long long HttpConnection_Close(char* self);  // 1413d2d70
 extern "C" void sub_1413e3870(char* a, unsigned int b, unsigned long long c, char* d);
-extern "C" void sub_141446810(char* a1);
+extern "C" void sub_141446810(char* holder);
 
 namespace {
 __forceinline LockGuard::LockGuard(char* l) : lock(l) {

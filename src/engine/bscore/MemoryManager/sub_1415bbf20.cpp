@@ -103,7 +103,7 @@ struct MemoryManager;
 void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" long long* BSStringPool_Intern(Opaque_1415c0ed0_ctx* a1, long long** a2);
 void sub_1415e10f0();
-extern "C" __int64 sub_1415c2640(__int64 a1, __int64*** a2);
+extern "C" __int64 sub_1415c2640(__int64 a1, __int64*** srcVecRef);
 
 extern MemoryManager DAT_14369a810;
 extern int DAT_14369ac98;

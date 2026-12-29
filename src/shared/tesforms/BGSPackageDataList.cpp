@@ -244,8 +244,8 @@ static_assert(sizeof(Struct_14044c610_namePtr) == 0x8, "Struct_14044c610_namePtr
 // Opaque_14044c6e0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044c6e0_a1;
 struct BGSLoadGameBuffer;
-extern "C" unsigned int BGSPackageDataList_Add(void* a1, void* a2, unsigned char a3);
-extern "C" void* crt_memset(void* a1, int Val, unsigned long long Size);
+extern "C" unsigned int BGSPackageDataList_Add(void* self, void* entry, unsigned char initialTag);
+extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);
 extern "C" void dtor_14178afc0();
 extern "C" __declspec(thread) int boot_tls2a08;
 namespace {

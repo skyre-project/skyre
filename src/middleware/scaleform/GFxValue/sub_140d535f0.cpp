@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 
 namespace {
 struct Mat64 {

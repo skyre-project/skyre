@@ -9,7 +9,7 @@ struct Opaque_140295fb0_a1;
 
 struct TESObjectREFR;
 
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char* sub_140227ed0(void* a);
 extern "C" void sub_140296110(void* a);
 extern "C" void dtor_140295fb0(void* a);
@@ -75,7 +75,7 @@ struct Obj {
 
 }  // namespace
 
-extern "C" void* sub_140295fb0(Opaque_140295fb0_a1* self, int a2, TESObjectREFR* reference) {
+extern "C" void* sub_140295fb0(Opaque_140295fb0_a1* self, int formType /* src: GUESS (low) */, TESObjectREFR* reference) {
     __assume(self != nullptr);
-    return new (self) Obj(a2, reference);
+    return new (self) Obj(formType, reference);
 }

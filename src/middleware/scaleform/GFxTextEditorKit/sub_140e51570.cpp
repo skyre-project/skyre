@@ -12,8 +12,8 @@ struct Struct_140e51570_unk10 {
 static_assert(sizeof(Struct_140e51570_unk10) == 0x18, "Struct_140e51570_unk10 layout");
 }
 
-extern "C" void GFxTextEditorKit_CopyToClipboard(char* a1, unsigned long long a2, unsigned long long a3, char a4);  // 140e51400
-extern "C" void GFxStyledText_Remove(void* a1, unsigned long long a2, unsigned long long a3);  // 140e44000
+extern "C" void GFxTextEditorKit_CopyToClipboard(char* self, unsigned long long a2, unsigned long long a3, char a4);  // 140e51400
+extern "C" void GFxStyledText_Remove(void* self, unsigned long long start, unsigned long long length);  // 140e44000
 
 extern "C" void sub_140e51570(GFxTextEditorKit* self /* src: GUESS (high) */, unsigned long long begin /* src: GUESS (medium) */, unsigned long long end /* src: GUESS (medium) */, char flags /* src: GUESS (low) */) {
     unsigned long long hi = begin;  // src: GUESS (medium)

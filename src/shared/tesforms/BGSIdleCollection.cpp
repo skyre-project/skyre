@@ -79,7 +79,7 @@ struct TagScope_1401d77a0 {
 extern "C" TESFile* TESForm_GetFile(TESForm* form, long long n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void BGSIdleCollection_RemoveIdleAtIndex(char* a1, unsigned int a2);  // 1401d8000
+extern "C" void BGSIdleCollection_RemoveIdleAtIndex(char* self, unsigned int index);  // 1401d8000
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dfd60[];
 // TESIdleForm

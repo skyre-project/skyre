@@ -15,7 +15,7 @@ struct Struct_140b4a520_a0 {
 
 // hkpTriSampledHeightFieldCollection in sub_140b49e00: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-extern "C" unsigned char* hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb(unsigned char* a1, __m128* a2, char* a3, unsigned int* a4, unsigned int* a5, unsigned int* a6, unsigned int* a7);  // 140b4a220
+extern "C" unsigned char* hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb(unsigned char* result, __m128* aabb, char* collection, unsigned int* minX, unsigned int* maxX, unsigned int* minZ, unsigned int* maxZ);  // 140b4a220
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 
 namespace {

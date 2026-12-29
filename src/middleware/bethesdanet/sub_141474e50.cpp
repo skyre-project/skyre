@@ -18,9 +18,9 @@ extern "C" long long jReadParam(long long a, void* b, void* c, int d, void* e); 
 extern "C" void std_Sort_unchecked_bnet_JsonNode(void* b, void* e, long long n, unsigned char v);  // 141474960
 extern "C" char DAT_141b58020[];
 
-extern "C" long long sub_141474e50(void* a1, int* a2, void* a3) {
+extern "C" long long sub_141474e50(void* str /* src: GUESS (medium) */, int* a2, void* a3) {
     int v = 0;
-    long long result = bnet_JsonParser_GetTokenType(a1, &v);
+    long long result = bnet_JsonParser_GetTokenType(str, &v);
     if (((unsigned)(v - 2) & 0xFFFFFFF7u) != 0) {
         int c = 9;
         if (v == 0xC)

@@ -68,98 +68,98 @@ struct Out {
 };
 }
 
-extern "C" void* sub_140d0b700(GASValue* p1, Struct_140d0b700_p2* p2) {
-    *(char*)p1 = p2->unk00;
-    switch (p2->unk00) {
+extern "C" void* sub_140d0b700(GASValue* dst /* src: GUESS (medium) */, Struct_140d0b700_p2* src /* src: GUESS (medium) */) {
+    *(char*)dst = src->unk00;
+    switch (src->unk00) {
     case 2:
-        *(char*)(long long*)&p1->unk08 = *(char*)&p2->unk08;
-        return p1;
+        *(char*)(long long*)&dst->unk08 = *(char*)&src->unk08;
+        return dst;
     case 5:
     case 0xb: {
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)p2->unk08;
-        *(long long*)&p1->unk08 = (long long)v;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        *(long long*)&dst->unk08 = (long long)v;
         int* rc = (int*)&v->unk10;
         *rc = *rc + 1;
-        return p1;
+        return dst;
     }
     case 3:
-        *(long long*)&p1->unk08 = p2->unk08;
-        return p1;
+        *(long long*)&dst->unk08 = src->unk08;
+        return dst;
     case 4:
-        *(int*)(long long*)&p1->unk08 = *(int*)&p2->unk08;
-        return p1;
+        *(int*)(long long*)&dst->unk08 = *(int*)&src->unk08;
+        return dst;
     case 6: {
-        Struct_140d0b700_o* o = (Struct_140d0b700_o*)p2->unk08;
+        Struct_140d0b700_o* o = (Struct_140d0b700_o*)src->unk08;
         if (o == 0) {
-            *(long long*)&p1->unk08 = 0;
-            return p1;
+            *(long long*)&dst->unk08 = 0;
+            return dst;
         }
         int tc = ((VfType)((void**)o->unk20)[0x10 / 8])(&o->unk20);
         if (tc == 0x17) {
-            *(char*)p1 = 8;
+            *(char*)dst = 8;
             Out out;
-            Struct_140d0b700_inv* inv = (Struct_140d0b700_inv*)p2->unk08;
+            Struct_140d0b700_inv* inv = (Struct_140d0b700_inv*)src->unk08;
             Struct_140d0b700_inner* inner =
                 (Struct_140d0b700_inner*)((VfFetch)((void**)inv->unk20)[0x60 / 8])(&inv->unk20, &out);
-            ((char*)p1)[0x18] = 0;
+            ((char*)dst)[0x18] = 0;
             Struct_140d0b700_v* v = inner->unk00;
-            *(long long*)&p1->unk08 = (long long)v;
+            *(long long*)&dst->unk08 = (long long)v;
             if (v != 0)
                 v->unk10 = (v->unk10 + 1) & 0x8fffffff;
-            *(long long*)&p1->unk10 = 0;
+            *(long long*)&dst->unk10 = 0;
             long long sp = inner->unk08;
             if (sp != 0)
-                GASFunctionRefBase_SetLocalFrame((long long*)&p1->unk08, (void*)sp, inner->unk10 & 1);
+                GASFunctionRefBase_SetLocalFrame((long long*)&dst->unk08, (void*)sp, inner->unk10 & 1);
             if (!(out.f & 2) && out.a != 0 && (out.a->unk10 & 0x3ffffff) != 0) {
                 out.a->unk10 = out.a->unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal(out.a);
             }
             out.a = 0;
             if (out.f & 1)
-                return p1;
+                return dst;
             if (out.b == 0)
-                return p1;
+                return dst;
             unsigned c = out.b->unk10;
             if ((c & 0x3ffffff) == 0)
-                return p1;
+                return dst;
             out.b->unk10 = c - 1;
             GRefCountBaseGC_323_ReleaseInternal(out.b);
-            return p1;
+            return dst;
         }
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)p2->unk08;
-        *(long long*)&p1->unk08 = (long long)v;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        *(long long*)&dst->unk08 = (long long)v;
         v->unk10 = (v->unk10 + 1) & 0x8fffffff;
-        return p1;
+        return dst;
     }
     case 7: {
-        int* pi = (int*)p2->unk08;
-        *(int**)(long long*)&p1->unk08 = pi;
+        int* pi = (int*)src->unk08;
+        *(int**)(long long*)&dst->unk08 = pi;
         if (pi != 0) {
             *pi = *pi + 1;
-            return p1;
+            return dst;
         }
         break;
     }
     case 8:
     case 0xc: {
-        ((char*)p1)[0x18] = 0;
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)p2->unk08;
-        *(long long*)&p1->unk08 = (long long)v;
+        ((char*)dst)[0x18] = 0;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        *(long long*)&dst->unk08 = (long long)v;
         if (v != 0)
             v->unk10 = (v->unk10 + 1) & 0x8fffffff;
-        *(long long*)&p1->unk10 = 0;
-        if (p2->unk10 != 0) {
-            GASFunctionRefBase_SetLocalFrame((long long*)&p1->unk08, (void*)p2->unk10, ((char*)p2)[0x18] & 1);
-            return p1;
+        *(long long*)&dst->unk10 = 0;
+        if (src->unk10 != 0) {
+            GASFunctionRefBase_SetLocalFrame((long long*)&dst->unk08, (void*)src->unk10, ((char*)src)[0x18] & 1);
+            return dst;
         }
         break;
     }
     case 9: {
-        Struct_140d0b700_v* v = (Struct_140d0b700_v*)p2->unk08;
-        *(long long*)&p1->unk08 = (long long)v;
+        Struct_140d0b700_v* v = (Struct_140d0b700_v*)src->unk08;
+        *(long long*)&dst->unk08 = (long long)v;
         v->unk10 = (v->unk10 + 1) & 0x8fffffff;
         break;
     }
     }
-    return p1;
+    return dst;
 }

@@ -230,13 +230,13 @@ extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* map);  // 140aa6680
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" unsigned int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" char* hkpLinkedCollidable_GetCollisionEntriesAddress_03970(char* a);  // 140c03970
 extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3, __int64 a4);  // 140c05d80
 
-extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionInput* a2, Struct_1410d6810_a3* a3) {
+extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Struct_1410d6810_a3* map /* src: GUESS (medium) */) {
     Struct_1410d6810_tls* tls = (Struct_1410d6810_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d6810_cur* cur = (Struct_1410d6810_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -248,7 +248,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
 
     int idx = 0;
     ++*(uint32_t*)&a1->world->criticalOperationsLockCount;
-    int64_t hashMod = a3->unk0C;
+    int64_t hashMod = map->unk0C;
 
     Map visited;
     visited.m_elem = 0;
@@ -261,7 +261,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
     todo.capacityAndFlags = 0x80000000;
 
     if ((int32_t)hashMod >= 0) {
-        uint64_t* p = (uint64_t*)a3->unk00;
+        uint64_t* p = (uint64_t*)map->unk00;
         for (int64_t i = 0; i <= hashMod; ++i) {
             if (*p != 0xFFFFFFFFFFFFFFFFULL)
                 break;
@@ -273,7 +273,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
     int curIdx = idx;
     if (idx <= (int32_t)hashMod) {
         do {
-            Struct_1410d6810_island* island = (Struct_1410d6810_island*)((Struct_1410d6810_unk00_el*)a3->unk00)[curIdx].unk08;
+            Struct_1410d6810_island* island = (Struct_1410d6810_island*)((Struct_1410d6810_unk00_el*)map->unk00)[curIdx].unk08;
             Struct_1410d6810_list* list = (Struct_1410d6810_list*)hkpLinkedCollidable_GetCollisionEntriesAddress_03970((char*)&island->unk20);
             int64_t count = list->unk08;
             if (count > 0) {
@@ -313,11 +313,11 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
                 } while (count);
             }
             hkReferencedObject_RemoveReference((RefObj*)island);
-            int64_t mod = a3->unk0C;
+            int64_t mod = map->unk0C;
             int nextIdx = curIdx + 1;
             if (nextIdx <= (int32_t)mod) {
                 int64_t j = nextIdx;
-                uint64_t* p = (uint64_t*)&((Struct_1410d6810_unk00_el*)a3->unk00)[nextIdx];
+                uint64_t* p = (uint64_t*)&((Struct_1410d6810_unk00_el*)map->unk00)[nextIdx];
                 do {
                     if (*p != 0xFFFFFFFFFFFFFFFFULL)
                         break;
@@ -330,7 +330,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
         } while (curIdx <= (int32_t)hashMod);
     }
 
-    hkMapBase_unsigned_long_long_unsigned_long_long_clear((char*)a3);
+    hkMapBase_unsigned_long_long_unsigned_long_long_clear((char*)map);
 
     int i = 0;
     if (todo.size > 0) {
@@ -339,15 +339,15 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
             Struct_1410d6810_entry* entry = (Struct_1410d6810_entry*)*(uint64_t*)((char*)todo.data + off);
             CdBodyPairBuffer buf;
             buf.unk08 = *(uint64_t*)&((Struct_1410d6810_data*)((char*)todo.data + off))->unk08;
-            uint64_t base = (unsigned long long)a2->dispatcher;
+            uint64_t base = (unsigned long long)input->dispatcher;
             buf.cur = buf.storage;
             buf.unk3050 = 0;
             buf.unk3030 = 0x7F7FFFEE;
-            *(unsigned long long*)&a2->collisionQualityInfo = base + 0x2790;
+            *(unsigned long long*)&input->collisionQualityInfo = base + 0x2790;
             buf.unk3090 = 0;
             int64_t typeOff = (int64_t)entry->unk10 << 6;
-            a2->createPredictiveAgents = *(uint32_t*)&((Struct_1410d6810_typeOff_b*)((char*)typeOff + base))->unk2760;
-            hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)a2, (__int64)&buf, entry->unk08);
+            input->createPredictiveAgents = *(uint32_t*)&((Struct_1410d6810_typeOff_b*)((char*)typeOff + base))->unk2760;
+            hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)input, (__int64)&buf, entry->unk08);
             if (hkOutOfMemoryState == 1)
                 break;
             if (buf.cur != buf.storage) {
@@ -356,7 +356,7 @@ extern "C" void sub_1410d6810(hkpContinuousSimulation* a1, hkpProcessCollisionIn
                     agent,
                     entry->unk18,
                     entry->unk20,
-                    (__int64)a2,
+                    (__int64)input,
                     &buf);
             }
             ++i;

@@ -29,9 +29,9 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned formID);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, int vfdelta, void* from, void* to, int isRef);  // 1415a97da
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" QueuedFile* QueuedFile_ctor(void* p, int a2, long long a3);  // 140fc7900
+extern "C" QueuedFile* QueuedFile_ctor(void* p, int priority, long long a3);  // 140fc7900
 extern "C" void IntrusivePtr_Assign(char* slot, void* obj);  // 1402b60c0
-extern "C" void TESLandTexture_QueueTexture(void* tex, int a2, QueuedFile* obj);  // 1402b6f70
+extern "C" void TESLandTexture_QueueTexture(void* tex, int id, QueuedFile* obj);  // 1402b6f70
 extern "C" void* MemoryManager_func_0b9b0();  // 14010b9b0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 #include <stdint.h>

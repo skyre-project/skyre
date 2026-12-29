@@ -25,16 +25,16 @@ struct Struct_140c318d0_a1 {
 static_assert(sizeof(Struct_140c318d0_a1) == 0x78, "Struct_140c318d0_a1 layout");
 }
 
-extern "C" long long hkConvexListAgent3_create(void* a1, long long a2, void* a3);  // 140c31240
-extern "C" uint64_t hkConvexListAgent3_process(uint64_t* a1, char* a2, unsigned char* a3, __m128* a4, void** a5);  // 140c31270
+extern "C" long long hkConvexListAgent3_create(void* a1, long long agent3Input, void* agentEntry);  // 140c31240
+extern "C" uint64_t hkConvexListAgent3_process(uint64_t* a1, char* entry, unsigned char* cache, __m128* a4, void** output);  // 140c31270
 extern "C" void sub_140c31790();
 extern "C" void hkPredGskAgent3_cleanup_Thunk(__int64 aw1, __int64 aw2, __int64 aw3, __int64 aw4);  // 140c317c0
 extern "C" void sub_140c317d0(char* a, char* b);
 extern "C" void sub_140c317f0();
 extern "C" void sub_140c31810();
 extern "C" void sub_140c31830();
-extern "C" void hkConvexListAgent3_updateFilter(char* a1, char* a2, void* a3, void** a4, void* a5, void* a6, void* a7);  // 140c31960
-extern "C" __int64 hkConvexListAgent3_calcStatistics(__int64 a1, char* a2, void* a3, char* a4);  // 140c319f0
+extern "C" void hkConvexListAgent3_updateFilter(char* a1, char* a2, void* a3, void** a4, void* cdBody, void* collisionInput, void* contactMgr);  // 140c31960
+extern "C" __int64 hkConvexListAgent3_calcStatistics(__int64 a1, char* data, void* input, char* collector);  // 140c319f0
 extern "C" void sub_140c31a50(char* a, char* b, char* c);
 extern "C" void Agent3Track_warpTime();  // 140c31a70
 

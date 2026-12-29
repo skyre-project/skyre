@@ -59,12 +59,12 @@ __forceinline void SetNum(char* obj, char* movie, const char* name, unsigned len
 }
 }
 
-extern "C" void sub_140da38b0(GASMatrixObject* self, char* environment, float* a3) {
+extern "C" void sub_140da38b0(GASMatrixObject* self, char* environment, float* matrix /* src: GUESS (medium) */) {
     char* obj = (char*)&self->unk20;
-    SetNum(obj, environment, DAT_141a2b3c8, 1, a3[0]);
-    SetNum(obj, environment, DAT_141a2b3d4, 1, a3[3]);
-    SetNum(obj, environment, DAT_141a31208, 1, a3[1]);
-    SetNum(obj, environment, DAT_141a2b3cc, 1, a3[4]);
-    SetNum(obj, environment, str_tx, 2, a3[2]);
-    SetNum(obj, environment, str_ty, 2, a3[5]);
+    SetNum(obj, environment, DAT_141a2b3c8, 1, matrix[0]);
+    SetNum(obj, environment, DAT_141a2b3d4, 1, matrix[3]);
+    SetNum(obj, environment, DAT_141a31208, 1, matrix[1]);
+    SetNum(obj, environment, DAT_141a2b3cc, 1, matrix[4]);
+    SetNum(obj, environment, str_tx, 2, matrix[2]);
+    SetNum(obj, environment, str_ty, 2, matrix[5]);
 }

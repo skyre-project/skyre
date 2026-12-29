@@ -62,12 +62,12 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
-extern "C" void* Delete_551f0(void** a1);  // 1413551f0
-extern "C" void bnet_Request_KeepResponse_55ca0(void* a1, void* a2);  // 141355ca0
+extern "C" void* Delete_551f0(void** object);  // 1413551f0
+extern "C" void bnet_Request_KeepResponse_55ca0(void* self, void* response);  // 141355ca0
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" unsigned long long bnet_Mods_ConvertGetCollectionIdFromLegacyIdResponse(const char* a1, unsigned long long* a2, unsigned long long* a3, const char* a4);  // 1413ff9b0
+extern "C" unsigned long long bnet_Mods_ConvertGetCollectionIdFromLegacyIdResponse(const char* a1, unsigned long long* collectionId, unsigned long long* out, const char* a4);  // 1413ff9b0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -95,14 +95,14 @@ struct MsgBuf {
 
 }  // namespace
 
-extern "C" void** sub_141355900(uint64_t* a1, void** a2, Struct_14134a900* a3) {
+extern "C" void** sub_141355900(uint64_t* a1, void** a2, Struct_14134a900* response /* src: GUESS (medium) */) {
     const char* jsonNode = (const char*)a2;
-    bnet_Request_KeepResponse_55ca0(a1, a3);
-    long long err = bnet_Mods_MapError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
+    bnet_Request_KeepResponse_55ca0(a1, response);
+    long long err = bnet_Mods_MapError(response->unk0C, response->unk10, response->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)response)) {
         (*(void (**)(uint64_t*, void**, long long))(*a1 + 0x20))(a1, a2, err);
     } else {
-        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        char* root = bnet_HttpResponse_GetJson((char*)response);
         if (FindJsonNode(root, "platform.response", (char*)&jsonNode)) {
             (*(void (**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {

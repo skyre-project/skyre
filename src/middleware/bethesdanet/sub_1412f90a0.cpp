@@ -91,14 +91,14 @@ static_assert(sizeof(Struct_1412f90a0_a4) == 0x168, "Struct_1412f90a0_a4 layout"
 extern "C" void* bnet_ServerTable_ServerTable_FromSettings(char* a1, char* a2);  // 141383eb0
 extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" void sub_141345670(char* a1, void* a2, void* a3, char* a4, void* a5, void* a6);
+extern "C" void sub_141345670(char* self, void* servers, void* product, char* options, void* callable1, void* callable2);
 extern "C" void* bnet_CompositeJob_ctor(void* self);  // 1412f8c30
 extern "C" long long bnet_Thread_Start(void* self, unsigned long long affinity, int priority, const char* name);  // 141385700
 extern "C" bool bnet_Thread_WaitUntilReady_B7C0(char* a1);  // 1412fd640
 extern "C" bool bnet_Thread_WaitUntilReady_D828(char* a1);  // 1412fd520
-extern "C" void* bnet_SharedMutex_ctor(void* a1);  // 1413821d0
-extern "C" char* bnet_Utilities_GenerateUUID(char* a1);  // 14133edd0
-extern "C" void bnet_Client_AddEvent(char* a1, int a2, void* a3, const void* a4);  // 1413486a0
+extern "C" void* bnet_SharedMutex_ctor(void* lock);  // 1413821d0
+extern "C" char* bnet_Utilities_GenerateUUID(char* self);  // 14133edd0
+extern "C" void bnet_Client_AddEvent(char* self, int unk00, void* error, const void* text);  // 1413486a0
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
@@ -116,18 +116,18 @@ struct Tmp20 {
 };
 }
 
-extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2, void* a3, Struct_1412f90a0_a4* a4, void* a5, void* a6) {
+extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2, void* product /* src: GUESS (medium) */, Struct_1412f90a0_a4* options /* src: GUESS (medium) */, void* a5, void* a6) {
     Tmp20 tmp;
-    sub_141345670((char*)a1, bnet_ServerTable_ServerTable_FromSettings(tmp.raw, (char*)a2), a3, (char*)a4, a5, a6);
+    sub_141345670((char*)a1, bnet_ServerTable_ServerTable_FromSettings(tmp.raw, (char*)a2), product, (char*)options, a5, a6);
     CRT_EHVectorDestructorIterator(tmp.raw, 0x448, 0x14, (void (*)(void*))bnet_ServerAddress_dtor);
 
-    a1->unkB7B8 = a4->unk30;
+    a1->unkB7B8 = options->unk30;
     bnet_CompositeJob_ctor(&a1->unkB7C0);
     a1->unkB7C0 = vtbl_141ae65f8;
     a1->unkB7D8 = vtbl_141ae6648;
 
-    int prio1 = a4->unk158;
-    unsigned long long aff1 = a4->unk160;
+    int prio1 = options->unk158;
+    unsigned long long aff1 = options->unk160;
     void** cb1 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     cb1[0] = vtbl_141ae6c30;
     cb1[1] = (void*)bnet_Thread_WaitUntilReady_B7C0;
@@ -136,9 +136,9 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2,
     a1->unkB940 = 0;
     a1->unkB948 = 0;
     a1->unkB950 = bnet_Thread_Start(&a1->unkB938, aff1, prio1, str_BDKUserThread);
-    a1->unkB958 = a4->unk04;
+    a1->unkB958 = options->unk04;
     a1->unkB959 = 0;
-    a1->unkB95C = a4->unk00;
+    a1->unkB95C = options->unk00;
     a1->unkB960 = 0;
 
     unsigned int ticks = crt_Xtime_get_ticks();
@@ -169,8 +169,8 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2,
     bnet_CompositeJob_ctor(&a1->unkD828);
     a1->unkD828 = vtbl_141ae6658;
     a1->unkD840 = vtbl_141ae66a8;
-    int prio2 = a4->unk148;
-    unsigned long long aff2 = a4->unk150;
+    int prio2 = options->unk148;
+    unsigned long long aff2 = options->unk150;
     void** cb2 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     cb2[0] = vtbl_141ae6c30;
     cb2[1] = (void*)bnet_Thread_WaitUntilReady_D828;

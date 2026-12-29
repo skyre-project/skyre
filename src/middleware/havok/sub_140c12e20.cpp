@@ -134,17 +134,17 @@ extern "C" void hkSolver_SolveBallSocketChain(void* info, void* step, void* accs
 extern "C" void hkSolver_SolveChain3Rows(void* info, void* step, void* accs, void* schema, float* temps);  // 140c1dee0
 extern "C" void hkSolver_SolvePoweredChain6Rows(void* info, void* step, void* accs, void* schema, float* temps);  // 140c1e4b0
 
-extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
+extern "C" int sub_140c12e20(SolverInfo* info /* src: GUESS (medium) */, char* elements /* src: GUESS (low) */, __m128* accums /* src: GUESS (medium) */, float* elemTemps /* src: GUESS (low) */) {
     if (!HK_flyingcolors_solver) {
         hkpProcessFlyingColors(&HK_flyingcolors_solver);
         if (!HK_flyingcolors_solver)
             return 0;
     }
 
-    const __m128 grav = a1->v10;  // [rbp+0xb0]
+    const __m128 grav = info->v10;  // [rbp+0xb0]
 
     // ---- phase 1: rotation -> quaternion, gravity ----
-    __m128* acc = a3;
+    __m128* acc = accums;
     while ((uintptr_t)acc < (uintptr_t)-1) {
         unsigned t0 = *(uint8_t*)acc;
         if (t0 == 0) {
@@ -290,7 +290,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
     // ---- phase 2: iterations ----
     __m128 damp;
     {
-        float f = a1->f120 * a1->v40.m128_f32[0];
+        float f = info->f120 * info->v40.m128_f32[0];
         damp = _mm_set1_ps(f);  // [rsp+0x50]
     }
 
@@ -298,14 +298,14 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
     __m128 dummyB[8];  // [rbp+0x540]
     StepInfo step;  // [rsp+0x70]
 
-    for (int iter = 0; iter < a1->numIter; ++iter) {
-        int subLeft = a1->numSubIter;  // [rbp-0x10]
+    for (int iter = 0; iter < info->numIter; ++iter) {
+        int subLeft = info->numSubIter;  // [rbp-0x10]
         step.factor = 1.0f;
         step.iter = iter;
 
         for (;;) {
-            char* s = a2;
-            float* t = a4;
+            char* s = elements;
+            float* t = elemTemps;
             if (TYPE(s) != 0) {
                 __m128* A;
                 __m128* B;
@@ -317,8 +317,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                     A = dummyA;
                     B = dummyB;
                 } else {
-                    A = &a3[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk04];
-                    B = &a3[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk06];
+                    A = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk04];
+                    B = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk06];
                     s += 0x20;
                 }
 
@@ -328,8 +328,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         goto pass_done;
                     case 1:
                     hdr:
-                        A = &a3[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk04];
-                        B = &a3[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk06];
+                        A = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk04];
+                        B = &accums[8 * (uint64_t)((Struct_140c12e20_s*)s)->unk06];
                         s += 0x20;
                         continue;
                     case 2:
@@ -399,7 +399,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             __m128 q1 = Q(1);
                             float k = F(12);
                             float bias = F(3);
-                            float kt = k * a1->v40.m128_f32[0];
+                            float kt = k * info->v40.m128_f32[0];
                             __m128 v = _mm_add_ps(
                                 _mm_mul_ps(
                                     _mm_add_ps(_mm_add_ps(_mm_mul_ps(B[5], Q(2)), _mm_mul_ps(A[5], q1)),
@@ -515,7 +515,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             float acc2 = (fac * F(14)) + t[2];
                             t[2] = acc2;
                             float k = F(15);
-                            float kt = k * a1->v40.m128_f32[0];
+                            float kt = k * info->v40.m128_f32[0];
                             __m128 v = _mm_add_ps(
                                 _mm_mul_ps(
                                     _mm_add_ps(_mm_add_ps(_mm_mul_ps(Q(2), B[5]), _mm_mul_ps(Q(1), A[5])),
@@ -608,12 +608,12 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             __m128 q1 = Q(1);
                             float k = F(10);
                             float bias = F(7);
-                            float kt = k * a1->v40.m128_f32[0];
+                            float kt = k * info->v40.m128_f32[0];
                             float cur = t[0];
                             float jw = F(3);
                             __m128 v = _mm_add_ps(
                                 _mm_mul_ps(_mm_add_ps(_mm_mul_ps(B[5], q1), _mm_mul_ps(A[5], Q(0))), SET(kt)),
-                                _mm_mul_ps(SET(a1->f08),
+                                _mm_mul_ps(SET(info->f08),
                                            _mm_add_ps(_mm_mul_ps(q1, _mm_sub_ps(B[2], B[5])),
                                                       _mm_mul_ps(Q(0), _mm_sub_ps(A[2], A[5])))));
                             float h = HS(v);
@@ -681,7 +681,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                             float bias = F(7) + acc2;
                             __m128 b5 = _mm_mul_ps(B[5], q1);
                             __m128 b2 = _mm_mul_ps(_mm_sub_ps(B[2], B[5]), q1);
-                            float kt = k * a1->v40.m128_f32[0];
+                            float kt = k * info->v40.m128_f32[0];
                             __m128 v = _mm_add_ps(
                                 _mm_mul_ps(_mm_add_ps(b5, _mm_mul_ps(A[5], Q(0))), SET(kt)),
                                 _mm_mul_ps(_mm_add_ps(b2, _mm_mul_ps(_mm_sub_ps(A[2], A[5]), Q(0))), SET(F(12))));
@@ -715,8 +715,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         continue;
                     }
                     case 0x10: {
-                        __m128 tau = _mm_sub_ps(a1->v40, kVec4_1_copy3);
-                        __m128 kk = SET(a1->f10c);
+                        __m128 tau = _mm_sub_ps(info->v40, kVec4_1_copy3);
+                        __m128 kk = SET(info->f10c);
                         __m128 wb = _mm_add_ps(_mm_mul_ps(B[5], tau), B[2]);
                         __m128 pa = _mm_mul_ps(_mm_add_ps(A[1], _mm_mul_ps(A[4], tau)), kk);
                         __m128 wa5 = _mm_mul_ps(A[5], tau);
@@ -1361,7 +1361,7 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         float fi = iter;
                         __m128* p = (__m128*)((uintptr_t)A ^
                                               ((uintptr_t)(intptr_t)(-((Struct_140c12e20_s*)s)->unk10) & ((uintptr_t)A ^ (uintptr_t)B)));
-                        fi = fi * a1->v30.m128_f32[0];
+                        fi = fi * info->v30.m128_f32[0];
                         __m128 sum = _mm_add_ps(Q(0), p[1]);
                         __m128 off = _mm_mul_ps(SP(_mm_set_ss(fi), 0x00), Q(0));
                         p[1] = sum;
@@ -1388,17 +1388,17 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         continue;
                     }
                     case 0x1E:
-                        hkSolver_SolveBallSocketChain(a1, &step, a3, s, t);
+                        hkSolver_SolveBallSocketChain(info, &step, accums, s, t);
                         t += ((Struct_140c12e20_s*)s)->unk02;
                         s += *(uint32_t*)&((Struct_140c12e20_s*)s)->unk04;
                         continue;
                     case 0x1F:
-                        hkSolver_SolveChain3Rows(a1, &step, a3, s, t);
+                        hkSolver_SolveChain3Rows(info, &step, accums, s, t);
                         t += (int64_t)(int)(3 * ((Struct_140c12e20_s*)s)->unk02);
                         s += *(uint32_t*)&((Struct_140c12e20_s*)s)->unk04;
                         continue;
                     case 0x20:
-                        hkSolver_SolvePoweredChain6Rows(a1, &step, a3, s, t);
+                        hkSolver_SolvePoweredChain6Rows(info, &step, accums, s, t);
                         t += (int64_t)(int)(6 * ((Struct_140c12e20_s*)s)->unk04);
                         s += *(uint32_t*)&((Struct_140c12e20_s*)s)->unk10;
                         continue;
@@ -1416,8 +1416,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
         }
 
         // ---- integrate pass ----
-        bool last = iter == a1->numIter - 1;
-        __m128* p = a3;
+        bool last = iter == info->numIter - 1;
+        __m128* p = accums;
         if ((uintptr_t)p < (uintptr_t)-1) {
             for (;;) {
                 unsigned ty = *(uint8_t*)p;
@@ -1425,8 +1425,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                     for (;;) {
                         __m128 al = _mm_and_ps(p[1], kMask_AllA_copy2);
                         __m128 aw = _mm_and_ps(p[2], kMask_AllA_copy2);
-                        const float* dz = a1->deact[((AccHeader*)p)->deactClass];
-                        __m128 thr = SET(a1->f00);
+                        const float* dz = info->deact[((AccHeader*)p)->deactClass];
+                        __m128 thr = SET(info->f00);
                         __m128 ok = _mm_and_ps(_mm_and_ps(_mm_cmplt_ps(aw, DAT_141a10060), _mm_cmplt_ps(al, DAT_141a10060)),
                                                _mm_cmpeq_ps(p[1], p[1]));
                         __m128 e = _mm_add_ps(_mm_mul_ps(aw, SET(dz[2])), _mm_mul_ps(SET(dz[1]), al));
@@ -1446,8 +1446,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                         __m128 dl = _mm_sub_ps(p[1], p[4]);
                         __m128 g = _mm_mul_ps(grav, SET(((AccHeader*)p)->gravityFactor));
                         __m128 dw = _mm_sub_ps(p[2], p[5]);
-                        p[4] = _mm_add_ps(p[4], _mm_mul_ps(a1->v30, dl));
-                        __m128 nw = _mm_add_ps(_mm_mul_ps(a1->v30, dw), p[5]);
+                        p[4] = _mm_add_ps(p[4], _mm_mul_ps(info->v30, dl));
+                        __m128 nw = _mm_add_ps(_mm_mul_ps(info->v30, dw), p[5]);
                         p[5] = nw;
                         if (last) {
                             p[4] = _mm_mul_ps(damp, p[4]);
@@ -1468,8 +1468,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                     if (ty == 2) {
                         __m128 al = _mm_and_ps(p[1], kMask_AllA_copy2);
                         __m128 aw = _mm_and_ps(p[2], kMask_AllA_copy2);
-                        const float* dz = a1->deact[((AccHeader*)p)->deactClass];
-                        __m128 thr = SET(a1->f00);
+                        const float* dz = info->deact[((AccHeader*)p)->deactClass];
+                        __m128 thr = SET(info->f00);
                         int m = _mm_movemask_ps(_mm_and_ps(
                                     _mm_cmpeq_ps(p[2], p[2]),
                                     _mm_and_ps(_mm_cmpeq_ps(p[1], p[1]),
@@ -1493,8 +1493,8 @@ extern "C" int sub_140c12e20(SolverInfo* a1, char* a2, __m128* a3, float* a4) {
                     __m128 g = _mm_mul_ps(kVec4_Zero_copy2, SET(((AccHeader*)p)->gravityFactor));
                     __m128 dl = _mm_sub_ps(p[1], p[4]);
                     __m128 dw = _mm_sub_ps(p[2], p[5]);
-                    p[4] = _mm_add_ps(p[4], _mm_mul_ps(a1->v30, dl));
-                    __m128 nw = _mm_add_ps(p[5], _mm_mul_ps(a1->v30, dw));
+                    p[4] = _mm_add_ps(p[4], _mm_mul_ps(info->v30, dl));
+                    __m128 nw = _mm_add_ps(p[5], _mm_mul_ps(info->v30, dw));
                     p[5] = nw;
                     if (last) {
                         p[4] = _mm_mul_ps(p[4], damp);

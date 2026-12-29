@@ -65,10 +65,10 @@ struct BSStr;
 struct IAllocatorFunctor;
 }
 
-extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
+extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
-extern "C" void sub_1409732f0(void* a1, void* a2);
+extern "C" void sub_1409732f0(void* arr, void* src);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140543db0_result) == 0x38, "Struct_140543db0_result 
 // Opaque_140543db0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140543db0_result;
 
-extern "C" void* AnimationSetDataSingleton_FindAnimationSet(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 1405452a0
-extern "C" bool sub_140544ec0(void* a1, void* a2);
+extern "C" void* AnimationSetDataSingleton_FindAnimationSet(void* keyPtr, void* a2, void* table, void* a4, void* a5, void* a6);  // 1405452a0
+extern "C" bool sub_140544ec0(void* table, void* scrap);
 
 extern "C" bool sub_140543db0(char* self /* src: GUESS (medium) */, char* request /* src: GUESS (low) */, char* target /* src: GUESS (low) */, char* flags /* src: GUESS (low) */, Struct_140544ab0* out /* src: GUESS (low) */) {
     union {

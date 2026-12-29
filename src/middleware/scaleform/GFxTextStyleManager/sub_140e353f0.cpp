@@ -9,7 +9,7 @@
 extern "C" unsigned long long crt_wcslen(void* a);  // 140cfc570
 extern "C" void GString_ctor_fc9d0(void** h);  // 140cfc9d0
 extern "C" void GString_AppendString_fde30(void** h, void* a, unsigned long long n);  // 140cfde30
-extern "C" long long GFxTextStyleManager_GetStyle_352a0(char* a1, int a2, void** h);  // 140e352a0
+extern "C" long long GFxTextStyleManager_GetStyle_352a0(char* self, int refCountValue, void** h);  // 140e352a0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e353f0(GFxTextStyleManager* self /* src: GUESS (low) */, int mode /* src: GUESS (low) */, void* text /* src: GUESS (medium) */, unsigned long long maxLen /* src: GUESS (medium) */) {

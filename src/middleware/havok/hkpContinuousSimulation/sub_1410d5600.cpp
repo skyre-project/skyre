@@ -131,7 +131,7 @@ extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" void hkpWorldCallbackUtil_fireIslandPostCollideCallback(void* a1, void* a2, void* a3);  // 140b6c110
 extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(void* a1, void* a2, int a3, void* a4, void* a5);  // 1410d4790
-extern "C" void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(void* a1, void* a2, void* a3);  // 1410d5280
+extern "C" void hkpContinuousSimulation_collideIslandNarrowPhaseContinuous(void* a1, void* a2, void* input);  // 1410d5280
 
 namespace {
 

@@ -173,7 +173,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void sub_140bb9c00(char* p);
 extern "C" __int64 hkStringPtr_printf(void* self, const char* fmt, ...);  // 140aa7870
-extern "C" bool* hkVector4_isNormalized3(__m128* a1, bool* a2, float a3);  // 140aa7540
+extern "C" bool* hkVector4_isNormalized3(__m128* self, bool* result, float tolerance);  // 140aa7540
 extern "C" char DAT_141a04960[];
 extern "C" char DAT_141a049b0[];
 extern "C" char DAT_141a04a00[];

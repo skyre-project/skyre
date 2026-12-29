@@ -29,9 +29,10 @@ extern "C" char DAT_141ad8d50[];
 extern "C" char DAT_141ad8d58[];
 extern "C" char DAT_141ad26f8[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412b1dc0(Struct_1412b1dc0_a1* a1) {
     const char* s;
-    unsigned int v2 = BSPlatform_GetBNetResultFromError(a1->unk08);
+    unsigned int bNetResultFromError = BSPlatform_GetBNetResultFromError(a1->unk08);
     switch (a1->unk00) {
     case 0: s = str_Unknown_copy3; break;
     case 1: s = str_Initialization; break;
@@ -43,6 +44,6 @@ extern "C" void sub_1412b1dc0(Struct_1412b1dc0_a1* a1) {
     default: s = str_null_4; break;
     }
     void* r = BNetErrorCodeToString(a1->unk08);
-    void* r9 = BSPlatform_GetErrorName(v2);
+    void* r9 = BSPlatform_GetErrorName(bNetResultFromError);
     bnet_DebugPrint_Stripped(str_BDKInternalErrorResult, s, &a1->unk20, r9, r);
 }

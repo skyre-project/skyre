@@ -210,7 +210,7 @@ struct TESForm;
 struct Opaque_140229a20_targetObj;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void BaseExtraList_RemoveExtraByType_0x28(void* a);  // 14016e890
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 extern "C" char desc_1420dba80[];
 extern "C" char desc_1420dc328[];
 namespace {

@@ -72,11 +72,12 @@ struct Obj;
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" void GArrayDataBase_GPtr_GFxASCharacter_ResizeNoConstruct(void* a, void* b, long long c);  // 140d65710
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char DAT_141a29800[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams* params) {
     unsigned long long unk130;
     unsigned long long i;
@@ -85,7 +86,7 @@ extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams
     char* unk258;
     bool memberFound;
     Struct_140d5f1e0_v13* child;
-    Struct_140d5f1e0* v14;
+    Struct_140d5f1e0* array;
     char* childHolder;
     Struct_140d5f1e0_v17* constStringNode;
     char buffer[56];
@@ -126,9 +127,9 @@ extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams
                     params->TabIndexed = 1;
                 }
                 if (((*(bool (**)(char*))(*(char**)child + 0x1a8))((char*)child) || (params->InclFocusEnabled && (*(bool (**)(char*))(*(char**)child + 0x1b8))((char*)child))) && (!params->TabIndexed || child->unkEC > 0)) {
-                    v14 = (Struct_140d5f1e0*)params->Array;
-                    GArrayDataBase_GPtr_GFxASCharacter_ResizeNoConstruct(params->Array, v14->unk18, (long long)v14->unk08 + 1);
-                    childHolder = (char*)&((unsigned long long*)v14->unk00)[(long long)v14->unk08];
+                    array = (Struct_140d5f1e0*)params->Array;
+                    GArrayDataBase_GPtr_GFxASCharacter_ResizeNoConstruct(params->Array, array->unk18, (long long)array->unk08 + 1);
+                    childHolder = (char*)&((unsigned long long*)array->unk00)[(long long)array->unk08];
                     ++child->unk08;
                     *(void**)(childHolder - 8) = child;
                 }

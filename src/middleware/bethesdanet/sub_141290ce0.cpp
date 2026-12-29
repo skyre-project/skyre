@@ -4,8 +4,8 @@
 #include <stdint.h>
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
-extern "C" void* bnet_Library_AddUser(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 1413045a0
-extern "C" __int64 bnet_UserRegistry_FindKey(__int64 a1);  // 141305380
+extern "C" void* bnet_Library_AddUser(void* a1, void* persistentUuid, unsigned int a3, unsigned int platform);  // 1413045a0
+extern "C" __int64 bnet_UserRegistry_FindKey(__int64 session);  // 141305380
 
 namespace {
 struct RefBlock {
@@ -31,16 +31,16 @@ struct SharedPtr {
 };
 }  // namespace
 
-extern "C" uint64_t sub_141290ce0(char* a1, unsigned int a2, unsigned int a3, __int64* out /* src: GUESS (medium) */) {
+extern "C" uint64_t sub_141290ce0(char* persistentUuid /* src: GUESS (medium) */, unsigned int a2, unsigned int platform /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */) {
     if (!bnet_Library_IsRunning()) {
         return 0x1000000000006ULL;
     }
-    if (!a1 || !*a1) {
+    if (!persistentUuid || !*persistentUuid) {
         return 0x1000000000001ULL;
     }
     {
         SharedPtr sp;
-        bnet_Library_AddUser(&sp, a1, a2, a3);
+        bnet_Library_AddUser(&sp, persistentUuid, a2, platform);
         *out = bnet_UserRegistry_FindKey(sp.ptr);
     }
     return 0;

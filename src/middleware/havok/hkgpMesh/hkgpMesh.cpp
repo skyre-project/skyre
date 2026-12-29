@@ -19,7 +19,7 @@ struct Struct_141151920_a1 {
 };
 static_assert(sizeof(Struct_141151920_a1) == 0xA, "Struct_141151920_a1 layout");
 }
-extern "C" void** hkgpMesh_dtor_3ffc0(char* a1);  // 14113ffc0
+extern "C" void** hkgpMesh_dtor_3ffc0(char* self);  // 14113ffc0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 struct ArrData;
@@ -142,9 +142,9 @@ int hkgpMesh::countParts() {
 
 // sub_141146130  name: hkgpMesh::setVerticesTag  // src: COMMUNITY (CrashLogger; the code agrees: writes the tag to every element of the mesh list)
 // Sets field +0x54 on every node in the singly-linked list rooted at +0x18.
-void hkgpMesh::setVerticesTag_46130(uint32_t a2) {
+void hkgpMesh::setVerticesTag_46130(uint32_t mark /* src: GUESS (low) */) {
     SKD_FN(141146130);
     Struct_141146130_a1* a1 = (Struct_141146130_a1*)this;
     for (Struct_141146130_p* p = a1->unk18; p; p = p->unk00)
-        p->unk54 = a2;
+        p->unk54 = mark;
 }

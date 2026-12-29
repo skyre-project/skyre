@@ -52,16 +52,17 @@ struct BStr {
 
 // Retail takes TWO arguments and calls sub_140ab5560 with one (it reads only rcx); the invented 3rd parameter was
 // read from r8 and passed in rdx.
-extern "C" void sub_140b2c410(hkbCharacterStringData* a1, long long a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140b2c410(hkbCharacterStringData* strings /* src: GUESS (low) */, long long rootGenerator /* src: GUESS (low) */) {
     char tab[0x18];
     hkCachedHashMap_ctor_b5560((void**)tab);
-    if (a1) {
+    if (strings) {
         int v4 = 0;
-        long long n = a1->animationNames.size;
+        long long n = strings->animationNames.size;
         for (long long i = 0; i < n; ++i) {
-            void** d = (void**)a1->animationNames.data;
-            char* v7 = BSConvertStringData((char*)((unsigned long long)d[i] & ~1ull));
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tab, v7, (void*)(long long)v4);
+            void** d = (void**)strings->animationNames.data;
+            char* key = BSConvertStringData((char*)((unsigned long long)d[i] & ~1ull));
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tab, key, (void*)(long long)v4);
             v4++;
         }
     }
@@ -69,7 +70,7 @@ extern "C" void sub_140b2c410(hkbCharacterStringData* a1, long long a2) {
     arr.data = 0;
     arr.size = 0;
     arr.cap = 0x80000000u;
-    hkbUtils_collectNodesByClass(hkbClipGeneratorClass, a2, 0, 2, &arr);
+    hkbUtils_collectNodesByClass(hkbClipGeneratorClass, rootGenerator, 0, 2, &arr);
     long long cnt = arr.size;
     for (long long j = 0; j < cnt; ++j) {
         Struct_140b2c410_v10* v10 = (Struct_140b2c410_v10*)arr.data[j];

@@ -9,7 +9,7 @@
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 
 extern "C" unsigned char* sub_140d2cce0(GASEnvironment* self, unsigned char* out, unsigned index) {
     char* stackValue = 0;

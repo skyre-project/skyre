@@ -23,7 +23,7 @@ extern "C" char* DAT_14219e540;
 extern "C" int DAT_14219e548;
 extern "C" char DAT_141b58020[];
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int a5);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int elementSize, int a5);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char* s, int a3);  // 140639b90
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, const TESForm* other, int a3);  // 140639b00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
@@ -46,7 +46,7 @@ struct RefPtr {
 };
 }
 struct Obj;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0

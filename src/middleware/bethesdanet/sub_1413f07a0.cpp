@@ -1,7 +1,7 @@
 // name: UnescapeJsonText_1413f07a0  // src: GUESS (confidence: high) (goes over a JSON text, turns the escapes into characters and appends them)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413f07a0: JSON string unescape into destination string buffer.
-extern "C" void FixedString_Append_70a00(long long* p1, long long p2, unsigned long long p3);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
 extern "C" unsigned short bnet_ParseHex4(void* self, long long p2, long long p3, long long p4);  // 14128edf0
 
 namespace {

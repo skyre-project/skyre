@@ -31,9 +31,9 @@ extern "C" void** DAT_14369adb0;
 extern "C" unsigned int DAT_14369adc0;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* a1);  // 1415e2cc0
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* slot);  // 1415e2cc0
 extern "C" char* vector_Emplace_reallocate_1de30(void* v, MarketplaceContent* where, MarketplaceContent* val);  // 14011de30
-extern "C" void MarketplaceCategory_AddItems(void* a1, const void* a2, bool a3, bool a4);  // 1415d0a20
+extern "C" void MarketplaceCategory_AddItems(void* category, const void* contents, bool addTag, bool lastOnes);  // 1415d0a20
 extern "C" void DestroyElementVector(void* p);  // 14011d100
 
 namespace {

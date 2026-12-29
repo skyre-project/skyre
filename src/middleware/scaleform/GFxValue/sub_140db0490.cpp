@@ -2,7 +2,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GVClass_141a32e88.h"
 #include "global_names.h"  // global names
-extern "C" GVClass_141a32e88* sub_140db0490(GVClass_141a32e88* a1, unsigned int a2);
+extern "C" GVClass_141a32e88* sub_140db0490(GVClass_141a32e88* self, unsigned int flags);
 struct Rec;
 extern "C" char DAT_141a32d90[];
 extern "C" char DAT_141a32dd8[];

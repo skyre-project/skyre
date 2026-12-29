@@ -67,7 +67,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_UpdateMarketplaceContent(MarketplaceContentRecord* self);  // 1405882b0
 extern "C" bool BSPlatform_IsErrorResult(int code);  // 140591b80
-extern "C" long long BNETRequester_StartRequest_f55d0(void* a1, unsigned int a2, void* a3, void* a4, void* a5, int a6);  // 1405f55d0
+extern "C" long long BNETRequester_StartRequest_f55d0(void* self, unsigned int requestCode, void* key, void* a4, void* a5, int a6);  // 1405f55d0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 

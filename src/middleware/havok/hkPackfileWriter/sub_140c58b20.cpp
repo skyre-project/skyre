@@ -23,7 +23,7 @@ extern "C" char DAT_14325b250[];
 extern "C" char DAT_14325b2a0[];
 extern "C" char DAT_14325b1b0[];
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
 extern "C" void* sub_140c58b20(hkPackfileWriter* a1, Options* options /* name src: FO4_PDB */ /* src: FO4_PDB */) {
     hkPackfileWriter* s = a1;

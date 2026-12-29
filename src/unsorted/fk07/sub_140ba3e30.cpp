@@ -27,7 +27,7 @@ struct Struct_140ba3e30_a2 {
 static_assert(sizeof(Struct_140ba3e30_a2) == 0x38, "Struct_140ba3e30_a2 layout");
 }
 
-extern "C" void hkpTriggerVolume_addEvent(hkpTriggerVolume* a1, hkReferencedObject* a2, int a3);  // 140ba4900
+extern "C" void hkpTriggerVolume_addEvent(hkpTriggerVolume* self, hkReferencedObject* obj, int val);  // 140ba4900
 
 extern "C" void sub_140ba3e30(hkpContactListener* listenerBase /* src: GUESS (low) */, Struct_140ba3e30_a2* pairEvent /* src: GUESS (low) */) {
     *(char*)&pairEvent->unk30->unk13 |= 8;

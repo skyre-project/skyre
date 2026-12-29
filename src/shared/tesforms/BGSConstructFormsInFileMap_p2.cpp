@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_1401fa670_newNode) == 0x30, "Struct_1401fa670_newNod
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);
-extern "C" long long sub_1401f9880(void* self, TESWorldSpace* a2, unsigned int a3, unsigned int a4, void* a5, int a6, int a7);
+extern "C" long long sub_1401f9880(void* self, TESWorldSpace* a2, unsigned int keyLo, unsigned int keyHi, void* form, int a6, int a7);
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* slot, void* out);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -70,7 +70,7 @@ extern "C" char DAT_1420791f4[];
 
 // sub_1401fa670  name: BGSConstructFormsInFileMap::AddCellForm  // src: LE_MAP (matched by reading the code, confidence: high: worldspace, cell x and y, form; AddForm calls it for exterior references; LE map)
 // Lazy-init node at this+0x38, hash lookup by form->formID, allocate-on-miss, then dispatch to sub_1401f9880.
-long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GUESS (medium) */, unsigned arg3 /* src: GUESS (low) */, unsigned arg4 /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */) {
+long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GUESS (medium) */, unsigned keyLo /* src: GUESS (low) */, unsigned keyHi /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */) {
     SKD_FN(1401fa670);
     Struct_1401fa3f0* self /* src: GUESS (medium) */ = (Struct_1401fa3f0*)this;
     Struct_1401fa670_node* node = (Struct_1401fa670_node*)*(long long*)&self->unk38;  // src: GUESS (medium) lazy-init hash table
@@ -130,7 +130,7 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
         slotArr[0] = target;
         BSTHashMap_InsertOrUpdate_fcad0(bucketBase, &key, slotArr, &slot);
     }
-    result = sub_1401f9880((void*)target, (TESWorldSpace*)form, arg3, arg4, (void*)arg5, arg6, arg7);
+    result = sub_1401f9880((void*)target, (TESWorldSpace*)form, keyLo, keyHi, (void*)arg5, arg6, arg7);
     ++*(int*)&self->unk40;
     return result;
 }

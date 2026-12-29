@@ -3,7 +3,7 @@
 #include "types/MovementPlannerAgentWarp.h"
 struct MovementPlannerAgentWarp;
 
-extern "C" void* MovementPlannerAgentWarp_delete_aa870(MovementPlannerAgentWarp* a1, char a2);  // 1407aa870
+extern "C" void* MovementPlannerAgentWarp_delete_aa870(MovementPlannerAgentWarp* self, char deleteFlags);  // 1407aa870
 
 extern "C" MovementPlannerAgentWarp* sub_1407aa814(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return (MovementPlannerAgentWarp*)MovementPlannerAgentWarp_delete_aa870((MovementPlannerAgentWarp*)(subobject - 0x18), deleteFlags);

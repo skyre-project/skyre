@@ -7,7 +7,7 @@ struct Actor;
 extern "C" long long DAT_143242650;
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueActorSetFlyState(void*, Actor*, int);  // 1406691b0
-extern "C" long long Actor_SetFlyState(Actor* param_1, unsigned int param_2, long long param_3, long long param_4);  // 1406ae9c0
+extern "C" long long Actor_SetFlyState(Actor* self, unsigned int newState, long long param_3, long long param_4);  // 1406ae9c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];
 

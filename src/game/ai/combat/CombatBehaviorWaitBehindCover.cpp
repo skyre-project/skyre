@@ -93,11 +93,11 @@ static_assert(sizeof(Struct_1408d42a0_target) == 0x98, "Struct_1408d42a0_target 
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void CombatController_ForceStance(char* a, unsigned char b);  // 140561bf0
-extern "C" void* CombatAimController_ctor_09ee0(void* a1, void* a2, int a3);  // 140809ee0
-extern "C" void CombatAimController_SetAim(void* a1, float* a2);  // 14080a250
+extern "C" void* CombatAimController_ctor_09ee0(void* self, void* a2, int a3);  // 140809ee0
+extern "C" void CombatAimController_SetAim(void* self, float* a2);  // 14080a250
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" CombatPathT* CombatPathUtilities_CreatePath_eca50(char* a1, float* a2, float f, unsigned a4);  // 1408eca50
-extern "C" float sub_1408f2220(void* a1);
+extern "C" float sub_1408f2220(void* self);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float DAT_1419675c0;
 extern "C" float DAT_1420a2698;

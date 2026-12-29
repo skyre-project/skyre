@@ -21,7 +21,7 @@ struct Struct_1415e7f10_a2 {
 static_assert(sizeof(Struct_1415e7f10_a2) == 0x190, "Struct_1415e7f10_a2 layout");
 }
 
-extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);  // 141607460
+extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* self, int index);  // 141607460
 extern "C" unsigned long long UI_button2_Activate(UIButtonControl* a1);  // 141609bc0
 
 extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, Struct_1415e7f10_a2* input /* src: GUESS (medium) */) {

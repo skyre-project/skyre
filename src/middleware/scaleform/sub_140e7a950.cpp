@@ -12,21 +12,21 @@ static_assert(sizeof(Struct_140e7a950_unk00_el) == 0x10, "Struct_140e7a950_unk00
 }
 extern "C" void GArrayDataBase_GFxLineStyle_Reserve_7a7e0(Struct_140e7a7e0* a, void* b, unsigned long long n);
 
-extern "C" void sub_140e7a950(Struct_140e7a7e0* rcx, unsigned long long a2) {
+extern "C" void sub_140e7a950(Struct_140e7a7e0* rcx, unsigned long long newCapacity /* src: GUESS (medium) */) {
     Struct_140e7a7e0* self = rcx;
     unsigned long long size = self->unk08;
     unsigned long long cap = self->unk10;
-    if (a2 >= size) {
-        if (a2 >= cap) {
-            GArrayDataBase_GFxLineStyle_Reserve_7a7e0(rcx, rcx, a2 + (a2 >> 2));
+    if (newCapacity >= size) {
+        if (newCapacity >= cap) {
+            GArrayDataBase_GFxLineStyle_Reserve_7a7e0(rcx, rcx, newCapacity + (newCapacity >> 2));
         }
-    } else if (a2 < (cap >> 1)) {
-        GArrayDataBase_GFxLineStyle_Reserve_7a7e0(rcx, rcx, a2);
+    } else if (newCapacity < (cap >> 1)) {
+        GArrayDataBase_GFxLineStyle_Reserve_7a7e0(rcx, rcx, newCapacity);
     }
-    self->unk08 = a2;
-    if (a2 > size) {
+    self->unk08 = newCapacity;
+    if (newCapacity > size) {
         unsigned long long* p = (unsigned long long*)((Struct_140e7a950_unk00_el*)self->unk00)[size].unk00;
-        for (unsigned long long i = a2 - size; i; --i) {
+        for (unsigned long long i = newCapacity - size; i; --i) {
             p[0] = 0;
             p[1] = 0;
             p += 2;

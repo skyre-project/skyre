@@ -44,12 +44,12 @@ extern "C" char DAT_1420ce600[];
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
 extern "C" GFxResourceKey* GFxResourceKey_ctor_06930(unsigned long long* out, long long* obj, unsigned long long v);  // 140d06930
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: GUESS (low) */, const char* a2, unsigned int fontFlags /* src: GUESS (medium) */, void* a4) {
+extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: GUESS (low) */, const char* str /* src: GUESS (medium) */, unsigned int fontFlags /* src: GUESS (medium) */, void* a4) {
     unsigned long long v12;
     unsigned long long v13;
     Struct_140e19c80_v8* keyData = (Struct_140e19c80_v8*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x28, 0);
@@ -60,7 +60,7 @@ extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: 
         keyData->unk00 = DAT_141a3e5c0;
         keyData->unk10 = 0;
         GString_ctor_fc9d0(&keyData->unk18);
-        void** r = GString_ctor_fc860((void**)&v12, a2);
+        void** r = GString_ctor_fc860((void**)&v12, str);
         GString_ToLower((unsigned long long*)r, &v13);
         GString_assign_fd1f0((unsigned long long*)&keyData->unk18, &v13);
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e19c80_xFFFFFFFFFFFFFFFCull*)(v13 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)

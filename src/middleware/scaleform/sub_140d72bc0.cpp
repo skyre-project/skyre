@@ -33,10 +33,11 @@ struct Struct_140d72bc0_v3 {
 static_assert(sizeof(Struct_140d72bc0_v3) == 0x10, "Struct_140d72bc0_v3 layout");
 }
 extern "C" void GMsgFormat_Evaluate(void* self, unsigned long long idx);  // 140d71780
-extern "C" __int64 GString_AssignString_fe010(__int64* a1, char* a2, __int64 a3);  // 140cfe010
-extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);  // 140cfdf30
+extern "C" __int64 GString_AssignString_fe010(__int64* handle, char* a2, __int64 size);  // 140cfe010
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
 extern "C" void GStringBuffer_Reserve(char* self, unsigned long long size);  // 140cff2e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d72bc0(GMsgFormat* self) {
     unsigned long long index = 0;
     unsigned long long recordCount = (*(unsigned long long*)&self->Data);
@@ -83,9 +84,9 @@ extern "C" void sub_140d72bc0(GMsgFormat* self) {
     }
     unsigned int kindRemainder = resultKind - 1;
     if (!kindRemainder) {
-        long long* v15 = (long long*)((Struct_140d72bc0_a1*)self)->unk30;
+        long long* buffer = (long long*)((Struct_140d72bc0_a1*)self)->unk30;
         unsigned long long unk00 = (int64_t)dataList->pData;
-        GStringBuffer_Reserve((char*)v15, self->StrSize + (unsigned long long)v15[1]);
+        GStringBuffer_Reserve((char*)buffer, self->StrSize + (unsigned long long)buffer[1]);
         if (!unk00)
             return;
         index = 0;
@@ -107,10 +108,10 @@ extern "C" void sub_140d72bc0(GMsgFormat* self) {
                     void* obj = copiedRecord->unk00;
                     unsigned long long out[2];
                     (*(void (**)(void*, unsigned long long*))(*(char**)obj + 0x20))(obj, out);
-                    Scaleform_StringBuffer_AppendString(v15, (const void*)out[0], out[1]);
+                    Scaleform_StringBuffer_AppendString(buffer, (const void*)out[0], out[1]);
                 }
             } else {
-                Scaleform_StringBuffer_AppendString(v15, copiedRecord->unk00, copiedRecord->unk08);
+                Scaleform_StringBuffer_AppendString(buffer, copiedRecord->unk00, copiedRecord->unk08);
             }
             ++index;
             i += 3;

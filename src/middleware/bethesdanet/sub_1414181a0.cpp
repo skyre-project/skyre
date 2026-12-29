@@ -16,7 +16,7 @@ struct Struct_1414181a0_a1 {
 static_assert(sizeof(Struct_1414181a0_a1) == 0x18, "Struct_1414181a0_a1 layout");
 }
 
-extern "C" void std_allocate_shared_bnet_Subscription(void* out, void* st, void* a2, long long a3, void* p5, void* p6);  // 141417890
+extern "C" void std_allocate_shared_bnet_Subscription(void* out, void* st, void* session, long long numbers, void* message, void* version);  // 141417890
 extern "C" void bnet_DeleteSubscriptionHolder(void* p);  // 141417720
 extern "C" void bnet_std_Functional_assign_17e00(void* self, void* pp);  // 141417e00
 extern "C" void* (*DAT_143356368)(unsigned int n);
@@ -31,7 +31,7 @@ struct Pending {
 };
 }
 
-extern "C" void* sub_1414181a0(Struct_1414181a0_a1* self /* src: GUESS (medium) */, long long* a2, long long a3, short a4, int a5, long long* subscriptionOut /* src: GUESS (medium) */) {
+extern "C" void* sub_1414181a0(Struct_1414181a0_a1* self /* src: GUESS (medium) */, long long* session /* src: GUESS (medium) */, long long numbers /* src: GUESS (medium) */, short a4, int a5, long long* subscriptionOut /* src: GUESS (medium) */) {
     short saved = a4;
     int refCounts[2];
     long long sharedStorage[2];
@@ -39,7 +39,7 @@ extern "C" void* sub_1414181a0(Struct_1414181a0_a1* self /* src: GUESS (medium) 
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
-    std_allocate_shared_bnet_Subscription(sharedStorage, refCounts, a2, a3, &saved, &a5);
+    std_allocate_shared_bnet_Subscription(sharedStorage, refCounts, session, numbers, &saved, &a5);
     long long controlBlock = sharedStorage[1];
     if (controlBlock)
         _InterlockedIncrement((volatile long*)(controlBlock + 0xC));
@@ -64,7 +64,7 @@ extern "C" void* sub_1414181a0(Struct_1414181a0_a1* self /* src: GUESS (medium) 
         g.fn = bnet_DeleteSubscriptionHolder;
         bnet_std_Functional_assign_17e00(self, &g);
     }
-    volatile long* w = (volatile long*)a2[1];
+    volatile long* w = (volatile long*)session[1];
     if (w) {
         if (_InterlockedExchangeAdd(w + 2, -1) == 1) {
             (*(void (**)(void*))(*(char**)w))((void*)w);

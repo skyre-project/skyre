@@ -26,7 +26,7 @@ struct Variant {
 };
 }
 
-extern "C" long long BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(int* a1);  // 140a3ffc0
+extern "C" long long BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(int* value);  // 140a3ffc0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0

@@ -38,7 +38,7 @@ extern "C" char DAT_141ae63e8[];
 extern "C" void bnet_CriticalSection_dtor();  // 1412ed480
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
-extern "C" void* bnet_Buffer_Close_61830(void** a1);  // 141461830
+extern "C" void* bnet_Buffer_Close_61830(void** self);  // 141461830
 extern "C" unsigned long long bnet_Subscription_Cancel(void* p);  // 141465bf0
 extern "C" void bnet_SharedStateHolder_Release(void** a1);  // 14146c0b0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c

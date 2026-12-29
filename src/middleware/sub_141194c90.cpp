@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_141194c90_a1) == 0x660, "Struct_141194c90_a1 layout"
 
 typedef unsigned long long u64;
 
-extern "C" bool GHeapGlobalPageTable_MarkRange(unsigned long long* a1, unsigned long long a2, long long a3);  // 141190540
-extern "C" void GHeapPageTable_SetSegmentInRange(char* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141190a30
-extern "C" unsigned long long GHeapBookkeeper_Alloc(unsigned long long* a1, unsigned long long a2);  // 141192970
-extern "C" long long GHeapBookkeeper_Free(u64* a1, u64 a2, u64 a3);  // 141192b60
+extern "C" bool GHeapGlobalPageTable_MarkRange(unsigned long long* a1, unsigned long long a2, long long size);  // 141190540
+extern "C" void GHeapPageTable_SetSegmentInRange(char* self, unsigned long long address, unsigned long long size, unsigned long long segment);  // 141190a30
+extern "C" unsigned long long GHeapBookkeeper_Alloc(unsigned long long* self, unsigned long long size);  // 141192970
+extern "C" long long GHeapBookkeeper_Free(u64* self, u64 memory, u64 size);  // 141192b60
 
 extern "C" char* DAT_14333fdf0;
 extern "C" char* DAT_1433408b0;
@@ -48,21 +48,21 @@ struct SegNode {
 };
 }
 
-extern "C" u64 sub_141194c90(Struct_141194c90* a1, u64 a2, u64 a3, unsigned char* a4) {
+extern "C" u64 sub_141194c90(Struct_141194c90* a1, u64 dataSize /* src: GUESS (low) */, u64 alignSize /* src: GUESS (low) */, unsigned char* canRetry /* src: GUESS (low) */) {
     u64 limit = a1->unk740;
     if (limit) {
         u64 used = a1->unk718;
-        if (used + a2 > limit) {
+        if (used + dataSize > limit) {
             void* handler = a1->unk748;
             if (handler) {
                 typedef unsigned char(__fastcall * LimitFn)(void*, u64, u64);
-                *a4 = (*(LimitFn*)(*(char**)handler + 0x8))(handler, a1->unk00, used - limit + a2);
+                *canRetry = (*(LimitFn*)(*(char**)handler + 0x8))(handler, a1->unk00, used - limit + dataSize);
                 return 0;
             }
         }
     }
 
-    *a4 = 0;
+    *canRetry = 0;
     Struct_141194c90_globalBase* globalBase = (Struct_141194c90_globalBase*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection((LPCRITICAL_SECTION)&globalBase->unk888);
 
@@ -77,12 +77,12 @@ extern "C" u64 sub_141194c90(Struct_141194c90* a1, u64 a2, u64 a3, unsigned char
         node->alignedSize = 0;
         node->alignedAddr = 0;
 
-        if (a2) {
+        if (dataSize) {
             u64 obtainedSize = 0;
             unsigned int obtainedAlign = 0;
             void* sysAlloc = a1->unk08;
             typedef u64(__fastcall * AllocFn)(void*, u64, u64, u64*, unsigned int*);
-            u64 rawAddr = (*(AllocFn*)(*(char**)sysAlloc + 0x38))(sysAlloc, a2, a3, &obtainedSize, &obtainedAlign);
+            u64 rawAddr = (*(AllocFn*)(*(char**)sysAlloc + 0x38))(sysAlloc, dataSize, alignSize, &obtainedSize, &obtainedAlign);
             node->alignedAddr = rawAddr;
             if (!rawAddr) {
                 GHeapBookkeeper_Free((u64*)a1->unk10, (u64)node, node->segSize);
@@ -90,7 +90,7 @@ extern "C" u64 sub_141194c90(Struct_141194c90* a1, u64 a2, u64 a3, unsigned char
                 return 0;
             }
 
-            u64 align = (a3 > 0x1000) ? a3 : 0x1000;
+            u64 align = (alignSize > 0x1000) ? alignSize : 0x1000;
             u64 alignedPtr = (rawAddr + align - 1) & ~(align - 1);
             u64 delta = alignedPtr - rawAddr;
 
@@ -129,8 +129,8 @@ extern "C" u64 sub_141194c90(Struct_141194c90* a1, u64 a2, u64 a3, unsigned char
                 (*(FreeFn*)(*(char**)alloc2 + 0x40))(
                     alloc2,
                     node->alignedAddr,
-                    a2,
-                    a3);
+                    dataSize,
+                    alignSize);
                 GHeapBookkeeper_Free((u64*)a1->unk10, (u64)node, node->segSize);
                 LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->unk888);
                 return 0;
@@ -148,7 +148,7 @@ extern "C" u64 sub_141194c90(Struct_141194c90* a1, u64 a2, u64 a3, unsigned char
 
         u64 extra = (unsigned int)node->dataSizeAndFlags & 0x7FFFFFFFU;
         a1->unk718 += extra + node->alignedSize;
-        *a4 = 1;
+        *canRetry = 1;
     }
 
     LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->unk888);

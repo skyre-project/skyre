@@ -61,7 +61,7 @@ struct ScrapArray {
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);
 extern "C" unsigned long long TESIdleManager_GetIdleEndpoint(TESObjectREFR* self, TESIdleForm* rec, void* vec, void* a4, void* outF, unsigned int flags);
-extern "C" long long TESIdleManager_CollectActionIdles(void* a1, Actor* a2, BGSAction* a3, void* a4, long long a5);
+extern "C" long long TESIdleManager_CollectActionIdles(void* self, Actor* obj, BGSAction* a3, void* a4, long long a5);
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
@@ -311,10 +311,10 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1418defb8[];
 extern "C" float DAT_1417f4248;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
-extern "C" unsigned Actor_GetProcessLevel_af250(Actor* a1);
-extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* a1, void* a2);
-extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* a1, void* a2, float* a3);
-extern "C" void PathBuilderFlight_GetFlightPositions(char** a1, ScrapArray_1404fb4c0* a2, float a3, float* a4);
+extern "C" unsigned Actor_GetProcessLevel_af250(Actor* self);
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);
+extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);
+extern "C" void PathBuilderFlight_GetFlightPositions(char** builder, ScrapArray_1404fb4c0* outPoints, float radius, float* rot);
 extern "C" void PathBuilderFlight_PadSolution(void** a1, char** a2, float a3);
 extern "C" void PathBuilderFlight_CalculateTangents(char** a1);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);
@@ -322,8 +322,8 @@ extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* self, void* src)
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);
-extern "C" void IMovementState_GetDirectionAngles(void** a1, float* a2);
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);
+extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);
+extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);
 struct NiPoint3;
 namespace {
 // Struct_140502030_heightObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)

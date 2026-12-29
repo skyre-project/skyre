@@ -141,15 +141,15 @@ typedef unsigned long long u64;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int idx);  // 1404432f0
-extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* a1);  // 1404469c0
-extern "C" long long ActorValueInfo_FreeEntryArray(char* a1);  // 140446b20
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* table);  // 1404469c0
+extern "C" long long ActorValueInfo_FreeEntryArray(char* self);  // 140446b20
 extern "C" bool Actor_HasPerk(char* a, char* b);  // 14069f920
-extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* a1, void* a2);  // 1409812b0
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* self, void* set);  // 1409812b0
 extern "C" unsigned BSTArray_PushBack_83990(Arr* a, Elem* src);  // 140983990
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long param_1, float* param_2, float* param_3, float* param_4, float* param_5, float param_6);  // 140ef0fb0
+extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long self, float* worldPoint, float* screenX, float* screenY, float* depth, float minAbsW);  // 140ef0fb0
 
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t sizeInBytes, const char* src);
 

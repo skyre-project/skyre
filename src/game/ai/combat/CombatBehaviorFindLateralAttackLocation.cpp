@@ -19,7 +19,7 @@ extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);
 extern "C" float CombatPath_CalculateSpeed_d9bb0(char* actor, int a2, int a3);
 extern "C" bool CombatController_CheckStraightPath(char* self, float* pos, float f2, float r);
 extern "C" bool CombatController_CheckAim(char* self, float* pos);
-extern "C" char* CombatPathUtilities_CreateStraightPath(char* actor, float* pos, float a3, int a4);
+extern "C" char* CombatPathUtilities_CreateStraightPath(char* actor, float* pos, float a3, int mode);
 extern "C" void CombatPath_Start(char* p);
 // 1408d9000
 namespace {

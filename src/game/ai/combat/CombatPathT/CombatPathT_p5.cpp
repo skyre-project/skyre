@@ -90,7 +90,7 @@ extern "C" char DAT_141954a38[];
 extern "C" char DAT_141954488[];
 extern "C" char DAT_1419549c8[];
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_140894ac0: init/update sequence on self with refcounted sub-object at +0x38, tail-calls sub_1408dbf70.
 struct VObj_140894ac0;

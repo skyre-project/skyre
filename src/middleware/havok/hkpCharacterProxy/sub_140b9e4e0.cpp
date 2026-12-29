@@ -222,7 +222,7 @@ extern "C" float hkpCharacterProxy_moveToLinearCastHitPosition(void* self, void*
 extern "C" void hkpCharacterProxy_removeTriggerVolumes(void* self, void* collector, void* ptrArr, void* entryArr);  // 140ba1250
 extern "C" void hkpCharacterProxy_updateTriggerVolumes(void* self, void* ptrArr, void* trigArr);  // 140ba13d0
 extern "C" void hkpCharacterProxy_updateNearTriggerVolumes(void* self, void* ptrArr, void* entryArr, void* trigArr, float f);  // 140ba1510
-extern "C" void hkpCharacterProxy_addEntityOrPhantom(void* self, uint64_t body, void* a3, void* a4);  // 140ba1640
+extern "C" void hkpCharacterProxy_addEntityOrPhantom(void* self, uint64_t body, void* bodies, void* phantoms);  // 140ba1640
 extern "C" char addMaxSlopePlane(float f, void* up, int i, void* arr);  // 140ba1790
 extern "C" void sub_140ba91a0(void* self, void* castIn, void* collA, void* collB);
 extern "C" void hkSimplexSolverSolve(void* simplexIn, void* simplexOut);  // 140c2cf30
@@ -333,7 +333,7 @@ __forceinline void InitScratch(ScratchArr* a, int n, int elemShiftOrMul, bool mu
 }
 }  // namespace
 
-extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVector4f* a3, Struct_140b9e4e0* a4, hkpAllCdPointCollector* a5, hkpAllCdPointCollector* a6) {
+extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVector4f* a3, Struct_140b9e4e0* a4, hkpAllCdPointCollector* a5, hkpAllCdPointCollector* collector /* src: GUESS (medium) */) {
     {
         Struct_140b9e4e0_s* s = (Struct_140b9e4e0_s*)Tls(hkMonitorStream_m_instance);
         Struct_140b9e4e0_cur* cur = (Struct_140b9e4e0_cur*)s->unk08;
@@ -412,25 +412,25 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             Profile("StInitialCast");
             castIn.to = _mm_add_ps(transform[3], (*(__m128*)&a1->oldDisplacement.x));
             a5->reset();
-            a6->reset();
+            collector->reset();
             if (hasOut) {
                 if (iter != 0)
-                    hkpWorld_LinearCast(*(void**)&a1->shapePhantom->world, linInput, &castIn, a5, a6);
+                    hkpWorld_LinearCast(*(void**)&a1->shapePhantom->world, linInput, &castIn, a5, collector);
                 else
-                    sub_140ba91a0(a1, &castIn, a5, a6);
+                    sub_140ba91a0(a1, &castIn, a5, collector);
             } else {
                 char* ph = (char*)a1->shapePhantom;
                 (*(void(__fastcall**)(char*, __m128*, CastInput*, char*, char*))(*(char**)ph + 0x78))(
-                    ph, &transform[3], &castIn, (char*)a5, (char*)a6);
+                    ph, &transform[3], &castIn, (char*)a5, (char*)collector);
             }
 
             Profile("StTriggerVolumes");
             ScratchArr arrA;  // rsp+0x58
             ScratchArr arrB;  // rsp+0x78
-            int n6 = a6->hits.size;
+            int n6 = collector->hits.size;
             InitScratch(&arrA, n6, 3, true);
             InitScratch(&arrB, n6, 6, false);
-            hkpCharacterProxy_removeTriggerVolumes(a1, a6, &arrA, &arrB);
+            hkpCharacterProxy_removeTriggerVolumes(a1, collector, &arrA, &arrB);
             hkpCharacterProxy_updateTriggerVolumes(a1, &arrA, &trig);
             LifoFree(arrB.origData, arrB.initCap << 6);
             HeapFree(hkContainerHeapAllocator_s_alloc, arrB.data, arrB.capAndFlags, 6);
@@ -447,7 +447,7 @@ extern "C" void sub_140b9e4e0(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
             }
 
             Profile("StUpdateManifold");
-            a1->UpdateManifold(a6, a5, &a1->manifold, &a1->bodies, &a1->phantoms, hasOut);
+            a1->UpdateManifold(collector, a5, &a1->manifold, &a1->bodies, &a1->phantoms, hasOut);
             if (a5->hits.size > 0)
                 hkpCharacterProxy_updateNearTriggerVolumes(a1, &arrB, &arrA, &trig, ((Struct_140b9e4e0_data*)a5->hits.data)->unk1C);
             LifoFree(arrA.origData, arrA.initCap << 6);

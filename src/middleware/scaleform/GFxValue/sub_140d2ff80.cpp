@@ -93,7 +93,7 @@ extern "C" void* GHashSetBase_GHashNode_setRawCapacity(void* a, long long b, uns
 extern "C" long long GArray_GASValue_ctor(void* p, long long q);  // 140d30250
 extern "C" long long GArrayBase_GArrayData_assign(void* p, long long q);  // 140d30b60
 
-extern "C" long long sub_140d2ff80(long long* a1, long long a2, Struct_140d2ff80_a3* a3, long long a4) {
+extern "C" long long sub_140d2ff80(long long* a1, long long a2, Struct_140d2ff80_a3* key /* src: GUESS (low) */, long long a4) {
     long long result;
     long long v9;
     Struct_140d2ff80_hdr* hdr = (Struct_140d2ff80_hdr*)*a1;
@@ -115,8 +115,8 @@ L6: {
     if (k == -2) {
         node->unk10 = -1;
         _mm_storeu_si128((__m128i*)&node->unk20,
-                         _mm_loadu_si128((__m128i*)a3->unk00));
-        result = GArray_GASValue_ctor(&node->unk30, a3->unk08);
+                         _mm_loadu_si128((__m128i*)key->unk00));
+        result = GArray_GASValue_ctor(&node->unk30, key->unk08);
         node->unk18 = idx;
     } else {
         long long v16 = idx;
@@ -132,8 +132,8 @@ L6: {
                              _mm_loadu_si128((__m128i*)&node->unk20));
             GArray_GASValue_ctor(&dst->unk30, (long long)&node->unk30);
             _mm_storeu_si128((__m128i*)&node->unk20,
-                             _mm_loadu_si128((__m128i*)a3->unk00));
-            result = GArrayBase_GArrayData_assign(&node->unk30, a3->unk08);
+                             _mm_loadu_si128((__m128i*)key->unk00));
+            result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);
             node->unk10 = v16;
         } else {
             long long* v19 = (long long*)&((Struct_140d2ff80_unk10_el*)(((Struct_140d2ff80_base_2*)base)->unk10))[v17];
@@ -149,8 +149,8 @@ L6: {
             GArray_GASValue_ctor(&dst->unk30, (long long)&node->unk30);
             *v19 = v16;
             _mm_storeu_si128((__m128i*)&node->unk20,
-                             _mm_loadu_si128((__m128i*)a3->unk00));
-            result = GArrayBase_GArrayData_assign(&node->unk30, a3->unk08);
+                             _mm_loadu_si128((__m128i*)key->unk00));
+            result = GArrayBase_GArrayData_assign(&node->unk30, key->unk08);
             node->unk10 = -1;
         }
         node->unk18 = idx;

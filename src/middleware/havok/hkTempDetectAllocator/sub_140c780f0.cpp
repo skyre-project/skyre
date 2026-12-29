@@ -31,11 +31,11 @@ static_assert(sizeof(Struct_140c780f0_a1) == 0x10, "Struct_140c780f0_a1 layout")
 // sub_140c780f0: indexed 24-byte element copy from container; returns 1 if index out of range, else 0
 extern "C" int hkMapBase_findKey_77f50(void* self, int key);  // 140c77f50
 
-extern "C" int sub_140c780f0(Struct_140c780f0_a1* a1, int a2, Struct_140c780f0_a3* a3) {
-    int idx = hkMapBase_findKey_77f50(a1, a2);
-    if (idx > a1->unk0C)
+extern "C" int sub_140c780f0(Struct_140c780f0_a1* map /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, Struct_140c780f0_a3* a3) {
+    int idx = hkMapBase_findKey_77f50(map, key);
+    if (idx > map->unk0C)
         return 1;
-    char* base = (char*)a1->unk00;
+    char* base = (char*)map->unk00;
     long long off = (long long)idx << 5;
     __m128 v = _mm_loadu_ps((float*)&((Struct_140c780f0_base*)((char*)base + off))->unk08[0]);
     double d = ((Struct_140c780f0_base*)((char*)base + off))->unk18;

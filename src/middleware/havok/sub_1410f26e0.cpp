@@ -71,16 +71,16 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" char* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
 extern "C" char* hkOstream_write_unsigned_int(char* self, int a);  // 140aaf120
-extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* a2, void* a3);  // 1410f1130
-extern "C" unsigned int hkgpConvexHull_build_StridedVertices(void* a1, SrcArr* a2, void* a3, void* a4);  // 1410f12b0
-extern "C" void hkgpConvexHull_buildFromPlanes(void* a1, void* a2, int a3, void* a4);  // 1410f1410
-extern "C" void sub_1410f17e0(void* a1, void* a2, int a3, void* a4, void* a5);
-extern "C" long long hkgpConvexHull_buildIndices(hkgpConvexHull* a1, float a2, bool a3);  // 1410f2f40
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* points, void* config);  // 1410f1130
+extern "C" unsigned int hkgpConvexHull_build_StridedVertices(void* self, SrcArr* a2, void* direction, void* a4);  // 1410f12b0
+extern "C" void hkgpConvexHull_buildFromPlanes(void* a1, void* a2, int a3, void* config);  // 1410f1410
+extern "C" void sub_1410f17e0(void* hull, void* planes, int count, void* projectionPlane, void* a5);
+extern "C" long long hkgpConvexHull_buildIndices(hkgpConvexHull* self, float minCosAngle, bool forceRebuild);  // 1410f2f40
 extern "C" void sub_1410f2fa0(char* a);
 extern "C" unsigned long long hkgpConvexHull_GetData(char* a);  // 1410f3220
 extern "C" unsigned int hkgpConvexHull_getDimensions(char* a);  // 1410f3230
 extern "C" char* hkgpConvexHull_getProjectionPlane(char* a);  // 1410f34d0
-extern "C" unsigned long long hkgpConvexHull_getNumPlanes(hkgpConvexHull* a1);  // 1410f34f0
+extern "C" unsigned long long hkgpConvexHull_getNumPlanes(hkgpConvexHull* self);  // 1410f34f0
 extern "C" char* hkgpConvexHull_getPlane(hkgpConvexHull* self, int idx);  // 1410f35d0
 extern "C" unsigned int hkgpConvexHull_getNumVertices(char* a);  // 1410f36b0
 extern "C" char* hkgpConvexHull_getFirstVertex(char* a);  // 1410f36c0
@@ -90,8 +90,9 @@ extern "C" char* sub_1410f4120(char* a);
 extern "C" char* hkgpConvexHull_getCenterOfMass(hkgpConvexHull* self);  // 1410f4540
 extern "C" void hkgpConvexHull_fetchPositions(hkgpConvexHull* a1, int a2, char* a3);  // 1410f5070
 
-extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
-    Struct_1410f26e0_v3* v3 = (Struct_1410f26e0_v3*)a1->data;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1410f26e0(hkgpConvexHull* hull /* src: GUESS (medium) */, float a2, int* a3) {
+    Struct_1410f26e0_v3* v3 = (Struct_1410f26e0_v3*)hull->data;
     __m128 v6 = _mm_set_ss(a2);
 
     if (!v3->unk1C6) {
@@ -109,10 +110,10 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
     }
 
     __m128* v9;
-    if (((Struct_1410f26e0_data*)a1->data)->unk1C4)
-        v9 = (__m128*)hkgpConvexHull_getCenterOfMass(a1);
+    if (((Struct_1410f26e0_data*)hull->data)->unk1C4)
+        v9 = (__m128*)hkgpConvexHull_getCenterOfMass(hull);
     else
-        v9 = (__m128*)sub_1410f4120((char*)a1);
+        v9 = (__m128*)sub_1410f4120((char*)hull);
     __m128 v10 = *v9;
 
     int mode = *a3;
@@ -122,20 +123,20 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
             arr93.data = nullptr;
             arr93.size = 0;
             arr93.capAndFlags = 0x80000000;
-            hkgpConvexHull_fetchPositions(a1, 0, (char*)&arr93);
+            hkgpConvexHull_fetchPositions(hull, 0, (char*)&arr93);
 
             ArrData arr87;
             arr87.data = nullptr;
             arr87.size = 0;
             arr87.capAndFlags = 0x80000000;
-            int nPlanes = hkgpConvexHull_getNumPlanes(a1);
+            int nPlanes = hkgpConvexHull_getNumPlanes(hull);
             if ((arr87.capAndFlags & 0x3FFFFFFF) < nPlanes) {
                 hkArrayUtil_reserve((void***)(&hkContainerHeapAllocator_s_alloc), &arr87, nPlanes, 0x10);
             }
 
             if (_mm_comilt_ss(v6, _mm_setzero_ps())) {
-                for (int i = 0; i < (int)hkgpConvexHull_getNumPlanes(a1); ++i) {
-                    __m128* p = (__m128*)hkgpConvexHull_getPlane(a1, i);
+                for (int i = 0; i < (int)hkgpConvexHull_getNumPlanes(hull); ++i) {
+                    __m128* p = (__m128*)hkgpConvexHull_getPlane(hull, i);
                     __m128 m = _mm_mul_ps(v10, *p);
                     __m128 y = _mm_shuffle_ps(m, m, 0x55);
                     __m128 z = _mm_shuffle_ps(m, m, 0xAA);
@@ -151,8 +152,8 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
                 }
             }
 
-            for (int j = 0; j < (int)hkgpConvexHull_getNumPlanes(a1); ++j) {
-                __m128* p = (__m128*)hkgpConvexHull_getPlane(a1, j);
+            for (int j = 0; j < (int)hkgpConvexHull_getNumPlanes(hull); ++j) {
+                __m128* p = (__m128*)hkgpConvexHull_getPlane(hull, j);
                 __m128 plane = *p;
                 __m128 m = _mm_mul_ps(plane, v10);
                 __m128 z = _mm_shuffle_ps(m, m, 0xAA);
@@ -176,13 +177,13 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
                 arr87.size++;
             }
 
-            if (hkgpConvexHull_getDimensions((char*)a1) == 2) {
-                void* v21 = (void*)hkgpConvexHull_GetData((char*)a1);
-                char* v22 = hkgpConvexHull_getProjectionPlane((char*)a1);
-                sub_1410f17e0(a1, arr87.data, arr87.size, v22, v21);
+            if (hkgpConvexHull_getDimensions((char*)hull) == 2) {
+                void* v21 = (void*)hkgpConvexHull_GetData((char*)hull);
+                char* projectionPlane = hkgpConvexHull_getProjectionPlane((char*)hull);
+                sub_1410f17e0(hull, arr87.data, arr87.size, projectionPlane, v21);
             } else {
-                void* v23 = (void*)hkgpConvexHull_GetData((char*)a1);
-                hkgpConvexHull_buildFromPlanes(a1, arr87.data, arr87.size, v23);
+                void* v23 = (void*)hkgpConvexHull_GetData((char*)hull);
+                hkgpConvexHull_buildFromPlanes(hull, arr87.data, arr87.size, v23);
             }
 
             if (*a3 == 2) {
@@ -193,7 +194,7 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
                 arr89.data = nullptr;
                 arr89.size = 0;
                 arr89.capAndFlags = 0x80000000;
-                hkgpConvexHull_fetchPositions(a1, 0, (char*)&arr89);
+                hkgpConvexHull_fetchPositions(hull, 0, (char*)&arr89);
 
                 int v26 = arr89.size;
                 __m128* v28 = arr89.data;
@@ -257,18 +258,18 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
                     }
                 }
 
-                unsigned int st = hkgpConvexHull_getDimensions((char*)a1);
+                unsigned int st = hkgpConvexHull_getDimensions((char*)hull);
                 SrcArr src;
                 src.data = v28;
                 src.size = v26;
                 src.stride = 0x10;
                 if (st == 2) {
-                    void* v56 = (void*)hkgpConvexHull_GetData((char*)a1);
-                    char* v57 = hkgpConvexHull_getProjectionPlane((char*)a1);
-                    hkgpConvexHull_build_StridedVertices(a1, &src, v57, v56);
+                    void* v56 = (void*)hkgpConvexHull_GetData((char*)hull);
+                    char* direction = hkgpConvexHull_getProjectionPlane((char*)hull);
+                    hkgpConvexHull_build_StridedVertices(hull, &src, direction, v56);
                 } else {
-                    void* v58 = (void*)hkgpConvexHull_GetData((char*)a1);
-                    hkgpConvexHull_build_f1130(a1, &src, v58);
+                    void* v58 = (void*)hkgpConvexHull_GetData((char*)hull);
+                    hkgpConvexHull_build_f1130(hull, &src, v58);
                 }
 
                 arr89.size = 0;
@@ -297,17 +298,17 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
         arr87.data = nullptr;
         arr87.size = 0;
         arr87.capAndFlags = 0x80000000;
-        int nVerts = hkgpConvexHull_getNumVertices((char*)a1);
+        int nVerts = hkgpConvexHull_getNumVertices((char*)hull);
         if (nVerts > 0) {
             hkArrayUtil_reserve((void***)(&hkContainerHeapAllocator_s_alloc), &arr87, nVerts, 0x10);
         }
 
         if (_mm_comilt_ss(v6, _mm_setzero_ps())) {
-            char* k = hkgpConvexHull_getFirstVertex((char*)a1);
+            char* k = hkgpConvexHull_getFirstVertex((char*)hull);
             if (k) {
                 __m128 negMask = _mm_load_ss(&kMask_AllS_copy3);
                 do {
-                    __m128* vp = (__m128*)hkgpConvexHull_getSourcePosition((char*)a1, k);
+                    __m128* vp = (__m128*)hkgpConvexHull_getSourcePosition((char*)hull, k);
                     __m128 diff = _mm_sub_ps(*vp, v10);
                     diff = _mm_mul_ps(diff, diff);
                     __m128 y = _mm_shuffle_ps(diff, diff, 0x55);
@@ -323,15 +324,15 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
                     if (_mm_comilt_ss(lenReload, negV6)) {
                         v6 = _mm_xor_ps(lenReload, negMask);
                     }
-                    k = (char*)hkgpConvexHull_getNext_f37b0((char*)a1, k);
+                    k = (char*)hkgpConvexHull_getNext_f37b0((char*)hull, k);
                 } while (k);
             }
         }
 
-        char* v70 = hkgpConvexHull_getFirstVertex((char*)a1);
+        char* v70 = hkgpConvexHull_getFirstVertex((char*)hull);
         if (v70) {
             do {
-                __m128* v71 = (__m128*)hkgpConvexHull_getSourcePosition((char*)a1, v70);
+                __m128* v71 = (__m128*)hkgpConvexHull_getSourcePosition((char*)hull, v70);
                 __m128 thresh = _mm_load_ss((float*)a3 + 1);
                 __m128 diff = _mm_sub_ps(*v71, v10);
                 __m128 d2 = _mm_mul_ps(diff, diff);
@@ -364,22 +365,22 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
                     arr87.data[arr87.size] = *v71;
                 }
                 arr87.size++;
-                v70 = (char*)hkgpConvexHull_getNext_f37b0((char*)a1, v70);
+                v70 = (char*)hkgpConvexHull_getNext_f37b0((char*)hull, v70);
             } while (v70);
         }
 
-        unsigned int st = hkgpConvexHull_getDimensions((char*)a1);
+        unsigned int st = hkgpConvexHull_getDimensions((char*)hull);
         SrcArr src;
         src.data = arr87.data;
         src.size = arr87.size;
         src.stride = 0x10;
         if (st == 2) {
-            void* v82 = (void*)hkgpConvexHull_GetData((char*)a1);
-            char* v83 = hkgpConvexHull_getProjectionPlane((char*)a1);
-            hkgpConvexHull_build_StridedVertices(a1, &src, v83, v82);
+            void* v82 = (void*)hkgpConvexHull_GetData((char*)hull);
+            char* v83 = hkgpConvexHull_getProjectionPlane((char*)hull);
+            hkgpConvexHull_build_StridedVertices(hull, &src, v83, v82);
         } else {
-            void* v84 = (void*)hkgpConvexHull_GetData((char*)a1);
-            hkgpConvexHull_build_f1130(a1, &src, v84);
+            void* config = (void*)hkgpConvexHull_GetData((char*)hull);
+            hkgpConvexHull_build_f1130(hull, &src, config);
         }
 
         arr87.size = 0;
@@ -389,6 +390,6 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
         }
     }
 
-    sub_1410f2fa0((char*)a1);
-    return hkgpConvexHull_buildIndices(a1, kFloat_0p99999, false);
+    sub_1410f2fa0((char*)hull);
+    return hkgpConvexHull_buildIndices(hull, kFloat_0p99999, false);
 }

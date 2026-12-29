@@ -188,7 +188,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void BGSPackageDataList_RemapInterruptData(char* self, unsigned a, unsigned b, unsigned* c);  // 14044c3e0
 extern "C" void TESPackage_CopyAllFlags(void* a, TESPackage* b);  // 140496fb0
-extern "C" unsigned long TESPackage_InitializeChosenPackage(long long param_1, long long param_2, void* param_3, void* param_4);  // 14049db00
+extern "C" unsigned long TESPackage_InitializeChosenPackage(long long self, long long actor, void* param_3, void* param_4);  // 14049db00
 extern "C" bool Actor_IsInSittingSleepingState(char* self, char force);  // 140679460
 extern "C" unsigned* Actor_GetCurrentTarget(char* self, unsigned* out);  // 14067f470
 extern "C" unsigned* Actor_GetCommandingActor(char* self, unsigned* out);  // 14069c120
@@ -236,7 +236,7 @@ extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void Character_SetFaceGenData(Actor* self, void* form, BSFaceGenNiNode* ext);  // 14073a160
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 struct RefHandle;
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1, Actor* param_2, BGSPackageDataLocation* param_3, void* param_4);  // 140496a80
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 extern "C" char* PackageLocation_dtor_a3460(char* a);  // 1404a3460

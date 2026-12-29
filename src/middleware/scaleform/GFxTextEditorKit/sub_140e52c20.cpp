@@ -3,7 +3,7 @@
 #include "types/GFxSpecialKeysState.h"
 
 // sub_140e52c20: if this->+0x20 yields object r via sub_140d91390 with r->dword==3 and flags word +0x88 has 0x42 set, clear bit 0x40; returns 1.
-extern "C" void* FindEntryByKeyTypeAndFlags(void* obj, int a2, unsigned char* a3, int a4);  // 140d91390
+extern "C" void* FindEntryByKeyTypeAndFlags(void* obj, int key, unsigned char* a3, int type);  // 140d91390
 
 extern "C" char sub_140e52c20(GFxTextEditorKit* self /* src: GUESS (high) */, int mode /* src: GUESS (low) */, GFxSpecialKeysState* outBuf /* src: GUESS (low) */) {
     void* obj = ((void*)self->pKeyMap);  // src: GUESS (medium)

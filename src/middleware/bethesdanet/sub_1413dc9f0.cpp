@@ -30,10 +30,10 @@ struct Out {
 };
 }
 
-extern "C" long long* sub_1413dc9f0(Struct_1413dc9f0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3) {
+extern "C" long long* sub_1413dc9f0(Struct_1413dc9f0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* answer /* src: GUESS (medium) */) {
     Guard g((char*)&self->unk1A0);
     Out o;
-    bnet_HttpRequest_FinishWithAnswer_42db0(self->unk168, &o, a3);
+    bnet_HttpRequest_FinishWithAnswer_42db0(self->unk168, &o, answer);
     long long v = (long long)o.a;
     o.a = 0;
     out[0] = v;

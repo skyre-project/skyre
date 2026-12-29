@@ -99,9 +99,9 @@ extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" void* TESHavokUtilities_FindCollidableRef(char* a1);  // 140404740
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
-extern "C" void LoadedAreaBound_WarpBody(void* a1, char* a2, void* a3);  // 140401e60
+extern "C" void LoadedAreaBound_WarpBody(void* a1, char* refObj, void* outList);  // 140401e60
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, char* ptr, int size);  // 140aa3430
-extern "C" void LoadedAreaBound_FindWarpLocation(void* a1, char* a2, char* a3, void* a4);  // 1404025e0
+extern "C" void LoadedAreaBound_FindWarpLocation(void* self, char* ref, char* in, void* out);  // 1404025e0
 
 namespace {
 struct ArrData {
@@ -170,12 +170,13 @@ inline void freeArr(ArrData& a) {
 }
 }
 
-extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_a3* islands /* src: GUESS (low) */) {
     ArrData v1;
     initArr(v1);
-    int count = a3->unk08;
+    int count = islands->unk08;
     for (int i = 0; i < count; ++i) {
-        Struct_1404014b0_v10* v10 = (Struct_1404014b0_v10*)((char**)*(char**)a3)[i];
+        Struct_1404014b0_v10* v10 = (Struct_1404014b0_v10*)((char**)*(char**)islands)[i];
         ahkpWorld* v11 = (ahkpWorld*)v10->unk20;
         for (int j = 0; j < v10->unk68; ++j) {
             Struct_1404014b0_v14* v14 = (Struct_1404014b0_v14*)(((char**)v10->unk60)[j] + 0x20);
@@ -214,15 +215,15 @@ extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_
             if ((v14->unk2C & 0x7f) == 0x1e) {
                 TESObjectREFR* v24 = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef((char*)v14);
                 if (v24) {
-                    char* v25 = (v24->formType == 0x3e) ? (char*)v24 : 0;
-                    if (v25) {
+                    char* ref = (v24->formType == 0x3e) ? (char*)v24 : 0;
+                    if (ref) {
                         Guard v79;
                         v79.v = 0;
                         v79.state = 0;
-                        LoadedAreaBound_FindWarpLocation(a1, v25, v25 + 0x54, &v79);
-                        (*(void (**)(char*, Guard*, char))(*(char**)v25 + 0x548))(v25, &v79, 1);
-                        if (Actor_GetCharController(v25)) {
-                            bhkCharacterController* p = (bhkCharacterController*)Actor_GetCharController(v25);
+                        LoadedAreaBound_FindWarpLocation(a1, ref, ref + 0x54, &v79);
+                        (*(void (**)(char*, Guard*, char))(*(char**)ref + 0x548))(ref, &v79, 1);
+                        if (Actor_GetCharController(ref)) {
+                            bhkCharacterController* p = (bhkCharacterController*)Actor_GetCharController(ref);
                             p->flags &= ~0x20u;
                         }
                     }
@@ -243,10 +244,10 @@ extern "C" void sub_1404014b0(LoadedAreaBound* a1, __m128* a2, Struct_1404014b0_
             }
         }
         if (found == -1) {
-            char* v39 = elem ? elem->unk18 : 0;
+            char* refObj = elem ? elem->unk18 : 0;
             ArrData v3;
             initArr(v3);
-            LoadedAreaBound_WarpBody(a1, v39, &v3);
+            LoadedAreaBound_WarpBody(a1, refObj, &v3);
             for (int n = 0; n < v3.size; ++n) pushBack(v2, v3.data[n]);
             freeArr(v3);
         }

@@ -22,7 +22,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 extern "C" void sub_1412c0980(void** a, void* out, void* b, void* fn);
 
-extern "C" unsigned sub_1412bed50(void** a1, void* a2, Struct_1412bed50_a3* a3) {
+extern "C" unsigned sub_1412bed50(void** a1, void* query /* src: GUESS (medium) */, Struct_1412bed50_a3* a3) {
     char* p = a3->unk00;
     if (p) {
         unsigned n = a3->unk10;
@@ -51,7 +51,7 @@ extern "C" unsigned sub_1412bed50(void** a1, void* a2, Struct_1412bed50_a3* a3) 
         char* obj;
         volatile long* ctl;
     } out;
-    sub_1412c0980(a1, &out, a2, &lam);
+    sub_1412c0980(a1, &out, query, &lam);
     Struct_1412bdab0* v10 = (Struct_1412bdab0*)out.obj;
     if (v10->unk70) {
         unsigned i = 0;

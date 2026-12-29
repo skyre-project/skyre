@@ -86,14 +86,14 @@ struct SmartPtr {
 // The smart pointer parameter arrives BY ADDRESS (retail: rbx = rdx; the vector gets rbx itself, the vcall reads
 // [rbx], and the callee releases [rbx] after freeing the vector). Declared as an 8-byte struct by value, our compiler
 // took rdx as the pointer value (cellfix4, copyrel_audit: both callers pass &temp, as retail).
-extern "C" bool sub_14059e320(u64 handle /* src: GUESS (low) */, SmartPtr* a2p, unsigned int a3, unsigned int a4) {
+extern "C" bool sub_14059e320(u64 handle /* src: GUESS (low) */, SmartPtr* ref /* src: GUESS (low) */, unsigned int a3, unsigned int a4) {
     {
         PtrVec vec;
 
         unsigned long long v_a1 = handle;
         vec.push_back(v_a1);
 
-        unsigned long long v_a2 = (unsigned long long)a2p;
+        unsigned long long v_a2 = (unsigned long long)ref;
         vec.push_back(v_a2);
 
         unsigned long long v_a3;
@@ -105,7 +105,7 @@ extern "C" bool sub_14059e320(u64 handle /* src: GUESS (low) */, SmartPtr* a2p, 
         vec.push_back(v_a4);
 
         unsigned int flag;
-        RefObj* obj = a2p->ptr;
+        RefObj* obj = ref->ptr;
         if (obj) {
             bool ok = (*(bool (**)(RefObj*))(obj->vtbl)->unk38)(obj);
             flag = ok ? 0u : 0xFFFFFFF8u;
@@ -115,6 +115,6 @@ extern "C" bool sub_14059e320(u64 handle /* src: GUESS (low) */, SmartPtr* a2p, 
 
         BSPlatform_DispatchListenerEvent(0xE, &vec, flag);
     }
-    a2p->~SmartPtr();  // callee-destroyed by-value parameter (retail +0x15b)
+    ref->~SmartPtr();  // callee-destroyed by-value parameter (retail +0x15b)
     return true;
 }

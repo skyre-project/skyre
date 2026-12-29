@@ -6,15 +6,15 @@
 
 extern "C" void GMutexImpl_Unlock(void* a, void* b);  // 140e14e50
 
-extern "C" void* sub_140e142a0(GVClass_141a3dc40* a1) {
-    Struct_140e13690* v1 = (Struct_140e13690*)a1->unk20;
+extern "C" void* sub_140e142a0(GVClass_141a3dc40* mutex /* src: GUESS (medium) */) {
+    Struct_140e13690* v1 = (Struct_140e13690*)mutex->unk20;
     if (v1->unk0C == 0)
-        return &a1->unk18;
+        return &mutex->unk18;
     if (v1->unk0C == 0)
         return &v1->unk10;
     if (WaitForSingleObject((HANDLE)v1->unk00, 0))
-        return &a1->unk18;
+        return &mutex->unk18;
     ++v1->unk0C;
-    GMutexImpl_Unlock(v1, a1);
+    GMutexImpl_Unlock(v1, mutex);
     return &v1->unk10;
 }

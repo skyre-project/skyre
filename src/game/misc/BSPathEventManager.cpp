@@ -55,7 +55,7 @@ struct Guard {
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" void BSTEventSource_BSPathEvent_dtor(BSTEventSource* a1);  // 141211e00
+extern "C" void BSTEventSource_BSPathEvent_dtor(BSTEventSource* self);  // 141211e00
 extern "C" void BSTScatterTableBase_dtor_11ec0(void* self) noexcept;  // 141211ec0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" char vtbl_141ac3c18[];

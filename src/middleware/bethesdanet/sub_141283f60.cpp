@@ -2,7 +2,7 @@
 // Reconstructs sub_141283f60 (functor-wrapped invocation of sub_14127f6b0)
 #include <stdint.h>
 
-extern "C" void** bnet_std_Functional_ctor_7f6b0(void** a1, char* a2, char* a3, unsigned long long a4);  // 14127f6b0
+extern "C" void** bnet_std_Functional_ctor_7f6b0(void** self, char* a2, char* a3, unsigned long long a4);  // 14127f6b0
 
 namespace {
 struct TempResult {

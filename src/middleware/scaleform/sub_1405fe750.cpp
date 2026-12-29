@@ -49,13 +49,14 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void FileStreamRequests_AddEntry(long long, void* a, void* b, void* c);  // 1405fec90
 extern "C" void ProcessTaskCompletion();  // 1405fef20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1405fe750(__int64 a1, Struct_1405fe750_a2* object /* src: GUESS (low) */) {
     unsigned long long exceptionState = 0xFFFFFFFFFFFFFFFEull;
     (void)exceptionState;
-    __int64 v4 = sub_141257e50(g_pBSPlatform_BSBethesdaPlatform);
+    __int64 size = sub_141257e50(g_pBSPlatform_BSBethesdaPlatform);
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    __int64 unk10 = (__int64)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v4, 0, 0);
+    __int64 unk10 = (__int64)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, 0);
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405fe750_v6* newBlock = (Struct_1405fe750_v6*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);
@@ -80,7 +81,7 @@ extern "C" __int64 sub_1405fe750(__int64 a1, Struct_1405fe750_a2* object /* src:
     completionFunction[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BNetStreamStatus_unsigned_ch;
     completionFunction[1] = (void*)ProcessTaskCompletion;
     completionFunction[7] = completionFunction;
-    __int64 requestMarketplaceById = BSPlatform_BSBethesdaPlatform_RequestMarketplace_ById(g_pBSPlatform_BSBethesdaPlatform, a1, unk10, v4, completionFunction);
+    __int64 requestMarketplaceById = BSPlatform_BSBethesdaPlatform_RequestMarketplace_ById(g_pBSPlatform_BSBethesdaPlatform, a1, unk10, size, completionFunction);
     if (requestMarketplaceById != -1) {
         BSPlatform_ContentId_ctor_5ac80(contentIdStorage);
         sub_141257a20((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)a1, (char*)contentIdStorage);

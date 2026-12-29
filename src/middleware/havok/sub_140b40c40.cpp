@@ -16,7 +16,7 @@ struct Struct_140b40c40_a0 {
 extern "C" char vtbl_1419e9c58[];
 extern "C" char vtbl_1419e9c78[];
 extern "C" __m128 DAT_14325a850[4];
-extern "C" long long hkMoppModifyVirtualMachine_queryAabb(long long a1, long long a2, long long a3);  // 140b8e3b0
+extern "C" long long hkMoppModifyVirtualMachine_queryAabb(long long moppCode, long long aabb, long long collector);  // 140b8e3b0
 
 namespace {
 struct hkAabb {
@@ -31,7 +31,7 @@ struct hkArrayU32 {
 };
 }
 
-extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40c40(hkpRemoveTerminalsMoppModifier* a1, uintptr_t a2, uintptr_t a3, hkArrayU32* a4) {
+extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40c40(hkpRemoveTerminalsMoppModifier* a1, uintptr_t moppCode /* src: GUESS (medium) */, uintptr_t a3, hkArrayU32* a4) {
     *(uint32_t*)&a1->memSizeAndFlags = 0x1FFFF;
     *(void**)((uintptr_t)a1 + 0x0) = vtbl_1419e9c58;
     ((Struct_140b40c40_a0*)a1)->unk10 = vtbl_1419e9c78;
@@ -64,7 +64,7 @@ extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40c40(hkpRemoveTerminalsMoppM
         }
 
         a1->tempShapesToRemove = a4;
-        hkMoppModifyVirtualMachine_queryAabb(a2, (long long)&aabb, (uintptr_t)a1 + 0x10);
+        hkMoppModifyVirtualMachine_queryAabb(moppCode, (long long)&aabb, (uintptr_t)a1 + 0x10);
         a1->tempShapesToRemove = 0;
     }
     return a1;

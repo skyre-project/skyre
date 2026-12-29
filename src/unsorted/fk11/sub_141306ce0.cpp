@@ -31,9 +31,9 @@ static_assert(sizeof(Struct_141306ce0_a1) == 0x150, "Struct_141306ce0_a1 layout"
 }
 
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
@@ -41,7 +41,7 @@ extern "C" void DestroyObject_062d0(void*** a);  // 1413062d0
 extern "C" bool bnet_Session_IsNotificationConnected(void* a1);  // 141308ef0
 extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
-extern "C" void* bnet_Notification_SendLanguage(void* a1, void* a2, int a3, void* a4, void* a5, void* a6);  // 14138a1b0
+extern "C" void* bnet_Notification_SendLanguage(void* result, void* session, int language, void* unk4, void* unk5, void* unk6);  // 14138a1b0
 
 extern "C" void* vtbl_141ae7b00[];
 extern "C" void* vtbl_141ae7c80[];

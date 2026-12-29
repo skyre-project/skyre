@@ -78,7 +78,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned int* BSResource_ArchiveEntry_ctor(void* d, void* s, void* h, unsigned int a4, unsigned int a5, void* name, unsigned char f1, char f2);  // 140ec9c20
 extern "C" char* BSResource_ArchiveStream_dtor_ca520(void* self, unsigned int flags);  // 140eca520
 extern "C" unsigned char BSResource_BPlusTree_FindWithCursor(void* tree, BPlusTreeCursorState* cur, void* key);  // 140ecb020
-extern "C" unsigned long long BTree_InsertIntoBlockList(void* p1, void* p2, void* p3, void* p4, unsigned char p5);  // 140ecb200
+extern "C" unsigned long long BTree_InsertIntoBlockList(void* owner, void* blockList, void* value, void* swapOut, unsigned char swapMode);  // 140ecb200
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" char* DAT_14331b4c0;

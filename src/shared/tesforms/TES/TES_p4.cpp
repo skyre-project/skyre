@@ -181,7 +181,7 @@ static_assert(sizeof(Struct_1401a49f0_item) == 0x10, "Struct_1401a49f0_item layo
 extern "C" void TESObjectLAND_UpdateCullState(char* p);  // 1402aee30
 extern "C" TESObjectLAND* TESObjectCELL_GetLand_bcbf0(char* self);  // 1402bcbf0
 extern "C" NiNode* TESObjectCELL_Get3D(char* cell);  // 1402be360
-extern "C" long long TESObjectCELL_CullChildrenOfMultibounds(void* a1, char a2, int a3);  // 1402cacc0
+extern "C" long long TESObjectCELL_CullChildrenOfMultibounds(void* self, char enable, int mode);  // 1402cacc0
 extern "C" unsigned long long TESWaterSystem_GetWaterRoot(char* a);  // 14052c540
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90

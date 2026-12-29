@@ -22,7 +22,7 @@ extern "C" float DAT_1420cf2c0;
 extern "C" float DAT_1420cf2c4;
 extern "C" float DAT_1420cf2c8;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long NiBlendInterpolator_CopyMembers(char* a1, char* a2, char* a3);  // 140f5b7e0
+extern "C" long long NiBlendInterpolator_CopyMembers(char* self, char* a2, char* a3);  // 140f5b7e0
 extern "C" void** NiBlendInterpolator_ctor_5ccf0(void** self);  // 140f5ccf0
 namespace {
 
@@ -66,7 +66,7 @@ struct NiBlendPoint3Interpolator_140f73a00 {
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiPoint3_SaveBinary(char* dst, NiStream* ctx);  // 140edc070
 extern "C" char DAT_141a568a0[];
-extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(void* a1);  // 140f5c720
+extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(void* self);  // 140f5c720
 extern "C" float DAT_141a52964;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_14331c458;

@@ -33,8 +33,8 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" unsigned char GAS_Invoke_26750(char* a1, unsigned char* a2, long long a3, long long a4, int a5, int a6, long long a7);  // 140d26750
-extern "C" __int64 GFxLogBase_GASFnCall_LogScriptMessage(char* a1, const char* a2, ...);  // 140d2bb30
+extern "C" unsigned char GAS_Invoke_26750(char* a1, unsigned char* out, long long a3, long long environment, int a5, int a6, long long methodName);  // 140d26750
+extern "C" __int64 GFxLogBase_GASFnCall_LogScriptMessage(char* self, const char* format, ...);  // 140d2bb30
 extern "C" void crt_report_rangecheckfailure(void);  // 1415a8630
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" long long GASFnCall_Arg(void* self, int flag);  // 140d0c7f0

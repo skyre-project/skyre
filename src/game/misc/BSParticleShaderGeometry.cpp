@@ -11,7 +11,7 @@ struct BSShaderProperty;
 struct Opaque_141533bf0_buffer;
 extern "C" void* BSDynamicTriShape_dtor_fd640(void*);  // 140efd640
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* self);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 extern "C" void BSGeometry_UpdateDownwardPass(BSGeometry* self, void* a2);  // 140efc6e0
 extern "C" unsigned int sub_1415336e0(BSShaderProperty* p);

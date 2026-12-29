@@ -26,9 +26,9 @@ extern "C" char* DAT_14369ad20;
 extern "C" unsigned DAT_14369ad28;
 extern "C" char DAT_14369ad30[];
 extern "C" void EmptyFunction_be3a0();  // 1415be3a0
-extern "C" void sub_1415be3b0(long long a1, long long** a2, int a3);
-extern "C" void sub_1415be470(Opaque_1415be470_ctx* a1, long long** a2, unsigned a3);
-extern "C" void sub_1415be520(Opaque_1415be520_out* a1, long long** a2, int a3);
+extern "C" void sub_1415be3b0(long long a1, long long** objPtr, int a3);
+extern "C" void sub_1415be470(Opaque_1415be470_ctx* a1, long long** objHandle, unsigned reserveFlag);
+extern "C" void sub_1415be520(Opaque_1415be520_out* a1, long long** objRef, int skip);
 extern "C" void UnregisterNamedEntry_wrapper(Opaque_1415be420_owner* a1, char**** a2, int a3);
 
 extern "C" void sub_1415c0050(Struct_1415c0050_self* self) {

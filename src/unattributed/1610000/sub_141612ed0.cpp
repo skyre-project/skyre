@@ -23,7 +23,7 @@ struct Struct_141612ed0_record {
 };
 static_assert(sizeof(Struct_141612ed0_record) == 0x18, "Struct_141612ed0_record layout");
 }
-extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* a1, void* a2, int a3);  // 141613100
+extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* self, void* range, int focusIndex);  // 141613100
 
 extern "C" bool sub_141612ed0(Struct_141612df0* self /* src: GUESS (medium) */, Struct_141612ed0_record* record /* src: GUESS (medium) */) {
     int stackCount = self->unk78;  // src: GUESS (medium)

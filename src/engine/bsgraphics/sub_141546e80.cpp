@@ -17,8 +17,8 @@ extern "C" unsigned int GetGlobal_15560(void* a);  // 141015560
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int slot, int v, int mode, char flush);  // 141015670
 extern "C" int GetDepthStencilTarget_MAIN(void* a);  // 141015790
-extern "C" BSTriShape* BSTriShape_Create(int a1, const void* a2, unsigned int a3, const NiPoint3* a4, const void* a5, const void* a6, const void* a7, const void* a8, const void* a9, const void* a10, const void* a11, const void* a12, const void* a13, const void* a14, const void* a15);  // 141017bb0
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const void* indices, unsigned int vertexCount, const NiPoint3* positions, const void* firstTexCoords, const void* secondTexCoords, const void* normals, const void* tangents, const void* bitangents, const void* colors, const void* boneWeights, const void* boneIndices, const void* extra0, const void* extra1, const void* extra2);  // 141017bb0
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfc88;

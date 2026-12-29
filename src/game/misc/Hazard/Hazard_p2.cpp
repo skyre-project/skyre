@@ -136,9 +136,9 @@ extern "C" bhkCollisionFilter* DAT_1421a3e00;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" long long DAT_1432303b8;
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
-extern "C" void TES_AttachModel(long long world, void* a2, TESObjectCELL* a3, void* a4, bool a5, void* a6);  // 1401a5d30
+extern "C" void TES_AttachModel(long long world, void* ref, TESObjectCELL* ctx, void* owner, bool skipFlag, void* explicitNode);  // 1401a5d30
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
-extern "C" long long Hazard_AttachLight(TESForm* a1);  // 1407ee770
+extern "C" long long Hazard_AttachLight(TESForm* self);  // 1407ee770
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter* self, int layer, u64 mask);  // 14107cb70
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0

@@ -12,15 +12,15 @@ struct Struct_1412cba80_a1 {
 static_assert(sizeof(Struct_1412cba80_a1) == 0x10, "Struct_1412cba80_a1 layout");
 }
 
-extern "C" __int64* bnet_std_Functional_ctor_c7ce0(void* out, void* src, void* a3, __int64 a4);  // 1412c7ce0
+extern "C" __int64* bnet_std_Functional_ctor_c7ce0(void* out, void* src, void* buffer, __int64 room);  // 1412c7ce0
 
-extern "C" __int64* sub_1412cba80(Struct_1412cba80_a1* self /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */, void* a3, __int64 a4) {
+extern "C" __int64* sub_1412cba80(Struct_1412cba80_a1* self /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, __int64 room /* src: GUESS (medium) */) {
     struct Tmp {
         __int64 v7;
         void (*v8)(__int64);
     } t;
     try {
-        __int64* functional = bnet_std_Functional_ctor_c7ce0(&t, &self->unk08, a3, a4);
+        __int64* functional = bnet_std_Functional_ctor_c7ce0(&t, &self->unk08, buffer, room);
         out[0] = functional[0];
         out[1] = functional[1];
         functional[0] = 0;

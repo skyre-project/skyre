@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140d995e0_loc) == 0x28, "Struct_140d995e0_loc layout
 
 extern "C" char vtbl_141a2f218[];
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" char GFxTextFilter_LoadFilterDesc(char* a1, char* a2);  // 140e02ee0
+extern "C" char GFxTextFilter_LoadFilterDesc(char* self, char* filter);  // 140e02ee0
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 
 extern "C" long long sub_140d995e0(GFxEditTextCharacter* self, unsigned long long* filters /* src: GUESS (medium) */) {

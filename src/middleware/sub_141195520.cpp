@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141195520_v5) == 0x28, "Struct_141195520_v5 layout")
 }
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
-extern "C" long long GHeapAllocEngine_releaseSegmentTiny(void* a1p, void* a2p);  // 141195860
+extern "C" long long GHeapAllocEngine_releaseSegmentTiny(void* heapAllocEngine, void* seg);  // 141195860
 extern "C" char* DAT_14333fdf0;
 
 extern "C" void sub_141195520(Struct_141195860* self, Struct_1411a5ba0* seg /* name src: FO4_PDB */) {

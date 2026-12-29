@@ -10,15 +10,15 @@ struct Rec {
     bool b0, b1;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
-extern "C" void* hkpConvexListAgent_createConvexListConvexAgent(void* a1, void* a2, void* a3, void* a4);  // 140c8cbd0
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_8d410(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4);  // 140c8d410
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_8d3d0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdPointCollector* a4);  // 140c8d3d0
+extern "C" void* hkpConvexListAgent_createConvexListConvexAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c8cbd0
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_8d410(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c8d410
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_8d3d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 140c8d3d0
 extern "C" void hkpSymmetricAgent_staticLinearCast_8d450();  // 140c8d450
-extern "C" void* hkpConvexListAgent_createConvexConvexListAgent(void* a1, void* a2, void* a3, void* a4);  // 140c8ca70
-extern "C" void* hkpConvexListAgent_staticGetPenetrations(void* a1, void* a2, void* a3, void* a4);  // 140c8c630
-extern "C" unsigned long long hkpConvexListAgent_staticGetClosestPoints(void* a1, void* a2, void* a3, void** a4);  // 140c8c440
-extern "C" void* hkpConvexListAgent_staticLinearCast(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c8c2d0
-extern "C" void* hkpConvexListAgent_createConvexListConvexListAgent(void* a1, void* a2, void* a3, void* a4);  // 140c8cd40
+extern "C" void* hkpConvexListAgent_createConvexConvexListAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c8ca70
+extern "C" void* hkpConvexListAgent_staticGetPenetrations(void* bodyA, void* bodyB, void* input, void* collector);  // 140c8c630
+extern "C" unsigned long long hkpConvexListAgent_staticGetClosestPoints(void* bodyA, void* bodyB, void* input, void** collector);  // 140c8c440
+extern "C" void* hkpConvexListAgent_staticLinearCast(void* bodyA, void* bodyB, void* input, void* collector, void* startCollector);  // 140c8c2d0
+extern "C" void* hkpConvexListAgent_createConvexListConvexListAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c8cd40
 
 extern "C" void sub_140c8bbd0(hkpCollisionDispatcher* reg) {
     Rec r;

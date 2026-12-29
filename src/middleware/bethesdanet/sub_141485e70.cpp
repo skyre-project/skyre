@@ -11,7 +11,7 @@ struct Struct_141485e70_a1 {
 static_assert(sizeof(Struct_141485e70_a1) == 0x10, "Struct_141485e70_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_7ec20(void* out, void* self, void* a3, unsigned long long a4);  // 14147ec20
+extern "C" void* bnet_std_Functional_ctor_7ec20(void* out, void* self, void* buffer, unsigned long long room);  // 14147ec20
 
 namespace {
 struct Tmp {
@@ -23,9 +23,9 @@ struct Tmp {
 };
 }
 
-extern "C" unsigned long long* sub_141485e70(Struct_141485e70_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141485e70(Struct_141485e70_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp g;
-    unsigned long long* p = (unsigned long long*)bnet_std_Functional_ctor_7ec20(&g, &self->unk08, a3, a4);
+    unsigned long long* p = (unsigned long long*)bnet_std_Functional_ctor_7ec20(&g, &self->unk08, buffer, room);
     out[0] = p[0];
     out[1] = p[1];
     p[0] = 0;

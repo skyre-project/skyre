@@ -77,7 +77,7 @@ struct IAllocatorFunctor {
 };
 }
 
-extern "C" char* BSPlatform_BSUserContentCollection_ctor(char* a1, char* a2);  // 1405acdb0
+extern "C" char* BSPlatform_BSUserContentCollection_ctor(char* self, char* a2);  // 1405acdb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -85,13 +85,13 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void* sub_141275120(void* self, long long a2, __int64 aw3, __int64 aw4);
-extern "C" void BSPlatform_BSUserContentCollection_dtor(char* a1);  // 141275170
+extern "C" void BSPlatform_BSUserContentCollection_dtor(char* self);  // 141275170
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" unsigned int BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" char bnet_IsForThisPlatform(void* a1);  // 1412b4760
-extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* a1);  // 1412b4840
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" char bnet_IsForThisPlatform(void* platforms);  // 1412b4760
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* key);  // 1412b4840
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 extern "C" __declspec(noreturn) void std_Xbad_function_call();
 
 extern "C" char vtbl_1417e1408[];

@@ -38,7 +38,7 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
 
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
+extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
 extern "C" long long BGSListForm_GetItemAtIndex_20210(char* self, unsigned idx);  // 140320210
 extern "C" bool Upsell_IsAvailable(void* self);  // 140611be0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160

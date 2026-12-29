@@ -32,7 +32,7 @@ extern "C" unsigned long long hkClassMemberAccessor_getClassMember(char* a);  //
 extern "C" char* hkClassMemberAccessor_asPointer(char* a, char* b);  // 140ab0200
 extern "C" unsigned long long hkClassMember_getClass(char* a);  // 140ab1040
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
 extern "C" char* DAT_14325a898;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_1419e67c0[];

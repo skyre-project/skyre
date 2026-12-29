@@ -5,7 +5,7 @@
 // Opaque_14122e590_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14122e590_a2;
 
-extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(void* a1, void* a2, int a3, int a4, unsigned int a5);  // 140ce2970
+extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(void* self, void* src, int newCount, int elemSize, unsigned int inlineBytes);  // 140ce2970
 
 extern "C" void sub_14122e590(MovementPlannerAgentNavmeshBounds* self /* src: GUESS (medium) (class dir; passed through unchanged) */, Opaque_14122e590_a2* sourceArray /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int elemSize /* src: GUESS (medium) */) {
     BSTSmallArrayHeapAllocatorCore_Adopt(self, sourceArray, count, elemSize, 0x2A0u);

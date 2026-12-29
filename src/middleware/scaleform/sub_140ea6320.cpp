@@ -50,7 +50,7 @@ struct HidCaps {
 };
 }
 
-extern "C" int sub_140ea6320(int a1, const uint8_t* a2, uint16_t a3) {
+extern "C" int sub_140ea6320(int a1, const uint8_t* a2, uint16_t size /* src: GUESS (low) */) {
     Struct_140ea6320_cur* cur = (Struct_140ea6320_cur*)g_PadDevices;
     while (*(uint64_t*)cur == 0 || cur->unk08 != a1) {
         ++cur;
@@ -74,7 +74,7 @@ extern "C" int sub_140ea6320(int a1, const uint8_t* a2, uint16_t a3) {
     }
 
     uint32_t featLen = caps.FeatureReportByteLength;
-    uint32_t reqLen = a3;
+    uint32_t reqLen = size;
     if (featLen < reqLen) {
         HidD_FreePreparsedData_b9436(preparsed);
         return 0x80010028;
@@ -88,7 +88,7 @@ extern "C" int sub_140ea6320(int a1, const uint8_t* a2, uint16_t a3) {
 
     bool isBt = caps.InputReportByteLength > 0x40;
     memset(buf, 0, featLen);
-    memcpy(buf, a2, a3);
+    memcpy(buf, a2, size);
 
     if (isBt) {
         if (*a2 == 0xE0 || reqLen <= 4) {

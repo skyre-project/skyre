@@ -183,8 +183,8 @@ struct Struct_140b35320_p {
 static_assert(sizeof(Struct_140b35320_p) == 0x2990, "Struct_140b35320_p layout");
 }
 
-extern "C" __int64 sub_140b35320(Struct_140b35320_p* a1, Struct_140b35320_a* worldInfo /* src: GUESS (medium) */) {
-    Struct_140b35320_p* p = a1;
+extern "C" __int64 sub_140b35320(Struct_140b35320_p* world /* src: GUESS (low) */, Struct_140b35320_a* worldInfo /* src: GUESS (medium) */) {
+    Struct_140b35320_p* p = world;
     Struct_140b35320_a* a = worldInfo;
     float gravityDistance;
     float firstRatio, v15, firstDamping, secondRatio, v18, secondDamping, thirdRatio, thirdDamping, reloadedThirdRatio, unk2884, unk1C, unk28AC, fourthRatio, unk28C4;

@@ -52,7 +52,7 @@ void BSFaceGenManager_ClearModelCache(void*);
 void BSTreeManager_RemoveAllTrees(void*);
 void CRT_EHVectorDestructorIterator(void*, u64, u64, void*);  // _eh_vector_destructor_iterator_
 void operator_delete_array_sized(void*, u64);  // sized free
-extern "C" long long NiSmartPointerRelease(volatile long** a1);  // 140152030
+extern "C" long long NiSmartPointerRelease(volatile long** smartPtr);  // 140152030
 void operator_delete_sized(void*, u64);
 void ReleaseGlobalRefObject_b1050();
 void TESDataHandler_ClearData(void*);

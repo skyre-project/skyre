@@ -128,7 +128,7 @@ struct TagScope_1410bcbf0 {
 }
 struct RefObj;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void* hkpAngularDashpotAction_ctor(void* a1, void* a2, void* a3, void* a4);  // 140ba2750
+extern "C" void* hkpAngularDashpotAction_ctor(void* self, void* entityA, void* entityB, void* userData);  // 140ba2750
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned int DAT_14325a844;
 namespace {
@@ -139,7 +139,7 @@ struct TagScope_1410bcca0 {
 };
 }
 extern "C" long long bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
-extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* a1, NiStream* a2);  // 1410ed970
+extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* self, NiStream* stream);  // 1410ed970
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 extern "C" unsigned int DAT_14369a278;

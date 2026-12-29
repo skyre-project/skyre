@@ -222,7 +222,7 @@ extern "C" void BSReadWriteLock_UnlockForRead(void* p) throw(...);  // 140ce3510
 extern "C" void BSResource_EntryDB_QueueReleasedEntry(char* base, char* val, unsigned int param3);  // 14019d710
 extern "C" void BSTSmartPointerArray_dtor_22980(char* self);  // 140222980
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSValueNode_ReserveAssociatedObject(void* a1, BSMasterParticleSystem* a2);  // 140fd3690
+extern "C" void BSValueNode_ReserveAssociatedObject(void* self, BSMasterParticleSystem* obj);  // 140fd3690
 extern "C" void BSMasterParticleSystem_AddEmitterObj(BSMasterParticleSystem* self, char* obj);  // 140ffb870
 extern "C" char* DAT_14219dee8;
 extern "C" volatile long DAT_14332e318;

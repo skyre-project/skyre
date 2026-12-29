@@ -139,11 +139,11 @@ extern "C" char vtbl_141828848[];
 extern "C" char vtbl_141a7f948[];
 
 extern "C" char* bhkCharacterController_GetCurrentShape(char* self);  // 14106a2c0
-extern "C" void sub_141067bd0(char* a1, char* a2, char* a3);
-extern "C" long long BSBound_Find(BSFadeNode* a1);  // 140ff19f0
+extern "C" void sub_141067bd0(char* a1, char* refObject, char* a3);
+extern "C" long long BSBound_Find(BSFadeNode* apObject);  // 140ff19f0
 extern "C" char* hkpBoxShape_ctor(hkpBoxShape* self, const __m128* halfExtents, float radius);  // 140b36fe0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
-extern "C" void bhkCollisionBox_InitCharController(bhkCollisionBox* a1, void* a2, void* a3);  // 1410c92d0
+extern "C" void bhkCollisionBox_InitCharController(bhkCollisionBox* self, void* a2, void* controller);  // 1410c92d0
 
 namespace {
 inline void setRef(char** slot, char* nw) {
@@ -169,22 +169,22 @@ typedef void* (*Alloc8)(void*, int);
 typedef void (*Free20)(void*, void*, unsigned);
 }  // namespace
 
-extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterControllerCinfo* a2) {
+extern "C" unsigned sub_141067540(bhkCharacterController* controller /* src: GUESS (medium) */, bhkCharacterControllerCinfo* a2) {
     unsigned savedTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x36;
     alignas(16) char tmp0[16];
     for (unsigned i = 0; i < 2; ++i)
-        setRef(ARRAY_ELEMENT(char*, (&a1->shapes[0]), i), ((char**)(&a2->shapes[0]))[(int64_t)(int)i]);
+        setRef(ARRAY_ELEMENT(char*, (&controller->shapes[0]), i), ((char**)(&a2->shapes[0]))[(int64_t)(int)i]);
     int slot = 0;
     if ((int64_t)a2->niShape == 0) slot = *(int*)&a2->unk58;
-    if (a1->currentShapeIndex != slot && slot < 2 && ((int64_t*)(&a1->shapes[0]))[(int64_t)slot] != 0) {
-        a1->currentShapeIndex = slot;
-        (*(Vf10*)(*(char**)a1 + 0x10))((char*)a1, tmp0, 0);
-        char* r = bhkCharacterController_GetCurrentShape((char*)a1);
-        sub_141067bd0((char*)a1, r, tmp0);
+    if (controller->currentShapeIndex != slot && slot < 2 && ((int64_t*)(&controller->shapes[0]))[(int64_t)slot] != 0) {
+        controller->currentShapeIndex = slot;
+        (*(Vf10*)(*(char**)controller + 0x10))((char*)controller, tmp0, 0);
+        char* r = bhkCharacterController_GetCurrentShape((char*)controller);
+        sub_141067bd0((char*)controller, r, tmp0);
     }
     float cur = ((float (*)(bhkCharacterControllerCinfo*))(*(const bhkCharacterControllerCinfo_vtbl**)a2)->GetContactAngleSensitivityImpl)(a2);
-    if (cur < a1->radius) ((bhkCharacterControllerCinfo*)a2)->SetContactAngleSensitivityImpl();
+    if (cur < controller->radius) ((bhkCharacterControllerCinfo*)a2)->SetContactAngleSensitivityImpl();
     if (((Struct_141067540_a2*)a2)->unkA1) {
         alignas(16) char desc[0x70];  // rbp-0x80 .. rbp-0x10
         alignas(16) char tmp1[0x68];
@@ -207,7 +207,7 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
         if (shapeSrc) {
             v13 = shapeSrc->worldBound.radius;
         } else {
-            (*(Vf10*)(*(char**)a1 + 0x10))((char*)a1, tmp1, 0);
+            (*(Vf10*)(*(char**)controller + 0x10))((char*)controller, tmp1, 0);
             v13 = kFloat_1_copy10;
             shapeSrc = (BSFadeNode*)(char*)a2->object;
         }
@@ -242,9 +242,9 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
             ++bhkSimpleShapePhantom_iCount;
             obj->unk28 = 0;
             *(void**)obj = vtbl_141a7f948;
-            bhkCollisionBox_InitCharController(obj, desc, a1);
+            bhkCollisionBox_InitCharController(obj, desc, controller);
         }
-        setRef((char**)&a1->unk270, (char*)obj);
+        setRef((char**)&controller->unk270, (char*)obj);
         ((Struct_141067540_desc*)desc)->unk20 = 0;
         if ((int)*(unsigned*)&((Struct_141067540_desc*)desc)->unk24 >= 0)
             (*(Free20*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, *(void**)&((Struct_141067540_desc*)desc)->unk18,
@@ -257,12 +257,12 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
     __m128 mx = mn;
     v43[0] = mn;
     v43[1] = mn;
-    bhkRefObject* rs = (bhkRefObject*)bhkCharacterController_GetCurrentShape((char*)a1);
+    bhkRefObject* rs = (bhkRefObject*)bhkCharacterController_GetCurrentShape((char*)controller);
     if (rs) {
         Struct_141067540_rb* rb = (Struct_141067540_rb*)rs->referencedObject;
         if (rb) {
             (*(Vf38*)(*(char**)rb + 0x38))((char*)rb, hkTransformIdentity, 0.0f, v43);
-            if ((char)a1->hasBumper != 0 && rb->unk18 == 9) {
+            if ((char)controller->hasBumper != 0 && rb->unk18 == 9) {
                 int64_t cnt = ((Struct_141067540_referencedObject*)rs->referencedObject)->unk38;
                 int64_t off = 0;
                 for (; cnt > 0; --cnt, off += 0x20) {
@@ -288,15 +288,15 @@ extern "C" unsigned sub_141067540(bhkCharacterController* a1, bhkCharacterContro
     __m128 H = *(__m128*)hkQuadRealHalf;
     __m128 c1 = _mm_add_ps(mx, mn);
     __m128 e1 = _mm_mul_ps(_mm_sub_ps(mx, mn), H);
-    c1 = _mm_add_ps(_mm_mul_ps(c1, H), *(__m128*)&a1->direction);
-    storeK((char*)&a1->collisionBound.center.x, c1);
-    storeK((char*)&a1->collisionBound.extents.x, e1);
+    c1 = _mm_add_ps(_mm_mul_ps(c1, H), *(__m128*)&controller->direction);
+    storeK((char*)&controller->collisionBound.center.x, c1);
+    storeK((char*)&controller->collisionBound.extents.x, e1);
     __m128 lo = v43[0], hi = v43[1];
     __m128 c2 = _mm_add_ps(hi, lo);
     __m128 e2v = _mm_mul_ps(_mm_sub_ps(hi, lo), H);
-    c2 = _mm_add_ps(_mm_mul_ps(c2, H), *(__m128*)&a1->direction);
-    storeK((char*)&a1->bumperCollisionBound.center.x, c2);
-    storeK((char*)&a1->bumperCollisionBound.extents.x, e2v);
+    c2 = _mm_add_ps(_mm_mul_ps(c2, H), *(__m128*)&controller->direction);
+    storeK((char*)&controller->bumperCollisionBound.center.x, c2);
+    storeK((char*)&controller->bumperCollisionBound.extents.x, e2v);
     core1_tlsAllocTag = savedTag;
     return savedTag;
 }

@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_141433d70_self) == 0x190, "Struct_141433d70_self lay
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
-extern "C" void bnet_Session_SetAccountInfo_Locked(void* a1, void** a2);  // 141309140
-extern "C" void bnet_SetStepResult(char* a1, int a2, unsigned long long a3, char* a4);  // 1414250e0
+extern "C" void bnet_Session_SetAccountInfo_Locked(void* self, void** a2);  // 141309140
+extern "C" void bnet_SetStepResult(char* results, int step, unsigned long long error, char* response);  // 1414250e0
 
 namespace {
 __forceinline void RefRelease(char* p) {

@@ -8,7 +8,7 @@
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" __declspec(noreturn) void std_vector_Xlen_74320();
-extern "C" __int64 std_vector_Change_array_027d0(__int64* a1, __int64 a2, __int64 a3, __int64 a4);  // 1414027d0
+extern "C" __int64 std_vector_Change_array_027d0(__int64* self, __int64 elements, __int64 size, __int64 capacity);  // 1414027d0
 
 extern "C" uint32_t* sub_1413f7f70(uint32_t** v, uint32_t* where, const uint32_t* val) {
     const size_t MAXN = 0x3fffffffffffffffULL;

@@ -25,19 +25,20 @@ static_assert(sizeof(Struct_140599410_a1) == 0x10, "Struct_140599410_a1 layout")
 extern "C" void InstallContent(void* tmp);  // 140599040
 extern "C" void MissingContent_DownloadNext();  // 140598e00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140599410(Struct_140599410_a1* object /* src: GUESS (low) */) {
-    void* v5[2];
+    void* answer[2];
     void** unk08 = nullptr;
-    v5[0] = 0;
-    v5[1] = 0;
+    answer[0] = 0;
+    answer[1] = 0;
     unk08 = (void**)object->unk08;
     if (unk08) {
         _InterlockedIncrement((volatile long*)((Struct_140599410_v2*)unk08)->unk08);
         unk08 = (void**)object->unk08;
     }
-    v5[0] = object->unk00;
-    v5[1] = unk08;
-    InstallContent(v5);
+    answer[0] = object->unk00;
+    answer[1] = unk08;
+    InstallContent(answer);
     MissingContent_DownloadNext();
     volatile long* holder = (volatile long*)object->unk08;
     if (holder) {

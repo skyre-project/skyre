@@ -6,12 +6,12 @@
 #include "global_names.h"
 extern "C" char DAT_141a1f1d0[];
 struct hkStreamReader;
-extern "C" hkParserBuffer* hkParserBuffer_ctor(hkParserBuffer* a1, hkStreamReader* a2);  // 140cc07f0
-extern "C" int hkParserBuffer_read(void* self, int a2);
+extern "C" hkParserBuffer* hkParserBuffer_ctor(hkParserBuffer* a1, hkStreamReader* reader);  // 140cc07f0
+extern "C" int hkParserBuffer_read(void* self, int size);
 extern "C" void hkParserBuffer_lexemeCommit(void* self);
 extern "C" unsigned int hkXmlLexAnalyzer_lexQuotedString(void* self);
 extern "C" unsigned int hkXmlLexAnalyzer_handleError(void* self, const char* msg);
-extern "C" __int64 hkXmlLexAnalyzer_lexIdentifier(__int64 a1);
+extern "C" __int64 hkXmlLexAnalyzer_lexIdentifier(__int64 self);
 extern "C" __int64 hkXmlLexAnalyzer_lexWhiteSpace(__int64 a1);
 // 140cc80e0
 namespace {
@@ -48,9 +48,9 @@ struct Lexer {
 static_assert(__builtin_offsetof(Lexer, flags) == 0x50, "Lexer layout");
 
 }
-extern "C" bool* hkParserBuffer_matchAndConsume(void* a1, void* a2, const char* a3);
-extern "C" unsigned int hkXmlLexAnalyzer_lexComment(void* a1);
-extern "C" int hkXmlLexAnalyzer_lexText(void* a1);
+extern "C" bool* hkParserBuffer_matchAndConsume(void* self, void* result, const char* text);
+extern "C" unsigned int hkXmlLexAnalyzer_lexComment(void* analyzer);
+extern "C" int hkXmlLexAnalyzer_lexText(void* self);
 // 140cc80e0
 namespace {
 
@@ -141,11 +141,12 @@ unsigned int hkXmlLexAnalyzer::_matchInBrackets() {
 }
 
 // sub_140cc7e20  name: hkXmlLexAnalyzer::_matchOutsideBrackets  // src: FO4_PDB (hkXmlLexAnalyzer::_matchOutsideBrackets, tufill sim 0.86)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cc7e20: XML/HTML lexer state handler (dispatches '<', whitespace, text, or EOF)
 unsigned int hkXmlLexAnalyzer::_matchOutsideBrackets() {
     SKD_FN(140cc7e20);
-    hkXmlLexAnalyzer* a1 = this;
-    char* s = (char*)&a1->buffer;
+    hkXmlLexAnalyzer* analyzer = this;
+    char* s = (char*)&analyzer->buffer;
     uint8_t c = GetChar_140cc7e20(s);
     switch (c) {
     case 0:
@@ -154,20 +155,20 @@ unsigned int hkXmlLexAnalyzer::_matchOutsideBrackets() {
     case '\t':
     case '\n':
     case '\r':
-        return hkXmlLexAnalyzer_lexWhiteSpace((__int64)a1);
+        return hkXmlLexAnalyzer_lexWhiteSpace((__int64)analyzer);
     case '<':
         if (PeekChar(s) == '?') {
             GetChar_140cc7e20(s);
-            a1->state |= 3;
+            analyzer->state |= 3;
             return 1;
         } else {
             char res;
             if (*hkParserBuffer_matchAndConsume(s, &res, "!--"))
-                return hkXmlLexAnalyzer_lexComment(a1);
-            a1->state |= 1;
+                return hkXmlLexAnalyzer_lexComment(analyzer);
+            analyzer->state |= 1;
             return 0;
         }
     default:
-        return hkXmlLexAnalyzer_lexText(a1);
+        return hkXmlLexAnalyzer_lexText(analyzer);
     }
 }

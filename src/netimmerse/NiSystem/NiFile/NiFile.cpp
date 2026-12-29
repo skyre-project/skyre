@@ -87,8 +87,8 @@ struct Opaque_140eaf5e0_rd;
 struct Opaque_140eaf5e0_wr;
 extern "C" unsigned sub_140eaf290(void* stream, char* dst, unsigned size);
 extern "C" unsigned sub_140eaf2a0(void* stream, char* src, unsigned size);
-extern "C" unsigned int NiFile_ReadBufferedEndianSwap(char* a1, char* a2, unsigned int a3, unsigned int* a4, unsigned int a5);  // 140eaf2b0
-extern "C" unsigned sub_140eaf320(long long a1, const void* a2, unsigned a3, unsigned* a4, unsigned a5);
+extern "C" unsigned int NiFile_ReadBufferedEndianSwap(char* self, char* dst, unsigned int a3, unsigned int* sizes, unsigned int count);  // 140eaf2b0
+extern "C" unsigned sub_140eaf320(long long self, const void* src, unsigned size, unsigned* sizes, unsigned count);
 struct NiFile;
 extern "C" NiFile* NiFile_ctor_adb20(void* self, const char* path, int mode, unsigned int bufsize);  // 140eadb20
 extern "C" void NiFile_dtor_adbf0(NiFile* self);  // 140eadbf0

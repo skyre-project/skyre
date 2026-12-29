@@ -10,7 +10,7 @@ struct Struct_141396df0_self {
 static_assert(sizeof(Struct_141396df0_self) == 0x10, "Struct_141396df0_self layout");
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_8c990(void* out, void* self8, void* a3, unsigned long long a4);  // 14138c990
+extern "C" unsigned long long* bnet_std_Functional_ctor_8c990(void* out, void* self8, void* buffer, unsigned long long room);  // 14138c990
 
 namespace {
 struct Tmp {
@@ -23,9 +23,9 @@ struct Tmp {
 }
 
 // move-out of a (ptr,deleter) pair from a holder at this+8; returns out
-extern "C" void* sub_141396df0(Struct_141396df0_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_141396df0(Struct_141396df0_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
-    unsigned long long* v = bnet_std_Functional_ctor_8c990(&t, &self->unk08, a3, a4);
+    unsigned long long* v = bnet_std_Functional_ctor_8c990(&t, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

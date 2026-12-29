@@ -29,7 +29,7 @@ struct Struct_1413dd820_slot {
 static_assert(sizeof(Struct_1413dd820_slot) == 0x50, "Struct_1413dd820_slot layout");
 }
 
-extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* a1, char* a2, unsigned long long* a3);  // 1412dbc10
+extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* self, char* place, unsigned long long* item);  // 1412dbc10
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
@@ -52,10 +52,10 @@ __forceinline void unlock_cs(void* p) {
 }
 }  // namespace
 
-extern "C" void sub_1413dd820(Struct_1413dd820_a1* a1, unsigned long long a2) {
+extern "C" void sub_1413dd820(Struct_1413dd820_a1* a1, unsigned long long bytes /* src: GUESS (low) */) {
     unsigned long long cur = a1->unk190;
-    if (cur >= a2) {
-        _InterlockedExchangeAdd64((volatile long long*)&a1->unk190, -(long long)a2);
+    if (cur >= bytes) {
+        _InterlockedExchangeAdd64((volatile long long*)&a1->unk190, -(long long)bytes);
         return;
     }
 

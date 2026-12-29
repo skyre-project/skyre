@@ -163,17 +163,17 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);  // 141607460
+extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* self, int index);  // 141607460
 extern "C" void UI_Dialog_AddButton(UI_Dialog* self, float x, float y, float w, float h, void* label, void* func);  // 141607770
-extern "C" void UI_panel_Init(char* self, float* a2);  // 1416079a0
-extern "C" void UI_Text2_SetText(void* a1p, void* a2p);  // 141608810
-extern "C" void UI_Text2_SetText_08c20(void* a1, const char* a2);  // 141608c20
-extern "C" __int64 UI_image2_SetTexture(void* p, UIImageTextureSlot* a2);  // 14160a660
+extern "C" void UI_panel_Init(char* self, float* srcRect);  // 1416079a0
+extern "C" void UI_Text2_SetText(void* a1p, void* other);  // 141608810
+extern "C" void UI_Text2_SetText_08c20(void* a1, const char* text);  // 141608c20
+extern "C" __int64 UI_image2_SetTexture(void* p, UIImageTextureSlot* targetRef);  // 14160a660
 extern "C" void* UI_image2_ctor(UI_image2* self);  // 14160a6e0
-extern "C" void** sub_14160fce0(char* a1);
-extern "C" void sub_14160fd60(long long a1, long long a2, void*** a3);
+extern "C" void** sub_14160fce0(char* self);
+extern "C" void sub_14160fd60(long long a1, long long a2, void*** params);
 extern "C" void sub_14160fe40(char* a, char* b, char* c);
-extern "C" void sub_14160fe60(char* a1);
+extern "C" void sub_14160fe60(char* self);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 namespace {
 

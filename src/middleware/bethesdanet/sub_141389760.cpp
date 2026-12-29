@@ -12,12 +12,12 @@ extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" long long* FixedString_FixedString_Format_fff60(void* out, unsigned int v);  // 1412fff60
 
-extern "C" Buf* sub_141389760(Buf* object /* src: GUESS (low) */, const void* a2, unsigned short number /* src: GUESS (medium) */) {
+extern "C" Buf* sub_141389760(Buf* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, unsigned short number /* src: GUESS (medium) */) {
     unsigned long long cookie = security_cookie ^ (unsigned long long)&cookie;
     unsigned long long textStorage[230];
     unsigned int v3 = number;
     JsonWriter_BeginMember((char*)object);
-    JsonWriter_WriteKey(object, a2);
+    JsonWriter_WriteKey(object, mid);
     long long* formatted = FixedString_FixedString_Format_fff60(textStorage, v3);
     unsigned long long v6 = *(unsigned long long*)formatted;
     if (formatted[2] == *formatted)

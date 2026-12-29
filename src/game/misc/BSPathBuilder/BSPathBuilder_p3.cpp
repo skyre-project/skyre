@@ -31,14 +31,14 @@ struct Rec {
     __forceinline ~Rec();
 };
 
-extern "C" void BSPathingSolution_ClearCurrentDetailedPath(void* a1);  // 140502b10
+extern "C" void BSPathingSolution_ClearCurrentDetailedPath(void* self);  // 140502b10
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* param_1, void* param_2, void* param_3, long long param_4);  // 1411b6950
+extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* self, void* point, void* param_3, long long param_4);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" char BSVirtualPathingNode_SetLocation(void* a1, const void* a2);  // 141203b50
+extern "C" char BSVirtualPathingNode_SetLocation(void* self, const void* a2);  // 141203b50
 extern "C" void BSPathingNode_dtor(void* self);  // 141203e30
-extern "C" long long IPathBuilderTracker_Message(void* a1, long long a2, ...);  // 141204450
-extern "C" void BSTArray_RemoveRange_0a650(void* a1, unsigned int a2, unsigned int a3);  // 14120a650
+extern "C" long long IPathBuilderTracker_Message(void* self, long long fmt, ...);  // 141204450
+extern "C" void BSTArray_RemoveRange_0a650(void* self, unsigned int idx, unsigned int count);  // 14120a650
 
 __forceinline Rec::Rec(unsigned* a2, long long a3) {
     BSPathingLocation_ctor_b6950(data, a2, (void*)a3, 0);

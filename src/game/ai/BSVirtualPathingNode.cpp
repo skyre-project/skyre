@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1412036d0_copied) == 0x10, "Struct_1412036d0_copied 
 }
 // Opaque_1412036d0_copied: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412036d0_copied;
-extern "C" void* BSPathingLocation_ctor_b6600(void* a1, const void* a2);
+extern "C" void* BSPathingLocation_ctor_b6600(void* self, const void* a2);
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);
 namespace {
 // Struct_141203770_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -53,10 +53,10 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void BSPathingLocation_Read(void* self, PathingStreamLoadGame* a2);
-extern "C" char sub_14079adb0(PathingStreamLoadGame* a2, void* field);
+extern "C" void BSPathingLocation_Read(void* self, PathingStreamLoadGame* aStream);
+extern "C" char sub_14079adb0(PathingStreamLoadGame* self, void* field);
 struct BSPathingStreamWrite;
-extern "C" void BSPathingLocation_Write(void* a1, BSPathingStreamWrite* a2);
+extern "C" void BSPathingLocation_Write(void* self, BSPathingStreamWrite* aStream);
 namespace {
 // Struct_141203b50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141203b50_self {

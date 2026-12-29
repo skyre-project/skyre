@@ -16,24 +16,25 @@ struct OutArr {
 };
 }
 
-extern "C" long long sub_140d5dff0(GFxSprite* a1, unsigned a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d5dff0(GFxSprite* a1, unsigned frame /* src: GUESS (medium) */) {
     GFxSprite* self = a1;
     if (a1) {
         ++*(unsigned int*)&self->RefCount;
     }
-    GFxMovieDefRootNode* v4 = self->pRootNode;
+    GFxMovieDefRootNode* rootNode = self->pRootNode;
     unsigned v5;
-    if (!v4 || v4->ImportFlag) {
+    if (!rootNode || rootNode->ImportFlag) {
         void* obj = self->pDef;
         v5 = ((GFxTimelineDef*)obj)->vtbl->GetFrameCount((GFxTimelineDef*)obj);
     } else {
-        v5 = v4->LoadingFrame;
+        v5 = rootNode->LoadingFrame;
     }
-    if (a2 < v5) {
-        GFxSprite_ExecuteInitActionFrameTags(a1, a2);
+    if (frame < v5) {
+        GFxSprite_ExecuteInitActionFrameTags(a1, frame);
         OutArr arr;
         void* obj = self->pDef;
-        ((GFxTimelineDef*)obj)->vtbl->GetMovieTagArray((GFxTimelineDef*)obj, &arr, a2);
+        ((GFxTimelineDef*)obj)->vtbl->GetMovieTagArray((GFxTimelineDef*)obj, &arr, frame);
         for (unsigned i = 0; i < arr.count; i = i + 1) {
             void* e = arr.data[i];
             (*(void (**)(void*, void*, int))(*(char**)e + 0x10))(e, a1, 4);

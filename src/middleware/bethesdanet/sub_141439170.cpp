@@ -3,10 +3,10 @@
 extern "C" unsigned short bnet_ParseHex4(const char* hex4);  // 14128edf0
 extern "C" void FixedString_append(void* out, const char* p, unsigned long long);  // 1412718b0
 
-extern "C" void sub_141439170(const char** a1, void* a2) {
-    const char* v2 = a1[0];
+extern "C" void sub_141439170(const char** text /* src: GUESS (medium) */, void* a2) {
+    const char* v2 = text[0];
     bool esc = false;
-    const char* end = v2 + (long long)a1[1];
+    const char* end = v2 + (long long)text[1];
     const char* limit = end;
     if (v2 == end)
         return;

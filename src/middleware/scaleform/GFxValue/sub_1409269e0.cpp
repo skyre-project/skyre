@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1409269e0_data_el) == 0x10, "Struct_1409269e0_data_e
 extern "C" __int64 CraftingSubMenu_SetItemInfo_Entry(char* a1, __int64 a2);  // 1409174d0
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100
 
 extern "C" char DAT_141971dc0[];
 extern "C" char DAT_141b58020[];
@@ -36,13 +36,13 @@ struct OutTmp {
 };
 }
 
-extern "C" __int64 sub_1409269e0(CraftingSubMenus__AlchemyMenu* self /* src: GUESS (medium) */, int a2) {
+extern "C" __int64 sub_1409269e0(CraftingSubMenus__AlchemyMenu* self /* src: GUESS (medium) */, int index /* src: GUESS (low) */) {
     OutTmp t;
-    if (a2 >= 0) {
+    if (index >= 0) {
         unsigned int size = self->ingredientEntries.size;
         if (size) {
             unsigned int currentIngredientIdx = size - 1;
-            if ((unsigned int)a2 < currentIngredientIdx) currentIngredientIdx = a2;
+            if ((unsigned int)index < currentIngredientIdx) currentIngredientIdx = index;
             if (currentIngredientIdx != self->currentIngredientIdx)
                 UIUtils_PlayMenuSound_920a0(str_UIMenuFocus);
             self->currentIngredientIdx = currentIngredientIdx;

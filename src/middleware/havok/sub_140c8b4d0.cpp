@@ -19,10 +19,10 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" long long hkpListAgent_ctor(void* a, long long b, long long c, void* d, long long e);  // 140c8b3e0
 
 struct Opaque_140c8b4d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c8b4d0(long long a1, long long a2, Opaque_140c8b4d0_a3* a3, long long a4) {
+extern "C" long long sub_140c8b4d0(long long bodyA /* src: GUESS (medium) */, long long bodyB /* src: GUESS (medium) */, Opaque_140c8b4d0_a3* input /* src: GUESS (medium) */, long long mgr /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140c8b4d0_p* p = (Struct_140c8b4d0_p*)obj->blockAlloc(0x30u);
     p->unk08 = 0x30;
-    return hkpListAgent_ctor(p, a1, a2, a3, a4);
+    return hkpListAgent_ctor(p, bodyA, bodyB, input, mgr);
 }

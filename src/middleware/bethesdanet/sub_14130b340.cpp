@@ -41,7 +41,7 @@ struct Guard {
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char DAT_141ae91a8[];
 extern "C" char DAT_141ae91c0[];
-extern "C" void* bnet_DeleteObject_0b720(void* a1);  // 14130b720
+extern "C" void* bnet_DeleteObject_0b720(void* callback);  // 14130b720
 extern "C" __int64* sub_14130b340(__int64* a1, __int64* a2) {
     Guard g;
     Pair16 lo;

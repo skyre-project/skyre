@@ -12,8 +12,8 @@ struct Opaque_140dac9e0_a4;
 typedef uint64_t u64;
 
 extern "C" void GASString_ResolveLowercase_Impl(void* self);  // 140d0aa20
-extern "C" bool GASObject_GetMemberRaw(void* param_1, void* param_2, void* param_3, void* param_4);  // 140d12990
-extern "C" bool GASPrototypeBase_GetMemberRawConstructor(void* a1, void* a2, void* a3, void* a4, void* a5, bool a6);  // 140d12b80
+extern "C" bool GASObject_GetMemberRaw(void* objectInterface, void* strings, void* name, void* value);  // 140d12990
+extern "C" bool GASPrototypeBase_GetMemberRawConstructor(void* prototypePart, void* self, void* strings, void* name, void* result, bool isBuiltinConstructor);  // 140d12b80
 
 namespace {
 struct Ctx {

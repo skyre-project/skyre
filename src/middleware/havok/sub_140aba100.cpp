@@ -2,7 +2,7 @@
 // sub_140aba100: Havok type-name token matcher
 #include <stdint.h>
 
-extern "C" char* hkSubString_equals_bb490(void* a1, char* out, const char* str);  // 140abb490
+extern "C" char* hkSubString_equals_bb490(void* self, char* out, const char* str);  // 140abb490
 
 namespace {
 struct LexerStream {

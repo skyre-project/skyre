@@ -16,17 +16,17 @@ struct Struct_141469e20_v12 {
 static_assert(sizeof(Struct_141469e20_v12) == 0x2288, "Struct_141469e20_v12 layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" const char* BNetErrorCodeToString(unsigned long long err);  // 141326980
-extern "C" void* FixedString_ctor_90280(void* a1, long long a2);  // 141390280
+extern "C" void* FixedString_ctor_90280(void* self, long long text);  // 141390280
 extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
-extern "C" void bnet_WebSocketJob_CheckReceiveFrame(void* a1);  // 141464840
+extern "C" void bnet_WebSocketJob_CheckReceiveFrame(void* self);  // 141464840
 extern "C" void bnet_WebSocketJob_Terminate(long long a1);  // 14146ced0
 extern "C" char* FixedVector_resize_6e500(long long* a1, unsigned long long a2, long long a3, long long a4);  // 14146e500
 
@@ -71,42 +71,42 @@ struct TempHandle {
 
 }  // namespace
 
-extern "C" void sub_141469e20(unsigned long long* a1, unsigned long long* a2) {
-    unsigned long long err = a2[3];
+extern "C" void sub_141469e20(unsigned long long* self /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (low) */) {
+    unsigned long long err = key[3];
     if (err == 0x2000000000013ULL) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
                 bnet_Log_BDK_Network_f8170(
                     (void*)1,
                     "WebSocket - Internal Socket Terminated (WebSocketJob OperationId: %llu)",
-                    *(unsigned long long*)(a1[8] + 0x180));
+                    *(unsigned long long*)(self[8] + 0x180));
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 bnet_ReportLog_bdk_network_f81e0(
                     (void*)1,
                     "WebSocket - Internal Socket Terminated (WebSocketJob OperationId: %llu)",
-                    *(unsigned long long*)(a1[8] + 0x180));
+                    *(unsigned long long*)(self[8] + 0x180));
             }
         }
-        bnet_WebSocketJob_Terminate(a1[8]);
-        *(unsigned long long*)(a1[0xC] + 0x108) = 0x2000000000013ULL;
+        bnet_WebSocketJob_Terminate(self[8]);
+        *(unsigned long long*)(self[0xC] + 0x108) = 0x2000000000013ULL;
         {
-            unsigned long long src = a2[4];
-            if (a2[6] == src) {
-                src = (unsigned long long)(a2 + 8);
+            unsigned long long src = key[4];
+            if (key[6] == src) {
+                src = (unsigned long long)(key + 8);
             }
             TempBuf tmp((long long)src);
-            FixedString_FixedString_Copy_627a0(a1[0xC] + 0x110, (long long)&tmp);
+            FixedString_FixedString_Copy_627a0(self[0xC] + 0x110, (long long)&tmp);
         }
         {
-            TempHandle h(a1);
-            bnet_JobQueueSet_Push_dd9e0((char**)(a1 + 0xB), &h.obj);
+            TempHandle h(self);
+            bnet_JobQueueSet_Push_dd9e0((char**)(self + 0xB), &h.obj);
         }
     } else if (err) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                unsigned long long opId = *(unsigned long long*)(a1[8] + 0x180);
-                const char* msg = BNetErrorCodeToString(a2[3]);
+                unsigned long long opId = *(unsigned long long*)(self[8] + 0x180);
+                const char* msg = BNetErrorCodeToString(key[3]);
                 bnet_Log_BDK_Network_f8170(
                     (void*)1,
                     "WebSocket - Socket Error: %s (WebSocketJob OperationId: %llu)",
@@ -114,8 +114,8 @@ extern "C" void sub_141469e20(unsigned long long* a1, unsigned long long* a2) {
                     opId);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                unsigned long long opId = *(unsigned long long*)(a1[8] + 0x180);
-                const char* msg = BNetErrorCodeToString(a2[3]);
+                unsigned long long opId = *(unsigned long long*)(self[8] + 0x180);
+                const char* msg = BNetErrorCodeToString(key[3]);
                 bnet_ReportLog_bdk_network_f81e0(
                     (void*)1,
                     "WebSocket - Socket Error: %s (WebSocketJob OperationId: %llu)",
@@ -123,22 +123,22 @@ extern "C" void sub_141469e20(unsigned long long* a1, unsigned long long* a2) {
                     opId);
             }
         }
-        *(unsigned long long*)(a1[0xC] + 0x108) = a2[3];
+        *(unsigned long long*)(self[0xC] + 0x108) = key[3];
         {
-            unsigned long long src = a2[4];
-            if (a2[6] == src) {
-                src = (unsigned long long)(a2 + 8);
+            unsigned long long src = key[4];
+            if (key[6] == src) {
+                src = (unsigned long long)(key + 8);
             }
             TempBuf tmp((long long)src);
-            FixedString_FixedString_Copy_627a0(a1[0xC] + 0x110, (long long)&tmp);
+            FixedString_FixedString_Copy_627a0(self[0xC] + 0x110, (long long)&tmp);
         }
         {
-            TempHandle h(a1);
-            bnet_JobQueueSet_Push_dd9e0((char**)(a1 + 0xB), &h.obj);
+            TempHandle h(self);
+            bnet_JobQueueSet_Push_dd9e0((char**)(self + 0xB), &h.obj);
         }
     } else {
-        if (a2[2] <= 0) {
-            Struct_141469e20_v12* v12 = (Struct_141469e20_v12*)a1[8];
+        if (key[2] <= 0) {
+            Struct_141469e20_v12* v12 = (Struct_141469e20_v12*)self[8];
             if (!v12->unk2222) {
                 void* v13 = v12->unk2280;
                 if (v13) {
@@ -146,9 +146,9 @@ extern "C" void sub_141469e20(unsigned long long* a1, unsigned long long* a2) {
                 }
             }
         }
-        *(unsigned long long*)(a1[8] + 0x11F8) += a2[2];
-        Struct_141469e20_v12* v12 = (Struct_141469e20_v12*)a1[8];
+        *(unsigned long long*)(self[8] + 0x11F8) += key[2];
+        Struct_141469e20_v12* v12 = (Struct_141469e20_v12*)self[8];
         FixedVector_resize_6e500((long long*)((unsigned long long)v12 + 0x1D8), v12->unk11F8, 0, 0);
-        bnet_WebSocketJob_CheckReceiveFrame(a1);
+        bnet_WebSocketJob_CheckReceiveFrame(self);
     }
 }

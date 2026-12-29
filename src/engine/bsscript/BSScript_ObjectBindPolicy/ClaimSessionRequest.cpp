@@ -7,9 +7,9 @@
 struct Opaque_141435180_a1;
 // Opaque_141435180_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141435180_a3;
-extern "C" char* bnet_Url_ctor(void* self, const void* a2);
+extern "C" char* bnet_Url_ctor(void* self, const void* text);
 extern "C" void bnet_Url_AppendPath(void* self, const char* s);
-extern "C" void* SessionTokenRequest_ctor(void* a1, const char* a2, bool a3, void* a4, int a5);
+extern "C" void* SessionTokenRequest_ctor(void* self, const char* path, bool translatesError5, void* callback, int service);
 extern "C" char str_141b160c0[];
 extern "C" char str_141b16180[];
 extern "C" char vtbl_141b160f8[];

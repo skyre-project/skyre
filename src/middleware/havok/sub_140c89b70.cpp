@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a19ad8[];
 extern "C" float DAT_141867468;
-extern "C" void* bhkMultiRayShape_CastRaysAgainstConvex(void* a1, void* a2, void* a3, void* a4);  // 140c88fc0
+extern "C" void* bhkMultiRayShape_CastRaysAgainstConvex(void* bodyA, void* bodyB, void* input, void* collector);  // 140c88fc0
 
 extern "C" void* sub_140c89b70(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector) {
     struct Blk {

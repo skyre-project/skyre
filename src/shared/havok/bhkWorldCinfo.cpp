@@ -23,7 +23,7 @@ struct Struct_141048aa0_self {
 };
 static_assert(sizeof(Struct_141048aa0_self) == 0xF0, "Struct_141048aa0_self layout");
 }
-extern "C" void** __fastcall hkpWorldCinfo_dtor_d1c30(void** a1);  // 1402d1c30
+extern "C" void** __fastcall hkpWorldCinfo_dtor_d1c30(void** self);  // 1402d1c30
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 extern "C" void hkpWorldCinfo_ctor_4dfa0(void*);  // 140b4dfa0

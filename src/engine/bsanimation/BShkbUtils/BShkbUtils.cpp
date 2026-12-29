@@ -146,7 +146,7 @@ struct Struct_140c40b40_buf {
 static_assert(sizeof(Struct_140c40b40_buf) == 0x118, "Struct_140c40b40_buf layout");
 }
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
-extern "C" void* BSString_Append_bacf0(void* p1, const char* p2);
+extern "C" void* BSString_Append_bacf0(void* self, const char* src);
 extern "C" char DAT_141b58020[];
 namespace {
 struct Block48 {

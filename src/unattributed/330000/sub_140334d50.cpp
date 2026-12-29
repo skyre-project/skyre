@@ -22,7 +22,7 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
-extern "C" bool bhkNiCollisionObject_GetGraphVariableBool(char* a1, const char* a2);  // 14106b6a0
+extern "C" bool bhkNiCollisionObject_GetGraphVariableBool(char* self, const char* str);  // 14106b6a0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 

@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140c66f00_a1) == 0x18, "Struct_140c66f00_a1 layout")
 
 extern "C" long long hkMapBase_getWithDefault_670b0(void* p, void* v, unsigned int n);  // 140c670b0
 
-extern "C" long long sub_140c66f00(Struct_140c66f00_a1* copier /* src: GUESS (medium) */, void* a2) {
-    __m128i v = _mm_loadu_si128((const __m128i*)a2);
+extern "C" long long sub_140c66f00(Struct_140c66f00_a1* copier /* src: GUESS (medium) */, void* key /* src: GUESS (low) */) {
+    __m128i v = _mm_loadu_si128((const __m128i*)key);
     return hkMapBase_getWithDefault_670b0(&copier->unk10, &v, 0xFFFFFFFFu);
 }

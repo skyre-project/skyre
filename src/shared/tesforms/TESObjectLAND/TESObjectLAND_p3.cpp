@@ -230,10 +230,10 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void TESObjectLAND_RemoveTextureFromArrays(unsigned int block, unsigned int slot, void* grid);  // 1402b5d50
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" int TESObjectLAND_FindFreeLayerSlot(TESObjectLAND* a1, unsigned char a2);  // 1402aad90
-extern "C" float TESObjectLAND_GetTexturePercent(TESObjectLAND* a1, unsigned char a2, unsigned short a3, unsigned short a4);  // 1402aaf00
-extern "C" void TESObjectLAND_AdjustTextureArrays(TESObjectLAND* a1);  // 1402aafe0
-extern "C" float TESObjectLAND_GetTextureUsePercent(void* a1, unsigned char a2, unsigned short a3);  // 1402ac1d0
+extern "C" int TESObjectLAND_FindFreeLayerSlot(TESObjectLAND* self, unsigned char quadrant);  // 1402aad90
+extern "C" float TESObjectLAND_GetTexturePercent(TESObjectLAND* self, unsigned char quad, unsigned short vert, unsigned short layer);  // 1402aaf00
+extern "C" void TESObjectLAND_AdjustTextureArrays(TESObjectLAND* self);  // 1402aafe0
+extern "C" float TESObjectLAND_GetTextureUsePercent(void* self, unsigned char quarter, unsigned short layer);  // 1402ac1d0
 namespace {
 struct LandData {
     uint8_t pad0[0x1230];
@@ -258,7 +258,7 @@ extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" float TESObjectLAND_GetWorldCellY(TESObjectLAND* self);  // 1402ad1c0
 extern "C" float TESObjectLAND_GetWorldCellX(TESObjectLAND* self);  // 1402ad160
 extern "C" float TESWorldSpace_GetDefaultLandHeight(TESWorldSpace* self) throw(...);  // 14030de30
-extern "C" void* BSGraphics_CreateLines(int a1, void* a2, unsigned a3, float* a4, long long a5, long long a6, long long a7, long long a8, long long a9, void* a10, long long a11, Opaque_1410184e0_a12* a12, long long a13, long long a14, long long a15);
+extern "C" void* BSGraphics_CreateLines(int lineCount, void* indices, unsigned vertexCount, float* positions, long long uvs, long long uvs2, long long normals, long long tangents, long long bitangents, void* colors, long long weights, Opaque_1410184e0_a12* boneIndices, long long extra0, long long extra1, long long extra2);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(char* self);  // 141529a00
 extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940

@@ -54,7 +54,7 @@ struct Struct_141203ee0_self {
 };
 static_assert(sizeof(Struct_141203ee0_self) == 0x48, "Struct_141203ee0_self layout");
 }
-extern "C" void BSPathingLocation_Write(void* self, BSPathingStreamWrite* a2);
+extern "C" void BSPathingLocation_Write(void* self, BSPathingStreamWrite* aStream);
 namespace {
 // Struct_141203f70_shared: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141203f70_shared {

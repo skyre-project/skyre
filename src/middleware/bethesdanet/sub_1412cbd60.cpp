@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_1412cbd60_v) == 0x50, "Struct_1412cbd60_v layout");
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void sub_1412cbd60(void* unusedArg /* src: GUESS (low) */, void** a2, void** a3) {
-    if (a2 == a3) return;
+extern "C" void sub_1412cbd60(void* unusedArg /* src: GUESS (low) */, void** a2, void** last /* src: GUESS (medium) */) {
+    if (a2 == last) return;
     Struct_1412cbd60_v* v = (Struct_1412cbd60_v*)a2;
     do {
         if (v && *(void**)v) {
@@ -27,5 +27,5 @@ extern "C" void sub_1412cbd60(void* unusedArg /* src: GUESS (low) */, void** a2,
             ((void**)v)[2] = 0;
         }
         v = (Struct_1412cbd60_v*)&v->unk48;
-    } while ((void**)v != a3);
+    } while ((void**)v != last);
 }

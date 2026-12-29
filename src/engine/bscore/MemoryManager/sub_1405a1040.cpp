@@ -14,8 +14,8 @@ struct Struct_1405a1040_a1 {
 static_assert(sizeof(Struct_1405a1040_a1) == 0x820, "Struct_1405a1040_a1 layout");
 }
 
-extern "C" int stbi_zhuffman_build(void* a1, const void* a2, int a3);  // 1405a7330
-extern "C" int DecodeHuffmanSymbol_a7680(void* a1, void* a2);  // 1405a7680
+extern "C" int stbi_zhuffman_build(void* a1, const void* sizelist, int num);  // 1405a7330
+extern "C" int DecodeHuffmanSymbol_a7680(void* reader, void* table);  // 1405a7680
 
 extern "C" uint8_t DAT_1420b4680[];
 extern "C" const char* DAT_143211020;

@@ -67,9 +67,9 @@ extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" void sub_141279990(void* a1, void* a2);
-extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, void* a2);  // 1412ea760
-extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" void sub_141279990(void* self, void* source);
+extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, void* source);  // 1412ea760
+extern "C" void* std_shared_ptr_assign_8eec0(void** dest, void** src);  // 14058eec0
 extern "C" void ReallocInsertElem16(StdVec* vec, SharedPair* pos, SharedPair* val);  // 141265350
 extern "C" void std_Sort_unchecked_79630(SharedPair* first, SharedPair* last, int64_t count, uint8_t pred);  // 141279630
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned elemSize);  // 140ce0a20
@@ -119,14 +119,14 @@ struct TempPairGuard {
 };
 }  // namespace
 
-extern "C" void sub_1412755e0(Struct_1412755e0_a1* a1, Struct_1412755e0_a2* a2) {
+extern "C" void sub_1412755e0(Struct_1412755e0_a1* self /* src: GUESS (medium) */, Struct_1412755e0_a2* source /* src: GUESS (medium) */) {
     uint8_t dummy_pred = 0;  // HARMLESS: empty std::sort predicate passed by value (retail: uninit stack byte)
-    sub_141279990(a1, a2);
+    sub_141279990(self, source);
 
     {
         SharedPair tmp1;
-        void** r = BSTSmartPointer_assign_MakeShared((void**)&tmp1, &a2->unkED0);
-        std_shared_ptr_assign_8eec0((void**)&a1->unk110, r);
+        void** r = BSTSmartPointer_assign_MakeShared((void**)&tmp1, &source->unkED0);
+        std_shared_ptr_assign_8eec0((void**)&self->unk110, r);
         RefControlBlock* ctrl = tmp1.ctrl;
         if (ctrl) {
             if (_InterlockedExchangeAdd(&ctrl->uses, -1) == 1) {
@@ -138,10 +138,10 @@ extern "C" void sub_1412755e0(Struct_1412755e0_a1* a1, Struct_1412755e0_a2* a2) 
         }
     }
 
-    int64_t count = a2->unk1490;
-    char* cur = a2->unk1478;
-    if (cur == a2->unk1480) {
-        cur = (char*)&a2->unk1498;
+    int64_t count = source->unk1490;
+    char* cur = source->unk1478;
+    if (cur == source->unk1480) {
+        cur = (char*)&source->unk1498;
     }
 
     VecGuard vec;
@@ -187,7 +187,7 @@ extern "C" void sub_1412755e0(Struct_1412755e0_a1* a1, Struct_1412755e0_a2* a2) 
     std_Sort_unchecked_79630(first, last, ((intptr_t)last - (intptr_t)first) >> 4, dummy_pred);
 
     if (first != last) {
-        Struct_1412755e0_arr* arr = (Struct_1412755e0_arr*)&a1->unk120;
+        Struct_1412755e0_arr* arr = (Struct_1412755e0_arr*)&self->unk120;
         do {
             IAllocatorFunctor func;
             func.vftable = vtbl_1417e16e8;

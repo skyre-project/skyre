@@ -195,9 +195,9 @@ extern "C" __int64 hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  /
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
-extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3);  // 140c05d80
+extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* entry, __int64 input, __int64 output);  // 140c05d80
 extern "C" void hkpContinuousSimulation_addToiEvent(char* a1, char* a2, char* a3);  // 1410d5be0
 extern "C" float DAT_141867468;
 extern "C" char DAT_1419c09c0[];
@@ -234,10 +234,11 @@ struct Outer {
 }
 
 // sub_1410d63d0  name: hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly  // src: LE_MAP (?collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly@hkpContinuousSimulation@@MAEXPAPAVhkpEntity@@HABUhkpProcessCollisionInput@@AAV?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0x13 of hkpContinuousSimulation)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410d63d0: hkpContinuousSimulation narrow-phase TOI processing ("TtNarrowPhaseTOI")
-void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly_d63d0(char** a2, int a3, __int64 a4, void* a5__p) {
+void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly_d63d0(char** a2, int a3, __int64 input /* src: GUESS (medium) */, void* a5__p) {
     SKD_FN(1410d63d0);
-    Map* a5 = (Map*)a5__p;
+    Map* table = (Map*)a5__p;
     int64_t count = a3;
     Struct_1410d63d0_world* world = (Struct_1410d63d0_world*)((Struct_1410d63d0_a2*)(*a2))->unk130;
     uint32_t numBytes = world->unk68;
@@ -300,9 +301,9 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
             int64_t offset = (int64_t)(int8_t)agent->collisionQualityIndex << 6;
             if (*(uint32_t*)&((Struct_1410d63d0_disp*)((char*)disp + offset))->unk2760 == 0 ||
                 *(uint8_t*)&((Struct_1410d63d0_disp*)((char*)disp + offset))->unk2764 != 0) {
-                if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a5, entity->unk13C, 0)) {
+                if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, entity->unk13C, 0)) {
                     hkReferencedObject_AddReference((char*)entity);
-                    hkMapBase_insert_a6a60(a5, &hkContainerHeapAllocator_s_alloc, entity->unk13C, (uintptr_t)entity);
+                    hkMapBase_insert_a6a60(table, &hkContainerHeapAllocator_s_alloc, entity->unk13C, (uintptr_t)entity);
                 }
                 continue;
             }
@@ -310,11 +311,11 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
             ctx.time = *(float*)&maxFloatBits;
             ctx.ptr0 = ctx.buf;
             ctx.unk30F0 = 0;
-            Struct_1410d63d0_base* base = (Struct_1410d63d0_base*)(*(int64_t*)a4 + 0x2750 + ((int64_t)(int8_t)agent->collisionQualityIndex << 6));
-            *(int64_t*)&((Struct_1410d63d0_a4*)a4)->unk70 = (int64_t)base;
-            *(uint32_t*)&((Struct_1410d63d0_a4*)a4)->unk28 = base->unk10;
+            Struct_1410d63d0_base* base = (Struct_1410d63d0_base*)(*(int64_t*)input + 0x2750 + ((int64_t)(int8_t)agent->collisionQualityIndex << 6));
+            *(int64_t*)&((Struct_1410d63d0_a4*)input)->unk70 = (int64_t)base;
+            *(uint32_t*)&((Struct_1410d63d0_a4*)input)->unk28 = base->unk10;
 
-            hkAgentNnMachine_ProcessAgent((__m128*)agent, a4, (__int64)&ctx);
+            hkAgentNnMachine_ProcessAgent((__m128*)agent, input, (__int64)&ctx);
 
             if (hkOutOfMemoryState == 1) {
                 arr.size = 0;
@@ -327,7 +328,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
 
             if (ctx.ptr0 != ctx.buf) {
                 void** agentObj = (void**)(void*)agent->contactMgr;
-                ((hkpContactMgr*)agentObj)->processContactImpl((void*)agent->collidable[0], (void*)agent->collidable[1], (void*)a4, &ctx);
+                ((hkpContactMgr*)agentObj)->processContactImpl((void*)agent->collidable[0], (void*)agent->collidable[1], (void*)input, &ctx);
             }
 
             if (ctx.time != threshold) {
@@ -374,22 +375,22 @@ done:
 // sub_1410d6ca0  name: hkpContinuousSimulation::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkpContinuousSimulation, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
 // sub_1410d6ca0: conditional toiEvents report, toiResourceManager report, PSI collision entities report, then tail-call sub_140aa2c40.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void hkpContinuousSimulation::calcContentStatistics_1410d6ca0(char* a2) {
+void hkpContinuousSimulation::calcContentStatistics_1410d6ca0(char* collector /* src: GUESS (medium) */) {
     SKD_FN(1410d6ca0);
     Struct_1410d6ca0_a1* self = (Struct_1410d6ca0_a1*)this;
     int unk4C = self->unk4C;
-    if (unk4C >= 0 || a2[0x20]) {
+    if (unk4C >= 0 || collector[0x20]) {
         int allocatedSize = (int)hkStatisticsCollector_getAllocatedSize(self->unk40, 0x90u * ((unsigned)unk4C & 0x3fffffffu));
-        (*(void (**)(char*, int, const char*, void*, unsigned, int))(*(char**)a2 + 0x28))(
-            a2, 3, "toiEvents", self->unk40, 0x90u * self->unk48, allocatedSize);
+        (*(void (**)(char*, int, const char*, void*, unsigned, int))(*(char**)collector + 0x28))(
+            collector, 3, "toiEvents", self->unk40, 0x90u * self->unk48, allocatedSize);
     }
-    (*(void (**)(char*, const char*, void*, int))(*(char**)a2 + 0x18))(
-        a2, "toiResourceManager", self->unk60, 0);
+    (*(void (**)(char*, const char*, void*, int))(*(char**)collector + 0x18))(
+        collector, "toiResourceManager", self->unk60, 0);
     unsigned int v6 = sub_140aa68c0((char*)&self->unk50);
     int eventsSize = (int)hkStatisticsCollector_getAllocatedSize(self->unk50, v6);
-    (*(void (**)(char*, int, const char*, void*, unsigned, int))(*(char**)a2 + 0x28))(
-        a2, 1, "entitiesNeedingPsiCollisionDetection", self->unk50, v6, eventsSize);
-    hkReferencedObject_calcContentStatistics((char*)self, a2, hkpSimulationClass);
+    (*(void (**)(char*, int, const char*, void*, unsigned, int))(*(char**)collector + 0x28))(
+        collector, 1, "entitiesNeedingPsiCollisionDetection", self->unk50, v6, eventsSize);
+    hkReferencedObject_calcContentStatistics((char*)self, collector, hkpSimulationClass);
 }
 
 // sub_1410d4610  name: hkpContinuousSimulation::warpTime  // src: LE_MAP (?warpTime@hkpContinuousSimulation@@UAEXM@Z, matched by vtable slot 0x12 of hkpContinuousSimulation +1 more)

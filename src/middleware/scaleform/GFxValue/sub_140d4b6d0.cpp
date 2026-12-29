@@ -18,17 +18,18 @@ static_assert(sizeof(Struct_140d4b6d0_unk20) == 0xC9, "Struct_140d4b6d0_unk20 la
 
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140d4b6d0(GFxLoadQueueEntryMT_LoadCSS* mtLoadCSS, long long unusedArg /* src: GUESS (low) */) {
     if (((Struct_140d4b6d0_unk20*)mtLoadCSS->pQueueEntry)->unkC8)
         return ((int)mtLoadCSS->pTask->Done) == 1;
     if (((int)mtLoadCSS->pTask->Done) != 1)
         return false;
     GFxSprite* obj = (GFxSprite*)(((char*)mtLoadCSS->pMovieRoot->pLevel0Movie));
-    long long* v4 = (long long*)((long long (*)(GFxSprite*, char))obj->vtbl->vf1C)(obj, 1);
+    long long* environment = (long long*)((long long (*)(GFxSprite*, char))obj->vtbl->vf1C)(obj, 1);
     GFxLoadQueueEntry* self = mtLoadCSS->pQueueEntry;
     long long* unkC0 = (long long*)self->CSSHolder_Loader;
     long long callbackVtable = *unkC0;
-    long long styleSheet = GASValue_ToObject((char*)&self->CSSHolder, v4);
-    (*(void (**)(void*, void*, long long))(callbackVtable + 0x10))(unkC0, v4, styleSheet);
+    long long styleSheet = GASValue_ToObject((char*)&self->CSSHolder, environment);
+    (*(void (**)(void*, void*, long long))(callbackVtable + 0x10))(unkC0, environment, styleSheet);
     return true;
 }

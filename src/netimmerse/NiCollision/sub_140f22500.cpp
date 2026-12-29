@@ -8,7 +8,7 @@ struct Opaque_140f22500_a4;
 
 // Opaque_140f22500_a6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f22500_a6;
-extern "C" void sub_140f24be0(float f, NiCollisionTarget* a2, NiCollisionTarget* a3, bool b, NiCollisionContactRecord* a5, void* a6);
+extern "C" void sub_140f24be0(float f, NiCollisionTarget* ownerA, NiCollisionTarget* ownerB, bool b, NiCollisionContactRecord* outSlots, void* outFound);
 extern "C" void NiCollisionData_CreateWorldVertices(void* self);  // 140f23900
 extern "C" void NiCollisionData_UpdateWorldVertices(void* self);  // 140f23910
 

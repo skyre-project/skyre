@@ -222,7 +222,7 @@ extern "C" void UI_Text_SetText(UI_Text* self, Str* s);  // 1415f5400
 extern "C" void UI_tag_SetText(char* self, const char* text);  // 141620eb0
 extern "C" void UI_tag_SetRect(char* self, const Vec4* in);  // 141621100
 extern "C" Tag* UI_tag_ctor(Tag* self, void* parent);  // 141621210
-extern "C" long long UI_listEntry_SetupText(UI_listEntry* a1, UI_Text* a2, const char* a3, int a4, Blk16* a5, int a6);  // 141624330
+extern "C" long long UI_listEntry_SetupText(UI_listEntry* self, UI_Text* a2, const char* name, int a4, Blk16* a5, int a6);  // 141624330
 extern "C" __m128 DAT_141b5c430;
 extern "C" __m128 DAT_141b5c2b0;
 extern "C" __m128 DAT_141b5c2a0;

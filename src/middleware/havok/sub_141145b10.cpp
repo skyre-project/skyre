@@ -16,7 +16,7 @@ struct DualArray {
 }
 
 extern "C" void hkgpConvexHull_generateGeometry(void* a1, uint32_t a2, void* a3);  // 1410f5300
-extern "C" uint64_t hkgpMesh_appendFromGeometry_Transform(void* a1, void* a2, const __m128* a3, uint32_t a4, bool a5, bool a6);  // 1411442a0
+extern "C" uint64_t hkgpMesh_appendFromGeometry_Transform(void* self, void* geometry, const __m128* transform, uint32_t material, bool unk5, bool unk6);  // 1411442a0
 
 extern "C" __m128 DAT_14325a850[4];
 extern "C" void* DAT_1420bce08;

@@ -56,7 +56,7 @@ extern "C" unsigned int DAT_1431ee988;
 extern "C" char DAT_1418df908[];
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" int DAT_14219e55c;
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290

@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_140cf5210_p) == 0x58, "Struct_140cf5210_p layout");
 }
 
 extern "C" bool IsMatrix4x4Valid(void* a1);  // 140d012c0
-extern "C" void* MultiplyMatrix4x4(void* a1, const void* a2, const void* a3);  // 140d015b0
-extern "C" void GMatrix3D_RotateX(char* a1, float a2);  // 140d021a0
-extern "C" void GMatrix3D_RotateY(void* a1, float a2);  // 140d02230
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" void GFxCharacter_CreateMatrix3D(char* a1, void** a2);  // 140d31e50
+extern "C" void* MultiplyMatrix4x4(void* product, const void* a2, const void* a3);  // 140d015b0
+extern "C" void GMatrix3D_RotateX(char* self, float angleRad);  // 140d021a0
+extern "C" void GMatrix3D_RotateY(void* a1, float angle);  // 140d02230
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" void GFxCharacter_CreateMatrix3D(char* self, void** pmat);  // 140d31e50
 
 namespace {
 struct Mat4 {
@@ -38,6 +38,7 @@ struct Mat4 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cf5210(GFxASCharacter* a1) {
     Mat4 m_rot1;
     Mat4 m_trans;
@@ -66,8 +67,8 @@ extern "C" void sub_140cf5210(GFxASCharacter* a1) {
     float angle1 = p->unk48 * 3.141592653589793 / 180.0;
     GMatrix3D_RotateX((char*)&m_rot1, angle1);
 
-    Struct_140cf5210_p2* p2 = (Struct_140cf5210_p2*)a1->pGeomData;
-    float angle2 = p2->unk50 * 3.141592653589793 / 180.0;
+    Struct_140cf5210_p2* geomData = (Struct_140cf5210_p2*)a1->pGeomData;
+    float angle2 = geomData->unk50 * 3.141592653589793 / 180.0;
     GMatrix3D_RotateY(&m_rot2, angle2);
 
     Mat4 res = m_scale;

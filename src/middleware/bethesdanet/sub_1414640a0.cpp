@@ -29,8 +29,8 @@ extern "C" char DAT_141acd328[];
 extern "C" char str_141acd350[];
 extern "C" char DAT_141acd380[];
 
-extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium) */, const unsigned short* a2, unsigned long long a3) {
-    if (a2) {
+extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium) */, const unsigned short* from /* src: GUESS (medium) */, unsigned long long a3) {
+    if (from) {
         if (a3) {
             long long wideCount = (self->unk10 - self->unk00) >> 1;
             unsigned long long unk18 = self->unk18;
@@ -41,7 +41,7 @@ extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium)
                     crt_memcpy_s_6e6c0((void*)self->unk00, 2 * ((unsigned long long)((self->unk10 - self->unk00) >> 1)), &self->unk20, 2 * unk18);
                     self->unk20 = 0;
                 }
-                crt_memcpy_s_6e6c0(&((unsigned short*)self->unk00)[unk18], 2 * ((unsigned long long)((self->unk10 - self->unk00) >> 1) - unk18), a2, 2 * a3);
+                crt_memcpy_s_6e6c0(&((unsigned short*)self->unk00)[unk18], 2 * ((unsigned long long)((self->unk10 - self->unk00) >> 1) - unk18), from, 2 * a3);
                 ((unsigned short*)self->unk00)[newLength] = 0;
                 self->unk18 = newLength;
             } else {
@@ -54,7 +54,7 @@ extern "C" void sub_1414640a0(Struct_1414640a0_self* self /* src: GUESS (medium)
                 unsigned long long copy = maxLength - oldLength;
                 if (a3 < copy)
                     copy = a3;
-                crt_memcpy_s_6e6c0((char*)&self->unk20 + 2 * oldLength, 2 * copy, a2, 2 * copy);
+                crt_memcpy_s_6e6c0((char*)&self->unk20 + 2 * oldLength, 2 * copy, from, 2 * copy);
                 self->unk18 += copy;
                 *(unsigned short*)((char*)&self->unk20 + 2 * self->unk18) = 0;
             }

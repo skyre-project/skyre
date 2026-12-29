@@ -19,15 +19,15 @@ struct Struct_14012a8d0_a2 {
 };
 static_assert(sizeof(Struct_14012a8d0_a2) == 0x40, "Struct_14012a8d0_a2 layout");
 }
-extern "C" void std_Func_class_Reset_move(void* a1, void* a2);  // 14012a9a0
+extern "C" void std_Func_class_Reset_move(void* a1, void* other);  // 14012a9a0
 
-extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (low) */, Struct_14012a8d0_a2* a2) {
+extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (low) */, Struct_14012a8d0_a2* other /* src: GUESS (medium) */) {
     char* unk38 = object->unk38;
     if (unk38 != (char*)object) {
-        char* r = a2->unk38;
-        if (r != (char*)a2) {
+        char* r = other->unk38;
+        if (r != (char*)other) {
             object->unk38 = r;
-            a2->unk38 = unk38;
+            other->unk38 = unk38;
             return (long long)r;
         }
     }
@@ -47,8 +47,8 @@ extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (lo
             object->unk38 = 0;
         }
     L10:
-        std_Func_class_Reset_move(object, a2);
-        long long result = ((long long (*)(void*, void*))(void*)std_Func_class_Reset_move)(a2, local);
+        std_Func_class_Reset_move(object, other);
+        long long result = ((long long (*)(void*, void*))(void*)std_Func_class_Reset_move)(other, local);
         if (savedTarget) {
             return (*(long long (**)(void*, bool))(*(char**)savedTarget + 0x20))(savedTarget, savedTarget != local);
         }

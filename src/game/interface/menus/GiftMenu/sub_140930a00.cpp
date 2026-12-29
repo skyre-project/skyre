@@ -45,19 +45,19 @@ struct Owner;
 extern "C" TESForm* ExtraDataList_GetOwner(void* self);  // 140164570
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void* TESForm_GetDescription(void* a1);  // 1401d8a50
+extern "C" void* TESForm_GetDescription(void* self);  // 1401d8a50
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" char ItemChange_IsQuestObject(char* p1);  // 140228e90
+extern "C" char ItemChange_IsQuestObject(char* self);  // 140228e90
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
-extern "C" ll* InventoryChanges_GetInventoryItemAt(void** param_1, unsigned int param_2);  // 140238940
+extern "C" ll* InventoryChanges_GetInventoryItemAt(void** self, unsigned int linearIdx);  // 140238940
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
-extern "C" void* Menu_AddListEntry(char* a1, void* a2, void* a3);  // 140904df0
-extern "C" char InventoryEntryData_IsPlayable(char* a1);  // 140940d00
-extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* a2);  // 140940e50
+extern "C" void* Menu_AddListEntry(char* owner, void* a2, void* a3);  // 140904df0
+extern "C" char InventoryEntryData_IsPlayable(char* inventoryEntryData);  // 140940d00
+extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* movieObject);  // 140940e50
 extern "C" void InventoryChanges_RefreshEnchantedWeapons(void* a1, char** a2);  // 140941130
-extern "C" int sub_140942320(void* a1, void* a2);
+extern "C" int sub_140942320(void* self, void* other);
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" unsigned int DAT_14219e55c;

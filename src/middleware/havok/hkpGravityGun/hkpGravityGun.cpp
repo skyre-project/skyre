@@ -61,8 +61,8 @@ struct Struct_140ba7d20_elem {
 static_assert(sizeof(Struct_140ba7d20_elem) == 0x230, "Struct_140ba7d20_elem layout");
 }
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
-extern "C" float bhkRigidBody_GetInverseMass(void* a1);  // 140b4f4b0
-extern "C" void* hkpWorld_castRay(void* a1, void* a2, void* a3);  // 140b599e0
+extern "C" float bhkRigidBody_GetInverseMass(void* self);  // 140b4f4b0
+extern "C" void* hkpWorld_castRay(void* a1, void* input, void* collector);  // 140b599e0
 extern "C" void* vtbl_141867638[];
 #pragma comment(linker, "/alternatename:vtbl_141867638=??_7hkpClosestRayHitCollector@@6B@")
 extern "C" __m128 DAT_1417ed6c0;

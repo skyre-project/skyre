@@ -40,7 +40,7 @@ struct Struct_140f0a0c0_xformResult {
 };
 static_assert(sizeof(Struct_140f0a0c0_xformResult) == 0x34, "Struct_140f0a0c0_xformResult layout");
 }
-extern "C" long long NiCloningProcess_AddCloneMapping(long long a1, long long a2, char* a3);  // 140edc750
+extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 struct Pair143 {
     void* p;
     int idx;
@@ -51,9 +51,9 @@ struct Walk143 {
     void* out;
 };
 extern "C" int BSVisit_TraverseScenegraphAVObjects_0a580(char* self, Walk143* args);  // 140f0a580
-extern "C" void NiBound_Update(float* a1, float* a2, float* a3);  // 140efcf20
-extern "C" long long NiBound_Merge(float* a1, float* a2);  // 140efeca0
-extern "C" void NiTransform_Invert_bdfd0(float* a1, float* a2);  // 1406bdfd0
+extern "C" void NiBound_Update(float* self, float* in, float* matrix);  // 140efcf20
+extern "C" long long NiBound_Merge(float* self, float* srcSphere);  // 140efeca0
+extern "C" void NiTransform_Invert_bdfd0(float* self, float* inverse);  // 1406bdfd0
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -75,7 +75,7 @@ struct Struct_140f09fe0_record {
 static_assert(sizeof(Struct_140f09fe0_record) == 0x38, "Struct_140f09fe0_record layout");
 }
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
-extern "C" char* NiSkinInstance_GetLowestCommonAncestor(char* a1, char* a2, char* a3);  // 140f0a150
+extern "C" char* NiSkinInstance_GetLowestCommonAncestor(char* self, char* a2, char* a3);  // 140f0a150
 namespace {
 // Struct_140f0a190_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0a190_node {

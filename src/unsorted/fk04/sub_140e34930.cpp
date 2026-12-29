@@ -7,7 +7,7 @@
 // Opaque_140e34930_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e34930_a2;
 
-extern "C" long long GHashSetBase_setRawCapacity_37b00(void* a1, void* a2, unsigned long long a3);  // 140e37b00
+extern "C" long long GHashSetBase_setRawCapacity_37b00(void* entryTable, void* a2, unsigned long long newCount);  // 140e37b00
 
 extern "C" void sub_140e34930(Struct_140e34760* object /* src: GUESS (low) */, Opaque_140e34930_a2* a2) {
     Struct_140e346b0* p = object->unk00;

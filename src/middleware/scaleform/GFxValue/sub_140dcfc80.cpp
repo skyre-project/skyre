@@ -46,10 +46,10 @@ extern "C" char DAT_141a37bf0[];
 extern "C" void GFxStaticTextSnapshotData_ctor(void* self);  // 140e07fb0
 extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 
-extern "C" char* sub_140dcfc80(Struct_140dcfc80_a1* self, void** stringContext, char* protoObj, void* a4) {
+extern "C" char* sub_140dcfc80(Struct_140dcfc80_a1* self, void** stringContext, char* protoObj, void* src /* src: GUESS (medium) */) {
     unsigned char flags;
     Struct_140dcfc80_b* b;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
@@ -68,7 +68,7 @@ extern "C" char* sub_140dcfc80(Struct_140dcfc80_a1* self, void** stringContext, 
     self->__vftable = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable;
     self->objectInterfaceVtable = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_20;
     b->unk00 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_90;
-    GASObject_SetConstMemberRaw((char*)b, (char*)self, (long long**)stringContext, a4);
+    GASObject_SetConstMemberRaw((char*)b, (char*)self, (long long**)stringContext, src);
     flags = 6;
     self->__vftable = DAT_141a37f18;
     self->objectInterfaceVtable = DAT_141a37f60;

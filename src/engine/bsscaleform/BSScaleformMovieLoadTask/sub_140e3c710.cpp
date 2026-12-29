@@ -13,7 +13,7 @@ struct Struct_140e3c710_self {
 static_assert(sizeof(Struct_140e3c710_self) == 0x40, "Struct_140e3c710_self layout");
 }
 // The +0x30/+0x38 loads are 64-bit, which doesn't match the header's member types, so they stay as raw offsets.
-extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* a1, long long a2, long long a3, long long a4, long long a5, long long a6);  // 140e3c730
+extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* self, long long text, long long textLen, long long a4, long long format, long long paraFormat);  // 140e3c730
 
 extern "C" long long sub_140e3c710(Struct_140e3c710_self* self /* src: GUESS (medium) */, long long pstr /* name src: FO4_PDB */, long long length /* name src: FO4_PDB */, s64 newLinePolicy /* name src: FO4_PDB */) {
     return Scaleform_Render_Text_StyledText_AppendString(self, pstr, length, newLinePolicy, (long long)((self->pDefaultTextFormat)), self->pDefaultParagraphFormat);

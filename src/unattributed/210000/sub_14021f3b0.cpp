@@ -141,10 +141,10 @@ typedef long long i64;
 
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool sub_14021f1d0(void* a1, int a2);
+extern "C" bool sub_14021f1d0(void* self, int flags);
 extern "C" void NiNode_CompactChildren(char* self) noexcept;  // 14021fc10
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
-extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, char* p1, bhkWorld* p2, unsigned d);  // 1406683f0
+extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, char* target, bhkWorld* extra, unsigned d);  // 1406683f0
 extern "C" void TaskQueueInterface_QueueHavokMotionChange(void* a, char* obj, unsigned v, unsigned char b);  // 1406684c0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** self);  // 140eb1100

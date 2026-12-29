@@ -6,6 +6,6 @@ struct Opaque_140da83e0_a1;
 
 extern "C" void* GASRectangleCtorFunction_delete(Opaque_140da83e0_a1* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (medium) (passed through unchanged) */);
 
-extern "C" void* sub_140da831c(void* a1 /* src: GUESS (high) (the object; the callee gets the sub-object 0x20 bytes in) */, char a2 /* src: GUESS (medium) (rdx is passed through unchanged) */) {
-    return GASRectangleCtorFunction_delete((Opaque_140da83e0_a1*)((char*)a1 - 0x20), a2);
+extern "C" void* sub_140da831c(void* self /* src: GUESS (high) (the object; the callee gets the sub-object 0x20 bytes in) */, char flags /* src: GUESS (medium) (rdx is passed through unchanged) */) {
+    return GASRectangleCtorFunction_delete((Opaque_140da83e0_a1*)((char*)self - 0x20), flags);
 }

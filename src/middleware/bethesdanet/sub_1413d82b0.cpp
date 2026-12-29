@@ -4,7 +4,7 @@
 extern "C" char DAT_143356368[];
 extern "C" long long bnet_Catalog_ListCategoryChildrenRequest_ctor(void* a, void* b, void* c);  // 14143edc0
 
-extern "C" long long sub_1413d82b0(void* a1, void* a2) {
+extern "C" long long sub_1413d82b0(void* options /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* v4 = ((void* (*)(unsigned int))(*(void**)g_bnet_ModDetails_dtor_pItem))(0x23040u);
-    return bnet_Catalog_ListCategoryChildrenRequest_ctor(v4, a1, a2);
+    return bnet_Catalog_ListCategoryChildrenRequest_ctor(v4, options, callback);
 }

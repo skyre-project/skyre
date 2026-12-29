@@ -41,8 +41,8 @@ struct SubArr {
 };
 }  // namespace
 
-extern "C" void* sub_14134ddb0(void* a1) {
-    Struct_14134ddb0_p* p = (Struct_14134ddb0_p*)a1;
+extern "C" void* sub_14134ddb0(void* author /* src: GUESS (medium) */) {
+    Struct_14134ddb0_p* p = (Struct_14134ddb0_p*)author;
 
     ((SubArr*)&p->unk00)->init();
 
@@ -60,5 +60,5 @@ extern "C" void* sub_14134ddb0(void* a1) {
     p->unk598 = 0;
     p->unk5A0 = 0;
 
-    return a1;
+    return author;
 }

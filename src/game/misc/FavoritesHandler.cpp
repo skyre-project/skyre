@@ -127,7 +127,7 @@ struct RefGuard {
 };
 
 }
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 namespace {
 struct AllocTag {
     unsigned* slot;

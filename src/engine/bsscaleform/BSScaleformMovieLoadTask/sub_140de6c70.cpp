@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140de6c70_pair) == 0x10, "Struct_140de6c70_pair layo
 
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
-extern "C" long long GHashSet_SetCapacity_ec690(void* a1, void* a2, unsigned long long a3);  // 140dec690
+extern "C" long long GHashSet_SetCapacity_ec690(void* table, void* heap, unsigned long long newCount);  // 140dec690
 
 extern "C" void sub_140de6c70(Struct_140deb840* map /* src: GUESS (medium) */, Struct_140deb840* ctx /* src: GUESS (low) */, Struct_140de6c70_pair* pair /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (high) */) {
     ScaleformHashSetTable* table = map->unk00;  // src: GUESS (medium)

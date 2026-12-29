@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 extern "C" void* vtbl_1419b3ec8[];
-extern "C" long long std_basic_filebuf_close(void* a1);  // 140a74ef0
+extern "C" long long std_basic_filebuf_close(void* self);  // 140a74ef0
 
 namespace std {
 template <class Elem>

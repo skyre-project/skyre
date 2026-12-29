@@ -13,8 +13,8 @@ struct Opaque_1404a2920_item;
 // Opaque_1404a2920_val: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a2920_val;
 
-extern "C" void BSSimpleList_TESPackage_AddTail(long long* a1, long long* a2, long long (*a3)(long long, long long), long long a4);  // 1404a30c0
-extern "C" void* BSSimpleList_RemoveAll_a32a0(void** a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);  // 1404a32a0
+extern "C" void BSSimpleList_TESPackage_AddTail(long long* cursor, long long* src, long long (*makeNode)(long long, long long), long long a4);  // 1404a30c0
+extern "C" void* BSSimpleList_RemoveAll_a32a0(void** list, void* (*callback)(void*, unsigned long long), unsigned long long a3);  // 1404a32a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 

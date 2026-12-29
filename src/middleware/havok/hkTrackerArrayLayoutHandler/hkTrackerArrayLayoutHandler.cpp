@@ -50,9 +50,9 @@ struct HkArrayHeader {
 }
 extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);
-extern "C" char* hkSubString_equals_bb490(void* a1, void* a2, const char* a3);
-extern "C" long long* hkTrackerSnapshot_findExactAllocation(char* a1, long long a2);
-extern "C" long long hkTrackerLayoutCalculator_calcTypeSize(void* a1, void* a2);
+extern "C" char* hkSubString_equals_bb490(void* self, void* result, const char* other);
+extern "C" long long* hkTrackerSnapshot_findExactAllocation(char* self, long long ptrIn);
+extern "C" long long hkTrackerLayoutCalculator_calcTypeSize(void* self, void* type);
 struct Opaque_140ac6020_a2;
 struct Opaque_140ac6020_a3;
 namespace {

@@ -119,7 +119,7 @@ extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, unsigned long long key, unsigned long long def);  // 140aa6960
 extern "C" void hkbEventQueue_PushBack(void* self, void* item);  // 140bdc730
 extern "C" void BShkbUtils_RestoreSaveData(void* self, void* lists);  // 140c3f3d0
-extern "C" void sub_140bcedb0(void* self, void* opts, long long a3);
+extern "C" void sub_140bcedb0(void* self, void* opts, long long cameraPosition);
 extern "C" void BShkbAnimationGraph_ResetRagdollState(BShkbAnimationGraph* self);  // 140bcd150
 extern "C" void hkbEventQueue_enqueueAll(void* self, void* payloads);  // 140afdba0
 extern "C" void BSTScrapHashMap_Entry0x28_dtor_d8210(void* self);  // 140bd8210

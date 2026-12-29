@@ -121,8 +121,8 @@ extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* p4);  // 140eceac0
-extern "C" unsigned long long sub_1410108d0(void* p1, char* p2);
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);  // 140eceac0
+extern "C" unsigned long long sub_1410108d0(void* self, char* p2);
 extern "C" char* sub_141010900(char* a, unsigned index);
 extern "C" unsigned long long BSScaleformExternalTexture_QGamebryoTexture(char* a);  // 14116f5b0
 extern "C" char* ImageRequest_GetName(char* a);  // 14116f610

@@ -9,8 +9,8 @@ extern "C" void std_Uninitialized_move_51fd0(char* a, char* b, char* c, char**);
 extern "C" char* ReturnArgument_55a50(char* a);  // 141455a50
 extern "C" void sub_1414567e0(char* a, char* b);
 
-extern "C" char* sub_141455ea0(char** a1, long long a2) {
-    long long usedCount = (a1[1] - a1[0]) / 0x60;
+extern "C" char* sub_141455ea0(char** allocator /* src: GUESS (medium) */, long long a2) {
+    long long usedCount = (allocator[1] - allocator[0]) / 0x60;
     long long wordCount = 0xC * a2;
     char* v5 = (char*)g_bnet_ModDetails_dtor_pItem(0x60 * a2);
     char* copy;
@@ -18,21 +18,21 @@ extern "C" char* sub_141455ea0(char** a1, long long a2) {
     try {
         copy = v5;
         v11 = v5;
-        std_Uninitialized_move_51fd0(a1[0], a1[1], v5, a1);
+        std_Uninitialized_move_51fd0(allocator[0], allocator[1], v5, allocator);
     } catch (...) {
-        char* oldAllocator = ReturnArgument_55a50((char*)a1);
+        char* oldAllocator = ReturnArgument_55a50((char*)allocator);
         sub_1414567e0(oldAllocator, v11);
         throw;
     }
-    if (a1[0]) {
-        std_Destroy_range_50410(a1[0], a1[1], a1);
+    if (allocator[0]) {
+        std_Destroy_range_50410(allocator[0], allocator[1], allocator);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(a1[0]);
+                g_bnet_ModDetails_dtor_ptr(allocator[0]);
         }
     }
-    a1[0] = copy;
-    a1[1] = copy + 0x60 * usedCount;
-    a1[2] = copy + wordCount * 8;
+    allocator[0] = copy;
+    allocator[1] = copy + 0x60 * usedCount;
+    allocator[2] = copy + wordCount * 8;
     return copy + wordCount * 8;
 }

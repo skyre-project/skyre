@@ -23,7 +23,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(char* self, BGSSaveGameBuffer* a2, CustomActorPackageData* a3);  // 14048b1e0
+extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(char* self, BGSSaveGameBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);  // 14048b1e0
 extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* a, BGSLoadGameBuffer* b, CustomActorPackageData* c);  // 14048b260
 extern "C" void BSTArray_unsigned_int_BSTArrayHeapAllocator_SetSize(void* p, unsigned n);  // 14048d360
 

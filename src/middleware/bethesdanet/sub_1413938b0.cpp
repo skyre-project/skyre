@@ -91,17 +91,17 @@ struct Struct_1413938b0_engine {
 static_assert(offsetof(Struct_1413938b0_engine, unk1A70) == 0x1A70, "unk1A70");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void* FixedString_FixedString_Format_8d960(void* a1, const char* a2, ...);  // 14128d960
+extern "C" void* FixedString_FixedString_Format_8d960(void* self, const char* format, ...);  // 14128d960
 extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0
 extern "C" Struct_1413938b0_engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Session_GetNotifications(void* session);  // 141308a40
-extern "C" void NotificationUser_RegisterHandler(void* a1, unsigned short a4, unsigned short a5, unsigned short a6, void* a7, void* r);  // 141392f40
-extern "C" void bnet_NotificationUser_NotifyError(void* a1, const char* a2, unsigned short a3, unsigned long long a4, const char* a5);  // 1413972d0
+extern "C" void NotificationUser_RegisterHandler(void* user, unsigned short systemId, unsigned short a5, unsigned short messageId, void* a7, void* r);  // 141392f40
+extern "C" void bnet_NotificationUser_NotifyError(void* a1, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
 extern "C" void bnet_UserData_ReportError(void* self, long long error, const char* message);  // 141397680
 extern "C" Struct_1413938b0_lookup* bnet_SystemNames_GetId_Locked(void* self, Struct_1413938b0_lookup* out, const void* key);  // 14141b6c0
 

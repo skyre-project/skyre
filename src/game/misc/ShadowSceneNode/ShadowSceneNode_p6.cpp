@@ -2,7 +2,7 @@
 // Layout: types/ShadowSceneNode.h
 #include "types/ShadowSceneNode.h"
 #include <windows.h>
-extern "C" long long BSVisit_TraverseScenegraphObjects_17860(ShadowSceneNode* a1, void* a2);  // 141517860
+extern "C" long long BSVisit_TraverseScenegraphObjects_17860(ShadowSceneNode* self, void* a2);  // 141517860
 namespace {
 struct Rec {
     long long v;  // src: GUESS (medium) value copied from the caller's argument

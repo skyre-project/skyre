@@ -7,7 +7,7 @@
 #include "types/TESObjectREFR.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" __int64 Actor_SetNoBleedoutRecovery(TESObjectREFR* p, char a2);  // 1406c7c50
+extern "C" __int64 Actor_SetNoBleedoutRecovery(TESObjectREFR* p, char enable);  // 1406c7c50
 
 extern "C" bool sub_140354230(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* refFlags /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* extraArg /* src: GUESS (low) - never read */, unsigned* off /* src: GUESS (medium) */) {
     TESObjectREFR* validRef = 0;  // src: GUESS (medium) - set only when type byte matches

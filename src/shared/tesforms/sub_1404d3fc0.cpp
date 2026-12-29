@@ -37,11 +37,11 @@ static_assert(sizeof(Struct_1404d3fc0_n) == 0x18, "Struct_1404d3fc0_n layout");
 
 struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* a1);  // 140294230
+extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* self);  // 140294230
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" bool BSPathing_DoAABBsOverlap(void* a1, void* mn, void* mx, void* a4, void* a5);  // 1411bc2c0
+extern "C" bool BSPathing_DoAABBsOverlap(void* self, void* mn, void* mx, void* boxBMin, void* boxBMax);  // 1411bc2c0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned DAT_1431df4d0[];

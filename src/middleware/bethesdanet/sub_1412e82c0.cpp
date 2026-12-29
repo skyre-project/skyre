@@ -127,7 +127,7 @@ extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" char* bnet_Mods_UpdateCollectionPreferenceRequest_ctor(void* mem, SP* sp, char* a3, Holder* h);  // 14136ef70
 
-extern "C" char* sub_1412e82c0(char* a1, unsigned long long a2, Struct_1412e82c0_a3* a3, void* a4) {
+extern "C" char* sub_1412e82c0(char* a1, unsigned long long key /* src: GUESS (medium) */, Struct_1412e82c0_a3* a3, void* a4) {
     bool ok = bnet_Library_IsRunning(a1);
     Struct_1412e82c0_vtbl* vtbl = (Struct_1412e82c0_vtbl*)*(void**)a4;
     if (!ok) {
@@ -137,10 +137,10 @@ extern "C" char* sub_1412e82c0(char* a1, unsigned long long a2, Struct_1412e82c0
     } else {
         Holder h19;
         (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h19);
-        ((Struct_1412e82c0_ptr*)h19.ptr)->unk4B8 = a2;
+        ((Struct_1412e82c0_ptr*)h19.ptr)->unk4B8 = key;
 
         structOutGuard v21;
-        bnet_UserRegistry_Find(&v21.o, a2);
+        bnet_UserRegistry_Find(&v21.o, key);
 
         SP v25(v21.o);
         if (std_shared_ptr_ReleaseAndTest(&v25)) {

@@ -11,7 +11,7 @@ extern "C" char DAT_1418c6bb8[];
 extern "C" char DAT_1418c6910[];
 extern "C" void BGSProcedureTreeExecStateFactory_DestroySafe(void*) throw(...);  // 14045ab50
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
-extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(void* a1, BGSSaveGameBuffer* a2, CustomActorPackageData* a3);  // 14048b1e0
+extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(void* self, BGSSaveGameBuffer* apSaveGameBuffer, CustomActorPackageData* apCustomData);  // 14048b1e0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* a, BGSLoadGameBuffer* b, CustomActorPackageData* c);  // 14048b260
 

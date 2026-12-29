@@ -84,7 +84,7 @@ extern "C" void BSString_Clear(void* a);  // 14010c3b0
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
-extern "C" long long ReleaseSharedControlBlock_75800(void* a1);  // 140575800
+extern "C" long long ReleaseSharedControlBlock_75800(void* self);  // 140575800
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void GetContentIdPath(void* self, void* out);  // 140588950

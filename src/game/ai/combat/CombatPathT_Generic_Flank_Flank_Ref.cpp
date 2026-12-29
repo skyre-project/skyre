@@ -168,7 +168,7 @@ extern "C" CombatPathingRequest* CombatPathingRequest_ctor_e4d90(void** self);  
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 // sub_140894ac0: init/update sequence on self with refcounted sub-object at +0x38, tail-calls sub_1408dbf70.
 struct VObj_140894ac0;

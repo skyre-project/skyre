@@ -68,20 +68,20 @@ extern "C" float ComputePseudoAngleAroundNormal(void* a1, void* a2, void* a3, lo
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void WeightedNeighbourLess(void* a1, void* a2, void* a3);  // 14111f750
 extern "C" void hkAlgorithm_quickSortRecursive_WeightedNeighbour(void* data, int lo, int hi, void (*cmp)(void*, void*, void*));  // 14111f970
-extern "C" void hkGeomConvexHullBuilder_removeCoPlanarNeighbours(void* a1, long long* a2, long long a3, long long a4, long long a5, long long a6, ArrData* a7);  // 14111c6b0
+extern "C" void hkGeomConvexHullBuilder_removeCoPlanarNeighbours(void* tolerances, long long* hull, long long tangentPlaneEquation, long long startPoint, long long tangentStart, long long tangentEnd, ArrData* neighboursOut);  // 14111c6b0
 
 extern "C" float DAT_141b5be68;
 extern "C" void** DAT_1420bce08;
 
 extern "C" void sub_14111c4f0(
-    Struct_14111b210* a1,
+    Struct_14111b210* tolerances /* src: GUESS (medium) */,
     Struct_14111c4f0_a2* a2,
     clib::hkVector4f* a3,
     uint16_t a4,
     Struct_14111c4f0_a5* a5,
     clib::hkVector4f* a6,
     clib::hkVector4f* a7,
-    ArrData* a8) {
+    ArrData* neighboursOut /* src: GUESS (medium) */) {
     if (a2->unk10 == 1)
         return;
 
@@ -96,20 +96,20 @@ extern "C" void sub_14111c4f0(
         if (curEdge[0] == a4) {
             score = defaultScore;
         } else {
-            score = ComputePseudoAngleAroundNormal(a1, (void*)&((Struct_14111c4f0_a1_el*)verts)[curEdge[0]], a3, (long long)a6, (long long)a7);
+            score = ComputePseudoAngleAroundNormal(tolerances, (void*)&((Struct_14111c4f0_a1_el*)verts)[curEdge[0]], a3, (long long)a6, (long long)a7);
         }
 
-        int64_t idx = a8->size;
-        int cap = a8->capAndFlags & 0x3FFFFFFF;
+        int64_t idx = neighboursOut->size;
+        int cap = neighboursOut->capAndFlags & 0x3FFFFFFF;
         int req = (int)idx + 1;
         if (cap < req) {
             int doubleCap = cap * 2;
             if (req < doubleCap)
                 req = doubleCap;
-            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, a8, req, 16);
+            hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, neighboursOut, req, 16);
         }
-        ++a8->size;
-        EdgeEntry* entry = (EdgeEntry*)(a8->data)[idx].unk00;
+        ++neighboursOut->size;
+        EdgeEntry* entry = (EdgeEntry*)(neighboursOut->data)[idx].unk00;
         entry->edge = curEdge;
         entry->score = score;
 
@@ -118,10 +118,10 @@ extern "C" void sub_14111c4f0(
         curEdge = (uint16_t*)&((Struct_14111c4f0_edges_el*)edges)[nextIdx];
     } while (curEdge != startEdge);
 
-    int count = a8->size;
+    int count = neighboursOut->size;
     if (count > 1) {
-        hkAlgorithm_quickSortRecursive_WeightedNeighbour(a8->data, 0, count - 1, WeightedNeighbourLess);
+        hkAlgorithm_quickSortRecursive_WeightedNeighbour(neighboursOut->data, 0, count - 1, WeightedNeighbourLess);
     }
 
-    hkGeomConvexHullBuilder_removeCoPlanarNeighbours(a1, (long long*)a2, (long long)a3, (long long)a5, (long long)a6, (long long)a7, a8);
+    hkGeomConvexHullBuilder_removeCoPlanarNeighbours(tolerances, (long long*)a2, (long long)a3, (long long)a5, (long long)a6, (long long)a7, neighboursOut);
 }

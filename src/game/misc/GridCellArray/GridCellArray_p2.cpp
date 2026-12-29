@@ -32,7 +32,7 @@ struct TagScope {
 }
 extern "C" void TESObjectCELL_RunReferenceMovement(void* obj, void* arg);  // 1402ba8b0
 extern "C" void sub_1402b9a00(TESObjectCELL* p, float f);
-extern "C" void TESObjectCELL_UpdateReferences(char* a1);  // 1402b79e0
+extern "C" void TESObjectCELL_UpdateReferences(char* self);  // 1402b79e0
 extern "C" void BSJobs_JobList_AddJob(char** self, Opaque_140ebb070_first* a, TESObjectCELL* b);
 extern "C" char DAT_1421a4268;
 extern "C" void CELLJobs_QueueFlickeringLight(void* obj, void* arg);  // 1402bae30

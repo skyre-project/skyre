@@ -5,7 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-extern "C" void hkAabbTree_collectNodes_34fa0(void* a1, short a2, unsigned int a3, void* a4);  // 141134fa0
+extern "C" void hkAabbTree_collectNodes_34fa0(void* self, short firstNode, unsigned int a3, void* leavesOut);  // 141134fa0
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_141135780_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

@@ -72,20 +72,21 @@ extern "C" void copyJumpCommandInfo(char* d, char* s, unsigned int n);  // 14112
 extern "C" unsigned int DAT_14325a844;
 
 // Pads/copies a byte-buffer block from src into dst using TLS-backed scratch allocation.
-extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS (low) */, hkpMoppCodeGenerator* a2, Struct_14112ee80_a3* a3, Struct_14112ee80_a4* a4) {
-    int padding = -a3->unk14 & 3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS (low) */, hkpMoppCodeGenerator* code /* src: GUESS (medium) */, Struct_14112ee80_a3* chunkCode /* src: GUESS (medium) */, Struct_14112ee80_a4* offsets /* src: GUESS (medium) */) {
+    int padding = -chunkCode->unk14 & 3;
     if (!object->unk28)
-        a4->unk08 = 0;
-    if (a4->unk08) {
+        offsets->unk08 = 0;
+    if (offsets->unk08) {
         void* obj = object->unk28;
-        int v9 = (*(int (**)(void*, void*))(*(char**)obj + 8))(obj, a4->unk00);
+        int v9 = (*(int (**)(void*, void*))(*(char**)obj + 8))(obj, offsets->unk00);
         if (v9 > 0) {
             int n = v9;
             do {
-                *(unsigned char*)((char*)a2->unk18 + (a2->unk10 - a2->unk14) - 1) = 0xCD;
-                (a2->unk14)++;
-                if (a2->unk14 >= a2->unk10)
-                    hkpMoppCodeGenerator_resize((char*)a2);
+                *(unsigned char*)((char*)code->unk18 + (code->unk10 - code->unk14) - 1) = 0xCD;
+                (code->unk14)++;
+                if (code->unk14 >= code->unk10)
+                    hkpMoppCodeGenerator_resize((char*)code);
                 --n;
             } while (n);
         }
@@ -98,32 +99,32 @@ extern "C" unsigned int sub_14112ee80(Struct_14112ee80_a1* object /* src: GUESS 
         else
             Value->stack.cur = newCurrent;
         (*(void (**)(void*, void*, unsigned int, char*))(*(char**)obj + 0x10))(
-            obj, a4->unk00, a4->unk08, current);
-        hkString_memCpy((char*)a2->unk18 + (a2->unk10 - a2->unk14), current, (char*)(long long)v9);
+            obj, offsets->unk00, offsets->unk08, current);
+        hkString_memCpy((char*)code->unk18 + (code->unk10 - code->unk14), current, (char*)(long long)v9);
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v16 = (v12 + 0xF) & 0xFFFFFFF0;
-        if (v12 > memoryRouter->stack.slabSize || current + v16 != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
-            hkLifoAllocator_slowBlockFree((char*)memoryRouter, current, v16);
+        int size = (v12 + 0xF) & 0xFFFFFFF0;
+        if (v12 > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
+            hkLifoAllocator_slowBlockFree((char*)memoryRouter, current, size);
         else
             memoryRouter->stack.cur = current;
     }
-    int unk14 = a2->unk14;
-    int paddedSize = padding + a3->unk14;
+    int unk14 = code->unk14;
+    int paddedSize = padding + chunkCode->unk14;
     if (paddedSize > 0) {
         int n = paddedSize;
         do {
-            *(unsigned char*)((char*)a2->unk18 + (a2->unk10 - a2->unk14) - 1) = 0xCD;
-            (a2->unk14)++;
-            if (a2->unk14 >= a2->unk10)
-                hkpMoppCodeGenerator_resize((char*)a2);
+            *(unsigned char*)((char*)code->unk18 + (code->unk10 - code->unk14) - 1) = 0xCD;
+            (code->unk14)++;
+            if (code->unk14 >= code->unk10)
+                hkpMoppCodeGenerator_resize((char*)code);
             --n;
         } while (n);
     }
-    hkString_memCpy((char*)a2->unk18 + (a2->unk10 - a2->unk14),
-                    a3->unk18 + (a3->unk10 - a3->unk14),
-                    (char*)(long long)a3->unk14);
+    hkString_memCpy((char*)code->unk18 + (code->unk10 - code->unk14),
+                    chunkCode->unk18 + (chunkCode->unk10 - chunkCode->unk14),
+                    (char*)(long long)chunkCode->unk14);
     EmptyFunction_2b210();
-    copyJumpCommandInfo((char*)&a2->unk20, (char*)&a3->unk20, a2->unk14 - a3->unk14);
+    copyJumpCommandInfo((char*)&code->unk20, (char*)&chunkCode->unk20, code->unk14 - chunkCode->unk14);
     EmptyFunction_2b210();
-    return a2->unk14 - unk14;
+    return code->unk14 - unk14;
 }

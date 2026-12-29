@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_140834cb0_node) == 0x18, "Struct_140834cb0_node layo
 }
 extern "C" char CombatMagicCaster_CheckAlreadyCast_338f0(Actor* self, MagicItem* a2);  // 1408338f0
 extern "C" char CombatMagicCaster_CheckCost(void* a1, CombatInventoryItemMagicT* a2);  // 140833660
-extern "C" bool CombatMagicCaster_CheckTargetValid_33780(void* a1, Actor* a2, void* a3);  // 140833780
+extern "C" bool CombatMagicCaster_CheckTargetValid_33780(void* self, Actor* a2, void* a3);  // 140833780
 namespace {
 struct RelGuard {
     char* p;  // src: GUESS (low) (refcounted object released on scope exit)

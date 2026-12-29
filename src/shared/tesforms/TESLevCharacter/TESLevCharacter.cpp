@@ -39,12 +39,12 @@ extern "C" char* DAT_1431a5480;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
-extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
+extern "C" bool ContainerItemExtra_Load(char* self, TESFile* file);  // 140155d30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" __int64 LEVELED_OBJECT_dtor(char* a1);  // 1401e8790
+extern "C" __int64 LEVELED_OBJECT_dtor(char* self);  // 1401e8790
 extern "C" void TESLeveledList_SetChanceNone(char* a, unsigned char b);  // 1401e88a0
-extern "C" char* TESLeveledList_AddLeveledObject(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);  // 1401e8a60
-extern "C" void LEVELED_OBJECT_ctor(char* a1);  // 1401ea700
+extern "C" char* TESLeveledList_AddLeveledObject(char* self, unsigned short key, unsigned short a3, long long value, long long extra);  // 1401e8a60
+extern "C" void LEVELED_OBJECT_ctor(char* self);  // 1401ea700
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSwap* reg, unsigned* blob, unsigned size, unsigned version);  // 1401ecdc0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -112,7 +112,7 @@ struct LvlObjData {
 }
 extern "C" void TESLeveledList_ResolveEntries(char* a, TESLevCharacter* b);  // 1401e9d60
 extern "C" void TESModelTextureSwap_InitItem(char* a, char* b);  // 1401ed110
-extern "C" void TESLeveledList_SaveGame(char* self, char* p2);  // 1401ea3a0
+extern "C" void TESLeveledList_SaveGame(char* self, char* stream);  // 1401ea3a0
 extern "C" void TESLeveledList_LoadGame(char* self, char* p2);  // 1401ea490
 extern "C" void TESForm_Revert();  // 1401e5850
 extern "C" void TESLeveledList_Revert(char* a, char* b);  // 1401ea6f0

@@ -24,7 +24,7 @@ extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" void DestroyEntryArray(void* v);  // 140e3b6a0
 extern "C" void EmptyFunction_3b7a0(void*);  // 140e3b7a0
-extern "C" void Reset_3ccc0(void* p1);  // 140e3ccc0
+extern "C" void Reset_3ccc0(void* self);  // 140e3ccc0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 namespace {

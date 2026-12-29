@@ -137,8 +137,8 @@ struct AuthContinuation {
 
 }  // namespace
 
-extern "C" unsigned long long sub_1412a3d10(char* a1, void** a2) {
-    InFuncCleanup in_guard{(char*)a2};
+extern "C" unsigned long long sub_1412a3d10(char* a1, void** onResult /* src: GUESS (low) */) {
+    InFuncCleanup in_guard{(char*)onResult};
     uint64_t result = ~0ULL;
 
     SharedPtrPair sp;
@@ -185,7 +185,7 @@ extern "C" unsigned long long sub_1412a3d10(char* a1, void** a2) {
 
         result = fut2.handle;
         if (result != ~0ULL) {
-            AuthContinuation* cont = new AuthContinuation(&fut2, a2);
+            AuthContinuation* cont = new AuthContinuation(&fut2, onResult);
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)cont);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Account::ExternalAuthenticate", 0, 0);
         }

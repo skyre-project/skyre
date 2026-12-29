@@ -9,7 +9,7 @@ struct Struct_1413e64e0_a2 {
 };
 static_assert(sizeof(Struct_1413e64e0_a2) == 0x38, "Struct_1413e64e0_a2 layout");
 }
-extern "C" __int64 sub_1413e64e0(void* a1, Struct_1413e64e0_a2* a2, unsigned __int64 a3);
+extern "C" __int64 sub_1413e64e0(void* a1, Struct_1413e64e0_a2* firstNode, unsigned __int64 a3);
 
 extern "C" __int64 sub_1413e64e0(void* a1, Struct_1413e64e0_a2* firstNode /* src: GUESS (medium) */, unsigned __int64 count /* src: GUESS (low) */) {
     unsigned __int64 n = count;

@@ -23,9 +23,9 @@ struct Struct_1413fa000_a2 {
 };
 static_assert(sizeof(Struct_1413fa000_a2) == 0x20, "Struct_1413fa000_a2 layout");
 }
-extern "C" __int64 std_vector_dtor_73de0(char* a1);  // 141273de0
+extern "C" __int64 std_vector_dtor_73de0(char* self);  // 141273de0
 extern "C" __int64 bnet_FixedVector_clear_745d0(char* self);  // 1412745d0
-extern "C" void* bnet_FullObj_FullObj_Move(void* a1, void* a2);  // 1413f2d00
+extern "C" void* bnet_FullObj_FullObj_Move(void* a1, void* src);  // 1413f2d00
 
 extern "C" char* sub_1413fa000(Struct_1413fa000_a1* self, Struct_1413fa000_a2* object /* src: GUESS (low) */) {
     unsigned long long i = 0;

@@ -20,8 +20,8 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
-extern "C" unsigned int BSTArray_Add_a2010(void* a1, void* a2);  // 1407a2010
-extern "C" unsigned int BSTArray_Add_a20d0(void* a1, void* a2);  // 1407a20d0
+extern "C" unsigned int BSTArray_Add_a2010(void* array, void* element);  // 1407a2010
+extern "C" unsigned int BSTArray_Add_a20d0(void* array, void* elem);  // 1407a20d0
 extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
 extern "C" void* MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(void);  // 1407a56f0
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0

@@ -106,6 +106,7 @@ struct Req {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
     Struct_140df5550_v1* unk18 = (Struct_140df5550_v1*)self->unk18;
     char* imageResource = 0;
@@ -143,13 +144,13 @@ extern "C" long long sub_140df5550(GFxMovieImageLoadTask* self) {
             self->unk40 = (GFxImageResource*)imageResource;
         }
     }
-    char* v11 = (char*)self->unk40;
+    char* pres = (char*)self->unk40;
     int newState;
-    if (v11) {
+    if (pres) {
         Struct_140df5550_v14* unk20 = (Struct_140df5550_v14*)self->unk20;
         char* o2 = (char*)self->unk30;
         int v13 = (*(int (**)(char*))(*(char**)o2 + 0x30))(o2);
-        GFxMovieDataDef_LoadTaskData_InitImageFileMovie((char*)unk20->unk40, v13, v11, true);
+        GFxMovieDataDef_LoadTaskData_InitImageFileMovie((char*)unk20->unk40, v13, pres, true);
         Struct_140df5550_v14* object = (Struct_140df5550_v14*)self->unk20;
         int unk50 = object->unk40->unk50;
         char* unk38 = ((Struct_140df5550_unk28*)self->unk28)->unk38;

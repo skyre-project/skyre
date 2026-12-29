@@ -14,14 +14,14 @@ static_assert(sizeof(Struct_141485e10_self) == 0x10, "Struct_141485e10_self layo
 
 extern "C" void* bnet_std_Functional_ctor_7eb20(void* out, void* src, void**, unsigned long long);  // 14147eb20
 
-extern "C" void* sub_141485e10(Struct_141485e10_self* self, void* out, void** a3, unsigned long long a4) {
+extern "C" void* sub_141485e10(Struct_141485e10_self* self, void* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     struct Tmp {
         void* a;
         void (*fn)(void*);
     };
     Tmp t;
     try {
-        unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_7eb20(&t, &self->unk08, a3, a4);
+        unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_7eb20(&t, &self->unk08, buffer, room);
         ((unsigned long long*)out)[0] = v[0];
         ((unsigned long long*)out)[1] = v[1];
         v[0] = 0;

@@ -36,7 +36,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e17d70(void* p);
 extern "C" long long RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" char* GFxFontResource_ctor_17fb0(char* a1, void* a2, void* a3);  // 140e17fb0
+extern "C" char* GFxFontResource_ctor_17fb0(char* self, void* pfont, void* a3);  // 140e17fb0
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxFontHandle_dtor(Struct_140df9f10* p);  // GFx::NamedEntry::Teardown
 extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0

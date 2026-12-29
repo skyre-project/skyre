@@ -12,7 +12,7 @@ struct Struct_141394f00_a1 {
 static_assert(sizeof(Struct_141394f00_a1) == 0x10, "Struct_141394f00_a1 layout");
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_8c760(void* g, unsigned long long** src, void* a3, unsigned long long a4);  // 14138c760
+extern "C" unsigned long long* bnet_std_Functional_ctor_8c760(void* g, unsigned long long** src, void* buffer, unsigned long long room);  // 14138c760
 
 namespace {
 struct Tmp {
@@ -24,10 +24,10 @@ struct Tmp {
 };
 }
 
-extern "C" unsigned long long* sub_141394f00(Struct_141394f00_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141394f00(Struct_141394f00_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp g;
     unsigned long long* unk08 = (unsigned long long*)self->unk08;
-    unsigned long long* functional = bnet_std_Functional_ctor_8c760(&g, &unk08, a3, a4);
+    unsigned long long* functional = bnet_std_Functional_ctor_8c760(&g, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

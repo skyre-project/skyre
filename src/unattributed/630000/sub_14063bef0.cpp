@@ -7,7 +7,7 @@ namespace {
 struct Functor {};
 }
 // Known name: BSResource_ParseCommaSeparatedResourceList (comment only).
-extern "C" void AppResourceCaching_Manager_RegisterName(void* a1, const Functor& f);  // 14063c4e0
+extern "C" void AppResourceCaching_Manager_RegisterName(void* cursor, const Functor& f);  // 14063c4e0
 
 extern "C" void sub_14063bef0(Opaque_14063bef0_list* list /* src: GUESS (low) */) {
     AppResourceCaching_Manager_RegisterName(list, Functor());

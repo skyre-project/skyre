@@ -13,7 +13,7 @@ struct Struct_141096300_a1 {
 static_assert(sizeof(Struct_141096300_a1) == 0x20, "Struct_141096300_a1 layout");
 }
 
-extern "C" long long quicksort_partition_records64(void* a1, int a2, int a3, unsigned char a4);  // 1407e9810
+extern "C" long long quicksort_partition_records64(void* items, int lo, int hi, unsigned char a4);  // 1407e9810
 
 namespace {
 struct EmptyCmp {};

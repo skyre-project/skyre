@@ -8,8 +8,8 @@
 
 // hkpMoppCodeGenerator in sub_14112e590: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" long long hkpMoppCodeGenerator_addCommand16(void* a1, char a2, short a3);  // 14112ea80
-extern "C" long long hkpMoppCodeGenerator_addCommand24(void* p, char a2, int a3);  // 14112eb20
-extern "C" long long hkpMoppCodeGenerator_addCommand32(void* a1, char a2, int a3);  // 14112ebf0
+extern "C" long long hkpMoppCodeGenerator_addCommand24(void* p, char a2, int operand);  // 14112eb20
+extern "C" long long hkpMoppCodeGenerator_addCommand32(void* self, char a2, int operand);  // 14112ebf0
 extern "C" long long hkpMoppCodeGenerator_addCommand8(void* self, char a2, char a3);  // 14112ecf0
 
 extern "C" void sub_14112e590(hkpMoppDefaultAssembler* writerState /* src: GUESS (low) */, int targetOffset /* src: GUESS (low) */) {

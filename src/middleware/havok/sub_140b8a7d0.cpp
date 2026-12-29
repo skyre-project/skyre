@@ -5,7 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-extern "C" int hkpConstraintSolverSetup_calcBufferOffsetsForSolve(void* a1, int a2, int a3, void* ctx);  // 140b893d0
+extern "C" int hkpConstraintSolverSetup_calcBufferOffsetsForSolve(void* island, int buffer, int a3, void* ctx);  // 140b893d0
 extern "C" char DAT_1420bce08[];
 
 namespace {

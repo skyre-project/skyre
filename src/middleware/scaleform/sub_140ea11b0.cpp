@@ -221,29 +221,29 @@ static_assert(sizeof(Struct_140ea11b0_v73) == 0x38, "Struct_140ea11b0_v73 layout
 }
 
 extern "C" unsigned int sub_140e857b0(char* a);
-extern "C" unsigned int GFxFontResource_calcLowerUpperTop(char* a1, char* a2);  // 140e1f620
+extern "C" unsigned int GFxFontResource_calcLowerUpperTop(char* self, char* log);  // 140e1f620
 extern "C" unsigned int sub_140eaae80(char* a);
-extern "C" unsigned int GFxGlyphFitter_MoveTo(unsigned long long* a1, short a2, short a3);  // 140eab2f0
-extern "C" unsigned long long GFxGlyphFitter_LineTo(unsigned long long* a1, short a2, short a3);  // 140eab240
-extern "C" long long sub_140eab040(int* a1, int a2, int a3, int a4, int a5);
-extern "C" long long GRasterizer_LineTo(void* a1, float a2, float a3);  // 140e859d0
+extern "C" unsigned int GFxGlyphFitter_MoveTo(unsigned long long* self, short a2, short a3);  // 140eab2f0
+extern "C" unsigned long long GFxGlyphFitter_LineTo(unsigned long long* self, short packedLo, short packedHi);  // 140eab240
+extern "C" long long sub_140eab040(int* self, int a2, int a3, int lowerCaseTop, int upperCaseTop);
+extern "C" long long GRasterizer_LineTo(void* self, float a2, float a3);  // 140e859d0
 extern "C" long long GRasterizer_MoveTo(void* a1, float a2, float a3);  // 140e85a30
 extern "C" int GRasterizer_ClosePolygon(char* self);  // 140e85950
-extern "C" long long GRasterizer_AddShapeScaled(char* a1p, char* a2, float a3, float a4, float a5, float a6, int a7);  // 140e85480
-extern "C" char GRasterizer_SortCells(char* a1);  // 140e85c20
-extern "C" void* GFxGlyphSlotQueue_findSpaceInSlots(char* a1, unsigned int a2, unsigned int a3);  // 140ea02a0
-extern "C" long long GFxGlyphSlotQueue_allocateNewSlot(char* a1, unsigned int a2, unsigned int a3);  // 140e9fc80
-extern "C" long long GFxGlyphSlotQueue_extrudeOldSlot(char* a1, unsigned int a2, unsigned int a3);  // 140e9ff40
-extern "C" long long GFxGlyphRasterCache_GlyphTable_Get(long long* a1, long long* a2);  // 140e9efb0
-extern "C" Struct_140e9ebb0* GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* a1, void* a2, void* a3, unsigned long long a4);  // 140e9d440
-extern "C" bool GFxGlyphRasterCache_initTextureIfRequired(unsigned int* a1, void* a2, unsigned int a3);  // 140ea06c0
-extern "C" void GFxGlyphRasterCache_UpdateTextures(unsigned int* a1, void* a2);  // 140e9f7c0
-extern "C" void GRasterizer_SetGamma(char* a1, float a2);  // 140e85ad0
-extern "C" void GRasterizer_SweepScanline(char* a1, unsigned int a2, char* a3, unsigned int a4);  // 140e85ed0
+extern "C" long long GRasterizer_AddShapeScaled(char* self, char* shape, float scaleX, float scaleY, float transX, float transY, int activeStyle);  // 140e85480
+extern "C" char GRasterizer_SortCells(char* self);  // 140e85c20
+extern "C" void* GFxGlyphSlotQueue_findSpaceInSlots(char* self, unsigned int glyphWidth, unsigned int glyphHeight);  // 140ea02a0
+extern "C" long long GFxGlyphSlotQueue_allocateNewSlot(char* self, unsigned int glyphWidth, unsigned int slot);  // 140e9fc80
+extern "C" long long GFxGlyphSlotQueue_extrudeOldSlot(char* self, unsigned int glyphWidth, unsigned int glyphHeight);  // 140e9ff40
+extern "C" long long GFxGlyphRasterCache_GlyphTable_Get(long long* self, long long* glyph);  // 140e9efb0
+extern "C" Struct_140e9ebb0* GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* self, void* pheapAddr, void* a3, unsigned long long a4);  // 140e9d440
+extern "C" bool GFxGlyphRasterCache_initTextureIfRequired(unsigned int* self, void* renderer, unsigned int index);  // 140ea06c0
+extern "C" void GFxGlyphRasterCache_UpdateTextures(unsigned int* self, void* ren);  // 140e9f7c0
+extern "C" void GRasterizer_SetGamma(char* self, float a2);  // 140e85ad0
+extern "C" void GRasterizer_SweepScanline(char* self, unsigned int line, char* raster, unsigned int numChannels);  // 140e85ed0
 extern "C" void* GImage_ctor(void* self, int fmt, unsigned w, unsigned h);  // 140e696f0
 extern "C" void GFxGlyphRasterCache_stackBlur(Struct_140ea0760* a1, Struct_140ea29b0* a2, unsigned a3, int a4, unsigned a5, unsigned a6, unsigned a7, unsigned a8);
-extern "C" void GFxGlyphRasterCache_strengthenImage(long long a1, Struct_140ea29b0* a2, unsigned int a3, int a4, unsigned int a5, unsigned int a6, float a7, int a8);  // 140ea2f30
-extern "C" void GFxGlyphCache_KnockOutRows(Struct_140ea0760* a1, Struct_140ea29b0* a2, unsigned a3, int a4, unsigned a5, unsigned a6);
+extern "C" void GFxGlyphRasterCache_strengthenImage(long long a1, Struct_140ea29b0* img, unsigned int a3, int a4, unsigned int width, unsigned int height, float ratio, int bias);  // 140ea2f30
+extern "C" void GFxGlyphCache_KnockOutRows(Struct_140ea0760* cache, Struct_140ea29b0* dst, unsigned a3, int a4, unsigned a5, unsigned a6);
 extern "C" void sub_140e9c300(void* a1, float a2, void* a3, void* a4);
 extern "C" void sub_140e9cad0(void* a1, float a2, void* a3, void* a4);
 extern "C" long long GArrayPagedBase_allocatePage_9fe10(unsigned long long* a1, unsigned long long a2);  // 140e9fe10

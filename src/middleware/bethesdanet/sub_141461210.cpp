@@ -37,7 +37,7 @@ extern "C" void BSRandomMT_NextWord_AtOffset_0xb964(char* a);  // 1412fc5e0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" char* FixedVector_resize_ac8e0(unsigned long long* a1, unsigned long long a2, long long a3, long long a4);  // 1413ac8e0
-extern "C" uint64_t ByteSwap64_6e780(uint64_t a1);  // 14146e780
+extern "C" uint64_t ByteSwap64_6e780(uint64_t word);  // 14146e780
 extern "C" void sub_14146e810();
 
 extern "C" __declspec(dllimport) int* _errno();
@@ -81,32 +81,32 @@ __forceinline int SizeClass(uint64_t len) {
 }  // namespace
 
 extern "C" void* sub_141461210(
-    Struct_141461210_a1* a1,
+    Struct_141461210_a1* operation /* src: GUESS (low) */,
     SharedPtrArg* a2,
     const __m128i* a3,
-    uint8_t a4,
-    uint64_t* a5,
-    void* a6) {
-    a1->unk00 = vtbl_141afd3e0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    bnet_Subscription_ctor(&a1->unk18);
+    uint8_t flag /* src: GUESS (medium) */,
+    uint64_t* extraA /* src: GUESS (low) */,
+    void* extraB /* src: GUESS (low) */) {
+    operation->unk00 = vtbl_141afd3e0;
+    operation->unk08 = 0;
+    operation->unk10 = 0;
+    bnet_Subscription_ctor(&operation->unk18);
 
-    a1->unk00 = vtbl_141b1cc68;
-    a1->unk18 = vtbl_141b1cca0;
-    a1->unk40 = 0;
-    a1->unk48 = 0;
+    operation->unk00 = vtbl_141b1cc68;
+    operation->unk18 = vtbl_141b1cca0;
+    operation->unk40 = 0;
+    operation->unk48 = 0;
 
     volatile long* ctrl = a2->ctrl;
     if (ctrl) {
         _InterlockedIncrement(ctrl + 2);
     }
-    *(void**)&a1->unk40 = a2->ptr;
-    *(volatile long**)&a1->unk48 = a2->ctrl;
-    a1->unk50 = *a5;
+    *(void**)&operation->unk40 = a2->ptr;
+    *(volatile long**)&operation->unk48 = a2->ctrl;
+    operation->unk50 = *extraA;
 
-    (*(void(__fastcall**)(void*, char*))(*(uint64_t*)a6 + 0x18))(a6, (char*)&a1->unk58);
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&a1->unk68);
+    (*(void(__fastcall**)(void*, char*))(*(uint64_t*)extraB + 0x18))(extraB, (char*)&operation->unk58);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&operation->unk68);
 
     uint64_t raw_len = ((const uint64_t*)a3)[1];
     int sc1 = SizeClass(raw_len);
@@ -121,8 +121,8 @@ extern "C" void* sub_141461210(
         total_len = 0;
     }
 
-    unsigned long long* buf_obj = (unsigned long long*)&a1->unk90;
-    a5 = buf_obj;
+    unsigned long long* buf_obj = (unsigned long long*)&operation->unk90;
+    extraA = buf_obj;
     buf_obj[0] = 0;
     buf_obj[1] = 0;
     buf_obj[2] = 0;
@@ -138,7 +138,7 @@ extern "C" void* sub_141461210(
         data = (uint8_t*)(buf_obj + 4);
     }
 
-    data[0] = a4 | 0x80;
+    data[0] = flag | 0x80;
     uint64_t offset = 1;
     uint64_t len = span.len;
     int sc2 = SizeClass(len);
@@ -193,5 +193,5 @@ extern "C" void* sub_141461210(
     }
 
     a2->~SharedPtrArg();
-    return a1;
+    return operation;
 }

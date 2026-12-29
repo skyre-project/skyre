@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140d00080_v16) == 0x18, "Struct_140d00080_v16 layout
 }
 struct Obj;
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, void* b);  // 140d09c80
-extern "C" char GASEnvironment_GetVariable(GASEnvironment* self, long long* pp, char* flag, void*, long long a5, long long a6, int a7);  // 140d27e80
+extern "C" char GASEnvironment_GetVariable(GASEnvironment* self, long long* pp, char* flag, void*, long long ppnewTarget, long long powner, int excludeFlags);  // 140d27e80
 extern "C" void GUTF8Util_DecodeString(void* a, void* b, unsigned long long n);  // 140d04c20
 extern "C" void GArrayDataBase_GASString_Resize(void* p, int n);  // 140d007c0
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470

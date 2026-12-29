@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14130e940_mgr2) == 0xDA20, "Struct_14130e940_mgr2 la
 extern "C" void std_shared_ptr_dtor_81f80(char* self);  // 141281f80
 extern "C" bool bnet_AsyncResult_IsSet(char* a);  // 1412ed930
 extern "C" long long bnet_Telemetry_SendGameStart(long long a1, long long a2, void* a3);  // 1412f67d0
-extern "C" long long sub_1412f6ff0(long long a1, long long a2, long long a3, long long a4);
+extern "C" long long sub_1412f6ff0(long long a1, long long a2, long long ticks, long long a4);
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void DestroyObject_0f110(void*** a);  // 14130f110
 extern "C" void DestroyObject_0f120(void*** a);  // 14130f120
@@ -106,26 +106,26 @@ struct TelemetryCallback {
 
 }  // namespace
 
-extern "C" unsigned int sub_14130e940(long long a1, long long a2) {
+extern "C" unsigned int sub_14130e940(long long target /* src: GUESS (low) */, long long operation /* src: GUESS (low) */) {
     Struct_14130e940_mgr* mgr = (Struct_14130e940_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1A70);
     if (!mgr->unkB958 || mgr->unkB959) {
         return 0;
     }
 
     TelemetryCallback cb;
-    cb.init(a1, vtbl_141ae9378, DestroyObject_0f120);
+    cb.init(target, vtbl_141ae9378, DestroyObject_0f120);
 
     RespHandle resp1;
     Struct_14130e940_mgr2* mgr2 = (Struct_14130e940_mgr2*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1A70);
-    sub_1412f6ff0((long long)resp1.data, a2, mgr2->unkDA18, (long long)&cb);
+    sub_1412f6ff0((long long)resp1.data, operation, mgr2->unkDA18, (long long)&cb);
     cb.destroy();
 
     unsigned int count = bnet_AsyncResult_IsSet(resp1.data) ? 1u : 0u;
 
-    cb.init(a1, vtbl_141ae93b8, DestroyObject_0f110);
+    cb.init(target, vtbl_141ae93b8, DestroyObject_0f110);
 
     RespHandle resp2;
-    bnet_Telemetry_SendGameStart((long long)resp2.data, a2, &cb);
+    bnet_Telemetry_SendGameStart((long long)resp2.data, operation, &cb);
     cb.destroy();
 
     if (bnet_AsyncResult_IsSet(resp2.data)) {

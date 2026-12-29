@@ -26,12 +26,12 @@ struct IAllocatorFunctor {
 extern "C" void ExtraCannotWear_ctor(char* list, bool set);  // 1401604f0
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" unsigned long long InventoryChanges_GetLeveledCalculatedBaseObject(InventoryChanges* p1, void* p2);  // 140233e80
+extern "C" unsigned long long InventoryChanges_GetLeveledCalculatedBaseObject(InventoryChanges* self, void* target);  // 140233e80
 extern "C" BaseExtraList* InventoryChanges_WearingObject(LNode** list, void* key, unsigned char flagA, unsigned char flagB);  // 140234260
 extern "C" char Script_GetItemCountConditionFunction(TESObjectREFR* a1, char* a2, void* a3, unsigned long long* a4);  // 140331740
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void MagicTarget_Dispel_d0db0(void** obj, TESBoundObject* key, unsigned char flag);  // 1405d0db0
-extern "C" void AIProcess_ProcessRemoveWorn(char* param_1, void** param_2, unsigned char param_3);  // 1407202f0
+extern "C" void AIProcess_ProcessRemoveWorn(char* self, void** child, unsigned char postHook);  // 1407202f0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, TESBoundObject* b);  // 14098dea0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

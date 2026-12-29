@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141546520_rec) == 0x8, "Struct_141546520_rec layout"
 extern "C" void sub_14158c920(BSImagespaceShader* a, void* b);
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a, int b, unsigned int c, char d);  // 141009960
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 
 extern "C" int DAT_1433364c8;
 extern "C" float DAT_1433364b4;

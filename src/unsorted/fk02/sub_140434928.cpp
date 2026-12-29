@@ -3,7 +3,7 @@
 #include "types/BSQueuedResourceCollection.h"
 struct BSQueuedResourceCollection;
 struct Opaque_140434928_a1;
-extern "C" BSQueuedResourceCollection* BSQueuedResourceCollection_delete_349c0(void* a1, int a2);  // 1404349c0
+extern "C" BSQueuedResourceCollection* BSQueuedResourceCollection_delete_349c0(void* self, int flags);  // 1404349c0
 
 extern "C" BSQueuedResourceCollection* sub_140434928(Opaque_140434928_a1* subobject /* src: GUESS (medium) */, int deleteFlags /* src: GUESS (medium) */) {
     return BSQueuedResourceCollection_delete_349c0((char*)subobject - 0x38, deleteFlags);

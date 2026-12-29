@@ -67,10 +67,10 @@ static_assert(sizeof(Struct_140205ff0_holder) == 0x8, "Struct_140205ff0_holder l
 typedef uint32_t u32;
 typedef uint64_t u64;
 
-extern "C" char TESDataHandler_ConstructObject(long long param_1, TESFile* param_2, char param_3, long long* param_4, char param_5);  // 1401c1050
+extern "C" char TESDataHandler_ConstructObject(long long self, TESFile* file, char onlyGameForms, long long* form, char allowsNoCell);  // 1401c1050
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
-extern "C" unsigned long long TESObjectCELL_GetTempDataOffset(TESForm* p1, TESFile* p2);  // 1402c3b80
+extern "C" unsigned long long TESObjectCELL_GetTempDataOffset(TESForm* self, TESFile* p2);  // 1402c3b80
 extern "C" char TESWorldSpace_FindCellInFile(char* ws, TESFile* file, int x, int y);  // 14030cb50
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);  // 140675520
 extern "C" void AIProcess_dtor(long long* p);  // 1406f00a0

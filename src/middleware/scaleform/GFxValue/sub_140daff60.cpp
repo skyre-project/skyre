@@ -36,12 +36,12 @@ extern "C" char DAT_141a330b0[];
 extern "C" char DAT_141a330bc[];
 extern "C" char DAT_141a330c8[];
 extern "C" char DAT_141a32bf0[];
-extern "C" char GASStageCtorFunction_GlobalCtor(long long a1);  // 140db0de0
+extern "C" char GASStageCtorFunction_GlobalCtor(long long fnCall);  // 140db0de0
 extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(void* a, void* b);  // 140db95c0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
 

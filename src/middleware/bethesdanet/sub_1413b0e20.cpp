@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* ClaimSessionRequest_ctor(void*, void*, void*);  // 141435180
-extern "C" void bnet_DeleteSessionTokenRequest_b0f60(char* a1);  // 1413b0f60
+extern "C" void bnet_DeleteSessionTokenRequest_b0f60(char* self);  // 1413b0f60
 
 extern "C" void* sub_1413b0e20(void** a1, void** a2, void* a3) {
     void* v6 = g_bnet_ModDetails_dtor_pItem(0x23048);

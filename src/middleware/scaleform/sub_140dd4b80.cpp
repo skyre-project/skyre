@@ -30,12 +30,13 @@ struct Struct_140dd4b80_a1 {
 static_assert(sizeof(Struct_140dd4b80_a1) == 0x20, "Struct_140dd4b80_a1 layout");
 }
 
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
 
 extern "C" __m128 xmmword_141A2B270;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* a2, __m128* a3, int a4) {
     Struct_140dd4b80_state* state = (Struct_140dd4b80_state*)a1->unk18;
     long long offset = a4;
@@ -44,7 +45,7 @@ extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* a2, __m128* a3, i
         unsigned long long mat[3];
         __m128 v14;
         __m128 v15;
-        float v16[4];
+        float rect[4];
 
         GFxMatrix2D_SetIdentity(mat);
         GFxCharacter_GetWorldMatrix_35960(tf, (unsigned*)mat);
@@ -72,10 +73,10 @@ extern "C" void sub_140dd4b80(Struct_140dd4b80_a1* a1, __m128* a2, __m128* a3, i
         if (pos + offset >= 0) {
             idx = pos + offset;
         }
-        (*(void (**)(char*, float*, long long, long long, long long))(*(char**)tf4 + 0x388))(tf4, v16, idx, 0, 0);
+        (*(void (**)(char*, float*, long long, long long, long long))(*(char**)tf4 + 0x388))(tf4, rect, idx, 0, 0);
 
         v14 = _mm_setzero_ps();
-        GMatrix2D_EncloseTransform((float*)mat, (float*)&v14, v16);
+        GMatrix2D_EncloseTransform((float*)mat, (float*)&v14, rect);
         if (a3) {
             *a3 = _mm_div_ps(v14, scale);
         }

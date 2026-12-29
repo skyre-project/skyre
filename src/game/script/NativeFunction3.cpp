@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140a0c100_handle) == 0x10, "Struct_140a0c100_handle 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141996728[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
-extern "C" long long* BSScript_TypeTraits_TESForm_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 140a13140
+extern "C" long long* BSScript_TypeTraits_TESForm_QTypeInfo(void* outRef, BSScript__IVirtualMachine* a2);  // 140a13140
 extern "C" char vtbl_1419a48f0[];
-extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 140a13080
+extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(void* result, BSScript__IVirtualMachine* query);  // 140a13080
 
 // sub_140a0c100  name: BSScript::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>  // src: FO4_PDB (BSScript::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>::NativeFunction3<Actor,void,TESForm * __ptr64,bool,bool>, confidence: high; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 0.73; callees same 0, other 0)
 // locals: src: GUESS (confidence: low) (named from their use)

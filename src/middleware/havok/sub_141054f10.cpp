@@ -54,6 +54,7 @@ struct Rel {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141054f10(Struct_141054f10_a1* a1) {
     Rel rel = {(char*)a1};
     char* cur = (char*)a1->unk10;
@@ -62,10 +63,10 @@ extern "C" __int64 sub_141054f10(Struct_141054f10_a1* a1) {
     int v3 = a1->unk18;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int v5 = (0x10 * v3 + 0x7F) & 0xFFFFFF80;
-    int v6 = (v5 + 0xF) & 0xFFFFFFF0;
+    int size = (v5 + 0xF) & 0xFFFFFFF0;
     __int64 result;
-    if (v5 > Value->stack.slabSize || (result = (__int64)cur + v6) != (long long)Value->stack.cur || (char*)Value->stack.firstNonLifoEnd == cur)
-        result = hkLifoAllocator_slowBlockFree(Value, cur, v6);
+    if (v5 > Value->stack.slabSize || (result = (__int64)cur + size) != (long long)Value->stack.cur || (char*)Value->stack.firstNonLifoEnd == cur)
+        result = hkLifoAllocator_slowBlockFree(Value, cur, size);
     else
         Value->stack.cur = cur;
     a1->unk08 = 0;

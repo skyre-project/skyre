@@ -21,17 +21,17 @@ struct Struct_140dc5be0_v14 {
 };
 static_assert(sizeof(Struct_140dc5be0_v14) == 0xC, "Struct_140dc5be0_v14 layout");
 }
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(char* p, long long a);  // 140d0bc90
-extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* v, void* v2, unsigned long long n);  // 140d65850
+extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* v, void* pheapAddr, unsigned long long n);  // 140d65850
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* p, unsigned int n);  // 140d4aca0
 extern "C" void* GFxMovieRoot_GetLevelMovie(void* p, unsigned int n);  // 140d48630
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GArray_GASValue_assign(void* dst, void* src);  // 140d5afc0
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 140d3f180
-extern "C" void GASSelection_DoTransferFocus(char* a1);  // 140dc4540
+extern "C" void GASSelection_DoTransferFocus(char* fnCall);  // 140dc4540
 
 namespace {
 struct Vec {

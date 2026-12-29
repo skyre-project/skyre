@@ -60,7 +60,7 @@ extern "C" char* sub_140e17e40(void*);
 extern "C" void GFxFontData_Read(char*, char*, int*, UnusedR9);  // 140e1b3a0
 extern "C" long long GFxFontDataCompactedGfx_Read(char*, char*, int*, UnusedR9);  // 140e1c390
 extern "C" void GFxFontDataCompactedSwf_Read(char*, char*, int*);  // 140e1c5b0
-extern "C" unsigned int* GFxLoadProcess_AddFontDataResource(char* a1, unsigned int* a2, unsigned int* a3, char* a4);  // 140df82c0
+extern "C" unsigned int* GFxLoadProcess_AddFontDataResource(char* self, unsigned int* handleOut, unsigned int* rid, char* pfontData);  // 140df82c0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 

@@ -56,7 +56,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" void bhkConstraint_CopyMembers(bhkSerializable* a1, bhkConstraint* a2, NiCloningProcess* a3);  // 141091ca0
+extern "C" void bhkConstraint_CopyMembers(bhkSerializable* self, bhkConstraint* a2, NiCloningProcess* a3);  // 141091ca0
 namespace {
 struct TagScope {
     unsigned old;

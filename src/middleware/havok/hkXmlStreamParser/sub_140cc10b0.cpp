@@ -7,7 +7,7 @@ extern "C" void hkString_strNcmp(char* a, char* b, char* c);  // 140aa5920
 extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" void hkString_atoi(char* a, char* b);  // 140aa5ab0
 extern "C" void hkStringBuf_clear(char* a);  // 140aadce0
-extern "C" void* hkStringBuf_append(char* a1, const void* a2, int a3);  // 140aae3a0
+extern "C" void* hkStringBuf_append(char* self, const void* text, int length);  // 140aae3a0
 
 namespace {
 struct Span {

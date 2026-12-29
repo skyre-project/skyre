@@ -14,7 +14,7 @@ extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsig
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void FutBinaryFileC_dtor(void* self);  // 140427820
 extern "C" FutBinaryFileC* FutBinaryFileC_ctor(FutBinaryFileC* self, void* src);  // 14159fbf0
-extern "C" bool FutBinaryFileC_isCorrectFileId(FutBinaryFileC* a1, void* a2);  // 14159fd60
+extern "C" bool FutBinaryFileC_isCorrectFileId(FutBinaryFileC* file, void* pathStr);  // 14159fd60
 
 extern "C" __m128i xmmword_141B5C0D0;
 

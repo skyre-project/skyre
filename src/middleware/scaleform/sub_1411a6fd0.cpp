@@ -4,11 +4,11 @@
 #include "types/PngReadContext.h"
 #include "field_vcall_fixed_strings_ref.h"
 extern "C" long long png_malloc(PngReadContext*, unsigned);  // 1411a6f40
-extern "C" long long sub_1411a6fd0(PngReadContext* self, unsigned a2) {
+extern "C" long long sub_1411a6fd0(PngReadContext* self, unsigned size /* src: GUESS (medium) */) {
     if (!self) return 0;
     unsigned v = self->flags;
     self->flags = v | 0x100000;
-    s64 r = png_malloc(self, a2);
+    s64 r = png_malloc(self, size);
     self->flags = v;
     return r;
 }

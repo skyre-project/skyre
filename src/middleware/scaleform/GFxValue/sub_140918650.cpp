@@ -5,7 +5,7 @@
 
 extern "C" char vtbl_1417efb40[];
 
-extern "C" long long BSTArray_FindInsertPlace_ByFloat(Struct_1409177f0* a1, unsigned int* a2, long long* a3, unsigned char* a4);
+extern "C" long long BSTArray_FindInsertPlace_ByFloat(Struct_1409177f0* sortedArray, unsigned int* itemEffectPtr, long long* a3, unsigned char* out);
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 
 namespace {

@@ -9,19 +9,19 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" char* hkbRigidBodyRagdollControlsModifier_ctor_16f10(hkbRigidBodyRagdollControlsModifier* obj, hkbRigidBodyRagdollControlsModifier* a1);  // 140b16f10
+extern "C" char* hkbRigidBodyRagdollControlsModifier_ctor_16f10(hkbRigidBodyRagdollControlsModifier* obj, hkbRigidBodyRagdollControlsModifier* mod);  // 140b16f10
 
-extern "C" char* sub_140b17090(hkbRigidBodyRagdollControlsModifier* a1) {
+extern "C" char* sub_140b17090(hkbRigidBodyRagdollControlsModifier* mod /* src: GUESS (medium) */) {
     hkbBoneIndexArray* v2;
-    if (a1->variableBindingSet || ((v2 = a1->bones) != 0 && v2->variableBindingSet)) {
+    if (mod->variableBindingSet || ((v2 = mod->bones) != 0 && v2->variableBindingSet)) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         hkbRigidBodyRagdollControlsModifier* v5 = (hkbRigidBodyRagdollControlsModifier*)obj->blockAlloc(0xA0);
         v5->memSizeAndFlags = 0xA0;
-        return hkbRigidBodyRagdollControlsModifier_ctor_16f10(v5, a1);
+        return hkbRigidBodyRagdollControlsModifier_ctor_16f10(v5, mod);
     } else {
-        a1->cloneState = 3;
-        a1->AddReference();
-        return (char*)a1;
+        mod->cloneState = 3;
+        mod->AddReference();
+        return (char*)mod;
     }
 }

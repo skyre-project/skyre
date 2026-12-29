@@ -45,7 +45,7 @@ extern "C" void BGSStoryTeller_BuildDialogueMenuTopicArrays(BGSStoryTeller* p, i
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int isref);  // 1415a97da
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char DAT_1420de310[];
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420db9f8[];

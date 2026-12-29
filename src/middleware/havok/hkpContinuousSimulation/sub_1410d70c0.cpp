@@ -382,7 +382,7 @@ extern "C" char str_141a960f0[];
 extern "C" char str_1419ba240[];
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkReferencedObject_addReferences(char** a1, unsigned int a2, int a3);  // 140aa28b0
+extern "C" void hkReferencedObject_addReferences(char** objects, unsigned int count, int stride);  // 140aa28b0
 extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
@@ -391,10 +391,10 @@ extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" __int64 hkpConstraintSolverSetup_internalInitializeConstraintSolverResources(__int64 a1, __int64 a2, __int64 a3, __int64 a4, int a5, const void* a6, float* a7, __int64* a8);  // 140b894b0
+extern "C" __int64 hkpConstraintSolverSetup_internalInitializeConstraintSolverResources(__int64 stepInfo, __int64 solverInfo, __int64 constraintQueryIn, __int64 buffer, int bufferSize, const void* priorityClassMap, float* priorityClassRatios, __int64* resources);  // 140b894b0
 extern "C" void EmptyFunction_89650(void* a1);  // 140b89650
-extern "C" void hkpToiEvent_assign(void* a1, void* a2);  // 1410d9d10
-extern "C" int hkLs_localizedSolveToi(void* a1, void* a2, Struct_1410d70c0* a3, __int64 a4, hkpWorld* a5, void* a6, void* a7, float a8);  // 1410d7a70
+extern "C" void hkpToiEvent_assign(void* dst, void* src);  // 1410d9d10
+extern "C" int hkLs_localizedSolveToi(void* limits, void* resources, Struct_1410d70c0* event, __int64 resourceManager, hkpWorld* world, void* activeEntities, void* states, float rotateNormal);  // 1410d7a70
 extern "C" void hkpContinuousSimulation_collideEntitiesBroadPhaseContinuous(__int64 a1, void* a2, unsigned int a3, hkpWorld* a4, void* a5);  // 1410d4790
 
 extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, Struct_1410d70c0* event, float physicsDeltaTime, float rotateNormal) {

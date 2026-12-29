@@ -273,7 +273,7 @@ extern "C" void CopyRefCountedPtrArray(void* dst, void* src);  // 1404bf9c0
 extern "C" __int64 BSTArray_NavMeshPortalDoor_Assign(void* dst, void* src);  // 1404bf0f0
 extern "C" __int64 BSTScatterTable_Insert_bfd30(void* self, void* key, void* ptr, void* out);  // 1404bfd30
 extern "C" void BaseExtraList_GetExtraByType_0x57(char* a);  // 14016fc10
-extern "C" long long NavMesh_DeleteTriangle(NavMesh* a1, unsigned short t);  // 1404b91d0
+extern "C" long long NavMesh_DeleteTriangle(NavMesh* self, unsigned short t);  // 1404b91d0
 extern "C" bool NavMesh_CheckCollinear(char* self, unsigned short a, unsigned short b, unsigned short c);  // 1404be7f0
 extern "C" void BSNavmesh_DeleteVertex(char* self, unsigned short a);  // 1411df020
 extern "C" bool BSNavmesh_GetMatchingEdge_dfdd0(char* self, unsigned short a, unsigned b, long long* o1, unsigned short* o2, unsigned* o3);  // 1411dfdd0
@@ -314,9 +314,9 @@ extern "C" char* sub_1404b9050_r(char* a);
 extern "C" unsigned TESObjectCELL_GetGroupSubBlockKey(TESObjectCELL* cell);  // 1402b96b0
 typedef char* (*GetPtrFn)(char*);
 struct ScrapArray;
-extern "C" void NavMesh_CheckNavMesh(NavMesh* a1, bool a2, void* a3);  // 1404bc570
-extern "C" void QuickSortUInt16Array(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 1404bec80
-extern "C" unsigned NavMesh_FindOrAddWordIndex(char* a1, unsigned short* a2);  // 1404c1c50
+extern "C" void NavMesh_CheckNavMesh(NavMesh* self, bool unused, void* errors);  // 1404bc570
+extern "C" void QuickSortUInt16Array(void* arr, void* unusedArg, unsigned int first, unsigned int last);  // 1404bec80
+extern "C" unsigned NavMesh_FindOrAddWordIndex(char* self, unsigned short* key);  // 1404c1c50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -468,7 +468,7 @@ struct Struct_1404b91d0_v36 {
 static_assert(sizeof(Struct_1404b91d0_v36) == 0x20, "Struct_1404b91d0_v36 layout");
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void NavMesh_DeleteDoorPortalFromArray_b9640(NavMesh* a1, unsigned short t);  // 1404b9640
+extern "C" void NavMesh_DeleteDoorPortalFromArray_b9640(NavMesh* self, unsigned short t);  // 1404b9640
 extern "C" long long NavMesh_FixPortalsFromTriangleRemoval(long long* ref, unsigned short t);  // 1404bb6a0
 #define STEP(x) try { x; } catch (...) { throw; }
 struct BaseExtraList;
@@ -509,7 +509,7 @@ struct Struct_1404b9810_slotEntry {
 static_assert(sizeof(Struct_1404b9810_slotEntry) == 0x10, "Struct_1404b9810_slotEntry layout");
 }
 extern "C" char DAT_1417ea2f8[];
-extern "C" void ExtraDataList_SetNavMeshPortal(void* list, BSExtraData* p2);  // 14016fc20
+extern "C" void ExtraDataList_SetNavMeshPortal(void* list, BSExtraData* source);  // 14016fc20
 // 14016fc20
 namespace {
 struct NavPortalTemp {
@@ -716,19 +716,19 @@ struct IAllocatorFunctor {
 }
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
-extern "C" void NavMesh_DeleteDoorPortalFromArray_b9810(NavMesh* a1, unsigned a2);  // 1404b9810
-extern "C" char NavMesh_CreateDoorConnectionsFromNavmesh(Struct_1404b9ca0* a1);
+extern "C" void NavMesh_DeleteDoorPortalFromArray_b9810(NavMesh* self, unsigned slotIndex);  // 1404b9810
+extern "C" char NavMesh_CreateDoorConnectionsFromNavmesh(Struct_1404b9ca0* self);
 extern "C" void sub_1404bbe00(void* a1, void* a2, void* a3, void* a4);
-extern "C" char CopyUInt16Array(Arr* a1, Arr* a2);  // 1404bed80
+extern "C" char CopyUInt16Array(Arr* src, Arr* dst);  // 1404bed80
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void BSNavmesh_AddVertex(char* a1, void* a2);  // 1411df2c0
-extern "C" __int64 sub_1411df380(char* a1, Val16* a2);
-extern "C" __int64 sub_1411df430(__int64 a1, __int64 a2);
-extern "C" void sub_1411df490(char* a1, void* a2);
-extern "C" void BSNavmesh_GetVerticesForTriangles(char* a1, void* a2, void* a3);  // 1411e0b10
-extern "C" void BSNavmesh_GetExtraEdgeInfoForTriangles(char* a1, void* a2, void* a3);  // 1411e0c50
-extern "C" CombatNavmeshEdge* BSNavmesh_SetEmptyEdgeExtraInfo(char* self, unsigned short a2, unsigned int a3);  // 1411e4c50
+extern "C" void BSNavmesh_AddVertex(char* self, void* record);  // 1411df2c0
+extern "C" __int64 sub_1411df380(char* self, Val16* a2);
+extern "C" __int64 sub_1411df430(__int64 self, __int64 a2);
+extern "C" void sub_1411df490(char* self, void* elem);
+extern "C" void BSNavmesh_GetVerticesForTriangles(char* a1, void* srcIndices, void* uniqueOut);  // 1411e0b10
+extern "C" void BSNavmesh_GetExtraEdgeInfoForTriangles(char* self, void* a2, void* a3);  // 1411e0c50
+extern "C" CombatNavmeshEdge* BSNavmesh_SetEmptyEdgeExtraInfo(char* self, unsigned short id, unsigned int kindArg);  // 1411e4c50
 // 1411e4c50
 namespace {
 struct FunctorGuard {
@@ -875,7 +875,7 @@ struct Struct_1404bfb90_self {
 };
 static_assert(sizeof(Struct_1404bfb90_self) == 0x68, "Struct_1404bfb90_self layout");
 }
-extern "C" unsigned BSTScrapArray_UInt16_PushBack(char* a1, unsigned short* a2);  // 1404c03a0
+extern "C" unsigned BSTScrapArray_UInt16_PushBack(char* self, unsigned short* srcValue);  // 1404c03a0
 extern "C" void NavMesh_FloodFillVisit(Struct_1404bfb90_self* self, unsigned short triIndex, Opaque_1404bfb90_callbackCtx* callbackCtx);
 
 // sub_1404b8f60  name: NavMesh::NavMesh  // src: LE_MAP (??0NavMesh@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

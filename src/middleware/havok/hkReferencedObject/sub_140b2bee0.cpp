@@ -105,15 +105,15 @@ extern "C" char* crt_strrchr_a5c00(const char* str, int c);  // 140aa5c00
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);
 extern "C" void hkStringBuf_lowerCase(char* self);  // 140aaeb10
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out, unsigned int a2);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" void hkbClipGenerator_setAnimationControl(hkbClipGenerator* self, void* p);  // 140ae96c0
-extern "C" void hkbUtils_collectNodesLeafFirst(void* a1, void* a2, int a3, void* a4, long long a5);  // 140aef720
-extern "C" void hkbBehaviorLinkingUtils_addAnnotationTriggers(hkbClipGenerator* a1, char* a2, char* a3);  // 140b2b690
-extern "C" void hkbBehaviorLinkingUtils_loadAnimations(Struct_140b2bee0* a1, void* a2, char* a3, unsigned long long a4, unsigned long long a5, unsigned long long a6);  // 140b2c290
+extern "C" void hkbUtils_collectNodesLeafFirst(void* node, void* graph, int flags, void* nodeInfos, long long context);  // 140aef720
+extern "C" void hkbBehaviorLinkingUtils_addAnnotationTriggers(hkbClipGenerator* clip, char* eventOfText, char* idMap);  // 140b2b690
+extern "C" void hkbBehaviorLinkingUtils_loadAnimations(Struct_140b2bee0* names, void* set, char* loader, unsigned long long rootPath, unsigned long long eventOfText, unsigned long long skeleton);  // 140b2c290
 extern "C" char* BSConvertStringData(char* s);  // 140b2d8b0
 extern "C" long long* hkaDefaultAnimationControl_ctor_f5ca0(long long* self, long long a, char flag, unsigned c);  // 140bf5ca0
 extern "C" void hkaQuantizedAnimation_SetSkeleton(char* a, unsigned long long b);  // 140bfec80
@@ -128,19 +128,19 @@ extern "C" char DAT_14326ff10[];
 struct Opaque_140b2bee0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140b2bee0(
     Struct_140b2bee0* a1,
-    Opaque_140b2bee0_a2* a2,
-    char* a3,
-    Struct_140b2bee0_a4* a4,
-    unsigned long long a5,
-    unsigned long long a6,
-    unsigned long long a7) {
+    Opaque_140b2bee0_a2* set /* src: GUESS (medium) */,
+    char* loader /* src: GUESS (medium) */,
+    Struct_140b2bee0_a4* graph /* src: GUESS (medium) */,
+    unsigned long long rootPath /* src: GUESS (medium) */,
+    unsigned long long eventOfText /* src: GUESS (medium) */,
+    unsigned long long skeleton /* src: GUESS (medium) */) {
     unsigned char tagByte;
     Tab140ab5b10 map1;
     Tab140ab5b10 map2;
     HkArray144 arr;
     HkStringBuf strBuf;
 
-    hkbBehaviorLinkingUtils_loadAnimations(a1, a2, a3, a5, a6, a7);
+    hkbBehaviorLinkingUtils_loadAnimations(a1, set, loader, rootPath, eventOfText, skeleton);
     hkCachedHashMap_ctor_b5560((void**)&map1, tagByte);
     hkCachedHashMap_ctor_b5560((void**)&map2, tagByte);
 
@@ -169,7 +169,7 @@ extern "C" void sub_140b2bee0(
     arr.data = nullptr;
     arr.size = 0;
     arr.capAndFlags = 0x80000000u;
-    hkbUtils_collectNodesLeafFirst(a4->unk80, a4, 2, &arr, 0);
+    hkbUtils_collectNodesLeafFirst(graph->unk80, graph, 2, &arr, 0);
 
     int itemIdx = 0;
     int64_t byteOff = 0;
@@ -193,16 +193,16 @@ extern "C" void sub_140b2bee0(
                     if (hkCachedHashMap_getWithDefault(&map1, strBuf.data, nullptr)) {
                         item->animationBindingIndex = (uint16_t)(uintptr_t)hkCachedHashMap_getWithDefault(&map2, strBuf.data, (void*)(intptr_t)-1);
                     } else {
-                        Struct_140b2bee0_loaded* loaded = (Struct_140b2bee0_loaded*)(*(char*(__fastcall**)(char*, unsigned long long, uintptr_t, char*))(*(char**)a3 + 0x18))(
-                            a3,
-                            a5,
+                        Struct_140b2bee0_loaded* loaded = (Struct_140b2bee0_loaded*)(*(char*(__fastcall**)(char*, unsigned long long, uintptr_t, char*))(*(char**)loader + 0x18))(
+                            loader,
+                            rootPath,
                             (uintptr_t)item->animationName._data & ~(uintptr_t)1,
                             g_hkClass);
                         if (loaded) {
                             hkReferencedObject_RemoveReference((RefObj*)loaded);
                             Struct_140b2bee0_inner* inner = loaded->unk18;
                             if (inner && inner->unk10 == 6) {
-                                hkaQuantizedAnimation_SetSkeleton((char*)inner, a7);
+                                hkaQuantizedAnimation_SetSkeleton((char*)inner, skeleton);
                             }
                         }
 
@@ -214,12 +214,12 @@ extern "C" void sub_140b2bee0(
                         hkbClipGenerator_setAnimationControl(item, obj);
                         hkReferencedObject_RemoveReference((RefObj*)obj);
 
-                        if (a6 && (item->flags & 0x10) == 0) {
+                        if (eventOfText && (item->flags & 0x10) == 0) {
                             Struct_140b2bee0_extra* extra = (Struct_140b2bee0_extra*)((Struct_140b2bee0_base*)((char*)base + byteOff))->unk60;
                             if (extra) {
-                                hkbBehaviorLinkingUtils_addAnnotationTriggers(item, (char*)a6, extra->unkB8);
+                                hkbBehaviorLinkingUtils_addAnnotationTriggers(item, (char*)eventOfText, extra->unkB8);
                             } else {
-                                hkbBehaviorLinkingUtils_addAnnotationTriggers(item, (char*)a6, nullptr);
+                                hkbBehaviorLinkingUtils_addAnnotationTriggers(item, (char*)eventOfText, nullptr);
                             }
                         }
                     }

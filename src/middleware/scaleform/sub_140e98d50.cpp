@@ -43,7 +43,7 @@ struct Ctx {
 };
 }  // namespace
 
-extern "C" void sub_140e98d50(long long* a1, long long lo, long long hi, char* a4) {
+extern "C" void sub_140e98d50(long long* indices /* src: GUESS (low) */, long long lo, long long hi, char* a4) {
     if ((unsigned long long)(hi - lo) < 2) return;
     Ctx c = {a4};
 
@@ -54,20 +54,20 @@ extern "C" void sub_140e98d50(long long* a1, long long lo, long long hi, char* a
             long long i = lo + 1;
             if (hi - lo <= 9) break;
             long long j = hi - 1;
-            unsigned* arr = *(unsigned**)a1;
+            unsigned* arr = *(unsigned**)indices;
             long long mid = (hi - lo) / 2 + lo;
             {
                 unsigned t = arr[lo];
                 arr[lo] = arr[mid];
                 arr[mid] = t;
             }
-            arr = *(unsigned**)a1;
+            arr = *(unsigned**)indices;
             unsigned vj = arr[j];
             unsigned vi = arr[i];
             if (c.less(vj, vi)) {
                 arr[j] = vi;
                 arr[i] = vj;
-                arr = *(unsigned**)a1;
+                arr = *(unsigned**)indices;
             }
             unsigned vlo = arr[lo];
             vi = arr[i];
@@ -84,7 +84,7 @@ extern "C" void sub_140e98d50(long long* a1, long long lo, long long hi, char* a
 
             unsigned ej;
             for (;;) {
-                arr = *(unsigned**)a1;
+                arr = *(unsigned**)indices;
                 unsigned pivot = arr[lo];
                 unsigned v;
                 do {
@@ -125,7 +125,7 @@ extern "C" void sub_140e98d50(long long* a1, long long lo, long long hi, char* a
         if (k < hi) {
             do {
                 for (;;) {
-                    unsigned* p = *(unsigned**)a1 + cur;
+                    unsigned* p = *(unsigned**)indices + cur;
                     unsigned a = p[1];
                     unsigned b = p[0];
                     if (!c.less(a, b)) break;

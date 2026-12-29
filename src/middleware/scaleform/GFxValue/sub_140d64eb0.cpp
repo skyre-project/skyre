@@ -16,8 +16,8 @@ struct Struct_140d64eb0_unk28 {
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" unsigned long long sub_140d64eb0(GFxTimelineSnapshot* self /* src: GUESS (medium) */, unsigned long long a2) {
-    Struct_140d64eb0* element = (Struct_140d64eb0*)((unsigned long long*)self->unk28)[a2];
+extern "C" unsigned long long sub_140d64eb0(GFxTimelineSnapshot* self /* src: GUESS (medium) */, unsigned long long idx /* src: GUESS (low) */) {
+    Struct_140d64eb0* element = (Struct_140d64eb0*)((unsigned long long*)self->unk28)[idx];
     ((unsigned long long*)element->unk00)[1] = (unsigned long long)element->unk08;
     ((unsigned long long*)element->unk08)[0] = (unsigned long long)element->unk00;
     unsigned long long unk30 = self->unk30;
@@ -32,7 +32,7 @@ extern "C" unsigned long long sub_140d64eb0(GFxTimelineSnapshot* self /* src: GU
         }
         self->unk30 = 0;
     } else {
-        crt_memmove((void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[a2]))->unk00[0], (const void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[a2]))->unk08[0], 8 * (unk30 - a2) - 8);
+        crt_memmove((void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[idx]))->unk00[0], (const void*)&((Struct_140d64eb0_unk28*)(&((unsigned long long*)self->unk28)[idx]))->unk08[0], 8 * (unk30 - idx) - 8);
         --*(unsigned long long*)&self->unk30;
     }
     unsigned long long result = (unsigned long long)self->unk18;

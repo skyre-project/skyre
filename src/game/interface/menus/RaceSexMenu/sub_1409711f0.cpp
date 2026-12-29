@@ -10,7 +10,7 @@ struct TESBoundObject;
 
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void InventoryChanges_VisitWornItems(InventoryChanges* self, void* visitor);  // 140237300
-extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, Actor* param_2, TESBoundObject* param_3, void* param_4, unsigned int param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, Actor* actor, TESBoundObject* form, void* filterRef, unsigned int param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_1431a42f8;

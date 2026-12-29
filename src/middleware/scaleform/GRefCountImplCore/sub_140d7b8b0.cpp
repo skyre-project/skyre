@@ -42,7 +42,7 @@ extern "C" long long sub_140e24780(void* p, unsigned a);
 extern "C" void GMutex_ctor(void* p, char a, int b);  // 140e13690
 extern "C" void GWaitCondition_ctor(void* p);  // 140e13960
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" long long GFxSpriteDef_ctor(void* p, long long a2);  // 140d5a700
+extern "C" long long GFxSpriteDef_ctor(void* p, long long pmd);  // 140d5a700
 extern "C" void sub_140d62f00(long long p);
 extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(GFxMovieDataDef__LoadTaskData* self, int* key, long long obj);  // 140d7da90
 extern "C" long long GFxEditTextCharacterDef_ctor(void* p);  // 140d8db40

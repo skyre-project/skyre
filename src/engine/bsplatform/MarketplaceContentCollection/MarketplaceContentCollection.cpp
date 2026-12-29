@@ -130,7 +130,7 @@ struct PtrVec_1405947e0 {
 }
 extern "C" void* DAT_1431e0138;
 extern "C" long long* BSString_Assign_0d190(void* s, const char* str);  // 14010d190
-extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* a1, void* a2, void* a3);  // 14010e5e0
+extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* self, void* where, void* value);  // 14010e5e0
 extern "C" void DestroyStringRange(void* first, void* last);  // 14010ea70
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

@@ -38,7 +38,7 @@ namespace {
 struct Variant_140a0f680;
 }
 extern "C" void BSScript_Variable_Cleanup(Variant_140a0f680* variant) throw(...);  // 141491a00
-extern "C" unsigned long long* sub_140a0a580(unsigned long long* a1, void* a2, char* a3);
+extern "C" unsigned long long* sub_140a0a580(unsigned long long* out, void* a2, char* a3);
 namespace {
 struct Variant_140a0f680 {
     unsigned long long d[2];

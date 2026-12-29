@@ -58,14 +58,14 @@ __forceinline void release(Ctrl* c) {
 }
 }
 
-extern "C" void sub_141304e40(void** a1) {
-    if (!*a1)
+extern "C" void sub_141304e40(void** functional /* src: GUESS (medium) */) {
+    if (!*functional)
         return;
     Vec v;
     v.b = 0;
     v.e = 0;
     v.cap = 0;
-    void* lk = sub_1412fd130(a1);
+    void* lk = sub_1412fd130(functional);
     if (lk)
         bnet_SharedMutex_lock(lk);
     unsigned long long n = ((unsigned long long*)bnet_GetPlayerMap())[1];
@@ -133,7 +133,7 @@ extern "C" void sub_141304e40(void** a1) {
                 _InterlockedIncrement(&c1->use);
             s2.p = s1.p;
             s2.c = c1;
-            (*(void (**)(void*, SP*))(*(char**)*a1 + 8))(*a1, &s2);
+            (*(void (**)(void*, SP*))(*(char**)*functional + 8))(*functional, &s2);
             if (s2.c)
                 release(s2.c);
             if (c1)

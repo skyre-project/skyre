@@ -34,7 +34,7 @@ struct Rec;
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b7080
 extern "C" char CombatNavmeshSearchT_WalkLineToTarget(void* ctx, void* u1, void* u2, void* out);  // 14086ca50
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, void* p3, void* p4);  // 1411e3a50
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, void* query, void* outHeight);  // 1411e3a50
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" char* BSPathingLocation_ctor_b6900(void* self, void* key, void* v, unsigned short w);  // 1411b6900
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0

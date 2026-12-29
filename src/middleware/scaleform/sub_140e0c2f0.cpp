@@ -8,7 +8,7 @@
 
 extern "C" char off_141A3CD18[];
 extern "C" char DAT_141a3d150[];
-extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* a1, unsigned long long a2);  // 140d818b0
+extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
 extern "C" void sub_140d4f8d0(Struct_140d4f8d0*, void*);
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" long long BSScaleform_AppendArrayElement(void*, void*);  // 140e0e8c0

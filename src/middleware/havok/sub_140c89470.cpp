@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" hkpMultiRayConvexAgent* hkpMultiRayConvexAgent_ctor(hkpMultiRayConvexAgent* a1, void** a2, void* a3, void* a4, void* a5);  // 140c89310
+extern "C" hkpMultiRayConvexAgent* hkpMultiRayConvexAgent_ctor(hkpMultiRayConvexAgent* self, void** bodyA, void* bodyB, void* input, void* mgr);  // 140c89310
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141a1a9a0[];
 

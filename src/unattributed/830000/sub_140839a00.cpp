@@ -10,7 +10,7 @@
 struct CombatInventoryItemMagic;
 struct MemoryManager;
 struct TESForm;
-extern "C" CombatInventoryItemMagic* CombatInventoryItemMagic_ctor(void* a1, TESForm* a2, float a3);  // 14082e7f0
+extern "C" CombatInventoryItemMagic* CombatInventoryItemMagic_ctor(void* self, TESForm* a2, float a3);  // 14082e7f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;

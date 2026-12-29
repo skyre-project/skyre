@@ -13,7 +13,7 @@
 #include "global_names.h"  // global names
 struct NiObject;
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_141a49cc8[];

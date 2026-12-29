@@ -2,7 +2,7 @@
 // sub_140ac1710: invoke sub_140ac1780 for each int element in a3[0..a4-1]
 #include <stdint.h>
 
-extern "C" void hkScanReportUtil_appendBlocksWithTypeIndex_c1780(void* a1, void* a2, int a3, void* a4);  // 140ac1780
+extern "C" void hkScanReportUtil_appendBlocksWithTypeIndex_c1780(void* snapshot, void* typeMap, int index, void* found);  // 140ac1780
 
 struct Opaque_140ac1710_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ac1710_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

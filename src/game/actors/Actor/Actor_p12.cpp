@@ -189,7 +189,7 @@ struct ActionInput;
 struct Obj;
 extern "C" int PathingRequestFlyAction_GetClassType();  // 1404f5b00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" char DAT_1418058f8[];
 extern "C" char DAT_1418058c0[];
 namespace {
@@ -359,7 +359,7 @@ extern "C" unsigned char sub_140792450(void*, void*);
 struct RefObj;
 extern "C" unsigned char sub_140792510(char* self, RefObj** a);
 extern "C" void sub_1407924b0(ActorMover* a, void** b);
-extern "C" void sub_140792570(void* self, long long a2);
+extern "C" void sub_140792570(void* self, long long srcPtr);
 namespace {
 // Struct_1406a5bc0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a5bc0_b {
@@ -446,7 +446,7 @@ struct Opaque_1406a6dd0_actorState;
 extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
 // Opaque_1406a6ea0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a6ea0_context;
-extern "C" __int64 ActorMover_ComputeDistanceFromPathAndGoal(char* a1, Struct_1411b6f20* a2, Opaque_1406a6ea0_context* a3);  // 140792160
+extern "C" __int64 ActorMover_ComputeDistanceFromPathAndGoal(char* self, Struct_1411b6f20* a2, Opaque_1406a6ea0_context* a3);  // 140792160
 namespace {
 struct TagScope_1406a6ea0 {
     unsigned old;
@@ -897,7 +897,7 @@ void Actor::StartHover() {
     else
         defaultRecord = 0;
     // ONE 0x60 request object (retail: base v14 with ctor sub_1401f3a20, v15 = +0x28 (sub_14023fea0 inits to
-    // +0x54), v16 = +0x30, requestFlags = +0x58; sub_14078db80 / sub_1406dfbc0 use it to +0x5c)
+    // +0x54), str = +0x30, requestFlags = +0x58; sub_14078db80 / sub_1406dfbc0 use it to +0x5c)
     struct {
         void* base[5];
         char s28[8];
@@ -908,7 +908,7 @@ void Actor::StartHover() {
     static_assert(sizeof(req) == 0x60, "retail size");
     void*(&v14)[5] = req.base;
     char(&v15)[8] = req.s28;
-    char(&v16)[0x28] = req.s30;
+    char(&str)[0x28] = req.s30;
     int& requestFlags = req.f58;
     // splitlocal_fix: retail stack record rsp+0x38..0x44 {tweenKey +0x0, tweenAngle +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x10];
@@ -948,7 +948,7 @@ void Actor::StartHover() {
     if (currentRequest && _InterlockedExchangeAdd((volatile long*)&currentRequest->unk08, -1) == 1)
         ((PolymorphicObject*)currentRequest)->DeletingDtor(1);
     v14[0] = BGSActionData_vftable;
-    BSFixedString_Release(v16);
+    BSFixedString_Release(str);
     BSFixedString_Release(v15);
     ActionInput_dtor_f3900(&req);
 }

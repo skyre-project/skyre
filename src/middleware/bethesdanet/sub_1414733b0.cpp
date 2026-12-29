@@ -72,13 +72,13 @@ extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 14
 extern "C" const char* bnet_User_GetText_Locked_05590(void* a1);  // 141305590
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void bnet_DeleteObject_729e0(void** a1);  // 1414729e0
-extern "C" void* bnet_Entitlements_FulfillFirstPartyRequest_ctor_87b90(char* a1, void* a2, void** a3);  // 141487b90
+extern "C" void* bnet_Entitlements_FulfillFirstPartyRequest_ctor_87b90(char* self, void* token, void** a3);  // 141487b90
 
 extern "C" void* DAT_1433d36a8;
 extern "C" char* (*DAT_143356368)(size_t);
 
 }  // namespace
-extern "C" char* sub_1414733b0(char* a1, unsigned long long a2, void** a3) {
+extern "C" char* sub_1414733b0(char* a1, unsigned long long key /* src: GUESS (medium) */, void** a3) {
     if (!bnet_Library_IsRunning()) {
         Holder h20;
         Holder* r = (*(Holder * (**)(void**, Holder*))((char*)*a3 + 0x18))(a3, &h20);
@@ -86,10 +86,10 @@ extern "C" char* sub_1414733b0(char* a1, unsigned long long a2, void** a3) {
     } else {
         Holder h14;
         (*(void (**)(void**, Holder*))((char*)*a3 + 0x18))(a3, &h14);
-        ((Struct_1414733b0_ptr*)h14.ptr)->unk4B8 = a2;
+        ((Struct_1414733b0_ptr*)h14.ptr)->unk4B8 = key;
 
         Out v18;
-        bnet_UserRegistry_Find(&v18, a2);
+        bnet_UserRegistry_Find(&v18, key);
         if (DAT_1433d36a8 == v18.ptr) {
             bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h14);
         } else {

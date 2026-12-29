@@ -2,7 +2,7 @@
 // Adjustor thunk to sub_140769500 (this -= 0x2D8)
 #include "types/PlayerCharacter.h"
 struct PlayerCharacter;
-extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* a1, char a2);  // 140769500
+extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* self, char deleteFlags);  // 140769500
 
 extern "C" PlayerCharacter* sub_1407692f0(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return PlayerCharacter_dtor_69500((PlayerCharacter*)(subobject - 0x2D8), deleteFlags);

@@ -21,16 +21,16 @@ extern "C" hkaDefaultAnimationControlMapperData* hkaDefaultAnimationControlMappe
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void sub_140bf6340(Struct_140bf6340_a1* a1, void* a2) {
+extern "C" void sub_140bf6340(Struct_140bf6340_a1* a1, void* mapper /* src: GUESS (medium) */) {
     RefObj* v4 = (RefObj*)a1->unkB8;
     if (v4)
         hkReferencedObject_RemoveReference(v4);
-    if (a2) {
+    if (mapper) {
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = value->heap;
         hkaDefaultAnimationControlMapperData* v6 = (hkaDefaultAnimationControlMapperData*)obj->blockAlloc(0x48);
         v6->memSizeAndFlags = 0x48;
-        a1->unkB8 = hkaDefaultAnimationControlMapperData_ctor(v6, a2, a1->unk38);
+        a1->unkB8 = hkaDefaultAnimationControlMapperData_ctor(v6, mapper, a1->unk38);
     } else {
         a1->unkB8 = 0;
     }

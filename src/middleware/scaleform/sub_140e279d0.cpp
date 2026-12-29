@@ -74,8 +74,8 @@ extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" char* sub_140e03a20(char* a);
-extern "C" long long GFxLineStyle_Read(char* a1, Struct_140e05a40* a2, int a3);  // 140e05f90
-extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* a2, ...);  // 140e0ebb0
+extern "C" long long GFxLineStyle_Read(char* self, Struct_140e05a40* a2, int tagType);  // 140e05f90
+extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* fmt, ...);  // 140e0ebb0
 extern "C" void GArrayDataBase_GFxLineStyle_Reserve_2b410(Struct_140e279d0* a1, void* a2, size_t a3);  // 140e2b410
 extern "C" char DAT_141a3e910[];
 extern "C" char DAT_141a3e938[];

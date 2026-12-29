@@ -64,20 +64,20 @@ struct Struct_14139d820_v9_pre {
 static_assert(sizeof(Struct_14139d820_v9_pre) == 0x98, "Struct_14139d820_v9_pre layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int a1, unsigned int a2, long long a3);  // 1413406c0
-extern "C" void* Delete_9cf20(void** a1);  // 14139cf20
-extern "C" void sub_14139dbc0(void* a1, void* a2);
+extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int status, unsigned int errorCode, long long errorBody);  // 1413406c0
+extern "C" void* Delete_9cf20(void** object);  // 14139cf20
+extern "C" void sub_14139dbc0(void* client, void* reply);
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char ConvertBalance(const char* a1, char* a2, long long* a3, const char* a4);  // 1414073a0
+extern "C" char ConvertBalance(const char* json, char* balance, long long* error, const char* request);  // 1414073a0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -102,14 +102,14 @@ struct PtrGuard {
 
 }  // namespace
 
-extern "C" void** sub_14139d820(void** object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, Struct_14139d820_a3* a3) {
+extern "C" void** sub_14139d820(void** object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, Struct_14139d820_a3* reply /* src: GUESS (medium) */) {
     void* respNode = out;
-    sub_14139dbc0(object, a3);
-    long long v6 = bnet_CommerceResultFromHttpStatus(a3->status, a3->code, a3->context);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
+    sub_14139dbc0(object, reply);
+    long long v6 = bnet_CommerceResultFromHttpStatus(reply->status, reply->code, reply->context);
+    if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(void**, void**, long long))(*(char**)object + 0x20))(object, out, v6);
     } else {
-        char* json = bnet_HttpResponse_GetJson((char*)a3);
+        char* json = bnet_HttpResponse_GetJson((char*)reply);
         int err = ((int (*)(char*, const char*, void**))FindJsonMemberDefault)(json, "platform.response", &respNode);
         if (err) {
             (*(void (**)(void**, const char*))(*(char**)object + 0x30))(object, "\"platform.response\" not found in Json");

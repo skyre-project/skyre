@@ -6,7 +6,7 @@
 // Opaque_1404a2b70_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404a2b70_item;
 
-extern "C" void* BSSimpleList_RemoveAll_a32a0(void** a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);  // 1404a32a0
+extern "C" void* BSSimpleList_RemoveAll_a32a0(void** list, void* (*callback)(void*, unsigned long long), unsigned long long a3);  // 1404a32a0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 namespace {

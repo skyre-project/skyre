@@ -3,10 +3,10 @@
 #include "types/hkMemoryAllocator.h"
 #include <stdint.h>
 
-extern "C" void sub_140aa3a70(hkMemoryAllocator* self, char* a2) {
-    if (a2) {
-        uint32_t size = *(uint32_t*)(a2 - 8) + 0x10;
-        char* block = a2 - 0x10;
+extern "C" void sub_140aa3a70(hkMemoryAllocator* self, char* text /* src: GUESS (medium) */) {
+    if (text) {
+        uint32_t size = *(uint32_t*)(text - 8) + 0x10;
+        char* block = text - 0x10;
         *(void**)block = nullptr;
         self->blockFree(block, size);
     }

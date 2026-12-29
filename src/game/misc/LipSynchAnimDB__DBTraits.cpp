@@ -16,7 +16,7 @@ struct Struct_140242680_out {
 static_assert(sizeof(Struct_140242680_out) == 0x8, "Struct_140242680_out layout");
 }
 extern "C" char* LipSynchAnim_LoadFromStream(void* self);
-extern "C" BSIStream* BSIStream_ctor_e47a0(void* self, void* a2);
+extern "C" BSIStream* BSIStream_ctor_e47a0(void* self, void* objRef);
 extern "C" void BSIStream_dtor(void* self);
 // 140fe48a0
 namespace {

@@ -3,7 +3,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GASMovieClipObject.h"
 #include "global_names.h"  // global names
-extern "C" long long GASObject_Finalize_GC(void* a1);  // 140d125c0
+extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d5f460(GASMovieClipObject* a1) {

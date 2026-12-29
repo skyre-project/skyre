@@ -8,8 +8,8 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_141150fa0(Struct_141150fa0* a1, unsigned char a2) {
-    Struct_141150fa0* p = a1;
+extern "C" void* sub_141150fa0(Struct_141150fa0* self /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
+    Struct_141150fa0* p = self;
     int v2 = p->unk0C;
     p->unk08 = 0;
     if (v2 >= 0) {
@@ -17,14 +17,14 @@ extern "C" void* sub_141150fa0(Struct_141150fa0* a1, unsigned char a2) {
     }
     p->unk00 = 0;
     p->unk0C = 0x80000000u;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = value->heap;
-            obj->blockFree(a1, 0x20);
-            return a1;
+            obj->blockFree(self, 0x20);
+            return self;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x20);
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x20);
     }
-    return a1;
+    return self;
 }

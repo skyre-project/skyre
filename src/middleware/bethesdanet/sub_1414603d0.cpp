@@ -35,27 +35,27 @@ extern "C" char DAT_141acd328[];
 extern "C" char str_141acd350[];
 extern "C" char DAT_141acd380[];
 
-extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_1414603d0_a2* a2) {
+extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_1414603d0_a2* other /* src: GUESS (medium) */) {
     ((unsigned long long*)a1)[0] = 0;
     ((unsigned long long*)a1)[1] = 0;
     ((unsigned long long*)a1)[2] = 0;
     ((unsigned long long*)a1)[3] = 0;
     *(char*)&a1->unk20 = 0;
     ((unsigned long long*)a1)[1] = ((unsigned long long*)a1)[0];
-    if (((unsigned long long*)a2)[2] != ((unsigned long long*)a2)[0]) {
-        if ((unsigned long long*)a1 != (unsigned long long*)a2) {
-            ((unsigned long long*)a1)[0] = ((unsigned long long*)a2)[0];
-            ((unsigned long long*)a1)[1] = ((unsigned long long*)a2)[1];
-            ((unsigned long long*)a1)[2] = ((unsigned long long*)a2)[2];
-            ((unsigned long long*)a2)[0] = 0;
-            ((unsigned long long*)a2)[1] = 0;
-            ((unsigned long long*)a2)[2] = 0;
+    if (((unsigned long long*)other)[2] != ((unsigned long long*)other)[0]) {
+        if ((unsigned long long*)a1 != (unsigned long long*)other) {
+            ((unsigned long long*)a1)[0] = ((unsigned long long*)other)[0];
+            ((unsigned long long*)a1)[1] = ((unsigned long long*)other)[1];
+            ((unsigned long long*)a1)[2] = ((unsigned long long*)other)[2];
+            ((unsigned long long*)other)[0] = 0;
+            ((unsigned long long*)other)[1] = 0;
+            ((unsigned long long*)other)[2] = 0;
         }
-        ((unsigned long long*)a1)[3] = ((unsigned long long*)a2)[3];
+        ((unsigned long long*)a1)[3] = ((unsigned long long*)other)[3];
 
     } else {
-        unsigned long long len = ((unsigned long long*)a2)[3];
-        unsigned long long src = (unsigned long long)&a2->unk20;
+        unsigned long long len = ((unsigned long long*)other)[3];
+        unsigned long long src = (unsigned long long)&other->unk20;
         if (src == 0) {
             if (len) {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
@@ -94,8 +94,8 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_141
             }
         }
     }
-    ((unsigned long long*)a2)[3] = 0;
-    *(char*)&a2->unk20 = 0;
-    ((unsigned long long*)a2)[1] = ((unsigned long long*)a2)[0];
+    ((unsigned long long*)other)[3] = 0;
+    *(char*)&other->unk20 = 0;
+    ((unsigned long long*)other)[1] = ((unsigned long long*)other)[0];
     return (unsigned long long*)a1;
 }

@@ -95,13 +95,13 @@ struct V3_1411df7f0 {
     float z;
 };
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void** BSTSmartPointer_MovementMessage_assign(void** a1, void* a2);  // 1411c4da0
+extern "C" void** BSTSmartPointer_MovementMessage_assign(void** smartPtr, void* newObj);  // 1411c4da0
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(char* d, char* o);  // 1411e0100
 extern "C" bool BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(V3_1411df7f0* a1, V3_1411df7f0* a2, V3_1411df7f0* a3, V3_1411df7f0* a4, float* out);  // 1411fb290
 struct MovementMessageJump;
 extern "C" bool BSPathing_FindBestActorLocationFromTriangleEdge(void* self, void* edge, float t, float r, void* out);  // 1411bfa50
-extern "C" MovementMessageJump* MovementMessageJump_ctor(MovementMessageJump* self, float a2);  // 14121b2e0
+extern "C" MovementMessageJump* MovementMessageJump_ctor(MovementMessageJump* self, float jumpHeight);  // 14121b2e0
 extern "C" float DAT_141824804;
 extern "C" float DAT_1420d3d78;
 extern "C" void* DAT_1431ec8d8;

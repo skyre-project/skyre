@@ -63,7 +63,7 @@ extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, __int64 aw2);  // 1401d9240
 extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -94,20 +94,20 @@ struct ScrapBuf {
     }
 };
 }
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
 extern "C" void BGSKeywordForm_InitComponent();  // 1401d89d0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
-extern "C" void BGSPickupPutdownSounds_InitComponent(char* p1, char* p2);  // 1401db770
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
+extern "C" void BGSPickupPutdownSounds_InitComponent(char* self, char* form);  // 1401db770
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dbda8[];
 extern "C" float DAT_14207a980;
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long bhkRigidBody_RemoveAllActionConstraints(long long a1);  // 14105a4c0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -161,7 +161,7 @@ struct InitGuard {
 };
 
 }
-extern "C" __int64 TESValueForm_SaveGame(void* a1, __int64 a2);  // 1401f3660
+extern "C" __int64 TESValueForm_SaveGame(void* self, __int64 a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520

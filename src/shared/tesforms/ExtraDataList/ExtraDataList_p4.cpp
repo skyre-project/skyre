@@ -218,7 +218,7 @@ struct LockScope {
     }
 };
 }
-extern "C" char ExtraPatrolRefInUseData_GetCanBeUsedBy(long long* param_1, TESForm* param_2);  // 1401861f0
+extern "C" char ExtraPatrolRefInUseData_GetCanBeUsedBy(long long* self, TESForm* param_2);  // 1401861f0
 namespace {
 struct LockRel {
     void* p;
@@ -343,7 +343,7 @@ struct Struct_140166140_newEntry {
 static_assert(sizeof(Struct_140166140_newEntry) == 0x18, "Struct_140166140_newEntry layout");
 }
 extern "C" char vtbl_1417ea0b8[];
-extern "C" void ExtraAnimGraphManager_QAnimationGraphManager(void* param_1, long long* param_2);
+extern "C" void ExtraAnimGraphManager_QAnimationGraphManager(void* self, long long* arReturnedAnimGraphMgr);
 namespace {
 struct RefHold {
     long long p;

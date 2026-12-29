@@ -36,7 +36,7 @@ struct Struct_1409acd90_menu {
 static_assert(sizeof(Struct_1409acd90_menu) == 0xA8, "Struct_1409acd90_menu layout");
 }
 struct UI3DSceneManager;
-extern "C" int IMenu_AdvanceMovie(IMenu* a1, float interval, unsigned int currentTime);  // 14116ee30
+extern "C" int IMenu_AdvanceMovie(IMenu* self, float interval, unsigned int currentTime);  // 14116ee30
 extern "C" int UISaveLoadManager_UpdateSaveLoadListLoading(char* self, char* p, bool b);  // 14098fcc0
 extern "C" UISaveLoadManager* DAT_1431e0140;
 extern "C" unsigned int UI3DSceneManager_DrawUIElements(void* a, int b, int c, int d);  // 1409899c0
@@ -48,7 +48,7 @@ extern "C" bool ReturnFalse_99440();  // 141599440
 extern "C" void JournalMenu_RequestPlayerInfo(void* p);  // 1409ac8b0
 extern "C" void sub_1409acc00(void* p);
 extern "C" void PlayMenuAcceptSound(void* p);  // 140991e00
-extern "C" void JournalMenu_CloseMenu(char* a1);  // 1409ac6d0
+extern "C" void JournalMenu_CloseMenu(char* self);  // 1409ac6d0
 extern "C" void JournalMenu_ShouldShowMod(void* p);  // 1409acc20
 extern "C" void EmptyFunction_acd40(void* p);  // 1409acd40
 namespace {
@@ -74,7 +74,7 @@ struct Processor {
 extern "C" char sub_14060e990(int);
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -216,7 +216,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1420ae738;
 extern "C" void* DAT_1420abc78;
 extern "C" void sub_1409ad290();
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 
 // sub_1409ac440  name: JournalMenu::AdvanceMovie  // src: COMMONLIB (vtable slot 0x5: void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override)
 // sub_1409ac440: call sub_14116ee30; if global->+0x61 set, tail-call sub_14098fcc0(global, a1+0x10, true)

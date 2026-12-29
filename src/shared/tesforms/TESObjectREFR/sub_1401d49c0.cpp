@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1401d49c0_childList) == 0x128, "Struct_1401d49c0_chi
 struct IAllocatorFunctor;
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void sub_1401d49c0(Opaque_1401d49c0_ctx* a1, unsigned char* a2, unsigned a3, Struct_1401d49c0_result* a4);
+extern "C" void sub_1401d49c0(Opaque_1401d49c0_ctx* a1, unsigned char* node, unsigned a3, Struct_1401d49c0_result* a4);
 extern "C" char DAT_14332e190[];
 extern "C" char DAT_1417e16e8[];
 

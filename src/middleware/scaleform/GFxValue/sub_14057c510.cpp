@@ -33,15 +33,16 @@ extern "C" long long BSPlatform_BSBethesdaPlatform_ListUnacceptedLegalDocuments(
 extern "C" char IsLoginError(unsigned int a);  // 140992430
 extern "C" long long BNetAccountMenu_OnLoginError(unsigned int a);  // 14057bcb0
 extern "C" long long BNetAccountMenu_OnLoginFailedByType(unsigned int a);  // 14057c1b0
-extern "C" long long BNetAccountMenu_OnLegalDocuments(long long a1, long long a2, long long* a3);  // 14057d050
+extern "C" long long BNetAccountMenu_OnLegalDocuments(long long error, long long a2, long long* srcArr);  // 14057d050
 extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void* data);  // 1401b47f0
 
-extern "C" long long sub_14057c510(long long a1, unsigned int a2) {
-    unsigned int v2 = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14057c510(long long event /* src: GUESS (low) */, unsigned int a2) {
+    unsigned int code = a2;
     if (a2 == 0) {
         if (BSPlatform_BSBethesdaPlatform_ForceProdEnvironment(g_pBSPlatform_BSBethesdaPlatform, 1)) {
             BNetLogin_LogOutIfLoggedIn();
-            g_BNetAccountMenu_OnLoginAnswer_flag[0] = v2;
+            g_BNetAccountMenu_OnLoginAnswer_flag[0] = code;
             return BNetAccountMenu_ShowLoginPage(0);
         }
         void (*fn)(unsigned int) = g_MenuManager_OpenMenuWithCallback_ptr;
@@ -69,8 +70,8 @@ extern "C" long long sub_14057c510(long long a1, unsigned int a2) {
     }
     if (a2 - 0x71 > 1) {
         if (IsLoginError(a2))
-            return BNetAccountMenu_OnLoginFailedByType(v2);
-        return BNetAccountMenu_OnLoginError(v2);
+            return BNetAccountMenu_OnLoginFailedByType(code);
+        return BNetAccountMenu_OnLoginError(code);
     }
     {
         void (*fn)(unsigned int) = g_MenuManager_OpenMenuWithCallback_ptr;

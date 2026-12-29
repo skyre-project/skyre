@@ -15,14 +15,14 @@ struct Slot {
 }
 
 struct Opaque_1410c3b30_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_1410c3b30(Opaque_1410c3b30_a1* a1, void* doneShapes, long long optimize) {
+extern "C" void* sub_1410c3b30(Opaque_1410c3b30_a1* shape /* src: GUESS (medium) */, void* doneShapes, long long optimize) {
     if (doneShapes)
-        return crt_shrinkShape(a1, doneShapes, optimize);
+        return crt_shrinkShape(shape, doneShapes, optimize);
     Slot s;
     s.v4 = 0;
     s.v5 = 0;
     s.v6 = (int)0x80000000u;
-    void* result = crt_shrinkShape(a1, &s.v4, optimize);
+    void* result = crt_shrinkShape(shape, &s.v4, optimize);
     s.v5 = 0;
     if (s.v6 >= 0) {
         unsigned n = ((unsigned)s.v6 & 0x3fffffffu) << 4;

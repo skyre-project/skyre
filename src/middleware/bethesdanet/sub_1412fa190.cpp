@@ -135,12 +135,12 @@ struct Struct_1412fa190_s4 {
 static_assert(sizeof(Struct_1412fa190_s4) == 0x18, "Struct_1412fa190_s4 layout");
 }
 
-extern "C" void FixedString_Append_59dd0(char* a1, const char* a2, unsigned long long a3);  // 141259dd0
-extern "C" void FixedString_Append_59ee0(char* a1, const char* a2, size_t a3);  // 141259ee0
-extern "C" void FixedString_159_Append(char* a1, const char* a2, unsigned long long a3);  // 141259ff0
-extern "C" void FixedString_Append_5a110(void* a1, const char* a2, size_t a3);  // 14125a110
-extern "C" void* sub_1412fa3c0(void* a1, void* a2);
-extern "C" void std_Tree_Erase_ff3f0(void* a1, void* a2);  // 1412ff3f0
+extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length);  // 141259dd0
+extern "C" void FixedString_Append_59ee0(char* self, const char* from, size_t a3);  // 141259ee0
+extern "C" void FixedString_159_Append(char* self, const char* from, unsigned long long length);  // 141259ff0
+extern "C" void FixedString_Append_5a110(void* a1, const char* from, size_t len);  // 14125a110
+extern "C" void* sub_1412fa3c0(void* self, void* other);
+extern "C" void std_Tree_Erase_ff3f0(void* self, void* node_in);  // 1412ff3f0
 
 namespace {
 struct EhGuard {

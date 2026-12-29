@@ -7,7 +7,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* UGCCollectionRequest_ctor_6cc40(void* a, void* b, long long c, long long d, long long e);  // 14136cc40
 
-extern "C" void* sub_1412d9d10(unsigned long long* a1, long long* collectionIdPtr /* src: GUESS (medium) */, long long a3, long long a4) {
+extern "C" void* sub_1412d9d10(unsigned long long* a1, long long* collectionIdPtr /* src: GUESS (medium) */, long long metadata /* src: GUESS (medium) */, long long body /* src: GUESS (medium) */) {
     void* v8 = g_bnet_ModDetails_dtor_pItem(0x23040);
     unsigned long long copy[2];
     copy[0] = 0;
@@ -18,5 +18,5 @@ extern "C" void* sub_1412d9d10(unsigned long long* a1, long long* collectionIdPt
     long long collectionId = *collectionIdPtr;
     copy[0] = a1[0];
     copy[1] = a1[1];
-    return UGCCollectionRequest_ctor_6cc40(v8, copy, collectionId, a3, a4);
+    return UGCCollectionRequest_ctor_6cc40(v8, copy, collectionId, metadata, body);
 }

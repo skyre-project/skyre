@@ -3,7 +3,7 @@
 #include "types/TES.h"
 #include "global_names.h"  // global names
 struct TES;
-extern "C" unsigned int sub_1401ac870(TES* a1, void* a2, void* a3, float a4, char a5, char a6);
+extern "C" unsigned int sub_1401ac870(TES* self, void* a2, void* bounds, float radius, char a5, char a6);
 extern "C" float DAT_1417ed6a8;
 
 // locals: src: GUESS (confidence: medium) (named from their use)

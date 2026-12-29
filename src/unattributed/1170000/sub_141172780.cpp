@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_141172780_self) == 0x110, "Struct_141172780_self lay
 
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" unsigned int BSString_GetLength_49ae0(BSStr* self);  // 140149ae0
 extern "C" unsigned int DAT_14369a278;
 

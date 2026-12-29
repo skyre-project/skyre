@@ -59,7 +59,7 @@ struct RefObj {
 
 }
 extern "C" void SkyObject_Update();  // 14041a2f0
-extern "C" unsigned int Calendar_GetDaysPassed(void* arg1);  // 140646000
+extern "C" unsigned int Calendar_GetDaysPassed(void* self);  // 140646000
 extern "C" void NiMatrix3_FromAxisAngle(char* obj, float angle, float x, float y, float z);  // 14041abd0
 extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_141869dd8;

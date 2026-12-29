@@ -133,7 +133,7 @@ struct Struct_14156d8f0_outStr {
 static_assert(sizeof(Struct_14156d8f0_outStr) == 0x8, "Struct_14156d8f0_outStr layout");
 }
 extern "C" int SafeSprintf(char* buf, unsigned long long size, const char* fmt, ...);
-extern "C" void NiString_Replace(void** a1, const char* a2, const char* a3);
+extern "C" void NiString_Replace(void** self, const char* searchStr, const char* replaceStr);
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);
 extern "C" char DAT_141b59bf0[];
 extern "C" char DAT_1417fca00[];
@@ -264,7 +264,7 @@ struct NiStr_14156c160 {
     }
 };
 }
-extern "C" void NiString_Concatenate_6cb40(void* a1, char a2);
+extern "C" void NiString_Concatenate_6cb40(void* self, char ch);
 namespace {
 // Struct_14156e950_slot: a record only this function uses, as far as it is known; src: SHAPE (used as NiString by the code it comes from or goes to, field names from there)
 struct Struct_14156e950_slot {

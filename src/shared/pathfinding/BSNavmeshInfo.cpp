@@ -64,8 +64,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" char BSTPathingFactoryManager_Read(PathingStreamMasterFileRead* a1, void** a2);  // 1411b8ac0
-extern "C" void* BSCompressedNavmeshBounds_FromBSNavmeshBounds(char* a1, char* a2);  // 1411ecc00
+extern "C" char BSTPathingFactoryManager_Read(PathingStreamMasterFileRead* self, void** slot);  // 1411b8ac0
+extern "C" void* BSCompressedNavmeshBounds_FromBSNavmeshBounds(char* self, char* a2);  // 1411ecc00
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void BSTSmartPointer_ctor(void* p);  // 1404c3770
 extern "C" void BSTSmartPointer_Release_c3850(void* p);  // 1404c3850
@@ -103,8 +103,8 @@ struct IAllocatorFunctor;
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 struct ScrapArray_1411ea4e0;
-extern "C" void BSNavmeshBounds_Write(char* a1, void* a2);  // 1411ec0b0
-extern "C" unsigned long long BSCompressedNavmeshBounds_ToBSNavmeshBounds(char* a1, char* a2);  // 1411ece40
+extern "C" void BSNavmeshBounds_Write(char* self, void* archive);  // 1411ec0b0
+extern "C" unsigned long long BSCompressedNavmeshBounds_ToBSNavmeshBounds(char* self, char* a2);  // 1411ece40
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 struct ScrapArray_1411ea4e0 {

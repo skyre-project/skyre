@@ -12,16 +12,16 @@ struct Struct_140e14300_a2 {
 static_assert(sizeof(Struct_140e14300_a2) == 0x20, "Struct_140e14300_a2 layout");
 }
 
-extern "C" void GMutexImpl_Unlock(GMutexImpl* a1, void* a2);  // 140e14e50
+extern "C" void GMutexImpl_Unlock(GMutexImpl* self, void* mutex);  // 140e14e50
 
-extern "C" void* sub_140e14300(GMutexImpl* self, Struct_140e14300_a2* a2) {
+extern "C" void* sub_140e14300(GMutexImpl* self, Struct_140e14300_a2* mutex /* src: GUESS (medium) */) {
     if (!self->unk0C || WaitForSingleObject((HANDLE)self->unk00, 0)) {
-        char* r = (char*)&a2->unk18;
-        if (!a2)
+        char* r = (char*)&mutex->unk18;
+        if (!mutex)
             return 0;
         return r;
     }
     ++self->unk0C;
-    GMutexImpl_Unlock(self, a2);
+    GMutexImpl_Unlock(self, mutex);
     return &self->unk10;
 }

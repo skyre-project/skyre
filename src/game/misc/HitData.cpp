@@ -269,11 +269,11 @@ extern "C" bool Actor_GetWeaponMovement(void* t, unsigned char b, float* out);  
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" bhkRefObject* AnimationUtils_GetClosestBody(void* self, void* a, unsigned char b);  // 1402f72f0
 extern "C" NiAVObject* TESHavokUtilities_FindCollidableObject(char* p);  // 1402236d0
-extern "C" int Actor_GetDamageLocation(char* self, char* p2);  // 1406972a0
+extern "C" int Actor_GetDamageLocation(char* self, char* candidate);  // 1406972a0
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);  // 140f1f810
-extern "C" unsigned char sub_140fcd130(char* p1, void* p2, void* p3, float p4, void* p5, char p6);
+extern "C" unsigned char sub_140fcd130(char* self, void* p2, void* p3, float tolerance, void* target, char resetRoot);
 extern "C" void NiPick_Results_FindClosest(char* self);  // 140f1fd10
 extern "C" void NiPick_dtor(char* self);  // 140f1f8d0
 namespace {
@@ -397,9 +397,9 @@ extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned char Actor_IsInCombatWithActor(void* self, void* x);  // 1406c9f60
 extern "C" int Actor_RequestDetectionLevel(void* self, void* b, int c);  // 1406a2520
-extern "C" float CombatFormulas_GetCriticalChance(ActorValueOwner* p1, char* p2, int p3);  // 14041ff60
+extern "C" float CombatFormulas_GetCriticalChance(ActorValueOwner* self, char* record, int p3);  // 14041ff60
 extern "C" bool Actor_InKillMove(char* a);  // 1406cc8f0
-extern "C" float TESObjectWEAP_GetSneakAttackMultiplier(TESObjectWEAP* a1);  // 14028c410
+extern "C" float TESObjectWEAP_GetSneakAttackMultiplier(TESObjectWEAP* self);  // 14028c410
 // 14028c410
 namespace hit_damage {
 

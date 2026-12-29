@@ -52,8 +52,8 @@ extern "C" unsigned char bnet_Library_IsRunning();  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" char* bnet_MakeErrorResult_AndQueueCallback_da290(void* self, unsigned long long key, void* p);  // 1412da290
 extern "C" void* bnet_UserRegistry_Find(void* out, unsigned long long key);  // 1413050d0
-extern "C" void** bnet_Operation_ctor(void** a1, void** a2);  // 141303b60
-extern "C" char* SessionOperation_ctor_b36a0(char* a1, void* a2, unsigned long long* a3, void* a4);  // 1413b36a0
+extern "C" void** bnet_Operation_ctor(void** self, void** session);  // 141303b60
+extern "C" char* SessionOperation_ctor_b36a0(char* self, void* operation, unsigned long long* unk158, void* callback);  // 1413b36a0
 extern "C" void* bnet_DeleteTask_1d770(void* a1);  // 14131d770
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, void* op);  // 1412ed4b0
 
@@ -78,6 +78,7 @@ __forceinline void relCtrl(char* c) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned long long a2, void** a3) {
     if (!bnet_Library_IsRunning()) {
         FnPair clonedCallback;
@@ -97,15 +98,15 @@ extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned l
             if (v19.fn)
                 v19.fn(v19.p);
         } else {
-            void* v24[2];
-            v24[0] = 0;
-            v24[1] = 0;
+            void* session[2];
+            session[0] = 0;
+            session[1] = 0;
             if (keyRef.ctrl)
                 _InterlockedIncrement((volatile long*)(keyRef.ctrl + 8));
-            v24[0] = (void*)keyRef.key;
-            v24[1] = keyRef.ctrl;
+            session[0] = (void*)keyRef.key;
+            session[1] = keyRef.ctrl;
             void* v29[14];
-            void** operation = bnet_Operation_ctor(v29, v24);
+            void** operation = bnet_Operation_ctor(v29, session);
             unsigned long long v32 = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
             char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0x168);
             Struct_141323400_v22* sessionOperation = (Struct_141323400_v22*)SessionOperation_ctor_b36a0(mem, operation, &v32, &v19);

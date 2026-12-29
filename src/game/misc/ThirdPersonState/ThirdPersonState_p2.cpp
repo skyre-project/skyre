@@ -46,7 +46,7 @@ struct PlayerCharacter;
 // Opaque_1408feb00_cameraState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408feb00_cameraState;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" long long ThirdPersonState_UpdateTranslation_fe3c0(ThirdPersonState* self, char* data);  // 1408fe3c0
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -56,7 +56,7 @@ extern "C" void BSFixedString_assign_b11e0(void*, void*);  // 140eb11e0
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" void PlayerCamera_GetCameraTarget(char* a);  // 1408fb240
 extern "C" float Actor_GetEyeLevel(void* p);  // 140687450
-extern "C" bool PlayerCamera_ApplyCameraCaster(void* a1, float* a2, bool a3);  // 1408fa5d0
+extern "C" bool PlayerCamera_ApplyCameraCaster(void* self, float* a2, bool a3);  // 1408fa5d0
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420ba510;

@@ -3,7 +3,7 @@
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBody.h"
 #include "global_names.h"  // global names
-extern "C" void* hkpMultiRayConvexAgent_getClosestPoints(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c88cf0
+extern "C" void* hkpMultiRayConvexAgent_getClosestPoints(void* self, void* bodyA, void* bodyB, void* input, void* collector);  // 140c88cf0
 extern "C" char DAT_141a19ad8[];
 extern "C" float DAT_141867468;
 

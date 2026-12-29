@@ -31,10 +31,10 @@ struct MemoryManager;
 extern "C" void BSStream_dtor_9b3a0(void* self);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiStream* NiStream_ctor(void* p);
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);
 // 140f012f0
 struct NiStream;
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);
 extern "C" long long BSResource_WaitForStreamReady(void* self, char b);
 // 14050a490
 namespace {

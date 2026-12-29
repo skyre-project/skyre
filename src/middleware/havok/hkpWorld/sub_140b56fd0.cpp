@@ -165,7 +165,7 @@ struct L2 {
 };
 }
 
-extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
+extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int flag /* src: GUESS (medium) */) {
     if (self->criticalOperationsLockCount != 0) {
         struct {
             char t;
@@ -176,7 +176,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
         e.t = 0x13;
         e.p = (char*)obj;
         e.b3 = p3;
-        e.b4 = p4;
+        e.b4 = flag;
         hkpWorld_queueOperation(self, &e);
         return;
     }
@@ -202,7 +202,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
                 char* tgt;
                 if (*(char*)&((Struct_hkpWorld_collisionFilter*)t)->unk28 == 2 && (tgt = t + (long long)((Struct_hkpWorld_collisionFilter*)t)->unk20) != 0) {
                     hkWorld_updateFilterOnSinglePhantom(tgt, &obj->collidable, self->collisionFilter);
-                    if (p4 != 0) ((void (*)(void*))VT_(tgt, 0x68))(tgt);
+                    if (flag != 0) ((void (*)(void*))VT_(tgt, 0x68))(tgt);
                     A.size--;
                     if ((int)A.size != i) {
                         for (int k = 0; k < 2; k++)
@@ -252,7 +252,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
                         Push(A, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->unk18 + 0x24, ((Struct_140b56fd0_off_b*)(F_(char*, L->data, off)))->unk20 + 0x24);
                     } else {
                         remove = false;
-                        if (p4 == 1) {
+                        if (flag == 1) {
                             if ((char)obj->motion.type == 5)
                                 hkAgentNnMachine_UpdateShapeCollectionFilter(lVar11, self->collisionInput, F_(void*, lVar6, (long long)((Struct_140b56fd0_lVar6*)lVar6)->unk20 + 0x130));
                             else

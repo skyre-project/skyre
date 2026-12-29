@@ -14,8 +14,8 @@ struct Struct_140ea2360_v10 {
 static_assert(sizeof(Struct_140ea2360_v10) == 0x48, "Struct_140ea2360_v10 layout");
 }
 
-extern "C" void sub_140ea2360(GFxGlyphSlotQueue* a1, GFxGlyphNode* a2);
-extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void* a1, void* a2);  // 140e9d2b0
+extern "C" void sub_140ea2360(GFxGlyphSlotQueue* self, GFxGlyphNode* glyph);
+extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void* self, void* glyph);  // 140e9d2b0
 
 extern "C" void sub_140ea2360(GFxGlyphSlotQueue* self, GFxGlyphNode* glyph) {
     if (glyph) {

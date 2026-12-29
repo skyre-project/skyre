@@ -284,7 +284,7 @@ struct Elem {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, void* out);  // 14017ed00
-extern "C" void GetFarModelPath(char* Str, void* a2);  // 1401eb490
+extern "C" void GetFarModelPath(char* Str, void* form);  // 1401eb490
 extern "C" bool BSModelDB_Demand_c9560(char* buf, char** out);  // 140fc9560
 extern "C" void BSFadeNode_SetLODMultType(char* a, char* b);  // 1414e6a10
 namespace {
@@ -394,7 +394,7 @@ struct TES;
 struct TESObjectREFR;
 // 14017ed00
 struct TESObjectCELL;
-extern "C" void QueuedReference_CreateAnimationGraph(QueuedReference* param_1, void* param_2);  // 140194880
+extern "C" void QueuedReference_CreateAnimationGraph(QueuedReference* self, void* param_2);  // 140194880
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void sub_14019c3a0(void*, QueuedReference*);
 extern "C" long long BSHandleRefObject_DecRefHandle(void*);  // 14019c490

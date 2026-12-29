@@ -107,8 +107,8 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* p2);  // 140aaf270
-extern "C" bool hkaSkeletonMapper_IsTransformOk(long long a1, char* a2);  // 140bef280
+extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
+extern "C" bool hkaSkeletonMapper_IsTransformOk(long long a1, char* arr);  // 140bef280
 
 namespace {
 

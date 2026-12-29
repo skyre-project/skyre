@@ -99,7 +99,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
-extern "C" void TESCondition_Load(void** a1, TESFile* a2);  // 1404a6870
+extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSResource_PrepareName(char* dst, unsigned long long size, char* a, char* b);  // 140ecdeb0
@@ -131,7 +131,7 @@ struct ArrayAllocScope : IAllocatorFunctor {
 extern "C" char DAT_1417ed6a8[];
 extern "C" unsigned DAT_1431dfae0;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" void TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" void TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" PlayerCharacter* DAT_143230778;
 struct IAllocatorFunctor_14032c330;
 extern "C" unsigned int GetGlobal_5a420();  // 14055a420

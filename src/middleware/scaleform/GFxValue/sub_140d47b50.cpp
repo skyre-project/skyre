@@ -65,7 +65,7 @@ struct Struct_140d47b50_a2 {
 };
 static_assert(sizeof(Struct_140d47b50_a2) == 0x30, "Struct_140d47b50_a2 layout");
 }
-extern "C" void** GPtr_GFxCharacterHandle_assign(void** a1, void** a2);  // 140d405a0
+extern "C" void** GPtr_GFxCharacterHandle_assign(void** a1, void** out);  // 140d405a0
 extern "C" char GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxMovieRoot_QueueSetFocusTo(char* self, void* p, int z, unsigned int b, int two);  // 140d4f710
 

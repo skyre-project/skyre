@@ -30,16 +30,16 @@ struct Opaque_1408e1ff0_startRef;
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void MovementUtils_ComputeTimeAndDistanceToStop(float a1, float a2, float* a3, float* a4);  // 14120ff20
-extern "C" float IMovementState_DenormalizeAcceleration(void* a1, float a2);  // 1411d6c80
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" float IMovementState_DenormalizeAcceleration(void* self, float a2);  // 1411d6c80
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" void* BSPathingLocation_assign(void* self, void* src);  // 1411b6ae0
 extern "C" void* BSPathingLocation_ctor_b6950(void* out, void* a2, void* a3);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void BSPathingLocation_SetLocation(void* out, void* src);  // 1411b6bf0
-extern "C" bool BSPathing_GetNavMeshZForLocation(void* a1, float* a2, float* a3);  // 1411bcfb0
+extern "C" bool BSPathing_GetNavMeshZForLocation(void* self, float* position, float* outHeight);  // 1411bcfb0
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
-extern "C" bool sub_141210b40(void* a1, unsigned a2, const float* a3, void* a4);
+extern "C" bool sub_141210b40(void* container, unsigned key, const float* src, void* a4);
 extern "C" void IMovementQueryPathFollowing_INodeVisitor_dtor(void** a);  // 1411cc680
 extern "C" char DAT_143350950[];
 extern "C" char DAT_143350a40[];

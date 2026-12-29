@@ -38,7 +38,7 @@ struct Struct_140c2fbb0_a3 {
 };
 static_assert(sizeof(Struct_140c2fbb0_a3) == 0x10, "Struct_140c2fbb0_a3 layout");
 }
-extern "C" long long hkPredGskAgent3_create(long long** a1, void* a2, char* a3);  // 140c2f390
+extern "C" long long hkPredGskAgent3_create(long long** a1, void* out, char* a3);  // 140c2f390
 
 struct Opaque_140c2fbb0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140c2fbb0(Struct_140c2fbb0_a1* object /* src: GUESS (low) */, Opaque_140c2fbb0_a2* a2, Struct_140c2fbb0_a3* a3) {

@@ -24,7 +24,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" int hkSerializeMultiMap_getFirstIndex_74d10(void* graph, int node);  // 140c74d10
 
 struct Opaque_140c75250_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140c75250(int node, int** order, char** graph, int k, ArrData* stack, Opaque_140c75250_a6* a6) {
+extern "C" int sub_140c75250(int node, int** order, char** graph, int k, ArrData* stack, Opaque_140c75250_a6* patches /* src: GUESS (low) */) {
     long long idx = node;
     if ((*order)[idx] != -1)
         return k;
@@ -44,7 +44,7 @@ extern "C" int sub_140c75250(int node, int** order, char** graph, int k, ArrData
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, stack, 4);
             stack->data[stack->size] = child;
         } else if (st == -1) {
-            k = sub_140c75250(child, order, graph, k, stack, a6);
+            k = sub_140c75250(child, order, graph, k, stack, patches);
         }
         e = ((Struct_140c75250_graph*)((char*)(*graph) + off))->unk04;
     }

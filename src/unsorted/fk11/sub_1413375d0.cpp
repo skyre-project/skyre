@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_b92d0(void);
-extern "C" bool std_vector_Buy_3ba50(void* a1, unsigned long long a2);  // 14133ba50
+extern "C" bool std_vector_Buy_3ba50(void* self, unsigned long long capacity);  // 14133ba50
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
 
 extern "C" void* DAT_143356368;

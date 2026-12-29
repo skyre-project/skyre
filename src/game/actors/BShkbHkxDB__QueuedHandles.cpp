@@ -30,9 +30,9 @@ extern "C" char* DAT_1432045f0;
 extern "C" void (*DAT_142079500)();
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSResource_EntryCache_FindOrCreateEntry(void* self, void* id, void* out, bool create);  // 140bc80a0
-extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void* mgr, const char* name, void* req, void* last, int prio, const void* data);  // 140bc8d50
-extern "C" void BSQueuedResourceCollection_Add(BSQueuedResourceCollection* a1, void* a2, bool a3, void* a4);  // 140bc7470
+extern "C" void BSQueuedResourceCollection_Add(BSQueuedResourceCollection* self, void* refHandle, bool bumpCounter, void* strSrc);  // 140bc7470
 extern "C" void BSResource_DecRefAndRelease(void* a1);  // 140bc8780
 namespace {
 struct TagScope {

@@ -14,11 +14,11 @@ struct RefreshVisitor {
     void* a1;
 };
 }
-extern "C" void sub_140941130(Opaque_140941130_a1* a1, Opaque_140941130_a2** object /* src: GUESS (low) */) {
+extern "C" void sub_140941130(Opaque_140941130_a1* actor /* src: GUESS (low) */, Opaque_140941130_a2** object /* src: GUESS (low) */) {
     if (object) {
         RefreshVisitor v;
         v.vt = RefreshEnchantedWeaponsVisitor_vftable;
-        v.a1 = a1;
+        v.a1 = actor;
         try {
             InventoryChanges_VisitWornItems((char**)object, &v);
         } catch (...) { throw; }

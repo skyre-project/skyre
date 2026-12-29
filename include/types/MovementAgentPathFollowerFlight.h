@@ -80,7 +80,7 @@ struct MovementAgentPathFollowerFlight : public MovementAgent {
     SKD_METHOD long long RegisterWithController(MovementControllerAI* ctrl /* src: GUESS (medium) */); // sub_141227f10
     SKD_METHOD void Shutdown();                         // sub_141227f60
     SKD_METHOD int RefreshMovementState();              // sub_141227fb0
-    __declspec(noinline) void UpdateSmallDelta(__int64 arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */);   // sub_1412280f0
+    __declspec(noinline) void UpdateSmallDelta(__int64 scale /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */);   // sub_1412280f0
     SKD_METHOD long long ClearPath();                   // sub_1412283f0
     SKD_METHOD unsigned int QLastGoalReached();         // sub_1412284c0
     SKD_METHOD unsigned int IsPathing();                // sub_141228530

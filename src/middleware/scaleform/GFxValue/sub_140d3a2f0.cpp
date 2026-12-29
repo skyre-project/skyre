@@ -61,19 +61,19 @@ extern "C" void GHashSet_Add_2fc20(void* out, void* a2, void* p, unsigned long l
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d3a2f0(void** object /* src: GUESS (low) */, void* a2, unsigned long long a3) {
-    if (!a3) {
+extern "C" void* sub_140d3a2f0(void** object /* src: GUESS (low) */, void* heapOwner /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
+    if (!capacity) {
         return (void*)GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_Clear((long long*)object);
     }
     unsigned long long remaining;
-    if (a3 >= 8) {
-        float v7 = a3 - 1;
+    if (capacity >= 8) {
+        float v7 = capacity - 1;
         remaining = 1ULL << (int)((crt_logf(v7) / 0.69314718f) + 1.0f);
     } else {
         remaining = 8;
     }
     int v14 = 0x143;
-    Struct_140d31410* result = (Struct_140d31410*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, 0x38 * remaining + 0x10, &v14);
+    Struct_140d31410* result = (Struct_140d31410*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapOwner, 0x38 * remaining + 0x10, &v14);
     result->unk00 = 0;
     result->unk08 = remaining - 1;
     if (remaining) {
@@ -95,7 +95,7 @@ extern "C" void* sub_140d3a2f0(void** object /* src: GUESS (low) */, void* a2, u
                 unsigned long long r9 = eventId;
                 if (eventId & 0x20000)
                     r9 = (unsigned long long)eventId ^ (unsigned long long)(long long)p->unk28;
-                GHashSet_Add_2fc20(&result, a2, ((Struct_140d3a2f0_p_2*)p)->unk20, r9);
+                GHashSet_Add_2fc20(&result, heapOwner, ((Struct_140d3a2f0_p_2*)p)->unk20, r9);
                 GArray_GASValue_dtor((ArrHdr*)((Struct_140d3a2f0_p_2*)p)->unk30);
                 ((Struct_140d3a2f0_tab*)((char*)tab + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
             }

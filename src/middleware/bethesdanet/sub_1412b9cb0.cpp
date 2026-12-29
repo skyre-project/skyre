@@ -89,8 +89,8 @@ struct PassedFuncGuard {
 
 }  // namespace
 
-extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* a1, void** a2) {
-    PassedFuncGuard fnGuard{a2};
+extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* a1, void** src /* src: GUESS (medium) */) {
+    PassedFuncGuard fnGuard{src};
     int64_t result = -1;
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
@@ -131,7 +131,7 @@ extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* a1, void** a2) {
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 }
                 void** mem = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
-                void** obj = mem ? BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, a2) : nullptr;
+                void** obj = mem ? BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, src) : nullptr;
                 BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)obj);
                 BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::Telemetry::SendBundleViewEvent", 0, 0);
             }
@@ -167,7 +167,7 @@ extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* a1, void** a2) {
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 }
                 void** mem = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
-                void** obj = mem ? BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, a2) : nullptr;
+                void** obj = mem ? BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, src) : nullptr;
                 BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)obj);
                 BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::Telemetry::SendContentViewEvent", 0, 0);
             }

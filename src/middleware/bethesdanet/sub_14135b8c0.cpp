@@ -45,10 +45,10 @@ struct Struct_14135b8c0_target {
 static_assert(sizeof(Struct_14135b8c0_target) == 0x4D0, "Struct_14135b8c0_target layout");
 }
 
-extern "C" long long std_vector_dtor_6e7a0(char* a1);  // 14126e7a0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" long long std_vector_dtor_6e7a0(char* self);  // 14126e7a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
@@ -56,11 +56,11 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" char* std_vector_ctor_4f4c0(char* a);  // 14134f4c0
 extern "C" void* sub_14135b0f0(void* a1);
-extern "C" void sub_14135bc70(void* a1, void* a2);
+extern "C" void sub_14135bc70(void* client, void* reply);
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" long long sub_1413ffe80(long long a1, long long a2, unsigned long long* a3, long long a4);
+extern "C" long long sub_1413ffe80(long long json, long long notes, unsigned long long* out, long long request);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 
 extern "C" unsigned int DAT_1420d5040;
@@ -87,22 +87,22 @@ struct ErrorMsgBuffer {
 
 }  // namespace
 
-extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* a1, void** a2, Struct_14134a900* a3) {
+extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* client /* src: GUESS (medium) */, void** a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* jsonNode = a2;
-    sub_14135bc70(a1, a3);
+    sub_14135bc70(client, reply);
 
     long long status = bnet_Mods_MapError(
-        a3->unk0C,
-        a3->unk10,
-        a3->unk1E30);
+        reply->unk0C,
+        reply->unk10,
+        reply->unk1E30);
 
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void (**)(void*, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);
+    if (bnet_HttpResponse_HasError((char*)reply)) {
+        (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, a2, status);
     } else {
-        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        char* root = bnet_HttpResponse_GetJson((char*)reply);
         typedef int (*FindJsonNodeFn)(char*, const char*, void**);
         if (((FindJsonNodeFn)FindJsonMemberDefault)(root, "platform.response", &jsonNode)) {
-            (*(void (**)(void*, const char*))(*(char**)a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(void*, const char*))(*(char**)client + 0x30))(client, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in GetReleaseNotesRequest: \"platform.response\" not found");
@@ -111,7 +111,7 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* a1, void** a2, Struct_14134
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in GetReleaseNotesRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void*, void**, long long))(*(char**)a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(void*, void**, long long))(*(char**)client + 0x20))(client, a2, 0x1000000010001LL);
         } else {
             ErrorMsgBuffer errBuf;
             errBuf.length = 0;
@@ -133,10 +133,10 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* a1, void** a2, Struct_14134
             ((ParseReleaseNotesFn)sub_1413ffe80)(jsonNode, arr, &parseErr, &errBuf);
 
             if (parseErr) {
-                (*(void (**)(void*, char*))(*(char**)a1 + 0x30))(a1, errBuf.text);
-                (*(void (**)(void*, void**, unsigned long long))(*(char**)a1 + 0x20))(a1, a2, parseErr);
+                (*(void (**)(void*, char*))(*(char**)client + 0x30))(client, errBuf.text);
+                (*(void (**)(void*, void**, unsigned long long))(*(char**)client + 0x20))(client, a2, parseErr);
             } else {
-                Struct_14135b8c0_target* target = (Struct_14135b8c0_target*)a1->unk23028;
+                Struct_14135b8c0_target* target = (Struct_14135b8c0_target*)client->unk23028;
                 void* (*oldDeleter)(void*) = *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->unk88;
                 *(void* (**)(void*))((Struct_14135b8c0_target_2*)target)->unk88 = guard.deleter;
                 guard.deleter = oldDeleter;
@@ -151,9 +151,9 @@ extern "C" void** sub_14135b8c0(Struct_14135b8c0_a1* a1, void** a2, Struct_14134
                 guard.ptr = nullptr;
 
                 target->unk4C8 = 1;
-                ((Struct_14135b8c0_unk23028*)a1->unk23028)->unk90 = 0;
-                void* res = a1->unk23028;
-                a1->unk23028 = nullptr;
+                ((Struct_14135b8c0_unk23028*)client->unk23028)->unk90 = 0;
+                void* res = client->unk23028;
+                client->unk23028 = nullptr;
                 a2[0] = res;
                 a2[1] = (void*)bnet_DeleteObject_09e30;
             }

@@ -86,7 +86,7 @@ extern "C" void sub_140b657f0(char* a, char* b);
 extern "C" void sub_140b65840(char* a, char* b);
 extern "C" void sub_140b65810(char* a, char* b);
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2);  // 1410910a0
+extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {
 struct TagScope {

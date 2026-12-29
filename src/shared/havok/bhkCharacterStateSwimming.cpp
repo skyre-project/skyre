@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_1410c88b0_v3) == 0xC, "Struct_1410c88b0_v3 layout");
 }
 // Opaque_1410c88b0_p11: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410c88b0_p11;
-extern "C" char* bhkWorld_GetGravity(bhkWorld* a1);  // 141049b50
+extern "C" char* bhkWorld_GetGravity(bhkWorld* self);  // 141049b50
 extern "C" void bhkCharacterController_SwitchState(void* a);  // 141065f00
-extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* a1);  // 141066020
-extern "C" void hkpCharacterMovementUtil_calculateMovement(void* a1, void* a2);  // 1411033f0
+extern "C" void bhkCharacterController_ApplyVelocityMod(bhkCharacterController* self);  // 141066020
+extern "C" void hkpCharacterMovementUtil_calculateMovement(void* ctx, void* outPoint);  // 1411033f0
 extern "C" __m128 DAT_143337700;
 extern "C" float DAT_141a928d0;
 namespace {

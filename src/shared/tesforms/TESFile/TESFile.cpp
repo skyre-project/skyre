@@ -115,7 +115,7 @@ extern "C" unsigned TESFile_LoadTESInfo(char* self /* src: GUESS (medium) */, ch
 extern "C" bool TESFile_IsHigherVersionThanSupported(TESFile* self /* src: GUESS (medium) */);  // 1401cb8e0
 extern "C" bool TESFile_SetDependenciesChecked(TESFile*);  // 1401cc550
 extern "C" char* DAT_14219ded8;
-extern "C" void TESDataHandler_AddCompiledFile(char* param_1, TESFile* param_2) throw(...);  // 1401bdb30
+extern "C" void TESDataHandler_AddCompiledFile(char* self, TESFile* param_2) throw(...);  // 1401bdb30
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -128,7 +128,7 @@ struct TagScope_1401cc730 {
 };
 }
 typedef long long longlong;
-extern "C" void ListInsertAt(char* param_1, char* param_2, int param_3, char* param_4, char* param_5) throw(...);  // 1401d0c40
+extern "C" void ListInsertAt(char* head, char* item, int index, char* allocFn, char* param_5) throw(...);  // 1401d0c40
 namespace {
 struct TagScope_1401cc840 {
     int* p;
@@ -225,10 +225,10 @@ extern "C" unsigned TESFile_TESRewind(void* self, bool readFirst);  // 1401cd2b0
 extern "C" bool IsPreloadedMaster(const char* name);  // 1401d0ea0
 extern "C" int BSString_Format_c9390(void* fs, const char* fmt, ...);  // 1401c9390
 extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);  // 140ec1280
-extern "C" unsigned* BSSystemFile_ctor_bfd70(void* self, const void* path, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned* BSSystemFile_ctor_bfd70(void* self, const void* path, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" int BSSystemFile_DoGetInfo(void* self, void* out);  // 140ec08f0
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
-extern "C" int BSResource_GetInfoAndLocation(const void* path, void* out, void* ppLocation, void* a4);  // 140ecef30
+extern "C" int BSResource_GetInfoAndLocation(const void* path, void* out, void* ppLocation, void* passthrough);  // 140ecef30
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long n);  // 14010b9f0
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long n);  // 14010ba30
 extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
@@ -416,7 +416,7 @@ struct Struct_1401cbfe0_owner {
 };
 static_assert(sizeof(Struct_1401cbfe0_owner) == 0x448, "Struct_1401cbfe0_owner layout");
 }
-extern "C" void TESFile_AddMaster(void* a1, const char* a2);  // 1401cbd60
+extern "C" void TESFile_AddMaster(void* self, const char* path);  // 1401cbd60
 // 1401cbd60
 namespace {
 struct TagScope_1401cbfe0 {

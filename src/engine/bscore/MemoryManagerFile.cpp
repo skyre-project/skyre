@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct BSResourceStreamCursor;
 extern "C" char DAT_141914a50[];
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 struct Struct_140ec01e0;
 extern "C" void IMemoryManagerFile_dtor(void* obj /* src: GUESS (low) */);  // 140cde9c0
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0

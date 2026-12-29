@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_140c80d80_o) == 0x3048, "Struct_140c80d80_o layout")
 extern "C" __declspec(align(16)) char DAT_1418ea790[];
 extern "C" void hkpBvTreeAgent_processCollision(void*, void*, void*, void*, void*);  // 140c7c7f0: hkpBvTreeAgent::processCollision
 
-extern "C" void sub_140c80d80(__m128* a1, hkpCdBody* a2, __m128** a3, hkpProcessCollisionInput* a4, __m128* a5) {
-    Struct_140c80d80_o* o = (Struct_140c80d80_o*)a5;
+extern "C" void sub_140c80d80(__m128* a1, hkpCdBody* bodyB /* src: GUESS (medium) */, __m128** bodyA /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
+    Struct_140c80d80_o* o = (Struct_140c80d80_o*)output;
     __m128* v5 = (__m128*)*(unsigned long long*)o;
     float v6 = o->unk3030;
-    hkpBvTreeAgent_processCollision(a1, a3, a2, a4, a5);
+    hkpBvTreeAgent_processCollision(a1, bodyA, bodyB, input, output);
     if ((unsigned long long)v5 < *(unsigned long long*)o) {
         __m128* v8 = v5 + 1;
         do {

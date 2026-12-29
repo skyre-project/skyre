@@ -30,8 +30,8 @@ extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
 extern "C" long long HUDMenu_ShowAutoLoadDoorText(bool ecx, const char* rdx);  // 1409350b0
-extern "C" long long BGSWaterAudio_SetUnderWater(long long a1, char a2);  // 140524080
-extern "C" void StartLoadingScreenFadeIn(float a1, void* a2, float a3);  // 14098ddd0
+extern "C" long long BGSWaterAudio_SetUnderWater(long long self, char begin);  // 140524080
+extern "C" void StartLoadingScreenFadeIn(float a1, void* refcounted, float a3);  // 14098ddd0
 
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_14219e5c0;

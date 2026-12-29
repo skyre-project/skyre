@@ -139,7 +139,7 @@ struct ThreadBitScope {
 struct Opaque_1406e5d20_unusedArg;
 // Opaque_1406e5d20_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406e5d20_a2;
-extern "C" void sub_14065a210(char* a1, void* a2);
+extern "C" void sub_14065a210(char* self, void* a2);
 struct MemoryManager;
 struct Opaque_1406e63a0_block;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
@@ -194,8 +194,8 @@ struct ProcessLists_1406e5420;
 extern "C" void sub_140851f50(void* a, void* b);
 extern "C" void ProcessLists_RunActorMagicUpdates(ProcessLists_1406e5420* self);  // 140783a30
 extern "C" void* DAT_143243338;
-extern "C" void sub_140783c60(void* a1, void* a2);
-extern "C" void Actor_ProcessPendingImpulses(void* a1);  // 1407dbe30
+extern "C" void sub_140783c60(void* self, void* a2);
+extern "C" void Actor_ProcessPendingImpulses(void* self);  // 1407dbe30
 // 140ec1d30
 namespace {
 struct ScopeObj_1406e55a0 {

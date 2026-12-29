@@ -5,8 +5,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" void ReleaseRefCountedPtr_473f0(void* a1);  // 1401473f0
-extern "C" unsigned long long* sub_141536790(unsigned int a1);
+extern "C" void ReleaseRefCountedPtr_473f0(void* pointer);  // 1401473f0
+extern "C" unsigned long long* sub_141536790(unsigned int count);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(__int64 aw1);  // 1415a7f50
 

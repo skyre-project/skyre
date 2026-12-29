@@ -27,7 +27,7 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 extern "C" void* hkMemoryRouter_easyAlloc(void* alloc, int n);  // 140aa3a10
-extern "C" int ReadPackedInt(void* a1);  // 140c68470
+extern "C" int ReadPackedInt(void* self);  // 140c68470
 extern "C" void hkIArchive_readRaw(char* a);  // 140cc06e0
 
 extern "C" char* sub_140c6a500(Struct_140c6a500_a1* reader /* src: GUESS (medium) */) {

@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void BSScatterTable_Grow_e9c30(void* a1);  // 1411e9c30
+extern "C" void BSScatterTable_Grow_e9c30(void* table);  // 1411e9c30
 
 namespace {
 struct Entry {

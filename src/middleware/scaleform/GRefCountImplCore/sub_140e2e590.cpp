@@ -3,7 +3,7 @@
 #include "types/GString__DataDesc.h"
 #include "types/GString.h"
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" unsigned char GFxWStringBuffer_Resize(unsigned short** a1, unsigned long long v);  // 140e2e6d0
+extern "C" unsigned char GFxWStringBuffer_Resize(unsigned short** self, unsigned long long v);  // 140e2e6d0
 extern "C" void GUTF8Util_DecodeString(void* rcx, void* rdx, unsigned long long r8);  // 140d04c20
 
 extern "C" unsigned short** sub_140e2e590(unsigned short** object /* src: GUESS (low) */, GString* string) {

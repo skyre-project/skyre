@@ -23,6 +23,7 @@ extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  
 extern "C" unsigned long long BSPlatform_Mods_UpdateContentPreference_c46f0(char* self, void* a, void* f);  // 1412c46f0
 extern "C" char DAT_141adff80[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1412c4630(Struct_1412c4630_a1* self /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
     unsigned result;
     int status = 2;
@@ -34,8 +35,8 @@ extern "C" unsigned sub_1412c4630(Struct_1412c4630_a1* self /* src: GUESS (mediu
             v9[1] = (unsigned long long)(&status);
             v9[7] = (unsigned long long)v9;
             Rec* copy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
-            unsigned long long v5 = BSPlatform_Mods_UpdateContentPreference_c46f0((char*)self, copy, v9);
-            BSPlatform_BSAsyncRequestMap_Wait(v5);
+            unsigned long long key = BSPlatform_Mods_UpdateContentPreference_c46f0((char*)self, copy, v9);
+            BSPlatform_BSAsyncRequestMap_Wait(key);
             result = status;
         } else {
             result = 5;

@@ -17,7 +17,7 @@ extern "C" void GetCreationClubContentIds(void* a);  // 1406043d0
 extern "C" unsigned int StartContentDownload(void* reg, void* a, void* b);  // 140648f30
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData* p);  // 140963370
 extern "C" long long CreationsMenu_OnDownloadsFinished(unsigned int a, unsigned int b);  // 140607700
-extern "C" long long DownloadAll_OnDownloadListReady(int a1, long long a2);  // 140606890
+extern "C" long long DownloadAll_OnDownloadListReady(int forceFlag, long long a2);  // 140606890
 
 extern "C" char DAT_1419051f0[];
 extern "C" char DAT_1419051b8[];

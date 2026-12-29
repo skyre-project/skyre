@@ -37,15 +37,15 @@ struct MassProperties {
 };
 }
 
-extern "C" void ComputeAABBCenterAndExtent(void* a1, unsigned int a2, __m128* a3, __m128* a4);  // 140c3a770
-extern "C" long long hkpInertiaTensorComputer_computeBoxVolumeMassProperties(float* a1, float a2, void* a3);  // 140c364c0
+extern "C" void ComputeAABBCenterAndExtent(void* pts, unsigned int count, __m128* outCenter, __m128* outExtent);  // 140c3a770
+extern "C" long long hkpInertiaTensorComputer_computeBoxVolumeMassProperties(float* halfExtents, float mass, void* result);  // 140c364c0
 extern "C" void hkpVolumeIntegrals_ComputeVolumeIntegrals(VolumeIntegrals* self, const MeshGeometry* geom, const __m128* offset);  // 140c3a380
-extern "C" float* computeInertiaFromIntegrals(float* a1, float a2, float a3, float* a4, float* a5);  // 140c39890
+extern "C" float* computeInertiaFromIntegrals(float* integrals, float mass, float density, float* center, float* inertia);  // 140c39890
 
 extern "C" __m128 DAT_141864da0;
 extern "C" float DAT_141b5bde4;
 
-extern "C" int sub_140c38e60(const MeshGeometry* a1, float a2, MassProperties* a3) {
+extern "C" int sub_140c38e60(const MeshGeometry* geom /* src: GUESS (medium) */, float a2, MassProperties* a3) {
     __m128 zero = _mm_setzero_ps();
     if (a2 <= 0.0f) {
         return 1;
@@ -53,7 +53,7 @@ extern "C" int sub_140c38e60(const MeshGeometry* a1, float a2, MassProperties* a
 
     __m128 center;
     __m128 halfExtents;
-    ComputeAABBCenterAndExtent(a1->verts, a1->numVerts, &center, &halfExtents);
+    ComputeAABBCenterAndExtent(geom->verts, geom->numVerts, &center, &halfExtents);
 
     BoxMassProps boxProps;
     *(long long*)&boxProps.volume = 0;
@@ -67,7 +67,7 @@ extern "C" int sub_140c38e60(const MeshGeometry* a1, float a2, MassProperties* a
     halfExtents = _mm_xor_ps(kMask_AllS, center);
 
     VolumeIntegrals integrals;
-    hkpVolumeIntegrals_ComputeVolumeIntegrals(&integrals, a1, &halfExtents);
+    hkpVolumeIntegrals_ComputeVolumeIntegrals(&integrals, geom, &halfExtents);
 
     float vol = integrals.volume;
     if (vol <= 0.0f) {

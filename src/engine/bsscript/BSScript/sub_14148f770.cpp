@@ -38,18 +38,18 @@ struct Struct_14148f770_obj {
 static_assert(sizeof(Struct_14148f770_obj) == 0x8, "Struct_14148f770_obj layout");
 }
 
-extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* a1);  // 140385410
+extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* self);  // 140385410
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
 extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
-extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* a1, const void* a2, void* a3, int a4);  // 14148f100
-extern "C" void BSTBTree_dtor(void* a1);  // 14148ff60
+extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* set, const void* target, void* a3, int depth);  // 14148f100
+extern "C" void BSTBTree_dtor(void* self);  // 14148ff60
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
-extern "C" void BSScript_Variable_FromObject_90830(void* self, void* param_2);  // 141490830
-extern "C" long long* BSScript_Variable_AsArrayReference(void* a1);  // 1414909a0
-extern "C" void* BSScript_Variable_FromArray(void* a1, void* a2);  // 141490a30
-extern "C" void BSScript_Array_dtor(void* a1);  // 14149bce0
-extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableCount(void* a1);  // 141492b90
-extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* a1, const void* a2, void* a3, int a4);  // 14149c4c0
+extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);  // 141490830
+extern "C" long long* BSScript_Variable_AsArrayReference(void* self);  // 1414909a0
+extern "C" void* BSScript_Variable_FromArray(void* self, void* src);  // 141490a30
+extern "C" void BSScript_Array_dtor(void* self);  // 14149bce0
+extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableCount(void* self);  // 141492b90
+extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* array, const void* target, void* visited, int depth);  // 14149c4c0
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

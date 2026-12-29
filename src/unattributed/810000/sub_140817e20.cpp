@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140817e20_self) == 0x20, "Struct_140817e20_self layo
 extern "C" char DAT_14324430c[];
 extern "C" char DAT_141946940[];
 extern "C" char DAT_141946938[];
-extern "C" float BGSWorldLocation_GetDistanceSquared(const void* a2, const void* a1);  // 1402a0ef0
+extern "C" float BGSWorldLocation_GetDistanceSquared(const void* self, const void* pos2);  // 1402a0ef0
 
 extern "C" float sub_140817e20(Struct_140817e20_self* self /* src: GUESS (medium) */, Opaque_140817e20_other* other /* src: GUESS (low) */) {
     float baseK = *(float*)AITimer_fTimer;  // src: GUESS (medium) global constant K

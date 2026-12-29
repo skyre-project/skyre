@@ -23,7 +23,7 @@ struct Struct_StartFalling_context {
 
 // Opaque_1406a1470_objA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406a1470_objA;
-extern "C" char* bhkWorld_GetGravity(bhkSerializable* a1);  // 141049b50
+extern "C" char* bhkWorld_GetGravity(bhkSerializable* self);  // 141049b50
 extern "C" unsigned int hkpCharacterContext_getState(char* a);  // 140b97880
 extern "C" void bhkCharacterController_SwitchState(char* a);  // 141065f00
 extern "C" void bhkCharacterController_ApplyVelocityMod(char* a);  // 141066020

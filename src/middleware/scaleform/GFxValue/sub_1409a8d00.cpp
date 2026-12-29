@@ -41,16 +41,16 @@ extern "C" void* DAT_143204b30;
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void BSTEventSource_UnregisterSink_45140(void* g, void* rec);  // 140645140
 
-extern "C" void sub_1409a8d00(Struct_1409a8d00_a1* a1) {
-    if (a1->unk08) {
+extern "C" void sub_1409a8d00(Struct_1409a8d00_a1* entry /* src: GUESS (medium) */) {
+    if (entry->unk08) {
         *((char*)((Struct_1409a8d00_DAT_1431dfd78*)g_pMenuControls)->unk82) = 0;
         *((char*)((Struct_1409a8d00_DAT_1431a5698*)PlayerControls_pInstance)->unk50) = 0;
-        if ((a1->unk20 >> 6) & 1) {
-            GFxValue_ObjectInterface_ObjectRelease(a1->unk18, (char*)&a1->unk18, (int*)a1->unk28);
-            a1->unk18 = 0;
+        if ((entry->unk20 >> 6) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(entry->unk18, (char*)&entry->unk18, (int*)entry->unk28);
+            entry->unk18 = 0;
         }
-        a1->unk20 = 0;
-        a1->unk08 = 0;
-        BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, a1);
+        entry->unk20 = 0;
+        entry->unk08 = 0;
+        BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, entry);
     }
 }

@@ -40,8 +40,8 @@ extern "C" char* GASFnCall_Arg(void** self, unsigned int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 
 extern "C" void* off_141A3FA08;
 extern "C" void* off_141A23598;

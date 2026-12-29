@@ -23,7 +23,8 @@ extern "C" char DAT_1419bff08[];
 extern "C" void* DAT_14325a898;
 extern "C" char DAT_1420bce00[];
 
-extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int hostshort /* src: GUESS (medium) */) {
     struct {
         unsigned short fam;
         unsigned short port;
@@ -41,14 +42,14 @@ extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int a2) {
         char inl[0x80];
     } sb;
     char v16[256];
-    char v17[520];
+    char buf[520];
     int optval;
 
     if (a1->createSocket())
         return 1;
     name.z = 0;
     name.fam = 2;
-    name.port = htons_ac736(a2);
+    name.port = htons_ac736(hostshort);
     optval = 1;
     setsockopt_ac766(a1->socket, 0xFFFF, 4, (const char*)&optval, 4);
     if (bind_ac71e(a1->socket, &name, 0x10) == -1 ||
@@ -62,13 +63,13 @@ extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int a2) {
         sb.inl[0] = 0;
         gethostname_ac778(v16, 0x100);
         hkStringBuf_assign((char*)&sb, v16);
-        hkErrStream_ctor(v11, v17, 0x200);
+        hkErrStream_ctor(v11, buf, 0x200);
         void* v7 = hkOstream_write_char_const((char*)v11, str_ListeningOnHost);
         Struct_140aaf000* v8 = hkOstream_isOk((char*)v7, &sb);
         void* v9 = hkOstream_write_char_const((char*)v8, str_port);
-        hkOstream_write_int((char*)v9, a2);
+        hkOstream_write_int((char*)v9, hostshort);
         void* obj = hkSingleton_hkError_s_instance;
-        ((hkError*)obj)->message(0, -1, v17, str_SystemIoSocketBsdHkBsdSocketCpp, 0x198);
+        ((hkError*)obj)->message(0, -1, buf, str_SystemIoSocketBsdHkBsdSocketCpp, 0x198);
         hkOstream_dtor_aeed0(v11);
         sb.size = 0;
         if (sb.capFlags >= 0)

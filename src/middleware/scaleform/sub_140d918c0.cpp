@@ -35,8 +35,8 @@ extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" bool GFxStream_IsVerboseParse(char* a);  // 140d782a0
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* a1, int a2);  // 140d79a00
-extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
+extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* self, int numBits);  // 140d79a00
+extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
 
 extern "C" char DAT_141a30640[];
 extern "C" char DAT_141a30660[];

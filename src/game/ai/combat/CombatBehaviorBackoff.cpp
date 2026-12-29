@@ -57,13 +57,13 @@ extern "C" float DAT_14324430c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatController_CheckStraightPath(CombatController* self, float* pos, float f2, float r);  // 1405631b0
 extern "C" float NiPoint3_Normalize_c2d40(float* v);  // 1406c2d40
-extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* a1, float* a2);  // 14086a870
+extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* self, float* target);  // 14086a870
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" float CombatPath_CalculateSpeed_d9bb0(char* a1, int a2, int a3);  // 1408d9bb0
-extern "C" void* CombatPathUtilities_CreateStraightPath(void* a1, int* a2, float a3, int a4);  // 1408ed500
+extern "C" void* CombatPathUtilities_CreateStraightPath(void* self, int* pos, float a3, int mode);  // 1408ed500
 extern "C" void CombatAIFormulas_CalcAdvanceRanges(void* a1, void* a2, float* a3, float* a4);  // 1408f1c90
 // 1408f1c90
 namespace {
@@ -165,7 +165,7 @@ struct Struct_140885810_self {
 static_assert(sizeof(Struct_140885810_self) == 0x10, "Struct_140885810_self layout");
 }
 extern "C" __declspec(thread) void* tls_6a0;
-extern "C" bool CombatUtilities_IsActorMovingToward(float* a1, float* a2);  // 14086a950
+extern "C" bool CombatUtilities_IsActorMovingToward(float* self, float* a2);  // 14086a950
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0

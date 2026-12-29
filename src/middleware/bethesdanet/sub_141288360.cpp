@@ -40,7 +40,7 @@ extern "C" char DAT_141b58020[];
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
-extern "C" uint64_t sub_141288360(void* a1, Struct_141288360_dst* dst, Struct_141288360_src* src) {
+extern "C" uint64_t sub_141288360(void* allocator /* src: GUESS (low) */, Struct_141288360_dst* dst, Struct_141288360_src* src) {
     dst->unk00 = src->unk00;
     const char* v = str_Empty_19;
     dst->unk08 = 0;

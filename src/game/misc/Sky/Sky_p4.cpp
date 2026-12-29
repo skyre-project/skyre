@@ -13,8 +13,8 @@
 #include "global_names.h"  // global names
 
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" void SkySound_Play(unsigned int* a1, float a2);  // 140410810
-extern "C" void Sky_ActivateWeatherSounds(Sky* a1, unsigned long long a2);  // 1404178d0
+extern "C" void SkySound_Play(unsigned int* self, float targetVolume);  // 140410810
+extern "C" void Sky_ActivateWeatherSounds(Sky* self, unsigned long long a2);  // 1404178d0
 extern "C" void BSSimpleList_SkySound_dtor(void* p);  // 1404195d0
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_IsPlaying(int* p);  // 140cc96e0

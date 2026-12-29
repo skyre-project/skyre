@@ -115,8 +115,8 @@ extern "C" char BSTArrayBase_InitialReserve(void* unused, void* functor, unsigne
 extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* a1, int a2);  // 140af4a30
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
-extern "C" unsigned sub_140be1f70(char* a1, hkbGenerator* a2, void* a3);
-extern "C" char hkbStateMachine_CollectActiveTransitionTargets(char* a1, char* a2, unsigned a3, unsigned a4, void* arr);  // 140be4d00
+extern "C" unsigned sub_140be1f70(char* table, hkbGenerator* first, void* second);
+extern "C" char hkbStateMachine_CollectActiveTransitionTargets(char* context, char* stateMachine, unsigned a3, unsigned eventID, void* arr);  // 140be4d00
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 namespace {

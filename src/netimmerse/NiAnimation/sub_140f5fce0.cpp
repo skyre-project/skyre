@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140f5fce0_outRecord) == 0x20, "Struct_140f5fce0_outR
 }
 // sub_140f5fce0: builds scale/offset record from float triple at a1 (sentinel -FLT_MAX aware), writes into a2.
 extern "C" NiQuaternion* NiQuaternion_UnitInverse(void* param_1, void* param_2);  // 140ef8d30
-extern "C" void NiQuaternion_ToRotation(void* param_1, void* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(void* self, void* rotation);  // 1402fbdf0
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420cedb8[];
 extern "C" float DAT_1417f4248;

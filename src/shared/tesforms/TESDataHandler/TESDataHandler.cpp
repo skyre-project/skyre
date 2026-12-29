@@ -88,14 +88,14 @@ static_assert(sizeof(Struct_1401c0c10_node) == 0x10, "Struct_1401c0c10_node layo
 extern "C" void TESWorldSpace_EnumReferencesCloseToPoint(char* ws, void* pos, float r1, void* pos2, float r2, void* cb, void* ud);  // 140312810
 using namespace h11;
 extern "C" void BSFile_ctor_be730(void* file, const char* name, int a, int bufsz, int b);  // 140ebe730
-extern "C" char BSFile_Open(Q a0, Q a1, Q a2);  // 140ebece0
-extern "C" int BSFile_GetLine(Q a0, Q a1, Q a2, Q a3);  // 140ebf590
-extern "C" long long TESForm_GetFormByEditorID(Q a0);  // 1401e5a30
-extern "C" unsigned long long BSFile_Close_bebb0(Q a0);  // 140ebebb0
+extern "C" char BSFile_Open(Q self, Q a1, Q textMode);  // 140ebece0
+extern "C" int BSFile_GetLine(Q self, Q buf, Q size, Q delim);  // 140ebf590
+extern "C" long long TESForm_GetFormByEditorID(Q self);  // 1401e5a30
+extern "C" unsigned long long BSFile_Close_bebb0(Q self);  // 140ebebb0
 extern "C" void BSFile_Close_beb50(void* file);  // 140ebeb50
 extern "C" char TESFile_GetOptimizedFile(Q a0);  // 1401ce4c0
-extern "C" char TESWorldSpace_GetExtCellDataFromFileByEditorID(Q a0, Q a1, Q a2, Q a3);  // 14030d450
-extern "C" char TESFile_IsCompiledFile(Q a0);  // 1401cc700
+extern "C" char TESWorldSpace_GetExtCellDataFromFileByEditorID(Q self, Q edid, Q outX, Q outY);  // 14030d450
+extern "C" char TESFile_IsCompiledFile(Q self);  // 1401cc700
 extern "C" int TESFile_FindExteriorCellByEditorID(Q a0, Q a1 = 0);  // 1401c6c20
 namespace {
 // Line-oriented text file: object with a destructor, kept in a 384-byte buffer.
@@ -121,10 +121,10 @@ struct HeapFunctor {
 };
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void TESDataHandler_SortFileListByParentage(long long param_1);  // 1401be500
-extern "C" void TESDataHandler_MoveFileAfterFileInFileList(long long param_1, long long* param_2, long long* param_3);  // 1401be770
-extern "C" unsigned char TESDataHandler_SortAndLoadPluginsFromPluginsFile(long long param_1, char param_2);  // 1401bfa80
-extern "C" void BSTEventSource_TESDataHandlerPostBuildFileListEvent_Notify(void* param_1, void* param_2);  // 1401c81a0
+extern "C" void TESDataHandler_SortFileListByParentage(long long self);  // 1401be500
+extern "C" void TESDataHandler_MoveFileAfterFileInFileList(long long self, long long* file, long long* target);  // 1401be770
+extern "C" unsigned char TESDataHandler_SortAndLoadPluginsFromPluginsFile(long long self, char keepActive);  // 1401bfa80
+extern "C" void BSTEventSource_TESDataHandlerPostBuildFileListEvent_Notify(void* self, void* event);  // 1401c81a0
 extern "C" void ClearSinglyLinkedList_c9200(uint64_t* list, void* del, Opaque_1401c9200_arg* arg);
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" void TESFile_dtor(char* self) noexcept;  // 1401c9d00
@@ -132,7 +132,7 @@ extern "C" char TESFile_CloseTES(char* self, char force);  // 1401cac40
 extern "C" unsigned TESFile_LoadTESInfo(char* self, char* parent);  // 1401caf90
 extern "C" bool TESFile_GenIndexTable(char* self, long long* loaded, void* a3);  // 1401cbaf0
 extern "C" unsigned int TESFile_SetChecked(char* a, char b);  // 1401ce4e0
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" char DAT_141a42cf8;
@@ -188,7 +188,7 @@ typedef uint64_t u64;
 typedef long long longlong;
 typedef uint64_t undefined8;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" undefined8 TESDataHandler_ConstructObject(longlong param_1, TESFile* param_2, char param_3, longlong* param_4, char param_5);  // 1401c1050
+extern "C" undefined8 TESDataHandler_ConstructObject(longlong self, TESFile* file, char onlyGameForms, longlong* form, char allowsNoCell);  // 1401c1050
 extern "C" void LoadInStartsEnabledQuestsForFile(char* self, void* a2, void* a3, void* a4);  // 1401c7ea0
 extern "C" char TESDataHandler_InsertEditorID(char* self, const char* name, u64 value);  // 1401c94c0
 extern "C" bool TESFile_NextGroup(TESFile* self);  // 1401ccee0
@@ -196,8 +196,8 @@ extern "C" bool TESFile_GetMaster(char* a);  // 1401ce3e0
 extern "C" bool TESFile_QDelocalized(char* a);  // 1401ce650
 extern "C" bool ReturnTrue_cfef0(char* self, unsigned int a2, unsigned int a3);  // 1401cfef0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" void TESObjectCELL_SetTempDataOffset(char* p1, TESFile* p2, unsigned int v);  // 1402c3c00
-extern "C" long long TESWorldSpace_AdjustCellOffsets(char* a1, char* a2, int a3);  // 14030cef0
+extern "C" void TESObjectCELL_SetTempDataOffset(char* self, TESFile* form, unsigned int v);  // 1402c3c00
+extern "C" long long TESWorldSpace_AdjustCellOffsets(char* self, char* key, int delta);  // 14030cef0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520

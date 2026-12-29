@@ -11,7 +11,7 @@ struct Struct_141283f00_a1 {
 static_assert(sizeof(Struct_141283f00_a1) == 0x10, "Struct_141283f00_a1 layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_7f5b0(void** a1, void** a2, void** a3, size_t a4);  // 14127f5b0
+extern "C" void** bnet_std_Functional_ctor_7f5b0(void** self, void** a2, void** out, size_t a4);  // 14127f5b0
 
 namespace {
 struct Cleanup {

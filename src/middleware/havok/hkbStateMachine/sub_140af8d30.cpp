@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_140af8d30_t) == 0x30, "Struct_140af8d30_t layout");
 struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
-extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* a1, int id, long long unused);  // 140af4a30
+extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* self, int id, long long unused);  // 140af4a30
 extern "C" int hkbSymbolIdMap_translateId(void* a, void* b, int c);  // 140af0420
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
@@ -137,8 +137,8 @@ struct StrBuf {
 };
 }
 
-extern "C" int sub_140af8d30(char* a1, hkbContext* a2, long long /*unused: retail never reads r8*/) {
-    hkbStateMachine* const self_ = (hkbStateMachine*)a1;
+extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* a2, long long /*unused: retail never reads r8*/) {
+    hkbStateMachine* const self_ = (hkbStateMachine*)node;
     unsigned int v6;
     int sm = self_->nextStartStateIndexOverride;
     if (sm >= 0) {
@@ -149,7 +149,7 @@ extern "C" int sub_140af8d30(char* a1, hkbContext* a2, long long /*unused: retai
         unsigned char mode = self_->startStateMode;
         if (mode == 3) {
             hkbStateChooser* obj = (hkbStateChooser*)self_->startStateChooser;
-            v6 = ((unsigned int (*)(hkbStateChooser*, void*, char*))(*(const hkbStateChooser_vtbl**)obj)->chooseStateId)(obj, a2, a1);
+            v6 = ((unsigned int (*)(hkbStateChooser*, void*, char*))(*(const hkbStateChooser_vtbl**)obj)->chooseStateId)(obj, a2, node);
             if (v6 == 0xFFFFFFFFu)
                 v6 = self_->startStateID;
         } else if (mode == 2) {

@@ -99,7 +99,7 @@ struct Opaque_1415d24e0_self;
 struct TC;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" void UI_Button3_SetText(UI_Button3* self, const char* text);  // 1415f2210
 
 extern "C" char* DAT_14369acb8;

@@ -21,7 +21,7 @@ extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  //
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* data, unsigned long long len, unsigned long long seed);  // 140cfe240
 extern "C" long long GHashSetBase_dtor_7bd60(void* a1);  // 140d7bd60
-extern "C" void GFx_HashSetBase_CheckExpand(void* a1, long long a2);  // 140d7e980
+extern "C" void GFx_HashSetBase_CheckExpand(void* self, long long a2);  // 140d7e980
 
 extern "C" void* DAT_143275ae0;
 

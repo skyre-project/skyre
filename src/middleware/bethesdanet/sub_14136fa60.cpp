@@ -117,15 +117,15 @@ static_assert(sizeof(Struct_14136fa60_locals) == 0x240, "Struct_14136fa60_locals
 static_assert(offsetof(Struct_14136fa60_locals, parseError) == 0x30, "locals parseError");
 }
 
-extern "C" void JSONParser_ProcessStringToken_51b60(void* a1, void* a2);  // 141351b60
+extern "C" void JSONParser_ProcessStringToken_51b60(void* client, void* reply);  // 141351b60
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" bool bnet_HttpResponse_HasError(Struct_14136fa60_response* self);  // 1413e0e90
 extern "C" char* bnet_HttpResponse_GetJson(Struct_14136fa60_response* self);  // 1413e05f0
 extern "C" int FindJsonMemberDefault(const void* json, const char* name, const void** value);  // 1413e6bd0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0
 extern "C" void sub_141401e20(const void* json, void* answer, long long* error, Struct_14136fa60_parseError* errorInfo);

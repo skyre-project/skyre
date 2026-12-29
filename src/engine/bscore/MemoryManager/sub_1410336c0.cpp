@@ -5,8 +5,8 @@
 #include "global_names.h"  // global names
 
 extern "C" void* DirectX_GetWIC(void);  // 141020aa0
-extern "C" int crt_memcpy_s_33d30(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 141033d30
-extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
+extern "C" int crt_memcpy_s_33d30(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141033d30
+extern "C" void* DirectX_ScratchImage_GetImage(const void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
 extern "C" int DirectX_GetWICDither(unsigned int a1);  // 141027dd0
 extern "C" unsigned int DirectX_GetWICInterp(unsigned int a1);  // 141027e00
 extern "C" int DirectX_ResizeSeparateColorAndAlpha(void* a1, void* a2, unsigned long long a3, unsigned long long a4, unsigned int a5, void* a6);  // 1410322d0

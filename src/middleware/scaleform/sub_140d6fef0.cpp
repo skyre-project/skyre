@@ -32,7 +32,7 @@ extern "C" char vtbl_141a2cf60[];
 extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
-extern "C" void* sub_140d6fef0(Struct_140d6fef0_a1* self, void* a2, unsigned int a3) {
+extern "C" void* sub_140d6fef0(Struct_140d6fef0_a1* self, void* a2, unsigned int idx /* src: GUESS (low) */) {
     self->pParentFmt = a2;
     self->unk00 = vtbl_141a2cf60;
     self->IsConverted = 0;
@@ -49,7 +49,7 @@ extern "C" void* sub_140d6fef0(Struct_140d6fef0_a1* self, void* a2, unsigned int
 
     self->unk00 = vtbl_141a2d0e0;
     self->unk18 = vtbl_141a2d160;
-    self->Value = a3;
+    self->Value = idx;
 
     char* buf = (char*)&self->unk5C;
     self->unk28 = buf;

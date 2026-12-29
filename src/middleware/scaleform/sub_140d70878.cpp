@@ -3,6 +3,6 @@
 
 extern "C" void* GLongFormatter_delete(void* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140d70960
 
-extern "C" void* sub_140d70878(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GLongFormatter_delete(self - 0x18, a2);
+extern "C" void* sub_140d70878(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GLongFormatter_delete(self - 0x18, flags);
 }

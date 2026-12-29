@@ -12,7 +12,7 @@ struct Struct_140eb0360_table {
 };
 static_assert(sizeof(Struct_140eb0360_table) == 0x10, "Struct_140eb0360_table layout");
 }
-extern "C" long long crt_NiExternalAlignedMalloc(long long a1, long long a2);
+extern "C" long long crt_NiExternalAlignedMalloc(long long stSizeInBytes, long long stAlignment);
 
 // sub_140eb0360  name: NiFixedAllocator::Chunk::Init  // src: FO4_PDB (order: between 140eb0170 and 140eb0570; bytes alike, no other candidate close, callees or strings agree; FO4 size 95, here 92)
 // sub_140eb0360: allocate a2*a3 (align 4), store ptr/0/count into a1, fill rows with 1..a3 at stride a2.

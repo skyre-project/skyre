@@ -18,8 +18,8 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" char DAT_141a27f20[];
 extern "C" char DAT_141a27f68[];
 
-extern "C" GASObject* sub_140d10ed0(GASObject* self, void* a2) {
-    self->pRCC = a2;
+extern "C" GASObject* sub_140d10ed0(GASObject* self, void* parent /* src: GUESS (low) */) {
+    self->pRCC = parent;
     _ReadWriteBarrier();
     self->RefCount = 1;
     _ReadWriteBarrier();

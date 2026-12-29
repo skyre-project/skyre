@@ -10,7 +10,7 @@ struct TESForm;
 struct VObj;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableBool(IAnimationGraphManagerHolder* p1, void* p2, unsigned char p3);  // 140553560
+extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableBool(IAnimationGraphManagerHolder* self, void* variableName, unsigned char value);  // 140553560
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100

@@ -66,8 +66,8 @@ extern "C" void GRefCountNTSImpl_Release(void* character);  // 140cf3270
 extern "C" void NiMatrix4_SetIdentity(void* matrix);  // 140d02350
 extern "C" void GFxMatrix2D_SetIdentity(void* obj);  // 140d03aa0
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
-extern "C" void GMatrix3D_EncloseTransform(float* a1, float* a2, float* a3, char a4);  // 140d00cb0
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
+extern "C" void GMatrix3D_EncloseTransform(float* self, float* result, float* rect, char hasPerspective);  // 140d00cb0
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" char DAT_141a2b1e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -86,6 +86,7 @@ inline float clampS16(float v) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d460c0(GFxMovieRoot* a1, GFxDisplayContext* a2) {
     unsigned long long i = 0;
     if (a1->FocusGroupsCnt) {
@@ -106,7 +107,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* a1, GFxDisplayContext* a2) {
                         alignas(16) float v24[4];
                         float rect[4];
                         unsigned long long v30[3];
-                        unsigned long long v31[3];
+                        unsigned long long matrix[3];
                         char v32[0x20];
                         short pts[24];
                         unsigned int color;
@@ -146,8 +147,8 @@ extern "C" void sub_140d460c0(GFxMovieRoot* a1, GFxDisplayContext* a2) {
                         v24[3] = v24[3] + pad;
                         char* nm = GRenderer_Cxform_ctor(v32);
                         ((SetFn)vt->unk80)(r, nm);
-                        GFxMatrix2D_SetIdentity(v31);
-                        ((SetFn)vt->unk70)(r, v31);
+                        GFxMatrix2D_SetIdentity(matrix);
+                        ((SetFn)vt->unk70)(r, matrix);
 
                         short X0 = (short)(int)clampS16(v24[0]);
                         short Y0 = (short)(int)clampS16(v24[1]);

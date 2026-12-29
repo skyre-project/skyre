@@ -7,8 +7,8 @@
 extern "C" float DAT_141829400;
 extern "C" float DAT_141b5c098;
 
-extern "C" __m128* sub_140ba6de0(const __m128* a1, const __m128* a2, const __m128* a3, float a4, __m128* a5) {
-    __m128 diff = _mm_sub_ps(*a2, *a1);
+extern "C" __m128* sub_140ba6de0(const __m128* pos /* src: GUESS (low) */, const __m128* a2, const __m128* a3, float a4, __m128* outVel /* src: GUESS (low) */) {
+    __m128 diff = _mm_sub_ps(*a2, *pos);
     __m128 sq = _mm_mul_ps(diff, diff);
     __m128 sum = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
     __m128 sum3 = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), sum);
@@ -17,8 +17,8 @@ extern "C" __m128* sub_140ba6de0(const __m128* a1, const __m128* a2, const __m12
     float dist = distTmp;
 
     if (dist <= kFloat_1p192093em7) {
-        *a5 = diff;
-        return a5;
+        *outVel = diff;
+        return outVel;
     }
 
     __m128 factor = _mm_set_ss((dist / a4) * kFloat_Neg0p5);
@@ -37,6 +37,6 @@ extern "C" __m128* sub_140ba6de0(const __m128* a1, const __m128* a2, const __m12
     }
 
     __m128 scale1 = _mm_set_ss(a4 / dist);
-    *a5 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(scale1, scale1, 0x00), diff), v12);
-    return a5;
+    *outVel = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(scale1, scale1, 0x00), diff), v12);
+    return outVel;
 }

@@ -69,24 +69,24 @@ struct ScrapArray {
     uint32_t pad1C;
 };
 }
-extern "C" NavMeshSearchHide* NavMeshSearchHide_ctor(void* a1, void* a2, void* a3, void* a4);  // 1404ede20
+extern "C" NavMeshSearchHide* NavMeshSearchHide_ctor(void* self, void* a2, void* a3, void* a4);  // 1404ede20
 extern "C" void NavMeshSearchHide_dtor(void** a);  // 1404edeb0
-extern "C" bool NavMeshSearchHide_BuildNodePath(void* a1, void* a2, void* a3, void* a4);  // 1404eded0
-extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
+extern "C" bool NavMeshSearchHide_BuildNodePath(void* self, void* a2, void* outRes, void* contactArray);  // 1404eded0
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* pos, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" bool BSPathing_RunWaterAndLedgeSplitPath(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8);  // 1411bee50
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" bool BSPathing_RunWaterAndLedgeSplitPath(void* a1, void* request, void* a3, void* smoother, void* a5, void* a6, void* a7, void* a8);  // 1411bee50
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void* p1);  // 1411c1290
-extern "C" void* BSPathingRequest_GetSmoothingParameters(void* a1, void* a2);  // 1411cbfd0
+extern "C" void* BSPathingRequest_GetSmoothingParameters(void* self, void* outRecord);  // 1411cbfd0
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath_ctor(void* a1, void* a2, void* a3);  // 14120ac40
-extern "C" void* PathSmootherRayCastUseTrianglePath_dtor(void** a1);  // 14120adc0
+extern "C" PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath_ctor(void* self, void* source, void* seed);  // 14120ac40
+extern "C" void* PathSmootherRayCastUseTrianglePath_dtor(void** self);  // 14120adc0
 // 14120adc0
 namespace {
 

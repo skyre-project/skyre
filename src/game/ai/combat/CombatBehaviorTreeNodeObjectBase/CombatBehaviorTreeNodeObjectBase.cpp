@@ -1734,7 +1734,7 @@ struct Rec12 {
 };
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void* AITimeStamp_LoadGame(void* self /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */);  // 140736ff0
-extern "C" void* CombatBehaviorRepeat_LoadGame(void* p, BGSLoadGameBuffer* a3);  // 140871130
+extern "C" void* CombatBehaviorRepeat_LoadGame(void* p, BGSLoadGameBuffer* stream);  // 140871130
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" long long AITimeStamp_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736f90
@@ -1784,9 +1784,9 @@ struct InitFooter_1408799b0 {
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* self);  // 140855090
 extern "C" void CombatAcquireItem_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140875cb0
 extern "C" char* CombatBehaviorAcquireResource_ctor_71f20(char* a);  // 140871f20
-extern "C" void* CombatBehaviorAcquireResource_LoadGame(char* p, BGSLoadGameBuffer* a3);  // 140872420
+extern "C" void* CombatBehaviorAcquireResource_LoadGame(char* p, BGSLoadGameBuffer* loadBuf);  // 140872420
 extern "C" void CombatDisableAimController_Create(void* p, int z);  // 1408bb700
-extern "C" long long CombatBehaviorDisableAim_LoadGame(void* p, BGSLoadGameBuffer* a3);  // 1408bb860
+extern "C" long long CombatBehaviorDisableAim_LoadGame(void* p, BGSLoadGameBuffer* stream);  // 1408bb860
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" __int64 sub_140876fc0(char* a, BGSLoadGameBuffer* b);
@@ -1835,7 +1835,7 @@ struct Hdl {
 extern "C" char DAT_143254e30[];
 extern "C" int DAT_143254e38;
 extern "C" void dtor_1417a2010(void);
-extern "C" void** CombatBehaviorDodgeThreat_LoadGame(void** self, void** a3);  // 14087eab0
+extern "C" void** CombatBehaviorDodgeThreat_LoadGame(void** self, void** src);  // 14087eab0
 extern "C" char* PathingStreamSaveGame_ctor(char* dst /* src: GUESS (low) */, char* src /* src: GUESS (low) */);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** holder /* src: GUESS (low) */);  // 1407ac2b0
 extern "C" void BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* stream /* src: GUESS (low) */, unsigned value /* src: GUESS (low) */, int flags /* src: GUESS (low) */);  // 140639a80
@@ -2012,7 +2012,7 @@ struct Tmp_14088b8d0 {
     unsigned index;
 };  // src: GUESS (low) (two fields filled by sub_14055f110)
 }
-extern "C" void* CombatBehaviorAdvance_LoadGame(void* p, void* a3);  // 140883300
+extern "C" void* CombatBehaviorAdvance_LoadGame(void* p, void* source);  // 140883300
 extern "C" char CombatBehavior_CheckTargetChanged(char* a);  // 14086d700
 namespace {
 typedef char (*TailFn)(char*);
@@ -2151,7 +2151,7 @@ __forceinline char* TlsSlot6a0() {
 }
 }
 extern "C" void CombatBehaviorThread_Abort(char* self);  // 140873160
-extern "C" void CombatBehaviorThread_dtor(void** param_1);  // 140872c20
+extern "C" void CombatBehaviorThread_dtor(void** self);  // 140872c20
 namespace {
 struct Ctl_1408b08a0 {
     void** vt;
@@ -2202,7 +2202,7 @@ extern "C" char DAT_143255368[];
 extern "C" void BSFixedString_Release_On_a2590(void);  // 1417a2590
 extern "C" char DAT_143255428[];
 extern "C" void BSFixedString_Release_On_a25d0(void);  // 1417a25d0
-extern "C" void** CombatBehaviorThread_ctor(void** param_1, long long param_2, void* param_3);  // 140872ae0
+extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
@@ -2214,9 +2214,9 @@ extern "C" float DAT_14331c460;
 extern "C" void CombatBehaviorLand_LoadGame(volatile long** slots, BGSLoadGameBuffer* stream);  // 1408ab810
 extern "C" unsigned DAT_143255344;
 extern "C" void sub_14086ff60(void* p, BGSSaveGameBuffer* q);
-extern "C" long long CombatBehavior_StartChildThread(char* a1, Struct_14086d870* a2, unsigned int a3, char a4);
-extern "C" int ConditionalChildSelector_SelectChild(void* a1, char* a2, int a3);  // 140870110
-extern "C" void CombatBehaviorAccessors_Fail(char* a1, char* a2);  // 1408728f0
+extern "C" long long CombatBehavior_StartChildThread(char* self, Struct_14086d870* context, unsigned int index, char flag);
+extern "C" int ConditionalChildSelector_SelectChild(void* self, char* list, int startIndex);  // 140870110
+extern "C" void CombatBehaviorAccessors_Fail(char* unusedArg, char* a2);  // 1408728f0
 extern "C" void CombatBehaviorFallbackSelector_Enter(char* a);  // 1408b0010
 namespace {
 struct RefGuard_1408b2aa0 {
@@ -2332,7 +2332,7 @@ struct Pair16 {
     unsigned pad; /* src: GUESS (low) */
 };
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
@@ -2394,7 +2394,7 @@ struct Tmp_1408d07e0 {
 }
 extern "C" void* CombatBehaviorContextMagic_GetTarget(char* self, void* out);  // 1408b47f0
 extern "C" int TESShout_GetHighestVariation(void* p);  // 140387e20
-extern "C" bool Actor_Shout(char* actor, void* item, int a3, char* target);  // 1406d8df0
+extern "C" bool Actor_Shout(char* actor, void* item, int index, char* target);  // 1406d8df0
 namespace {
 struct RefOrHandle {
     unsigned handle;

@@ -42,9 +42,9 @@ static_assert(sizeof(Struct_141151fd0_p2) == 0x48, "Struct_141151fd0_p2 layout")
 }
 extern "C" Struct_141151fd0* hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(void*);  // 141152370
 
-extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) */, Struct_141151fd0_p2* a2) {
+extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) */, Struct_141151fd0_p2* init /* src: GUESS (low) */) {
     Struct_141151fd0_p1* p1 = object;
-    Struct_141151fd0_p2* p2 = a2;
+    Struct_141151fd0_p2* p2 = init;
     Struct_141151fd0* unk00 = (Struct_141151fd0*)p1->unk00;
     if (!unk00 || !unk00->unkC00)
         unk00 = hkGeometryProcessing_PoolAllocator_allocateNewPool_52370(object);

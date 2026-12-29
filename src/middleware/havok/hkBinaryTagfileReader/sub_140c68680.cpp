@@ -11,8 +11,8 @@ static_assert(sizeof(Struct_140c68680_a1) == 0x10, "Struct_140c68680_a1 layout")
 }
 extern "C" void hkIArchive_readArrayGeneric(void* p, void* out, int n, unsigned);  // 140cc05c0
 
-extern "C" unsigned long long sub_140c68680(Struct_140c68680_a1* a1) {
-    char* unk08 = (char*)&a1->unk08;
+extern "C" unsigned long long sub_140c68680(Struct_140c68680_a1* reader /* src: GUESS (low) */) {
+    char* unk08 = (char*)&reader->unk08;
     char v7;
     hkIArchive_readArrayGeneric(unk08, &v7, 1, 1);
     int signBit = v7 & 1;

@@ -4,7 +4,7 @@
 extern "C" unsigned short DAT_143211b40;
 extern "C" void* DAT_1431e0138;
 extern "C" char DAT_1418fff88[];
-extern "C" void sub_140600970(int a1, long long a2, char* a3);
+extern "C" void sub_140600970(int result, long long a2, char* message);
 extern "C" long long BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(void* a, void* b);  // 141257d50
 
 extern "C" long long sub_140600300() {

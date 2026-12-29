@@ -51,7 +51,7 @@ extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_4cda0(void* self);  // 14134cda0
 
-extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* a2, unsigned long long* mediaInfo /* src: GUESS (medium) */, unsigned long long* a4) {
+extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* pair /* src: GUESS (low) */, unsigned long long* mediaInfo /* src: GUESS (medium) */, unsigned long long* a4) {
     unsigned long long v17[506];
     const wchar_t* urlStorage;
     unsigned long long copy[2];
@@ -94,11 +94,11 @@ extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* a2, u
 
     copy[0] = 0;
     copy[1] = 0;
-    Struct_14134c8b0_rcp* rcp = (Struct_14134c8b0_rcp*)a2[1];
+    Struct_14134c8b0_rcp* rcp = (Struct_14134c8b0_rcp*)pair[1];
     if (rcp)
         _InterlockedIncrement((volatile long*)&rcp->unk08);
-    rcp = (Struct_14134c8b0_rcp*)a2[1];
-    copy[0] = a2[0];
+    rcp = (Struct_14134c8b0_rcp*)pair[1];
+    copy[0] = pair[0];
     copy[1] = (unsigned long long)rcp;
     SP tmp;
     tmp.p = (void*)copy[0];
@@ -107,7 +107,7 @@ extern "C" char* sub_14134c8b0(Struct_14134b2f0* self, unsigned long long* a2, u
 
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
 
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)pair[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);

@@ -62,13 +62,13 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" unsigned int TESObjectCELL_GetDataX(char* a);  // 1402bc620
 extern "C" unsigned int TESObjectCELL_GetDataY(char* a);  // 1402bc640
 extern "C" void ExtraDataList_AddLargeRefOwnerCell(char* list, TESObjectCELL* cell, int value);  // 1401631a0
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned int ExtraLargeRefOwnerCells_GetGridKey(ExtraLargeRefOwnerCells* a1);  // 140294130
+extern "C" unsigned int ExtraLargeRefOwnerCells_GetGridKey(ExtraLargeRefOwnerCells* self);  // 140294130
 extern "C" bool BSTHashMap_Erase_951b0(char* self, int* key);  // 1402951b0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSTScatterTable_InsertOrAssign_93460(char* table, unsigned int* key, uint64_t* val, void* out);  // 140293460
-extern "C" char* TESObjectCELL_GetWorldSpace(TESObjectCELL* a1);  // 140294230
+extern "C" char* TESObjectCELL_GetWorldSpace(TESObjectCELL* self);  // 140294230
 extern "C" float DAT_141b5bffc;
 extern "C" unsigned int DAT_142079eb0;
 extern "C" unsigned int DAT_14207b628;

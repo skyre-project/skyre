@@ -57,15 +57,16 @@ extern "C" void bnet_Callback_SetAnswer_763c0(void* a, void* b);  // 1413763c0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, Struct_141379810_a3* object /* src: GUESS (low) */) {
     unsigned long long cookie = security_cookie ^ (unsigned long long)(&cookie);
     long long v17[2];
     char errorStorage[16];
-    // splitlocal_fix: retail stack record rsp+0x40..0x50 {v19 +0x0, v20 +0x8} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x40..0x50 {request +0x0, v20 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v19[0x0 + 0x10];
     using slf_v19_t0 = char[8];
-    slf_v19_t0& v19 = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v19_t0) <= 0x8, "splitlocal_fix: v19 overruns its retail slot");
+    slf_v19_t0& request = *reinterpret_cast<slf_v19_t0*>(slf_v19 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v19_t0) <= 0x8, "splitlocal_fix: request overruns its retail slot");
     using slf_v19_t1 = long long;
     slf_v19_t1& errorLength = *reinterpret_cast<slf_v19_t1*>(slf_v19 + 0x0 + 0x8);
     static_assert(sizeof(slf_v19_t1) <= 0x8, "splitlocal_fix: v20 overruns its retail slot");
@@ -119,7 +120,7 @@ extern "C" long long* sub_141379810(Struct_141379810_a1* self /* src: GUESS (med
         errorText[0] = 0;
         long long unk23040 = self->unk23040;
         char* json = bnet_HttpResponse_GetJson((char*)object);
-        bnet_CustomDataConverter_Convert_0abb0(json, (void*)unk23040, v17, v19);
+        bnet_CustomDataConverter_Convert_0abb0(json, (void*)unk23040, v17, request);
         if (v17[0]) {
             (*(void (**)(void*, char*))(*(char**)self + 0x30))(self, errorText);
             (*(void (**)(void*, long long*, long long))(*(char**)self + 0x20))(self, out, v17[0]);

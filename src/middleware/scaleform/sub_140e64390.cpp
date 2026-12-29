@@ -45,39 +45,39 @@ struct Struct_140e64390_a1 {
 static_assert(sizeof(Struct_140e64390_a1) == 0x48, "Struct_140e64390_a1 layout");
 }
 extern "C" void GArrayData_Resize_67f50(void* self, unsigned long long n);  // 140e67f50
-extern "C" void GArrayDataBase_unsigned_int_Reserve(long long* a1, long long a2, unsigned long long a3);  // 140e67af0
+extern "C" void GArrayDataBase_unsigned_int_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140e67af0
 
-extern "C" long long sub_140e64390(Struct_140e64390_a1* a1, Struct_140e64390* a2, unsigned a3, float scale) {
+extern "C" long long sub_140e64390(Struct_140e64390_a1* elem /* src: GUESS (low) */, Struct_140e64390* a2, unsigned a3, float scale) {
     unsigned i = 0;
-    unsigned long long oldSize = a1->Coords_Size;
+    unsigned long long oldSize = elem->Coords_Size;
     Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)a2->unk40)[a3 >> 6]))[(a3 & 0x3f)];
     unsigned base = oldSize;
     if (!oldSize) {
         base = 0;
-        a1->Style = ent->unk18;
+        elem->Style = ent->unk18;
     }
     unsigned n = ent->unk08;
-    GArrayData_Resize_67f50(&a1->Coords, (unsigned)(2 * n + base));
+    GArrayData_Resize_67f50(&elem->Coords, (unsigned)(2 * n + base));
     for (; i < n; ++i) {
         unsigned idx = ent->unk0C + i;
         float* pg = (float*)((((Struct_140e64390_ent_b*)(*(char**)ent))->unk20)[idx >> 8]);
         unsigned slot = (idx & 0xff) * 2;
-        short* out = (short*)a1->Coords;
+        short* out = (short*)elem->Coords;
         out[(unsigned)(base + 2 * i)] = (short)(int)(scale * pg[slot]);
-        out = (short*)a1->Coords;
+        out = (short*)elem->Coords;
         out[(unsigned)(base + 2 * i + 1)] = (short)(int)(scale * pg[slot + 1]);
     }
-    unsigned long long sz = a1->CoordCounts_Size;
-    unsigned long long cap = a1->CoordCounts_Policy_Capacity;
+    unsigned long long sz = elem->CoordCounts_Size;
+    unsigned long long cap = elem->CoordCounts_Policy_Capacity;
     unsigned long long nsz = sz + 1;
     if (nsz >= sz) {
         if (nsz >= cap)
-            GArrayDataBase_unsigned_int_Reserve((long long*)&a1->CoordCounts, (long long)&a1->CoordCounts, nsz + (nsz >> 2));
+            GArrayDataBase_unsigned_int_Reserve((long long*)&elem->CoordCounts, (long long)&elem->CoordCounts, nsz + (nsz >> 2));
     } else if (nsz < (cap >> 1)) {
-        GArrayDataBase_unsigned_int_Reserve((long long*)&a1->CoordCounts, (long long)&a1->CoordCounts, nsz);
+        GArrayDataBase_unsigned_int_Reserve((long long*)&elem->CoordCounts, (long long)&elem->CoordCounts, nsz);
     }
-    char* data = (char*)a1->CoordCounts;
-    a1->CoordCounts_Size = nsz;
+    char* data = (char*)elem->CoordCounts;
+    elem->CoordCounts_Size = nsz;
     *(unsigned*)(data + 4 * nsz - 4) = 2 * n;
     return (long long)data;
 }

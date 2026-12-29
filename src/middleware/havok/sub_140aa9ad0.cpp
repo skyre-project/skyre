@@ -21,9 +21,9 @@ struct Str {
 };
 }
 
-extern "C" long long sub_140aa9ad0(const char* a1, char* object /* src: GUESS (low) */) {
+extern "C" long long sub_140aa9ad0(const char* src /* src: GUESS (medium) */, char* object /* src: GUESS (low) */) {
     Str s;
-    hkStringBuf_ctor_ad370((char*)&s, a1);
+    hkStringBuf_ctor_ad370((char*)&s, src);
     long long result = (unsigned)hkStringBuf_indexOf((char*)&s, "Cannot find symbol", 0, 0x7fffffff);
     if ((unsigned)result == 0xFFFFFFFFu) {
         int slashPosition = hkStringBuf_lastIndexOf_ad910((char*)&s, "\\", 0, 0x7fffffff);

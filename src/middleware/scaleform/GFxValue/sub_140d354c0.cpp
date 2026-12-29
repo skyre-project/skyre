@@ -53,14 +53,14 @@ struct Struct_140d354c0_unk98 {
 static_assert(sizeof(Struct_140d354c0_unk98) == 0x18, "Struct_140d354c0_unk98 layout");
 }
 
-extern "C" char GFxASCharacter_IsUsedAsMask(char* a1, char a2);  // 140d35f00
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
-extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
-extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
-extern "C" void NiMatrix4_SetIdentity(void* a1);  // 140d02350
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
-extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
-extern "C" char GFxSprite_ActsAsButton(GFxSprite* a1);  // 140d5b700
+extern "C" char GFxASCharacter_IsUsedAsMask(char* a1, char flag);  // 140d35f00
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
+extern "C" long long GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
+extern "C" long long GFxCharacter_GetView3D(char* self, char checkAncestors);  // 140d35730
+extern "C" void NiMatrix4_SetIdentity(void* matrix);  // 140d02350
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
+extern "C" void GScreenToWorld_GetWorldPoint(void* self, float* ptOut);  // 140def570
+extern "C" char GFxSprite_ActsAsButton(GFxSprite* self);  // 140d5b700
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 namespace {
@@ -69,7 +69,7 @@ struct Transform24 {
 };
 }
 
-extern "C" GFxSprite* sub_140d354c0(GFxGenericCharacter* self, float* a2, GFxCharacter__TopMostParams* characterTopMostParams) {
+extern "C" GFxSprite* sub_140d354c0(GFxGenericCharacter* self, float* point /* src: GUESS (medium) */, GFxCharacter__TopMostParams* characterTopMostParams) {
     float ptOut[2];
     Transform24 transform;
     char buffer[64];
@@ -86,7 +86,7 @@ extern "C" GFxSprite* sub_140d354c0(GFxGenericCharacter* self, float* a2, GFxCha
     if ((self->pMatrix3D_1) == 0) {
         char* c = (char*)(self->pParent);
         if (!c || !GFxASCharacter_IsUsedAsMask(c, 1)) {
-            GMatrix2D_TransformByInverse(transform.m, ptOut, a2);
+            GMatrix2D_TransformByInverse(transform.m, ptOut, point);
             goto LABEL_21;
         }
     }

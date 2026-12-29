@@ -8,12 +8,12 @@ extern "C" char DAT_141af2038[];
 extern "C" char str_141af2028[];
 extern "C" char str_141b0d650[];
 
-extern "C" void bnet_Request_ctor_d3800(void* self, void* a2, int a3, void* a4, int a5, char a7, char a8, char a9);  // 1413d3800
+extern "C" void bnet_Request_ctor_d3800(void* self, void* a2, int a3, void* path, int a5, char a7, char a8, char a9);  // 1413d3800
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 
-extern "C" void* sub_141377380(Struct_14134b2f0* self, long long a2, int a3, long long a4, int a5, void* a6, char a7, char a8, char a9) {
-    bnet_Request_ctor_d3800(self, (void*)a2, a3, (void*)a4, a5, a7, a8, a9);
+extern "C" void* sub_141377380(Struct_14134b2f0* self, long long a2, int a3, long long path /* src: GUESS (medium) */, int a5, void* a6, char a7, char a8, char a9) {
+    bnet_Request_ctor_d3800(self, (void*)a2, a3, (void*)path, a5, a7, a8, a9);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
     unsigned long long* src = (unsigned long long*)a6;

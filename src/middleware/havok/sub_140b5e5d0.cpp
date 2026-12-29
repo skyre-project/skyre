@@ -33,7 +33,7 @@ struct Arr {
 };
 }
 
-extern "C" void* sub_140b5e5d0(hkpWorld* self, hkpPhantom* a2) {
+extern "C" void* sub_140b5e5d0(hkpWorld* self, hkpPhantom* ent /* src: GUESS (low) */) {
     unsigned n = self->broadPhaseQuerySize;
     Arr a;
     a.p = 0;
@@ -57,7 +57,7 @@ extern "C" void* sub_140b5e5d0(hkpWorld* self, hkpPhantom* a2) {
     a.p = p;
     a.p2 = p;
     a.flags = n | 0x80000000;
-    obj->removeObject((char*)&a2->collidable.broadPhaseHandle.id, &a);
+    obj->removeObject((char*)&ent->collidable.broadPhaseHandle.id, &a);
     int c = a.cnt;
     if (c) {
         hkpTypedBroadPhaseDispatcher_removePairs(self->broadPhaseDispatcher, a.p, c);

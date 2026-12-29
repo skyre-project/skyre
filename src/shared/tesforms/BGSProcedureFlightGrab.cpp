@@ -98,7 +98,7 @@ struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* param_1, clib::BSFixedString* param_2, long long* param_3);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -163,8 +163,8 @@ struct Struct_14046d6e0_unk00 {
 };
 static_assert(sizeof(Struct_14046d6e0_unk00) == 0x38, "Struct_14046d6e0_unk00 layout");
 }
-extern "C" void BGSProcedureFlightGrab_ProcessHigh(BGSProcedureFlightGrab* a1, void* a2);  // 14046da20
-extern "C" void BGSProcedureFlightGrab_ProcessLow(BGSProcedureFlightGrab* a1, void* a2);  // 14046de80
+extern "C" void BGSProcedureFlightGrab_ProcessHigh(BGSProcedureFlightGrab* self, void* a2);  // 14046da20
+extern "C" void BGSProcedureFlightGrab_ProcessLow(BGSProcedureFlightGrab* self, void* a2);  // 14046de80
 // Opaque_14046da20_v32: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14046da20_v32;
 namespace {
@@ -178,7 +178,7 @@ static_assert(sizeof(Struct_14046da20_v23) == 0x10, "Struct_14046da20_v23 layout
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void BGSAIOperationsMeter_LogPathing(char* a);  // 140447920
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" PathingRequestFlyAction* PathingRequestFlyAction_ctor_f58b0(char* self);  // 1404f58b0
 extern "C" int PathingRequestFlyAction_GetClassType();  // 1404f5b00
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0

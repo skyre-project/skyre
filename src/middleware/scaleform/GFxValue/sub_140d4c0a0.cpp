@@ -61,14 +61,14 @@ struct Obj {
 };
 }
 
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
-extern "C" void* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
-extern "C" GFxSprite* GFxMovieRoot_CreateEmptySprite(void* a1, void* a2, unsigned int a3);  // 140d456f0
-extern "C" unsigned char GASLoadVarsProto_LoadVariables(char* a1, void* a2, unsigned long long* a3);  // 140d87f70
-extern "C" char* GASLoadVarsObject_NotifyOnData(char* a1, char* a2, char** a3);  // 140d88200
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
+extern "C" void* GFxCharacterHandle_ResolveCharacter(void* self, void* poot);  // 140d37030
+extern "C" GFxSprite* GFxMovieRoot_CreateEmptySprite(void* self, void* states, unsigned int level);  // 140d456f0
+extern "C" unsigned char GASLoadVarsProto_LoadVariables(char* a1, void* a2, unsigned long long* packedHandle);  // 140d87f70
+extern "C" char* GASLoadVarsObject_NotifyOnData(char* self, char* environment, char** a3);  // 140d88200
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
 extern "C" void sub_140d4c0a0(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* data, int fileLen) {
     if (GASValue_ToObject((char*)&pentry->unk50, nullptr)) {

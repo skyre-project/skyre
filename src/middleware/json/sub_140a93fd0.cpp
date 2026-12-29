@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_140a93fd0_names) == 0x18, "Struct_140a93fd0_names la
 
 extern "C" void* std_string_add_char(void* p, unsigned char c);  // 140113fe0
 extern "C" void* std_string_append_14530(void* s, const char* p, unsigned long long n);  // 140114530
-extern "C" void* std_string_Reallocate_grow_by(void* s, unsigned long long a2, long long a3, char a4);  // 140115710
-extern "C" void* std_string_Reallocate_grow_by_append(void* s, unsigned long long a2, long long a3, const void* a4, unsigned long long size);  // 140115830
+extern "C" void* std_string_Reallocate_grow_by(void* s, unsigned long long extraSize, long long a3, char character);  // 140115710
+extern "C" void* std_string_Reallocate_grow_by_append(void* s, unsigned long long extraSize, long long a3, const void* text, unsigned long long size);  // 140115830
 extern "C" void* std_string_assign_0d1b0(void* s, const char* src, unsigned long long n);  // 14010d1b0
 extern "C" void DestroyStringRange(void* first, void* last, void* alloc);  // 14010ea70
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

@@ -26,7 +26,7 @@ struct Struct_140f0a580_asNode {
 static_assert(sizeof(Struct_140f0a580_asNode) == 0x128, "Struct_140f0a580_asNode layout");
 }
 extern "C" int BSFlattenedBoneTree_GetIndexOfWorldTransform(void* a, void* b);  // 140f0a720
-extern "C" int sub_140f0a580(NiObject* a1, Struct_140f0a580_search* a2);
+extern "C" int sub_140f0a580(NiObject* self, Struct_140f0a580_search* search);
 extern "C" char DAT_14331d718[];
 
 namespace {

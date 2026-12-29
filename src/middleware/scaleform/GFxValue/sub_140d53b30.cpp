@@ -50,6 +50,7 @@ extern "C" void GMatrix2D_Transform(float* a, void* b, float* c);  // 140d03e90
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter, float* localPoint /* src: GUESS (medium) */, float* presPt, float* userMatrix) {
     unsigned long long unk48;
     unsigned levelIndex;
@@ -75,7 +76,7 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     using slf_v28_t2 = int;
     slf_v28_t2& translationY = *reinterpret_cast<slf_v28_t2*>(slf_v28 + 0x0 + 0x14);
     static_assert(sizeof(slf_v28_t2) <= 0x4, "splitlocal_fix: v30 overruns its retail slot");
-    float v31[6];
+    float matrix[6];
     union {
         void* p;
         float f[2];
@@ -108,14 +109,14 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     if (variable && (targetCharacter = (char*)GASValue_ToASCharacter(presult, v15)) != 0) {
         twipsPoint[0] = localPoint[0] * 20.0f;
         twipsPoint[1] = localPoint[1] * 20.0f;
-        GFxMatrix2D_SetIdentity(v31);
-        GFxCharacter_GetWorldMatrix_35960(targetCharacter, (unsigned*)v31);
+        GFxMatrix2D_SetIdentity(matrix);
+        GFxCharacter_GetWorldMatrix_35960(targetCharacter, (unsigned*)matrix);
         screenMatrix[0] = self->ViewportMatrix_M_;
         screenMatrix[1] = self->unkF0;
         translationX = *(int*)&self->unkF8;
         translationY = *(int*)&self->unkFC;
         GMatrix2D_Prepend((float*)screenMatrix, userMatrix);
-        GMatrix2D_Prepend((float*)screenMatrix, v31);
+        GMatrix2D_Prepend((float*)screenMatrix, matrix);
         GMatrix2D_Transform((float*)screenMatrix, &varname, twipsPoint);
         result = 1;
         u.p = varname;

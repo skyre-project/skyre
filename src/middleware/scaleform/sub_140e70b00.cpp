@@ -12,10 +12,10 @@ struct Struct_140e70b00_self {
 static_assert(sizeof(Struct_140e70b00_self) == 0xEB8, "Struct_140e70b00_self layout");
 }
 
-extern "C" void GFxFontCacheManagerImpl_VisitGlyphs_9f9a0(void* self, long long a2);  // 140e9f9a0
+extern "C" void GFxFontCacheManagerImpl_VisitGlyphs_9f9a0(void* self, long long visitor);  // 140e9f9a0
 
-extern "C" void sub_140e70b00(Struct_140e70b00_self* self, long long a2) {
+extern "C" void sub_140e70b00(Struct_140e70b00_self* self, long long visitor /* src: GUESS (medium) */) {
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unkEB0);
-    GFxFontCacheManagerImpl_VisitGlyphs_9f9a0(&self->unk90, a2);
+    GFxFontCacheManagerImpl_VisitGlyphs_9f9a0(&self->unk90, visitor);
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkEB0);
 }

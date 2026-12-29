@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_14148fcf0_dupState) == 0x10, "Struct_14148fcf0_dupSt
 }
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" unsigned long long sub_141490190(void* a1, void* a2, unsigned int a3);
-extern "C" void sub_141490290(void* a1, unsigned int a2, const void* a3, unsigned int a4, unsigned int a5);
-extern "C" BSScriptPoolEntry* sub_141490310(void* a1);
-extern "C" void sub_141490360(void* a1, unsigned int a2, int a3);
+extern "C" unsigned long long sub_141490190(void* dst, void* a2, unsigned int index);
+extern "C" void sub_141490290(void* dst, unsigned int dstIndex, const void* src, unsigned int srcIndex, unsigned int count);
+extern "C" BSScriptPoolEntry* sub_141490310(void* pool);
+extern "C" void sub_141490360(void* base, unsigned int start, int end);
 
 namespace {
 struct BTreeNode {

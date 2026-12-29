@@ -10,7 +10,7 @@ struct Opaque_14159ba60_a2;
 // Opaque_14159ba60_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14159ba60_a4;
 
-extern "C" int CompressZlibBlock(void* a1, void* a2, void* a3, int a4, unsigned int a5);  // 1415b9280
+extern "C" int CompressZlibBlock(void* a1, void* a2, void* input, int availIn, unsigned int level);  // 1415b9280
 
 extern "C" unsigned int sub_14159ba60(_A0x5fbdcd4e__ZLibCompression* self, Opaque_14159ba60_a2* source /* src: GUESS (low) */, u64 inputSize /* src: GUESS (low) */, Opaque_14159ba60_a4* state /* src: GUESS (low) */, u64 outSize /* src: GUESS (medium) */) {
     (void)((void*)self);

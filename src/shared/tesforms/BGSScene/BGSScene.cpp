@@ -275,9 +275,9 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BGSScenePhase_ctor(char* self);  // 1403adb30
-extern "C" bool BGSScenePhase_Load(char* a1, TESFile* a2);  // 1403adbc0
+extern "C" bool BGSScenePhase_Load(char* self, TESFile* file);  // 1403adbc0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void TESCondition_Load(char* a1, TESFile* a2);  // 1404a6870
+extern "C" void TESCondition_Load(char* self, TESFile* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" BGSSceneAction* BGSSceneAction_CreateAction(int actionType);  // 1403aabb0
@@ -320,10 +320,10 @@ typedef void (*VF1)(char*, int);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" long long BGSScenePhase_InitItem(long long a1, BGSScene* a2);  // 1403adc50
-extern "C" __int64 TESCondition_InitItem(void** a1, TESForm* a2);  // 1404a6940
+extern "C" long long BGSScenePhase_InitItem(long long self, BGSScene* a2);  // 1403adc50
+extern "C" __int64 TESCondition_InitItem(void** self, TESForm* apOwner);  // 1404a6940
 extern "C" void* BGSStoryEventManager_ctor_32f90(char* self);  // 140532f90
-extern "C" unsigned BGSStoryEventManager_GetEventIndex(char* a1, unsigned long long a2);  // 140533200
+extern "C" unsigned BGSStoryEventManager_GetEventIndex(char* self, unsigned long long key);  // 140533200
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -336,7 +336,7 @@ namespace {
 struct ListenerList;
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void** SceneResultsCallBack_delete(void** a1, char a2);  // 1403a5e00
+extern "C" void** SceneResultsCallBack_delete(void** self, char freeMemory);  // 1403a5e00
 extern "C" void BGSScene_SetSceneActive(long long* self, char enable, unsigned long long p3, unsigned long long p4);  // 1403a8060
 extern "C" int BGSScene_CanActorsRunSceneFunctor_call(char* state, unsigned int aliasId);  // 1403a9a00
 extern "C" int ListenerList_Dispatch(long long self, void** evt);  // 1403aa810
@@ -471,9 +471,9 @@ __forceinline unsigned int FindByPred(Arr* arr /* src: GUESS (medium) */, unsign
     return idx;
 }
 }
-extern "C" long long sub_1403ae090(char* a1, BGSSaveGameBuffer* a2);
+extern "C" long long sub_1403ae090(char* self, BGSSaveGameBuffer* buf);
 extern "C" char dword_1431E0310[];
-extern "C" void BGSScenePhase_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1403ae030
+extern "C" void BGSScenePhase_LoadGame(char* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 1403ae030
 namespace {
 struct TempSubRecord {
     char data[0x18];

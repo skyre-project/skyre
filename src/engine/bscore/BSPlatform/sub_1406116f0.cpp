@@ -25,7 +25,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void DestroyContentIdWithVersion(void* self);  // 140603ce0
 extern "C" bool sub_140603f30(void* a);
-extern "C" char sub_140611ac0(void* a1, void* a2);
+extern "C" char sub_140611ac0(void* key, void* a2);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

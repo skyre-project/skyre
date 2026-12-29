@@ -11,7 +11,7 @@ typedef uint16_t u16;
 typedef uint64_t u64;
 
 extern "C" void FixedStringW_48_Append(void* self, const void* src, unsigned long long n);  // 1412ddcc0
-extern "C" void FixedStringW_Append(void* a1, const void* a2, unsigned long long a3);  // 1412ddef0
+extern "C" void FixedStringW_Append(void* a1, const void* text, unsigned long long length);  // 1412ddef0
 extern "C" void std_vector_dtor_dc2f0(void* self);  // 1412dc2f0: frees the string's heap block
 
 namespace {

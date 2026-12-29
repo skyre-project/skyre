@@ -51,14 +51,14 @@ extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" BaseExtraList* ExtraDataList_ctor(char* self);  // 140157420
 extern "C" void ExtraDataList_SetOwnership(char* self, TESForm* p);  // 14015fda0
-extern "C" BGSPickupPutdownSounds* GetPickupSoundFromForm(TESBoundObject* a1);  // 1401db800
-extern "C" void TESForm_SetEmpty(TESObjectREFR* a1, bool a2);  // 1401e64c0
-extern "C" void TESLeveledList_CalculateCurrentFormList(long long* param_1, unsigned short param_2, unsigned short param_3, long long param_4, int param_5, unsigned char param_6);  // 1401e90f0
-extern "C" void BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiObject* a1, void* a2);  // 1401eec60
-extern "C" void BSTEventSource_Event_SendEvent_eef20(void* a1, void* a2);  // 1401eef20
+extern "C" BGSPickupPutdownSounds* GetPickupSoundFromForm(TESBoundObject* form);  // 1401db800
+extern "C" void TESForm_SetEmpty(TESObjectREFR* self, bool isActive);  // 1401e64c0
+extern "C" void TESLeveledList_CalculateCurrentFormList(long long* self, unsigned short reqLevel, unsigned short count, long long outList, int param_5, unsigned char param_6);  // 1401e90f0
+extern "C" void BSVisit_TraverseScenegraphGeometries_FloraAlphaTestSetter(NiObject* self, void* a2);  // 1401eec60
+extern "C" void BSTEventSource_Event_SendEvent_eef20(void* src, void* evt);  // 1401eef20
 extern "C" void* TESHarvestedEvent_GetEventSource(void);  // 1401ef160
 extern "C" void InventoryChanges_AddObjectsToReference(void* a1, void* a2, bool a3);  // 14023bee0
-extern "C" void TESObjectREFR_AddBoundObjectItem(char* a1, long long a2, long long a3, int a4, long long a5);  // 1402e7c40
+extern "C" void TESObjectREFR_AddBoundObjectItem(char* self, long long a2, long long a3, int a4, long long a5);  // 1402e7c40
 struct ShadowSceneNode;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0

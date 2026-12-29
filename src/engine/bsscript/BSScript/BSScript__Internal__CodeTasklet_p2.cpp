@@ -16,7 +16,7 @@ extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self
 extern "C" void BSScript_FormatError_9ab10(void* param_1, const char* param_2, int param_3, void* param_4, unsigned int param_5);  // 14149ab10
 extern "C" bool BSScript_ByteCode_Argument_ReadBitStream(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4);  // 1414a23a0
 extern "C" bool BSScript_Internal_CodeTasklet_SetVariable_d45c0(BSScript__Internal__CodeTasklet* self, void* op, void* src, bool allowNone, bool indexed, int index);  // 1414d45c0
-extern "C" bool BSScript_Internal_CodeTasklet_ConvertArgument(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, void* param_3);  // 1414d54c0
+extern "C" bool BSScript_Internal_CodeTasklet_ConvertArgument(BSScript__Internal__CodeTasklet* self, unsigned* arg, void* jsonOut);  // 1414d54c0
 extern "C" long long* BSScript_Variable_AsArrayReference(void* variant);  // 1414909a0
 extern "C" void BSScript_Array_dtor(void* arr);  // 14149bce0
 extern "C" int DAT_14369ac98;

@@ -5,7 +5,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
 
-extern "C" __int64 hkGeometryUtils_weldVertices_0d4e0(void* a1, float a2, char a3, void* a4, void* a5);  // 14110d4e0: retail: rcx pointer, xmm1 float (2026-11-12)
+extern "C" __int64 hkGeometryUtils_weldVertices_0d4e0(void* geometry, float threshold, char removesUnused, void* vertexMap, void* triangleMap);  // 14110d4e0: retail: rcx pointer, xmm1 float (2026-11-12)
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -22,7 +22,7 @@ __forceinline __int64 FreeArr(void* p, int cap) {
 }
 
 struct Opaque_14110d420_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_14110d420(Opaque_14110d420_a1* a1, float threshold /* src: GUESS (medium) */) {  // was (int, int): truncated the pointer, float read from rdx
+extern "C" __int64 sub_14110d420(Opaque_14110d420_a1* geometry /* src: GUESS (medium) */, float threshold /* src: GUESS (medium) */) {  // was (int, int): truncated the pointer, float read from rdx
     Arr array, vertexRemap;
     vertexRemap.cap = 0x80000000u;
     vertexRemap.data = 0;
@@ -30,7 +30,7 @@ extern "C" __int64 sub_14110d420(Opaque_14110d420_a1* a1, float threshold /* src
     array.data = 0;
     array.count = 0;
     array.cap = 0x80000000u;
-    __int64 result = hkGeometryUtils_weldVertices_0d4e0(a1, threshold, 0, &vertexRemap, &array);
+    __int64 result = hkGeometryUtils_weldVertices_0d4e0(geometry, threshold, 0, &vertexRemap, &array);
     array.count = 0;
     if (array.cap >= 0)
         result = FreeArr(array.data, array.cap);

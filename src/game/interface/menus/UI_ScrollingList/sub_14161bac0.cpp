@@ -33,7 +33,7 @@ struct Struct_14161bac0_obj {
 static_assert(sizeof(Struct_14161bac0_obj) == 0xC8, "Struct_14161bac0_obj layout");
 }
 
-extern "C" unsigned long long ProcessPendingRemovals(UI_ScrollingList* a1);  // 14161b440
+extern "C" unsigned long long ProcessPendingRemovals(UI_ScrollingList* self);  // 14161b440
 extern "C" void* vtbl_141b5b570[];
 
 extern "C" void sub_14161bac0(Struct_14161bac0_self* self /* src: GUESS (medium) */, Struct_14161bac0_elems* elems /* src: GUESS (medium) */) {

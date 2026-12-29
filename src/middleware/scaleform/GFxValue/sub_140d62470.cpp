@@ -59,18 +59,18 @@ struct Struct_140d62470_v21 {
 };
 static_assert(sizeof(Struct_140d62470_v21) == 0x98, "Struct_140d62470_v21 layout");
 }
-extern "C" char GFxASCharacter_IsUsedAsMask(char* a1, char a2);  // 140d35f00
-extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
-extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
-extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
+extern "C" char GFxASCharacter_IsUsedAsMask(char* a1, char flag);  // 140d35f00
+extern "C" long long GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
+extern "C" long long GFxCharacter_GetView3D(char* self, char checkAncestors);  // 140d35730
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
+extern "C" void GScreenToWorld_GetWorldPoint(void* self, float* ptOut);  // 140def570
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
 extern "C" GFxSprite* GFxSprite_GetMask(GFxSprite* self);  // 140d612f0
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 extern "C" void GFxSprite_CalculatePTTestMask(GFxSprite* a1, void* a2, float* a3, char a4);  // 140d5d2c0
-extern "C" char GFxSprite_ActsAsButton(GFxSprite* a1);  // 140d5b700
-extern "C" long long GFxDrawingContext_DefPointTestLocal(void* a1, long long a2, unsigned char a3, long long a4);  // 140e06ec0
+extern "C" char GFxSprite_ActsAsButton(GFxSprite* self);  // 140d5b700
+extern "C" long long GFxDrawingContext_DefPointTestLocal(void* self, long long point, unsigned char testShape, long long pinst);  // 140e06ec0
 extern "C" void** GFxSprite_GetHitArea(GFxSprite* a1);  // 140d61170
 extern "C" void NiMatrix4_SetIdentity(void* p);  // 140d02350
 extern "C" void GFxMatrix2D_SetIdentity(void* m);  // 140d03aa0
@@ -94,12 +94,13 @@ typedef void (*MmFree)(void* mm, void* p);
 inline VfA8 vA8(char* a1) { return *(VfA8*)&((Struct_vA8_a1*)(*(char**)a1))->unkA8[0]; }
 }
 
-extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* a2, GFxCharacter__TopMostParams* characterTopMostParams) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: GUESS (medium) */, GFxCharacter__TopMostParams* characterTopMostParams) {
     float localPoint[2];
-    float v31[2];
+    float ptOut[2];
     float viewPoint[2];
     float M[6];
-    float v39[6];
+    float matrix[6];
     float mat34[6];
     unsigned char buffer[64];
     Arr v34;
@@ -133,9 +134,9 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* a2, GFxCharacte
         ((Struct_140d62470_self*)(vA8((char*)self)(self)))->unk130 = buffer;
         GScreenToWorld_GetWorldPoint(vA8((char*)self)(self) + 0x110, localPoint);
     } else {
-        GMatrix2D_TransformByInverse(M, v31, a2);
-        localPoint[0] = v31[0];
-        localPoint[1] = v31[1];
+        GMatrix2D_TransformByInverse(M, ptOut, point);
+        localPoint[0] = ptOut[0];
+        localPoint[1] = ptOut[1];
     }
 
     long long unk130 = self->DisplayList_DisplayObjectArray_Size;
@@ -152,20 +153,20 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* a2, GFxCharacte
                 NiMatrix4_SetIdentity(buffer);
                 GFxCharacter_GetWorldMatrix3D(mask, buffer);
                 ((Struct_140d62470_self*)(vA8((char*)self)(self)))->unk130 = buffer;
-                GScreenToWorld_GetWorldPoint(vA8((char*)self)(self) + 0x110, v31);
+                GScreenToWorld_GetWorldPoint(vA8((char*)self)(self) + 0x110, ptOut);
             } else {
                 GFxMatrix2D_SetIdentity(mat34);
-                GFxMatrix2D_SetIdentity(v39);
-                GFxCharacter_GetWorldMatrix_35960((char*)mask, (unsigned*)v39);
-                GMatrix2D_SetInverse(mat34, v39);
-                GFxMatrix2D_SetIdentity(v39);
-                GFxCharacter_GetWorldMatrix_35960((char*)self, (unsigned*)v39);
-                GMatrix2D_Prepend(mat34, v39);
+                GFxMatrix2D_SetIdentity(matrix);
+                GFxCharacter_GetWorldMatrix_35960((char*)mask, (unsigned*)matrix);
+                GMatrix2D_SetInverse(mat34, matrix);
+                GFxMatrix2D_SetIdentity(matrix);
+                GFxCharacter_GetWorldMatrix_35960((char*)self, (unsigned*)matrix);
+                GMatrix2D_Prepend(mat34, matrix);
                 GMatrix2D_Transform(mat34, viewPoint, localPoint);
-                v31[0] = viewPoint[0];
-                v31[1] = viewPoint[1];
+                ptOut[0] = viewPoint[0];
+                ptOut[1] = viewPoint[1];
             }
-            if (!(*(Vf88*)(*(char**)mask + 0x88))(mask, v31, 1))
+            if (!(*(Vf88*)(*(char**)mask + 0x88))(mask, ptOut, 1))
                 return nullptr;
         }
     }

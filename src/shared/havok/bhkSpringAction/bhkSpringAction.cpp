@@ -88,7 +88,7 @@ extern "C" int DAT_14333ace0;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" __int64 bhkBinaryAction_CopyMembers(bhkBinaryAction* a1, bhkSerializable* a2, void* a3);  // 1410edb40
+extern "C" __int64 bhkBinaryAction_CopyMembers(bhkBinaryAction* self, bhkSerializable* a2, void* a3);  // 1410edb40
 typedef unsigned long long u64;
 extern "C" unsigned int DAT_14369a278;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -119,8 +119,8 @@ struct TagScope_1410c0df0 {
 struct RefObj;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" DWORD DAT_14325a844;
-extern "C" void* hkpSpringAction_ctor(void* a1, __int64 aw2, __int64 aw3, __int64 aw4);  // 140ba3420
-extern "C" void hkpSpringAction_setPositionsInBodySpace(char* a1, __m128* a2, __m128* a3);  // 140ba3510
+extern "C" void* hkpSpringAction_ctor(void* self, __int64 aw2, __int64 aw3, __int64 aw4);  // 140ba3420
+extern "C" void hkpSpringAction_setPositionsInBodySpace(char* self, __m128* positionAinA, __m128* positionBinB);  // 140ba3510
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj /* src: GUESS (medium) */);  // 140aa2770
 namespace {
 struct TagScope_1410c0ea0 {
@@ -147,7 +147,7 @@ struct HkObj {
 };
 }
 extern "C" long long bhkBinaryAction_LoadBinary(bhkBinaryAction*, NiStream*);  // 1410ed830
-extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* action /* src: GUESS (medium) */, NiStream* a2);  // 1410ed970
+extern "C" __int64 bhkBinaryAction_SaveBinary(bhkBinaryAction* action /* src: GUESS (medium) */, NiStream* stream);  // 1410ed970
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {

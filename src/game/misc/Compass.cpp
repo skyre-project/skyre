@@ -9,16 +9,16 @@
 #include <stdint.h>
 #include <math.h>
 #include "global_names.h"  // global names
-extern "C" float TESObjectCELL_GetNorthRotation(TESObjectCELL* a1);  // 1402c85c0
+extern "C" float TESObjectCELL_GetNorthRotation(TESObjectCELL* self);  // 1402c85c0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" bool Compass_AddTargetEntry(char* a1, char* a2, float* a3, int* a4, unsigned a5);  // 14093c540
-extern "C" int* Map_GetVisibleTarget(int* a1, int* a2, char* a3, int a4, char a5);  // 140999780
-extern "C" bool AreMarkersInSameWorld(char* a1);  // 14099a5a0
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" bool Compass_AddTargetEntry(char* self, char* entries, float* outPos, int* handle, unsigned a5);  // 14093c540
+extern "C" int* Map_GetVisibleTarget(int* result, int* target, char* path, int map, char needsPath);  // 140999780
+extern "C" bool AreMarkersInSameWorld(char* worlds);  // 14099a5a0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 a2, unsigned int a3);  // 140cf72b0
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
+extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 pdata, unsigned int size);  // 140cf72b0
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" float DAT_14182480c;
@@ -79,7 +79,7 @@ struct Slot {
     double value;  // src: GUESS (medium)
 };
 }
-extern "C" long long HUDObject_Teardown(char* a1);  // 14093ba60
+extern "C" long long HUDObject_Teardown(char* self);  // 14093ba60
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 namespace {
 struct Base93BA60 {

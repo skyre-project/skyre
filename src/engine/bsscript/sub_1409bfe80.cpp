@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1409bfe80_arr) == 0x20, "Struct_1409bfe80_arr layout
 }
 struct ScrapArray;
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void BSScript_SimpleValue_dtor(void* a1);  // 141497120
+extern "C" void BSScript_SimpleValue_dtor(void* self);  // 141497120
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 extern "C" void sub_1409bfe80(ScrapArray* arr /* src: GUESS (medium) */) {

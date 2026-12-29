@@ -32,13 +32,13 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);  // 141499d90
-extern "C" long long BSScript_PropertyTypeInfo_GetGetFunction(void* a1, void* a2);  // 1414d6740
+extern "C" long long BSScript_PropertyTypeInfo_GetGetFunction(void* self, void* a2);  // 1414d6740
 extern "C" char* BSScript_ParameterArray_Init(void* a);  // 1414dcfd0
-extern "C" void* BSScript_Internal_VDescTable_ctor(void* a1, unsigned short a2, unsigned short a3);  // 1414dcff0
-extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* a1);  // 1414dd0d0
-extern "C" long long BSScript_Internal_VDescTable_Adopt(void* a1, void* a2);  // 1414dd140
-extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* a1, void* a2, void* a3);  // 1414e1900
-extern "C" void* sub_1414e2c80(void* a1);
+extern "C" void* BSScript_Internal_VDescTable_ctor(void* self, unsigned short firstCount, unsigned short secondCount);  // 1414dcff0
+extern "C" void BSScript_Internal_VDescTable_RemoveTable(void* self);  // 1414dd0d0
+extern "C" long long BSScript_Internal_VDescTable_Adopt(void* self, void* a2);  // 1414dd140
+extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* self, void* lhs, void* rhs);  // 1414e1900
+extern "C" void* sub_1414e2c80(void* obj);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c

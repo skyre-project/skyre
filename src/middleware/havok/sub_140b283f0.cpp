@@ -128,14 +128,14 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
-extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_ctor(void* p1, void* p2, void* p3);  // 140aa64c0
+extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_ctor(void* p1, void* buffer, void* byteSize);  // 140aa64c0
 extern "C" void hkMapBase_dtor(void* p1);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" int64_t hkMapBase_findKey(const Table* self, uint64_t key);  // 140aa6700
-extern "C" int hkMapBase_getSizeInBytesFor(int a1);  // 140aa6930
+extern "C" int hkMapBase_getSizeInBytesFor(int numOfKeys);  // 140aa6930
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const HashTable* table, uint64_t key, uint64_t defaultVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" void* hkbGeneratorOutputUtils_overlayPaletteTrack(short** a1, void* a2);  // 140aec1b0
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" void* hkbGeneratorOutputUtils_overlayPaletteTrack(short** trackIn, void* trackInOut);  // 140aec1b0
 
 namespace {
 __forceinline char* lifo_alloc(int size, int* outAligned) {
@@ -163,6 +163,7 @@ __forceinline void lifo_free(char* p, int aligned) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** inOut /* src: GUESS (medium) */) {
     hkbBoneIndexArray* bones = self->bones;
     int size = 0;
@@ -194,11 +195,11 @@ extern "C" void sub_140b283f0(hkbPoweredRagdollControlsModifier* self, char** in
 
             MapObj map;
             if (reloadedSize > 0) {
-                int v18 = hkMapBase_getSizeInBytesFor(reloadedSize);
+                int byteSize = hkMapBase_getSizeInBytesFor(reloadedSize);
                 int v54;
-                char* mapStorage = lifo_alloc(v18, &v54);
+                char* mapStorage = lifo_alloc(byteSize, &v54);
                 char* savedMapStorage = mapStorage;
-                hkMapBase_unsigned_long_long_unsigned_long_long_ctor(&map, mapStorage, (void*)(uintptr_t)(unsigned int)v18);
+                hkMapBase_unsigned_long_long_unsigned_long_long_ctor(&map, mapStorage, (void*)(uintptr_t)(unsigned int)byteSize);
 
                 int weightsAllocated;
                 float* weights = (float*)lifo_alloc(reloadedSize * 4 + 4, &weightsAllocated);

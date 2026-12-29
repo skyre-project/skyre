@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" __int64 hkMatrix4f_setInverse(__m128* a1, __m128* a2, float a3);  // 140ab6d40
+extern "C" __int64 hkMatrix4f_setInverse(__m128* result, __m128* matrix, float epsilon);  // 140ab6d40
 
 extern "C" __int64 sub_140ab6cf0(__m128* m, float tol) {
     __m128 tmp[4];

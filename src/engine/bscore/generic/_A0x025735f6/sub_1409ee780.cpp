@@ -14,8 +14,8 @@ struct Variant {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
-extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(unsigned long long* a1, char* a2, char* a3);  // 1409e88d0
-extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* a1, char* a2, char* a3);  // 1409e9e50
+extern "C" unsigned long long* BSScript_Internal_VirtualMachine_GetPropertyValue_e88d0(unsigned long long* out, char* a2, char* ctx);  // 1409e88d0
+extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* out, char* formKey, char* vm);  // 1409e9e50
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 

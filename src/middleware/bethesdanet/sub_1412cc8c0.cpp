@@ -25,7 +25,7 @@ extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" unsigned long long sub_1412b4b20();
 extern "C" void DestroyObject_ceb90(void*** a);  // 1412ceb90
-extern "C" long long bnet_Mods_StartListCategories(long long a1, long long a2, long long* a3);  // 1412e37a0
+extern "C" long long bnet_Mods_StartListCategories(long long self, long long a2, long long* callback);  // 1412e37a0
 
 extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ae0d08[];

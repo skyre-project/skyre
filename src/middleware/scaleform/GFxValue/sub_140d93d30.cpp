@@ -51,8 +51,8 @@ struct M128DU {
     }
 };
 
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" int* Scaleform_GFx_TextField_UpdateAndGetGeomData(GFxEditTextCharacter* a1, int* a2, bool a3);  // 140d9e080
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" int* Scaleform_GFx_TextField_UpdateAndGetGeomData(GFxEditTextCharacter* self, int* outPoint, bool a3);  // 140d9e080
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" __m128 xmmword_14183F3D0;

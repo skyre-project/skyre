@@ -156,11 +156,11 @@ extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 extern "C" int BSSoundHandle_GetDuration(int* p);  // 140cc9990
 extern "C" bool Actor_IsTalking(Actor* self);  // 1406754b0
 extern "C" unsigned char AIProcess_GetLipFileFailed(AIProcess* self);  // 1406f6030
-extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(char* a1);  // 1405ec790
-extern "C" void AIProcess_PlayQueuedGreeting(AIProcess* self, char* a2);  // 1406f49f0
+extern "C" Struct_14068ddc0* DialogueItem_GetCurrentResponse(char* self);  // 1405ec790
+extern "C" void AIProcess_PlayQueuedGreeting(AIProcess* self, char* actor);  // 1406f49f0
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" bool DialogueItem_FirstResponse(char* a1);  // 1405ec750
+extern "C" bool DialogueItem_FirstResponse(char* self);  // 1405ec750
 extern "C" void ExtraDataList_RemoveSayToInfoExtra(char* self);  // 14016edb0
 extern "C" void Actor_DialogueConversationCallBack(unsigned int formID, unsigned char param_2);  // 1406a1e50
 namespace {
@@ -184,16 +184,16 @@ extern "C" char Actor_IsImmobile(Actor* self);  // 1406a03b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" bool Actor_RequestRotate_a5bf0(Actor* self, float* v, float t);  // 1406a5bf0
-extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 extern "C" void HighProcessData_ClearHeadtrackTarget(char* self, int idx, char flag);  // 14071dcf0
-extern "C" void HighProcessData_SetHeadtrackTarget(char* s, int idx, TESObjectREFR* p3);  // 14071fa50
+extern "C" void HighProcessData_SetHeadtrackTarget(char* s, int idx, TESObjectREFR* target);  // 14071fa50
 extern "C" char* TESPackage_GetGuardPackageData(const TESPackage* a);  // 14049b3a0
-extern "C" void AIProcess_StartCombatFleePackage(AIProcess* param_1, long long* param_2, Actor* param_3);  // 1406f5730
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, Actor* p3, long long p4);  // 1406f5520
+extern "C" void AIProcess_StartCombatFleePackage(AIProcess* self, long long* param_2, Actor* param_3);  // 1406f5730
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, long long p4);  // 1406f5520
 extern "C" void Actor_SetAngryAtPlayer(Actor* self, unsigned char on);  // 1406864b0
-extern "C" bool Actor_CalculateIsFacingActor(Actor* self, TESObjectREFR* a2);  // 140674dc0
+extern "C" bool Actor_CalculateIsFacingActor(Actor* self, TESObjectREFR* target);  // 140674dc0
 extern "C" void* TESObjectCELL_GetOwner(char* self);  // 1402be530
-extern "C" void AIProcess_ProcessGuardStartTravelToLocation(AIProcess* self, Actor* a2, char* a3);  // 1406eee60
+extern "C" void AIProcess_ProcessGuardStartTravelToLocation(AIProcess* self, Actor* actor, char* outReq);  // 1406eee60
 namespace {
 typedef void (*Vf1)(void*, char);
 typedef char (*VfAim)(void*, void*, int, float, char);

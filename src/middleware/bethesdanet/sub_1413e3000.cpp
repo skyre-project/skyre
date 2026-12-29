@@ -20,10 +20,10 @@ __forceinline void report_err(const char* msg, unsigned int a1) {
 }
 }
 
-extern "C" __int64 sub_1413e3000(unsigned int a1) {
+extern "C" __int64 sub_1413e3000(unsigned int status /* src: GUESS (medium) */) {
     __int64 result;
-    report_err("Unexpected security error: 0x%08X", a1);
-    switch (a1) {
+    report_err("Unexpected security error: 0x%08X", status);
+    switch (status) {
     case 0x80090300:
         result = 0x1000000000003LL;
         break;
@@ -50,11 +50,11 @@ extern "C" __int64 sub_1413e3000(unsigned int a1) {
     case 0x80090331:
     case 0x80090337:
     case 0x80090367:
-        report_err("Unexpected transport error: 0x%08X", a1);
+        report_err("Unexpected transport error: 0x%08X", status);
         result = 0x200000000000FLL;
         break;
     default:
-        report_err("Transport error not handled: 0x%08X", a1);
+        report_err("Transport error not handled: 0x%08X", status);
         result = 0x200000000000FLL;
         break;
     }

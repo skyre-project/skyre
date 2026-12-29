@@ -130,8 +130,8 @@ struct Struct_14149e420_nodeData {
 static_assert(sizeof(Struct_14149e420_nodeData) == 0x30, "Struct_14149e420_nodeData layout");
 }
 extern "C" void BSScript_StackFrame_Clear(BSScript__StackFrame* node);  // 1414a1bf0
-extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* a1, const void* node);  // 14149e7f0
-extern "C" void BSTSmallArray_PopBack(void* a1);  // 1414a2000
+extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* node);  // 14149e7f0
+extern "C" void BSTSmallArray_PopBack(void* self);  // 1414a2000
 // 1414a2000
 namespace {
 struct TagScope_14149e420 {
@@ -191,12 +191,12 @@ static_assert(sizeof(Struct_14149edc0_node) == 0x40, "Struct_14149edc0_node layo
 }
 extern "C" void BSTArray_Clear_ba870(void* self);  // 1403ba870
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" void BSScript_Variable_PreSave(void* a1, BSScript__IVMSaveLoadInterface* a2);  // 141490ac0
+extern "C" void BSScript_Variable_PreSave(void* self, BSScript__IVMSaveLoadInterface* a2);  // 141490ac0
 extern "C" void* BSScript_UnlinkedTypes_Function_ctor(void* self);  // 1414a1170
-extern "C" bool BSScript_BuildUnlinkedFunction(void* a1, void* a2, const BSScript__IVirtualMachine* a3, void* a4);  // 1414a1a00
+extern "C" bool BSScript_BuildUnlinkedFunction(void* a1, void* chainHead, const BSScript__IVirtualMachine* a3, void* a4);  // 1414a1a00
 extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* a1, void* a2);  // 1414ab2b0
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_dtor(void* self);  // 1414d7400
-extern "C" void BSScript_UnlinkedTypes_Function_AddToStringTable(void* a1, void* a2);  // 1414da610
+extern "C" void BSScript_UnlinkedTypes_Function_AddToStringTable(void* unlinked, void* strings);  // 1414da610
 // 1414da610
 namespace {
 
@@ -300,7 +300,7 @@ extern "C" int BSStream_WriteUInt32(char* self, unsigned v);  // 1409b0ce0
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" bool BSScript_Variable_WriteVariable(unsigned* a1, BSMemStorage* a2, char* a3);  // 141490c60
+extern "C" bool BSScript_Variable_WriteVariable(unsigned* self, BSMemStorage* stream, char* ctx);  // 141490c60
 extern "C" bool BSScript_StackFrame_SaveFrame(void* frame, BSMemStorage* stream, char* a3, void* logger, unsigned int stackId, unsigned int idx);  // 14149cf60
 extern "C" bool BSScript_Internal_CodeTasklet_SaveTasklet(BSScript__Internal__CodeTasklet* obj, BSMemStorage* stream);  // 1414cf2f0
 extern "C" void* vtbl_1417e1408[];
@@ -388,8 +388,8 @@ struct Struct_14149f7c0_stack_2 {
 };
 static_assert(sizeof(Struct_14149f7c0_stack_2) == 0xA0, "Struct_14149f7c0_stack_2 layout");
 }
-extern "C" bool BSScript_Variable_ReadVariable(void* a1, const BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* a4, void* a5);  // 141491000
-extern "C" bool BSScript_StackFrame_LoadFrame(void* a1, BSMemStorage* a2, BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* a4, void* a5, unsigned int a6, bool* a7);  // 14149d500
+extern "C" bool BSScript_Variable_ReadVariable(void* self, const BSStorage* stream, const BSScript__IVMSaveLoadInterface* reader, BSScript__IVirtualMachine* log, void* okFlag);  // 141491000
+extern "C" bool BSScript_StackFrame_LoadFrame(void* self, BSMemStorage* reader, BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* logger, void* a5, unsigned int frameIndex, bool* a7);  // 14149d500
 extern "C" char BSScript_Internal_CodeTasklet_LoadTasklet(BSScript__Internal__CodeTasklet*, const BSStorage*, BSScript__IVirtualMachine*);  // 1414cf3e0
 // 1414cf3e0
 namespace {
@@ -480,10 +480,10 @@ struct ScrapArray_14149fc70 {
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" void BSScript_Variable_CastToString(unsigned* a1, char* a2, unsigned a3, char a4, unsigned char a5);  // 1414915c0
-extern "C" void BSScript_Stack_ConvertToStackTrace(Struct_14149e920* a1, char* a2);
-extern "C" void BSScript_Stack_DumpBaseDebugInfo(Struct_14149e920* a1, BSScript__ErrorLogger* a2);  // 1414a0ac0
-extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* a1, unsigned int a2);  // 1414a3350
+extern "C" void BSScript_Variable_CastToString(unsigned* self, char* buf, unsigned bufSize, char quoteStr, unsigned char nameOnly);  // 1414915c0
+extern "C" void BSScript_Stack_ConvertToStackTrace(Struct_14149e920* stack, char* out);
+extern "C" void BSScript_Stack_DumpBaseDebugInfo(Struct_14149e920* self, BSScript__ErrorLogger* arkErrorLogger);  // 1414a0ac0
+extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* self, unsigned int targetOffset);  // 1414a3350
 // 1414a3350
 namespace {
 struct ScrapFixedStrArray {

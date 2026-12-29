@@ -175,25 +175,25 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* a1);  // 1404478e0
+extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* self);  // 1404478e0
 extern "C" void BGSAIOperationsMeter_LogPathing(char* a);  // 140447920
-extern "C" char BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned int* a1);  // 140447930
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
+extern "C" char BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned int* self);  // 140447930
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, PathingRequest* newPtr);  // 140467bc0
-extern "C" void BGSProcedureTravelExecState_UpdateActorSpeed(void* a1, long long** a2, float a3);  // 140489d20
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void BGSProcedureTravelExecState_UpdateActorSpeed(void* self, long long** a2, float a3);  // 140489d20
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" bool TESPackage_GetOncePerDay(char* a);  // 140497320
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" void Actor_InitiateMovementBlockedPackage(void** self);  // 140680db0
-extern "C" unsigned int Actor_InitiateLandingPackageAtLocation(Actor* a1, PackageLocation* a2, bool a3, bool a4);  // 140681110
+extern "C" unsigned int Actor_InitiateLandingPackageAtLocation(Actor* self, PackageLocation* a2, bool setFlag800, bool setFlag1000);  // 140681110
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" char Actor_RequestRotate_a5cc0(Actor* self, float a, float b);  // 1406a5cc0
 extern "C" bool Actor_IsPathValid(Actor* self);  // 1406a6920
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
-extern "C" void ActorEquipManager_UnequipItem(void* a1, Actor* a2, InventoryEntryData* a3, void* a4);  // 1406dc980
+extern "C" void ActorEquipManager_UnequipItem(void* self, Actor* a2, InventoryEntryData* slotInfo, void* a4);  // 1406dc980
 extern "C" bool AIProcess_TestLowProcessFlagsBit6(char* a);  // 1406ea050
 extern "C" void AIProcess_SetLastSeenLocation(char* a, char* b);  // 1406f1360
 extern "C" float* AIProcess_GetLastSeenLocation(AIProcess* a);  // 1406f1390
@@ -263,15 +263,15 @@ extern "C" char* DAT_143242650;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, char* key);  // 1404d71a0
-extern "C" void sub_1406681b0(char* a1, char* a2, IAIWorldLocation* a3);
+extern "C" void sub_1406681b0(char* self, char* obj, IAIWorldLocation* a3);
 extern "C" bool Actor_IsWaitingOnPath(Actor* self);  // 1406a6960
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void BSPathingLocation_dtor_b6ab0(void* a1);  // 1411b6ab0
-extern "C" bool BSPathingLocation_GetNavMeshInfos(long long a1, long long a2);  // 1411b6df0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" bool BSPathingLocation_GetNavMeshInfos(long long self, long long a2);  // 1411b6df0
 namespace {
 
 struct RefObj_1404899c0 {
@@ -321,7 +321,7 @@ struct Functor {
 extern "C" float DAT_141b5be68;
 extern "C" void* AIProcess_GetActorPackage(AIProcess*);  // 1407220d0
 extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(void*, unsigned char);  // 1406e1410
-extern "C" unsigned short AIProcess_CalculateMoveMode(long long param_1, long long* param_2, float param_3, float param_4, float param_5, char param_6, char param_7);  // 1406f59a0
+extern "C" unsigned short AIProcess_CalculateMoveMode(long long self, long long* param_2, float param_3, float param_4, float param_5, char forceFlag, char param_7);  // 1406f59a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1404883c0  name: BGSProcedureTravelExecState::~BGSProcedureTravelExecState  // src: GUESS (confidence: medium) (resets vptr, releases child at +0x8 and refcounted member at +0x18, then restores base vptr)

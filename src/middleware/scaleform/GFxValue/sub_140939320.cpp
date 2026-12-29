@@ -28,6 +28,7 @@ struct VecGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140939320(EnemyHealth* self) {
     Slot s;
     VecGuard g = {&s};
@@ -39,10 +40,10 @@ extern "C" void sub_140939320(EnemyHealth* self) {
     using slf_v7_t1 = long long;
     slf_v7_t1& viewFlags = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x28);
     static_assert(sizeof(slf_v7_t1) <= 0x8, "splitlocal_fix: v8 overruns its retail slot");
-    // recneighbour: v9 / v10 / v11 [rsp+0xc0/0x100/0x140] are +0x60 / +0xa0 / +0xe0 of the record v7 (retail rsp+0x60):
+    // recneighbour: matrix / v10 / v11 [rsp+0xc0/0x100/0x140] are +0x60 / +0xa0 / +0xe0 of the record v7 (retail rsp+0x60):
     // sub_140cf5500 / sub_140cf7330 read and write 0xe2 bytes through v7, the flags word v11 tells them which members
     // are set. As separate locals the callees saw garbage flags and members (and wrote past our 0x30-byte record).
-    char(&v9)[64] = *reinterpret_cast<char(*)[64]>(slf_v7 + 0x60);
+    char(&matrix)[64] = *reinterpret_cast<char(*)[64]>(slf_v7 + 0x60);
     char(&matrixStorage)[64] = *reinterpret_cast<char(*)[64]>(slf_v7 + 0xa0);
     short& viewState = *reinterpret_cast<short*>(slf_v7 + 0xe0);
 
@@ -58,7 +59,7 @@ extern "C" void sub_140939320(EnemyHealth* self) {
     GFxValue_ObjectInterface_Invoke((void**)self->healthMeter, (char*)self->unk48, 0, str_SetPercent,
                                     (char*)&s, 1, ((int)self->unk40 & 0x8f) == 8);
     if (((int)self->unk58 & 0x8f) == 8) {
-        NiMatrix4_SetIdentity(v9);
+        NiMatrix4_SetIdentity(matrix);
         NiMatrix4_SetIdentity(matrixStorage);
         viewState = 0;
         GFxValue_ObjectInterface_GetDisplayInfo(self->nameFrame, self->unk60, pinfo);

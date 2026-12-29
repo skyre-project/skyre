@@ -340,7 +340,7 @@ namespace {
 typedef void (*VisitFn1)(long long, long long);
 typedef void (*VisitFn2)(void*, void*);
 }
-extern "C" void* sub_14016e0c0(void* p1);
+extern "C" void* sub_14016e0c0(void* self);
 extern "C" void sub_1405eec80(char* self, long long* l, bool flag);
 extern "C" long long* BSSimpleList_MenuTopic_DeletingDtor(void* self, unsigned flags);  // 1405f2390
 extern "C" char* MenuTopic_DeletingDtor(char* self, unsigned flags);  // 1405f2420
@@ -521,13 +521,13 @@ struct ListNode {
 }
 extern "C" long long TESObjectREFR_AdvanceDialogueMenu();  // 1402e0620
 extern "C" long long TESTopicInfo_RunResult(TESTopicInfo* handlerObj /* src: GUESS (medium) */, int notifyKind /* src: GUESS (low) */, void* idPtr /* src: GUESS (low) */, char notifyFlag /* src: GUESS (low) */);  // 1403f2bb0
-extern "C" void TESObjectREFR_SetSayToTopicInfo(char* self, void* a2);  // 140300c30
+extern "C" void TESObjectREFR_SetSayToTopicInfo(char* self, void* extraData);  // 140300c30
 extern "C" void TESObjectREFR_SetSayToTopic(char* self, void* a2);  // 140300c60
-extern "C" void* TESTopic_CreateDialogueItem(TESTopic* p1, void* p2, void* p3, void* p4, void* p5, void* p6);  // 1403ef230
+extern "C" void* TESTopic_CreateDialogueItem(TESTopic* self, void* apSpeaker, void* apTarget, void* p4, void* apPreviousTopic, void* apConversationList);  // 1403ef230
 extern "C" DialogueResponseEntry* MenuTopic_ctor(DialogueResponseEntry* record, TESQuest* sourceStream, TESTopic* topic, TESTopicInfo* animRef, char* parentRec, char flagOnly);  // 1405ed830
 extern "C" void MenuTopicManager_ProcessCurrentTopic(MenuTopicManager* self, char skipOwner, char forceFlag);  // 1405efb90
 extern "C" long long MenuTopicManager_LoadNextTopicList(MenuTopicManager* self);  // 1405f04b0
-extern "C" void MenuTopicManager_SkipText(char* a1);  // 1405f0820
+extern "C" void MenuTopicManager_SkipText(char* self);  // 1405f0820
 extern "C" void DialogueMenuUtils_ShowDialogueTopicList(char flag);  // 14098e4e0
 extern "C" void SendDialogueMenuUpdate();  // 14098e5a0
 extern "C" char DAT_143211afa;
@@ -613,7 +613,7 @@ struct RefGuard_1405f0a50 {
 };
 }
 extern "C" float AIProcess_GetGreetingTimer(char* p);  // 1406f6fa0
-extern "C" void* TESTopic_GetBestTopicInfo(TESTopic* a2, char* flag, long long h, long long g, char z, void* a3, long long z2);  // 1403ef3c0
+extern "C" void* TESTopic_GetBestTopicInfo(TESTopic* self, char* flag, long long h, long long g, char z, void* forTopic, long long z2);  // 1403ef3c0
 namespace {
 struct Ref {
     char* p;
@@ -750,13 +750,13 @@ static_assert(sizeof(Struct_1405f0ad0_actor) == 0x100, "Struct_1405f0ad0_actor l
 }
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" void TESObjectREFR_Speak(void* a, void* b);  // 1402e0990
-extern "C" TESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(long long param_1, unsigned int param_2, unsigned int param_3, long long param_4, long long param_5, unsigned long long param_6, unsigned long long param_7);  // 14053bdd0
+extern "C" TESTopicInfo* BGSStoryTeller_GetRunningQuestTopicInfo(long long self, unsigned int param_2, unsigned int param_3, long long param_4, long long param_5, unsigned long long param_6, unsigned long long param_7);  // 14053bdd0
 extern "C" void* BSTScatterTable_FindValue(unsigned long long key);  // 1405f2690
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" void sub_14067e0a0(char* a);
 extern "C" bool AIProcess_CheckforNewPackage(long long* self, Actor* a, unsigned char force);  // 1406e8240
 extern "C" void* AIProcess_GetSandboxLocation(AIProcess* a);  // 1406f2210
-extern "C" void AIProcess_CreateFollownoEscort(AIProcess* a1, Actor* a2, bool a3, bool a4);  // 1406f3370
+extern "C" void AIProcess_CreateFollownoEscort(AIProcess* process, Actor* a2, bool a3, bool a4);  // 1406f3370
 extern "C" void AIProcess_SetHigh_TalkingToPC(char* a, bool b);  // 1406f51a0
 extern "C" void AIProcess_SetProcedureEvalTimer(char* a, float b);  // 1406f5ea0
 extern "C" long long* AIProcess_ClearCurrentDataforProcess(long long param_1, Actor* param_2);  // 140726820

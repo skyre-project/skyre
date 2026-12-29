@@ -9,11 +9,11 @@ struct Struct_140a84090_a1 {
 };
 static_assert(sizeof(Struct_140a84090_a1) == 0x10, "Struct_140a84090_a1 layout");
 }
-extern "C" int Json_Value_size(void* a1);  // 140a8ef90
+extern "C" int Json_Value_size(void* self);  // 140a8ef90
 
-extern "C" bool sub_140a84090(Struct_140a84090_a1* a1) {
-    unsigned char v = *(unsigned char*)&a1->unk08;
+extern "C" bool sub_140a84090(Struct_140a84090_a1* self /* src: GUESS (medium) */) {
+    unsigned char v = *(unsigned char*)&self->unk08;
     if (v == 0 || (unsigned char)(v - 6) <= 1)
-        return Json_Value_size(a1) == 0;
+        return Json_Value_size(self) == 0;
     return false;
 }

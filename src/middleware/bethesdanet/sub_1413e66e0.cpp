@@ -32,11 +32,11 @@ struct SmallStr {
 };
 }
 
-extern "C" int sub_1413e66e0(long long a1, long long a2, double* out /* src: GUESS (medium) */) {
+extern "C" int sub_1413e66e0(long long json /* src: GUESS (medium) */, long long str /* src: GUESS (medium) */, double* out /* src: GUESS (medium) */) {
     unsigned long long numberText[2];
     numberText[0] = 0;
     numberText[1] = 0;
-    int result = bnet_JsonNode_Find((void*)a1, (void*)a2, numberText, 4);
+    int result = bnet_JsonNode_Find((void*)json, (void*)str, numberText, 4);
     if (result == 0) {
         SmallStr s;
         FixedString_Append_fb060(&s, (const char*)numberText[0], numberText[1]);

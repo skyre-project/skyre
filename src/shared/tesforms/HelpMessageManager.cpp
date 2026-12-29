@@ -18,8 +18,8 @@ struct Struct_140931ab0_item {
 static_assert(sizeof(Struct_140931ab0_item) == 0x20, "Struct_140931ab0_item layout");
 }
 struct BGSLoadGameBuffer;
-extern "C" void BSTArray_ConstructItems_321c0(void** a1, unsigned int a2, unsigned int a3);  // 1409321c0
-extern "C" void sub_140932250(void* a1, unsigned int a2, unsigned int a3);
+extern "C" void BSTArray_ConstructItems_321c0(void** entriesBase, unsigned int startIndex, unsigned int count);  // 1409321c0
+extern "C" void sub_140932250(void* a1, unsigned int index, unsigned int count);
 extern "C" bool BSTArrayHeapAllocator_Allocate(clib::BSTArray<void>* arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(clib::BSTArray<void>* arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100

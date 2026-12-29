@@ -10,7 +10,7 @@ struct Struct_14062bb20_data {
 };
 static_assert(sizeof(Struct_14062bb20_data) == 0x20, "Struct_14062bb20_data layout");
 }
-extern "C" void BSTHashMap_dtor_2bf20(void* a1);  // 14062bf20
+extern "C" void BSTHashMap_dtor_2bf20(void* self);  // 14062bf20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30

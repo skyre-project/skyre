@@ -5,8 +5,8 @@
 #include "types/hkpCdBody.h"
 #include <stdint.h>
 #include "types/hkpListAgent.h"
-extern "C" long long hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(void* a1, void* a2, void* a3, void* a4);
-extern "C" __int64 hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0(__int64 a1, __int64 a2, __int64 a3, __int64 a4);
+extern "C" long long hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(void* bodyA, void* bodyB, void* input, void* collector);
+extern "C" __int64 hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0(__int64 bodyA, __int64 bodyB, __int64 input, __int64 collector);
 
 // sub_140c8b2a0  name: hkpListAgent::getClosestPoints  // src: HAVOK_SDK (slot 0x4 of hkpListAgent: void getClosestPoints(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollision; class hkpListAgent by the exe's RTTI, vtbl_141a1abc8+0x20)
 // sub_140c8b2a0: argument-shifting thunk to sub_140c8ba60

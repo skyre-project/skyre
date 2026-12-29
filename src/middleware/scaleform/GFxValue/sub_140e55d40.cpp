@@ -50,10 +50,10 @@ struct Struct_140e55d40_v12 {
 static_assert(sizeof(Struct_140e55d40_v12) == 0x298, "Struct_140e55d40_v12 layout");
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
-extern "C" unsigned long long GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, void* param_4);  // 140d12990
-extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long param_1, long long param_2, long long param_3, long long* param_4, void* param_5, char param_6);  // 140d12b80
+extern "C" unsigned long long GASObject_GetMemberRaw(long long objectInterface, long long* strings, long long* name, void* value);  // 140d12990
+extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long prototypePart, long long self, long long strings, long long* name, void* result, char isBuiltinConstructor);  // 140d12b80
 
-extern "C" char sub_140e55d40(long long a1, Struct_140e55d40_a2* stringContext, long long* name, void* value) {
+extern "C" char sub_140e55d40(long long objectInterface /* src: GUESS (medium) */, Struct_140e55d40_a2* stringContext, long long* name, void* value) {
     Struct_140e55d40_v12* unk00 = (Struct_140e55d40_v12*)stringContext->unk00;
     Struct_140e55d40_v7* object = (Struct_140e55d40_v7*)*name;
     bool matchesConstructor;
@@ -84,7 +84,7 @@ extern "C" char sub_140e55d40(long long a1, Struct_140e55d40_a2* stringContext, 
         if (matchesProto)
             goto L_match;
     }
-    return GASObject_GetMemberRaw(a1, (long long*)stringContext, name, value);
+    return GASObject_GetMemberRaw(objectInterface, (long long*)stringContext, name, value);
 L_match:
-    return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x68, a1 - 0x20, (long long)stringContext, name, value, isConstructor2);
+    return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x68, objectInterface - 0x20, (long long)stringContext, name, value, isConstructor2);
 }

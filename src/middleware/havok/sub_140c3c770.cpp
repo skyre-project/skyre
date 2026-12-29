@@ -39,7 +39,7 @@ struct ArrData {
 };
 }
 
-extern "C" __int64 hkNativePackfileUtils_getRequiredSize(void* a1);  // 140c3c8c0
+extern "C" __int64 hkNativePackfileUtils_getRequiredSize(void* file);  // 140c3c8c0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkNativePackfileUtils_LoadSections(void* a1, int a2, char* a3, int a4, void* a5);  // 140c3c950
 extern "C" void hkArray_char_hkContainerHeapAllocator_swap(char* a, char* b);  // 140c3d890

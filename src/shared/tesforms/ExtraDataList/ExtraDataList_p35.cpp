@@ -59,8 +59,8 @@ static_assert(sizeof(Struct_1401657c0_holder) == 0x18, "Struct_1401657c0_holder 
 }
 // Lock guard at a1+0x18: acquire in scope, release on exit; conditionally invokes sub_14017f8b0 when sub_14017e840 returns non-null.
 struct BSExtraData;
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);
-extern "C" void BaseExtraList_RemoveExtraByType(void* param_1, unsigned long long param_2) throw(...);
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);
+extern "C" void BaseExtraList_RemoveExtraByType(void* self, unsigned long long param_2) throw(...);
 // 140ce3520
 namespace {
 struct LockGuard_1401662a0 {

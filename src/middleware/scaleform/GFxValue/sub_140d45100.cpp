@@ -3,7 +3,7 @@
 #include "types/GFxPlaceObject.h"
 struct BR;
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
-extern "C" int GFxStreamContext_ReadMatrix(BR* a1, char* a2);  // 140d78f30
+extern "C" int GFxStreamContext_ReadMatrix(BR* self, char* out);  // 140d78f30
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" bool sub_140d45100(GFxPlaceObject* self, unsigned long long dataSz) {

@@ -30,9 +30,10 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" void GFxStream_ReadStringWithLength_79810(Struct_140d271d0* self, void* p);  // 140d79810
 extern "C" void GFxLogBase_LogParse_634c0(char* self, char* rdx, unsigned r8, int r9, unsigned s20, __int64 s28, __int64 s30, unsigned short s38, unsigned short s40);  // 140d634c0
-extern "C" void GFx_AddImageFileResource(int* out, char* self, int* p12, __int64 p13, __int64 p14, unsigned short s28, unsigned short s30, unsigned short s38, bool s40);  // 140e0e950
+extern "C" void GFx_AddImageFileResource(int* out, char* self, int* resourceId, __int64 fileName, __int64 exportName, unsigned short s28, unsigned short s30, unsigned short s38, bool s40);  // 140e0e950
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e0cee0(GFxLoadProcess* object /* src: GUESS (low) */, unsigned* tagInfo /* src: GUESS (high) */) {
     Struct_140d271d0* unk3E8 = (Struct_140d271d0*)(char*)object->pAltStream;
     if (!unk3E8)
@@ -47,9 +48,9 @@ extern "C" __int64 sub_140e0cee0(GFxLoadProcess* object /* src: GUESS (low) */, 
     unsigned char* buf = (unsigned char*)unk3E8->unk60;
     int v5 = buf[unk4C] | (buf[unk4C + 1] << 8);
     unk3E8->unk4C = unk4C + 2;
-    unsigned short v6 = GFxLoadProcess_ReadU16((char*)object);
-    unsigned short v7 = GFxLoadProcess_ReadU16((char*)object);
-    unsigned short v8 = GFxLoadProcess_ReadU16((char*)object);
+    unsigned short format = GFxLoadProcess_ReadU16((char*)object);
+    unsigned short targetWidth = GFxLoadProcess_ReadU16((char*)object);
+    unsigned short targetHeight = GFxLoadProcess_ReadU16((char*)object);
     // splitlocal_fix: retail stack record rsp+0xa8..0xb8 {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x8 + 0x10];
     using slf_v13_t0 = unsigned __int64;
@@ -71,9 +72,9 @@ extern "C" __int64 sub_140e0cee0(GFxLoadProcess* object /* src: GUESS (low) */, 
     GString_ctor_fc9d0(&v13);
     GFxStream_ReadStringWithLength_79810(unk3E8, &v14);
     GFxStream_ReadStringWithLength_79810(unk3E8, &v13);
-    GFxLogBase_LogParse_634c0((char*)unk3E8, "  DefineExternalImage: tagInfo.TagType = %d, id = 0x%X, fmt = %d, name = '%s', exp = '%s', w = %d, h = %d\n", *tagInfo, v5, v6, (v13 & ~3ULL) + 0xc, (v14 & ~3ULL) + 0xc, v7, v8);
+    GFxLogBase_LogParse_634c0((char*)unk3E8, "  DefineExternalImage: tagInfo.TagType = %d, id = 0x%X, fmt = %d, name = '%s', exp = '%s', w = %d, h = %d\n", *tagInfo, v5, format, (v13 & ~3ULL) + 0xc, (v14 & ~3ULL) + 0xc, targetWidth, targetHeight);
     v12 = v5;
-    GFx_AddImageFileResource(&v10, (char*)object, &v12, (v13 & ~3ULL) + 0xc, (v14 & ~3ULL) + 0xc, v6, v7, v8, true);
+    GFx_AddImageFileResource(&v10, (char*)object, &v12, (v13 & ~3ULL) + 0xc, (v14 & ~3ULL) + 0xc, format, targetWidth, targetHeight, true);
     if (!v10 && v11)
         GFxResource_Release_07fb0((void**)v11);
     __int64 result = (unsigned)_InterlockedExchangeAdd(&((GString__DataDesc*)(v13 & ~3ULL))->RefCount, -1);

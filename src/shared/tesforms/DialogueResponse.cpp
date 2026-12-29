@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1405ed020_ownerObj) == 0x8, "Struct_1405ed020_ownerO
 extern "C" void* sub_1403eccf0(void* p);
 extern "C" bool BSString_Set_0d710(void* self, const char* v, unsigned int z);  // 14010d710
 extern "C" unsigned long long sub_1405ed570(TESTopicInfo* p);
-extern "C" bool TESResponse_GetAudioFullPath(void* src, void* buf, void* owner, TESTopic* a2, TESTopicInfo* a3);  // 1403ed0b0
+extern "C" bool TESResponse_GetAudioFullPath(void* src, void* buf, void* owner, TESTopic* apOwnerTopic, TESTopicInfo* apOwnerInfo);  // 1403ed0b0
 extern "C" unsigned long long* BSFixedString_write(void* dst, const char* buf);  // 140eb1120
 typedef void* (*VFn)(void*);
 struct BGSSaveGameBuffer;

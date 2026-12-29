@@ -21,17 +21,17 @@ struct Struct_141486990_self {
 static_assert(sizeof(Struct_141486990_self) == 0x10A0, "Struct_141486990_self layout");
 }
 #pragma strict_gs_check(on)
-extern "C" void FixedString_ctor_90280(void* out, long long a3);  // 141390280
+extern "C" void FixedString_ctor_90280(void* out, long long text);  // 141390280
 extern "C" void FixedString_assign_79d10(void* self, void* p);  // 141479d10
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 // Conditionally releases a held object via global hook, then dispatches vfunc +0x28.
-extern "C" long long sub_141486990(Struct_141486990_self* self /* src: GUESS (medium) */, long long a2, long long a3) {
+extern "C" long long sub_141486990(Struct_141486990_self* self /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */) {
     void* v6[68];
     if (self->unk08 == 0) {
         if (self->unk1098 != 0) {
-            FixedString_ctor_90280(v6, a3);
+            FixedString_ctor_90280(v6, text);
             FixedString_assign_79d10((self->unk1098)->unk90, v6);
             if (v6[0]) {
                 if (g_bnet_ModDetails_dtor_pItem) {
@@ -41,5 +41,5 @@ extern "C" long long sub_141486990(Struct_141486990_self* self /* src: GUESS (me
             }
         }
     }
-    return (*(long long (**)(void*, long long))(*(char**)self + 0x28))(self, a2);
+    return (*(long long (**)(void*, long long))(*(char**)self + 0x28))(self, error);
 }

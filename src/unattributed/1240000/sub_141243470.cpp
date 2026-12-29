@@ -46,8 +46,8 @@ struct Struct_141243470_start {
 static_assert(sizeof(Struct_141243470_start) == 0x28, "Struct_141243470_start layout");
 }
 
-extern "C" unsigned char NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(void* a1, void* a2, int a3, void* a4, void* a5);  // 1412438f0
-extern "C" float AngleSinCosArc_GetAngleLength(void* a1);  // 141244080
+extern "C" unsigned char NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(void* pathArray, void* arAngle, int aeDir, void* arPOV, void* arLocation);  // 1412438f0
+extern "C" float AngleSinCosArc_GetAngleLength(void* self);  // 141244080
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" long long BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(long long a1, long long a2, long long a3, long long a4);  // 14120b960
 extern "C" __m128 DAT_141b5c730;  // sign mask

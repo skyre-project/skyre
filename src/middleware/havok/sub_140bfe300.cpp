@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140bfe300_p) == 0x10, "Struct_140bfe300_p layout");
 extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" float crt_sinf(float);  // 1415a98ee
 
-extern "C" void sub_140bfe300(Struct_140bfe300_p* a1) {
-    Struct_140bfe300_p* p = a1;
+extern "C" void sub_140bfe300(Struct_140bfe300_p* vector /* src: GUESS (low) */) {
+    Struct_140bfe300_p* p = vector;
     float y = p->unk04;
     float c1 = crt_cosf(p->unk08);
     float v3 = c1 * p->unk00;

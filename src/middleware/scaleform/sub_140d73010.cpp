@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140d73010_alloc) == 0x48, "Struct_140d73010_alloc la
 
 extern "C" void* GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(size_t size, void* heap);  // 140d6fa40
 extern "C" void GNumericBase_ReadPrintFormat(void* self, const void* str);  // 140d73eb0
-extern "C" char GMsgFormat_ReplaceFormatter(char* a1, unsigned long long a2, unsigned long long a3, unsigned char a4);  // 140d74140
+extern "C" char GMsgFormat_ReplaceFormatter(char* self, unsigned long long oldf, unsigned long long newf, unsigned char allocated);  // 140d74140
 extern "C" char vtbl_141a2d290[];
 
 namespace {

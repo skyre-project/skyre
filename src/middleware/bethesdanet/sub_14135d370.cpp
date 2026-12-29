@@ -43,12 +43,12 @@ extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  /
 extern "C" void AddLanguageHeader(Client* self, SP sp);  // 1413d40c0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* a2, unsigned char* a3, unsigned long long* a4) {
+extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, unsigned char* parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
     unsigned long long v21[506];
     Struct_14135d370_v8* urlText = (Struct_14135d370_v8*)bnet_Construct_bnet_Url_AppendSearchParams_d2010(v21, str_ugcmodsV2CollectionMe);
-    if (a3[0x359]) {
+    if (parameter[0x359]) {
         const char* v9 = str_false;
-        if (a3[0x358])
+        if (parameter[0x358])
             v9 = str_true;
         bnet_Url_AppendParameter(v21, str_draft, (void*)v9);
     }
@@ -58,10 +58,10 @@ extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* a2, u
     bnet_Request_ctor_d39a0(self, 0xA, unk20, 0, 0, 0);
     self->unk00 = bnet_Mods_ListCollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = callback[0];
+    self->unk23030 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5d7f0(self);
     void* v16 = wstr_ApplicationJson;
@@ -78,24 +78,24 @@ extern "C" char* sub_14135d370(Struct_14134b2f0* self, unsigned long long* a2, u
     SP v17;
     v17.p = 0;
     v17.c = 0;
-    volatile long* c1 = (volatile long*)a2[1];
+    volatile long* c1 = (volatile long*)session[1];
     if (c1)
         _InterlockedIncrement(c1 + 2);
-    v17.p = (void*)a2[0];
-    v17.c = (volatile long*)a2[1];
+    v17.p = (void*)session[0];
+    v17.c = (volatile long*)session[1];
     bnet_Request_AddSessionToken((Client*)self, v17, false);
-    if (a3[0x158]) {
+    if (parameter[0x158]) {
         SP copy;
         copy.p = 0;
         copy.c = 0;
-        volatile long* c2 = (volatile long*)a2[1];
+        volatile long* c2 = (volatile long*)session[1];
         if (c2)
             _InterlockedIncrement(c2 + 2);
-        copy.p = (void*)a2[0];
-        copy.c = (volatile long*)a2[1];
+        copy.p = (void*)session[0];
+        copy.c = (volatile long*)session[1];
         AddLanguageHeader((Client*)self, copy);
     }
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);

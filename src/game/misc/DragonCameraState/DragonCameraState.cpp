@@ -63,7 +63,7 @@ extern "C" char DAT_1418ecd58[];
 extern "C" unsigned int DAT_14219e55c;
 extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;
-extern "C" long long ThirdPersonState_End(ThirdPersonState* a1);  // 1408fd4e0
+extern "C" long long ThirdPersonState_End(ThirdPersonState* self);  // 1408fd4e0
 extern "C" void* ThirdPersonState_ProcessButton(void* a1, float* a2, void* a3);  // 1408fdd20
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
@@ -101,7 +101,7 @@ extern "C" unsigned char sub_1407ae0e0(char* a);
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" void PlayerCamera_GetCameraTarget(char* a);  // 1408fb240
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void WrapAngleToRange(float* a1, float a2, float a3);  // 14055d520
+extern "C" void WrapAngleToRange(float* value, float rangeMin, float rangeMax);  // 14055d520
 extern "C" char Actor_UsesHorseControls(Actor* self);  // 1406ab930
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
 extern "C" float* CombatUtilities_GetAngleToProjectedPoint(float* out, const float* from, const float* to);  // 140867050

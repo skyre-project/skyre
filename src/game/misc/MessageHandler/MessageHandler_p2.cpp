@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_14332ded9;
 extern "C" char str_141a6be10[];
-extern "C" long long MessageHandler_ShowMessageBoxWithCBTHook(long long a1, const char* s, unsigned int v);  // 140fdcc60
+extern "C" long long MessageHandler_ShowMessageBoxWithCBTHook(long long self, const char* s, unsigned int v);  // 140fdcc60
 extern "C" void* DAT_14332dee0;
 extern "C" HHOOK DAT_14332def0;
 extern "C" char DAT_1420cf708;

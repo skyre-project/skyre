@@ -117,6 +117,7 @@ extern "C" void hkSimpleContactConstraintDataBuildJacobian(void* p, void* arg, b
 extern "C" void hkpConstraintAtoms_BuildJacobian(void* p, unsigned int n, void* arg, void* out);  // 140c1f070
 
 struct Opaque_14110afd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14110afd0(__m128i* a1, Opaque_14110afd0_a2* object /* src: GUESS (low) */, Struct_1410db0c0* oldJob) {
     Struct_14110afd0_Value* Value = (Struct_14110afd0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110afd0_v7* unk08 = (Struct_14110afd0_v7*)Value->unk08;
@@ -181,12 +182,12 @@ extern "C" long long sub_14110afd0(__m128i* a1, Opaque_14110afd0_a2* object /* s
             ((unsigned int*)&writeInput)[3] = (((Struct_14110afd0_p_3*)p)->unk2E);
             solverInput = *(__m128i*)p->unk08;
             ((unsigned long long*)&instanceInput)[0] = (((Struct_14110afd0_p_3*)p)->unk10);
-            unsigned short v26 = (((Struct_14110afd0_p_3*)p)->unk28);
+            unsigned short size = (((Struct_14110afd0_p_3*)p)->unk28);
             void* v27 = (*(void**)p);
             if (*(unsigned short*)v27 == 0x19)
                 hkSimpleContactConstraintDataBuildJacobian(v27, &jacobianInput[0], true, &unk18);
             else
-                hkpConstraintAtoms_BuildJacobian(v27, v26, &jacobianInput[0], &unk18);
+                hkpConstraintAtoms_BuildJacobian(v27, size, &jacobianInput[0], &unk18);
             --unk28;
         } while (unk28);
     }

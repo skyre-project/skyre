@@ -158,6 +158,7 @@ extern "C" void sub_140bf1590(int a, long long b, void* c, void* d);
 extern "C" void hkbGeneratorOutputUtils_setPoseLocalSpaceMapped(void* a, void* b, void* c, void* d);  // 140ad8860
 extern "C" void hkaSkeletonUtils_transformModelPoseToLocalPose(long long a, void* b, void* c, void* d);  // 140bf1410
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void __fastcall sub_140ac9dd0(Struct_140ac8b80* self, unsigned long long context, unsigned long long* output) {
     if (!self->unkA0 && self->unk90) {
         int numPoses = ((Struct_140ac9dd0_x20*)(((Struct_140ac9dd0_x50_b*)(*(unsigned long long*)(*(unsigned long long*)context + 0x50)))->unk20))->unk30;
@@ -165,17 +166,17 @@ extern "C" void __fastcall sub_140ac9dd0(Struct_140ac8b80* self, unsigned long l
         self->unkA0 = hkMemoryRouter_easyAlloc((void**)(unsigned long long)Value->heap, (int)(0x30 * numPoses));
 
         // retail: mov rax,[rbp+0x88]; mov rcx,[rax+0x40]; mov ebx,[rcx+0x30] (ours dereferenced unk88 once more)
-        int v8 = ((Struct_140ac9dd0_unk40*)(((Struct_140ac9dd0_unk88*)self->unk88)->unk40))->unk30;
+        int count = ((Struct_140ac9dd0_unk40*)(((Struct_140ac9dd0_unk88*)self->unk88)->unk40))->unk30;
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         unsigned long long current = (unsigned long long)memoryRouter->stack.cur;
-        int v11 = (0x30 * v8 + 0x7F) & 0xFFFFFF80;
+        int v11 = (0x30 * count + 0x7F) & 0xFFFFFF80;
         unsigned long long newCurrent = current + (long long)v11;
         if (v11 > memoryRouter->stack.slabSize || newCurrent > (unsigned long long)memoryRouter->stack.end)
             current = (unsigned long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, v11);
         else
             *(unsigned long long*)&memoryRouter->stack.cur = newCurrent;
 
-        sub_140bf1590(v8, (long long)*output + ((Struct_140ac9dd0_output*)(*output))->unk14,
+        sub_140bf1590(count, (long long)*output + ((Struct_140ac9dd0_output*)(*output))->unk14,
                       (void*)self->unk90, (void*)current);
 
         Struct_140ac9dd0_v13* skeleton = (Struct_140ac9dd0_v13*)((Struct_140ac9dd0_unk50*)(((Struct_140ac9dd0_unk80*)self->unk80)->unk50))->unk20;
@@ -202,9 +203,9 @@ extern "C" void __fastcall sub_140ac9dd0(Struct_140ac8b80* self, unsigned long l
         hkaSkeletonUtils_transformModelPoseToLocalPose(v20, (void*)skeleton->unk18, (void*)reloadedCurrent, self->unkA0);
 
         hkMemoryRouter* releaseRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v22 = (allocatedBytes + 0xF) & 0xFFFFFFF0;
-        if (allocatedBytes > releaseRouter->stack.slabSize || reloadedCurrent + (long long)v22 != (unsigned long long)releaseRouter->stack.cur || (unsigned long long)releaseRouter->stack.firstNonLifoEnd == reloadedCurrent)
-            hkLifoAllocator_slowBlockFree(releaseRouter, (void*)reloadedCurrent, v22);
+        int size = (allocatedBytes + 0xF) & 0xFFFFFFF0;
+        if (allocatedBytes > releaseRouter->stack.slabSize || reloadedCurrent + (long long)size != (unsigned long long)releaseRouter->stack.cur || (unsigned long long)releaseRouter->stack.firstNonLifoEnd == reloadedCurrent)
+            hkLifoAllocator_slowBlockFree(releaseRouter, (void*)reloadedCurrent, size);
         else
             *(unsigned long long*)&releaseRouter->stack.cur = reloadedCurrent;
 

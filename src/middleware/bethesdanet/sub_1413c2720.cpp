@@ -9,19 +9,19 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413c2720(Struct_14134b620* a1, char flag) {
+extern "C" void* sub_1413c2720(Struct_14134b620* self /* src: GUESS (medium) */, char flag) {
     try {
-        a1->unk00 = bnet_Account_ExtServiceRetrieveAccountRequest_Base_vftable;
-        void (*fn)(void*) = *(void (**)(void*))(&a1->unk23030);
+        self->unk00 = bnet_Account_ExtServiceRetrieveAccountRequest_Base_vftable;
+        void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
         if (fn)
-            fn(a1->unk23028);
-        a1->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&a1->unk21FB8);
-        bnet_Request_dtor_283c0((char*)a1);
+            fn(self->unk23028);
+        self->unk23028 = 0;
+        bnet_TextBuffers_Clear((void**)&self->unk21FB8);
+        bnet_Request_dtor_283c0((char*)self);
         if (flag & 1)
-            ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x23040);
+            ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x23040);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

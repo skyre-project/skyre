@@ -32,7 +32,7 @@ extern "C" void FreeBlockAndNull(void* pp /* src: GUESS (medium) */);  // 14010d
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n /* src: GUESS (medium) */);  // 14010ec50
 extern "C" void BSTArray_BSFixedString_dtor(void* self /* src: GUESS (low) */);  // 1401c6510
 extern "C" Rec* Rec_ctor_74320(Rec* dst /* src: GUESS (medium) */, const Rec* src /* src: GUESS (medium) */);  // 140a74320
-extern "C" char* Rec_UninitializedCopyRange(void* a1, void* a2, void* a3, void* a4);  // 140a74e40
+extern "C" char* Rec_UninitializedCopyRange(void* a1, void* src, void* end, void* dst);  // 140a74e40
 extern "C" __declspec(noreturn) void std_Xlength_error_74ed0();
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(void* self /* src: GUESS (low) */);  // 14125ad10

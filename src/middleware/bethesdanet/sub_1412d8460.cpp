@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1412d8460_v7) == 0xC, "Struct_1412d8460_v7 layout");
 }
 // sub_1412d8460: allocate 0x23040-byte object, copy (ptr,refcounted-ptr) pair from *a1 and forward to sub_14134dc00.
 extern "C" char DAT_143356368[];
-extern "C" long long bnet_Mods_CreateCollectionRequest_ctor(void* ctx, void* pair, long long a2, long long a3);  // 14134dc00
+extern "C" long long bnet_Mods_CreateCollectionRequest_ctor(void* ctx, void* pair, long long manifest, long long a3);  // 14134dc00
 
 namespace {
 struct PairQ {
@@ -22,7 +22,7 @@ struct PairQ {
 };
 }
 
-extern "C" long long sub_1412d8460(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d8460(long long* a1, long long manifest /* src: GUESS (medium) */, long long a3) {
     void* obj = (*(void* (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
     Struct_1412d8460_v7* v7 = (Struct_1412d8460_v7*)a1[1];
     PairQ pairQ = {0, 0};
@@ -33,5 +33,5 @@ extern "C" long long sub_1412d8460(long long* a1, long long a2, long long a3) {
     long long v9 = *a1;
     pairQ.hi = (long long)v7;
     pairQ.lo = v9;
-    return bnet_Mods_CreateCollectionRequest_ctor(obj, &pairQ, a2, a3);
+    return bnet_Mods_CreateCollectionRequest_ctor(obj, &pairQ, manifest, a3);
 }

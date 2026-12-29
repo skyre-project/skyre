@@ -112,8 +112,8 @@ struct ScrapArrayAllocatorFunctor : IAllocatorFunctor {
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(char* d, char* o);  // 1411e0100
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
-extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
+extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long self, unsigned short param_2, int skipEdge, void* param_4, void* param_5, void* param_6, char* outFlag0, char* outFlag1);  // 1411e52c0
 extern "C" void BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(V3_1411df7f0* p1, V3_1411df7f0* p2, V3_1411df7f0* p3, V3_1411df7f0* p4, float* p5);  // 1411fb290
 
 // locals: src: GUESS (confidence: medium) (named from their use)

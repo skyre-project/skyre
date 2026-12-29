@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141425c00_self) == 0x23030, "Struct_141425c00_self l
 }
 
 extern "C" void bnet_Account_DeviceAuthRequest_StoreErrorMessage(void* a, void* b);  // 1413b8d30
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" int bnet_JsonNode_ReadBool(char* a, const char* s, unsigned char* out);  // 1413e6660

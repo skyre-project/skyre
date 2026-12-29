@@ -49,7 +49,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // Opaque_14152b1f0_elements: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14152b1f0_elements;
 extern "C" char DAT_141b409f8[];
-extern "C" long long NiPointer_Release_b29d0(void* a1);  // 1401b29d0
+extern "C" long long NiPointer_Release_b29d0(void* refSlot);  // 1401b29d0
 extern "C" char DAT_141b487c0[];
 extern "C" char DAT_141b487e0[];
 

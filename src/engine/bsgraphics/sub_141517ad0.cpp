@@ -76,7 +76,7 @@ struct Struct_141517ad0_holder {
 static_assert(sizeof(Struct_141517ad0_holder) == 0x80, "Struct_141517ad0_holder layout");
 }
 
-extern "C" unsigned int sub_141517ad0(void* a1, Struct_141517ad0_visitMode* a2);
+extern "C" unsigned int sub_141517ad0(void* node, Struct_141517ad0_visitMode* visitMode);
 extern "C" void sub_141518520(void* p, unsigned char b);
 extern "C" char DAT_1433d49d8[];
 

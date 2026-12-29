@@ -231,7 +231,7 @@ namespace {
 struct RefObj_1410adbe0;
 }
 extern "C" void hkReferencedObject_RemoveReference(RefObj_1410adbe0* obj);  // 140aa2770
-extern "C" char* hkpConvexTransformShapeBase_ctor(char* a1, int a2, float a3, char* a4, int a5);  // 140b37830
+extern "C" char* hkpConvexTransformShapeBase_ctor(char* self, int type, float radius, char* childShape, int reference);  // 140b37830
 namespace {
 struct RefObj_1410adbe0 {
     void* vftable;
@@ -271,7 +271,7 @@ struct ConvexTranslateShape {
     }
 };
 }
-extern "C" long long bhkShape_CopyMembers(bhkShape* a1, bhkShape* a2, void* a3);  // 141082e70
+extern "C" long long bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 extern "C" char bhkShape_CanShare(bhkShape* self /* src: GUESS (medium) */, float* point /* src: GUESS (low) */);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
 namespace {

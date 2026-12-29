@@ -110,7 +110,7 @@ struct Pair19;
 
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
-extern "C" void NiAVObject_Cull(NiAVObject* node, BSCullingProcess* visitor, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node, BSCullingProcess* visitor, unsigned int bucketIndex);  // 140ee0f30
 extern "C" char* BSPortalGraph_GetAlwaysRenderAt(char* a, char* b);  // 140fda6c0
 extern "C" unsigned int BSPortalGraph_GetAlwaysRenderArrayCount(char* a);  // 140fda6e0
 extern "C" Obj* BSCompoundFrustum_ctor(Obj* self);  // 140ff70f0

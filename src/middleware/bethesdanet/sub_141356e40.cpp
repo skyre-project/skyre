@@ -68,7 +68,7 @@ extern "C" void bnet_Mods_LookupContentRequest_StoreErrorMessage(void* a1, void*
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char bnet_Mods_ConvertGetContentIdFromLegacyIdResponse(const char* a1, long long* a2, unsigned long long* a3, const char* a4);  // 1413ffa10
+extern "C" char bnet_Mods_ConvertGetContentIdFromLegacyIdResponse(const char* a1, long long* contentId, unsigned long long* out, const char* a4);  // 1413ffa10
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);

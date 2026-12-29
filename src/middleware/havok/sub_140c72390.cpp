@@ -6,7 +6,7 @@
 extern "C" char DAT_1420bce00[];
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" void hkOstream_write_af340(void* a);  // 140aaf340
-extern "C" long long hkFloatParseUtil_calcFloatTextWithPoint(float a1, char* a2);  // 140cc1ba0
+extern "C" long long hkFloatParseUtil_calcFloatTextWithPoint(float a1, char* buffer);  // 140cc1ba0
 extern "C" void hkStringBuf_append(void* s, const char* t, int n);  // 140aae3a0
 
 namespace {

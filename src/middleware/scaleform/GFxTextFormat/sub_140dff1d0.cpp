@@ -112,11 +112,11 @@ extern "C" void GFxValue_ctor_fcc30(void* out, long long ctx);  // 140cfcc30
 extern "C" void GFxTextFormat_SetFontList_00300(char* self, void* src);  // 140e00300
 extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord* self);  // 140dfebb0
 extern "C" int GString_CompareNoCase(const char* a, const char* b);  // 140cfe2f0: _stricmp
-extern "C" int* GFxTextFormat_GetFontHandle(GFxTextFormatRecord* a1);  // 140dfeb20
+extern "C" int* GFxTextFormat_GetFontHandle(GFxTextFormatRecord* self);  // 140dfeb20
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" long long GFxTextFormat_GetImageDesc_fef80(GFxTextFormatRecord* param_1);  // 140dfef80
+extern "C" long long GFxTextFormat_GetImageDesc_fef80(GFxTextFormatRecord* self);  // 140dfef80
 extern "C" unsigned long long GStringDH_CopyConstructHelper(unsigned long long* out, unsigned long long* in, void* p);  // 140cfe3d0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char DAT_143275ae0[];

@@ -37,8 +37,8 @@ extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* a1, unsigned long long* a2);  // 140d79810
-extern "C" void* GFx_AddImageFileResource(void* a1, void* a2, unsigned* a3, const char* a4, const char* a5, unsigned short a6, short a7, short a8, unsigned char a9);  // 140e0e950
+extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* self, unsigned long long* string);  // 140d79810
+extern "C" void* GFx_AddImageFileResource(void* result, void* process, unsigned* resourceId, const char* fileName, const char* exportName, unsigned short format, short targetWidth, short targetHeight, unsigned char flags);  // 140e0e950
 
 extern "C" char str_141a3d340[];
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -51,10 +51,11 @@ struct RetBuf {
 };
 }
 
-extern "C" void sub_140e0d0c0(GFxLoadProcess* a1, unsigned* a2) {
-    Struct_140d271d0* stream = (Struct_140d271d0*)(char*)a1->pAltStream;
-    char* fallbackStream = (char*)&a1->ProcessInfo_Stream___vftable;
-    char* movieDef = (char*)a1->pLoadData + 0x78;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */, unsigned* a2) {
+    Struct_140d271d0* stream = (Struct_140d271d0*)(char*)process->pAltStream;
+    char* fallbackStream = (char*)&process->ProcessInfo_Stream___vftable;
+    char* movieDef = (char*)process->pLoadData + 0x78;
     Struct_140e0d0c0_hdr* hdr = nullptr;
     if (*(unsigned*)movieDef != 0)
         hdr = (Struct_140e0d0c0_hdr*)movieDef;
@@ -74,9 +75,9 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* a1, unsigned* a2) {
     unsigned gradId = ((unsigned)buf[pos + 3] << 24) | ((unsigned)buf[pos + 2] << 16) | ((unsigned)buf[pos + 1] << 8) | (unsigned)buf[pos];
     stream->unk4C = pos + 4;
 
-    unsigned short v11 = GFxLoadProcess_ReadU16((char*)a1);
-    unsigned short v12 = GFxLoadProcess_ReadU16((char*)a1);
-    unsigned short v13 = GFxLoadProcess_ReadU16((char*)a1);
+    unsigned short format = GFxLoadProcess_ReadU16((char*)process);
+    unsigned short targetWidth = GFxLoadProcess_ReadU16((char*)process);
+    unsigned short targetHeight = GFxLoadProcess_ReadU16((char*)process);
 
     unsigned long long str1;
     unsigned long long str2;
@@ -87,7 +88,7 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* a1, unsigned* a2) {
 
     unsigned char flags;
     if (version >= 0x36Eu) {
-        Struct_140d271d0* s2 = (Struct_140d271d0*)(char*)a1->pAltStream;
+        Struct_140d271d0* s2 = (Struct_140d271d0*)(char*)process->pAltStream;
         if (!s2)
             s2 = (Struct_140d271d0*)fallbackStream;
         unsigned pos2 = s2->unk4C;
@@ -109,23 +110,23 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* a1, unsigned* a2) {
         str_DefineExternalImage2TagInfoTagTypeId0x,
         *a2,
         gradId,
-        (unsigned)v11,
+        (unsigned)format,
         ((GString__DataDesc*)(str2 & ~3ULL))->Data,
         ((GString__DataDesc*)(str1 & ~3ULL))->Data,
-        (unsigned)v12,
-        (unsigned)v13);
+        (unsigned)targetWidth,
+        (unsigned)targetHeight);
 
     unsigned idArg = gradId & 0x9FFFFu;
     RetBuf res;
     GFx_AddImageFileResource(
         &res,
-        a1,
+        process,
         &idArg,
         ((GString__DataDesc*)(str2 & ~3ULL))->Data,
         ((GString__DataDesc*)(str1 & ~3ULL))->Data,
-        v11,
-        v12,
-        v13,
+        format,
+        targetWidth,
+        targetHeight,
         flags);
 
     if (res.type == 0 && res.ptr != nullptr)

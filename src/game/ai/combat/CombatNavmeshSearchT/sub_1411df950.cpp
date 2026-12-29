@@ -21,7 +21,7 @@ struct Struct_1411df950_outPtr {
 static_assert(sizeof(Struct_1411df950_outPtr) == 0x8, "Struct_1411df950_outPtr layout");
 }
 // Calls sub_1411dfa20, then swaps a refcounted pointer into *a4 with add-ref/release bookkeeping.
-extern "C" bool BSNavmesh_GetMatchingTri_dfa20(void* a1, unsigned short a2, int a3, void* out, void* a5);  // 1411dfa20
+extern "C" bool BSNavmesh_GetMatchingTri_dfa20(void* self, unsigned short tableIndex, int slot, void* out, void* outValue);  // 1411dfa20
 
 extern "C" unsigned char sub_1411df950(BSNavmesh* self /* src: GUESS (medium) */, int slot /* src: GUESS (low) */, int count /* src: GUESS (low) */, Struct_1411df950_outPtr* outPtr /* src: GUESS (medium) */, long long context /* src: GUESS (low) */) {
     BSNavmesh* result = 0;  // src: GUESS (medium) out-param of sub_1411dfa20

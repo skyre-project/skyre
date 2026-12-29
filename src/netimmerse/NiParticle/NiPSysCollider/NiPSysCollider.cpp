@@ -55,14 +55,14 @@ struct Struct_140fc1fe0_node {
 };
 static_assert(sizeof(Struct_140fc1fe0_node) == 0x18, "Struct_140fc1fe0_node layout");
 }
-extern "C" long long NiCloningProcess_AddCloneMapping(long long a1, long long a2, char* a3);  // 140edc750
+extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 // sub_140fc1c50: caches three sub_140ee5390 results into a1 fields and swaps a refcounted pointer at a1+0x38 (release on last ref).
 struct NiStream;
 extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* hashOut /* src: GUESS (medium) */, unsigned long long objKey /* src: GUESS (medium) */);  // 140ce25f0
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0

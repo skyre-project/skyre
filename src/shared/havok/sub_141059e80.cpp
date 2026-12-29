@@ -83,8 +83,8 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSTArrayBase_dtor_e0ca0(void* size);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" hkpWorld* bhkWorldObject_GetWorld1(void* a1);  // 141047cc0
-extern "C" void* sub_1410b8620(bhkRefObject* a1, float a2, bool a3);
+extern "C" hkpWorld* bhkWorldObject_GetWorld1(void* self);  // 141047cc0
+extern "C" void* sub_1410b8620(bhkRefObject* body, float a2, bool a3);
 
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];

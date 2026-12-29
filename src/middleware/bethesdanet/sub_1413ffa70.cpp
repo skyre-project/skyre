@@ -14,9 +14,9 @@ struct Struct_1413ffa70_a2 {
 static_assert(sizeof(Struct_1413ffa70_a2) == 0x58, "Struct_1413ffa70_a2 layout");
 }
 
-extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540
-extern "C" char ReadJsonEnum_ed4a0(void* p1, const char* p2, void* p3, void* p4, char p5);  // 1413ed4a0
-extern "C" char ReadJsonBool(void* p1, const char* p2, void* p3, char p4, char p5);  // 141447b10
+extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540
+extern "C" char ReadJsonEnum_ed4a0(void* context, const char* name, void* convert, void* out, char optional);  // 1413ed4a0
+extern "C" char ReadJsonBool(void* context, const char* name, void* out, char optional, char nullable);  // 141447b10
 extern "C" void bnet_Mods_ParseContentStatus();  // 141401aa0
 
 extern "C" char sub_1413ffa70(const char* a1, Struct_1413ffa70_a2* object /* src: GUESS (low) */, const char* out /* src: GUESS (medium) */, const char* a4) {

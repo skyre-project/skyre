@@ -16,7 +16,7 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" BSTempEffectWeaponBlood* BSTempEffectWeaponBlood_GetEffectForWeapon(BSFadeNode* key);  // 1404b5b30
 extern "C" void BSTempEffectWeaponBlood_ClearEffectForWeapon(void* key);  // 1404b5d00
 extern "C" void BSTempEffectWeaponBlood_ClearAllEffects();  // 1404b5de0
-extern "C" void BSTempEffectWeaponBlood_SetBlood(BSTempEffectWeaponBlood* a1, float a2, char a3);  // 1404b5f30
+extern "C" void BSTempEffectWeaponBlood_SetBlood(BSTempEffectWeaponBlood* self, float alpha, char a3);  // 1404b5f30
 extern "C" void BSTempEffectWeaponBlood_AddBlood(BSTempEffectWeaponBlood* self, float dt);  // 1404b5fb0
 
 extern "C" float DAT_141b5be28;

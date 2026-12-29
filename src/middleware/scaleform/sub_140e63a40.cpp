@@ -12,7 +12,7 @@ struct Struct_140e63a40_a1 {
 };
 static_assert(sizeof(Struct_140e63a40_a1) == 0x70, "Struct_140e63a40_a1 layout");
 }
-extern "C" GFxVertexArray* GFxVertexArray_ctor_86aa0(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 140e86aa0
+extern "C" GFxVertexArray* GFxVertexArray_ctor_86aa0(void* self, void* heap, unsigned int format, unsigned int count);  // 140e86aa0
 
 extern "C" GFxCachedStroke* sub_140e63a40(GFxCachedStroke* a1) {
     a1->Coords = 0;

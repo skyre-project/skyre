@@ -1393,14 +1393,14 @@ extern "C" float* CombatNavmeshSearchT_UpdateOrAddNode(AStarSearch* self, long l
 extern "C" float CombatPathingSearchPolicyStandard_CalculateCost(CombatNavmeshSearchParams* self, char* segStart, Struct_1404e9880* segEnd);  // 1408e3fc0
 extern "C" void CombatNavmeshSearch_SetupSearch(CombatNavmeshSearchT* self);  // 1408e1ff0
 extern "C" char AStarSearch_BuildPath(CombatNavmeshSearch* self, NavmeshPathResult* arg2, Struct_1404f01e0* arg3, char flag);  // 1404e8bd0
-extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, long long param_2, long long param_3, long long param_4);  // 1404e8990
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long self, long long hitList, long long hitArray, long long contactArray);  // 1404e8990
 extern "C" unsigned BSTScrapArray_Push_e9760(char* self, char* e);  // 1404e9760
 extern "C" int CombatPathingGoalPolicyFindTargetLocation_GetClassType(void*);  // 1408610a0
 extern "C" unsigned CombatNavmeshSearch_GetSearchPolicy(void);  // 140861130
 extern "C" long long CombatNavmeshSearchT_dtor(CombatNavmeshSearch* self) throw(...);  // 140860940
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" char CombatPathingGoalPolicyFindTargetLocation_Setup(char* state, CombatNavmeshSearch* actor);  // 14085cce0
-extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* a1, const CombatNavmeshSearchT* a2);  // 1408e4420
+extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* self, const CombatNavmeshSearchT* combatNavmeshSearchT);  // 1408e4420
 extern "C" char DAT_141954758[];
 extern "C" char DAT_14195b558[];
 extern "C" float DAT_14331c458;
@@ -1500,10 +1500,10 @@ struct NeighborEntry {
 };
 
 }
-extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(clib::BSTScatterTableBody* param_1, long long* param_2, long long* param_3);  // 1404e8cf0
+extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(clib::BSTScatterTableBody* table, long long* keyPtr, long long* valuePtr);  // 1404e8cf0
 extern "C" char* PagePool_Allocate(char* self);  // 1404ea810
-extern "C" unsigned CombatNavmeshSearchT_AddNode_5efd0(char* a1, char* a2, char* a3);  // 14085efd0
-extern "C" char CombatPathingSearchPolicyStandard_CanCrossEdge(char* a1, char* a2, char* a3);  // 1408e3ed0
+extern "C" unsigned CombatNavmeshSearchT_AddNode_5efd0(char* array, char* srcRecord, char* a3);  // 14085efd0
+extern "C" char CombatPathingSearchPolicyStandard_CanCrossEdge(char* self, char* a2, char* a3);  // 1408e3ed0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -1737,7 +1737,7 @@ struct PortalInfo {
 };
 
 }
-extern "C" unsigned char CombatPathingSearchPolicyFlank_GetNodeConnections(char* a1, char* a2, char* a3);  // 140899e80
+extern "C" unsigned char CombatPathingSearchPolicyFlank_GetNodeConnections(char* self, char* a2, char* a3);  // 140899e80
 namespace {
 
 struct ScrapArrayGuard_1408963e0 {
@@ -1771,7 +1771,7 @@ struct FunctorGuard {
 }
 extern "C" bool CombatPathingGoalPolicyFindTargetLocation_IsGoal(void* self, unsigned short* p);  // 14085d150
 extern "C" void CombatPathingSearchPolicyFlank_dtor(void* p);  // 14089c980
-extern "C" void CombatPathingSearchPolicyFlank_Setup(char* a1, void* a2);  // 14089b040
+extern "C" void CombatPathingSearchPolicyFlank_Setup(char* self, void* navSearch);  // 14089b040
 extern "C" void dtor_14089c3b0(void*);
 extern "C" void dtor_14089c3d0(void*);
 extern "C" void dtor_14089c3f0(void*);
@@ -1839,7 +1839,7 @@ struct FlankSearchObj : BasePart {
 }
 extern "C" char DAT_14195c9b8[];
 extern "C" unsigned int CombatPathingGoalPolicyFlee_GetClassType();  // 1408a7dd0
-extern "C" bool CombatPathingGoalPolicyRetreat_IsGoal(void* a1, unsigned short* a2);  // 1408ee630
+extern "C" bool CombatPathingGoalPolicyRetreat_IsGoal(void* self, unsigned short* candidate);  // 1408ee630
 extern "C" void CombatCoverSearch_StartedSearch(CombatCoverSearch* self);  // 1408141b0
 extern "C" unsigned int CombatPathingGoalPolicyFindHideCover_StaticInit(void*);  // 1408a7d40
 extern "C" bool sub_140814fc0(unsigned short* a1, int64_t a2);
@@ -1852,14 +1852,14 @@ extern "C" char DAT_141962a50[];
 extern "C" int CombatPathingGoalPolicySearchWander_GetClassType();  // 1408cfb00
 extern "C" float DAT_1420a3b80;
 extern "C" void CombatPathingGoalPolicySearchWander_dtor(void*);  // 1408ce880
-extern "C" unsigned int CombatPathingGoalPolicySearch_GetClassType(void* a1);  // 1408cfa70
+extern "C" unsigned int CombatPathingGoalPolicySearch_GetClassType(void* self);  // 1408cfa70
 extern "C" void CombatPathingGoalPolicySearch_dtor(void*);  // 1408ce7d0
 extern "C" void CombatPathingRequestGeneric_ctor(void* pathingRequest /* src: GUESS (low) */);  // 1408ce5c0
 extern "C" void CombatPathingGoalPolicySearch_Setup(void* searchVolume /* src: GUESS (low) */, void* ctorThisArg /* src: GUESS (low) */);  // 1408c98c0
 extern "C" char DAT_141964690[];
-extern "C" void CombatPathingGoalPolicySearchWander_Setup(void* p1, CombatNavmeshSearchT* p2);  // 1408c9eb0
+extern "C" void CombatPathingGoalPolicySearchWander_Setup(void* self, CombatNavmeshSearchT* node);  // 1408c9eb0
 extern "C" char DAT_141964648[];
-extern "C" float ComputeSphericalShellDistance(char** a1, const float* a2);  // 1408d72c0
+extern "C" float ComputeSphericalShellDistance(char** holder, const float* point);  // 1408d72c0
 extern "C" int CombatPathingGoalPolicyFindCover_GetClassType(void* self /* src: GUESS (medium) */);  // 1408d71e0
 extern "C" char DAT_141966500[];
 extern "C" char DAT_141969138[];

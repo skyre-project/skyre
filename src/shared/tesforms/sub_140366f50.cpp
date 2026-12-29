@@ -8,7 +8,7 @@
 struct BGSLocation;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0: Script::ParseParameters
-extern "C" char GetLocationCleared_Condition(TESObjectREFR* a1, BGSLocation* a2, void* a3, void* a4);  // 14033bd30: TESForm_GetFlagAsDoubleBits
+extern "C" char GetLocationCleared_Condition(TESObjectREFR* a1, BGSLocation* obj, void* a3, void* outBits);  // 14033bd30: TESForm_GetFlagAsDoubleBits
 
 // body: MUDCRAB (unmapped/support/FreeFunction_366f50.cpp)
 extern "C" char sub_140366f50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {

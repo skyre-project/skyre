@@ -38,6 +38,7 @@ extern "C" void GASRectangleObject_SetProperties_a9780(char* obj, char* env, dou
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" char* GASRectangleObject_ctor(char* obj, char* env);  // 140da7eb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d89f20(GASFnCall* self /* src: GUESS (medium) */) {
     GASObjectInterface* thisPtr = (GASObjectInterface*)self->ThisPtr;
     if (!thisPtr)
@@ -47,12 +48,12 @@ extern "C" void sub_140d89f20(GASFnCall* self /* src: GUESS (medium) */) {
     Struct_140d89f20_v3* characterObject = (Struct_140d89f20_v3*)self->ThisPtr;
     if (self->NArgs >= 1) {
         char* v4 = (char*)GASFnCall_Arg((char*)self, 0);
-        unsigned int v5 = (unsigned int)(long long)GASValue_ToNumber((Val*)v4, (char*)self->Env);
+        unsigned int charIndex = (unsigned int)(long long)GASValue_ToNumber((Val*)v4, (char*)self->Env);
         char* p = characterObject ? (char*)&characterObject->unk80 : (char*)0x118;
         char* v7 = *(char**)p;
-        float v14[4];
-        _mm_storeu_ps(v14, _mm_setzero_ps());
-        if (Scaleform_Render_Text_DocView_GetCharBoundaries(v7, v14, v5)) {
+        float bounds[4];
+        _mm_storeu_ps(bounds, _mm_setzero_ps());
+        if (Scaleform_Render_Text_DocView_GetCharBoundaries(v7, bounds, charIndex)) {
             char* contextHeap = *(char**)&self->Env->StringContext_pContext->pHeap;
             char* v9 = (*(char* (**)(void*, int))(*(char**)contextHeap + 0x50))(contextHeap, 0x68);
             Struct_140d89f20_v10* rectangleObject;
@@ -61,12 +62,12 @@ extern "C" void sub_140d89f20(GASFnCall* self /* src: GUESS (medium) */) {
             else
                 rectangleObject = 0;
             char* environment = (char*)self->Env;
-            double v15[4];
-            v15[0] = (double)v14[0] / 20.0;
-            v15[2] = (double)v14[2] / 20.0;
-            v15[1] = (double)v14[1] / 20.0;
-            v15[3] = (double)v14[3] / 20.0;
-            GASRectangleObject_SetProperties_a9780((char*)rectangleObject, environment, v15);
+            double rect[4];
+            rect[0] = (double)bounds[0] / 20.0;
+            rect[2] = (double)bounds[2] / 20.0;
+            rect[1] = (double)bounds[1] / 20.0;
+            rect[3] = (double)bounds[3] / 20.0;
+            GASRectangleObject_SetProperties_a9780((char*)rectangleObject, environment, rect);
             GASValue_SetAsObject((char*)self->Result, (char*)rectangleObject);
             if (rectangleObject) {
                 unsigned int unk10 = rectangleObject->unk10;

@@ -29,7 +29,7 @@ extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int cat);  // 14128
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int cat, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" unsigned long long std_vector_0x20_Emplace_reallocate_8e210(Vec* a1, char* a2, Elem* a3);  // 14138e210
+extern "C" unsigned long long std_vector_0x20_Emplace_reallocate_8e210(Vec* self, char* a2, Elem* a3);  // 14138e210
 extern "C" void bnet_SmallVector_DestroyInline30_93de0(char* a1);  // 141393de0
 extern "C" char* std_vector_0x20_Reallocate(char** a1, unsigned long long a2);  // 14139b550
 extern "C" __declspec(noreturn) void std_vector_Xlen_9b870(void);

@@ -25,7 +25,7 @@ struct Struct_140300390_self {
 static_assert(sizeof(Struct_140300390_self) == 0x78, "Struct_140300390_self layout");
 }
 extern "C" void ExtraDataList_SetTimeLeft(void* self, float v);  // 140160860
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" void ExtraDataList_RemoveExtra(void* self, void* a, bool b);  // 14017fa30
 
 extern "C" void sub_140300390(Struct_140300390_self* self /* src: GUESS (high) */, float value /* src: GUESS (medium) */) {

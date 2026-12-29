@@ -41,9 +41,9 @@ extern "C" unsigned char DAT_14327f7f0;
 extern "C" void sub_140ea45e0(char* p);
 extern "C" void scePad_SendStartReports(char* p);  // 140ea4520
 
-extern "C" int sub_140ea41f0(int a1, int* out /* src: GUESS (medium) */) {
+extern "C" int sub_140ea41f0(int user /* src: GUESS (low) */, int* out /* src: GUESS (medium) */) {
     int unk0C = 4;
-    if (a1 <= 4) unk0C = a1;
+    if (user <= 4) unk0C = user;
 
     char* p = DAT_14327691c;
     do {

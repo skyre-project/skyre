@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140aa6820_arr) == 0x10, "Struct_140aa6820_arr layout
 }
 extern "C" int hkMapBase_findKey(void*, void*);  // 140aa6700
 struct Opaque_140aa6820_p2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140aa6820(Struct_140aa6820_arr* arr, Opaque_140aa6820_p2* p2, long long* out) {
-    int n = hkMapBase_findKey(arr, p2);
+extern "C" int sub_140aa6820(Struct_140aa6820_arr* arr, Opaque_140aa6820_p2* key /* src: GUESS (medium) */, long long* out) {
+    int n = hkMapBase_findKey(arr, key);
     if (n <= arr->unk0C) {
         *out = ((Struct_140aa6820_arr_el*)(*(char**)arr))[(long long)n].unk08;
         return 0;

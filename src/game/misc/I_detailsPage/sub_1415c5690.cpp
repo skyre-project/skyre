@@ -79,13 +79,13 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" char* std_vector_BSString_Emplace_reallocate(Vec* v, char* where, const BSStr* val);  // 140117910
 extern "C" void ReleaseRecordBlockRange(void** first, void** last);  // 140117ce0
 extern "C" long long vector_void_ptr_Emplace_reallocate(PtrVec* v, void* where, unsigned long long* val);  // 14011a950
-extern "C" __int64 BSPlatform_DispatchEventToHandlers(char* a1, int a2, __int64 a3, int a4);  // 140129e60
+extern "C" __int64 BSPlatform_DispatchEventToHandlers(char* first, int event, __int64 data, int size);  // 140129e60
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 extern "C" void MarketplaceContent_CopyStringsToScrapArray(void* str, ScrapArray* arr);  // 1415bcc00
-extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned a2, void* p1, void* p2);  // 1415f12d0
+extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned a2, void* firstValue, void* secondValue);  // 1415f12d0
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char DAT_141b58020;

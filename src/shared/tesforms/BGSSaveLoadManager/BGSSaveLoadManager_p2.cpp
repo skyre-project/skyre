@@ -161,18 +161,18 @@ extern "C" unsigned int sub_14159b430(char* a);
 extern "C" unsigned int sub_14159b410(char* a);
 extern "C" char** sub_14159b400(char* a);
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void** a2, int a3, bool a4, bool a5);  // 14062b950
-extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* a1, void* a2);  // 14062a160
+extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void** srcPtr, int a3, bool a4, bool a5);  // 14062b950
+extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* self, void* a2);  // 14062a160
 extern "C" long long RevertUIFromBadSave();  // 140627b20
 extern "C" void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* Source, int a2);  // 140633440
 extern "C" char* BSSaveDataSystemUtility_Entry_ctor(char* self);  // 14159acc0
 extern "C" void sub_14159ad60(char* a, const char* b);
-extern "C" char* BGSSaveLoadManager_AddSaveFileEntry(BGSSaveLoadManager* a1, char* a2, char* a3, int a4);  // 140629280
+extern "C" char* BGSSaveLoadManager_AddSaveFileEntry(BGSSaveLoadManager* mgr, char* saveInfo, char* entryArray, int a4);  // 140629280
 extern "C" void BSSaveDataSystemUtility_Entry_dtor(char* self);  // 14062c140
-extern "C" bool BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager* a1, const char* a2, int a3);  // 140624d70
+extern "C" bool BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager* self, const char* src, int value);  // 140624d70
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void BSSaveDataRequest_Ctor(void* a, int b, int c, unsigned long long d);  // 14159b3b0
-extern "C" void* BGSSaveLoadRequest_ctor(void* a1, int a2, int a3);  // 140632b30
+extern "C" void* BGSSaveLoadRequest_ctor(void* self, int flags, int id);  // 140632b30
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" int BSTEventSource_BGSSaveLoadManagerEvent_Notify(char* self, void* a2);  // 14062f290
@@ -183,8 +183,8 @@ inline void releaseObj(void* p) {
 }
 }
 typedef uint32_t u32;
-extern "C" bool sub_140614880(char* a1);
-extern "C" bool sub_1406148c0(void* a1);
+extern "C" bool sub_140614880(char* self);
+extern "C" bool sub_1406148c0(void* self);
 extern "C" unsigned int sub_1406149b0(char* a);
 extern "C" void BSScatterTable_Insert_2b060(void* self, const uint32_t* a2, void* a3, void* a4);  // 14062b060
 extern "C" unsigned char SaveCharacterID_Equal(char* a, char* b);  // 140632c40
@@ -216,7 +216,7 @@ struct Opaque_140622ff0_extra;
 struct Opaque_140622ff0_unused;
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-extern "C" void sub_140616990(void* mgr, void* obj, void* a3);
+extern "C" void sub_140616990(void* mgr, void* obj, void* form);
 namespace {
 struct ReleaseGuard {
     void (***p)(void*, int);
@@ -338,13 +338,13 @@ extern "C" char* DAT_14322fff0;
 extern "C" unsigned int DAT_143230000;
 extern "C" Main* DAT_143230530;
 extern "C" void MarketplaceMenu_StartForMissingContent(void* a1);  // 14057ebe0
-extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
-extern "C" unsigned sub_140608820(void* a1, char* a2);
-extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* a1);  // 140614900
+extern "C" char BSTArray_BSFixedString_assign(BSTArr* src, BSTArr* dst);  // 140581c10
+extern "C" unsigned sub_140608820(void* a1, char* list);
+extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* self);  // 140614900
 extern "C" void UISaveLoadManager_LoadEntry_Thunk(__int64 aw1, __int64 aw2);  // 140990c10
 extern "C" void BGSSaveLoadManager_LoadMostRecentSaveGame_On_PSaveLoadManager();  // 140990c20
-extern "C" unsigned char sub_140a69280(char* a1, char* a2, unsigned char a3);
-extern "C" unsigned char sub_140a69f30(char* a1, char* a2);
+extern "C" unsigned char sub_140a69280(char* self, char* objList, unsigned char flag);
+extern "C" unsigned char sub_140a69f30(char* a1, char* srcArr);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

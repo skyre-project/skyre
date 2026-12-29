@@ -40,7 +40,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsValidDownloadRecord(void* a, const char* b);  // 141257a10
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" long long ReleaseSharedControlBlock_75800(void* a1);  // 140575800
+extern "C" long long ReleaseSharedControlBlock_75800(void* self);  // 140575800
 extern "C" void* DAT_1431e0138;
 extern "C" char DAT_141b58020[];
 

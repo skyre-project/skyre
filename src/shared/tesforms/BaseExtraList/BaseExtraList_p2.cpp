@@ -215,11 +215,11 @@ extern "C" char DAT_1417ea798[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* a1, bool a2, unsigned int a3);  // 140174330
-extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* a1, int a2, int a3);  // 140fcc8a0
+extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* self, bool createIfMissing, unsigned int a3);  // 140174330
+extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* self, int key, int start);  // 140fcc8a0
 extern "C" void* BSCurrent_Velocities_SetVel(void* a1, void* a2);  // 140fcb7c0
-extern "C" void* BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* a1, Opaque_140fcc5a0_vecA* a2, Opaque_140fcc5a0_vecB* a3);
-extern "C" void* BSCurrent_ActionArray_ctor_cc280(void* p, unsigned int a3);  // 140fcc280
+extern "C" void* BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* self, Opaque_140fcc5a0_vecA* a2, Opaque_140fcc5a0_vecB* a3);
+extern "C" void* BSCurrent_ActionArray_ctor_cc280(void* p, unsigned int index);  // 140fcc280
 extern "C" unsigned DAT_142076f74;
 extern "C" unsigned DAT_142076e78;
 extern "C" unsigned DAT_142077054;
@@ -227,10 +227,10 @@ extern "C" unsigned DAT_142077068;
 extern "C" unsigned DAT_14207706c;
 extern "C" unsigned DAT_142076fd0;
 extern "C" unsigned long long ExtraSayToTopicInfo_GetTopic(char* a);  // 140186f90
-extern "C" char ExtraAliasInstanceArray_FinishLoadGame(char* a1, char* a2);  // 1401884a0
-extern "C" void ExtraInteraction_FinishLoadGame(char* p1, char* p2);  // 14018c320
+extern "C" char ExtraAliasInstanceArray_FinishLoadGame(char* self, char* a2);  // 1401884a0
+extern "C" void ExtraInteraction_FinishLoadGame(char* self, char* p2);  // 14018c320
 extern "C" void sub_14018c850(char* a, char* b);
-extern "C" char ExtraScriptedAnimDependence_FinishLoadGame(char* a1, char* a2);  // 14018cf90
+extern "C" char ExtraScriptedAnimDependence_FinishLoadGame(char* self, char* a2);  // 14018cf90
 extern "C" long long ActiveEffect_FinishLoadActiveEffectList(void* a1, void** a2);  // 1405bc750
 extern "C" TESObjectREFR* BGSLoadFormData_GetReference(char* self);  // 1406374d0
 extern "C" void Actor_SayToCallBack(void* a, char set);  // 1406a1d70

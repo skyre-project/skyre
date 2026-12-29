@@ -30,7 +30,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" unsigned long long FileFinder_AddPath(void* a1, const char* a2);  // 140eb3b10
+extern "C" unsigned long long FileFinder_AddPath(void* self, const char* path);  // 140eb3b10
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];

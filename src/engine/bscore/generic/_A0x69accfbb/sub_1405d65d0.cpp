@@ -18,7 +18,7 @@ struct Struct_1405d65d0_args {
 };
 static_assert(sizeof(Struct_1405d65d0_args) == 0x10, "Struct_1405d65d0_args layout");
 }
-extern "C" void MagicItem_Unload(MagicItem* param_1);  // 140150df0: ReleaseRefcountedHandle
+extern "C" void MagicItem_Unload(MagicItem* self);  // 140150df0: ReleaseRefcountedHandle
 extern "C" EnchantmentItem* TESEnchantableForm_GetFormEnchanting(TESForm* form, void* fallback);  // 1401e1fd0: GetFormEnchantment
 
 extern "C" __int64 sub_1405d65d0(_A0x69accfbb__nloadWornItemEnchantsVisitor* self /* src: GUESS (low) */, InventoryEntryData* args /* src: GUESS (medium) */) {

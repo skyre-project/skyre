@@ -27,7 +27,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSPlatform_BSUserContent_ctor_84ba0(void* item, void* arg);  // 140584ba0
 
-extern "C" unsigned sub_14129e800(Struct_14129e800_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" unsigned sub_14129e800(Struct_14129e800_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     unsigned result;
     try {
         AllocFunctor f;
@@ -35,7 +35,7 @@ extern "C" unsigned sub_14129e800(Struct_14129e800_a1* self /* src: GUESS (mediu
         f.p = self;
         result = BSTArrayBase_AddUninitialized((unsigned*)&self->unk10, (IAllocatorFunctor*)&f, self->unk08, 0x2a8);
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
-        BSPlatform_BSUserContent_ctor_84ba0(*(char**)self + (size_t)result * 0x2a8, a2);
+        BSPlatform_BSUserContent_ctor_84ba0(*(char**)self + (size_t)result * 0x2a8, other);
         return result;
     } catch (...) {
         throw;

@@ -36,12 +36,13 @@ extern "C" void GArrayData_Resize_f6770(void* self, unsigned long long v);  // 1
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" char DAT_141b58020[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140df67f0(Struct_140df67f0_a1* self, unsigned short version, int format, const char* name, const char* pprefix, int flags, Struct_140df67f0_a7* codeOffsets) {
     const char* dflt = str_Empty_19;
     self->unk18 = version;
     self->unk00 = format;
-    const char* v9 = pprefix ? pprefix : dflt;
-    BSFixedString_Set(&self->Prefix, v9);
+    const char* str = pprefix ? pprefix : dflt;
+    BSFixedString_Set(&self->Prefix, str);
     const char* swfName = name ? name : dflt;
     BSFixedString_Set(&self->SWFName, swfName);
     self->unk10 = (self->SWFName & 0xFFFFFFFFFFFFFFFCull) + 0xC;

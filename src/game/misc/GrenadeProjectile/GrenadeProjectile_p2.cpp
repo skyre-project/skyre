@@ -119,7 +119,7 @@ static_assert(sizeof(Struct_1407ebe00_self) == 0x1B0, "Struct_1407ebe00_self lay
 typedef void* P;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" float sub_1404202f0();
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417f423c;

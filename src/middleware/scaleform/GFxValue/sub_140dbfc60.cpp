@@ -37,15 +37,15 @@ extern "C" char DAT_141a35eb0[];
 extern "C" char DAT_141a35f38[];
 extern "C" char DAT_141a35fe0[];
 extern "C" char DAT_141a35b00[];
-extern "C" char GASMouseCtorFunction_GlobalCtor(char* a1);  // 140dc0a40
-extern "C" void GASMouseCtorFunction_SetCursorType_c1a10(char* a1);  // 140dc1a10
+extern "C" char GASMouseCtorFunction_GlobalCtor(char* fnCall);  // 140dc0a40
+extern "C" void GASMouseCtorFunction_SetCursorType_c1a10(char* fnCall);  // 140dc1a10
 extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(void* a, void* b);  // 140db95c0
-extern "C" void GASMouseCtorFunction_UpdateListenersArray(GASMouseCtorFunction* self, long long* a2, long long* a3);  // 140dc1d10
+extern "C" void GASMouseCtorFunction_UpdateListenersArray(GASMouseCtorFunction* self, long long* stringContext, long long* environment);  // 140dc1d10
 extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
 extern "C" char* GASValue_ctor_0bc20(char* a, long long* b, void (*c)());  // 140d0bc20
-extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* a3);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
+extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* environment);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 

@@ -11,7 +11,7 @@ struct Struct_14129b1d0_self {
 static_assert(sizeof(Struct_14129b1d0_self) == 0x10, "Struct_14129b1d0_self layout");
 }
 
-extern "C" long long* bnet_std_Functional_ctor_991d0(void* out, void* self, void* a3, unsigned long long a4);  // 1412991d0
+extern "C" long long* bnet_std_Functional_ctor_991d0(void* out, void* self, void* buffer, unsigned long long room);  // 1412991d0
 
 namespace {
 struct Guard {
@@ -24,9 +24,9 @@ struct Guard {
 };
 }
 
-extern "C" long long* sub_14129b1d0(Struct_14129b1d0_self* self, long long* out, void* a3, unsigned long long a4) {
+extern "C" long long* sub_14129b1d0(Struct_14129b1d0_self* self, long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    long long* functional = bnet_std_Functional_ctor_991d0(&g.arg, &self->unk08, a3, a4);
+    long long* functional = bnet_std_Functional_ctor_991d0(&g.arg, &self->unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

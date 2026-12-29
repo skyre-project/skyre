@@ -63,12 +63,12 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" void* Delete_cbcf0(void* p);  // 1413cbcf0
-extern "C" __int64 std_vector_Emplace_reallocate_cbe70(__int64* a1, __int64 a2, __int64 a3);  // 1413cbe70
+extern "C" __int64 std_vector_Emplace_reallocate_cbe70(__int64* self, __int64 place, __int64 value);  // 1413cbe70
 extern "C" char* bnet_Entitlements_Item_Item_Move(char* a1, char* a2);  // 1413cc1f0
-extern "C" void* bnet_Buffer_dtor_cc8b0(void** a1);  // 1413cc8b0
-extern "C" void bnet_Request_KeepResponse_cd360(void* a1, void* a2);  // 1413cd360
+extern "C" void* bnet_Buffer_dtor_cc8b0(void** self);  // 1413cc8b0
+extern "C" void bnet_Request_KeepResponse_cd360(void* self, void* response);  // 1413cd360
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
@@ -120,16 +120,16 @@ static __forceinline void FreeStrField(unsigned char* base, size_t off, void (**
 
 }  // namespace
 
-extern "C" uint64_t* sub_1413cdbf0(uint64_t* a1, uint64_t* a2, Struct_14137dbe0* a3) {
+extern "C" uint64_t* sub_1413cdbf0(uint64_t* a1, uint64_t* a2, Struct_14137dbe0* response /* src: GUESS (medium) */) {
     uint64_t* respNode = a2;
-    bnet_Request_KeepResponse_cd360(a1, a3);
-    long long status = bnet_ResultFromCoreError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
+    bnet_Request_KeepResponse_cd360(a1, response);
+    long long status = bnet_ResultFromCoreError(response->unk0C, response->unk10, response->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)response)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, status);
         return a2;
     }
 
-    char* root = bnet_HttpResponse_GetJson((char*)a3);
+    char* root = bnet_HttpResponse_GetJson((char*)response);
     if (FindJsonField(root, "platform.response", &respNode)) {
         (*(void (**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {

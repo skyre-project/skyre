@@ -178,7 +178,7 @@ extern "C" char AIProcess_CheckforNewPackage_Priv(long long*, Actor*, unsigned c
 extern "C" void ActorPackage_InitFromPackage(void*, TESPackage*, TESObjectREFR*, Actor*);  // 1406e0420
 extern "C" void ExtraDataList_RemovePackageStartLocation(void*);  // 14016e950
 extern "C" void AIProcess_SetSandboxLocation(void* a, void* b);  // 1406f2230
-extern "C" void AIProcess_ProcessFollow_High(AIProcess* a1, Actor* a2, bool a3, int a4, bool a5);  // 140707c70
+extern "C" void AIProcess_ProcessFollow_High(AIProcess* aiRunner, Actor* subject, bool useFallback, int forcedMode, bool preferRun);  // 140707c70
 // Opaque_1406eff50_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406eff50_arg;
 // Opaque_1406ea070_curFirst: an object the code only passes on; src: SHAPE (class not known)
@@ -449,7 +449,7 @@ extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
 extern "C" unsigned int AIProcess_ClearTarget(char* a);  // 1406e97b0
 extern "C" void AIProcess_SetTargetActivated(char* self, char on);  // 1406ea920
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, long long p3, long long p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, long long target, long long p4);  // 1406f5520
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580
 extern "C" float DAT_141820e34;
@@ -498,7 +498,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
-extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
+extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
 extern "C" void dtor_14173c080(void);
 extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219d180[];
@@ -636,21 +636,21 @@ extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
 extern "C" void ActorPackage_NullOut_Thunk(__int64 aw1);  // 1406e0da0
 extern "C" void sub_1406f3ad0(AIProcess* self);
-extern "C" void AIProcess_ClearData(char** a1);  // 14071a3b0
-extern "C" void sub_14071dc90(void** a1);
-extern "C" unsigned int AIProcess_SetCurrentWeapon(long long param_1, long long* param_2, bool param_3, Obj* param_4);  // 140720740
+extern "C" void AIProcess_ClearData(char** self);  // 14071a3b0
+extern "C" void sub_14071dc90(void** listHead);
+extern "C" unsigned int AIProcess_SetCurrentWeapon(long long self, long long* weaponEntry, bool isLeftHand, Obj* param_4);  // 140720740
 extern "C" bool AIProcess_SetCurrentAmmo(AIProcess* self, InventoryEntryData* rec);  // 140720cd0
-extern "C" void AIProcess_RemoveAllQueuedItems(AIProcess* param_1);  // 1407211e0
-extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* a1);  // 140722110
-extern "C" void AIProcess_ClearKnockState(AIProcess* a1, Actor* a2);  // 140723ff0
-extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* a1, Actor* a2, int a3, unsigned* a4, unsigned a5);  // 1407246a0
-extern "C" __int64 sub_140733e40(MiddleHighProcessData* a1);
+extern "C" void AIProcess_RemoveAllQueuedItems(AIProcess* self);  // 1407211e0
+extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* self);  // 140722110
+extern "C" void AIProcess_ClearKnockState(AIProcess* self, Actor* knockedActor);  // 140723ff0
+extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* self, Actor* actor, int newState, unsigned* handle, unsigned a5);  // 1407246a0
+extern "C" __int64 sub_140733e40(MiddleHighProcessData* self);
 extern "C" void MiddleHighUtil_ClearPerks(MiddleHighProcessData* self);  // 140733f00
 extern "C" void MiddleHighUtil_ClearCommandedActors(void** a1);  // 140733fc0
 extern "C" void MuzzleFlash_Reset(char* self);  // 1407f5a50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 // 1415a743c
@@ -891,12 +891,12 @@ extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" void Actor_GetCurrentActorMover_Thunk(void* a1, void* a2);  // 1406b5150
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 extern "C" void* AIProcess_SetRefreshFlareFlags(void* a);  // 140727200
-extern "C" void hkpWorld_getPenetrations(hkpWorld* a1, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
+extern "C" void hkpWorld_getPenetrations(hkpWorld* self, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" BSFadeNode* bhkUtilFunctions_GetNiAVObject(char* p);  // 141051de0
-extern "C" __int64 bhkRefObject_SetTransform(char* a1, void* a2);  // 1410873f0
+extern "C" __int64 bhkRefObject_SetTransform(char* self, void* transform);  // 1410873f0
 extern "C" float DAT_143275608;
 extern "C" float DAT_1420b7040;
 extern "C" float DAT_1419216c0;
@@ -1041,7 +1041,7 @@ static_assert(sizeof(Struct_140703070_guardRec) == 0x8, "Struct_140703070_guardR
 }
 struct Rec_140703070;
 extern "C" void* Pathing_MakePathingLocation(Pathing* a, void* b, const TESObjectREFR* c);  // 1404d7280
-extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* param_1, void* param_2, void* param_3, long long param_4);  // 1411b6950
+extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* self, void* point, void* param_3, long long param_4);  // 1411b6950
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b7080
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
 extern "C" FindTriangleForLocationWaterFilter* FindTriangleForLocationWaterFilter_ctor(void* a, float b);  // 1411b8fb0
@@ -1168,12 +1168,12 @@ unsigned int AIProcess::GetRunOnceProcedureIndex_1406e9a00() {
 // flags is a full int: retail +10 tail-jumps to sub_140707c70 with r9 untouched and that callee reads r9d (its own flags is
 // int); every caller passes -1 (0xFFFFFFFF). Only sub_14072d040 reads 16 bits (+277 movzx edx, r12w). (padw3 2026-11-22:
 // was `unsigned short` here and in the sub_140707c70 declaration = prototype drift vs fk06/sub_140707c70.cpp.)
-void AIProcess::ProcessFollow(Actor* actor, bool a3, int flags /* src: GUESS (low) */, bool a5) {
+void AIProcess::ProcessFollow(Actor* actor, bool useFallback /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, bool preferRun /* src: GUESS (medium) */) {
     SKD_FN(1406e9cd0);
     if (this->high) {
-        AIProcess_ProcessFollow_High(this, actor, a3, flags, a5);
+        AIProcess_ProcessFollow_High(this, actor, useFallback, flags, preferRun);
     } else if (this->middleHigh) {
-        this->ProcessFollow_MiddleHigh(actor, a3, flags);
+        this->ProcessFollow_MiddleHigh(actor, useFallback, flags);
     } else {
         this->ProcessFollow_Low(actor);
     }
@@ -1181,12 +1181,12 @@ void AIProcess::ProcessFollow(Actor* actor, bool a3, int flags /* src: GUESS (lo
 
 // sub_1406e9fd0  name: AIProcess::ProcessTravel  // src: FO4_PDB (order: between 1406e9d20 and 1406ecc80; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 34, here 33)
 // Dispatches to sub_14070ae70 or sub_14072e2b0 depending on pointers at +0x10 and +0x8.
-void AIProcess::ProcessTravel(Actor* actor, bool a3, bool a4, u64 a5, bool a6) {
+void AIProcess::ProcessTravel(Actor* actor, bool a3, bool a4, u64 flags /* src: GUESS (low) */, bool a6) {
     SKD_FN(1406e9fd0);
     if (this->high != nullptr) {
-        this->ProcessTravel_High(actor, a3, a4, a5, a6);
+        this->ProcessTravel_High(actor, a3, a4, flags, a6);
     } else if (this->middleHigh != nullptr) {
-        this->ProcessTravel_MiddleHigh(actor, a3, a4, a5);
+        this->ProcessTravel_MiddleHigh(actor, a3, a4, flags);
     }
 }
 

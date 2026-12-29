@@ -47,7 +47,7 @@ extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
-extern "C" void UpdateTaggedString(const char** a1, const char* str);  // 14020d150
+extern "C" void UpdateTaggedString(const char** fixedStr, const char* str);  // 14020d150
 extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);  // 1402d46a0
 extern "C" int sub_1402d2660(void* ctx, void* ref);
 extern "C" void BGSSaveLoadGame_LoadCell(char* mgr, char* cell, char* buf);  // 1406167c0

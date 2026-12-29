@@ -72,7 +72,7 @@ extern "C" void Script_CopyVariableList(Node* src, Node* dst, void* ctx);  // 14
 extern "C" void Script_CopyRecordList(Node* src, Node* dst, void* ctx);  // 140344620
 extern "C" char DAT_141b58020[];
 extern "C" char ScriptCompiler_CompilePartialScript(ScriptCompiler* a, void* b, void* c, unsigned d, char e);  // 140347930
-extern "C" char Script_Run(Script* a1, TESForm* a2, long long a3, long long a4, char a5);  // 140343960
+extern "C" char Script_Run(Script* self, TESForm* form, long long a3, long long a4, char a5);  // 140343960
 namespace {
 // Restores the saved TLS word when the scope exits, including early returns.
 struct TlsWordGuard {

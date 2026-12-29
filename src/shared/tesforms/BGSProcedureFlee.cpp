@@ -46,13 +46,13 @@ extern "C" char DAT_1431ec978[];
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
-extern "C" void AIProcess_SetActorsAnimation(long long param_1, unsigned long long param_2, int param_3, char param_4);  // 1406f5b00
+extern "C" void AIProcess_SetActorsAnimation(long long self, unsigned long long pathHandle, int speedParam, char param_4);  // 1406f5b00
 extern "C" void AIProcess_SetFleeing(char* a, char* b);  // 1407235e0
 extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned int edx, void* r8);  // 14045c380
-extern "C" void BGSProcedureFlee_UpdateExecState(BGSProcedureFlee* self, char** a2);  // 140469970
-extern "C" void BGSProcessContext_SetNodeSucceeded(char** a2);  // 1404965e0
-extern "C" void BGSProcedureTravelExecState_Process(char* self, char** a2, unsigned char r8);  // 140488530
-extern "C" void BGSProcedureFlee_ProcessHigh(char* self, char** a2);  // 140469c20
+extern "C" void BGSProcedureFlee_UpdateExecState(BGSProcedureFlee* self, char** params);  // 140469970
+extern "C" void BGSProcessContext_SetNodeSucceeded(char** self);  // 1404965e0
+extern "C" void BGSProcedureTravelExecState_Process(char* self, char** arContext, unsigned char r8);  // 140488530
+extern "C" void BGSProcedureFlee_ProcessHigh(char* self, char** ctx);  // 140469c20
 extern "C" char DAT_1418cb608[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 extern "C" char DAT_1431ec798[];
@@ -62,7 +62,7 @@ extern "C" void* DAT_1420b14e0;
 extern "C" char DAT_1418cb808[];
 extern "C" char DAT_14184e274[];
 extern "C" void AtExit_AutoRegisterFactory_8b620(void);  // 14178b620
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* param_1, clib::BSFixedString* param_2, long long* param_3);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -167,12 +167,12 @@ struct Struct_140469970_node_c {
 };
 static_assert(sizeof(Struct_140469970_node_c) == 0x18, "Struct_140469970_node_c layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
-extern "C" void* ObjectListIterInterface_Begin(void* a1, void* a2);  // 140451650
-extern "C" void* ObjectListIterInterface_End(void* a1, void* a2);  // 140451680
+extern "C" void* ObjectListIterInterface_Begin(void* self, void* out);  // 140451650
+extern "C" void* ObjectListIterInterface_End(void* self, void* out);  // 140451680
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
-extern "C" void BGSProcedureFleeExecState_AddAvoidedRef(void* a1, void* a2);  // 14046bb40
+extern "C" void BGSProcedureFleeExecState_AddAvoidedRef(void* self, void* value);  // 14046bb40
 extern "C" float DAT_1420a0280;
 namespace {
 struct Pair16 {

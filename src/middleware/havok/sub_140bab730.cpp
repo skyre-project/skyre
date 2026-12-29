@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140bab730_p1) == 0x29, "Struct_140bab730_p1 layout")
 }
 
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
-extern "C" unsigned int hkpBallSocketChainData_addConstraintInfoInBodySpace(char* a1, __m128* a2, __m128* a3);  // 140b76920
+extern "C" unsigned int hkpBallSocketChainData_addConstraintInfoInBodySpace(char* self, __m128* pivotInA, __m128* pivotInB);  // 140b76920
 extern "C" void hkpConstraintChainInstance_addEntity(hkpConstraintChainInstance* self, char* obj);
 
 extern "C" void sub_140bab730(hkpConstraintChainInstance* a1, hkpEntity* a2, const __m128* a3) {

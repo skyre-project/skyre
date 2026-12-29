@@ -18,15 +18,15 @@ struct Pending {
 };
 }
 
-extern "C" long long sub_1412da8c0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, (void*)a2);
-    *(long long*)(*a3 + 0x90) = a2;
-    *(long long*)(*a3 + 0x78) = self->operation;
+extern "C" long long sub_1412da8c0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long error /* src: GUESS (low) */, long long* callback /* src: GUESS (low) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, (void*)error);
+    *(long long*)(*callback + 0x90) = error;
+    *(long long*)(*callback + 0x78) = self->operation;
     Pending rec;
-    rec.obj = *a3;
-    rec.deleter = (void (*)(long long))a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    rec.obj = *callback;
+    rec.deleter = (void (*)(long long))callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     char tmp[8];
     bnet_JobQueueSet_Push_dd9e0(bnet_GetCallbackQueue(tmp), &rec);
     return (long long)self;

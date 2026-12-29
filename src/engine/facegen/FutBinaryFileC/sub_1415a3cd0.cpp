@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "skd_ints.h"
 
-extern "C" char* ResizeUInt32Vector(char** a1, unsigned long long a2);  // 14043dd90
+extern "C" char* ResizeUInt32Vector(char** vec, unsigned long long newCount);  // 14043dd90
 extern "C" void EmptyFunction_a6bb0(const void*, int);  // 1415a6bb0
 
 namespace {

@@ -1,6 +1,6 @@
 // name: bnet::Entitlements::Url::Url  // src: GUESS (confidence: medium) (two-stage init of `this` (base init with flag 0x26, then sub-init with a3); returns this)
 // sub_14143bf20: two-stage init of `this` (base init with flag 0x26, then sub-init with a3); returns this.
-extern "C" void bnet_Url_Url_WithFlags(void* self, void* a2, char flag);  // 1413e59d0
+extern "C" void bnet_Url_Url_WithFlags(void* self, void* text, char flag);  // 1413e59d0
 extern "C" void bnet_Entitlements_Url_AppendIds(void* self, void* a3);  // 14143bd60
 
 namespace {

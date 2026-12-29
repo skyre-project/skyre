@@ -2,6 +2,6 @@
 // sub_14021fe70: variadic stub returning 0
 struct Opaque_14021fe70_a1;
 
-extern "C" __int64 sub_14021fe70(Opaque_14021fe70_a1* a1, ...) {
+extern "C" __int64 sub_14021fe70(Opaque_14021fe70_a1* fmt /* src: GUESS (medium) */, ...) {
     return 0;
 }

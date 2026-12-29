@@ -185,19 +185,19 @@ extern "C" float DAT_14331c460;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" float BGSWorldLocation_GetDistanceSquared(const float* a1, const float* a2);  // 1402a0ef0
-extern "C" unsigned char Actor_GetCurrentPathfindingGoal_a6ff0(void* param_1, void* param_2);  // 1406a6ff0
-extern "C" unsigned int CombatGroup_SetSearchingMember(Struct_1408c69a0* a1, long long a2);  // 14081ea00
-extern "C" void* CombatGroup_FindSearchLocation(char* a1, char* a2, int a3, float a4);  // 14081ea50
+extern "C" float BGSWorldLocation_GetDistanceSquared(const float* self, const float* pos2);  // 1402a0ef0
+extern "C" unsigned char Actor_GetCurrentPathfindingGoal_a6ff0(void* self, void* param_2);  // 1406a6ff0
+extern "C" unsigned int CombatGroup_SetSearchingMember(Struct_1408c69a0* self, long long refr);  // 14081ea00
+extern "C" void* CombatGroup_FindSearchLocation(char* self, char* other, int a3, float a4);  // 14081ea50
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" void* CombatSearchLockData_delete(void* a1, char a2);  // 1408cbf60
+extern "C" void* CombatSearchLockData_delete(void* self, char releaseFlag);  // 1408cbf60
 extern "C" unsigned long long CombatPathT_GetRequest_cd1d0(char* a);  // 1408cd1d0
-extern "C" Struct_1408ce460* VCombatPathDestinationNone_ctor(char* a1, char* a2);
-extern "C" void CombatPathingGoalPolicySearch_dtor(char* a1);  // 1408ce7d0
+extern "C" Struct_1408ce460* VCombatPathDestinationNone_ctor(char* self, char* src);
+extern "C" void CombatPathingGoalPolicySearch_dtor(char* self);  // 1408ce7d0
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
-extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a2);  // 1408d95e0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -309,13 +309,13 @@ extern "C" float DAT_1420a3b08;
 extern "C" float DAT_1420a3b20;
 extern "C" float DAT_1420a3b38;
 extern "C" void CombatBehaviorSearch_Enter(Struct_1408c7060* a);  // 1408c69a0
-extern "C" unsigned char CombatPath_GetPathDestination(CombatPath* a1, void* a2);  // 1408d9290
+extern "C" unsigned char CombatPath_GetPathDestination(CombatPath* self, void* a2);  // 1408d9290
 extern "C" void BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" bool BSPathingLocation_GetNavMesh(char* self, void** pp);  // 1411b6e50
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" char BSPathingLOSGridMap_IsLocationSeen(BSPathingLOSGridMap* a1, char* a2);  // 141200bc0
+extern "C" char BSPathingLOSGridMap_IsLocationSeen(BSPathingLOSGridMap* self, char* a2);  // 141200bc0
 // 141200bc0
 namespace {
 

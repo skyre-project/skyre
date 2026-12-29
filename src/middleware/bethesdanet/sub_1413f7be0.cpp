@@ -5,7 +5,7 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" long long bnet_Mods_MediaInfo_MediaInfo_Move(long long a1, long long a2);  // 1413fb480
+extern "C" long long bnet_Mods_MediaInfo_MediaInfo_Move(long long dst, long long other);  // 1413fb480
 extern "C" __declspec(noreturn) void std_vector_Xlen_74280();
 extern "C" long long std_vector_Change_array_02670(char* self, char* base, long long n1, long long n2);  // 141402670
 extern "C" void* (*DAT_143356368)(size_t);
@@ -16,9 +16,9 @@ struct Elem5A8 {
 };
 }
 
-extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* a2, long long a3) {
+extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* place /* src: GUESS (medium) */, long long item /* src: GUESS (medium) */) {
     Elem5A8* first = a1[0];
-    intptr_t off = a2 - first;
+    intptr_t off = place - first;
     intptr_t old_size = a1[1] - first;
     if (old_size == 0x2D4279A2A6E520LL)
         std_vector_Xlen_74280();
@@ -39,10 +39,10 @@ extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* a2, long long a3) {
     try {
         new_vec = (Elem5A8*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem5A8));
         Elem5A8* ins = new_vec + off;
-        bnet_Mods_MediaInfo_MediaInfo_Move((long long)ins, a3);
+        bnet_Mods_MediaInfo_MediaInfo_Move((long long)ins, item);
 
         Elem5A8* last = a1[1];
-        if (a2 == last) {
+        if (place == last) {
             Elem5A8* src = a1[0];
             if (src != last) {
                 intptr_t delta = (char*)new_vec - (char*)src;
@@ -53,17 +53,17 @@ extern "C" Elem5A8* sub_1413f7be0(Elem5A8** a1, Elem5A8* a2, long long a3) {
             }
         } else {
             Elem5A8* src = a1[0];
-            if (src != a2) {
+            if (src != place) {
                 intptr_t delta = (char*)new_vec - (char*)src;
                 do {
                     bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)src + delta), (long long)src);
                     ++src;
-                } while (src != a2);
+                } while (src != place);
                 last = a1[1];
             }
-            if (a2 != last) {
-                intptr_t delta = (char*)(ins + 1) - (char*)a2;
-                Elem5A8* cur = a2;
+            if (place != last) {
+                intptr_t delta = (char*)(ins + 1) - (char*)place;
+                Elem5A8* cur = place;
                 do {
                     bnet_Mods_MediaInfo_MediaInfo_Move((long long)((char*)cur + delta), (long long)cur);
                     ++cur;

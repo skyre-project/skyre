@@ -119,8 +119,8 @@ struct Struct_140e487d0_self {
 };
 static_assert(sizeof(Struct_140e487d0_self) == 0x1D0, "Struct_140e487d0_self layout");
 }
-extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* obj, void* a2, unsigned long long a3, int, void* v9, const void* v8);  // 140e3c730
-extern "C" long long GFxStyledText_AppendString_DefaultFormat(void* a1, long long a2, long long a3, long long a4);  // 140e3c710
+extern "C" long long Scaleform_Render_Text_StyledText_AppendString(void* obj, void* text, unsigned long long textLen, int, void* format, const void* paraFormat);  // 140e3c730
+extern "C" long long GFxStyledText_AppendString_DefaultFormat(void* self, long long pstr, long long length, long long newLinePolicy);  // 140e3c710
 struct GFxDrawingContext;
 namespace {
 // Struct_140e48c80_allocated: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -155,10 +155,10 @@ struct Struct_140e48ee0_child {
 static_assert(sizeof(Struct_140e48ee0_child) == 0xB0, "Struct_140e48ee0_child layout");
 }
 // GFxTextLineBuffer in sub_140e48ee0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-extern "C" char GFxDrawingContext_Display(void* a1, void* a2, void* a3, const void* a4, int a5, unsigned char a6);  // 140e06f20
-extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* a1);  // 140e332c0
+extern "C" char GFxDrawingContext_Display(void* self, void* a2, void* a3, const void* a4, int a5, unsigned char a6);  // 140e06f20
+extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* self);  // 140e332c0
 extern "C" void Scaleform_Render_Text_DocView_Format(void* self);  // 140e4b740
-extern "C" bool sub_140e763a0(void* a1, void* a2, void* a3, void* a4, unsigned long long a5, float a6, float a7);
+extern "C" bool sub_140e763a0(void* a1, void* drawTarget, void* lineContainer, void* boundsRect, unsigned long long a5, float offsetX, float offsetY);
 extern "C" void Scaleform_Render_Text_Highlighter_UpdateGlyphIndices(void* self, void* other);  // 140e77c00
 // 140e77c00
 namespace {
@@ -806,11 +806,11 @@ struct GlyphIter {
 typedef long long longlong;
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
-extern "C" long long Scaleform_Render_Text_LineBuffer_FindLineByTextPos(void* a1, void* a2, unsigned long long a3);  // 140e32e40
+extern "C" long long Scaleform_Render_Text_LineBuffer_FindLineByTextPos(void* self, void* a2, unsigned long long key);  // 140e32e40
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
 extern "C" char* GHighlighterPosIterator_add(void* a, void* b);  // 140e76010
 extern "C" bool GHighlighterPosIterator_IsFinished(void* a);  // 140e77690
-extern "C" void* Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* p1, void* p2, float a3);  // 140e32ce0
+extern "C" void* Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* self, void* p2, float keyTime);  // 140e32ce0
 // 140e77690
 namespace {
 
@@ -1011,11 +1011,11 @@ static_assert(sizeof(Struct_140e4f0b0_lineArr) == 0x10, "Struct_140e4f0b0_lineAr
 // GParagraph in sub_140e4f0b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" long long* GFxTextParagraph_FormatRunIterator_times(long long* a1);  // 140e3b9a0
-extern "C" void sub_140e3bc00(long long* a1);
+extern "C" long long* GFxTextParagraph_FormatRunIterator_times(long long* cursor);  // 140e3b9a0
+extern "C" void sub_140e3bc00(long long* self);
 extern "C" void* GParagraph_GetIterator(char* self, long long* out);  // 140e405b0
 extern "C" void* GFxStyledText_GetParagraphByIndex(char* self, long long* out, unsigned long long key, unsigned long long* outOff);  // 140e41280
-extern "C" GFxTextFormatRecord* GFxTextParagraph_GetTextFormat(char* a1, char* a2, unsigned long long a3, unsigned long long a4);  // 140e41f10
+extern "C" GFxTextFormatRecord* GFxTextParagraph_GetTextFormat(char* text, char* out, unsigned long long begin, unsigned long long end);  // 140e41f10
 // 140e77690
 namespace {
 

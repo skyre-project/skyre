@@ -138,34 +138,34 @@ extern "C" TES* DAT_1432303b8;
 extern "C" char* DAT_143230530;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_143254a78;
-extern "C" long long sub_14014f190(BGSSaveGameBuffer* a1);
+extern "C" long long sub_14014f190(BGSSaveGameBuffer* self);
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
-extern "C" void sub_14029b540(BGSSaveGameBuffer* a1);
+extern "C" void sub_14029b540(BGSSaveGameBuffer* self);
 extern "C" void TESWorldSpace_SaveAllSkyCellIDs(BGSSaveGameBuffer* a1);  // 1403117f0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" long long TESQuest_SaveGameStaticData(BGSSaveGameBuffer* a1);  // 1403d2b80
-extern "C" void Sky_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140417b70
-extern "C" DWORD sub_140442410(BGSSaveGameBuffer* a1);
-extern "C" void BGSStoryEventManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 1405337e0
-extern "C" void BGSStoryTeller_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 14053b480
-extern "C" void BGSSynchronizedAnimationManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140550b60
+extern "C" void Sky_SaveGame(char* self, BGSSaveGameBuffer* buffer);  // 140417b70
+extern "C" DWORD sub_140442410(BGSSaveGameBuffer* self);
+extern "C" void BGSStoryEventManager_SaveGame(char* self, BGSSaveGameBuffer* buf);  // 1405337e0
+extern "C" void BGSStoryTeller_SaveGame(char* self, BGSSaveGameBuffer* buffer);  // 14053b480
+extern "C" void BGSSynchronizedAnimationManager_SaveGame(char* self, BGSSaveGameBuffer* saveBuffer);  // 140550b60
 extern "C" void TESAudio_SaveGame(BGSSaveGameBuffer* a1);  // 1405e9cd0
-extern "C" long long MenuTopicManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 1405f1330
+extern "C" long long MenuTopicManager_SaveGame(char* self, BGSSaveGameBuffer* a2);  // 1405f1330
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void BGSCreatedObjectManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 14063e910
 extern "C" void Main_SaveGame();  // 14065ca20
 extern "C" void MiscStatManager_SaveGame(BGSSaveGameBuffer* self);  // 140665490
-extern "C" void PlayerCharacter_CheckBorderRegion(PlayerCharacter* a1);  // 1407544e0
-extern "C" void ProcessLists_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140786930
-extern "C" void ProcessLists_SaveTempEffects(char* a1, BGSSaveGameBuffer* a2);  // 140786d80
+extern "C" void PlayerCharacter_CheckBorderRegion(PlayerCharacter* self);  // 1407544e0
+extern "C" void ProcessLists_SaveGame(char* self, BGSSaveGameBuffer* buf);  // 140786930
+extern "C" void ProcessLists_SaveTempEffects(char* self, BGSSaveGameBuffer* buf);  // 140786d80
 extern "C" void PlayerControls_SaveGame(char* self, BGSSaveGameBuffer* buf);  // 1407af8c0
-extern "C" void AnimationObjects_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 1407d8c40
-extern "C" void* BGSAnimationSystemUtils_GlobalSaveGame(BGSSaveGameBuffer* a1);  // 1407d9c60
-extern "C" void* VATS_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140809080
-extern "C" void CombatManager_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140853970
-extern "C" void MagicFavorites_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140951590
-extern "C" void MenuControls_SaveGame(char* self, BGSSaveGameBuffer* a2);  // 14095f8a0
+extern "C" void AnimationObjects_SaveGame(char* self, BGSSaveGameBuffer* sink);  // 1407d8c40
+extern "C" void* BGSAnimationSystemUtils_GlobalSaveGame(BGSSaveGameBuffer* self);  // 1407d9c60
+extern "C" void* VATS_SaveGame(char* self, BGSSaveGameBuffer* sink);  // 140809080
+extern "C" void CombatManager_SaveGame(char* self, BGSSaveGameBuffer* saveBuf);  // 140853970
+extern "C" void MagicFavorites_SaveGame(char* self, BGSSaveGameBuffer* buf);  // 140951590
+extern "C" void MenuControls_SaveGame(char* self, BGSSaveGameBuffer* buf);  // 14095f8a0
 extern "C" void* UISaveLoadStaticData_SaveGame(BGSSaveGameBuffer* a1);  // 140991910
 // 140991910
 namespace {
@@ -192,35 +192,35 @@ extern "C" char desc_1420dc138[];
 extern "C" float DAT_14219e5f0;
 extern "C" long long* DAT_1431a57c8;
 extern "C" long long* DAT_1431a57d0;
-extern "C" unsigned int IngredientItem_LoadSharedData(BGSLoadGameBuffer* a1);  // 14014f280
-extern "C" void TES_LoadGame(char* p1, BGSLoadGameBuffer* p2);  // 1401a7660
+extern "C" unsigned int IngredientItem_LoadSharedData(BGSLoadGameBuffer* self);  // 14014f280
+extern "C" void TES_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 1401a7660
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSLocation_LoadGameMetaData(BGSLoadGameBuffer* a1);  // 14029b690
-extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(TESImageSpaceModifier* param_1, float param_2, long long param_3);  // 1402a3940
+extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(TESImageSpaceModifier* self, float param_2, long long param_3);  // 1402a3940
 extern "C" void TESWorldSpace_LoadAllSkyCellIDs(BGSLoadGameBuffer* a1);  // 1403119e0
 extern "C" long long TESQuest_LoadGameStaticData(BGSLoadGameBuffer* a1);  // 1403d2c90
-extern "C" long long sub_140442610(BGSLoadGameBuffer* a1);
-extern "C" void BGSStoryEventManager_LoadGame(BGSStoryEventManager* a1, BGSLoadGameBuffer* a2);  // 140533880
-extern "C" void BGSStoryTeller_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 14053b7b0
-extern "C" void BGSSynchronizedAnimationManager_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1405508b0
+extern "C" long long sub_140442610(BGSLoadGameBuffer* self);
+extern "C" void BGSStoryEventManager_LoadGame(BGSStoryEventManager* self, BGSLoadGameBuffer* buffer);  // 140533880
+extern "C" void BGSStoryTeller_LoadGame(char* self, BGSLoadGameBuffer* buf);  // 14053b7b0
+extern "C" void BGSSynchronizedAnimationManager_LoadGame(char* self, BGSLoadGameBuffer* reader);  // 1405508b0
 extern "C" long long TESAudio_LoadGame(BGSLoadGameBuffer* a1);  // 1405e9d80
-extern "C" long long MenuTopicManager_SelectTopic(char* a1, BGSLoadGameBuffer* a2);  // 1405f13d0
+extern "C" long long MenuTopicManager_SelectTopic(char* self, BGSLoadGameBuffer* namePtr);  // 1405f13d0
 extern "C" void BGSSaveLoadGlobalData_LoadLocationData(BGSLoadGameBuffer* a1);  // 14061d5f0
 extern "C" void BGSSaveLoadGlobalData_LoadGlobals(BGSLoadGameBuffer* a1);  // 14061de80
-extern "C" uint64_t BGSCreatedObjectManager_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 14063ec10
+extern "C" uint64_t BGSCreatedObjectManager_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 14063ec10
 extern "C" void Main_LoadGame();  // 14065ca30
 extern "C" void MiscStatManager_LoadGame(BGSLoadGameBuffer* a1);  // 1406654f0
-extern "C" void* ProcessLists_LoadGame(void* self, BGSLoadGameBuffer* a2);  // 140786a40
-extern "C" void ProcessLists_LoadTempEffects(char* a1, BGSLoadGameBuffer* a2);  // 140786f80
-extern "C" long long PlayerControls_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1407af9b0
-extern "C" void AnimationObjects_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1407d8da0
-extern "C" void BGSAnimationSystemUtils_GlobalLoadGame(BGSLoadGameBuffer* a1);  // 1407d9ca0
-extern "C" void* VATS_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140809100
-extern "C" void CombatManager_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140853c70
-extern "C" void MagicFavorites_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140951650
-extern "C" void* MenuControls_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 14095f920
+extern "C" void* ProcessLists_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140786a40
+extern "C" void ProcessLists_LoadTempEffects(char* self, BGSLoadGameBuffer* stream);  // 140786f80
+extern "C" long long PlayerControls_LoadGame(char* self, BGSLoadGameBuffer* reader);  // 1407af9b0
+extern "C" void AnimationObjects_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 1407d8da0
+extern "C" void BGSAnimationSystemUtils_GlobalLoadGame(BGSLoadGameBuffer* self);  // 1407d9ca0
+extern "C" void* VATS_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 140809100
+extern "C" void CombatManager_LoadGame(char* self, BGSLoadGameBuffer* buf);  // 140853c70
+extern "C" void MagicFavorites_LoadGame(char* self, BGSLoadGameBuffer* a2);  // 140951650
+extern "C" void* MenuControls_LoadGame(char* self, BGSLoadGameBuffer* reader);  // 14095f920
 extern "C" void* UISaveLoadStaticData_LoadGame(BGSLoadGameBuffer* a1);  // 140991960
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 struct BSStorage;
 struct SkyrimVM_14061c7c0;
 struct LoadStorageWrapper_14061c7c0;
@@ -277,16 +277,16 @@ extern "C" void IngredientItem_RevertSharedData(void* a2);  // 14014f320
 extern "C" void* TES_Revert(void* a1, void* a2);  // 1401a7dc0
 extern "C" void BGSConstructFormsInAllFilesMap_AddForm(Struct_1401fb790* self, void* item, unsigned int flag);
 extern "C" void ScreenSplatter_Clear(char* p);  // 14024cda0
-extern "C" void BGSLocation_KillSDM(void* a2);  // 14029b780
-extern "C" volatile signed __int32** NiPointer_ImageSpaceModifierInstance_assign(volatile signed __int32** a1, volatile signed __int32** a2);  // 1402a5410
+extern "C" void BGSLocation_KillSDM(void* self);  // 14029b780
+extern "C" volatile signed __int32** NiPointer_ImageSpaceModifierInstance_assign(volatile signed __int32** dst, volatile signed __int32** src);  // 1402a5410
 extern "C" LNode* BSSimpleList_delete_a5460(LNode* self, unsigned flags);  // 1402a5460
-extern "C" void sub_1403d2d10(void* a2);
+extern "C" void sub_1403d2d10(void* self);
 extern "C" void Sky_Revert(Sky* a1, void* a2);  // 1404182a0
 extern "C" DWORD sub_1404429a0(void* a2);
 extern "C" unsigned int sub_140533990(char* a, void* a2);
 extern "C" void BGSStoryTeller_Revert(char* self, void* a2);  // 14053baf0
 extern "C" void BGSSynchronizedAnimationManager_Clear(char* self);  // 140550c40
-extern "C" void TESAudio_Revert(void* a2);  // 1405e9e30
+extern "C" void TESAudio_Revert(void* self);  // 1405e9e30
 extern "C" unsigned int sub_1405f14b0(char* a, void* a2);
 extern "C" void Calendar_SetRawDaysPassed(char* self);  // 140646bb0
 extern "C" void EmptyFunction_5ca40(void* a1, void* a2);  // 14065ca40
@@ -303,7 +303,7 @@ extern "C" void sub_14095f9a0(char* a, void* a2);
 extern "C" void UISaveLoadStaticData_Revert(BGSLoadGameBuffer* a1);  // 1409919b0
 extern "C" unsigned int SkyrimVM_RevertGame(char* self);  // 1409e1ca0
 extern "C" void EmptyFunction_66f90(void* a1, void* a2);  // 140a66f90
-extern "C" long long BSParticleSystemManager_ClearAllParticles(void* a1);  // 140fefb50
+extern "C" long long BSParticleSystemManager_ClearAllParticles(void* self);  // 140fefb50
 // 140fefb50
 struct LNode {
     volatile signed __int32* item;
@@ -607,7 +607,7 @@ static_assert(sizeof(Struct_14061de80_global) == 0x38, "Struct_14061de80_global 
 // Opaque_14061de80_item: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14061de80_item;
 typedef uint64_t u64;
-extern "C" void** BSScrapMap_TESGlobal_bool_dtor(char* a1);  // 14061e7c0
+extern "C" void** BSScrapMap_TESGlobal_bool_dtor(char* self);  // 14061e7c0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* vtbl_141908df8[];
 extern "C" char desc_1420dcb20[];

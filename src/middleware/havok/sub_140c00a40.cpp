@@ -19,12 +19,12 @@ extern "C" void hkaQuantizedAnimationBuilder_appendData_00700(char* a, char* b);
 extern "C" void sub_140c00d00(char* a, char* b);
 
 // Iterates a 0x20-stride record array; per record, expands via sub_140c00d00 and emits three sub_140c00700 calls.
-extern "C" void* sub_140c00a40(char* a1, Struct_140c00a40_a2* a2) {
+extern "C" void* sub_140c00a40(char* a1, Struct_140c00a40_a2* elements /* src: GUESS (low) */) {
     int i;
     void* result;
     char buf[6];
-    for (i = 0; i < a2->unk08; ++i) {
-        sub_140c00d00(buf, (char*)&((Struct_140c00a40_a2_el*)(*(char**)a2))[(long long)i]);
+    for (i = 0; i < elements->unk08; ++i) {
+        sub_140c00d00(buf, (char*)&((Struct_140c00a40_a2_el*)(*(char**)elements))[(long long)i]);
         hkaQuantizedAnimationBuilder_appendData_00700(a1, buf);
         hkaQuantizedAnimationBuilder_appendData_00700(a1, buf + 2);
         result = ((void* (*)(char*, char*))hkaQuantizedAnimationBuilder_appendData_00700)(a1, buf + 4);

@@ -33,8 +33,8 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) int SetEvent(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 
-extern "C" void sub_140e14680(void** a1) {
-    Struct_140e14680_rbx* rbx = (Struct_140e14680_rbx*)*a1;
+extern "C" void sub_140e14680(void** condition /* src: GUESS (low) */) {
+    Struct_140e14680_rbx* rbx = (Struct_140e14680_rbx*)*condition;
     EnterCriticalSection(rbx);
     Struct_140e14680_node* node = (Struct_140e14680_node*)rbx->unk30;
     if (node) {

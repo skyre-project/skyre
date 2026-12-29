@@ -9,7 +9,7 @@ struct Struct_140e27190_a1 {
 };
 static_assert(sizeof(Struct_140e27190_a1) == 0x28, "Struct_140e27190_a1 layout");
 }
-extern "C" bool GFxShapeBase_DefPointTestLocalImpl_GFxSwfPathData(char* a1, float* a2, char a3, char* a4);  // 140e21390
+extern "C" bool GFxShapeBase_DefPointTestLocalImpl_GFxSwfPathData(char* self, float* point, char testShape, char* character);  // 140e21390
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140e27190(Struct_140e27190_a1* self /* src: GUESS (medium) */, float* a2, char testShape, char* pinst) { return (unsigned int)(bool)(GFxShapeBase_DefPointTestLocalImpl_GFxSwfPathData((char*)&self->unk20, a2, testShape, pinst)); }
+extern "C" unsigned int sub_140e27190(Struct_140e27190_a1* self /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, char testShape, char* pinst) { return (unsigned int)(bool)(GFxShapeBase_DefPointTestLocalImpl_GFxSwfPathData((char*)&self->unk20, point, testShape, pinst)); }

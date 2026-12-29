@@ -31,7 +31,7 @@ struct Variant {
     char pad[39];
 };
 }
-extern "C" GASObject* sub_140d2c5e0(GASEnvironment* ctx, GASObject* prov, GASString* key, unsigned a4, unsigned a5) {
+extern "C" GASObject* sub_140d2c5e0(GASEnvironment* ctx, GASObject* prov, GASString* key, unsigned argumentCount /* src: GUESS (medium) */, unsigned firstArgument /* src: GUESS (medium) */) {
     RefPair r;
     Variant v;
     void* res;
@@ -39,7 +39,7 @@ extern "C" GASObject* sub_140d2c5e0(GASEnvironment* ctx, GASObject* prov, GASStr
     char ok = ((char (*)(void*, void*, void*, void*))((void**)prov->objectInterfaceVtable)[4])(&prov->objectInterfaceVtable, ctx, key, &v);
     if (ok && (v.tag == 8 || v.tag == 0xb)) {
         void* x = GASValue_ToFunction(&v, &r, ctx);
-        res = GASEnvironment_OperatorNew_2bff0(ctx, x, a4, a5);
+        res = GASEnvironment_OperatorNew_2bff0(ctx, x, argumentCount, firstArgument);
         if (!(r.fl & 2) && r.a && (r.a->unk10 & 0x3ffffff)) {
             r.a->unk10 -= 1;
             GRefCountBaseGC_323_ReleaseInternal(r.a);

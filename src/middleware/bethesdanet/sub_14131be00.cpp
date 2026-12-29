@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14131be00_p5) == 0x10, "Struct_14131be00_p5 layout")
 }
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* bnet_ExternalLoginOperation_ctor(void* mem, void* sp, void* a3, void* a4_val, void* a5_adj, void* a6, void* a7);  // 1413c8ea0
+extern "C" void* bnet_ExternalLoginOperation_ctor(void* mem, void* sp, void* account, void* a4_val, void* a5_adj, void* list, void* callback);  // 1413c8ea0
 extern "C" void* bnet_DeleteObject_1d570(void* a1);  // 14131d570
 
 namespace {
@@ -25,7 +25,7 @@ struct Pair {
 };
 }
 
-extern "C" void** sub_14131be00(void** a1, uint64_t* a2, void* a3, void** a4, char** a5, void* a6, void* a7) {
+extern "C" void** sub_14131be00(void** a1, uint64_t* a2, void* account /* src: GUESS (medium) */, void** a4, char** a5, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x1b8);
     uint64_t ref = a2[1];
     Pair pair = {0, 0};
@@ -37,7 +37,7 @@ extern "C" void** sub_14131be00(void** a1, uint64_t* a2, void* a3, void** a4, ch
     }
     pair.a = a2[0];
     pair.b = ref;
-    a1[0] = bnet_ExternalLoginOperation_ctor(mem, &pair, a3, *a4, adj, a6, a7);
+    a1[0] = bnet_ExternalLoginOperation_ctor(mem, &pair, account, *a4, adj, list, callback);
     a1[1] = (void*)bnet_DeleteObject_1d570;
     return a1;
 }

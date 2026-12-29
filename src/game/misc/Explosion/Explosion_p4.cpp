@@ -10,7 +10,7 @@
 struct MemoryManager;
 struct TESObjectREFR;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned DAT_14219e55c;
 extern "C" MemoryManager DAT_14369a810;

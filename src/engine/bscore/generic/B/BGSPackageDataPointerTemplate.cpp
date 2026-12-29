@@ -122,7 +122,7 @@ extern "C" void BGSPackageDataPointerTemplate_dtor_50620(void*);  // 140450620
 extern "C" char desc_1420eeb50[];
 extern "C" char DAT_1420ed5d0[];
 extern "C" char DAT_1420eeb50[];
-extern "C" void BGSNamedPackageData_IAITarget_LoadPackage(void* a1, TESFile* a2);  // 14044ecf0
+extern "C" void BGSNamedPackageData_IAITarget_LoadPackage(void* self, TESFile* file);  // 14044ecf0
 
 // sub_14044f5b0  name: BGSPackageDataPointerTemplate<IPackageDataAIWorldLocationHandle,PackageLocation,&BSFixedString const kPackageDataLocationTypeName>::`scalar deleting destructor'  // src: GUESS (confidence: high) (by vtable slot: slot 0x0 of IAIWorldLocationHandle; 10 of 10 other sourced functions in this slot have the name)
 BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate::DeletingDtor_IPackageDataAIWorldLocationHandle(unsigned int flags /* src: GUESS (low) */) {

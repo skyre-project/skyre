@@ -111,7 +111,7 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, 
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e8f38[];
-extern "C" __int64 BGSBodyPart_QueueModels(void* p, __int64 a2, unsigned int a3, QueuedFile* a4);  // 14038aca0
+extern "C" __int64 BGSBodyPart_QueueModels(void* p, __int64 request, unsigned int a3, QueuedFile* a4);  // 14038aca0
 extern "C" char DAT_1417df548[];
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 

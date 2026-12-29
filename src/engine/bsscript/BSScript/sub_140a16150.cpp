@@ -102,7 +102,7 @@ extern "C" long long* BSScript_TypeTraits_BGSLocation_QTypeInfo(void* out, void*
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* out, BSScript__IVirtualMachine* vmType);  // 1409fece0
 extern "C" unsigned DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" long long Papyrus_Keyword_SendStoryEvent(BSScript__Internal__VirtualMachine* a1, unsigned a2, BGSKeyword* a3, BGSLocation* a4, TESObjectREFR* a5, TESObjectREFR* a6, int a7, int a8);  // 140a15f70
+extern "C" long long Papyrus_Keyword_SendStoryEvent(BSScript__Internal__VirtualMachine* self, unsigned a2, BGSKeyword* a3, BGSLocation* a4, TESObjectREFR* a5, TESObjectREFR* a6, int a7, int a8);  // 140a15f70
 extern "C" void Papyrus_Keyword_SendStoryEventAndWait();  // 140a16010
 
 namespace {

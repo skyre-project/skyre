@@ -72,6 +72,7 @@ extern "C" void hkAgent1nMachine_Process(void*, void*, long long, void*, void*);
 extern "C" void hkLifoAllocator_slowBlockFree(void*, void*, int);  // 140aa3430
 
 struct Opaque_140c34b80_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c34b80_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c34b80_a3* a3, hkpShapeKeyTrackConsumer* a4) {
     Struct_140c34b80_Value* Value = (Struct_140c34b80_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34b80_cur* cur = (Struct_140c34b80_cur*)Value->unk08;
@@ -87,9 +88,9 @@ extern "C" unsigned int* sub_140c34b80(hkpAgent3ProcessInput* self /* src: LE_MA
     hkAgent1nMachine_Process(agentEntry->unk08, self, v12, v14, a4);
     int alignedSize = (4u * numShapeKeys + 0x87u) & 0xFFFFFF80u;
     hkMemoryRouter* v16 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v17 = (alignedSize + 0xF) & 0xFFFFFFF0;
-    if (alignedSize > v16->stack.slabSize || (char*)v14 + v17 != (char*)v16->stack.cur || v16->stack.firstNonLifoEnd == v14)
-        hkLifoAllocator_slowBlockFree(v16, v14, v17);
+    int size = (alignedSize + 0xF) & 0xFFFFFFF0;
+    if (alignedSize > v16->stack.slabSize || (char*)v14 + size != (char*)v16->stack.cur || v16->stack.firstNonLifoEnd == v14)
+        hkLifoAllocator_slowBlockFree(v16, v14, size);
     else
         v16->stack.cur = v14;
     Struct_140c34b80_V2* V2 = (Struct_140c34b80_V2*)TlsGetValue(hkMonitorStream_m_instance);

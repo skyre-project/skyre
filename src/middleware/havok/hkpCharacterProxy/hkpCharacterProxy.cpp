@@ -183,9 +183,9 @@ static_assert(sizeof(Struct_140ba0bb0_a1) == 0x50, "Struct_140ba0bb0_a1 layout")
 extern "C" char DAT_1419e3fa0[];
 extern "C" char DAT_1418c1514[];
 extern "C" char DAT_14198085c[];
-extern "C" void hkMatrix3_TransformVector(__m128* a1, const __m128* a2, const __m128* a3);  // 140aa7140
-extern "C" long long hkpCharacterProxy_fireObjectInteraction(void* self, void* a2, void* a3);  // 140ba0a00
-extern "C" long long hkpCharacterProxy_fireCharacterInteraction(void* self, void* a2, void* a3);  // 140ba0a70
+extern "C" void hkMatrix3_TransformVector(__m128* result, const __m128* columns, const __m128* vector);  // 140aa7140
+extern "C" long long hkpCharacterProxy_fireObjectInteraction(void* self, void* input, void* output);  // 140ba0a00
+extern "C" long long hkpCharacterProxy_fireCharacterInteraction(void* self, void* otherProxy, void* contact);  // 140ba0a70
 extern "C" void hkpEntity_Activate(void* self);  // 140b4aff0
 namespace {
 // stack object at retail [rsp+0x40]: position+w, normal, then scalars
@@ -307,14 +307,14 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                         c.impulse = 0;
                         c.v44 = body->unk22C;
                     } else {
-                        __m128 v48[3];
-                        ((hkpMotion*)unk150)->getInertiaInvWorld((void*)v48);
+                        __m128 columns[3];
+                        ((hkpMotion*)unk150)->getInertiaInvWorld((void*)columns);
                         __m128 armFromCenter = _mm_sub_ps(c.p, *(const __m128*)&body->unk1C0);
                         __m128 v46 = _mm_sub_ps(
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xD2), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xC9)),
                             _mm_mul_ps(_mm_shuffle_ps(contactNormal, contactNormal, 0xC9), _mm_shuffle_ps(armFromCenter, armFromCenter, 0xD2)));
                         __m128 inertiaProduct;
-                        hkMatrix3_TransformVector(&inertiaProduct, v48, &v46);
+                        hkMatrix3_TransformVector(&inertiaProduct, columns, &v46);
                         float d = dot3(_mm_mul_ps(inertiaProduct, v46));
                         c.v44 = d;
                         float unk22C = body->unk22C;

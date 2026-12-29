@@ -50,6 +50,7 @@ struct Reset {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1404032a0(Buf* self) {
     Reset g = {self};
     char* current = self->cur;
@@ -58,9 +59,9 @@ extern "C" void* sub_1404032a0(Buf* self) {
     int count = self->cnt;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (8 * count + 0x7f) & 0xffffff80;
-    int v6 = (alignedSize + 0xf) & 0xfffffff0;
-    if (alignedSize > result->stack.slabSize || current + v6 != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == current)
-        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, (unsigned long long)current, v6);
+    int size = (alignedSize + 0xf) & 0xfffffff0;
+    if (alignedSize > result->stack.slabSize || current + size != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == current)
+        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, (unsigned long long)current, size);
     else
         result->stack.cur = current;
     self->f8 = 0;

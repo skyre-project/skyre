@@ -79,8 +79,8 @@ static_assert(sizeof(Struct_14048d9d0_obj) == 0x30, "Struct_14048d9d0_obj layout
 }
 extern "C" char DAT_1418d17c0[];
 extern "C" unsigned DAT_14219e55c;
-extern "C" __int64* BGSProcedureUseIdleMarkerExecState_ProcessLow(__int64 a1, __int64** a2);  // 14048dfa0
-extern "C" __int64* BGSProcedureUseIdleMarkerExecState_ProcessHigh(__int64 a1, __int64** a2);  // 14048dcf0
+extern "C" __int64* BGSProcedureUseIdleMarkerExecState_ProcessLow(__int64 self, __int64** actionContext);  // 14048dfa0
+extern "C" __int64* BGSProcedureUseIdleMarkerExecState_ProcessHigh(__int64 self, __int64** a2);  // 14048dcf0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
@@ -90,7 +90,7 @@ struct StreamObj {
     ~StreamObj() { PathingStreamSaveGame_dtor((void**)p); }
 };
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
@@ -111,7 +111,7 @@ extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
-extern "C" unsigned short AIProcess_CalculateMoveMode(long long param_1, long long* param_2, float param_3, float param_4, float param_5, char param_6, char param_7);  // 1406f59a0
+extern "C" unsigned short AIProcess_CalculateMoveMode(long long self, long long* param_2, float param_3, float param_4, float param_5, char forceFlag, char param_7);  // 1406f59a0
 extern "C" float DAT_1418d1868;
 extern "C" float DAT_141b5be68;
 extern "C" float DAT_14209f9e0;
@@ -285,7 +285,7 @@ struct ScrapArray {
 extern "C" unsigned int BGSIdleCollection_GetPickType(char* a);  // 1401d7e30
 extern "C" int BGSIdleCollection_GetIdlesForActor(char* tbl, Actor* owner, TESObjectREFR* ctx, char* out);  // 1401d82b0
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
-extern "C" unsigned long long AIProcess_SetupSpecialIdle(long long param_1, Actor* param_2, unsigned param_3, TESForm* param_4, char param_5, char param_6, long long param_7);  // 1406f0a20
+extern "C" unsigned long long AIProcess_SetupSpecialIdle(long long self, Actor* actor, unsigned param_3, TESForm* target, char param_5, char param_6, long long param_7);  // 1406f0a20
 extern "C" bool sub_1406f12b0(void* a);
 extern "C" void AIProcess_SetIdleTimer(char* a, float b);  // 1406f5500
 extern "C" unsigned int AIProcess_GetCurrentHeadTrackType(void* a);  // 1406ff0e0

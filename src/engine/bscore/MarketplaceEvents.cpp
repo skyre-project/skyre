@@ -24,7 +24,7 @@ void* MarketplaceEvent_make_EventHandler(void*, int, void*, int);
 void operator_delete_sized(void*, u64);  // sized operator delete
 void sub_1415ce9f0(void);
 void sub_1415ceab0(void);
-extern "C" void sub_1415ceb00(Opaque_1415ceb00_ctx* a1, char**** a2, int a3);
+extern "C" void sub_1415ceb00(Opaque_1415ceb00_ctx* a1, char**** nameRef, int a3);
 void sub_1415cebc0(void);
 void MarketplaceEvents_OnAuthoredCreations(void);
 void sub_1415cedf0(void);
@@ -36,7 +36,7 @@ extern "C" void MarketplaceEvents_OnReplaceCategoryItems(int code, void** rdi); 
 extern "C" void sub_1415cf220(void* a0, void** p);
 extern "C" void ReleaseIdleRegistryEntry(Opaque_1415cf290_unused* unused, void** param);
 void sub_1415cf3c0(void);
-extern "C" void sub_1415cf770(void* a1, long long*** a2, int a3);
+extern "C" void sub_1415cf770(void* a1, long long*** ctxRef, int a3);
 }
 namespace {
 // std::function<> small-object layout: impl vptr +0, stored callable +8, impl pointer at +0x38.

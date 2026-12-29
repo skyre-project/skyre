@@ -46,7 +46,7 @@ struct RefObj;
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" unsigned int NodeShapePairPool_Add(char* a1, long long* a2);  // 1410552b0
+extern "C" unsigned int NodeShapePairPool_Add(char* self, long long* a2);  // 1410552b0
 
 namespace {
 

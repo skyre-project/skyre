@@ -8,6 +8,6 @@ struct GVClass_141a2d3c0;
 
 extern "C" GVClass_141a2d3c0* GEvent_delete(GVClass_141a2d3c0* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140d74ec0
 
-extern "C" GVClass_141a2d3c0* sub_140d74dd0(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GEvent_delete((GVClass_141a2d3c0*)(self - 0x18), a2);
+extern "C" GVClass_141a2d3c0* sub_140d74dd0(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GEvent_delete((GVClass_141a2d3c0*)(self - 0x18), flags);
 }

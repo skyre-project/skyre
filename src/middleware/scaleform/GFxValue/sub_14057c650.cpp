@@ -10,7 +10,7 @@ extern "C" void sub_140992430_unused_placeholder(void);
 extern "C" bool IsLoginError(unsigned int);  // 140992430
 extern "C" void BNetAccountMenu_OnLoginError(unsigned int);  // 14057bcb0
 extern "C" void BNetAccountMenu_OnLoginFailedByType(unsigned int);  // 14057c1b0
-extern "C" void BNetLogin_Start(void* a1, void* a2);  // 14060f560
+extern "C" void BNetLogin_Start(void* callback, void* a2);  // 14060f560
 extern "C" void BNetAccountMenu_OnLoginAnswer(void);  // 14057c510
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 
@@ -24,8 +24,9 @@ extern "C" char* DAT_1421a05c0;
 extern "C" char* DAT_1421a05c8;
 extern "C" char* DAT_1431e0138;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14057c650(unsigned int a1) {
-    unsigned int v1 = a1;
+    unsigned int code = a1;
     if (a1 == 0) {
         g_BNetAccountMenu_OnSteamLoginAnswer_flag = 1;
         if (g_BNetAccountMenu_ShowEULA_flag) {
@@ -33,11 +34,11 @@ extern "C" void sub_14057c650(unsigned int a1) {
             return;
         }
         if (g_BNetAccountMenu_OnLoginAnswer_flag_2) {
-            void* v2[8];
-            v2[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
-            v2[1] = (void*)&BNetAccountMenu_OnLoginAnswer;
-            v2[7] = v2;
-            BNetLogin_Start(v2, 0);
+            void* callback[8];
+            callback[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
+            callback[1] = (void*)&BNetAccountMenu_OnLoginAnswer;
+            callback[7] = callback;
+            BNetLogin_Start(callback, 0);
         }
         return;
     }
@@ -58,9 +59,9 @@ extern "C" void sub_14057c650(unsigned int a1) {
         ((UIMessageQueue*)g_pUIMessageQueue)->AddMessage(g_pInterfaceStrings + 0x1A0, 3, nullptr);
         return;
     }
-    if (IsLoginError(v1)) {
-        BNetAccountMenu_OnLoginFailedByType(v1);
+    if (IsLoginError(code)) {
+        BNetAccountMenu_OnLoginFailedByType(code);
         return;
     }
-    BNetAccountMenu_OnLoginError(v1);
+    BNetAccountMenu_OnLoginError(code);
 }

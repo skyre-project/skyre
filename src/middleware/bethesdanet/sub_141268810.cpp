@@ -12,7 +12,7 @@ struct Struct_141268810_a4 {
 };
 static_assert(sizeof(Struct_141268810_a4) == 0x21, "Struct_141268810_a4 layout");
 }
-extern "C" void FixedString_Append_70a00(long long* p1, long long p2, unsigned long long p3);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
 extern "C" void std_Destroy_range_64ee0(void* p1, void* p2, void* p3);  // 141264ee0
 
 namespace {

@@ -29,13 +29,13 @@ struct Opaque_1415c1cc0_extraArg;
 extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
 extern "C" void UI_bottomBar_SetButtonsEnabled(char* self, unsigned char flag);  // 1415e5a00
-extern "C" void ScrollBar_ScrollToNextStep(void* a1);  // 1415ea640
-extern "C" void DescriptionBox_ScrollUp(DescriptionBox* a1);  // 1415ea740
-extern "C" void ScrollBar_StepForward(void* a1);  // 1415ea7d0
-extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* a1);  // 1415ea900
+extern "C" void ScrollBar_ScrollToNextStep(void* self);  // 1415ea640
+extern "C" void DescriptionBox_ScrollUp(DescriptionBox* self);  // 1415ea740
+extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
+extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* self);  // 1415ea900
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
-extern "C" void LoadOrderMenu_ShowDeleteConfirmPrompt(void* a1);  // 1415f61f0
-extern "C" void LoadOrder_ApplyIfChanged(LoadOrder* a1);  // 1415f88c0
+extern "C" void LoadOrderMenu_ShowDeleteConfirmPrompt(void* menu);  // 1415f61f0
+extern "C" void LoadOrder_ApplyIfChanged(LoadOrder* self);  // 1415f88c0
 extern "C" void LoadOrder_RefreshList(LoadOrder* self);  // 1415f8a10
 namespace {
 // reads and clears a one-shot input flag byte
@@ -137,8 +137,8 @@ struct BaseGuard {
 extern "C" void* UI_Text3_ctor(void* self, void* a2, Str s, void* /*a4*/, const Rect* r);  // 1415e8bd0
 extern "C" Bar* StorageSpaceBar_ctor(Bar* self, void* parent);  // 1415f4200
 extern "C" void sub_1415f78c0(char* a, char* b, char* c, char* d);
-extern "C" void sub_1415f78e0(LoadOrder* a1, int a2, char**** a3, int a4);
-extern "C" void sub_1415f7980(char* a1, int a2);
+extern "C" void sub_1415f78e0(LoadOrder* self, int a2, char**** a3, int a4);
+extern "C" void sub_1415f7980(char* self, int state);
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59e38[];
 extern "C" void* vtbl_141b5a100[];

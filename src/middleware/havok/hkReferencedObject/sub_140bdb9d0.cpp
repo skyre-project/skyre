@@ -233,7 +233,7 @@ struct TempPtrArray {
 };
 }  // namespace
 
-extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
@@ -241,10 +241,10 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, unsigned in
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkbRagdollDriver_setRagdoll(char* self, char* nw);  // 140ac6b80
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" int hkaRagdollInstance_FindBoneIndexForRigidBody(unsigned long long a1, char* a2);  // 140acad50
+extern "C" int hkaRagdollInstance_FindBoneIndexForRigidBody(unsigned long long self, char* rigidBodyPtr);  // 140acad50
 extern "C" char* hkpPositionConstraintMotor_ctor(char* a1, float a2);  // 140b79eb0
-extern "C" char* hkpConstraintUtils_convertToPowered(char* a1, char* a2, void* a3);  // 140bac890
-extern "C" char* BSScrapArray_unsigned_int_ctor(char* a1, unsigned int a2);  // 140bd6ed0
+extern "C" char* hkpConstraintUtils_convertToPowered(char* sourceInstance, char* motorSpec, void* enableFlag);  // 140bac890
+extern "C" char* BSScrapArray_unsigned_int_ctor(char* self, unsigned int size);  // 140bd6ed0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -281,6 +281,7 @@ struct ScrapArrayGuard {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFadeNode* fadeNode) {
     char* ragdollDriver = *(char**)&self->ragdollDriver;
     unsigned long long v5;
@@ -375,8 +376,8 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                 char anyReplaced = 0;
                 do {
                     char hasProperty = 0;
-                    Struct_140bdb9d0_v31* v31 = (Struct_140bdb9d0_v31*)*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset);
-                    int boneIndex = hkaRagdollInstance_FindBoneIndexForRigidBody(v5, (char*)v31);
+                    Struct_140bdb9d0_v31* rigidBodyPtr = (Struct_140bdb9d0_v31*)*(char**)(*(uintptr_t*)((Struct_140bdb9d0_v5*)v5)->unk10 + bodyOffset);
+                    int boneIndex = hkaRagdollInstance_FindBoneIndexForRigidBody(v5, (char*)rigidBodyPtr);
                     int animationBone = -1;
                     if (boneIndex != -1) {
                         int boneMappingIndex = 0;
@@ -400,7 +401,7 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                         v37 = (const char*)(*(uintptr_t*)&((Struct_140bdb9d0_tbl_el*)tbl)[animationBone].unk00 & ~1ULL);
                     }
                     if (!v37) {
-                        uintptr_t text = *(uintptr_t*)&v31->unkB0 & ~1ULL;
+                        uintptr_t text = *(uintptr_t*)&rigidBodyPtr->unkB0 & ~1ULL;
                         size_t len = strlen((const char*)text);
                         if (len > g_uiRagdollPrefixLength)
                             v37 = (const char*)(text + g_uiRagdollPrefixLength);

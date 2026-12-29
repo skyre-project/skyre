@@ -22,7 +22,7 @@ struct FStr {
 };
 }
 
-extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* a2) {
+extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* response /* src: GUESS (medium) */) {
     char tmp[24];
     char uOut[8];
     char esc;
@@ -30,7 +30,7 @@ extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* a2) {
     char out[512];
     out[0] = 0;
 
-    long long* tok = (long long*)bnet_HttpResponse_GetErrorMessage(a2, tmp);
+    long long* tok = (long long*)bnet_HttpResponse_GetErrorMessage(response, tmp);
     const char* p = (const char*)tok[0];
     const char* end = p + tok[1];
     char escaped = 0;
@@ -74,8 +74,8 @@ extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* a2) {
         }
     }
 
-    int posA = a2->status;
-    int posB = a2->code;
+    int posA = response->status;
+    int posB = response->code;
     FStr text;
     FixedString_Append_8baf0(&text, out, len);
     FStr empty;
@@ -93,6 +93,6 @@ extern "C" void* sub_141350950(unsigned long long* a1, HttpResponse* a2) {
     FixedString_Append_8baf0(&target->unk2B0, empty.buf, empty.len);
 
     void** vt = *(void***)a1;
-    void* r = ((void* (*)(void*, unsigned, unsigned))vt[5])(a1, a2->status, a2->code);
+    void* r = ((void* (*)(void*, unsigned, unsigned))vt[5])(a1, response->status, response->code);
     return ((void* (*)(void*, void*))vt[6])(a1, r);
 }

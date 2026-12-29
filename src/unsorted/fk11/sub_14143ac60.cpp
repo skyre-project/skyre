@@ -32,20 +32,20 @@ static_assert(sizeof(Struct_14143ac60_a2) == 0x4C8, "Struct_14143ac60_a2 layout"
 }
 
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool p4, bool p5);  // 1413ee540
+extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool optional, bool nullable);  // 1413ee540
 extern "C" void UnescapeJsonText_06b80(const char* const* a1, void* a2, __int64 aw3, __int64 aw4);  // 141406b80
-extern "C" char ReadJsonString_0d8e0(void** a1, char* a2, void* a3, char a4, char a5);  // 14140d8e0
-extern "C" bool bnet_Json_ReadArray_38050(const char** a1, const char* a2, void (*a3)(uint64_t, void*, const char*, const char*), long long* a4, bool a5, bool a6);  // 141438050
-extern "C" bool ReadJsonEnum_38460(const char** a1, char* a2, long long (*a3)(char*, char*), int* a4, bool a5);  // 141438460
-extern "C" char ReadJsonString_38650(const char** a1, const char* a2, char* a3, char a4, char a5);  // 141438650
-extern "C" char ReadJsonString_389a0(char** a1, char* a2, void* a3, char a4, char a5);  // 1414389a0
-extern "C" char ReadJsonString_38d60(char** a1, char* a2, void* a3, char a4, char a5);  // 141438d60
-extern "C" char* ConvertItemState(char* a1, char* a2, const char* a3, const char* a4);  // 14143a0c0
-extern "C" bool bnet_Entitlements_ConvertPlatformId(__int64 a1, __int64 a2, __int64* a3, __int64 a4);  // 14143b160
+extern "C" char ReadJsonString_0d8e0(void** context, char* name, void* out, char optional, char nullable);  // 14140d8e0
+extern "C" bool bnet_Json_ReadArray_38050(const char** a1, const char* path, void (*a3)(uint64_t, void*, const char*, const char*), long long* a4, bool a5, bool a6);  // 141438050
+extern "C" bool ReadJsonEnum_38460(const char** context, char* name, long long (*convert)(char*, char*), int* out, bool optional);  // 141438460
+extern "C" char ReadJsonString_38650(const char** context, const char* name, char* out, char optional, char nullable);  // 141438650
+extern "C" char ReadJsonString_389a0(char** context, char* name, void* out, char optional, char nullable);  // 1414389a0
+extern "C" char ReadJsonString_38d60(char** context, char* name, void* out, char optional, char nullable);  // 141438d60
+extern "C" char* ConvertItemState(char* reader, char* result, const char* firstName, const char* secondName);  // 14143a0c0
+extern "C" bool bnet_Entitlements_ConvertPlatformId(__int64 a1, __int64 a2, __int64* out, __int64 a4);  // 14143b160
 extern "C" void* bnet_Construct_bnet_ParseFilter(void* a1, const char* a2);  // 14143b1f0
-extern "C" char ReadJsonBool(void** a1, const char* a2, char* a3, char a4, char a5);  // 141447b10
-extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* a2, long long* a3, char a4, char a5);  // 141448370
-extern "C" char ReadJsonDate(void** a1, char* a2, unsigned long long* a3, bool a4);  // 141448540
+extern "C" char ReadJsonBool(void** context, const char* name, char* out, char optional, char nullable);  // 141447b10
+extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* str, long long* a3, char a4, char a5);  // 141448370
+extern "C" char ReadJsonDate(void** context, char* name, unsigned long long* out, bool optional);  // 141448540
 
 namespace {
 struct ParseCtx {

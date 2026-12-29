@@ -45,7 +45,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
@@ -53,6 +53,7 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, void* c, void* d);  // 140d0dd80
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dadbe0(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr(a1, 0x10)) {
         GASFnCall_ThisPtrError((char*)a1, "Point", 0, 0);
@@ -67,11 +68,11 @@ extern "C" void sub_140dadbe0(GASFnCall* a1) {
     vals[0].data[0] = 0;
     vals[1].data[0] = 0;
 
-    GASEnvironment* v4 = a1->Env;
+    GASEnvironment* env = a1->Env;
     char* obj = (char*)&v3->unk20;
     typedef void(__fastcall * GetPropFn)(void*, void*, long long, void*);
-    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&v4->StringContext_pContext, (unsigned long long)&((Struct_140d67a50*)((Struct_140d67a50*)v4->StringContext_pContext))->unk418, &vals[0]);
-    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&v4->StringContext_pContext, (long long)(Struct_140d67a50*)v4->StringContext_pContext + 0x420LL, &vals[1]);
+    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (unsigned long long)&((Struct_140d67a50*)((Struct_140d67a50*)env->StringContext_pContext))->unk418, &vals[0]);
+    (*(GetPropFn*)(*(char**)obj + 0x58))(obj, (Struct_140d67a50**)&env->StringContext_pContext, (long long)(Struct_140d67a50*)env->StringContext_pContext + 0x420LL, &vals[1]);
 
     Obj* strs[2];
     GASValue_ToStringImpl(vals[0].data, (long long*)&strs[0], (long long)a1->Env, 6, 0);

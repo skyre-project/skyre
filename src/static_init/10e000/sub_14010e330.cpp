@@ -29,7 +29,7 @@ struct IAllocatorFunctor;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
-extern "C" unsigned sub_14010e330(Struct_14010e330_a1* a1, const char* a2) {
+extern "C" unsigned sub_14010e330(Struct_14010e330_a1* a1, const char* src /* src: GUESS (medium) */) {
     struct Fn { void* vt; char* self; } f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)a1;
@@ -39,7 +39,7 @@ extern "C" unsigned sub_14010e330(Struct_14010e330_a1* a1, const char* a2) {
         Struct_14010e330_slot* slot = (Struct_14010e330_slot*)(*(char**)a1 + ((size_t)v << 4));
         slot->unk00 = 0;
         slot->unk08 = 0;
-        BSString_Set_0d710((BSStr*)slot, a2, 0);
+        BSString_Set_0d710((BSStr*)slot, src, 0);
     }
     return v;
 }

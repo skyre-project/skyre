@@ -14,11 +14,11 @@ struct WindState {
 };
 }
 
-extern "C" char* sub_141430af0(char* self, void* unused, int a3) {
+extern "C" char* sub_141430af0(char* self, void* unused, int platform /* src: GUESS (medium) */) {
     WindState w;
     bnet_Url_ctor(self, unused);
     w.st = 1;
-    char* v = GetPlatformName_18980(a3);
+    char* v = GetPlatformName_18980(platform);
     bnet_Url_AppendPath(self, v);
     return self;
 }

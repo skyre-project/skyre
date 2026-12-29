@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140b75ee0_a1) == 0x64, "Struct_140b75ee0_a1 layout")
 }
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 
-extern "C" void sub_140b75ee0(Struct_140b75ee0_a1* atoms /* src: GUESS (medium) */, const float* a2, const float* secondQuat /* src: GUESS (medium) */) {
-    hkRotation_set(&atoms->unk30, a2);
+extern "C" void sub_140b75ee0(Struct_140b75ee0_a1* atoms /* src: GUESS (medium) */, const float* quat /* src: GUESS (medium) */, const float* secondQuat /* src: GUESS (medium) */) {
+    hkRotation_set(&atoms->unk30, quat);
     hkRotation_set(&atoms->unk60, secondQuat);
 }

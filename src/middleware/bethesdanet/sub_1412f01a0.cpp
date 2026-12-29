@@ -24,9 +24,9 @@ struct MoveHolder {
 };
 }
 
-extern "C" void* sub_1412f01a0(Struct_1412f01a0_self* self, void** out, void** a3, unsigned long long a4) {
+extern "C" void* sub_1412f01a0(Struct_1412f01a0_self* self, void** out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveHolder g;
-    void** v = (void**)bnet_std_Functional_ctor_ee010(&g, &self->unk08, a3, a4);
+    void** v = (void**)bnet_std_Functional_ctor_ee010(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

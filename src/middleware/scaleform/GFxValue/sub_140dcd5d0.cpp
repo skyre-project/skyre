@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_140dcd5d0_unkF0) == 0x528, "Struct_140dcd5d0_unkF0 l
 }
 extern "C" void* GASSharedObject_ctor(void* a, GASEnvironment* b);  // 140dcc920
 
-extern "C" GASObject* sub_140dcd5d0(GASSharedObjectCtorFunction* a1, GASEnvironment* a2) {
-    void* obj = ((Struct_140dcd5d0_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
+extern "C" GASObject* sub_140dcd5d0(GASSharedObjectCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
+    void* obj = ((Struct_140dcd5d0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
     void* r = (*(void* (**)(void*, unsigned, unsigned))(*(char**)obj + 0x50))(obj, 0x78, 0);
     if (r)
-        return (GASObject*)GASSharedObject_ctor(r, a2);
+        return (GASObject*)GASSharedObject_ctor(r, environment);
     return (GASObject*)r;
 }

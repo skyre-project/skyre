@@ -29,11 +29,11 @@ extern "C" void CancelContentUpdates(Struct_140648d70* self);  // 14064a4f0
 extern "C" void CallableFunction_assign_const_CallableFunction(void* self, void* other);  // 14064ab40
 extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_577a0(void* mgr, void* func);  // 1412577a0
 
-extern "C" unsigned int sub_140648e40(Struct_140648d70* object /* src: GUESS (low) */, Struct_140648e40_a2* a2) {
+extern "C" unsigned int sub_140648e40(Struct_140648d70* object /* src: GUESS (low) */, Struct_140648e40_a2* src /* src: GUESS (medium) */) {
     unsigned int result = 1;
     if ((long long)object->unkC8 == -1) {
         CancelContentUpdates(object);
-        CallableFunction_assign_const_CallableFunction(&object->unk08, a2);
+        CallableFunction_assign_const_CallableFunction(&object->unk08, src);
         FnImpl f;
         f.vt = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable;
         f.fn = (void*)BSPlatform_OnUserContentListResult;
@@ -51,10 +51,10 @@ extern "C" unsigned int sub_140648e40(Struct_140648d70* object /* src: GUESS (lo
             result = 0;
         }
     }
-    void* unk38 = a2->unk38;
+    void* unk38 = src->unk38;
     if (unk38) {
-        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != a2);
-        a2->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != src);
+        src->unk38 = 0;
     }
     return result;
 }

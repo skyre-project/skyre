@@ -18,10 +18,10 @@ struct Tmp16 {
 };
 }
 
-extern "C" unsigned long long* sub_1412cb540(Struct_1412cb540_self* self, unsigned long long* out, void** a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1412cb540(Struct_1412cb540_self* self, unsigned long long* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp16 t;
     try {
-        unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_c71e0(&t, &self->unk08, a3, a4);
+        unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_c71e0(&t, &self->unk08, buffer, room);
         out[0] = v[0];
         out[1] = v[1];
         v[0] = 0;

@@ -26,16 +26,16 @@ static_assert(sizeof(Struct_140b14b50_node) == 0x90, "Struct_140b14b50_node layo
 
 struct RefObj;
 
-extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
-extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
-extern "C" RefObj* hkpCapsuleShape_ctor_3b6e0(void* self, __m128* a2, __m128* a3, float radius);  // 140b3b6e0
+extern "C" char* hkbContext_getWorld(void* self);  // 140acae70
+extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
+extern "C" RefObj* hkpCapsuleShape_ctor_3b6e0(void* self, __m128* vertexA, __m128* vertexB, float radius);  // 140b3b6e0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpWorld_AddPhantom(char* self, char* ent);  // 140b56040
-extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" void* hkpSimpleShapePhantom_ctor_62260(void** self, void* a, void* b, int c);  // 140b62260
-extern "C" char* hkpCachingShapePhantom_ctor(char* a1, void* a2, char* a3, int a4);  // 140b66080
-extern "C" void* hkpCharacterProxy_ctor(void* a1, void* a2);  // 140b9cae0
+extern "C" char* hkpCachingShapePhantom_ctor(char* self, void* a2, char* transform, int flag);  // 140b66080
+extern "C" void* hkpCharacterProxy_ctor(void* val, void* a2);  // 140b9cae0
 
 extern "C" char vtbl_1419e4a80[];
 extern "C" float DAT_141b5bde4;

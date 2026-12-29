@@ -53,8 +53,8 @@ struct Opaque_1409b46e0_out2;
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* a1);  // 1409b8f50
-extern "C" void ReleaseRefCountedObject_b90e0(void* a1);  // 1409b90e0
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* record);  // 1409b8f50
+extern "C" void ReleaseRefCountedObject_b90e0(void* self);  // 1409b90e0
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 

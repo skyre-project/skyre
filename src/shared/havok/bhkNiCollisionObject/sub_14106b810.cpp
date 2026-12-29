@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned int DAT_14369a278;
-extern "C" long long NiAVObject_UpdateWorldDataRecursive(NiAVObject* a1, int a2);  // 14106bb20
+extern "C" long long NiAVObject_UpdateWorldDataRecursive(NiAVObject* self, int forceUpdate);  // 14106bb20
 
 extern "C" long long sub_14106b810(NiAVObject* object /* src: GUESS (low) */, int flag /* src: GUESS (medium) */) {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread data block

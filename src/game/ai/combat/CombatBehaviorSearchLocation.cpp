@@ -80,10 +80,10 @@ struct Struct_1408c7be0_ctx {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void CombatGroup_InvestigatedSearchLocation(char* a1, void* a2);  // 14081eb60
+extern "C" void CombatGroup_InvestigatedSearchLocation(char* self, void* a2);  // 14081eb60
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" bool CombatBehaviorSearchLocation_CheckSearchLocationSeen(CombatPathState* a1, TESObjectREFR* a2);  // 1408c7eb0
+extern "C" bool CombatBehaviorSearchLocation_CheckSearchLocationSeen(CombatPathState* self, TESObjectREFR* a2);  // 1408c7eb0
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
@@ -176,11 +176,11 @@ extern "C" float DAT_1419675c0;
 extern "C" float DAT_141b5beac;
 extern "C" float DAT_1420a3bc8;
 extern "C" long long DAT_1431df208;
-extern "C" long long Pathing_MakePathingLocation_d7630(long long a1, long long a2, float* a3);  // 1404d7630
-extern "C" Struct_1408c78c0* CombatGroup_FindSearchLocation(char* a1, char* a2, int a3, float a4);  // 14081ea50
+extern "C" long long Pathing_MakePathingLocation_d7630(long long self, long long outHandle, float* pos);  // 1404d7630
+extern "C" Struct_1408c78c0* CombatGroup_FindSearchLocation(char* self, char* other, int a3, float a4);  // 14081ea50
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* a1, int* a2, float a3, int a4);  // 1408ecad0
-extern "C" char* CombatPathUtilities_CreateRotatePath(char* a1, void* a2, int a3);  // 1408ed620
+extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* self, int* posIn, float a3, int a4);  // 1408ecad0
+extern "C" char* CombatPathUtilities_CreateRotatePath(char* self, void* a2, int a3);  // 1408ed620
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580

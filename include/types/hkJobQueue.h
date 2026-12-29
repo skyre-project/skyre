@@ -49,7 +49,7 @@ struct hkJobQueue {
     clib::hkArrayOf<hkJobQueue__CustomJobTypeSetup> customJobSetup; // 410
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void registerJobWithCpuThread(int a2, bool a3, int a4); // sub_140bf8830
+    SKD_METHOD void registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bool jobSubType /* src: GUESS (low) */, int thread /* src: GUESS (low) */); // sub_140bf8830
     SKD_METHOD void setQueueCapacityForJobType(int idx, int newCap); // sub_140bf9120
     SKD_METHOD void checkQueueAndReleaseOneWaitingThread(int queueIndex, void* data__p); // sub_140bf9e10
 };

@@ -65,9 +65,9 @@ extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3
 extern "C" void ScrapHeapAllocator_Dtor(void* a);  // 140ce3f60
 extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90
 extern "C" void CollectNodeShapePairs(void* a1, void* a2, void* a3);  // 141055410
-extern "C" long long ReplaceShape(void* a1, void* a2);  // 141055c10
+extern "C" long long ReplaceShape(void* shape, void* queue);  // 141055c10
 extern "C" void NodeShapePair_dtor(void* self);  // 141055010
-extern "C" void* hkpShapeShrinker_shrinkByConvexRadius(void* a1, void* a2, long long a3);  // 1410c3b30
+extern "C" void* hkpShapeShrinker_shrinkByConvexRadius(void* shape, void* doneShapes, long long optimize);  // 1410c3b30
 
 namespace {
 struct TagScope {

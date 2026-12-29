@@ -12,12 +12,12 @@ struct Rec {
 };  // pad: uninitialised stack in retail; keep deterministic
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
 extern "C" void hkpTransformAgent_createTransformBAgent();  // 140c8a820
-extern "C" long long hkpSymmetricAgentLinearCast_staticGetPenetrations_8ae70(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4);  // 140c8ae70
-extern "C" long long hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ae30(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdPointCollector* a4);  // 140c8ae30
+extern "C" long long hkpSymmetricAgentLinearCast_staticGetPenetrations_8ae70(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c8ae70
+extern "C" long long hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ae30(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 140c8ae30
 extern "C" void hkpSymmetricAgent_staticLinearCast_8aeb0();  // 140c8aeb0
 extern "C" void hkpTransformAgent_createTransformAAgent();  // 140c8a670
 extern "C" void hkpTransformAgent_staticGetPenetrations();  // 140c8a400
-extern "C" long long hkpTransformAgent_staticGetClosestPoints(char** a1, char** a2, char** a3, void* a4);  // 140c8a290
+extern "C" long long hkpTransformAgent_staticGetClosestPoints(char** bodyA, char** bodyB, char** input, void* collector);  // 140c8a290
 extern "C" void hkpTransformAgent_staticLinearCast();  // 140c8a110
 
 extern "C" void sub_140c89ce0(hkpCollisionDispatcher* reg) {

@@ -3,7 +3,7 @@
 // Known: sub_14073b800 is LevelIncrease::GetEventSource.
 #include "types/PlayerCharacter.h"
 extern "C" void* LevelIncrease_GetEventSource(void* a1, int a2);  // 14073b800
-extern "C" __int64 BSTEventSource_Event_SendEvent_3b380(void* a1, void* a2);  // 14073b380
+extern "C" __int64 BSTEventSource_Event_SendEvent_3b380(void* src, void* evt);  // 14073b380
 
 extern "C" __int64 sub_14073afe0(PlayerCharacter* levelIncrease /* src: GUESS (medium) */, int delta /* src: GUESS (low) */) {
     struct Pair {

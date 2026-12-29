@@ -90,9 +90,9 @@ struct IAllocatorFunctor {
     void* vtbl;
 };
 }
-extern "C" void CombatCoverReservation_ReserveCoverSegment(void* a1, void* a2, unsigned int a3, float a4);  // 140811ed0
+extern "C" void CombatCoverReservation_ReserveCoverSegment(void* self, void* a2, unsigned int index, float width);  // 140811ed0
 extern "C" char BSTHashMap_Insert_12900(void* a1, void* a2, void* a3);  // 140812900
-extern "C" CombatCoverLocation* CombatCoverLocation_ctor(void* a1, const void* a2, const void* a3, float a4);  // 140814900
+extern "C" CombatCoverLocation* CombatCoverLocation_ctor(void* self, const void* a2, const void* segment, float radius);  // 140814900
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
@@ -168,7 +168,7 @@ struct Struct_140812630_scatter {
 };
 static_assert(sizeof(Struct_140812630_scatter) == 0x38, "Struct_140812630_scatter layout");
 }
-extern "C" bool CombatCoverReservation_UnreserveCover(void* a1, CombatCoverLocation* a2);  // 140811b70
+extern "C" bool CombatCoverReservation_UnreserveCover(void* self, CombatCoverLocation* key);  // 140811b70
 extern "C" void operator_delete_sized(void* aw1, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();

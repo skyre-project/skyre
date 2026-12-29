@@ -30,17 +30,17 @@ struct Fin {
 };
 }
 
-extern "C" void* sub_141369db0(void* self, long long* a2, long long a3, const wchar_t* a4) {
+extern "C" void* sub_141369db0(void* self, long long* session /* src: GUESS (low) */, long long query /* src: GUESS (medium) */, const wchar_t* callback /* src: GUESS (low) */) {
     Fin fin;
     unsigned long long destination[506];
     long long tokenSession[2];
     long long languageSession[2];
 
-    Struct_141369db0_v7* urlText = (Struct_141369db0_v7*)bnet_Mods_CuratedContentUrl(destination, a3);
+    Struct_141369db0_v7* urlText = (Struct_141369db0_v7*)bnet_Mods_CuratedContentUrl(destination, query);
     long long unk20 = ((long long*)urlText)[0];
     if (((long long*)urlText)[2] == unk20)
         unk20 = (long long)&urlText->unk20;
-    bnet_Mods_SearchCuratedListsRequest_Base_ctor(self, 0xA, (void*)unk20, 0, a4, false, false);
+    bnet_Mods_SearchCuratedListsRequest_Base_ctor(self, 0xA, (void*)unk20, 0, callback, false, false);
     if (destination[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)((void*)destination[0]);
@@ -51,27 +51,27 @@ extern "C" void* sub_141369db0(void* self, long long* a2, long long a3, const wc
 
     languageSession[0] = 0;
     languageSession[1] = 0;
-    long long c = a2[1];
+    long long c = session[1];
     if (c) {
         _InterlockedIncrement((volatile long*)(c + 8));
-        c = a2[1];
+        c = session[1];
     }
-    languageSession[0] = a2[0];
+    languageSession[0] = session[0];
     languageSession[1] = c;
     AddLanguageHeader(self, languageSession);
 
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    c = a2[1];
+    c = session[1];
     if (c) {
         _InterlockedIncrement((volatile long*)(c + 8));
-        c = a2[1];
+        c = session[1];
     }
-    tokenSession[0] = a2[0];
+    tokenSession[0] = session[0];
     tokenSession[1] = c;
     bnet_Request_AddSessionToken(self, tokenSession, true);
 
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);

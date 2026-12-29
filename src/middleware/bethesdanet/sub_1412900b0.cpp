@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" void* bnet_UserRegistry_FindSession(void* a1, unsigned long long a2);  // 141306f00
+extern "C" void* bnet_UserRegistry_FindSession(void* self, unsigned long long key);  // 141306f00
 extern "C" unsigned int bnet_Session_GetNumber7F0_Locked(char* self);  // 141308b50
 
 namespace {

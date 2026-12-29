@@ -263,7 +263,7 @@ extern "C" void* DAT_1431ecc58;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" long long sub_1411ca220(Struct_14021fd70* pool);
 extern "C" bool BSTScatterTable_u64_u64_InsertOrAssign_c8f90(void* m, const unsigned long long* key, const void* val, char* out);  // 1411c8f90
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 namespace {

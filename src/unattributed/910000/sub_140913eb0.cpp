@@ -23,7 +23,7 @@ struct Owner;
 struct ll;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
-extern "C" long long* InventoryChanges_GetInventoryItemAt(InventoryChanges* param_1, unsigned int param_2);  // 140238940
+extern "C" long long* InventoryChanges_GetInventoryItemAt(InventoryChanges* self, unsigned int linearIdx);  // 140238940
 extern "C" unsigned int* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* src, void* out);  // 1402f60c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" int DAT_14219e55c;

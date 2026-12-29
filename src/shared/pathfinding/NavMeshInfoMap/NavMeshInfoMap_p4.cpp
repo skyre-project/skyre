@@ -150,7 +150,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool TESFile_GetMaster(char* a);  // 1401ce3e0
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void sub_1404c28a0(char* a);
-extern "C" bool BSTHashMap_Pop_c8110(clib::BSTScatterTable* a1, unsigned* a2, unsigned long long* a3);  // 1404c8110
+extern "C" bool BSTHashMap_Pop_c8110(clib::BSTScatterTable* table, unsigned* key, unsigned long long* outValue);  // 1404c8110
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520

@@ -72,12 +72,12 @@ struct Holder {
 };
 }
 
-extern "C" long long* sub_14137ab00(Struct_14137ab00_a1* a1, long long* out, void* a3, Struct_14137ab00_msg* msg) {
+extern "C" long long* sub_14137ab00(Struct_14137ab00_a1* a1, long long* out, void* answer /* src: GUESS (medium) */, Struct_14137ab00_msg* msg) {
     Holder holder;
     holder.obj = (char*)out;
     unsigned char guard[24];
     bnet_HttpTimings_ScopedTimer_ctor(guard, &a1->unk1A8, 2);
-    bnet_HttpRequest_FinishWithAnswer_74c20(a1->unk168, &holder, a3);
+    bnet_HttpRequest_FinishWithAnswer_74c20(a1->unk168, &holder, answer);
 
     long long tmp[2];
     long long* sv = bnet_HttpResponse_GetErrorMessage((char*)msg, tmp);

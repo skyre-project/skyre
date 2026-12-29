@@ -3,7 +3,7 @@
 #include "types/MovementPathManagerAgentLoadedAreaMonitor.h"
 #include "types/IMovementPathManagerAgent.h"
 
-extern "C" MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_dtor_27a70(void* a1, char a2);  // 141227a70
+extern "C" MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor_dtor_27a70(void* self, char freeSelf);  // 141227a70
 
 extern "C" MovementPathManagerAgentLoadedAreaMonitor* sub_141227a5c(IMovementPathManagerAgent* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return MovementPathManagerAgentLoadedAreaMonitor_dtor_27a70((char*)subobject - 0x18, deleteFlags);

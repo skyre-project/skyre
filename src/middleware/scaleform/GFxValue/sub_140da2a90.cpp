@@ -56,11 +56,11 @@ __forceinline bool getMember(char* obj, char* v6, char* val, const char* name, u
 }
 }
 
-extern "C" float* sub_140da2a90(Struct_140da2a90_a1* self /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, Struct_140da2a90_a3* a3) {
+extern "C" float* sub_140da2a90(Struct_140da2a90_a1* self /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, Struct_140da2a90_a3* env /* src: GUESS (medium) */) {
     GFxMatrix2D_SetIdentity(out);
     char buffer[32];
     buffer[0] = 0;
-    char* unkF0 = (char*)&a3->unkF0;
+    char* unkF0 = (char*)&env->unkF0;
     char* unk20 = (char*)&self->unk20;
     float one = 1.0f;
     float zero = 0.0f;
@@ -68,30 +68,30 @@ extern "C" float* sub_140da2a90(Struct_140da2a90_a1* self /* src: GUESS (medium)
 
     t = one;
     if (getMember(unk20, unkF0, buffer, "a", 1))
-        t = GASValue_ToNumber(buffer, a3);
+        t = GASValue_ToNumber(buffer, env);
     out[0] = t;
 
     t = zero;
     if (getMember(unk20, unkF0, buffer, "b", 1))
-        t = GASValue_ToNumber(buffer, a3);
+        t = GASValue_ToNumber(buffer, env);
     out[3] = t;
 
     t = zero;
     if (getMember(unk20, unkF0, buffer, "c", 1))
-        t = GASValue_ToNumber(buffer, a3);
+        t = GASValue_ToNumber(buffer, env);
     out[1] = t;
 
     if (getMember(unk20, unkF0, buffer, "d", 1))
-        one = GASValue_ToNumber(buffer, a3);
+        one = GASValue_ToNumber(buffer, env);
     out[4] = one;
 
     t = zero;
     if (getMember(unk20, unkF0, buffer, "tx", 2))
-        t = GASValue_ToNumber(buffer, a3);
+        t = GASValue_ToNumber(buffer, env);
     out[2] = t;
 
     if (getMember(unk20, unkF0, buffer, "ty", 2))
-        zero = GASValue_ToNumber(buffer, a3);
+        zero = GASValue_ToNumber(buffer, env);
     out[5] = zero;
     GASValue_dtor(buffer);
     return out;

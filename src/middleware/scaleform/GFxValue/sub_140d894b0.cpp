@@ -44,8 +44,8 @@ extern "C" double GASValue_ToNumber(void* v, char* env);  // 140d0e090
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" void* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 extern "C" void* GFxValue_ctor_fcc30(void* out, void* heap);  // 140cfcc30
-extern "C" void TextDocument_GetTextAndParagraphFormat(long long a1, void* a2, void* a3, unsigned long long a4, unsigned long long a5);  // 140e416c0
-extern "C" char* GASTextFormatObject_ctor(char* a1, char* ctx);  // 140dc7db0
+extern "C" void TextDocument_GetTextAndParagraphFormat(long long text, void* outChar, void* outPara, unsigned long long rangeBegin, unsigned long long rangeEnd);  // 140e416c0
+extern "C" char* GASTextFormatObject_ctor(char* self, char* ctx);  // 140dc7db0
 extern "C" void GASTextFormatObject_SetTextFormat(char* self, char* ctx, void* a);  // 140dcaa70
 extern "C" void GASTextFormatObject_SetParagraphFormat(char* self, char* ctx, void* b);  // 140dca300
 

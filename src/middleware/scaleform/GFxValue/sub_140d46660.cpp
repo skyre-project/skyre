@@ -62,14 +62,14 @@ struct Struct_140d46660_state {
 static_assert(sizeof(Struct_140d46660_state) == 0x40, "Struct_140d46660_state layout");
 }
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
-extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" long long GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
+extern "C" long long GFxCharacter_GetView3D(char* self, char checkAncestors);  // 140d35730
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" unsigned char GFxASCharacter_IsUsedAsMask(void* a1, char a2);  // 140d35f00
-extern "C" void* GFxDisplayContext_ctor_ef7d0(void* a1, __int64 a2, __int64 a3, __int64 a4, float a5, void* a6, void* a7, unsigned char a8);  // 140def7d0
+extern "C" unsigned char GFxASCharacter_IsUsedAsMask(void* a1, char flag);  // 140d35f00
+extern "C" void* GFxDisplayContext_ctor_ef7d0(void* self, __int64 pstate, __int64 plib, __int64 pbinding, float pixelScale, void* viewportMatrix, void* pstat, unsigned char isprepass);  // 140def7d0
 extern "C" long long GFxDisplayContext_dtor(void* self);  // 140def990
 
 extern "C" float DAT_141b5bebc;
@@ -112,6 +112,7 @@ __forceinline void ReleaseRef(RefObject*& ptr) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d46660(GFxMovieRoot* self) {
     if ((long long)self->unk25D0 == 0) {
         return;
@@ -173,9 +174,9 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
                     Struct_140d46660_state* state = node->unkF8;
                     if (state && (*(unsigned char (**)(char*))(*(char**)node + 0x20))((char*)node)) {
                         char* sub = node->pParent;
-                        unsigned long long v29[4];
+                        unsigned long long matrix[4];
                         char worldMatrix[64];
-                        GFxMatrix2D_SetIdentity(v29);
+                        GFxMatrix2D_SetIdentity(matrix);
                         NiMatrix4_SetIdentity(worldMatrix);
 
                         if (sub) {
@@ -185,8 +186,8 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
                                 ctx.field_80 = worldMatrix;
                                 ctx.field_10 = g_GMatrix3D_MatrixInverse_vector;
                             } else {
-                                GFxCharacter_GetWorldMatrix_35960(sub, (unsigned*)v29);
-                                ctx.field_08 = v29;
+                                GFxCharacter_GetWorldMatrix_35960(sub, (unsigned*)matrix);
+                                ctx.field_08 = matrix;
                             }
                         } else {
                             ctx.field_80 = nullptr;

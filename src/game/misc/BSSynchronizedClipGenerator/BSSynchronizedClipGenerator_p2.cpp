@@ -110,7 +110,7 @@ extern "C" unsigned char* DAT_1420c59f0;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" int hkString_strNcmp(char* a, char* b, int c);  // 140aa5920
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 namespace {
 struct Elem {
     int id;
@@ -136,8 +136,8 @@ struct RingBuf {
     uint8_t flag;
 };
 }
-extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(long long* a1, long long a2, unsigned long long a3);  // 140aa6960
-extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_get(long long* arr, void* p2, long long* out);  // 140aa6820
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(long long* table, long long key, unsigned long long defaultVal);  // 140aa6960
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_get(long long* arr, void* key, long long* out);  // 140aa6820
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);  // 140acb130
 
 // sub_140bb1300  name: BSSynchronizedClipGenerator::computeStartMarkMS  // src: LE_MAP (?computeStartMarkMS@BSSynchronizedClipGenerator@@QAE_NABVhkbContext@@AAVhkQsTransform@@@Z, matched within its source file (tools: small pool), confidence: medium: score 16.0, gap 9.4)

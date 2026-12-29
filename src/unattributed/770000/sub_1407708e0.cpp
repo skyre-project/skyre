@@ -9,7 +9,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_Push_69b70(void* a1, void* a2);  // 140769b70
+extern "C" unsigned int BSTArray_Push_69b70(void* array, void* value);  // 140769b70
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

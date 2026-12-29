@@ -152,7 +152,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
 extern "C" void sub_140b58bc0(char* a);
 extern "C" void sub_140b58c00(char* a);
-extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput* a1, void* a2, int a3);  // 140b67210
+extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput* info, void* ents, int count);  // 140b67210
 extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
 extern "C" void hkpTypedBroadPhaseDispatcher_addPairs(char* self, char** e, int n, char** cmp);  // 140c04200
 extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);  // 140c042b0

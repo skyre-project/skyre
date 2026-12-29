@@ -104,7 +104,7 @@ extern "C" unsigned DAT_14219e55c;
 #include <stdint.h>
 #include "polymorphic_object.h"
 #include "types/TESObjectCELL.h"
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct Pt {
@@ -183,7 +183,7 @@ static_assert(sizeof(Struct_1406f2770_guard) == 0x8, "Struct_1406f2770_guard lay
 }
 struct InstantInteractionCallback;
 struct MemoryManager;
-extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(void* a1, Actor* a2, int a3, int a4, void* a5, void* a6, char a7);  // 1407da170
+extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(void* a1, Actor* src, int a3, int a4, void* a5, void* a6, char a7);  // 1407da170
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" void* BSTSmartPointer_InstantInteractionCallback_assign(void* a, InstantInteractionCallback* b);  // 14071cb30
 namespace {

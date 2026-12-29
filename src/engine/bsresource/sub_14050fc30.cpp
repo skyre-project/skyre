@@ -108,10 +108,10 @@ struct Struct_14050fc30_keyData {
 static_assert(sizeof(Struct_14050fc30_keyData) == 0x10, "Struct_14050fc30_keyData layout");
 }
 
-extern "C" void* sortLinkedListByKey(void* a1, void* a2);
-extern "C" void* BSTSmartPointer_Assign_0d940(void* a1, void* a2);  // 14050d940
-extern "C" long long sub_14050ee90(void* a1, void* a2);
-extern "C" int sub_14050ff90(void* a1, void* a2, void* a3);
+extern "C" void* sortLinkedListByKey(void* a1, void* listHead);
+extern "C" void* BSTSmartPointer_Assign_0d940(void* slot, void* newNode);  // 14050d940
+extern "C" long long sub_14050ee90(void* owner, void* entry);
+extern "C" int sub_14050ff90(void* owner, void* refcount, void* outFlag);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void*);  // 140eb1100

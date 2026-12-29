@@ -220,7 +220,7 @@ struct Struct_1403f71f0_node {
 };
 static_assert(sizeof(Struct_1403f71f0_node) == 0x18, "Struct_1403f71f0_node layout");
 }
-extern "C" void BGSZoneTargetListener_RemoveTargetFromZone_f7720(TESTrapListener* a1, void* node, int* val);
+extern "C" void BGSZoneTargetListener_RemoveTargetFromZone_f7720(TESTrapListener* self, void* node, int* val);
 // ZoneTargetListEntry in sub_1403f76c0: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
 namespace {
 // Struct_1403f7670_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)

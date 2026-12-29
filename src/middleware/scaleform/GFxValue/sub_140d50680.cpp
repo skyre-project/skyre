@@ -70,7 +70,7 @@ struct Struct_140d50680_v11 {
 };
 static_assert(sizeof(Struct_140d50680_v11) == 0x10, "Struct_140d50680_v11 layout");
 }
-extern "C" void GFxMovieRoot_SetFocusTo(char* a1, void* a2, unsigned int a3);  // 140d51d10
+extern "C" void GFxMovieRoot_SetFocusTo(char* self, void* character, unsigned int controller);  // 140d51d10
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -81,10 +81,10 @@ inline void HFree(void* p) {
 }
 }  // namespace
 
-extern "C" void sub_140d50680(Struct_140d50680_a1* a1, char* a2) {
-    for (unsigned int v2 = 0; v2 < a1->FocusGroupsCnt; ++v2) {
+extern "C" void sub_140d50680(Struct_140d50680_a1* self /* src: GUESS (medium) */, char* a2) {
+    for (unsigned int v2 = 0; v2 < self->FocusGroupsCnt; ++v2) {
         Struct_140d50680_v11* v5 = 0;
-        char** slot = (char**)((Struct_140d50680_a1_el*)a1)[(unsigned long long)(v2 + 0x7bULL)].unk00;
+        char** slot = (char**)((Struct_140d50680_a1_el*)self)[(unsigned long long)(v2 + 0x7bULL)].unk00;
         Struct_140d50680_e2* entry = (Struct_140d50680_e2*)*slot;
         if (entry) {
             char* obj = (char*)entry->unk08;
@@ -110,30 +110,30 @@ extern "C" void sub_140d50680(Struct_140d50680_a1* a1, char* a2) {
                     v11->unk08 = v11->unk08 + 1;
                     v11->unk08 = v11->unk08 + 1;
                     GRefCountNTSImpl_Release(v11);
-                    unsigned int mask = (a1->unk2B4C == v2);
-                    if (a1->unk2B4D == v2) mask |= 0x2;
-                    if (a1->unk2B4E == v2) mask |= 0x4;
-                    if (a1->unk2B4F == v2) mask |= 0x8;
-                    if (a1->unk2B50 == v2) mask |= 0x10;
-                    if (a1->unk2B51 == v2) mask |= 0x20;
-                    if (a1->unk2B52 == v2) mask |= 0x40;
-                    if (a1->unk2B53 == v2) mask |= 0x80;
-                    if (a1->unk2B54 == v2) mask |= 0x100;
-                    if (a1->unk2B55 == v2) mask |= 0x200;
-                    if (a1->unk2B56 == v2) mask |= 0x400;
-                    if (a1->unk2B57 == v2) mask |= 0x800;
-                    if (a1->unk2B58 == v2) mask |= 0x1000;
-                    if (a1->unk2B59 == v2) mask |= 0x2000;
-                    if (a1->unk2B5A == v2) mask |= 0x4000;
-                    if (a1->unk2B5B == v2) mask |= 0x8000;
-                    unsigned int count = (*(unsigned int (**)(char*))(a1->unk00)->unk1D8)((char*)a1);
+                    unsigned int mask = (self->unk2B4C == v2);
+                    if (self->unk2B4D == v2) mask |= 0x2;
+                    if (self->unk2B4E == v2) mask |= 0x4;
+                    if (self->unk2B4F == v2) mask |= 0x8;
+                    if (self->unk2B50 == v2) mask |= 0x10;
+                    if (self->unk2B51 == v2) mask |= 0x20;
+                    if (self->unk2B52 == v2) mask |= 0x40;
+                    if (self->unk2B53 == v2) mask |= 0x80;
+                    if (self->unk2B54 == v2) mask |= 0x100;
+                    if (self->unk2B55 == v2) mask |= 0x200;
+                    if (self->unk2B56 == v2) mask |= 0x400;
+                    if (self->unk2B57 == v2) mask |= 0x800;
+                    if (self->unk2B58 == v2) mask |= 0x1000;
+                    if (self->unk2B59 == v2) mask |= 0x2000;
+                    if (self->unk2B5A == v2) mask |= 0x4000;
+                    if (self->unk2B5B == v2) mask |= 0x8000;
+                    unsigned int count = (*(unsigned int (**)(char*))(self->unk00)->unk1D8)((char*)self);
                     unsigned int i = 0;
                     if (mask) {
                         unsigned int cur;
                         do {
                             cur = mask;
                             if (i >= count) break;
-                            GFxMovieRoot_SetFocusTo((char*)a1, 0, i++);
+                            GFxMovieRoot_SetFocusTo((char*)self, 0, i++);
                             mask >>= 1;
                         } while (cur >= 2);
                     }

@@ -397,7 +397,7 @@ extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 extern "C" void* PTR_DAT_142078218[];
 extern "C" void* FormComponentCollection_ctor(void* p);  // 1401dbb40
 extern "C" void FormComponentCollection_dtor();  // 1401dbb70
-extern "C" void FormComponentCollection_CopyAllComponents(void** p1, void** p2);  // 1401dc120
+extern "C" void FormComponentCollection_CopyAllComponents(void** self, void** src);  // 1401dc120
 extern "C" void FormComponentCollection_InitFormComponentArray(void* p, TESForm* a);  // 1401dbb80
 namespace {
 struct Obj5 {
@@ -507,7 +507,7 @@ struct Struct_1402ef690_self {
 static_assert(sizeof(Struct_1402ef690_self) == 0x78, "Struct_1402ef690_self layout");
 }
 extern "C" Struct_1401806a0* ExtraDataList_AddDismembermentExtra(char* list);  // 140171280
-extern "C" void ExtraDismemberedLimbs_Dismember(Struct_1401806a0* param_1, long long* param_2, unsigned long long param_3, unsigned long long param_4);
+extern "C" void ExtraDismemberedLimbs_Dismember(Struct_1401806a0* self, long long* param_2, unsigned long long sinkId, unsigned long long flagByte);
 namespace {
 // Struct_1403aca50_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403aca50_result {
@@ -552,7 +552,7 @@ struct Struct_1403c6570_self {
 };
 static_assert(sizeof(Struct_1403c6570_self) == 0x160, "Struct_1403c6570_self layout");
 }
-extern "C" unsigned int TESActorBase_GetSex(void* a1);  // 1403afeb0
+extern "C" unsigned int TESActorBase_GetSex(void* self);  // 1403afeb0
 extern "C" float DAT_141b5be28;
 struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
@@ -671,7 +671,7 @@ struct Struct_1406efd80_self {
 };
 static_assert(sizeof(Struct_1406efd80_self) == 0x30, "Struct_1406efd80_self layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" long long sub_1406efce0(char* a, int* b);
 extern "C" int DAT_14219e55c;

@@ -41,14 +41,14 @@ extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
 extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 1413d3f00
 extern "C" void JsonWriter_WritePriceId_a1220(void* self, void* body);  // 1413a1220
 
-extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* a3, SP* a4) {
+extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, SP* callback /* src: GUESS (low) */) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4->p;
-    self->unk23030 = a4->rc;
-    a4->p = 0;
-    a4->rc = 0;
+    self->unk23028 = callback->p;
+    self->unk23030 = callback->rc;
+    callback->p = 0;
+    callback->rc = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_73540(self);
     void* v15 = wstr_ApplicationJson;
@@ -83,7 +83,7 @@ extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS 
     bnet_Request_AddPersistentUserIdHeader(self, &copy);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WritePriceId_a1220(&self->unk21FB8, a3);
+    JsonWriter_WritePriceId_a1220(&self->unk21FB8, priceId);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
 
     volatile long* controlBlock = (volatile long*)object->rc;

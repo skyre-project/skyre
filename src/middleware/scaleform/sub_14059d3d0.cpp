@@ -32,11 +32,11 @@ struct BSStr {
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void** FindContentFileByFullName(void** a1, const char* a2);  // 1405889f0
-extern "C" char* sub_140588d90(const char* a1);
-extern "C" void DownloadQueue_AddByName(char* a1, char a2, int a3, int a4);  // 14059ce50
+extern "C" void** FindContentFileByFullName(void** dest, const char* src);  // 1405889f0
+extern "C" char* sub_140588d90(const char* name);
+extern "C" void DownloadQueue_AddByName(char* src, char a2, int a3, int a4);  // 14059ce50
 extern "C" unsigned DownloadQueue_Add(void* a1, void* a2);  // 14059df30
-extern "C" unsigned long long BNETRequester_StartRequest_f63a0(long long a1, unsigned a2, unsigned char* a3, unsigned a4, unsigned a5, void** a6);  // 1405f63a0
+extern "C" unsigned long long BNETRequester_StartRequest_f63a0(long long self, unsigned requestCode, unsigned char* srcName, unsigned a4, unsigned a5, void** a6);  // 1405f63a0
 
 extern "C" float DAT_1418f2de0;
 extern "C" long long DAT_1432049c0;
@@ -92,18 +92,19 @@ struct ReqItem {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_14059d3d0(char*** a1) {
-    char* v1 = **a1;
-    int imageWidth = *((int*)*a1 + 2);
-    int imageHeight = *((int*)*a1 + 4);
-    char ch = *(char*)&((Struct_14059d3d0_a1*)(*a1))->unk18;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_14059d3d0(char*** arguments /* src: GUESS (low) */) {
+    char* srcName = **arguments;
+    int imageWidth = *((int*)*arguments + 2);
+    int imageHeight = *((int*)*arguments + 4);
+    char ch = *(char*)&((Struct_14059d3d0_a1*)(*arguments))->unk18;
     unsigned long long result = 0;
 
-    SharedPtr sp(v1);
+    SharedPtr sp(srcName);
     if (sp.ptr) {
         int scaledWidth = 0x384;
         if (imageWidth == 0x384 && imageHeight == 0x1FA) {
-            char* entry = sub_140588d90(v1);
+            char* entry = sub_140588d90(srcName);
             if (entry && entry[0x8D] != 0) {
                 int unk14 = sp.ptr->unk14;
                 if (unk14 > 0 && abs(0x1FA - unk14) >= 0xA) {
@@ -114,7 +115,7 @@ extern "C" unsigned long long sub_14059d3d0(char*** a1) {
                     _InterlockedIncrement(&sp.rep->uses);
                 }
                 *(__m128i*)&tmp1 = *(__m128i*)&sp;
-                result = BNETRequester_StartRequest_f63a0(g_pRequester, 0x12D, (unsigned char*)v1, scaledWidth, imageHeight, (void**)&tmp1);
+                result = BNETRequester_StartRequest_f63a0(g_pRequester, 0x12D, (unsigned char*)srcName, scaledWidth, imageHeight, (void**)&tmp1);
             }
         }
         if (!result) {
@@ -123,11 +124,11 @@ extern "C" unsigned long long sub_14059d3d0(char*** a1) {
                 _InterlockedIncrement(&sp.rep->uses);
             }
             *(__m128i*)&tmp2 = *(__m128i*)&sp;
-            result = BNETRequester_StartRequest_f63a0(g_pRequester, 0x12D, (unsigned char*)v1, imageWidth, imageHeight, (void**)&tmp2);
+            result = BNETRequester_StartRequest_f63a0(g_pRequester, 0x12D, (unsigned char*)srcName, imageWidth, imageHeight, (void**)&tmp2);
         }
-        DownloadQueue_AddByName(v1, ch, imageWidth, imageHeight);
+        DownloadQueue_AddByName(srcName, ch, imageWidth, imageHeight);
     } else {
-        ReqItem req(v1, ch, imageWidth, imageHeight);
+        ReqItem req(srcName, ch, imageWidth, imageHeight);
         DownloadQueue_Add(g_DownloadQueue_Update_BSTArrayHeapAllocator, &req);
     }
     return result;

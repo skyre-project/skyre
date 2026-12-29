@@ -18,7 +18,7 @@ extern "C" char vtbl_141ad16b8[];
 extern "C" char* DAT_1431e0138;
 extern "C" void DestroyObject_84e50(void* p);  // 141284e50
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void std_function_Reset_move_85900(void* a1, void* a2);  // 141285900
+extern "C" void std_function_Reset_move_85900(void* self, void* other);  // 141285900
 extern "C" void* bnet_StartTitleStorageGetRequest(void* a1, void* a2, void** a3);  // 1412f1960
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 

@@ -9,7 +9,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" GASTextFieldObject* sub_140d8e880(GASTextFieldObject* self, char a2) {
+extern "C" GASTextFieldObject* sub_140d8e880(GASTextFieldObject* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = GASTextFieldObject_vftable;
     self->unk20 = GASTextFieldObject_vftable_GASObjectInterface;
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
@@ -22,8 +22,8 @@ extern "C" GASTextFieldObject* sub_140d8e880(GASTextFieldObject* self, char a2) 
         }
     }
     GASObject_dtor((char*)self);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemoryHeap* mgr3 = GMemory_pGlobalHeap;
             mgr3->vtbl->Free(mgr3, self);
             return self;

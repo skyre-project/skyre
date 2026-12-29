@@ -32,14 +32,14 @@ struct Obj;
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void GFxMovieRoot_GFxValue2ASValue(char* a1, char* a2, unsigned char* a3);  // 140cf4ee0
+extern "C" void GFxMovieRoot_GFxValue2ASValue(char* root, char* a2, unsigned char* scratch);  // 140cf4ee0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void* GString_ctor_fc990(void* a1, __int64 a2);  // 140cfc990
-extern "C" void GString_ctor_fc9d0(void* a1);  // 140cfc9d0
+extern "C" void* GString_ctor_fc990(void* self, __int64 a2);  // 140cfc990
+extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" char* GASNumberUtil_ToString(double a1, char* a2, size_t a3, int a4);  // 140d0b270
+extern "C" char* GASNumberUtil_ToString(double a1, char* dst, size_t sizeInBytes, int a4);  // 140d0b270
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
@@ -57,6 +57,7 @@ struct GFxStr {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140cf86c0(GFxValue* a1, unsigned long long* a2) {
     char buf[64];
     GString_ctor_fc9d0(a2);
@@ -105,16 +106,16 @@ extern "C" unsigned long long* sub_140cf86c0(GFxValue* a1, unsigned long long* a
     case 6:
     case 7:
     case 8: {
-        void* p0 = a1->pObjectInterface;
-        GFxMovieRoot* p1 = (GFxMovieRoot*)*(void**)p0;
+        void* objectInterface = a1->pObjectInterface;
+        GFxMovieRoot* p1 = (GFxMovieRoot*)*(void**)objectInterface;
         GFxSprite* p2 = (GFxSprite*)(void*)p1->pLevel0Movie;
         char* ctx = ((char* (*)(GFxSprite*))p2->vtbl->vf1C)(p2);
-        unsigned char v21[32];
-        v21[0] = 0;
-        char* v9 = GASEnvironment_GetMovieRoot(ctx);
-        GFxMovieRoot_GFxValue2ASValue(v9, (char*)a1, v21);
+        unsigned char scratch[32];
+        scratch[0] = 0;
+        char* movieRoot = GASEnvironment_GetMovieRoot(ctx);
+        GFxMovieRoot_GFxValue2ASValue(movieRoot, (char*)a1, scratch);
         Struct_140cf86c0_v13* v13;
-        GASValue_ToStringImpl((char*)v21, (long long*)&v13, (long long)ctx, -1, 0);
+        GASValue_ToStringImpl((char*)scratch, (long long*)&v13, (long long)ctx, -1, 0);
         {
             GFxStr s;
             unsigned long long* r = (unsigned long long*)GString_ctor_fc860(&s.p, (const char*)v13->unk00);
@@ -122,7 +123,7 @@ extern "C" unsigned long long* sub_140cf86c0(GFxValue* a1, unsigned long long* a
         }
         if (--v13->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)v13);
-        GASValue_dtor((char*)v21);
+        GASValue_dtor((char*)scratch);
         break;
     }
     default:

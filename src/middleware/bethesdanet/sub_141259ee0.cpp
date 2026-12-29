@@ -29,7 +29,7 @@ struct Struct_141259ee0_a1 {
 static_assert(sizeof(Struct_141259ee0_a1) == 0x10, "Struct_141259ee0_a1 layout");
 }
 extern "C" void FixedString_WarnUnless_5a320(void* a1, char a2, const char* a3);  // 14125a320
-extern "C" int crt_memcpy_s_5ab80(void* a1, size_t a2, const void* a3, size_t a4);  // 14125ab80
+extern "C" int crt_memcpy_s_5ab80(void* to, size_t room, const void* from, size_t size);  // 14125ab80
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
@@ -41,18 +41,18 @@ extern "C" char str_141acd350[];
 extern "C" char DAT_141acd328[];
 extern "C" char DAT_141acd380[];
 
-extern "C" void sub_141259ee0(Struct_141259ee0_a1_2* self /* src: GUESS (medium) */, const char* a2, size_t a3) {
-    if (a2) {
-        if (a3) {
+extern "C" void sub_141259ee0(Struct_141259ee0_a1_2* self /* src: GUESS (medium) */, const char* from /* src: GUESS (medium) */, size_t length /* src: GUESS (low) */) {
+    if (from) {
+        if (length) {
             FixedString_WarnUnless_5a320(self, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
             size_t n = 0x63 - *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08);
-            if (a3 < n)
-                n = a3;
-            crt_memcpy_s_5ab80((char*)self->unk10 + *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08), n, a2, n);
+            if (length < n)
+                n = length;
+            crt_memcpy_s_5ab80((char*)self->unk10 + *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08), n, from, n);
             *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08) += n;
             *((char*)self->unk10 + *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08)) = 0;
         }
-    } else if (a3 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+    } else if (length && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))

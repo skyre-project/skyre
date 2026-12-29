@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140ea3850_pkt) == 0x20, "Struct_140ea3850_pkt layout
 }
 
 extern "C" __int64 scePad_FinishOutputReport(__int64 a1, __int64 a2, unsigned int a3);  // 140ea3a10
-extern "C" long long scePad_QueueOutputReport(int a1, const void* a2, unsigned short a3, void* a4);  // 140ea67c0
-extern "C" unsigned char* FindEntryById(unsigned int a1, unsigned int a2);  // 140ea47c0
+extern "C" long long scePad_QueueOutputReport(int handle, const void* src, unsigned short reportSize, void* whenSent);  // 140ea67c0
+extern "C" unsigned char* FindEntryById(unsigned int id, unsigned int requireActive);  // 140ea47c0
 
 extern "C" unsigned char DAT_141a40c20[];
 extern "C" unsigned char DAT_141a40ca0[];

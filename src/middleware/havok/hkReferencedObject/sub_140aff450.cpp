@@ -105,7 +105,7 @@ static_assert(sizeof(Struct_140aff450_p2) == 0x10, "Struct_140aff450_p2 layout")
 extern "C" void hkReferencedObject_AddReference(void* p);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(void* p);  // 140aa2770
 extern "C" long long hkbCharacterSetup_GetCharacterPropertyIdMap(long long p);  // 140b00070
-extern "C" void hkbVariableBindingSet_CopyValue(void* ctx, void* e, unsigned char same, long long p4, unsigned char p5);  // 140b1ecb0
+extern "C" void hkbVariableBindingSet_CopyValue(void* ctx, void* e, unsigned char same, long long p4, unsigned char flagRead);  // 140b1ecb0
 namespace {
 struct Ctx {
     long long f0, f1, f2, f3, f4, f5;
@@ -114,7 +114,7 @@ struct Ctx {
     unsigned char a2c;
 };
 }
-extern "C" void sub_140aff450(hkbVariableBindingSet* self, Struct_140aff450_p2* p2, unsigned char p3, hkpParametricCurve* p4) {
+extern "C" void sub_140aff450(hkbVariableBindingSet* self, Struct_140aff450_p2* p2, unsigned char flagRead /* src: GUESS (medium) */, hkpParametricCurve* p4) {
     unsigned long long z = 0;
     Struct_140aff450_l7* l7 = p2->unk08;
     Struct_140aff450_l5* l5 = (Struct_140aff450_l5*)(p2->unk00)->unk58;
@@ -163,7 +163,7 @@ extern "C" void sub_140aff450(hkbVariableBindingSet* self, Struct_140aff450_p2* 
         if (0 < cnt) {
             do {
                 Struct_140aff450_e* e = (Struct_140aff450_e*)((long long)self->bindings.data + off);
-                if (0 < e->unk10) hkbVariableBindingSet_CopyValue(&c, e, (int)idx == self->indexOfBindingToEnable, (long long)p4, p3);
+                if (0 < e->unk10) hkbVariableBindingSet_CopyValue(&c, e, (int)idx == self->indexOfBindingToEnable, (long long)p4, flagRead);
                 off += 0x28;
                 cnt--;
                 idx++;

@@ -80,7 +80,7 @@ __forceinline char* getv(char* o) {
 }
 }
 
-extern "C" void sub_1402cd350(char a1, char* player /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
+extern "C" void sub_1402cd350(char flag /* src: GUESS (low) */, char* player /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     if (!player) return;
     try {
         Pack pk;
@@ -94,7 +94,7 @@ extern "C" void sub_1402cd350(char a1, char* player /* src: GUESS (medium) */, f
         *(unsigned*)&worldExtents[0] = 0x40400000u;
         *(unsigned*)&worldExtents[1] = 0x40400000u;
         worldExtents[2] = kFloat_4;
-        if (a1)
+        if (flag)
             worldExtents[3] = value;
         else
             worldExtents[3] = kFloat_20;
@@ -119,7 +119,7 @@ extern "C" void sub_1402cd350(char a1, char* player /* src: GUESS (medium) */, f
         b.v14 = 0x50004;
         b.v18 = pk.ba8;
         hkpWorld_InitCollisionInputFromCinfo(v5, &b);
-        player[0xc702] = a1;
+        player[0xc702] = flag;
         pk.vt = hkpWorldCinfo_vftable;
         if (pk.r25) hkReferencedObject_RemoveReference(pk.r25);
         pk.r25 = 0;

@@ -26,10 +26,10 @@ struct Scope {
 };
 }
 
-extern "C" long long* sub_14137aa60(Struct_14137aa60_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3) {
+extern "C" long long* sub_14137aa60(Struct_14137aa60_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* answer /* src: GUESS (medium) */) {
     Scope s(((char*)self));
     Ret r;
-    bnet_HttpRequest_FinishWithAnswer_74c20(self->unk168, &r, a3);
+    bnet_HttpRequest_FinishWithAnswer_74c20(self->unk168, &r, answer);
     long long v = r.v;
     r.v = 0;
     *out = v;

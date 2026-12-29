@@ -5,8 +5,8 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" bool TESConditionItem_IsTrue_a7b10(TESConditionItem* a1, void* a2);  // 1404a7b10: TESConditionItem::IsTrue
-extern "C" float TESConditionItem_GetComparisonValue(TESConditionItem* a1);  // 1404a7a30
+extern "C" bool TESConditionItem_IsTrue_a7b10(TESConditionItem* self, void* ctx);  // 1404a7b10: TESConditionItem::IsTrue
+extern "C" float TESConditionItem_GetComparisonValue(TESConditionItem* self);  // 1404a7a30
 extern "C" bool TESCondition_CheckValue(unsigned int op, float a2, float a3);  // 1404a6eb0
 
 extern "C" float DAT_141b5be28;

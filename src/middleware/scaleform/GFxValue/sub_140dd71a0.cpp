@@ -87,7 +87,7 @@ extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void GFxMatrix2D_SetIdentity(char* a);  // 140d03aa0
 extern "C" void NiMatrix4_SetIdentity(char* a);  // 140d02350
-extern "C" void GFxDisplayContext_PreDisplay(GFxDisplayContext* a2, char* ctx, char* a1, char* v30, char* v32, char* v31);  // 140df0aa0
+extern "C" void GFxDisplayContext_PreDisplay(GFxDisplayContext* self, char* ctx, char* pchar, char* pmatrix, char* pmatrix3D, char* pcxform);  // 140df0aa0
 extern "C" void GFxDisplayContext_PostDisplay(GFxDisplayContext* a2, char* ctx);  // 140df09f0
 extern "C" bool GFxDisplayContext_BeginFilters(char* a2, char* out, char* ptr, char* rec);  // 140defa40
 extern "C" void GFxDisplayContext_EndFilters(GFxDisplayContext* a2, char* out, char* ptr, char* rec, bool flag);  // 140df00a0

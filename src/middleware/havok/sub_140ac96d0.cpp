@@ -90,16 +90,16 @@ extern "C" float DAT_141b5be28;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
-extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int param_2, void* param_3, void* param_4, float param_5);  // 140ac9010
+extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int count, void* param_3, void* arr, float param_5);  // 140ac9010
 extern "C" void hkbRagdollDriver_scaleTransf(unsigned char param_1, const void* param_2, void* param_3);  // 140ac9090
-extern "C" void* hkbContext_getWorld(void* a1);  // 140acae70
+extern "C" void* hkbContext_getWorld(void* self);  // 140acae70
 extern "C" void sub_140acb120();
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
-extern "C" void* hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(void* a1, int a2, hkaSkeleton* a3, void** a4, void* a5);  // 140ad8530
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, void* a2, void* a3, void* a4, int a5);  // 140becaa0
-extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int a1, long long a2, __int64 a3, __int64 a4);  // 140bf1250
-extern "C" void hkaRagdollInstance_setPoseModelSpace(hkaRagdollInstance* a1, void* a2, void* a3);  // 140bf4310
-extern "C" void hkaRagdollInstance_setPoseAndVelocities(hkaRagdollInstance* a1, void* a2, void* a3, void* a4, void* a5, float a6);  // 140bf45a0
+extern "C" void* hkbLodUtils_computeFullPoseModelFromPartialPoseLocal(void* poseLocal, int a2, hkaSkeleton* skeleton, void** filled, void* poseWorldOut);  // 140ad8530
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, void* poseA, void* poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
+extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, long long parentIndices, __int64 poseLocal, __int64 poseWorldOut);  // 140bf1250
+extern "C" void hkaRagdollInstance_setPoseModelSpace(hkaRagdollInstance* a1, void* a2, void* parent);  // 140bf4310
+extern "C" void hkaRagdollInstance_setPoseAndVelocities(hkaRagdollInstance* self, void* curLocal, void* curWorld, void* tgtLocal, void* tgtWorld, float dt);  // 140bf45a0
 
 namespace {
 __forceinline void* lifoAlloc(int numElems, int& outSize) {
@@ -155,15 +155,16 @@ __forceinline void copy3Transforms(uint32_t* dst, const uint32_t* src) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ac96d0(hkbRagdollDriver* a1, char** a2, void** a3, float a4) {
     hkaRagdollInstance* v4 = a1->ragdoll;
     hkaSkeleton* v5 = v4->skeleton;
     Struct_140ac96d0_v77* v77 = (Struct_140ac96d0_v77*)((Struct_140ac96d0_a2*)(*a2))->unk50;
-    int v6 = v5->bones.size;
+    int count = v5->bones.size;
     hkaSkeleton* v7 = (hkaSkeleton*)v77->unk20;
 
     int sz10;
-    void* buf9 = lifoAlloc(v6, sz10);
+    void* buf9 = lifoAlloc(count, sz10);
 
     hkaSkeletonUtils_transformLocalPoseToModelPose(v5->bones.size, (long long)v5->parentIndices.data, (long long)v5->referencePose.data, (__int64)buf9);
 
@@ -202,7 +203,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* a1, char** a2, void** a3, float 
 
     Struct_140ac96d0_v35* v35 = (Struct_140ac96d0_v35*)*(char**)&a1->character->worldFromModel;
     float f36 = v35->unk20;
-    hkbRagdollDriver_scalePose(1, v6, buf14, buf18, f36);
+    hkbRagdollDriver_scalePose(1, count, buf14, buf18, f36);
 
     Struct_140ac96d0_p3_2* p3_2 = (Struct_140ac96d0_p3_2*)*a3;
     QsTransform trans78;

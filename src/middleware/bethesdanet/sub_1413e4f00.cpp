@@ -7,7 +7,7 @@ extern "C" void bnet_ServerAddress_dtor(void* p);  // 1412f9f40
 extern "C" char DAT_143356368[];
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" __int64 sub_1413e4f00(__int64* a1, __int64 a2, __int64 a3, __int64 a4) {
+extern "C" __int64 sub_1413e4f00(__int64* a1, __int64 buf /* src: GUESS (low) */, __int64 count /* src: GUESS (low) */, __int64 idx /* src: GUESS (low) */) {
     __int64 position = *a1;
     if (position) {
         __int64 last = a1[1];
@@ -24,9 +24,9 @@ extern "C" __int64 sub_1413e4f00(__int64* a1, __int64 a2, __int64 a3, __int64 a4
         if (*(__int64*)g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr((void*)position);
     }
-    a1[0] = a2;
-    a1[1] = a2 + 0x680 * a3;
-    __int64 result = a2 + 0x680 * a4;
+    a1[0] = buf;
+    a1[1] = buf + 0x680 * count;
+    __int64 result = buf + 0x680 * idx;
     a1[2] = result;
     return result;
 }

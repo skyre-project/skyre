@@ -17,7 +17,7 @@
 #include "types/TESFile.h"
 #include "global_names.h"  // global names
 extern "C" void TESWeatherList_FlushList(TESRegionDataWeather* p);
-extern "C" long long sub_14030a880(long long a1);
+extern "C" long long sub_14030a880(long long self);
 struct MemoryManager;
 struct TESRegionDataWeather;
 namespace {
@@ -75,7 +75,7 @@ struct Struct_14030a310_node {
     long long unk08;                    // 08
 };
 }
-extern "C" void* ForEachAndClearList(void** a1, void* (*a2)(void*, void*), Opaque_1402a5f00_context* a3);
+extern "C" void* ForEachAndClearList(void** list, void* (*callback)(void*, void*), Opaque_1402a5f00_context* a3);
 typedef __int64* (*FreeFn)(void*, int);
 typedef void (*ReleaseFn)(void*, int, int);
 namespace {

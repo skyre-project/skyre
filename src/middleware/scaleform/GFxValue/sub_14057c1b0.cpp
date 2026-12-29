@@ -19,7 +19,7 @@ extern "C" char DAT_1418eee58[];
 extern "C" char DAT_1418eed98[];
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void BSPlatform_BSBethesdaPlatform_GetBNetResultString();  // 1412580f0
@@ -27,7 +27,8 @@ extern "C" unsigned int GetShownMenuErrorCode(unsigned int);  // 140992350
 extern "C" unsigned char IsLoginError(unsigned int);  // 140992430
 extern "C" void BNetLogin_LogOut();  // 14060f790
 
-extern "C" long long sub_14057c1b0(unsigned int a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14057c1b0(unsigned int code /* src: GUESS (medium) */) {
     unsigned long long result = g_LoginMenu_ResetGlobals_int & 0x8f;
     if ((unsigned int)result >= 2) {
         struct {
@@ -39,15 +40,15 @@ extern "C" long long sub_14057c1b0(unsigned int a1) {
             unsigned b;
             const char* c;
         } rec;
-        char* v3 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(a1);
+        char* v3 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(code);
         s.p = 0;
         s.n = 0;
         BSString_Set_0d710((BSStr*)&s, v3, 0);
-        if (a1 == 0x61) {
+        if (code == 0x61) {
             BSString_Append_497e0(&s, str_STEAM);
         } else {
-            unsigned int v4 = GetShownMenuErrorCode(a1);
-            char* v5 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(v4);
+            unsigned int shownMenuErrorCode = GetShownMenuErrorCode(code);
+            char* v5 = (char*)((GetStrFn)BSPlatform_BSBethesdaPlatform_GetBNetResultString)(shownMenuErrorCode);
             BSString_Set_0d710((BSStr*)&s, v5, 0);
         }
         GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue_2, g_BNetAccountMenu_InitState_ptr, 0, str_BackToLogin, 0, 0, (g_LoginMenu_ResetGlobals_int_2 & 0x8f) == 8);
@@ -57,7 +58,7 @@ extern "C" long long sub_14057c1b0(unsigned int a1) {
         rec.b = 4;
         rec.c = v6;
         GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowLoginScreenAfterFailure, (char*)&rec, 1, (g_LoginMenu_ResetGlobals_int & 0x8f) == 8);
-        if (!IsLoginError(a1))
+        if (!IsLoginError(code))
             BNetLogin_LogOut();
         result = rec.b >> 6;
         if ((unsigned char)(rec.b >> 6) & 1) {

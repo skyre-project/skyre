@@ -7,8 +7,8 @@ namespace {
 
 struct GVClass_141a2c118;
 
-extern "C" GVClass_141a2c118* GASMovieClipProto_delete(GVClass_141a2c118* a1, char a2);  // 140d5b260
+extern "C" GVClass_141a2c118* GASMovieClipProto_delete(GVClass_141a2c118* self, char flags);  // 140d5b260
 
-extern "C" GVClass_141a2c118* sub_140d5b088(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through unchanged) */) {
-    return GASMovieClipProto_delete(reinterpret_cast<GVClass_141a2c118*>(self - 0x78), a2);
+extern "C" GVClass_141a2c118* sub_140d5b088(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) (passed through unchanged) */) {
+    return GASMovieClipProto_delete(reinterpret_cast<GVClass_141a2c118*>(self - 0x78), flags);
 }

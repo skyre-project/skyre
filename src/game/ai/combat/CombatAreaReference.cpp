@@ -85,7 +85,7 @@ extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 14
 extern "C" void CombatObject_SaveGame();  // 140854f80
 extern "C" void BGSWorldLocation_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 1402a1070
 extern "C" void CombatObject_LoadGame();  // 140854f90
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" void BGSWorldLocation_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 1402a10c0

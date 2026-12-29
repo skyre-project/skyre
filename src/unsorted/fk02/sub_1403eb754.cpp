@@ -3,7 +3,7 @@
 #include "types/TESRace.h"
 #include "types/BGSKeywordForm.h"
 struct TESRace;
-extern "C" TESRace* TESRace_dtor_eb840(TESRace* a1, char a2);  // 1403eb840
+extern "C" TESRace* TESRace_dtor_eb840(TESRace* self, char deleteFlags);  // 1403eb840
 
 extern "C" TESRace* sub_1403eb754(BGSKeywordForm* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return TESRace_dtor_eb840((TESRace*)((char*)subobject - 0x70), deleteFlags);

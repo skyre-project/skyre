@@ -13,8 +13,8 @@
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" char InventoryChanges_GetNextItem(void** a1, char* a2, void** a3, char a4);  // 14023e820: the next entry of an inventory
-extern "C" bool TESObjectCONT_CanActivate(void*, TESObjectREFR* a2, char* a3, char a4);  // 140281b00
+extern "C" char InventoryChanges_GetNextItem(void** self, char* a2, void** a3, char a4);  // 14023e820: the next entry of an inventory
+extern "C" bool TESObjectCONT_CanActivate(void*, TESObjectREFR* refr, char* actor, char testKey);  // 140281b00
 extern "C" void TESObjectREFR_GetQuestObject(char* a);  // 1402e5a50
 
 namespace {

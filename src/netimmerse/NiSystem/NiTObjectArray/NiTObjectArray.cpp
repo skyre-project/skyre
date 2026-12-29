@@ -98,7 +98,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, size_t size, size
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, size_t size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" void** NiPointer_ctor_7b040(void** self);  // 14017b040
-extern "C" long long NiSmartPointerRelease(volatile long** a1);  // 140152030
+extern "C" long long NiSmartPointerRelease(volatile long** smartPtr);  // 140152030
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -146,7 +146,7 @@ extern "C" char DAT_141a4dd50[];
 extern "C" void NiPointer_Release_131d0(void*);  // 140f131d0
 extern "C" char DAT_141a51d50[];
 extern "C" void dtor_140220e30(void* p);
-extern "C" void NiTArray_SetSize_53d80(NiTObjectArray* a1, unsigned int a2);  // 140f53d80
+extern "C" void NiTArray_SetSize_53d80(NiTObjectArray* self, unsigned int newCount);  // 140f53d80
 extern "C" void ReleaseGlobalRefCountedObject_b2090();  // 1417b2090
 extern "C" void* DAT_14331dd68;
 extern "C" int DAT_14331dd70;

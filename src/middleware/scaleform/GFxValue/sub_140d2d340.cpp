@@ -77,12 +77,12 @@ extern "C" char DAT_141a2935c[];
 extern "C" char DAT_141a29650[];
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" long long GFxDisasm_Log(long long* a1, long long a2, ...);  // 140d2b7d0
+extern "C" long long GFxDisasm_Log(long long* self, long long pfmt, ...);  // 140d2b7d0
 extern "C" void GFxLogBase_LogParseAction_2b8f0(char* a, char* s, ...);  // 140d2b8f0
 extern "C" unsigned long long GFxStream_GetPLog(char* a);  // 140d78110
 extern "C" int GFxStream_GetTagEndPosition(char* a);  // 140d78120
 extern "C" bool GFxStream_TestParseFlagsBit1(char* a);  // 140d782b0
-extern "C" unsigned int GFxStream_ReadToBuffer(char* a1, char* a2, unsigned int a3);  // 140d798a0
+extern "C" unsigned int GFxStream_ReadToBuffer(char* self, char* destination, unsigned int size);  // 140d798a0
 
 namespace {
 struct DisasmLogCtx {
@@ -91,6 +91,7 @@ struct DisasmLogCtx {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUESS (medium) */, Struct_140d2d340_a2* loadProcess /* src: GUESS (medium) */) {
     char* unk3E8 = (char*)loadProcess->unk3E8;
     char* unk48 = (char*)&loadProcess->unk48;
@@ -127,9 +128,9 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
     unsigned int unk18 = byteCount + tagEndPosition;
     v13->unk18 = unk18;
     char* pdestBuf = (char*)((void* (*)(GMemoryHeap*, void*, unsigned int, int))mgr->vtbl->AllocAutoHeap_E)(mgr, heldData, unk18, 0);
-    unsigned int v18 = v13->unk18;
+    unsigned int size = v13->unk18;
     v13->unk10 = pdestBuf;
-    GFxStream_ReadToBuffer(unk3E8, pdestBuf, v18);
+    GFxStream_ReadToBuffer(unk3E8, pdestBuf, size);
     long long result = GFxStream_TestParseFlagsBit1(unk3E8);
     if ((char)result) {
         char* unk10 = (char*)v13->unk10;

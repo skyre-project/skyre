@@ -66,7 +66,7 @@ struct RingBuf {
     char* mapper;
     uint8_t useTable;
 };
-extern "C" int64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a1, int64_t a2, uint64_t a3);  // 140aa6960
+extern "C" int64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, int64_t key, uint64_t defaultVal);  // 140aa6960
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);  // 140acb130
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a, void*);  // 140aa77f0

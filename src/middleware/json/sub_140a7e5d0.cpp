@@ -2,7 +2,7 @@
 // std::vector<T>::_Change_array (sizeof(T) == 0x28)
 #include <stdint.h>
 
-extern "C" long long std_Destroy_range_78f30(long long* a1, long long* a2);  // 140a78f30
+extern "C" long long std_Destroy_range_78f30(long long* first, long long* last);  // 140a78f30
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn();
 

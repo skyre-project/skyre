@@ -50,7 +50,7 @@ struct Variant {
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void ReleaseAllEntries(void** self);  // 1409cad00
-extern "C" bool BSTHashMap_Lookup_ce370(char* a1, unsigned* a2, void** a3);  // 1409ce370
+extern "C" bool BSTHashMap_Lookup_ce370(char* map, unsigned* key, void** outPtr);  // 1409ce370
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00

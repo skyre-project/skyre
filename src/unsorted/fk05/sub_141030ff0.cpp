@@ -10,9 +10,9 @@ struct MemoryManager;
 struct Opaque_141030ff0_pfGUID;
 
 extern "C" void* DirectX_GetWIC(void);  // 141020aa0
-extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6);  // 141020e20
+extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int kind, void* a3, void* a4, void* a5, unsigned long long size);  // 141020e20
 extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
-extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
+extern "C" void* DirectX_ScratchImage_GetImage(const void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
 extern "C" bool DirectX_LoadScanline(void* a1, unsigned long long a2, const void* a3, unsigned long long a4, int a5);  // 14102c9d0
 extern "C" void DirectX_ConvertScanline(float (*px)[4], long long count, int fmtDst, int fmtSrc, unsigned flags);  // 141030120
 

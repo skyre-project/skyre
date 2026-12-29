@@ -4,7 +4,7 @@
 #include "types/Struct_140d7cb40.h"
 #include "types/Struct_140d7c720.h"
 #include <intrin.h>
-extern "C" void GArray_GFxFilterDesc_assign_7c720(Struct_140d7c720* a1, Struct_140d7cb40* a2);
+extern "C" void GArray_GFxFilterDesc_assign_7c720(Struct_140d7c720* pheapAddr, Struct_140d7cb40* a2);
 
 // sub_140d7cb40  name: GFxCharPosInfo::operator=  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.778; declared GFxCharPosInfo & GFxCharPosInfo::operator=(GFxCharPosInfo const &))
 // Copies the trailing fields of the object after the base copy in sub_140d7c720.

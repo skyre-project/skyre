@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "types/Struct_140aaf000.h"
 #include "global_names.h"  // global names
-extern "C" unsigned hkgpAbstractMesh_checkTopology(void* a1, char b);  // 1411525e0
+extern "C" unsigned hkgpAbstractMesh_checkTopology(void* self, char b);  // 1411525e0
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* s);  // 140aaf000

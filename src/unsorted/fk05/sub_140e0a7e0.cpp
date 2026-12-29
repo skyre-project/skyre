@@ -132,15 +132,15 @@ struct Mat2x3 {
 
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" void** GString_ctor_fc9d0(void** self);  // 140cfc9d0
-extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
+extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
 extern "C" double GMatrix2D_GetRotation(const float* a1);  // 140d038e0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
-extern "C" uint64_t GFxTextLineBuffer_Line_GetFormatData(uintptr_t a1);  // 140e331c0
+extern "C" uint64_t GFxTextLineBuffer_Line_GetFormatData(uintptr_t self);  // 140e331c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(char* s);  // 140e33f40
 extern "C" char* GHighlighterPosIterator_add(char* a, char* b);  // 140e76010
-extern "C" char GFxTextHighlighter_IsAnyCharSelected(void* self, unsigned long long a2, unsigned long long a3);  // 140e774e0
+extern "C" char GFxTextHighlighter_IsAnyCharSelected(void* self, unsigned long long key, unsigned long long a3);  // 140e774e0
 extern "C" bool GHighlighterPosIterator_IsFinished(char* a);  // 140e77690
 
 extern "C" void* DAT_143275ae0;

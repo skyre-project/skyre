@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_141421990_a1) == 0x1B8, "Struct_141421990_a1 layout"
 }
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* sub_14146f3a0(void* mem, void* a2, uint64_t a3, __m128* a4);
+extern "C" void* sub_14146f3a0(void* mem, void* a2, uint64_t a3, __m128* items);
 extern "C" void* bnet_DeleteObject_211d0(void* self);  // 1414211d0
 
 namespace {
@@ -30,9 +30,9 @@ struct PairGuard {
 };
 }
 
-extern "C" void sub_141421990(Struct_141421990_a1* a1, const __m128* a2) {
+extern "C" void sub_141421990(Struct_141421990_a1* a1, const __m128* rec /* src: GUESS (low) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x3C0);
-    __m128 tmp = _mm_loadu_ps((const float*)a2);
+    __m128 tmp = _mm_loadu_ps((const float*)rec);
     void* obj = sub_14146f3a0(mem, &a1->unk1A0, a1->unk1B0, &tmp);
     PairGuard v6;
     v6.p = obj;

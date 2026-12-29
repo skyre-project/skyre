@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140510440_outObj) == 0x8, "Struct_140510440_outObj l
 namespace {
 }
 
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 extern "C" void sub_140ee3980_proto_unused();
 extern "C" NiStream* NiStream_ctor(void* p);  // 140ee3980
 extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0
@@ -31,7 +31,7 @@ extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0
 struct BGSTerrainManager;
 struct MemoryManager;
 struct NiStream;
-extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(BGSTerrainManager* param_1, void* param_2, void* param_3);  // 140516500
+extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(BGSTerrainManager* self, void* cellX, void* cellY);  // 140516500
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSResource_WaitForStreamReady(void* p, char b);  // 14050a490
 extern "C" char BSStream_Load(char* self, const char* path, void** obj, void* unused);  // 140fd1530

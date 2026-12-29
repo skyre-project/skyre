@@ -12,7 +12,7 @@ struct Struct_1412ec370_a1 {
 static_assert(sizeof(Struct_1412ec370_a1) == 0x10, "Struct_1412ec370_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_eb500(void* sret, void* src, void* a3, unsigned long long a4);  // 1412eb500
+extern "C" void* bnet_std_Functional_ctor_eb500(void* sret, void* src, void* buffer, unsigned long long room);  // 1412eb500
 
 namespace {
 struct Tmp {
@@ -24,9 +24,9 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_1412ec370(Struct_1412ec370_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412ec370(Struct_1412ec370_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
-    long long* functional = (long long*)bnet_std_Functional_ctor_eb500(&t, &self->unk08, a3, a4);
+    long long* functional = (long long*)bnet_std_Functional_ctor_eb500(&t, &self->unk08, buffer, room);
     ((long long*)out)[0] = functional[0];
     ((long long*)out)[1] = functional[1];
     functional[0] = 0;

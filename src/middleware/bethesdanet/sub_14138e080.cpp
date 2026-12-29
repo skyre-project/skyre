@@ -29,8 +29,8 @@ struct Struct_14138e080_val {
 static_assert(sizeof(Struct_14138e080_val) == 0x40, "Struct_14138e080_val layout");
 }
 
-extern "C" char* FixedStringW_FixedStringW_Move_90360(char* a1, char* a2);  // 141390360
-extern "C" long long std_vector_Change_array_9b090(long long* a1, long long a2, long long a3, long long a4);  // 14139b090
+extern "C" char* FixedStringW_FixedStringW_Move_90360(char* dst, char* a2);  // 141390360
+extern "C" long long std_vector_Change_array_9b090(long long* self, long long records, long long size, long long capacity);  // 14139b090
 extern "C" __declspec(noreturn) void std_vector_Xlen_9b850();
 extern "C" void* std_Uninitialized_move_8fc70(void* first, void* last, void* dest, void* alloc);  // 14138fc70
 

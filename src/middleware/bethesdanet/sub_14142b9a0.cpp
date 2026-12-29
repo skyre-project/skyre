@@ -11,10 +11,10 @@ struct __declspec(align(16)) BitIter {
     unsigned long long w[2];
 };
 
-extern "C" long long sub_14142b9a0(unsigned long long* a1) {
+extern "C" long long sub_14142b9a0(unsigned long long* flags /* src: GUESS (low) */) {
     try {
-        unsigned long long words = a1[0];
-        long long bitCount = a1[3];
+        unsigned long long words = flags[0];
+        long long bitCount = flags[3];
         unsigned long long out[3];
         BitIter end;
         BitIter begin;
@@ -28,7 +28,7 @@ extern "C" long long sub_14142b9a0(unsigned long long* a1) {
         _ReadWriteBarrier();
         _mm_store_si128((__m128i*)&end, _mm_castps_si128(_mm_load_ps((float*)&end)));
         _mm_store_si128((__m128i*)&begin, _mm_castps_si128(_mm_load_ps((float*)&begin)));
-        return std_vector_bool_erase(a1, out, &begin, &end);
+        return std_vector_bool_erase(flags, out, &begin, &end);
     } catch (...) {
         throw;
     }

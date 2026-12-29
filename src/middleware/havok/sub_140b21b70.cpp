@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140b21b70_data_el) == 0x4, "Struct_140b21b70_data_el
 
 extern "C" int hkbSymbolIdMap_translateId(long long, long long, int);  // 140af0420
 
-extern "C" float sub_140b21b70(char** a1, hkbVariableValueSet* variableValueSet, long long a3, long long toIdMap /* src: GUESS (medium) */, int a5) {
-    int translateId = hkbSymbolIdMap_translateId(a3, toIdMap, a5);
+extern "C" float sub_140b21b70(char** a1, hkbVariableValueSet* variableValueSet, long long from /* src: GUESS (medium) */, long long toIdMap /* src: GUESS (medium) */, int a5) {
+    int translateId = hkbSymbolIdMap_translateId(from, toIdMap, a5);
     switch (((Struct_140b21b70_a1_el*)(*a1))[a5].unk04) {
     case 0:
         return ((Struct_140b21b70_data_el*)variableValueSet->wordVariableValues.data)[translateId].unk00 != 0;

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140901a30_args) == 0x30, "Struct_140901a30_args layo
 }
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(void* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" bool Inventory3DManager_ToggleItemZoom(void* self);  // 14093e2a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0

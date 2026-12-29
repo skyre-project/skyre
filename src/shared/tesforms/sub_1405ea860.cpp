@@ -14,7 +14,7 @@ struct Struct_1405ea860_array {
 };
 static_assert(sizeof(Struct_1405ea860_array) == 0x20, "Struct_1405ea860_array layout");
 }
-extern "C" void BSTSmallArray_RemoveRange_eb880(void* a1, int idx, int flag);  // 1405eb880
+extern "C" void BSTSmallArray_RemoveRange_eb880(void* self, int idx, int flag);  // 1405eb880
 
 extern "C" bool sub_1405ea860(Struct_1405ea860_array* array /* src: GUESS (medium) */, u64* value /* src: GUESS (medium) */) {
     unsigned count = array->unk18;  // src: GUESS (medium)

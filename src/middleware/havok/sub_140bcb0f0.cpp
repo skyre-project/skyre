@@ -8,6 +8,7 @@ extern "C" void BShkbAnimationGraph_UpdateFloatControllers(char* self, void* p);
 extern "C" void BShkbAnimationGraph_InterpPose(char* self, unsigned short w);  // 140bcc7e0
 extern "C" __int64 SetBoneNodeTransforms(void* obj, char* arr, int);  // 140bdfa20
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140bcb0f0(BShkbAnimationGraph* self, __int64 updateData /* src: GUESS (medium) */) {
     if (updateData) {
         *(unsigned*)&((Struct_140bcab40*)(*(char**)self->generatorOutputs[0]))->unk38 = 0x3F800000;
@@ -16,10 +17,10 @@ extern "C" __int64 sub_140bcb0f0(BShkbAnimationGraph* self, __int64 updateData /
     BShkbAnimationGraph_InterpPose((char*)self, *(unsigned short*)&self->unk240);
     bool r = BShkbAnimationGraph_IsRagdollInWorld((char*)self);
     if (!r) {
-        unsigned short v4 = *(unsigned short*)&self->unk240;
-        if (v4) {
-            void* v5 = hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
-            return SetBoneNodeTransforms(v5, (char*)&self->boneNodes, v4);
+        unsigned short numBones = *(unsigned short*)&self->unk240;
+        if (numBones) {
+            void* pose = hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
+            return SetBoneNodeTransforms(pose, (char*)&self->boneNodes, numBones);
         }
     }
     return r;

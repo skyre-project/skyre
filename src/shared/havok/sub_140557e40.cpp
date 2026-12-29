@@ -16,7 +16,7 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
+extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
 extern "C" void bhkSphereShape_Init(char* self, char* cinfo);  // 141089d10
 
 extern "C" float DAT_1417fde5c;

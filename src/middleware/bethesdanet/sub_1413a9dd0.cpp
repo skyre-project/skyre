@@ -15,10 +15,10 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_1413a9dd0(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void* sub_1413a9dd0(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Guard g;
     void* savedOut = out;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a6fd0(&g.v, &savedOut, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a6fd0(&g.v, &savedOut, buffer, room);
     *(unsigned long long*)out = functional[0];
     ((unsigned long long*)out)[1] = functional[1];
     functional[0] = 0;

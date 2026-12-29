@@ -9,7 +9,7 @@
 
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void BSScaleform_ReadFormattedString(void** p, void** out);  // 140cff7e0
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long* sub_140d0ac90(char*** self, long long* out /* src: GUESS (medium) */) {

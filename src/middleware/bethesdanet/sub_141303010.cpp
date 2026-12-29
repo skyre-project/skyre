@@ -2,7 +2,7 @@
 // sub_141303010: std::_Tree::_Insert_at (red-black tree node insertion and rebalance)
 #include <stdint.h>
 
-extern "C" void std_Tree_Rrotate_ff8f0(void* a1, void* a2);  // 1412ff8f0
+extern "C" void std_Tree_Rrotate_ff8f0(void* self, void* whereNode);  // 1412ff8f0
 extern "C" long long std_Tree_Freenode(void* a1, void* a2);  // 1413071d0
 extern "C" __declspec(noreturn) void std_Xlength_error_a6ca9(const char*);
 

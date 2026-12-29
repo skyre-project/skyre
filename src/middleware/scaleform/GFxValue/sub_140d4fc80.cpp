@@ -63,8 +63,8 @@ struct Struct_140d4fc80_a1 {
 static_assert(sizeof(Struct_140d4fc80_a1) == 0x25E8, "Struct_140d4fc80_a1 layout");
 }
 extern "C" __int64 GFxMovieRoot_DoActions(char* a1);  // 140d46b60
-extern "C" void* GArrayBase_GArrayData_RemoveAt_4fe80(long long* a1, long long a2);  // 140d4fe80
-extern "C" __int64 GFxMovieRoot_ShutdownTimers(char* a1);  // 140d537c0
+extern "C" void* GArrayBase_GArrayData_RemoveAt_4fe80(long long* self, long long index);  // 140d4fe80
+extern "C" __int64 GFxMovieRoot_ShutdownTimers(char* self);  // 140d537c0
 extern "C" void sub_140d5f4b0(char* a);
 extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigned long long n);  // 140d50df0
 extern "C" void GRefCountNTSImpl_Release(char* a);  // 140cf3270

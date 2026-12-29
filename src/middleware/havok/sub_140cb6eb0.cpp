@@ -13,15 +13,15 @@ struct Struct_140cb6eb0_140cb1f30_el {
 
 extern "C" float DAT_1417ed698;
 extern "C" float hkaNURBS_ControlPoint_Dist(void* a1, float* a2);  // 140cb2350
-extern "C" float* hkaNURBS_CurvePoint_b3070(float* a1, unsigned int a2, int a3, void* a4, char** a5, float a6);  // 140cb3070
-extern "C" float hkaNURBS_ProjectPoint(int a1, int a2, __int64* a3, __int64* a4, float* a5, int a6, int a7, float a8, float a9);  // 140cb7f20
+extern "C" float* hkaNURBS_CurvePoint_b3070(float* result, unsigned int lastPoint, int degree, void* knots, char** controlPoints, float parameter);  // 140cb3070
+extern "C" float hkaNURBS_ProjectPoint(int lastPoint, int degree, __int64* a3, __int64* controlPoints, float* rhsVec, int a6, int a7, float a8, float a9);  // 140cb7f20
 
 extern "C" uint8_t* sub_140cb6eb0(
     uint8_t* a1,
-    unsigned int a2,
-    int a3,
-    __int64* a4,
-    __int64* a5,
+    unsigned int lastPoint /* src: GUESS (medium) */,
+    int degree /* src: GUESS (medium) */,
+    __int64* controlPoints /* src: GUESS (medium) */,
+    __int64* knots /* src: GUESS (medium) */,
     int a6,
     char** a7,
     float a8) {
@@ -33,9 +33,9 @@ extern "C" uint8_t* sub_140cb6eb0(
             char* base = *a7;
             float* elem = (float*)&((Struct_140cb6eb0_140cb1f30_el*)base)[(intptr_t)i];
             __m128 pt = _mm_loadu_ps((const float*)(base + offset));
-            float param = hkaNURBS_ProjectPoint(a2, a3, a5, a4, elem, 100, 10, tol, tol);
+            float param = hkaNURBS_ProjectPoint(lastPoint, degree, knots, controlPoints, elem, 100, 10, tol, tol);
             float evalBuf[4];
-            hkaNURBS_CurvePoint_b3070(evalBuf, a2, a3, a5, (char**)a4, param);
+            hkaNURBS_CurvePoint_b3070(evalBuf, lastPoint, degree, knots, (char**)controlPoints, param);
             if (hkaNURBS_ControlPoint_Dist(&pt, evalBuf) > a8) {
                 *a1 = 0;
                 return a1;

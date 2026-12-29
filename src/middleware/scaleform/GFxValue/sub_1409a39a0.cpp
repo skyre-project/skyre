@@ -8,10 +8,10 @@
 #include "global_names.h"  // global names
 
 extern "C" void MiscStatManager_VisitStats(void** self);  // 14024a510
-extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);  // 140905220
+extern "C" long long ReleaseGFxValueArray(char* entries, long long count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" long long FxDelegateArgs_Respond(long long a1, long long* a2);  // 14117a8a0
+extern "C" long long FxDelegateArgs_Respond(long long self, long long* fxResponseArgs);  // 14117a8a0
 
 extern "C" void* vtbl_14196f3b0;
 extern "C" void* vtbl_141988808;

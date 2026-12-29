@@ -65,11 +65,12 @@ extern "C" char* GFxASCharacter_CreateCharacterHandle(char* obj);  // 140d31c90
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a235b0[];
 
-extern "C" void sub_140cf3700(GFxMovieRoot* a1, GASEnvironment* a2, const GASValue* a3, GFxValue* a4) {
-    unsigned v5 = a4->Type;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140cf3700(GFxMovieRoot* root /* src: GUESS (low) */, GASEnvironment* env /* src: GUESS (medium) */, const GASValue* a3, GFxValue* tag /* src: GUESS (medium) */) {
+    unsigned type = tag->Type;
     int v9 = 6;
     int kind;
-    if ((signed char)v5 >= 0) {
+    if ((signed char)type >= 0) {
         switch ((const unsigned char)a3->T) {
         case 0:
         case 10:
@@ -97,44 +98,44 @@ extern "C" void sub_140cf3700(GFxMovieRoot* a1, GASEnvironment* a2, const GASVal
             break;
         }
     } else {
-        kind = v5 & 0xF;
+        kind = type & 0xF;
     }
-    if ((v5 >> 6) & 1)
-        GFxValue_ReleaseManagedValue(a4);
+    if ((type >> 6) & 1)
+        GFxValue_ReleaseManagedValue(tag);
 
     switch (kind) {
     case 0:
     case 1:
-        a4->Type = kind;
+        tag->Type = kind;
         break;
     case 2:
-        a4->Type = 2;
-        *(unsigned char*)((char*)a4 + offsetof(GFxValue, Value)) = GASValue_ToBool((const unsigned char*)a3, a2);
+        tag->Type = 2;
+        *(unsigned char*)((char*)tag + offsetof(GFxValue, Value)) = GASValue_ToBool((const unsigned char*)a3, env);
         break;
     case 3:
-        a4->Type = 3;
-        *(double*)&a4->Value = GASValue_ToNumber((const unsigned char*)a3, a2);
+        tag->Type = 3;
+        *(double*)&tag->Value = GASValue_ToNumber((const unsigned char*)a3, env);
         break;
     case 4: {
         Struct_140cf3700_str* str;
-        GASValue_ToStringImpl((const unsigned char*)a3, (char**)&str, a2, 0xFFFFFFFFu, 0);
+        GASValue_ToStringImpl((const unsigned char*)a3, (char**)&str, env, 0xFFFFFFFFu, 0);
         char* s = (char*)str;
-        *(char**)&a4->Value = s;
-        a4->Type = 0x44;
-        a4->pObjectInterface = a1->pObjectInterface;
-        GFxValue_ObjectInterface_ObjectAddRef(a1->pObjectInterface, (char*)a4, s);
+        *(char**)&tag->Value = s;
+        tag->Type = 0x44;
+        tag->pObjectInterface = root->pObjectInterface;
+        GFxValue_ObjectInterface_ObjectAddRef(root->pObjectInterface, (char*)tag, s);
         if (--str->unk10 == 0)
             GASStringNode_ReleaseNode((char*)str);
         break;
     }
     case 5: {
         Struct_140cf3700_str* str;
-        GASValue_ToStringImpl((const unsigned char*)a3, (char**)&str, a2, 0xFFFFFFFFu, 0);
+        GASValue_ToStringImpl((const unsigned char*)a3, (char**)&str, env, 0xFFFFFFFFu, 0);
         Struct_140cf3700_node* node = (Struct_140cf3700_node*)str;
         unsigned len = (unsigned)GASString_GetLength((char**)&str) + 1;
-        void** heap = (void**)a1->pHeap;
+        void** heap = (void**)root->pHeap;
         Struct_140cf3700_obj* obj = (Struct_140cf3700_obj*)(char*)((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 2ull * len + 0x1F, 0);
-        a4->Type = 0x45;
+        tag->Type = 0x45;
         obj->unk00 = GRefCountImplCore_vftable;
         obj->unk10 = node;
         _ReadWriteBarrier();
@@ -143,38 +144,38 @@ extern "C" void sub_140cf3700(GFxMovieRoot* a1, GASEnvironment* a2, const GASVal
         ++node->unk10;
         char* copy = (char*)&obj->unk18;
         GUTF8Util_DecodeString(copy, *(char**)obj->unk10, len);
-        *(char**)&a4->Value = copy;
-        a4->pObjectInterface = a1->pObjectInterface;
-        GFxValue_ObjectInterface_ObjectAddRef(a1->pObjectInterface, (char*)a4, copy);
+        *(char**)&tag->Value = copy;
+        tag->pObjectInterface = root->pObjectInterface;
+        GFxValue_ObjectInterface_ObjectAddRef(root->pObjectInterface, (char*)tag, copy);
         RefCountImpl_Release((char*)obj);
         if (--str->unk10 == 0)
             GASStringNode_ReleaseNode((char*)str);
         break;
     }
     case 6: {
-        char* o = GASValue_ToObjectInterface((const unsigned char*)a3, a2);
+        char* o = GASValue_ToObjectInterface((const unsigned char*)a3, env);
         unsigned t = ((unsigned (*)(char*))(*(void***)o)[2])(o);
         if (t - 6 <= 0x26) {
             Struct_140cf3700_o2* o2 = (Struct_140cf3700_o2*)GASObjectInterface_ToASObject_14790(o);
             if (((int (*)(char*))((void**)o2->unk20)[2])((char*)&o2->unk20) == 7)
                 v9 = 7;
         }
-        *(char**)&a4->Value = o;
-        a4->Type = v9 | 0x40;
-        a4->pObjectInterface = a1->pObjectInterface;
-        GFxValue_ObjectInterface_ObjectAddRef(a1->pObjectInterface, (char*)a4, o);
+        *(char**)&tag->Value = o;
+        tag->Type = v9 | 0x40;
+        tag->pObjectInterface = root->pObjectInterface;
+        GFxValue_ObjectInterface_ObjectAddRef(root->pObjectInterface, (char*)tag, o);
         break;
     }
     case 8: {
-        char* o = GASValue_ToObjectInterface((const unsigned char*)a3, a2);
+        char* o = GASValue_ToObjectInterface((const unsigned char*)a3, env);
         Struct_140cf3700_o2* o2 = (Struct_140cf3700_o2*)GASObjectInterface_ToASCharacter_14730(o);
-        a4->Type = 0x48;
+        tag->Type = 0x48;
         char* fn = o2->unkD0;
         if (!fn)
             fn = GFxASCharacter_CreateCharacterHandle((char*)o2);
-        *(char**)&a4->Value = fn;
-        a4->pObjectInterface = a1->pObjectInterface;
-        GFxValue_ObjectInterface_ObjectAddRef(a1->pObjectInterface, (char*)a4, fn);
+        *(char**)&tag->Value = fn;
+        tag->pObjectInterface = root->pObjectInterface;
+        GFxValue_ObjectInterface_ObjectAddRef(root->pObjectInterface, (char*)tag, fn);
         break;
     }
     default:

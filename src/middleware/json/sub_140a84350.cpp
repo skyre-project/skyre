@@ -27,10 +27,11 @@ struct TreeNode {
 }
 
 extern "C" void std_Tree_std_string_Json_Value_clear(void** a1);  // 140a815b0
-extern "C" TreeNode* std_Tree_Extract_7ec10(Tree* a1, TreeNode* a2);  // 140a7ec10
+extern "C" TreeNode* std_Tree_Extract_7ec10(Tree* tree, TreeNode* erased);  // 140a7ec10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" TreeNode** sub_140a84350(Tree* self /* src: GUESS (medium) */, TreeNode** out /* src: GUESS (medium) */, TreeNode* a3, TreeNode* last /* src: GUESS (medium) */) {
     TreeNode* head = (TreeNode*)self->head;
     TreeNode* j = a3;
@@ -42,7 +43,7 @@ extern "C" TreeNode** sub_140a84350(Tree* self /* src: GUESS (medium) */, TreeNo
 
     if (j != last) {
         do {
-            TreeNode* v10 = j;
+            TreeNode* erased = j;
             TreeNode* right = j->right;
             char is_nil = right->is_nil;
             if (is_nil) {
@@ -63,9 +64,9 @@ extern "C" TreeNode** sub_140a84350(Tree* self /* src: GUESS (medium) */, TreeNo
                 }
             }
 
-            TreeNode* nextNode = v10;
+            TreeNode* nextNode = erased;
             if (is_nil) {
-                TreeNode* k = v10->parent;
+                TreeNode* k = erased->parent;
                 while (!k->is_nil) {
                     if (nextNode != k->right)
                         break;
@@ -81,7 +82,7 @@ extern "C" TreeNode** sub_140a84350(Tree* self /* src: GUESS (medium) */, TreeNo
                 }
             }
 
-            TreeNode* object = std_Tree_Extract_7ec10(self, v10);
+            TreeNode* object = std_Tree_Extract_7ec10(self, erased);
             uint64_t str_res = object->str_res;
             if (str_res >= 0x10) {
                 char* keyChars = object->str.ptr;

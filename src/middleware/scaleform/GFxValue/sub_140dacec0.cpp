@@ -43,7 +43,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" long long GASRectangleObject_SetProperties_a9970(char* a1, void** a2, char* a3);  // 140da9970
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00

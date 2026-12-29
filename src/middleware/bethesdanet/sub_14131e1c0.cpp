@@ -12,7 +12,7 @@ extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" long long bnet_GameAccountExternalLinkResolveOperation_ctor(void* a, SP* b, SP* c, SP* d, void* e, long long f, long long g);  // 1413c78a0
 
 // Copies three ref-counted pairs into stack temps (AddRef each), allocates 0x1b8 bytes, forwards to sub_1413c78a0.
-extern "C" long long sub_14131e1c0(SP* self /* src: GUESS (medium) */, SP* object /* src: GUESS (low) */, SP* a3, void** a4, long long a5, long long a6) {
+extern "C" long long sub_14131e1c0(SP* self /* src: GUESS (medium) */, SP* object /* src: GUESS (low) */, SP* a3, void** a4, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1b8);
     void* ownerBase = *a4 ? (char*)*a4 + 8 : (void*)0;
     SP accountCopy = {0, 0};
@@ -33,5 +33,5 @@ extern "C" long long sub_14131e1c0(SP* self /* src: GUESS (medium) */, SP* objec
     }
     copy.p = self->p;
     copy.c = self->c;
-    return bnet_GameAccountExternalLinkResolveOperation_ctor(obj, &copy, &gameSession, &accountCopy, ownerBase, a5, a6);
+    return bnet_GameAccountExternalLinkResolveOperation_ctor(obj, &copy, &gameSession, &accountCopy, ownerBase, list, callback);
 }

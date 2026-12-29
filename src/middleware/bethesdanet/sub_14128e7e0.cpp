@@ -30,16 +30,16 @@ struct Tmp {
     }
 };
 }
-extern "C" void* sub_14128e7e0(Struct_14128e7e0_a1* self /* src: GUESS (medium) */, void* a2) {
-    if (self != a2) {
-        void** src = (void**)a2;
+extern "C" void* sub_14128e7e0(Struct_14128e7e0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
+    if (self != other) {
+        void** src = (void**)other;
         void* sourceCallable = src[0];
-        if (sourceCallable && sourceCallable == (char*)((Struct_14128e7e0_a2*)a2)->unk10) {
+        if (sourceCallable && sourceCallable == (char*)((Struct_14128e7e0_a2*)other)->unk10) {
             Tmp t;
             void* r = (*(void* (**)(void*, Tmp*, char*, int))(*(char**)sourceCallable + 0x18))(sourceCallable, &t, (char*)&self->unk10, 0x60);
             bnet_OwnedPointer_assign_8e890(self, r);
         } else {
-            bnet_OwnedPointer_assign_8e890(self, a2);
+            bnet_OwnedPointer_assign_8e890(self, other);
         }
         void (*function)(void*) = (void (*)(void*))src[1];
         src[1] = 0;

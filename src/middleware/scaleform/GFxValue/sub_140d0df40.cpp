@@ -7,7 +7,7 @@
 #include "types/GASEnvironment.h"
 extern "C" void GASFunctionRefBase_SetLocalFrame(GFxValueTaggedSlot*, void*, unsigned char);  // 140d17890
 extern "C" void GASValue_ResolveFunctionName(GASValue*, GFxValueTaggedSlot*, const void*);  // 140d0d4c0
-extern "C" long long* sub_140d0df40(GASValue* src, GFxValueTaggedSlot* dst, const GASEnvironment* a3 /* src: SCALEFORM_SDK (declared GASEnvironment const *) */) {
+extern "C" long long* sub_140d0df40(GASValue* src, GFxValueTaggedSlot* dst, const GASEnvironment* environment /* src: SCALEFORM_SDK (declared GASEnvironment const *) */) {
     if ((char)src->T != 8) {
         if ((char)src->T != 0xb) {
             dst->type = 0;
@@ -15,7 +15,7 @@ extern "C" long long* sub_140d0df40(GASValue* src, GFxValueTaggedSlot* dst, cons
             dst->value = 0;
             return (long long*)dst;
         }
-        GASValue_ResolveFunctionName(src, dst, a3);  // retail passes the incoming r8 through
+        GASValue_ResolveFunctionName(src, dst, environment);  // retail passes the incoming r8 through
         return (long long*)dst;
     }
     dst->type = 0;

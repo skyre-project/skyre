@@ -14,7 +14,7 @@ extern "C" char DAT_1419bef58[];
 
 // sub_140aac8c0  name: hkBufferedStreamWriter::hkBufferedStreamWriter  // src: EXE (RTTI hkBufferedStreamWriter; stores its vtable into this last (constructor), in no vtable slot)
 // hkBufferedStreamWriter ctor: init fields, acquire TLS-backed buffer via sub_140aa3970(size 0x40).
-char* hkBufferedStreamWriter::ctor(char* a2, int a3) {
+char* hkBufferedStreamWriter::ctor(char* a2, int nbytes /* src: GUESS (medium) */) {
     SKD_FN(140aac8c0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = hkBufferedStreamWriter_vftable;
@@ -23,9 +23,9 @@ char* hkBufferedStreamWriter::ctor(char* a2, int a3) {
     if (a2)
         hkReferencedObject_AddReference(a2);
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    *(void**)&this->buf = hkMemoryRouter_alignedAlloc(v->heap, a3, 0x40);
+    *(void**)&this->buf = hkMemoryRouter_alignedAlloc(v->heap, nbytes, 0x40);
     this->bufSize = 0;
-    this->bufCapacity = a3;
+    this->bufCapacity = nbytes;
     return (char*)this;
 }
 

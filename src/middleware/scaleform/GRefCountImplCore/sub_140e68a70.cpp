@@ -15,7 +15,7 @@ struct Struct_140e68a70_a1 {
 static_assert(sizeof(Struct_140e68a70_a1) == 0x20, "Struct_140e68a70_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140e68a70(Struct_140e68a70_a1* a1);
+extern "C" long long sub_140e68a70(Struct_140e68a70_a1* self);
 
 extern "C" long long sub_140e68a70(Struct_140e68a70_a1* self) {
     long long unk08 = self->unk08;

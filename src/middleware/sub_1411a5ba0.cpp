@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_1411a5ba0_base) == 0x28, "Struct_1411a5ba0_base layo
 extern "C" long long GHeapFreeBin_Merge(void* self, void* blk, long long shift, bool l, bool r);  // 1411916c0
 extern "C" long long GHeapFreeBin_Push(void* self, void* blk);  // 1411920a0
 
-extern "C" long long sub_1411a5ba0(long long* a1, Struct_1411a5ba0* object /* src: GUESS (low) */, unsigned long long node /* src: GUESS (medium) */, unsigned long long a4) {
+extern "C" long long sub_1411a5ba0(long long* allocator /* src: GUESS (low) */, Struct_1411a5ba0* object /* src: GUESS (low) */, unsigned long long node /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (low) */) {
     unsigned long long segmentEnd = object->unk38 + object->unk30;
-    unsigned long long blockIndex = (long long)(node - object->unk38) >> *a1;
-    unsigned long long unk20 = a4 >> *a1;
-    unsigned long long blockEnd = node + a4;
+    unsigned long long blockIndex = (long long)(node - object->unk38) >> *allocator;
+    unsigned long long unk20 = size >> *allocator;
+    unsigned long long blockEnd = node + size;
     unsigned* bm = (unsigned*)((Struct_1411a5ba0_a2*)object)->unk40;
     bm[blockIndex >> 5] &= ~(1u << (blockIndex & 0x1f));
     unsigned long long endIndex = unk20 + blockIndex;
@@ -47,7 +47,7 @@ extern "C" long long sub_1411a5ba0(long long* a1, Struct_1411a5ba0* object /* sr
         if (!((bm[endIndex >> 5] >> (endIndex & 0x1f)) & 1))
             right = true;
     }
-    unsigned long long nextSize = unk20 << *a1;
+    unsigned long long nextSize = unk20 << *allocator;
     Struct_1411a5ba0_base* base = (Struct_1411a5ba0_base*)node;
     if (unk20 >= 0x41) {
         *(unsigned*)((char*)base + nextSize - 4) = 0x41;
@@ -60,6 +60,6 @@ extern "C" long long sub_1411a5ba0(long long* a1, Struct_1411a5ba0* object /* sr
     }
     base->unk10 = (char*)object;
     if (left | right)
-        return GHeapFreeBin_Merge(a1 + 2, (void*)node, *a1, left, right);
-    return GHeapFreeBin_Push(a1 + 2, (void*)node);
+        return GHeapFreeBin_Merge(allocator + 2, (void*)node, *allocator, left, right);
+    return GHeapFreeBin_Push(allocator + 2, (void*)node);
 }

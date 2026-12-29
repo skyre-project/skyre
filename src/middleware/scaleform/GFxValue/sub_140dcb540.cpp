@@ -45,7 +45,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 
 extern "C" char off_141A37BC8[];

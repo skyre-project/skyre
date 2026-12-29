@@ -3,10 +3,10 @@
 #include <windows.h>
 #include "global_names.h"
 
-extern "C" void bnet_ReportLogMessage(void* a1, const char* tag, const char* fmt, char* va);  // 14128c7b0
+extern "C" void bnet_ReportLogMessage(void* level, const char* tag, const char* fmt, char* va);  // 14128c7b0
 extern "C" char DAT_141ad2868[];
 
-extern "C" void sub_14128e7b0(void* object /* src: GUESS (low) */, const char* a2, ...) {
-    char* va = (char*)&a2 + sizeof(a2);
-    bnet_ReportLogMessage(object, str_bdkAssert, a2, va);
+extern "C" void sub_14128e7b0(void* object /* src: GUESS (low) */, const char* format /* src: GUESS (medium) */, ...) {
+    char* va = (char*)&format + sizeof(format);
+    bnet_ReportLogMessage(object, str_bdkAssert, format, va);
 }

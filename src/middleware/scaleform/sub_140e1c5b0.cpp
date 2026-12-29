@@ -38,42 +38,42 @@ struct Struct_140e1c5b0_p0 {
 static_assert(sizeof(Struct_140e1c5b0_p0) == 0x18, "Struct_140e1c5b0_p0 layout");
 }
 
-extern "C" void GString_ctor_fc9d0(void* a1);  // 140cfc9d0
+extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
-extern "C" void GArrayDataBase_Reserve_6d3a0(void** a1, void* a2, unsigned long long a3);  // 140d6d3a0
+extern "C" void GArrayDataBase_Reserve_6d3a0(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d6d3a0
 extern "C" int GFxStream_GetTagEndPosition(char* a);  // 140d78120
 extern "C" bool GFxStream_IsVerboseParse(char* a);  // 140d782a0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" int GFxStream_ReadRect(Struct_140d271d0* a1, float* a2);  // 140d79150
-extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* a1, unsigned long long* a2);  // 140d79810
-extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* a1, int a2);  // 140d79a00
-extern "C" long long GFxStream_SetPosition(char* a1, int a2);  // 140d79cc0
-extern "C" void GFxCompactedFont_AcquireFont_18c40(void* a1, int a2);  // 140e18c40
-extern "C" __int64 GFxSwfPathData_EdgesIterator_ctor(__int64 a1, __int64 a2);  // 140e246c0
+extern "C" int GFxStream_ReadRect(Struct_140d271d0* self, float* rect);  // 140d79150
+extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* self, unsigned long long* string);  // 140d79810
+extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* self, int numBits);  // 140d79a00
+extern "C" long long GFxStream_SetPosition(char* self, int position);  // 140d79cc0
+extern "C" void GFxCompactedFont_AcquireFont_18c40(void* self, int offset);  // 140e18c40
+extern "C" __int64 GFxSwfPathData_EdgesIterator_ctor(__int64 self, __int64 paths);  // 140e246c0
 extern "C" char* sub_140e24780(char* a, char* b);
-extern "C" void GFxShapeBase_ctor(void* a1);  // 140e24930
-extern "C" char* GFxSwfPathData_PathsIterator_ctor(char* a1, char* a2);  // 140e24b00
-extern "C" long long GFxPathAllocator_dtor(char* a1);  // 140e253b0
+extern "C" void GFxShapeBase_ctor(void* self);  // 140e24930
+extern "C" char* GFxSwfPathData_PathsIterator_ctor(char* self, char* shapeBase);  // 140e24b00
+extern "C" long long GFxPathAllocator_dtor(char* self);  // 140e253b0
 extern "C" void GFxShapeBase_dtor(void* self);  // 140e25400
 extern "C" long long GFxPathAllocator_Clear(void* a1);  // 140e26f70
-extern "C" void GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(void* a1, void* a2, int a3);  // 140e27e20
-extern "C" void GFxSwfPathData_PathsIterator_EdgesIterator_GetMoveXY(void* a1, float* a2, float* a3);  // 140e28410
-extern "C" void* GFxConstShapeNoStyles_Read(void* a1, void* a2, int a3, int a4, char a5, long long a6);  // 140e2a480
-extern "C" void GFxSwfPathData_PathsIterator_ReadNextEdge(char* a1);  // 140e2b210
-extern "C" void sub_140e7d120(void* a1, void* a2);
+extern "C" void GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(void* self, void* a2, int doLines2CurveConv);  // 140e27e20
+extern "C" void GFxSwfPathData_PathsIterator_EdgesIterator_GetMoveXY(void* self, float* outX, float* outY);  // 140e28410
+extern "C" void* GFxConstShapeNoStyles_Read(void* self, void* a2, int tagType, int lenInBytes, char withStyle, long long allocator);  // 140e2a480
+extern "C" void GFxSwfPathData_PathsIterator_ReadNextEdge(char* self);  // 140e2b210
+extern "C" void sub_140e7d120(void* self, void* a2);
 extern "C" void GFxFontCompactor_dtor(void** a);  // 140e7d410
 extern "C" unsigned long long sub_140e7d780(__int64 a1, unsigned short a2, unsigned short a3, int a4);
 extern "C" void sub_140e7d920(char* a, char* b, char* c);
-extern "C" void GFxFontCompactor_AssignGlyphCode(long long* a1, unsigned int a2, short a3);  // 140e7d950
-extern "C" void GFxFontCompactor_EndFont(void* a1);  // 140e7ddc0
-extern "C" void GFxFontCompactor_SerializeGlyph(void* a1, unsigned char a2);  // 140e7e310
+extern "C" void GFxFontCompactor_AssignGlyphCode(long long* self, unsigned int glyphIndex, short glyphCode);  // 140e7d950
+extern "C" void GFxFontCompactor_EndFont(void* self);  // 140e7ddc0
+extern "C" void GFxFontCompactor_SerializeGlyph(void* self, unsigned char a2);  // 140e7e310
 extern "C" void GFxFontCompactor_LineTo(void* a1, int a2, int a3);  // 140e7ec50
-extern "C" void GFxFontCompactor_MoveTo(void* a1, int a2, int a3);  // 140e7ed30
-extern "C" void ShapePacker_AddQuadraticSegment(void* a1, int a2, int a3, int a4, short a5);  // 140e7efa0
-extern "C" unsigned long long GFxFontCompactor_StartFont(char* a1, char* a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7);  // 140e7f1b0
+extern "C" void GFxFontCompactor_MoveTo(void* self, int a2, int a3);  // 140e7ed30
+extern "C" void ShapePacker_AddQuadraticSegment(void* self, int controlX, int controlY, int anchorX, short anchorY);  // 140e7efa0
+extern "C" unsigned long long GFxFontCompactor_StartFont(char* self, char* name, unsigned int flags, unsigned int nominalSize, unsigned int ascent, unsigned int descent, unsigned int leading);  // 140e7f1b0
 extern "C" unsigned int sub_140e7f360(char* a);
-extern "C" void sub_140e7f3d0(char* a1, int a2, int a3, int a4);
+extern "C" void sub_140e7f3d0(char* self, int firstChar, int secondChar, int adjustment);
 
 extern "C" float DAT_1417ed69c;
 extern "C" char DAT_1418c5708[];
@@ -120,6 +120,7 @@ struct PathData {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, int* a3) {
     Struct_140d271d0* stream = (Struct_140d271d0*)a2->pAltStream;
     if (!stream)
@@ -130,8 +131,8 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
     if (tagType != 0x30 && tagType != 0x4B)
         return;
 
-    Struct_140e1c5b0_p0* p0 = (Struct_140e1c5b0_p0*)a2->pLoadStates;
-    Struct_140e1c5b0_p1* p1 = (Struct_140e1c5b0_p1*)p0->unk10;
+    Struct_140e1c5b0_p0* loadStates = (Struct_140e1c5b0_p0*)a2->pLoadStates;
+    Struct_140e1c5b0_p1* p1 = (Struct_140e1c5b0_p1*)loadStates->unk10;
     Struct_140e1c5b0_p2* p2 = (Struct_140e1c5b0_p2*)p1->unk48;
     int nominalSize = p2->unk18;
     unsigned char maxVertices = p2->unk1C;

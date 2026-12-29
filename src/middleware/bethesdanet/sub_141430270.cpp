@@ -16,16 +16,17 @@ extern "C" int UnescapeJsonText_2d670(void* a, void* b);  // 14142d670
 extern "C" char DAT_141b14cb8[];
 extern "C" char DAT_141b14cc0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_141430270(char* a1, Struct_141430270_a2* linkInfo /* src: GUESS (medium) */) {
     void* v4;
-    unsigned long long v5[2];
+    unsigned long long json[2];
     int r = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, str_links, (char*)&v4);
     if (r)
         return r;
-    v5[0] = 0;
-    v5[1] = 0;
-    r = ((int (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(v4, str_vpcSiteHref, v5);
+    json[0] = 0;
+    json[1] = 0;
+    r = ((int (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(v4, str_vpcSiteHref, json);
     if (r)
         return r;
-    return UnescapeJsonText_2d670(v5, &linkInfo->unk808);
+    return UnescapeJsonText_2d670(json, &linkInfo->unk808);
 }

@@ -37,7 +37,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 struct NiPoint3;
 extern "C" float BSNavmeshMath_DistanceFromSegment(void* a1, void* a2, void* a3, void* a4, NiPoint3* a5);  // 1411f8750
-extern "C" bool BSNavmeshMath_IsPointLeft(const void* a1, const void* a2, const void* a3);  // 1411f8bc0
+extern "C" bool BSNavmeshMath_IsPointLeft(const void* origin, const void* pointB, const void* pointC);  // 1411f8bc0
 // 1411f8bc0
 namespace {
 struct Point3 {

@@ -36,11 +36,11 @@ struct Struct_1413abd70_a2 {
 static_assert(sizeof(Struct_1413abd70_a2) == 0x808, "Struct_1413abd70_a2 layout");
 }
 
-extern "C" unsigned char bnet_TokenUpgradeTask_HasUser(char* a1);  // 1413aa5e0
-extern "C" void bnet_unknown_GetShared(char* a1, void* out);  // 141305a60
+extern "C" unsigned char bnet_TokenUpgradeTask_HasUser(char* self);  // 1413aa5e0
+extern "C" void bnet_unknown_GetShared(char* self, void* out);  // 141305a60
 extern "C" void bnet_Session_SetTokenAndNumber_Locked(void* p, void* q, int one);  // 141309300
-extern "C" void sub_1413a96a0(char* a1);
-extern "C" void bnet_SetStepResult(char* a1, int zero, long long v, char* p);  // 1414250e0
+extern "C" void sub_1413a96a0(char* user);
+extern "C" void bnet_SetStepResult(char* results, int zero, long long v, char* p);  // 1414250e0
 
 namespace {
 struct Ctrl {
@@ -66,11 +66,11 @@ struct Release {
 };
 }
 
-extern "C" long long sub_1413abd70(Struct_1413abd70_a1* a1, Struct_1413abd70_a2* a2) {
-    long long result = bnet_TokenUpgradeTask_HasUser((char*)a1);
+extern "C" long long sub_1413abd70(Struct_1413abd70_a1* user /* src: GUESS (medium) */, Struct_1413abd70_a2* a2) {
+    long long result = bnet_TokenUpgradeTask_HasUser((char*)user);
     if (a2->unk7F8 == 0) {
         SP sp;
-        bnet_unknown_GetShared((char*)&a1->unk158, &sp);
+        bnet_unknown_GetShared((char*)&user->unk158, &sp);
         void* v = a2->unk08;
         if (a2->unk18 == v)
             v = &a2->unk28;
@@ -78,15 +78,15 @@ extern "C" long long sub_1413abd70(Struct_1413abd70_a1* a1, Struct_1413abd70_a2*
             Release g = {sp.c};
             bnet_Session_SetTokenAndNumber_Locked(sp.p, v, 1);
         }
-        sub_1413a96a0((char*)a1);
+        sub_1413a96a0((char*)user);
         result = 0;
     }
-    char* v7 = a1->unk198;
+    char* v7 = user->unk198;
     if (v7) {
         result = ((long long (*)(char*))((*(void***)v7)[2]))(v7);
         if (!result) {
-            ((Struct_1413abd70_unk198*)a1->unk198)->unk90 = a2->unk7F8;
-            bnet_SetStepResult(a1->unk198 + 0x98, 0, a2->unk7F8, (char*)&a2->unk800);
+            ((Struct_1413abd70_unk198*)user->unk198)->unk90 = a2->unk7F8;
+            bnet_SetStepResult(user->unk198 + 0x98, 0, a2->unk7F8, (char*)&a2->unk800);
             return result;
         }
     }

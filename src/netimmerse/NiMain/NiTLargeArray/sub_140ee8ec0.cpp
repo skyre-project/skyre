@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140ee8ec0_self) == 0x10, "Struct_140ee8ec0_self layo
 }
 
 extern "C" char vtbl_141a470a8[];
-extern "C" void NiPointer_Release_9aef0(void** a1);  // 14019aef0
+extern "C" void NiPointer_Release_9aef0(void** smartPtr);  // 14019aef0
 
 extern "C" void* sub_140ee8ec0(Struct_140ee8ec0_self* self, int flags) {
     self->unk00 = vtbl_141a470a8;

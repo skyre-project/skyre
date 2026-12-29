@@ -33,7 +33,7 @@ extern "C" void Table_Rehash_2f6b0(void* t) throw(...);  // 14042f6b0
 extern "C" long long* BSResource_Table_FindSlot(void* tbl, const void* key, void* hint) throw(...);  // 1404305d0
 extern "C" char* BSResource_ScopedTableAccess_ctor(void* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
+extern "C" void BSResource_Table_FindOrCreateRecord(void* self, void* key, void* a3) throw(...);  // 140ec83d0
 extern "C" char DAT_1420b06a4[];
 
 namespace {

@@ -19,8 +19,8 @@ struct Struct_140fcbad0_entry {
 static_assert(sizeof(Struct_140fcbad0_entry) == 0x30, "Struct_140fcbad0_entry layout");
 }
 
-extern "C" bool sub_140fcbe20(const void* entry, void* a2, __m128* out);
-extern "C" bool FindCapsulePush(const void* entry, const void* a2, void* out);  // 140fcbf10
+extern "C" bool sub_140fcbe20(const void* entry, void* point, __m128* out);
+extern "C" bool FindCapsulePush(const void* entry, const void* position, void* out);  // 140fcbf10
 extern "C" bool BSCurrent_Action_PlaneVsPoint(const void* entry, const void* a2, void* out);  // 140fcc110
 
 extern "C" char DAT_141a69700[];  // {0, 0, 0, 0}

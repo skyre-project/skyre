@@ -2,7 +2,7 @@
 // std::_Uninitialized_move for 48-byte elements
 #include <stdint.h>
 
-extern "C" uint64_t sub_141288360(void* a1, void* a2, void* a3);
+extern "C" uint64_t sub_141288360(void* a1, void* dst, void* src);
 
 namespace {
 struct Backout48 {

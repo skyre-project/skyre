@@ -909,7 +909,7 @@ extern "C" void* DAT_1431ec8d8;
 extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 extern "C" char sub_1411b9d40(void* g, u64* handle, float* pos, float radius, float a5, float a6, void* outArr);
 extern "C" char FindBestExitAngle(void* arr, float* pt, float* out);  // 14123ea50
-extern "C" char* BSNavmeshEdgeLocation_ctor(char* a1, char* a2);  // 141237e80
+extern "C" char* BSNavmeshEdgeLocation_ctor(char* self, char* a2);  // 141237e80
 namespace {
 
 // BSScrapArray: {allocator, data, capacity, size}
@@ -1155,13 +1155,13 @@ struct HitResult {
     int32_t type;
 };
 }
-extern "C" bool PathSmootherActorWidthCast_CheckArcAgainstNavMesh(void* a1, void* a2, void* a3, void* a4, void* a5);  // 14120afc0
-extern "C" bool PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(void* a1, void* a2, void* a3, void* a4);  // 14120aff0
-extern "C" bool PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(void* a1, void* a2, float* a3, void* a4, bool a5, bool a6, bool a7, bool a8, float* a9);  // 14120b260
-extern "C" bool BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(void* a1, void* a2, void* a3, float* a4, float* a5, float* a6);  // 14123c050
-extern "C" int AStarSearch_GetOrCreateAStarNode(char* a1, unsigned long long a2, float a3, unsigned long long* a4, unsigned long long* a5);  // 14123d240
-extern "C" unsigned int FindValidTangents(void* a1, void* a2, unsigned int* a3, void* a4);  // 14123f6f0
-extern "C" float GetArcLength(float* a1, float a2);  // 14123f8c0
+extern "C" bool PathSmootherActorWidthCast_CheckArcAgainstNavMesh(void* self, void* a2, void* startPos, void* endPos, void* outLoc);  // 14120afc0
+extern "C" bool PathSmootherActorWidthCast_DoubleCheckArcAgainstNavMesh(void* self, void* a2, void* a3, void* dir);  // 14120aff0
+extern "C" bool PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(void* walker, void* startPos, float* endPos, void* a4, bool halfStepA, bool halfStepB, bool skipFirstPair, bool stopAfterFirstPair, float* a9);  // 14120b260
+extern "C" bool BSPathSmootherPOVSearch_CheckSegmentAgainstAvoidNodes(void* self, void* nodeA, void* nodeB, float* segFrom, float* segTo, float* costOut);  // 14123c050
+extern "C" int AStarSearch_GetOrCreateAStarNode(char* self, unsigned long long key, float time, unsigned long long* a4, unsigned long long* outTask);  // 14123d240
+extern "C" unsigned int FindValidTangents(void* src, void* a2, unsigned int* filter, void* out);  // 14123f6f0
+extern "C" float GetArcLength(float* mat, float scale);  // 14123f8c0
 extern "C" bool BSNavmeshMath_DoCircleAndSegmentIntersect(float* a1, float a2, float* a3, float* a4);  // 1411fc300
 extern "C" char BSNavmeshMath_CircleSegmentIntersection(float* a1, float* a2, int* a3);  // 1411fc6c0
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540

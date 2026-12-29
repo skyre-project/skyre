@@ -8,7 +8,7 @@ struct VObj;
 }
 
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* a4);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890

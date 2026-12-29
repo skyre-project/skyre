@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_14120d640_a1) == 0x8, "Struct_14120d640_a1 layout");
 }
 
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** a1, long long a2, unsigned char* a3, long long* a4);  // 14120c9e0
+extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** way, long long unused, unsigned char* walker, long long* end);  // 14120c9e0
 
 namespace {
 struct Rec {

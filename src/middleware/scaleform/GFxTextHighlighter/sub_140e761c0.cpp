@@ -13,8 +13,8 @@ struct Arr {
 };
 }
 
-extern "C" BSScaleformMovieLoadRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Arr* a1, int a2);  // 140e76f30
-extern "C" __int64 GArrayBase_GArrayData_InsertAt(void* a1, unsigned __int64 a2, __int64 a3);  // 140e77430
+extern "C" BSScaleformMovieLoadRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Arr* self, int target);  // 140e76f30
+extern "C" __int64 GArrayBase_GArrayData_InsertAt(void* arr, unsigned __int64 idx, __int64 elem);  // 140e77430
 
 extern "C" GFxTextHighlightDesc* sub_140e761c0(Arr* arr /* src: GUESS (medium) */, GFxTextHighlightDesc* entry /* src: GUESS (medium) */) {
     arr->flag30 = 0;

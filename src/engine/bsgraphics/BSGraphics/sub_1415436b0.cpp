@@ -7,13 +7,13 @@ struct BSGraphics__State;
 
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
-extern "C" void BSGraphics_Renderer_CSSetStructuredBufferUAV(void* a1, unsigned int a2, void* a3);  // 14100f660
-extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* a1, unsigned int a2, void* a3);  // 14100f720
-extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* a1, unsigned int a2, unsigned int a3);  // 14100f7e0
-extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* a1, unsigned int a2, int a3, int a4);  // 14100f850
-extern "C" void BSGraphics_UpdateCachedShaderConstant(void* a1, unsigned int a2, int a3);  // 14100f8b0
-extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* a1, unsigned int a2, unsigned int a3);  // 14100f930
-extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
+extern "C" void BSGraphics_Renderer_CSSetStructuredBufferUAV(void* self, unsigned int idx, void* a3);  // 14100f660
+extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* self, unsigned int idx, void* a3);  // 14100f720
+extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* self, unsigned int idx, unsigned int slot);  // 14100f7e0
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int idx, int valueA, int valueB);  // 14100f850
+extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int idx, int slot);  // 14100f8b0
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* self, unsigned int idx, unsigned int slot);  // 14100f930
+extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* self, const void* a2, unsigned int count);  // 141010570
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac

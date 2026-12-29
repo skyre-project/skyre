@@ -37,7 +37,7 @@ struct Struct_RefRel_1408dbeb0_p {
 #pragma pack(pop)
 extern "C" float DAT_14324430c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" bool CombatPathDestinationRef_UpdateRef(char* a1, char* a2);  // 1408dc040
+extern "C" bool CombatPathDestinationRef_UpdateRef(char* self, char* a2);  // 1408dc040
 namespace {
 struct RefRel_1408dbeb0 {
     char* p;

@@ -71,7 +71,7 @@ struct BSPathBuilder : public IPathBuilder {
     SKD_METHOD unsigned char TryBuildStraightPath(float* from /* src: GUESS (medium) */, float* to /* src: GUESS (medium) */); // sub_141209920
     SKD_METHOD unsigned char RunPathSmoother(void* extra2__p, void* extra3__p, void* extra4__p, void* extra5__p, void* extra6__p); // sub_141209dd0
     SKD_METHOD int UpdatePathMoveToHigh(unsigned int index /* src: GUESS (medium) */); // sub_141204c80
-    SKD_METHOD bool FindNearestOpenEdge(char* location /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, void* a4__p, char a5); // sub_141209550
+    SKD_METHOD bool FindNearestOpenEdge(char* location /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, void* a4__p, char flag /* src: GUESS (low) */); // sub_141209550
     SKD_METHOD int UpdatePathStartingAtVirtualNode(unsigned int startNodeIdx /* src: GUESS (medium) */, unsigned* outRec /* src: GUESS (low) */); // sub_141204a20
 };
 

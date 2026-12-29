@@ -9,12 +9,12 @@
 // hkbSequence in sub_140b1a510: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" long long hkbSequence_ctor_198f0(void* self, void* a1);  // 140b198f0
+extern "C" long long hkbSequence_ctor_198f0(void* self, void* other);  // 140b198f0
 
-extern "C" long long sub_140b1a510(hkbSequence* a1) {
+extern "C" long long sub_140b1a510(hkbSequence* other /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkbSequence* v3 = (hkbSequence*)obj->blockAlloc(0xF8u);
     v3->memSizeAndFlags = 0xF8;
-    return hkbSequence_ctor_198f0(v3, a1);
+    return hkbSequence_ctor_198f0(v3, other);
 }

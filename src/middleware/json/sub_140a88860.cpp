@@ -54,11 +54,11 @@ static_assert(sizeof(Struct_140a88860_a1) == 0xD0, "Struct_140a88860_a1 layout")
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" __int64 std_deque_Json_OurReader_ErrorInfo_Tidy(__int64* a1);  // 140a7f7a0
-extern "C" char Json_OurReader_addError(long long a1, void** a2, __m128i* a3, long long a4);  // 140a7fca0
-extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* a2);  // 140a89100
+extern "C" char Json_OurReader_addError(long long a1, void** a2, __m128i* tok, long long a4);  // 140a7fca0
+extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* valuePtr);  // 140a89100
 extern "C" char Json_OurReader_readToken(char* a1, char* a2);  // 140a8bb80
-extern "C" char Json_OurReader_readValue(void* a1);  // 140a8c4e0
-extern "C" void* Json_Value_setComment(char* a1, char* a2, unsigned long long a3, int a4);  // 140a8eab0
+extern "C" char Json_OurReader_readValue(void* self);  // 140a8c4e0
+extern "C" void* Json_Value_setComment(char* self, char* text, unsigned long long length, int placement);  // 140a8eab0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
@@ -104,53 +104,53 @@ struct StdString {
 
 }  // namespace
 
-extern "C" bool sub_140a88860(Struct_140a88860_a1* a1, const char* a2, const char* a3, Struct_140a88860_a4* a4, bool a5) {
-    *(const char**)&a1->unk70 = a2;
-    *(const char**)&a1->unk78 = a3;
-    a1->unkC8 = a1->unkBC ? a5 : false;
-    *(const char**)&a1->unk80 = a2;
-    a1->unk88 = 0;
-    a1->unk90 = 0;
+extern "C" bool sub_140a88860(Struct_140a88860_a1* self /* src: GUESS (medium) */, const char* a2, const char* a3, Struct_140a88860_a4* a4, bool flag /* src: GUESS (low) */) {
+    *(const char**)&self->unk70 = a2;
+    *(const char**)&self->unk78 = a3;
+    self->unkC8 = self->unkBC ? flag : false;
+    *(const char**)&self->unk80 = a2;
+    self->unk88 = 0;
+    self->unk90 = 0;
 
-    Struct_140a88860_comments* comments = (Struct_140a88860_comments*)&a1->unk98;
+    Struct_140a88860_comments* comments = (Struct_140a88860_comments*)&self->unk98;
     std_string_assign_0d1b0((long long*)comments, str_Empty_19, 0);
-    std_deque_Json_OurReader_ErrorInfo_Tidy(&a1->unk28);
+    std_deque_Json_OurReader_ErrorInfo_Tidy(&self->unk28);
 
-    unsigned long long nodes = a1->unk20;
+    unsigned long long nodes = self->unk20;
     if (nodes) {
         do {
             --nodes;
-            a1->unk20 = nodes;
+            self->unk20 = nodes;
         } while (nodes);
-        a1->unk18 = 0;
+        self->unk18 = 0;
     }
 
     long long rootSlot = (long long)a4;
-    std_deque_Json_Value_push_back(a1, &rootSlot);
-    a1->unkB8 = 0;
+    std_deque_Json_Value_push_back(self, &rootSlot);
+    self->unkB8 = 0;
 
-    bool ok = Json_OurReader_readValue(a1) != 0;
+    bool ok = Json_OurReader_readValue(self) != 0;
 
     Token token;
     int tokenType;
-    if (a1->unkBC) {
+    if (self->unkBC) {
         do {
-            Json_OurReader_readToken((char*)a1, (char*)&token);
+            Json_OurReader_readToken((char*)self, (char*)&token);
             tokenType = token.type;
         } while (tokenType == 0xC);
     } else {
-        Json_OurReader_readToken((char*)a1, (char*)&token);
+        Json_OurReader_readToken((char*)self, (char*)&token);
         tokenType = token.type;
     }
 
-    if (a1->unkC1 && tokenType != 0xD && tokenType != 0) {
+    if (self->unkC1 && tokenType != 0xD && tokenType != 0) {
         StdString msg("Extra non-whitespace after JSON value.", 0x26);
-        Json_OurReader_addError((long long)a1, msg.buf, (__m128i*)&token, 0);
+        Json_OurReader_addError((long long)self, msg.buf, (__m128i*)&token, 0);
         return false;
     }
 
-    if (a1->unkC8) {
-        unsigned long long len = a1->unkA8;
+    if (self->unkC8) {
+        unsigned long long len = self->unkA8;
         if (len) {
             char* strPtr = (char*)comments;
             if (comments->unk18 >= 0x10) {
@@ -160,12 +160,12 @@ extern "C" bool sub_140a88860(Struct_140a88860_a1* a1, const char* a2, const cha
         }
     }
 
-    if (a1->unkBD && (unsigned char)(a4->unk08 - 6) > 1u) {
+    if (self->unkBD && (unsigned char)(a4->unk08 - 6) > 1u) {
         token.type = 0xD;
         token.start = a2;
         token.end = a3;
         StdString msg("A valid JSON document must be either an array or an object value.", 0x41);
-        Json_OurReader_addError((long long)a1, msg.buf, (__m128i*)&token, 0);
+        Json_OurReader_addError((long long)self, msg.buf, (__m128i*)&token, 0);
         return false;
     }
 

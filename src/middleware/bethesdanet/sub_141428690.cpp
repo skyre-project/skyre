@@ -21,8 +21,8 @@ struct Struct_141428690_a1 {
 };
 static_assert(sizeof(Struct_141428690_a1) == 0x20, "Struct_141428690_a1 layout");
 }
-extern "C" void std_vector_dtor_2b6d0(void** a1);  // 14142b6d0
-extern "C" void FixedVector_clear_2b8a0(void** a1);  // 14142b8a0
+extern "C" void std_vector_dtor_2b6d0(void** self);  // 14142b6d0
+extern "C" void FixedVector_clear_2b8a0(void** self);  // 14142b8a0
 
 extern "C" char* sub_141428690(Struct_141428690_a1* self /* src: GUESS (medium) */, Struct_141428690_a2* object /* src: GUESS (low) */) {
     FixedVector_clear_2b8a0((void**)self);

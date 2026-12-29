@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14161b440_self) == 0xB0, "Struct_14161b440_self layo
 
 extern "C" char DAT_141b5b570[];
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" long long std_vector_T_Reallocate_exactly(char* a1, unsigned long long a2);  // 140142e90
+extern "C" long long std_vector_T_Reallocate_exactly(char* vector, unsigned long long capacity);  // 140142e90
 extern "C" void* crt_memmove(void* dst, const void* src, size_t n);  // 1415a97f2
 extern "C" void __cdecl _invalid_parameter_noinfo_noreturn(void);
 

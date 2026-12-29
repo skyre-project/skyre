@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140dd55f0_v8) == 0x18, "Struct_140dd55f0_v8 layout")
 }
 
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" void GString_ctor_fc9d0(void* a1);  // 140cfc9d0
-extern "C" long long GFxASCharacter_GetAbsolutePath(long long a1, long long a2);  // 140d33400
+extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
+extern "C" long long GFxASCharacter_GetAbsolutePath(long long self, long long ppath);  // 140d33400
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 

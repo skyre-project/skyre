@@ -19,15 +19,15 @@ struct Struct_140d8f8e0_t {
 static_assert(sizeof(Struct_140d8f8e0_t) == 0x10, "Struct_140d8f8e0_t layout");
 }
 
-extern "C" void* GHashSetBase_setRawCapacity_9eb10(void* a1, unsigned long long a2, unsigned long long a3);  // 140d9eb10
+extern "C" void* GHashSetBase_setRawCapacity_9eb10(void* table, unsigned long long a2, unsigned long long newCount);  // 140d9eb10
 
-extern "C" void* sub_140d8f8e0(Struct_140d8f8e0_a1* table /* src: GUESS (low) */, unsigned long long a2) {
+extern "C" void* sub_140d8f8e0(Struct_140d8f8e0_a1* table /* src: GUESS (low) */, unsigned long long heapOwner /* src: GUESS (low) */) {
     Struct_140d8f8e0_t* t = (Struct_140d8f8e0_t*)table->unk00;
     if (!t)
-        return GHashSetBase_setRawCapacity_9eb10(table, a2, 8);
+        return GHashSetBase_setRawCapacity_9eb10(table, heapOwner, 8);
     uint64_t mask = t->unk08;
     uint64_t count = t->unk00;
     if (5 * count <= 4 * mask + 4)
         return (void*)count;
-    return GHashSetBase_setRawCapacity_9eb10(table, a2, 2 * mask + 2);
+    return GHashSetBase_setRawCapacity_9eb10(table, heapOwner, 2 * mask + 2);
 }

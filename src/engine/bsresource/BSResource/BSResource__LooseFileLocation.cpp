@@ -37,11 +37,11 @@ extern "C" char vtbl_1417ff6e0[];
 extern "C" char vtbl_1417ff5b8[];
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void BSResource_TranslatedPath_TranslatePath(const char* path, char* out, const char** lastSep, const char** end);  // 140ed7070
-extern "C" long long BSResource_LooseFileLocation_CreateStreamFromNames(BSResource__LooseFileLocation* self, const char* dir, const char* file, long long a3, void* a4, unsigned char a5);  // 140ed42a0
+extern "C" long long BSResource_LooseFileLocation_CreateStreamFromNames(BSResource__LooseFileLocation* self, const char* dir, const char* file, long long out, void* outLoc, unsigned char noCheck);  // 140ed42a0
 extern "C" unsigned BSFixedString_length(void* str);  // 140eb1380
 extern "C" char BSResource_LooseFileLocation_DirectoryExists(char* path);  // 140edbbd0
 extern "C" void BSResource_TraversePath(char* buf, char* tail, char* end, void* sink, BSResource__LooseFileLocation* self);  // 140ed70f0
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetInfo(void* self, void* out);  // 140ec08f0
 namespace {

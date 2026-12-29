@@ -22,7 +22,7 @@ struct Struct_1404d35d0_unk08_el {
 };
 }
 extern "C" bool BSNavmeshInfo_GetNavMesh(char* self, char** out);  // 1411eaa10
-extern "C" unsigned BSScrapArray_PushBack(char* a1, char* a2);  // 1404d39d0
+extern "C" unsigned BSScrapArray_PushBack(char* scrapArray, char* record);  // 1404d39d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1431ecc58[];
 extern "C" char vtbl_1417e16e8[];

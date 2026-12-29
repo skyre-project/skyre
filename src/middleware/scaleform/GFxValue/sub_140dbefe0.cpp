@@ -8,15 +8,15 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a355b0[];
 extern "C" char* DAT_143275ae0;
 
-extern "C" GVClass_141a358b0* sub_140dbefe0(GVClass_141a358b0* a1, char a2) {
-    a1->unk70 = DAT_141a355b0;
-    GASFunctionObject_dtor((char*)a1);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
-            ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, a1);  // GMemoryHeap::Free (slot 0x60)
-            return a1;
+extern "C" GVClass_141a358b0* sub_140dbefe0(GVClass_141a358b0* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self->unk70 = DAT_141a355b0;
+    GASFunctionObject_dtor((char*)self);
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, self);  // GMemoryHeap::Free (slot 0x60)
+            return self;
         }
-        ((void (*)(char*, int))crt_global_delete)((char*)a1, 0x140);
+        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x140);
     }
-    return a1;
+    return self;
 }

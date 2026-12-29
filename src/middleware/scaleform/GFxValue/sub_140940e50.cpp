@@ -25,7 +25,7 @@ struct Struct_140940e50_a2 {
 static_assert(sizeof(Struct_140940e50_a2) == 0x18, "Struct_140940e50_a2 layout");
 }
 
-extern "C" unsigned int ItemChange_GetSoulLevel(Struct_140228b40* a1);
+extern "C" unsigned int ItemChange_GetSoulLevel(Struct_140228b40* self);
 extern "C" char* TESSoulGem_GetSoulLevelName(unsigned int id);  // 14028ef00
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350

@@ -121,21 +121,21 @@ static_assert(sizeof(Struct_140e29810_self) == 0x48, "Struct_140e29810_self layo
 }
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0: parse log
 extern "C" void GFxLogBase_LogParseShape(void*, const char*, ...);  // 140e291c0: shape-parse log
-extern "C" long long GFxLogBase_GFxStream_LogWarning(char* a1, long long a2, ...);  // 140d81700: error log
-extern "C" int GFxStream_ReadRect(char* a1, float* a2);  // 140d79150: read a RECT
+extern "C" long long GFxLogBase_GFxStream_LogWarning(char* self, long long format, ...);  // 140d81700: error log
+extern "C" int GFxStream_ReadRect(char* self, float* rect);  // 140d79150: read a RECT
 extern "C" bool GFxStream_PopulateBuffer1(char* s);  // 140d78530
-extern "C" int GFx_ReadFillStyles(char* a1, Struct_140e05a40* a2, int a3);  // 140e277e0: read fill styles
-extern "C" unsigned int GFx_ReadLineStyles(Struct_140e279d0* a1, Struct_140e05a40* a2, unsigned int a3);  // read line styles
-extern "C" unsigned __int64 GFxPathAllocator_AllocMemoryBlock(char* a1, unsigned int a2, unsigned int a3);  // 140e26770: alloc
-extern "C" char GFxPathAllocator_ReallocLastBlock(char* a1, long long a2, unsigned int a3, unsigned int a4);  // 140e2b240: shrink
-extern "C" unsigned int GFxStream_ReadToBuffer(char* a1, char* a2, unsigned int a3);  // 140d798a0: read bytes
+extern "C" int GFx_ReadFillStyles(char* styles, Struct_140e05a40* process, int tagType);  // 140e277e0: read fill styles
+extern "C" unsigned int GFx_ReadLineStyles(Struct_140e279d0* a1, Struct_140e05a40* a2, unsigned int tagType);  // read line styles
+extern "C" unsigned __int64 GFxPathAllocator_AllocMemoryBlock(char* self, unsigned int sizeForCurrentPage, unsigned int sizeInNewPage);  // 140e26770: alloc
+extern "C" char GFxPathAllocator_ReallocLastBlock(char* self, long long ptr, unsigned int oldSize, unsigned int newSize);  // 140e2b240: shrink
+extern "C" unsigned int GFxStream_ReadToBuffer(char* self, char* destination, unsigned int size);  // 140d798a0: read bytes
 extern "C" void* GFxStream_GetPLog(char* s);  // 140d78110
-extern "C" void* GFxStream_ctor_77e70(void* a1, void* a2, int a3, void* a4, void* a5, void* a6);  // 140d77e70: stream ctor
+extern "C" void* GFxStream_ctor_77e70(void* self, void* pbuffer, int bufSize, void* pheap, void* plog, void* pparseControl);  // 140d77e70: stream ctor
 extern "C" void GFxStream_dtor(void* self);  // 140d77f50: stream dtor
-extern "C" unsigned int GFxStream_ReadUInt(char* a1, int a2);  // 140d79a00: read unsigned bits
-extern "C" unsigned int ReadSBits(char* a1, int a2);  // 140d79400: read signed bits
+extern "C" unsigned int GFxStream_ReadUInt(char* self, int numBits);  // 140d79a00: read unsigned bits
+extern "C" unsigned int ReadSBits(char* a1, int bitCount);  // 140d79400: read signed bits
 extern "C" unsigned int GFxStream_ReadUInt1(char* self);  // 140d79970: read one bit
-extern "C" long long GFxStream_SetPosition(char* a1, int a2);  // 140d79cc0: seek
+extern "C" long long GFxStream_SetPosition(char* self, int position);  // 140d79cc0: seek
 extern "C" bool GFxStream_TestParseFlagsBit4(char* s);  // 140d782d0
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2: memmove thunk
 

@@ -11,12 +11,12 @@ struct Struct_140c78610_unk00_el {
     unsigned char _pad_C[0x4];          // 0C
 };
 }
-extern "C" void hkMapBase_unsigned_int64_int_resizeTable(Struct_140c78610* map, long long a2, unsigned int newcap);  // 140c78e10
+extern "C" void hkMapBase_unsigned_int64_int_resizeTable(Struct_140c78610* map, long long allocator, unsigned int newcap);  // 140c78e10
 
-extern "C" unsigned int sub_140c78610(Struct_140c78610* self, long long a2, unsigned long long key, int val) {
+extern "C" unsigned int sub_140c78610(Struct_140c78610* self, long long allocator /* src: GUESS (medium) */, unsigned long long key, int val) {
     unsigned int cap = self->unk0C;
     if ((int)((self->unk08 & 0x7fffffffu) * 2u) > (int)cap)
-        hkMapBase_unsigned_int64_int_resizeTable(self, a2, 2 * cap + 2);
+        hkMapBase_unsigned_int64_int_resizeTable(self, allocator, 2 * cap + 2);
     unsigned int mask = self->unk0C;
     char* data = (char*)self->unk00;
     unsigned int v10 = 1;

@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140af9290_item) == 0x6C, "Struct_140af9290_item layo
 struct Map;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* m, void* p2, int n);  // 140aa6d10
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* m, void* alloc, int n);  // 140aa6d10
 extern "C" void hkbStateMachine_setCurrentStateID(hkbStateMachine* self, unsigned int v);  // 140af94f0
 
 extern "C" unsigned int sub_140af9290(hkbStateMachine* a1) {

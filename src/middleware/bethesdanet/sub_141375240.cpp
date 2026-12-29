@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141375240_self) == 0x11F0, "Struct_141375240_self la
 }
 extern "C" long long bnet_WinHttp_OpenRequest(void* a, char* b, void* c, int d, void** e);  // 1413de1f0
 extern "C" long long bnet_ErrorFromLastWindowsError();  // 1413e2fc0
-extern "C" void WinHttpFileRequest_OnStatus(void* a1, char* a2, unsigned int a3, char* a4, unsigned int a5);  // 141375fc0
+extern "C" void WinHttpFileRequest_OnStatus(void* handle, char* self, unsigned int status, char* info, unsigned int infoLength);  // 141375fc0
 extern "C" __declspec(dllimport) int WinHttpSendRequest(void* hRequest, const wchar_t* hdrs, unsigned hdrLen, void* opt, unsigned optLen, unsigned total, void* ctx);
 
 // fwdwidth fix: retail forwards rdx untouched (no 32-bit op) into sub_1413de1f0 (mov r13,rdx; movzx eax,byte [rdx+0x10]), which uses it as a 64-bit pointer -- widened from int.

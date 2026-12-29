@@ -50,7 +50,7 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
-extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_insert(void* self, void* a2, unsigned long long* key, int val);  // 140c71320
+extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_insert(void* self, void* alloc, unsigned long long* key, int val);  // 140c71320
 
 extern "C" void* sub_140c70790(Struct_140c70790_self* a1, void* listener /* name src: FO4_PDB */) {
     Struct_140c70790_self* self = a1;

@@ -25,12 +25,12 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" bool sub_14010fe20(Struct_14010fe20_a1* array /* src: GUESS (medium) */, unsigned a2, unsigned a3) {
+extern "C" bool sub_14010fe20(Struct_14010fe20_a1* array /* src: GUESS (medium) */, unsigned a2, unsigned count /* src: GUESS (medium) */) {
   bool result;
-  if (a3) {
+  if (count) {
     try {
       Struct_14010fe20_v3* cursor = (Struct_14010fe20_v3*)(array->unk08 + ((unsigned long long)a2 << 4));
-      unsigned long long n = a3;
+      unsigned long long n = count;
       do {
         *(void**)cursor = 0;
         *(unsigned*)&cursor->unk08 = 0;

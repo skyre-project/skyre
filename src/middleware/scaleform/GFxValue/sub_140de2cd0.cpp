@@ -38,7 +38,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" char* GASFilterParams_Copy(char* a, char* b);  // 140dde680
 extern "C" char DAT_141a2d620[];
 

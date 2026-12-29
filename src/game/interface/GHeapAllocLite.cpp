@@ -32,7 +32,7 @@ struct Struct_1411b1550_addr {
 };
 static_assert(sizeof(Struct_1411b1550_addr) == 0x50, "Struct_1411b1550_addr layout");
 }
-extern "C" BSFreeBlockTreeNode* GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq(unsigned long long* a1, unsigned long long a2);  // 1411b0e20
+extern "C" BSFreeBlockTreeNode* GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_FindLeEq(unsigned long long* root, unsigned long long key);  // 1411b0e20
 namespace {
 // Struct_1411b1840_lookupResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b1840_lookupResult {
@@ -89,7 +89,7 @@ struct Struct_1411b0ed0_link {
 };
 static_assert(sizeof(Struct_1411b0ed0_link) == 0x38, "Struct_1411b0ed0_link layout");
 }
-extern "C" uint64_t FindBestFitFreeBlock(uint64_t* a1, uint64_t a2);  // 1411b0cb0
+extern "C" uint64_t FindBestFitFreeBlock(uint64_t* rootPtr, uint64_t key);  // 1411b0cb0
 extern "C" uint64_t* GHeapAllocLite_Free(Struct_1411b1190* block /* src: GUESS (low) */, uint64_t region /* src: GUESS (low) */, uint64_t* range /* src: GUESS (low) */, uint64_t size /* src: GUESS (low) */, uint64_t align /* src: GUESS (low) */);  // 1411b0ed0
 extern "C" void GHeapAllocLite_splitNode(void* self, Struct_1411b1340* first /* src: GUESS (low) */, char* last /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */);  // 1411b18a0
 // Opaque_1411b16a0_target: an object the code only passes on; src: SHAPE (class not known)

@@ -76,7 +76,7 @@ extern "C" void hkRigidMotionUtilApplyForcesAndBuildAccumulators(float* p, void*
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
 
 struct Opaque_14110aee0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_14110aee0(Struct_14110aee0_a1* a1, Opaque_14110aee0_a2* a2, Struct_1410db0c0* a3) {
+extern "C" long long sub_14110aee0(Struct_14110aee0_a1* a1, Opaque_14110aee0_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* a3) {
     Struct_14110aee0_v* v = (Struct_14110aee0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110aee0_cur* cur = (Struct_14110aee0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -99,5 +99,5 @@ extern "C" long long sub_14110aee0(Struct_14110aee0_a1* a1, Opaque_14110aee0_a2*
         cur2->unk08 = t2;
         v2->unk08 = (unsigned long long)&cur2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(a2, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
 }

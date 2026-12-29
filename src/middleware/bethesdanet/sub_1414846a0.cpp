@@ -132,7 +132,7 @@ static_assert(sizeof(Struct_1414846a0_span) == 0x10, "Struct_1414846a0_span layo
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Network_f8170(int level, const char* text, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(int level, const char* text, ...);  // 1412f81e0
 extern "C" long long bnet_ErrorFromSecurityStatus(long status);  // 1413e3000

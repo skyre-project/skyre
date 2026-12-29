@@ -18,14 +18,14 @@ extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1414824a0(Struct_1414824a0_self* self, char a2) {
+extern "C" void* sub_1414824a0(Struct_1414824a0_self* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->unk30);
     if (fn)
         fn(self->unk28);
     self->unk28 = nullptr;
     *(void**)self = bnet_Job_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x40);
     return self;
 }

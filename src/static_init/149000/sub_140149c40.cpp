@@ -9,12 +9,12 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...)
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 #include "form_factory_dtor.h"
 
-extern "C" void* sub_140149c40(ConcreteFormFactory* self, unsigned int a2) {
+extern "C" void* sub_140149c40(ConcreteFormFactory* self, unsigned int flags /* src: GUESS (medium) */) {
     Opaque_140149c40_v* v = (Opaque_140149c40_v*)((void*)self);
     *(void**)self = (void*)ConcreteFormFactory_EffectSetting_18_vftable;
     ConcreteFactoryUnregister<0x12>();
     *(void**)v = (Opaque_140149c40_v*)((void*)IFormFactory_vftable);
-    if (a2 & 1)
+    if (flags & 1)
         ConcreteFactoryFree(v);
     return v;
 }

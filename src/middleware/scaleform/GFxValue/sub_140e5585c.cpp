@@ -3,6 +3,6 @@
 
 extern "C" void* GASStyleSheetProto_delete(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140e55a90
 
-extern "C" void* sub_140e5585c(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASStyleSheetProto_delete(self - 0x88, a2);
+extern "C" void* sub_140e5585c(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASStyleSheetProto_delete(self - 0x88, flags);
 }

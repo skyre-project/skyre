@@ -80,53 +80,53 @@ extern "C" void FixedString_FixedString_Move_f99c0(char* dst, char* src);  // 14
 extern "C" void bnet_FixedVector_FixedVector_Move_fa000(char* dst, char* src);  // 1413fa000
 
 #define EHCALL(x) try { x; } catch (...) { throw; }
-#define Q(off) (*(unsigned long long*)(a1 + (off)) = *(unsigned long long*)(a2 + (off)))
-#define B(off) (*(unsigned char*)(a1 + (off)) = *(unsigned char*)(a2 + (off)))
+#define Q(off) (*(unsigned long long*)(dst /* src: GUESS (medium) */ + (off)) = *(unsigned long long*)(src /* src: GUESS (medium) */ + (off)))
+#define B(off) (*(unsigned char*)(dst /* src: GUESS (medium) */ + (off)) = *(unsigned char*)(src /* src: GUESS (medium) */ + (off)))
 
-extern "C" char* sub_1413fadc0(char* a1, char* a2) {
-    EHCALL(FixedString_FixedString_Move_0c6e0(a1, a2));
+extern "C" char* sub_1413fadc0(char* dst /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
+    EHCALL(FixedString_FixedString_Move_0c6e0(dst, src));
     Q(0x48);
     Q(0x50);
-    ((Struct_1413fadc0_a1*)a1)->unk58 = ((Struct_1413fadc0_a2*)a2)->unk58;
-    EHCALL(bnet_FixedVector_unsigned_int_FixedVector_Move(a1 + 0x60, a2 + 0x60));
-    char* c8 = a1 + 0xC8;
+    ((Struct_1413fadc0_a1*)dst)->unk58 = ((Struct_1413fadc0_a2*)src)->unk58;
+    EHCALL(bnet_FixedVector_unsigned_int_FixedVector_Move(dst + 0x60, src + 0x60));
+    char* c8 = dst + 0xC8;
     ((Struct_1413fadc0_c8*)c8)->unk08 = 0;
     ((Struct_1413fadc0_c8*)c8)->unk10 = 0;
-    EHCALL(FixedString_Append_59dd0(c8, a2 + 0xD8, ((Struct_1413fadc0_a2*)a2)->unkD0));
-    ((Struct_1413fadc0_a2*)a2)->unkD0 = 0;
-    ((Struct_1413fadc0_a2*)a2)->unkD8 = 0;
-    EHCALL(FixedString_FixedString_Move_f9910(a1 + 0x1D8, a2 + 0x1D8));
-    EHCALL(FixedString_FixedString_Move_f9700(a1 + 0x238, a2 + 0x238));
-    EHCALL(FixedString_FixedString_Move_f9700(a1 + 0x358, a2 + 0x358));
-    EHCALL(FixedString_FixedString_Move_f9910(a1 + 0x478, a2 + 0x478));
-    EHCALL(FixedString_FixedString_Move_f9700(a1 + 0x4D8, a2 + 0x4D8));
-    EHCALL(FixedString_FixedString_Move_7c470(a1 + 0x5F8, a2 + 0x5F8));
+    EHCALL(FixedString_Append_59dd0(c8, src + 0xD8, ((Struct_1413fadc0_a2*)src)->unkD0));
+    ((Struct_1413fadc0_a2*)src)->unkD0 = 0;
+    ((Struct_1413fadc0_a2*)src)->unkD8 = 0;
+    EHCALL(FixedString_FixedString_Move_f9910(dst + 0x1D8, src + 0x1D8));
+    EHCALL(FixedString_FixedString_Move_f9700(dst + 0x238, src + 0x238));
+    EHCALL(FixedString_FixedString_Move_f9700(dst + 0x358, src + 0x358));
+    EHCALL(FixedString_FixedString_Move_f9910(dst + 0x478, src + 0x478));
+    EHCALL(FixedString_FixedString_Move_f9700(dst + 0x4D8, src + 0x4D8));
+    EHCALL(FixedString_FixedString_Move_7c470(dst + 0x5F8, src + 0x5F8));
     Q(0x658);
-    EHCALL(FixedString_FixedString_Move_0c6e0(a1 + 0x660, a2 + 0x660));
-    EHCALL(FixedString_FixedString_Move_0c6e0(a1 + 0x6A8, a2 + 0x6A8));
-    Struct_1413fadc0_o1* o1 = (Struct_1413fadc0_o1*)(a1 + 0x6F0);
-    o1->unk48 = ((Struct_1413fadc0_a2*)a2)->unk738;
-    if (((Struct_1413fadc0_a2*)a2)->unk738) {
-        EHCALL(FixedString_FixedString_Move_0c6e0(a1 + 0x6F0, a2 + 0x6F0));
-        ((Struct_1413fadc0_a2*)a2)->unk738 = 0;
+    EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x660, src + 0x660));
+    EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x6A8, src + 0x6A8));
+    Struct_1413fadc0_o1* o1 = (Struct_1413fadc0_o1*)(dst + 0x6F0);
+    o1->unk48 = ((Struct_1413fadc0_a2*)src)->unk738;
+    if (((Struct_1413fadc0_a2*)src)->unk738) {
+        EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x6F0, src + 0x6F0));
+        ((Struct_1413fadc0_a2*)src)->unk738 = 0;
     }
-    Struct_1413fadc0_o2* o2 = (Struct_1413fadc0_o2*)(a1 + 0x740);
-    o2->unk48 = ((Struct_1413fadc0_a2*)a2)->unk788;
-    if (((Struct_1413fadc0_a2*)a2)->unk788) {
-        EHCALL(FixedString_FixedString_Move_0c6e0(a1 + 0x740, a2 + 0x740));
-        ((Struct_1413fadc0_a2*)a2)->unk788 = 0;
+    Struct_1413fadc0_o2* o2 = (Struct_1413fadc0_o2*)(dst + 0x740);
+    o2->unk48 = ((Struct_1413fadc0_a2*)src)->unk788;
+    if (((Struct_1413fadc0_a2*)src)->unk788) {
+        EHCALL(FixedString_FixedString_Move_0c6e0(dst + 0x740, src + 0x740));
+        ((Struct_1413fadc0_a2*)src)->unk788 = 0;
     }
     Q(0x790);
     Q(0x798);
     B(0x7A8);
-    if (((Struct_1413fadc0_a2*)a2)->unk7A8) {
+    if (((Struct_1413fadc0_a2*)src)->unk7A8) {
         Q(0x7A0);
-        ((Struct_1413fadc0_a2*)a2)->unk7A8 = 0;
+        ((Struct_1413fadc0_a2*)src)->unk7A8 = 0;
     }
     B(0x7B8);
-    if (((Struct_1413fadc0_a2*)a2)->unk7B8) {
+    if (((Struct_1413fadc0_a2*)src)->unk7B8) {
         Q(0x7B0);
-        ((Struct_1413fadc0_a2*)a2)->unk7B8 = 0;
+        ((Struct_1413fadc0_a2*)src)->unk7B8 = 0;
     }
 
     B(0x7C0);
@@ -146,17 +146,17 @@ extern "C" char* sub_1413fadc0(char* a1, char* a2) {
     B(0x7CE);
     B(0x7CF);
     B(0x7D0);
-    EHCALL(bnet_FixedVector_0x48_FixedVector_Move(a1 + 0x7D8, a2 + 0x7D8));
-    EHCALL(bnet_FixedVector_0xA0_FixedVector_Move(a1 + 0x918, a2 + 0x918));
-    EHCALL(bnet_FixedVector_FixedVector_Move_f9db0(a1 + 0xBB8, a2 + 0xBB8));
-    EHCALL(bnet_FixedVector_unsigned_int64_FixedVector_Move(a1 + 0xD58, a2 + 0xD58));
-    EHCALL(bnet_Mods_MediaInfo_MediaInfo_Move(a1 + 0xDC0, a2 + 0xDC0));
+    EHCALL(bnet_FixedVector_0x48_FixedVector_Move(dst + 0x7D8, src + 0x7D8));
+    EHCALL(bnet_FixedVector_0xA0_FixedVector_Move(dst + 0x918, src + 0x918));
+    EHCALL(bnet_FixedVector_FixedVector_Move_f9db0(dst + 0xBB8, src + 0xBB8));
+    EHCALL(bnet_FixedVector_unsigned_int64_FixedVector_Move(dst + 0xD58, src + 0xD58));
+    EHCALL(bnet_Mods_MediaInfo_MediaInfo_Move(dst + 0xDC0, src + 0xDC0));
     Q(0x1368);
     Q(0x1370);
-    EHCALL(FixedString_FixedString_Move_f99c0(a1 + 0x1378, a2 + 0x1378));
-    EHCALL(bnet_FixedVector_FixedVector_Move_fa000(a1 + 0x1418, a2 + 0x1418));
-    __m128i* cursor = (__m128i*)(a1 + 0x5438);
-    const __m128i* srcCursor = (const __m128i*)(a2 + 0x5438);
+    EHCALL(FixedString_FixedString_Move_f99c0(dst + 0x1378, src + 0x1378));
+    EHCALL(bnet_FixedVector_FixedVector_Move_fa000(dst + 0x1418, src + 0x1418));
+    __m128i* cursor = (__m128i*)(dst + 0x5438);
+    const __m128i* srcCursor = (const __m128i*)(src + 0x5438);
     long long remaining = 6;
     do {
         _mm_storeu_si128(cursor + 0, _mm_loadu_si128(srcCursor + 0));
@@ -173,5 +173,5 @@ extern "C" char* sub_1413fadc0(char* a1, char* a2) {
     } while (remaining);
     _mm_storeu_si128(cursor, _mm_loadu_si128(srcCursor));
     Q(0x5748);
-    return a1;
+    return dst;
 }

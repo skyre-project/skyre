@@ -110,18 +110,18 @@ static_assert(sizeof(Struct_141261810_f398) == 0x68, "Struct_141261810_f398 layo
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" __int64 std_vector_Emplace_reallocate_657a0(__int64* a1, __int64 a2, __int64 a3);  // 1412657a0
-extern "C" long long* bnet_FixedVector_assign_6f200(long long* a1, long long* a2);  // 14126f200
-extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* a2);  // 141270690
-extern "C" void FixedString_Assign_OrWarn_70950(long long a1, long long a2);  // 141270950
-extern "C" void FixedString_Append_71270(char* a1, const char* a2, unsigned long long a3);  // 141271270
-extern "C" void FixedString_Append_71ac0(char* a1, const char* a2);  // 141271ac0
-extern "C" char* std_vector_0x60_reserve_73970(long long* a1, long long a2);  // 141273970
+extern "C" __int64 std_vector_Emplace_reallocate_657a0(__int64* self, __int64 place, __int64 text);  // 1412657a0
+extern "C" long long* bnet_FixedVector_assign_6f200(long long* self, long long* other);  // 14126f200
+extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
+extern "C" void FixedString_Assign_OrWarn_70950(long long a1, long long str);  // 141270950
+extern "C" void FixedString_Append_71270(char* self, const char* text, unsigned long long length);  // 141271270
+extern "C" void FixedString_Append_71ac0(char* self, const char* a2);  // 141271ac0
+extern "C" char* std_vector_0x60_reserve_73970(long long* a1, long long capacity);  // 141273970
 extern "C" __declspec(noreturn) void std_vector_Xlen_74180();
-extern "C" long long bnet_FixedVector_push_back_74a60(long long* a1, long long* a2);  // 141274a60
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" long long bnet_FixedVector_push_back_74a60(long long* self, long long* item);  // 141274a60
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" unsigned long long sub_1412b4b20();
@@ -163,25 +163,26 @@ struct FixedVec4 {
 
 }  // namespace
 
-extern "C" long long sub_141261810(Struct_141261810_a1* a1, Struct_141261810_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low) */, Struct_141261810_a2* a2) {
     unsigned int idx2 = 0;
-    unsigned long long v5 = sub_1412b4b20();
+    unsigned long long text = sub_1412b4b20();
 
     char* f40 = (char*)&a2->unk40;
     bool z = a2->unk150 == 0;
     a2->unk48 = 0;
     a2->unk50 = 0;
     if (z) {
-        FixedString_Assign_OrWarn_70690(f40, (char*)v5);
+        FixedString_Assign_OrWarn_70690(f40, (char*)text);
         a2->unk150 = 1;
     } else {
-        FixedString_Assign_OrWarn_70690(f40, (char*)v5);
+        FixedString_Assign_OrWarn_70690(f40, (char*)text);
     }
 
     long long tmp = sub_1412e28b0();
     bnet_FixedVector_push_back_74a60((long long*)&a2->unk2B0, &tmp);
 
-    const char* s28 = a1->unk28;
+    const char* s28 = query->unk28;
     if (s28 && *s28) {
         Struct_141261810_f1c8* f1c8 = (Struct_141261810_f1c8*)&a2->unk1C8;
         bool z2 = f1c8->unkD8 == 0;
@@ -195,7 +196,7 @@ extern "C" long long sub_141261810(Struct_141261810_a1* a1, Struct_141261810_a2*
         }
     }
 
-    const char* s38 = a1->unk38;
+    const char* s38 = query->unk38;
     if (s38 && *s38) {
         Struct_141261810_f398* f398 = (Struct_141261810_f398*)&a2->unk398;
         if (f398->unk60) {
@@ -216,17 +217,17 @@ extern "C" long long sub_141261810(Struct_141261810_a1* a1, Struct_141261810_a2*
         }
     }
 
-    if (a1->unk58 > 0) {
+    if (query->unk58 > 0) {
         FixedVec4 vec;
         vec.begin = 0;
         vec.end = 0;
         vec.cap = 0;
         vec.size = 0;
 
-        const char** it = (const char**)a1->unk48;
+        const char** it = (const char**)query->unk48;
         while (true) {
-            unsigned int cnt = a1->unk58;
-            const char** end_it = cnt ? (const char**)((long long)a1->unk48 + ((unsigned long long)cnt << 4)) : nullptr;
+            unsigned int cnt = query->unk58;
+            const char** end_it = cnt ? (const char**)((long long)query->unk48 + ((unsigned long long)cnt << 4)) : nullptr;
             if (it == end_it)
                 break;
 
@@ -340,7 +341,7 @@ extern "C" long long sub_141261810(Struct_141261810_a1* a1, Struct_141261810_a2*
         bnet_FixedVector_assign_6f200((long long*)&a2->unk450, &vec.begin);
     }
 
-    unsigned int v10 = a1->unk10;
+    unsigned int v10 = query->unk10;
     unsigned int mapped10 = 1;
     unsigned int idx1 = 0;
     unsigned int* p1 = g_SearchSortToBNetSortMap;
@@ -357,7 +358,7 @@ after_loop1:
     if (z0)
         a2->unk04 = 1;
 
-    unsigned int v14 = a1->unk14;
+    unsigned int v14 = query->unk14;
     unsigned int mapped14 = (v14 == 1) ? 2 : 1;
     if (a2->unk0C) {
         a2->unk08 = mapped14;
@@ -366,7 +367,7 @@ after_loop1:
         a2->unk0C = 1;
     }
 
-    unsigned int v18 = a1->unk18;
+    unsigned int v18 = query->unk18;
     unsigned long long mapped18 = 1;
     unsigned long long* p2 = g_SearchKindToBNetKindMap;
     while (*(unsigned int*)p2 != v18) {
@@ -382,13 +383,13 @@ after_loop2:
     if (z18)
         a2->unk18 = 1;
 
-    long long v0 = a1->unk00;
+    long long v0 = query->unk00;
     bool z28 = a2->unk28 == 0;
     a2->unk20 = v0;
     if (z28)
         a2->unk28 = 1;
 
-    long long v8 = a1->unk08;
+    long long v8 = query->unk08;
     bool z38 = a2->unk38 == 0;
     a2->unk30 = v8;
     if (z38)

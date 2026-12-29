@@ -31,7 +31,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" bool InventoryChanges_RemoveReference(long long** self, TESObjectREFR* obj, long long arg3, char flag);  // 140230cc0
+extern "C" bool InventoryChanges_RemoveReference(long long** self, TESObjectREFR* obj, long long forceMode, char flag);  // 140230cc0
 struct GarbageCollector;
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60

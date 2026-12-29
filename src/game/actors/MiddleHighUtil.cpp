@@ -86,7 +86,7 @@ struct Struct_1407340e0_allocated {
 static_assert(sizeof(Struct_1407340e0_allocated) == 0x48, "Struct_1407340e0_allocated layout");
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void QueuedItem_LoadGame(void* node, BGSLoadGameBuffer* a3);  // 140734790
+extern "C" void QueuedItem_LoadGame(void* node, BGSLoadGameBuffer* loadBuffer);  // 140734790
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct Actor;
@@ -117,7 +117,7 @@ struct Struct_1407341d0_listHead {
 static_assert(sizeof(Struct_1407341d0_listHead) == 0x8, "Struct_1407341d0_listHead layout");
 }
 extern "C" Actor* BGSLoadFormData_GetActor(void* s);  // 140637520
-extern "C" char QueuedItem_QueueFiles(void* a1, Actor* a2);  // 140734400
+extern "C" char QueuedItem_QueueFiles(void* self, Actor* actor);  // 140734400
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 

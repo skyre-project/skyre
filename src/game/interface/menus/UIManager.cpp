@@ -17,7 +17,7 @@ extern "C" void BSTArrayHeapAllocator_ctor(long long);  // 140ce0cb0
 extern "C" void BSTArrayBase_ctor(long long);  // 140ce0970
 extern "C" void sub_140ce8350(unsigned long long*, int);
 extern "C" void ehvec_ctor(void*, unsigned long long, int, void*, void*);
-extern "C" void* sub_1401ae4e0(void* a1);
+extern "C" void* sub_1401ae4e0(void* dst);
 extern "C" void BSFixedString_Release();  // 140eb1100
 extern "C" long long DAT_14219e5c0;
 extern "C" char DAT_1420d2f64[];

@@ -3,8 +3,8 @@
 extern "C" char* hkCachedHashMap_findKey_bf190(char* a, char* b);  // 140abf190
 extern "C" char* sub_140abf740(char* a, char* b, char* c);
 
-extern "C" char* sub_140abf530(char* self, char* a2, char* a3) {
-    char* v5 = hkCachedHashMap_findKey_bf190(self, a3);
+extern "C" char* sub_140abf530(char* self, char* a2, char* key /* src: GUESS (medium) */) {
+    char* v5 = hkCachedHashMap_findKey_bf190(self, key);
     sub_140abf740(self, a2, v5);
     return a2;
 }

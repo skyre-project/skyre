@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" void* bnet_std_Functional_ctor_a95e0(void* out, void** pv, void* a3, unsigned long long a4);  // 1412a95e0
+extern "C" void* bnet_std_Functional_ctor_a95e0(void* out, void** pv, void* buffer, unsigned long long room);  // 1412a95e0
 
 namespace {
 struct Tmp {
@@ -19,10 +19,10 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_1412af140(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412af140(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
     void* savedOut = out;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a95e0(&t, &savedOut, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a95e0(&t, &savedOut, buffer, room);
     ((unsigned long long*)out)[0] = functional[0];
     ((unsigned long long*)out)[1] = functional[1];
     functional[0] = 0;

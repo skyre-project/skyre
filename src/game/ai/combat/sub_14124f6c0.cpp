@@ -20,7 +20,7 @@ struct Struct_14124f6c0_bounds {
 static_assert(sizeof(Struct_14124f6c0_bounds) == 0x98, "Struct_14124f6c0_bounds layout");
 }
 extern "C" bool BSNavmeshMath_IsPointInsideTriangle(void* a, void* b, void* c, void* p, void* outDz, float above, float below);  // 1411fa5f0
-extern "C" bool IsPointInBox(void* a1, void* a2, float a3, float a4);  // 1411f27c0
+extern "C" bool IsPointInBox(void* pos, void* xform, float a3, float a4);  // 1411f27c0
 extern "C" float DAT_1420d4d68;  // setting values (128.0 / -16.0)
 extern "C" float DAT_1420d4d80;
 

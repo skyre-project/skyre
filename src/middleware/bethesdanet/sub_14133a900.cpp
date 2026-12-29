@@ -8,12 +8,12 @@ struct Struct_14133a900_self {
 };
 static_assert(sizeof(Struct_14133a900_self) == 0x10, "Struct_14133a900_self layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* a2);  // 141281040
+extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* other);  // 141281040
 extern "C" void* BSPlatform_BSUserContent_ProcessResponseBatch(void* self, void* v);  // 14132fdb0
 
-// Forwards a2 through a 1112-byte scratch buffer into sub_14132fdb0 on this+8.
-extern "C" void* sub_14133a900(Struct_14133a900_self* self, void* a2) {
+// Forwards other through a 1112-byte scratch buffer into sub_14132fdb0 on this+8.
+extern "C" void* sub_14133a900(Struct_14133a900_self* self, void* other /* src: GUESS (medium) */) {
     char buf[1112];
-    void* v = bnet_CallbackParams_ctor_81040(buf, a2);
+    void* v = bnet_CallbackParams_ctor_81040(buf, other);
     return BSPlatform_BSUserContent_ProcessResponseBatch(&self->unk08, v);
 }

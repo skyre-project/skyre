@@ -70,12 +70,12 @@ struct Struct_141189430_a1 {
 static_assert(sizeof(Struct_141189430_a1) == 0x780, "Struct_141189430_a1 layout");
 }
 
-extern "C" void GRendererD3D1xImpl_QueueForRelease(char* a1, long long a2);  // 141187fa0
+extern "C" void GRendererD3D1xImpl_QueueForRelease(char* self, long long object);  // 141187fa0
 extern "C" void GRendererD3D1xImpl_ReleaseQueuedResources(char* a1);  // 14118eaf0
-extern "C" void GArrayData_GPtr_Resize_8f9e0(void* p, long long a2, unsigned long long a3);  // 14118f9e0
-extern "C" void GArrayDataBase_GPtr_GRenderTarget_Resize(void* a1, void* a2, unsigned long long a3);  // 14118faa0
-extern "C" __int64 GTexture_CallHandlers(char* a1, unsigned int a2);  // 1411a4490
-extern "C" long long GTexture_CallHandlers_a45a0(void* a1, unsigned int a2);  // 1411a45a0
+extern "C" void GArrayData_GPtr_Resize_8f9e0(void* p, long long heapOwner, unsigned long long size);  // 14118f9e0
+extern "C" void GArrayDataBase_GPtr_GRenderTarget_Resize(void* a1, void* a2, unsigned long long newCapacity);  // 14118faa0
+extern "C" __int64 GTexture_CallHandlers(char* self, unsigned int event);  // 1411a4490
+extern "C" long long GTexture_CallHandlers_a45a0(void* self, unsigned int event);  // 1411a45a0
 
 extern "C" void sub_141189430(Struct_141189430_a1* a1) {
     if (a1->unk490 != nullptr) {

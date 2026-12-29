@@ -87,7 +87,7 @@ extern "C" char DAT_141810b78[];
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void TESForm_dtor_e3350(TESForm* self);  // 1401e3350
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
@@ -793,7 +793,7 @@ unsigned int TESEffectShader::StartEffectShader(void* root /* src: GUESS (medium
 // sub_14026c830  name: TESEffectShader::AnimateEffectShader  // src: LE_MAP (?AnimateEffectShader@TESEffectShader@@QAEXPAVBSEffectShaderData@@MMM_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14026c830: interpolates color/alpha keyframes and updates sine-modulated effect parameters
-void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (medium) */, float timeStep /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
+void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (medium) */, float timeStep /* src: GUESS (low) */, float elapsed /* src: GUESS (low) */, float time /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(14026c830);
     if (!dst)
         return;
@@ -876,7 +876,7 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
         this,
         dst->unk50,
         timeStep,
-        arg4,
+        elapsed,
         flag,
         this->data.fillTextureEffectAlphaFadeInTime,
         this->data.fillTextureEffectAlphaFadeOutTime,
@@ -900,7 +900,7 @@ void TESEffectShader::AnimateEffectShader(Struct_14026c830* dst /* src: GUESS (m
         this,
         dst->unk54,
         timeStep,
-        arg4,
+        elapsed,
         flag,
         this->data.edgeEffectAlphaFadeInTime,
         this->data.edgeEffectAlphaFadeOutTime,

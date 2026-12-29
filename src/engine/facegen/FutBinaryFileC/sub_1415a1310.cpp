@@ -12,7 +12,7 @@ extern "C" void FutBinaryFileC_dtor(void* self);  // 140427820
 extern "C" FutBinaryFileC* FutBinaryFileC_ctor(FutBinaryFileC* self, void* src);  // 14159fbf0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" bool FutBinaryFileC_openForRead(FutBinaryFileC* self, const void* s);  // 14159ff60
-extern "C" bool readCoordData(FutBinaryFileC* self, void* a2, void* a3, void* p3, void* p4, void* a4, void* a5, void* a6, void* a7);  // 1415a42f0
+extern "C" bool readCoordData(FutBinaryFileC* self, void* headerInt0, void* headerInt1, void* headerInt2, void* headerInt3, void* floatBuf0, void* floatBuf1, void* floatBuf2, void* floatBuf3);  // 1415a42f0
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 namespace {

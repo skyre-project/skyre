@@ -41,21 +41,22 @@ static_assert(sizeof(Struct_140d31c00_a2) == 0xE8, "Struct_140d31c00_a2 layout")
 extern "C" void* GFxASCharacter_EventHandlerTable_Assign(void* dst, void* src);  // 140d30c00
 extern "C" void* GFxASCharacter_SetGeomData(void* self, void* p);  // 140d375c0
 
-extern "C" void* sub_140d31c00(Struct_140d31c00* a1, Struct_140d31c00_a2* a2) {
-    a1->unk24 = a2->unk24;
-    Struct_140d64fa0* vt = (Struct_140d64fa0*)a1->unk00;
-    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)a1)->unk38, _mm_loadu_si128((const __m128i*)&a2->unk38));
-    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)a1)->unk48, _mm_loadu_si128((const __m128i*)&a2->unk48));
-    (((void (*)(void*))vt->unk08))(a1);
-    a1->unk58 = a2->unk58;
-    a1->unk5C = a2->unk5C;
-    a1->unk60 = a2->unk60;
-    a1->unk64 = a2->unk64;
-    a1->unk68 = a2->unk68;
-    a1->unk6C = a2->unk6C;
-    void* result = GFxASCharacter_EventHandlerTable_Assign(((Struct_140d31c00_a1*)a1)->unkE0, &a2->unkE0);
-    void* v6 = a2->unkD8;
-    if (v6)
-        return GFxASCharacter_SetGeomData(a1, v6);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140d31c00(Struct_140d31c00* self /* src: GUESS (medium) */, Struct_140d31c00_a2* a2) {
+    self->unk24 = a2->unk24;
+    Struct_140d64fa0* vt = (Struct_140d64fa0*)self->unk00;
+    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)self)->unk38, _mm_loadu_si128((const __m128i*)&a2->unk38));
+    _mm_storeu_si128((__m128i*)((Struct_140d31c00_a1*)self)->unk48, _mm_loadu_si128((const __m128i*)&a2->unk48));
+    (((void (*)(void*))vt->unk08))(self);
+    self->unk58 = a2->unk58;
+    self->unk5C = a2->unk5C;
+    self->unk60 = a2->unk60;
+    self->unk64 = a2->unk64;
+    self->unk68 = a2->unk68;
+    self->unk6C = a2->unk6C;
+    void* result = GFxASCharacter_EventHandlerTable_Assign(((Struct_140d31c00_a1*)self)->unkE0, &a2->unkE0);
+    void* geomDataType = a2->unkD8;
+    if (geomDataType)
+        return GFxASCharacter_SetGeomData(self, geomDataType);
     return result;
 }

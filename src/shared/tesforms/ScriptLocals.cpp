@@ -192,7 +192,7 @@ static_assert(sizeof(Struct_1403426b0_tlsEntry) == 0x630, "Struct_1403426b0_tlsE
 }
 extern "C" unsigned int _tls_index;
 extern "C" long long* ScriptRunManager_Instance();
-extern "C" char ScriptRunManager_InitActionList(__int64* a1, Script* a2, __int64 a3, __int64 a4);
+extern "C" char ScriptRunManager_InitActionList(__int64* self, Script* script, __int64 reference, __int64 scriptLocals);
 extern "C" TESObjectREFR* BGSLoadFormData_GetReference(char* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned count);
 // 140cde250

@@ -221,7 +221,7 @@ extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
-extern "C" void TESDescription_LoadDescriptionData(char* a1, TESFile* a2);  // 1401e12f0
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* other);  // 1401e12f0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
@@ -229,7 +229,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" unsigned long long* BSFixedString_write(unsigned long long* self, const char* str);  // 140eb1120
-extern "C" void BGSSkillPerkTreeNode_LinkChildren(char* a1, char* a2);  // 140645710
+extern "C" void BGSSkillPerkTreeNode_LinkChildren(char* self, char* a2);  // 140645710
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 namespace {
 struct ScrapFunctor {

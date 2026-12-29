@@ -25,7 +25,7 @@ struct IAllocatorFunctor;
 }
 
 extern "C" void ExtraDataList_LoadGame(void* list, BGSLoadGameBuffer* buf);  // 140175910
-extern "C" void* ClearLinkedNodeList(void* a1);  // 1401c6330
+extern "C" void* ClearLinkedNodeList(void* head);  // 1401c6330
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20

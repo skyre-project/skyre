@@ -34,7 +34,7 @@ struct hkIstream : public hkReferencedObject {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* ctor(char* a2);           // sub_140c59d20
-    SKD_METHOD void* ctor_59da0(void* a2, unsigned int a3); // sub_140c59da0
+    SKD_METHOD void* ctor_59da0(void* a2, unsigned int memSize /* src: GUESS (medium) */); // sub_140c59da0
     SKD_METHOD char* ctor_59e30(char* a2);           // sub_140c59e30
     SKD_METHOD void* dtor();                   // sub_140c59eb0
 };

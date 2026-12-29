@@ -13,12 +13,12 @@ static_assert(sizeof(Struct_14010f950_v) == 0x10, "Struct_14010f950_v layout");
 struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
-extern "C" bool sub_14010f950(unsigned long long* a1, unsigned index /* src: GUESS (low) */, long long unusedArg /* src: GUESS (low) */, const char* a4) {
+extern "C" bool sub_14010f950(unsigned long long* a1, unsigned index /* src: GUESS (low) */, long long unusedArg /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
   try {
     Struct_14010f950_v* v = (Struct_14010f950_v*)((char*)(*a1) + ((unsigned long long)index << 4));
     v->unk00 = 0;
     v->unk08 = 0;
-    return BSString_Set_0d710((BSStr*)v, a4, 0);
+    return BSString_Set_0d710((BSStr*)v, src, 0);
   } catch (...) {
     throw;
   }

@@ -9,7 +9,7 @@ struct UIBlurManager;
 extern "C" void* DefaultObjectsReadyEvent_RegisterSink(UIBlurManager* self);  // 14031b7d0
 extern "C" char DAT_1419844a0[];
 extern "C" void* DAT_143230018;
-extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger_a3940(void* param_1, float param_2, NiAVObject* param_3);  // 1402a3940
+extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger_a3940(void* self, float param_2, NiAVObject* param_3);  // 1402a3940
 extern "C" float DAT_141b5be28;
 
 // sub_14098c910  name: UIBlurManager::UIBlurManager  // src: LE_MAP (matched by hand, confidence: medium: body, callers; UIBlurManager::UIBlurManager: stores itself as the singleton, 8 bytes before its event sink part, and registers for events; Main::Init makes it once)

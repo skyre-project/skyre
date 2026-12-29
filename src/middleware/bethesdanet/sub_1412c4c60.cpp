@@ -26,7 +26,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" const char* sub_1412b43b0(int a);
 extern "C" long long* sub_1412b71c0();
 extern "C" void DestroyObject_cbb30(void*** a);  // 1412cbb30
-extern "C" char* bnet_StartRequest_0x23040_e5210(char* a1, unsigned long long a2, const char** a3, void* a4);  // 1412e5210
+extern "C" char* bnet_StartRequest_0x23040_e5210(char* a1, unsigned long long key, const char** reportInfo, void* a4);  // 1412e5210
 
 extern "C" void* vtbl_141ad4928[];
 extern "C" void* vtbl_141ae01b0[];
@@ -104,9 +104,9 @@ struct HeapNode {
 };
 }  // namespace
 
-extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* a1, char* a2, int a3, const char* a4, char* a5) {
-    FuncArgGuard g5{a5};
-    StrArgGuard g2{a2};
+extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* a1, char* rec /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, const char* a4, char* src /* src: GUESS (medium) */) {
+    FuncArgGuard g5{src};
+    StrArgGuard g2{rec};
     long long res = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
         const char* params[5];
@@ -115,8 +115,8 @@ extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* a1, char* a2, int a3, co
         params[2] = nullptr;
         params[3] = nullptr;
         params[4] = nullptr;
-        params[0] = BSPlatform_ContentId_GetText(a2);
-        params[2] = sub_1412b43b0(a3);
+        params[0] = BSPlatform_ContentId_GetText(rec);
+        params[2] = sub_1412b43b0(kind);
         params[3] = a4;
 
         ReqResult req;
@@ -131,7 +131,7 @@ extern "C" long long sub_1412c4c60(Struct_1412c4c60_a1* a1, char* a2, int a3, co
             void** node = nullptr;
             void* mem = HeapNode::operator new(0x88);
             if (mem)
-                node = BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &req, (void**)a5);
+                node = BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &req, (void**)src);
             BSPlatform_BSAsyncRequestMap_Add(res, (unsigned long long)node);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)res, "bnet::Mods::ReportContent", 0, 0);
         }

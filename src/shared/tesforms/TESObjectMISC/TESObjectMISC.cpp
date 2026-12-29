@@ -67,14 +67,14 @@ extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(void* reg, unsigned* blob, unsigned size, unsigned version);  // 1401ecdc0
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" void TESTexture_LoadTextureChunk(char* self, TESFile* rec);  // 1401f3100
 extern "C" void BGSKeywordForm_Load(char* self, TESFile* rec);  // 1401d87b0
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
 extern "C" void BGSKeywordForm_InitComponent();  // 1401d89d0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
-extern "C" void BGSPickupPutdownSounds_InitComponent(char* p1, char* p2);  // 1401db770
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
+extern "C" void BGSPickupPutdownSounds_InitComponent(char* self, char* form);  // 1401db770
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219de02;
@@ -85,7 +85,7 @@ extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" long long TESValueForm_SaveGame(void* a1, long long a2);  // 1401f3660
+extern "C" long long TESValueForm_SaveGame(void* self, long long a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void operator_delete_sized(void** self, unsigned int flags);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da

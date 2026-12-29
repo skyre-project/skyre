@@ -159,7 +159,7 @@ struct Fn {
     void* arr;
 };
 extern "C" volatile long DAT_143273afc;
-extern "C" unsigned BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(unsigned* a1, void* a2);  // 140cd8620
+extern "C" unsigned BSTArray_XAudio2Monitor_BSTSmallArrayHeapAllocator_128_Add(unsigned* a1, void* value);  // 140cd8620
 namespace {
 struct SpinLock_140cd8050 {
     volatile long tid;

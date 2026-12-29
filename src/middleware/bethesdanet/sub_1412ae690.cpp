@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1412ae690_rdi) == 0x1E20, "Struct_1412ae690_rdi layo
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad8218[];
 extern "C" char vtbl_141ad8238[];
-extern "C" void* bnet_CallbackParams_ctor(void* a1, void* a2, void* a3, void* a4);  // 1412ab870
+extern "C" void* bnet_CallbackParams_ctor(void* self, void* documentId, void* versionText, void* languageText);  // 1412ab870
 extern "C" void* bnet_DeleteObject_a8ee0(void* a1);  // 1412a8ee0
 
 namespace {

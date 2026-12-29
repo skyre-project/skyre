@@ -27,7 +27,7 @@ struct Struct_GFxEditTextCharacter_unkD8 {
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" __int64 sub_140d375c0(GFxEditTextCharacter* a1, GFxASCharacter__GeomDataType* a2);
+extern "C" __int64 sub_140d375c0(GFxEditTextCharacter* self, GFxASCharacter__GeomDataType* geomDataType);
 
 namespace {
 __forceinline void copy_rec58(char* d, const char* s) {

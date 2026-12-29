@@ -7,7 +7,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b04770[];
 
-extern "C" void* sub_1413b28c0(Struct_141328320* self, char a2) {
+extern "C" void* sub_1413b28c0(Struct_141328320* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
     void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
     if (f)
@@ -15,7 +15,7 @@ extern "C" void* sub_1413b28c0(Struct_141328320* self, char a2) {
     self->unk23028 = 0;
     bnet_TextBuffers_Clear((void**)&self->unk21FB8);
     bnet_Request_dtor_283c0((char*)self);
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x23048u);
     return self;
 }

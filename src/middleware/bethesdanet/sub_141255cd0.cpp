@@ -29,7 +29,7 @@ struct Guard {
 
 extern "C" long long BSPlatform_BNet_UserContentManager_StartSearch_ForId(void* a, long long b, void* c);  // 1412bec50
 
-extern "C" long long sub_141255cd0(Struct_141255cd0_a1* self /* src: GUESS (medium) */, long long a2, Struct_141255cd0_a3* object /* src: GUESS (low) */) {
+extern "C" long long sub_141255cd0(Struct_141255cd0_a1* self /* src: GUESS (medium) */, long long query /* src: GUESS (medium) */, Struct_141255cd0_a3* object /* src: GUESS (low) */) {
     Guard g;
     long long startSearchForId = -1;
     if (((char*)self)[9]) {
@@ -40,7 +40,7 @@ extern "C" long long sub_141255cd0(Struct_141255cd0_a1* self /* src: GUESS (medi
             if (unk38) {
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, &g);
             }
-            startSearchForId = BSPlatform_BNet_UserContentManager_StartSearch_ForId(self->unkC8, a2, &g);
+            startSearchForId = BSPlatform_BNet_UserContentManager_StartSearch_ForId(self->unkC8, query, &g);
         }
     }
     char* function = object->unk38;

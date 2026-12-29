@@ -146,9 +146,9 @@ struct Struct_140f5c410_slot {
 };
 static_assert(sizeof(Struct_140f5c410_slot) == 0x20, "Struct_140f5c410_slot layout");
 }
-extern "C" void** NiBlendInterpolator_InterpArrayItem_ctor(void** a1);  // 140f5d440
-extern "C" __int64 NiPointer_DecRefAndRelease(volatile long** a1);  // 140f5d460
-extern "C" void NiInterpolator_CopyMembers(void* a1, void* a2, void* a3);  // 140f6cba0
+extern "C" void** NiBlendInterpolator_InterpArrayItem_ctor(void** self);  // 140f5d440
+extern "C" __int64 NiPointer_DecRefAndRelease(volatile long** refPtr);  // 140f5d460
+extern "C" void NiInterpolator_CopyMembers(void* self, void* a2, void* a3);  // 140f6cba0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
 struct AllocGuard {

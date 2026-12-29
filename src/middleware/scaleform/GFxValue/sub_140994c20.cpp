@@ -87,28 +87,28 @@ typedef uint64_t u64;
 struct VObj;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" float TESObjectCELL_GetNorthRotation(void* a1);  // 1402c85c0
-extern "C" void** BSScrapMap_unsigned_int_unsigned_int_dtor(char* a1);  // 140995a50
+extern "C" float TESObjectCELL_GetNorthRotation(void* self);  // 1402c85c0
+extern "C" void** BSScrapMap_unsigned_int_unsigned_int_dtor(char* self);  // 140995a50
 extern "C" void BSMapBase_unsigned_int_unsigned_int_ClearValue();  // 140995ff0
 extern "C" bool BSMapBase_unsigned_int_unsigned_int_IsKeysEqual(char* a, char* b, char* c);  // 140996020
 extern "C" unsigned int BSMapBase_unsigned_int_unsigned_int_KeyToHashIndex(char* a, char* b);  // 140996030
 extern "C" void BSScrapMap_unsigned_int_unsigned_int_NewItem(char* a);  // 140996040
 extern "C" void BSMapBase_unsigned_int_unsigned_int_SetValue(char* a, char* b, char* c, char* d);  // 140996110
-extern "C" void MapMarker_SetMarkerDescription(void* a1, char* a2, unsigned int a3, void* a4);  // 140999d20
-extern "C" unsigned MapMenuMarker_GetFrame(char* a1);  // 14099a3b0
-extern "C" char IsMarkerOfActiveQuest(char* a1, char* a2);  // 14099a4f0
+extern "C" void MapMarker_SetMarkerDescription(void* a1, char* a2, unsigned int a3, void* movieView);  // 140999d20
+extern "C" unsigned MapMenuMarker_GetFrame(char* self);  // 14099a3b0
+extern "C" char IsMarkerOfActiveQuest(char* marker, char* markers);  // 14099a4f0
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 a2, unsigned int a3);  // 140cf72b0
-extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf7330
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long param_1, float* param_2, float* param_3, float* param_4, float* param_5, float param_6);  // 140ef0fb0
+extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 pdata, unsigned int size);  // 140cf72b0
+extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, char* info);  // 140cf7330
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long self, float* worldPoint, float* screenX, float* screenY, float* depth, float minAbsW);  // 140ef0fb0
 extern "C" float GetAspectRatioAdjustedValue_703b0(void* a1);  // 1411703b0
 extern "C" float GetAspectRatioAdjustedValue_70400(void* a1);  // 141170400
 
@@ -217,18 +217,18 @@ struct DisplayInfo {
 
 }  // namespace
 
-extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
-    if ((u64)a1->unk303E8 == 0) {
+extern "C" void sub_140994c20(Struct_140994c20_a1* markers /* src: GUESS (medium) */) {
+    if ((u64)markers->unk303E8 == 0) {
         return;
     }
 
-    long long cam = a1->unk302F8;
+    long long cam = markers->unk302F8;
     Struct_140994c20* cursor = (Struct_140994c20*)g_UIManager_ctor_pMenuCursorState;
     float curY = cursor->unk08;
     float curX = cursor->unk04;
 
-    float normY = (curY - a1->unk34) / (a1->unk3C - a1->unk34);
-    float normX = (curX - a1->unk30) / (a1->unk38 - a1->unk30);
+    float normY = (curY - markers->unk34) / (markers->unk3C - markers->unk34);
+    float normX = (curX - markers->unk30) / (markers->unk38 - markers->unk30);
 
     bool cursorInBounds;
     if (normX < 0.0f || normX > kFloat_1_copy10 || normY < 0.0f || (cursorInBounds = true, normY > kFloat_1_copy10)) {
@@ -238,15 +238,15 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
     int selectedIdx = -1;
     float bestDistSq = kFloat_Max;
 
-    if ((a1->markerDataType & 0x8F) == 7) {
+    if ((markers->markerDataType & 0x8F) == 7) {
         {
             ScrapMap map;
             unsigned int i = 0;
-            unsigned int count = a1->markerCount;
+            unsigned int count = markers->markerCount;
             if (count != 0) {
                 do {
-                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)i];
-                    if (elem->type == 1 && IsMarkerOfActiveQuest((char*)elem, (char*)a1)) {
+                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)markers))[(u64)i];
+                    if (elem->type == 1 && IsMarkerOfActiveQuest((char*)elem, (char*)markers)) {
                         unsigned int key = elem->ref;
                         unsigned int bucket = (*(unsigned int(__fastcall**)(ScrapMap*, unsigned int))((Struct_140994c20_vftable*)map.vftable)->unk08)(&map, key);
                         ScrapMapNode* node = map.buckets[bucket];
@@ -267,14 +267,14 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                         }
                     }
                     ++i;
-                    count = a1->markerCount;
+                    count = markers->markerCount;
                 } while (i < count);
             }
 
             unsigned int j = 0;
             if (count != 0) {
                 do {
-                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)j];
+                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)markers))[(u64)j];
                     if (MapMenuMarker_GetFrame((char*)elem) == 0x3D) {
                         unsigned int key = elem->ref;
                         unsigned int bucket = (*(unsigned int(__fastcall**)(ScrapMap*, unsigned int))((Struct_140994c20_vftable*)map.vftable)->unk08)(&map, key);
@@ -296,13 +296,13 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                         elem->unk30 = flag;
                     }
                     ++j;
-                } while (j < a1->markerCount);
+                } while (j < markers->markerCount);
             }
         }
 
-        GFxValue_ObjectInterface_SetArraySize((long long)a1->markerDataInterface, a1->unk28, a1->markerCount * 4);
+        GFxValue_ObjectInterface_SetArraySize((long long)markers->markerDataInterface, markers->unk28, markers->markerCount * 4);
 
-        if (a1->unk303FE != 0) {
+        if (markers->unk303FE != 0) {
             float safeX = GetAspectRatioAdjustedValue_703b0(BSScaleformManager_pInstance);
             float safeY = GetAspectRatioAdjustedValue_70400(BSScaleformManager_pInstance);
             float screenW = (float)(unsigned int)g_BSGraphics_Renderer_Init_07b70_int_33;
@@ -330,11 +330,11 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
             float worldMinY = boundsSrc[0x22];
 
             unsigned int idx = 0;
-            if (a1->markerCount > 0) {
+            if (markers->markerCount > 0) {
                 unsigned int arrIdx = 2;
                 float negOne = kFloat_Neg1;
                 do {
-                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)a1))[(u64)idx];
+                    clib::MapMenuMarker* elem = (clib::MapMenuMarker*)&((Struct_140994c20_a1_el*)(*(char**)markers))[(u64)idx];
                     unsigned int handle = elem->ref;
                     RefPtr ref;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.ptr);
@@ -359,7 +359,7 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
                         if (px >= worldMinX && px <= worldMaxX && py >= worldMinY && py <= worldMaxY) {
                             NiCamera_WorldPtToScreenPtNoClip(cam, pos, &outX, &outY, &outZ, kFloat_1em5);
                             outY = kFloat_1_copy10 - outY;
-                            visible = IsMarkerOfActiveQuest((char*)elem, (char*)a1) != 0;
+                            visible = IsMarkerOfActiveQuest((char*)elem, (char*)markers) != 0;
                             sy = outY;
                             sx = outX;
 
@@ -416,62 +416,62 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
 
                     {
                         GFxVal v0(visible);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx - 2, (__int64)&v0);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 2, (__int64)&v0);
                     }
                     {
                         GFxVal v1((double)outX);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx - 1, (__int64)&v1);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx - 1, (__int64)&v1);
                     }
                     {
                         GFxVal v2((double)outY);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx, (__int64)&v2);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx, (__int64)&v2);
                     }
                     {
                         GFxVal v3((double)angle);
-                        GFxValue_ObjectInterface_SetElement((long long*)a1->markerDataInterface, a1->unk28, arrIdx + 1, (__int64)&v3);
+                        GFxValue_ObjectInterface_SetElement((long long*)markers->markerDataInterface, markers->unk28, arrIdx + 1, (__int64)&v3);
                     }
 
                     ++idx;
                     arrIdx += 4;
-                } while (idx < a1->markerCount);
+                } while (idx < markers->markerCount);
             }
         }
 
-        if (GFxValue_ObjectInterface_GetArraySize((char*)a1->markerDataInterface, (char*)a1->unk28)) {
+        if (GFxValue_ObjectInterface_GetArraySize((char*)markers->markerDataInterface, (char*)markers->unk28)) {
             GFxValue_ObjectInterface_Invoke(
-                (void**)a1->unk303D0,
-                a1->unk303E0,
+                (void**)markers->unk303D0,
+                markers->unk303E0,
                 0,
                 "RefreshMarkers",
                 0,
                 0,
-                (a1->unk303D8 & 0x8F) == 8);
+                (markers->unk303D8 & 0x8F) == 8);
 
             GFxVal selVal((double)(float)selectedIdx);
             GFxValue_ObjectInterface_Invoke(
-                (void**)a1->unk303D0,
-                a1->unk303E0,
+                (void**)markers->unk303D0,
+                markers->unk303E0,
                 0,
                 "SetSelectedMarker",
                 (char*)&selVal,
                 1,
-                (a1->unk303D8 & 0x8F) == 8);
+                (markers->unk303D8 & 0x8F) == 8);
         }
     }
 
-    if (selectedIdx != a1->unk303F8) {
-        a1->unk303F8 = selectedIdx;
+    if (selectedIdx != markers->unk303F8) {
+        markers->unk303F8 = selectedIdx;
         GFxVal descObj;
         if (selectedIdx >= 0) {
-            unsigned int t = *(unsigned int*)&a1->unk303D8 & 0x8F;
+            unsigned int t = *(unsigned int*)&markers->unk303D8 & 0x8F;
             if (t - 6 <= 2) {
                 if (GFxValue_ObjectInterface_GetMember(
-                        (void**)a1->unk303D0,
-                        (VObj*)a1->unk303E0,
+                        (void**)markers->unk303D0,
+                        (VObj*)markers->unk303E0,
                         "MarkerDescriptionObj",
                         (char*)&descObj,
                         t == 8)) {
-                    MapMarker_SetMarkerDescription(&descObj, (char*)a1, a1->unk303F8, (void*)a1->unk303E8);
+                    MapMarker_SetMarkerDescription(&descObj, (char*)markers, markers->unk303F8, (void*)markers->unk303E8);
                 }
             }
         }
@@ -479,11 +479,11 @@ extern "C" void sub_140994c20(Struct_140994c20_a1* a1) {
 
     GFxVal youAreHere;
     DisplayInfo dinfo;
-    unsigned int t = *(unsigned int*)&a1->unk303D8 & 0x8F;
+    unsigned int t = *(unsigned int*)&markers->unk303D8 & 0x8F;
     if (t - 6 <= 2 &&
         GFxValue_ObjectInterface_GetMember(
-            (void**)a1->unk303D0,
-            (VObj*)a1->unk303E0,
+            (void**)markers->unk303D0,
+            (VObj*)markers->unk303E0,
             "YouAreHereMarker",
             (char*)&youAreHere,
             t == 8) &&

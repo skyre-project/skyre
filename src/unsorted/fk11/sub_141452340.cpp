@@ -27,7 +27,7 @@ struct Struct_141452340_v1 {
 static_assert(sizeof(Struct_141452340_v1) == 0x28, "Struct_141452340_v1 layout");
 }
 
-extern "C" __int64 std_vector_Emplace_reallocate_50700(unsigned long long* a1, __int64 a2);  // 141450700
+extern "C" __int64 std_vector_Emplace_reallocate_50700(unsigned long long* self, __int64 place);  // 141450700
 
 extern "C" __int64 sub_141452340(Struct_141452340_a1* object /* src: GUESS (low) */) {
     Struct_141452340_v1* unk08 = (Struct_141452340_v1*)object->unk08;

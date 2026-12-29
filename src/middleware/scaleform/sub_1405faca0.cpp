@@ -17,7 +17,7 @@ extern "C" unsigned char BNETRequestList_Take(void* p, void* a, void* out);  // 
 extern "C" void sub_1405f9d00(void* obj, int a, void* out, void* a3);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1405faca0(int a1, void* a2, void* a3) {
+extern "C" void sub_1405faca0(int a1, void* key /* src: GUESS (medium) */, void* a3) {
     // splitlocal_fix: retail stack record rsp+0x28..0x68 {v7 +0x0, v8 +0x8, v9 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v7[0x8 + 0x40];
     using slf_v7_t0 = int;
@@ -31,7 +31,7 @@ extern "C" void sub_1405faca0(int a1, void* a2, void* a3) {
     static_assert(sizeof(slf_v7_t2) <= 0x20, "splitlocal_fix: v9 overruns its retail slot");
     try {
         BSStringRecord_InitEmpty(&v7);
-        if (BNETRequestList_Take(((Struct_1405faca0_DAT_1432049c0*)g_pRequester)->unk08, a2, &v7))
+        if (BNETRequestList_Take(((Struct_1405faca0_DAT_1432049c0*)g_pRequester)->unk08, key, &v7))
             sub_1405f9d00(g_pRequester, a1, &v7, a3);
         FreeBlockAndNull(secondBlock);
         FreeBlockAndNull(firstBlock);

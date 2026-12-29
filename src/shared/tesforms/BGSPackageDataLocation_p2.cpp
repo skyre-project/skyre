@@ -68,7 +68,7 @@ extern "C" bool TESFile_NextChunk(TESFile* self);  // 1401cdc60
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
 struct BGSPackageDataLocation;
-extern "C" BGSPackageDataLocation* BGSPackageDataLocation_dtor(void* a1, char a2);
+extern "C" BGSPackageDataLocation* BGSPackageDataLocation_dtor(void* self, char deleteFlags);
 
 // sub_14044f310  name: BGSPackageDataLocation::Assign  // src: COMMONLIB (vtable slot 0x3: virtual void Assign(IPackageData* a_other) = 0)
 // sub_14044f310: dynamic-cast other to the package-data template; release old object at self+0x10, allocate/init new one, store it.

@@ -22,7 +22,7 @@ struct IAllocatorFunctor {
     void* allocator;
 };
 
-extern "C" void* GetActiveTintingTextureArray(void* a1);  // 14073f650
+extern "C" void* GetActiveTintingTextureArray(void* self);  // 14073f650
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);  // 140fd3840
 

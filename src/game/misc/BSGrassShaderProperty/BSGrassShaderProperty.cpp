@@ -30,8 +30,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" unsigned int BSLightingShaderProperty_CopyMembers(BSLightingShaderProperty* a1, BSLightingShaderProperty* a2, NiCloningProcess* a3);  // 141518700
-extern "C" BSGrassShaderProperty* BSGrassShaderProperty_ctor(char* a1);  // 14151d790
+extern "C" unsigned int BSLightingShaderProperty_CopyMembers(BSLightingShaderProperty* self, BSLightingShaderProperty* dst, NiCloningProcess* cloningProcess);  // 141518700
+extern "C" BSGrassShaderProperty* BSGrassShaderProperty_ctor(char* self);  // 14151d790
 namespace {
 struct TagScope {
     unsigned old;
@@ -78,7 +78,7 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BSLightingShaderProperty_dtor_18fc0(BSLightingShaderProperty* p);  // 141518fc0
 extern "C" unsigned char DAT_1420d6812;
 extern "C" long long DAT_1433d4c30;
-extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* a1, long long a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long a7, long long a8, long long a9, long long a10);  // 1414e78e0
+extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* self, long long a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long extraArg0, long long extraArg1, long long extraArg2, long long extraArg3);  // 1414e78e0
 // BSShaderProperty::AppendRenderPass
 namespace {
 struct TagScope_14151d9b0 {

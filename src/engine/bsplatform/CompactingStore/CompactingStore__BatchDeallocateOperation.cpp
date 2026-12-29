@@ -36,7 +36,7 @@ struct Struct_140ce7470_chunk {
 static_assert(sizeof(Struct_140ce7470_chunk) == 0x108, "Struct_140ce7470_chunk layout");
 }
 extern "C" void DeallocateFromScrapHeap(char* pool, unsigned long long chunk);
-extern "C" void sub_140ce7590(void* pool, char a2);
+extern "C" void sub_140ce7590(void* pool, char selectPath);
 
 // sub_140ce7260  name: CompactingStore::BatchDeallocateOperation::BatchDeallocateOperation  // src: FO4_PDB (CompactingStore::BatchDeallocateOperation::BatchDeallocateOperation, Diaphora partial match (Local affinity, ratio 0.902), agrees with candidate rank 1)
 void* CompactingStore__BatchDeallocateOperation::BatchDeallocateOperation() {

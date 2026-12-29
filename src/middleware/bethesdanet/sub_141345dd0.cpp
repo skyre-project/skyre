@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_141345dd0_a3) == 0x55D0, "Struct_141345dd0_a3 layout
 
 extern "C" void bnet_JobLists_JobLists_Copy(void* dst, void* src);  // 141345ec0
 extern "C" void bnet_Buffer_Close_81e30(void* p);  // 141281e30
-extern "C" void* bnet_Buffer_Close_463c0(void** a1);  // 1413463c0
-extern "C" void* bnet_JobQueue_StartThreads(void* self, unsigned __int64 a2);  // 141347f50
+extern "C" void* bnet_Buffer_Close_463c0(void** self);  // 1413463c0
+extern "C" void* bnet_JobQueue_StartThreads(void* self, unsigned __int64 count);  // 141347f50
 
 namespace {
 struct Obj10 {

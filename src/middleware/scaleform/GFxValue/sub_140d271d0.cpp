@@ -30,10 +30,10 @@ extern "C" void* vtbl_141a292a8[];
 
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" void GFxLogBase_LogParseAction(void* a1, const char* a2, ...);  // 140d2b8d0
-extern "C" long long sub_140d2d340(char* a1, char* a2);
-extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void** a1, void* a2, unsigned long long a3);  // 140d2d810
+extern "C" long long sub_140d2d340(char* actionBuffer, char* loadProcess);
+extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d2d810
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* a1, unsigned long long a2);  // 140d818b0
+extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
 
 extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (medium) */, int* tagInfo /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
     Struct_140d271d0* stream = (Struct_140d271d0*)((unsigned long long*)loadProcess)[0x7D];

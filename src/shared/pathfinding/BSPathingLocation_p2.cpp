@@ -128,7 +128,7 @@ struct Struct_1411b6df0_req {
 };
 static_assert(sizeof(Struct_1411b6df0_req) == 0x20, "Struct_1411b6df0_req layout");
 }
-extern "C" char BSTArray_CopyTo_b8840(void* a1, void* a2);
+extern "C" char BSTArray_CopyTo_b8840(void* src, void* dst);
 extern "C" void BSTScrapArray_Push_b8a50(void* arr, void* val);
 namespace {
 // Struct_1411b6e50_self: the part of an object this function uses; src: SHAPE (a view, class not known)

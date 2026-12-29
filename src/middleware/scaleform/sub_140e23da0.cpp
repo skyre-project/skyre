@@ -121,23 +121,23 @@ static_assert(sizeof(Struct_140e23da0_v57) == 0x38, "Struct_140e23da0_v57 layout
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_SetCurveTolerance(char* a, float f);  // 140e636a0
 extern "C" void ComputeQuantizationScale(void* sink, void* mat, float f);  // 140e68470
-extern "C" void GFxScale9GridInfo_Compute(void* a5);  // 140dedb80
-extern "C" float* GFxScale9GridInfo_AdjustBounds(void* a1, float* a2, float* a3);  // 140deda30
-extern "C" void GFxSwfPathData_PathsIterator_ctor(char* it, char* a1);  // 140e24b00
-extern "C" long long GFxSwfPathData_PathsIterator_AddForTessellation(char* it, unsigned long long* a2);  // 140e25f90
+extern "C" void GFxScale9GridInfo_Compute(void* self);  // 140dedb80
+extern "C" float* GFxScale9GridInfo_AdjustBounds(void* self, float* result, float* rect);  // 140deda30
+extern "C" void GFxSwfPathData_PathsIterator_ctor(char* it, char* shapeBase);  // 140e24b00
+extern "C" long long GFxSwfPathData_PathsIterator_AddForTessellation(char* it, unsigned long long* compoundShape);  // 140e25f90
 extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* it);  // 140e2a5f0
 extern "C" void GCompoundShape_ExpandPathBounds(char* a1, float* a2, float* a3, float* a4, float* a5);  // 140e62d40
-extern "C" void GCompoundShape_PerceiveBounds(char* a1, float* a2, float* a3, float* a4, float* a5);  // 140e62fa0
+extern "C" void GCompoundShape_PerceiveBounds(char* a1, float* minX, float* minY, float* maxX, float* maxY);  // 140e62fa0
 extern "C" long long GCompoundShape_BeginPath_628b0(char* self, int a2, int a3, int a4);  // 140e628b0
-extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long a2);  // 140e2bf20
+extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);  // 140e2bf20
 extern "C" void GCompoundShape_ClosePath(char* a);  // 140e62c80
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
 extern "C" void GMatrix2D_Transform(void* a, void* b, void* c);  // 140d03e90
 extern "C" unsigned char sub_140e05000(char* a, void* out, void* a4, float f, void* z);
 extern "C" void GFxFillStyle_SetFillType(char* p, char v);  // 140e061b0
-extern "C" void GFxShapeBase_AddShapeToMesh(char* a1, void* a2, char* a3, void* a4, void* a5);  // 140e26380
-extern "C" void GFxScale9GridInfo_ComputeImgAdjustMatrices(void* a5);  // 140deea00
-extern "C" void GFxMeshSet_SetImgAdjustMatrices(void* a1, long long* a2);  // 140e68270
+extern "C" void GFxShapeBase_AddShapeToMesh(char* self, void* meshSet, char* a3, void* context, void* src);  // 140e26380
+extern "C" void GFxScale9GridInfo_ComputeImgAdjustMatrices(void* self);  // 140deea00
+extern "C" void GFxMeshSet_SetImgAdjustMatrices(void* self, long long* list);  // 140e68270
 
 namespace {
 struct Iter {  // path-iterator state built by sub_140e24b00 (state byte at +0x34, flags at +0x84)

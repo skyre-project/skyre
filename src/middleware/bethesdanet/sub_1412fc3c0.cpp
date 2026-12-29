@@ -22,7 +22,7 @@ extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" void std_vector_Emplace_reallocate_f8870(void*, void*, void*);  // 1412f8870
 
-extern "C" void sub_1412fc3c0(Struct_1412fc3c0_a1* self /* src: GUESS (medium) */, unsigned long long* a2) {
+extern "C" void sub_1412fc3c0(Struct_1412fc3c0_a1* self /* src: GUESS (medium) */, unsigned long long* item /* src: GUESS (medium) */) {
     char* unk10 = (char*)&self->unk10;
     ((void (*)(void*))bnet_CriticalSection_Lock)(unk10);
     char* unk50 = (char*)&self->unk50;
@@ -31,12 +31,12 @@ extern "C" void sub_1412fc3c0(Struct_1412fc3c0_a1* self /* src: GUESS (medium) *
     ((void (*)(void*))bnet_CriticalSection_Lock)(&self->unk10);
     unsigned long long* unk40 = (unsigned long long*)self->unk40;
     if ((unsigned long long*)self->unk48 == unk40) {
-        std_vector_Emplace_reallocate_f8870(&self->unk38, unk40, a2);
+        std_vector_Emplace_reallocate_f8870(&self->unk38, unk40, item);
     } else {
-        unk40[0] = a2[0];
-        unk40[1] = a2[1];
-        a2[0] = 0;
-        a2[1] = 0;
+        unk40[0] = item[0];
+        unk40[1] = item[1];
+        item[0] = 0;
+        item[1] = 0;
         *(unsigned long long*)&self->unk40 += 0x10;
     }
     ((void (*)(void*))bnet_CriticalSection_Unlock)(&self->unk10);

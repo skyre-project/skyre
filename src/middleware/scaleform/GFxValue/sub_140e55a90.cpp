@@ -14,7 +14,7 @@ extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" void GFxTextStyleManager_dtor(void* p);  // 140e34760
 
-extern "C" void* sub_140e55a90(GVClass_141a3f640* self, char a2) {
+extern "C" void* sub_140e55a90(GVClass_141a3f640* self, char flags /* src: GUESS (medium) */) {
     GVClass_141a3f640* p = self;
     *(void**)p = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_20;
@@ -23,8 +23,8 @@ extern "C" void* sub_140e55a90(GVClass_141a3f640* self, char a2) {
     GASPrototypeBase_dtor((Rec*)sub);
     GFxTextStyleManager_dtor(&p->unk68);
     GASObject_dtor((char*)p);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
             return self;
         }

@@ -10,8 +10,8 @@ extern "C" void DirectX_ConvertScanline(float (*px)[4], long long count, int fmt
 extern "C" void DirectX_DecodeBC1_Thunk(__int64 aw1, __int64 aw2);  // 141033de0
 extern "C" void DecodeBC2Block(__m128* dst, const uint32_t* src);  // 141033df0
 extern "C" void DecodeBC3Block(void* dst, const void* src);  // 141034120
-extern "C" void DirectX_D3DXDecodeBC4U_38b70(char* a1, unsigned long long* a2);  // 141038b70
-extern "C" void DirectX_D3DXDecodeBC4S(char* a1, unsigned long long* a2);  // 141038be0
+extern "C" void DirectX_D3DXDecodeBC4U_38b70(char* texels, unsigned long long* block);  // 141038b70
+extern "C" void DirectX_D3DXDecodeBC4S(char* texels, unsigned long long* block);  // 141038be0
 extern "C" void DirectX_D3DXDecodeBC4U_38c50(__m128* dst, const uint64_t* src);  // 141038c50
 extern "C" void DecompressBC5Block(void* dst, const void* src);  // 141038d10
 extern "C" void sub_141043dd0(char* a, char* b);

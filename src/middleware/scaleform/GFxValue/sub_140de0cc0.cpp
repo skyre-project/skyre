@@ -80,10 +80,10 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char* GASFnCall_Arg(char* fnCall, int idx);  // 140d0c7f0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
-extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* a1, char* a2, char a3, int a4);  // 140ddd540
+extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char a3, int blurMode);  // 140ddd540
 extern "C" float crt_cosf(float x);  // 1415a98e8
 extern "C" float crt_sinf(float x);  // 1415a98ee
 

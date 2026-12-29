@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_SocketInterface_delete(void** a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 141463230
 
-extern "C" void* sub_141462958(void** a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return bnet_SocketInterface_delete((void**)((char*)a1 - 8), a2);
+extern "C" void* sub_141462958(void** self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_SocketInterface_delete((void**)((char*)self - 8), flags);
 }

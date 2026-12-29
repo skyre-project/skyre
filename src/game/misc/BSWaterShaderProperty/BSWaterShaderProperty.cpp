@@ -76,12 +76,12 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(long long* chainHead, BSShader* renderArg2, BSShaderProperty* renderArg3, BSGeometry* renderArg4, int renderArg5, char renderArg6, s64 extraArg0, s64 extraArg1, s64 extraArg2, s64 extraArg3);  // 1414e78e0
-extern "C" void BSRenderPass_SetLights(char* a1, unsigned char a2, char* a3);  // 141555390
-extern "C" void* BSShader_MakeRenderPass(void* a1, BSShaderProperty* a2, void* a3, int a4, unsigned char a5, void* a6);  // 141555820
+extern "C" void BSRenderPass_SetLights(char* self, unsigned char count, char* src);  // 141555390
+extern "C" void* BSShader_MakeRenderPass(void* self, BSShaderProperty* a2, void* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820
 extern "C" volatile unsigned long* BSGraphics_GetThreadRenderContext();  // 141555990
-extern "C" int BSShaderProperty_GetRenderPassCount(void* a1);  // 141569320
+extern "C" int BSShaderProperty_GetRenderPassCount(void* self);  // 141569320
 extern "C" unsigned int BSShaderLightData_CountShadowLights(char* a1, char* a2);  // 141569380
-extern "C" unsigned int sub_141569550(char* a1, void** a2, unsigned int a3, unsigned int* a4, char** a5, char* a6, char a7, char* a8, char a9, int a10);
+extern "C" unsigned int sub_141569550(char* a1, void** out, unsigned int maxCount, unsigned int* outHits, char** table, char* a6, char a7, char* a8, char a9, int a10);
 extern "C" bool DAT_1420d68f4;
 extern "C" bool DAT_1420d6d78;
 extern "C" bool DAT_1433d4c10;
@@ -154,7 +154,7 @@ struct Struct_14152cde0_p {
 };
 static_assert(sizeof(Struct_14152cde0_p) == 0x90, "Struct_14152cde0_p layout");
 }
-extern "C" long long BSTHashMap_u32_u32_IncrementCount(void* a1, unsigned int key);  // 1414e8390
+extern "C" long long BSTHashMap_u32_u32_IncrementCount(void* self, unsigned int key);  // 1414e8390
 
 // sub_14152c0b0  name: BSWaterShaderProperty::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)
 NiObject* BSWaterShaderProperty::CreateClone(NiCloningProcess* arCloneData /* name src: FO4_PDB */) {

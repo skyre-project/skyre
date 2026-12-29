@@ -84,7 +84,7 @@ struct TC;
 extern "C" char DAT_141b59880[];
 extern "C" void* DAT_14369ade0;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" void UI_Button3_SetText(UI_Button3* self, const char* text);  // 1415f2210
 
 extern "C" void** sub_14161f3b0(Struct_14161f3b0_self* self /* src: GUESS (high) */, long long id /* src: GUESS (medium) */) {

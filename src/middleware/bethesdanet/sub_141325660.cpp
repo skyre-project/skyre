@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void* DAT_143356368;
 extern "C" long long bnet_Entitlements_SearchRequest_ctor_cd9f0(void*, void*, long long, long long);  // 1413cd9f0
-extern "C" long long sub_141325660(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_141325660(long long* a1, long long options /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     struct Pair {
         long long p;
         long long q;
@@ -22,5 +22,5 @@ extern "C" long long sub_141325660(long long* a1, long long a2, long long a3) {
     long long sessionObject = *a1;
     pair.q = controlBlock;
     pair.p = sessionObject;
-    return bnet_Entitlements_SearchRequest_ctor_cd9f0(memory, &pair, a2, a3);
+    return bnet_Entitlements_SearchRequest_ctor_cd9f0(memory, &pair, options, callback);
 }

@@ -5,9 +5,9 @@
 extern "C" char DAT_1417e32a0[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1401543d0(GetMagicItemDescriptionFunctor* self, char a2) {
+extern "C" void* sub_1401543d0(GetMagicItemDescriptionFunctor* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = MagicItemTraversalFunctor_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x30);
     return self;
 }

@@ -19,7 +19,7 @@ extern "C" unsigned long long DAT_14219ded8;
 extern "C" unsigned int* ExtraDataList_GetContainerReferenceHandle(void* a, void* out);  // 140164c80
 extern "C" void ExtraDataList_SetLevCreaModifier(void* self, int v);  // 1401693e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(unsigned long long param_1, unsigned int* outRef, void** form, float* pos, unsigned int* rot, unsigned long long* param_6, long long* param_7, long long* reuseRef, long long param_9, long long param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(unsigned long long param_1, unsigned int* outRef, void** form, float* pos, unsigned int* rot, unsigned long long* cell, long long* world, long long* reuseRef, long long primitive, long long linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" unsigned char TESActorBaseData_IsLeveledBase(void* a);  // 1401dcb60
 extern "C" void TESActorBaseData_CalcTemplateForRef(TESActorBaseData* self, TESObjectREFR* ref, bool keepState);  // 1401dcba0
 #include <stdint.h>

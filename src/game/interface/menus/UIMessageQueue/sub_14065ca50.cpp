@@ -31,13 +31,13 @@ static_assert(sizeof(Struct_14065ca50_settings) == 0x10, "Struct_14065ca50_setti
 
 extern "C" void TES_InitFadeOutMultipliers();  // 1401aa300
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
-extern "C" void PlayerCharacter_SetDifficultyLevel(void* a1, int a2);  // 140754640
+extern "C" void PlayerCharacter_SetDifficultyLevel(void* self, int index);  // 140754640
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_35c20();  // 140935c20
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_36150();  // 140936150
 extern "C" void sub_1409844d0(void* a, bool b);
 extern "C" void sub_1409844e0(void* a, bool b);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* a1);  // 140cd0db0
+extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* self);  // 140cd0db0
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void UIMessageQueue_ReleaseMenuSound(long long* a1, float a2);  // 140cd4ac0
 extern "C" void SetGlobal_ee6e0(bool a);  // 140cee6e0

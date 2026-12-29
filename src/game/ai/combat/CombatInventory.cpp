@@ -351,16 +351,16 @@ struct ScrapArray;
 extern "C" char* sub_140227ed0(char* a);
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" char InventoryChanges_GetNextItem(InventoryChanges* a1, char* a2, void** a3, char a4);  // 14023e820
+extern "C" char InventoryChanges_GetNextItem(InventoryChanges* self, char* a2, void** a3, char a4);  // 14023e820
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
-extern "C" bool TESRace_QCanUseMeleeWeapons(void* a1);  // 1403e8300
-extern "C" long long Actor_VisitSpells(char* a1, char* a2);  // 1406d7560
-extern "C" bool CombatInventory_AddItem_269a0(char* self, volatile int* a2, BGSEquipSlot* a3);  // 1408269a0
-extern "C" bool CombatInventory_AddItem_26ba0(CombatInventory* self, void* a2);  // 140826ba0
-extern "C" __int64 CombatInventory_StoreItemData(char* a1, Struct_1408272b0* a2);  // 140827300
+extern "C" bool TESRace_QCanUseMeleeWeapons(void* self);  // 1403e8300
+extern "C" long long Actor_VisitSpells(char* self, char* visitor);  // 1406d7560
+extern "C" bool CombatInventory_AddItem_269a0(char* self, volatile int* obj, BGSEquipSlot* node);  // 1408269a0
+extern "C" bool CombatInventory_AddItem_26ba0(CombatInventory* self, void* form);  // 140826ba0
+extern "C" __int64 CombatInventory_StoreItemData(char* self, Struct_1408272b0* a2);  // 140827300
 extern "C" void CombatInventory_DetermineEquipment(char* self);  // 1408283a0
-extern "C" CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(void* self, void* a2, float a3, float a4);  // 14082e0e0
+extern "C" CombatInventoryItemOneHandedBlock* CombatInventoryItemOneHandedBlock_ctor(void* self, void* apItem, float afScore, float afMaxRange);  // 14082e0e0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void* vtbl_14191dea8[];
 extern "C" void* vtbl_141947428[];
@@ -555,7 +555,7 @@ struct Opaque_140824b40_query;
 struct CombatController;
 struct MagicItem;
 struct TESShout;
-extern "C" int TESShout_GetHighestVariation(TESShout* a1);  // 140387e20
+extern "C" int TESShout_GetHighestVariation(TESShout* self);  // 140387e20
 extern "C" float CombatInventoryItemMelee_CalculateScore_2d3c0(CombatController* a1, TESObjectWEAP* a2);  // 14082d3c0
 extern "C" float CombatInventoryItemRanged_CalculateScore_2d7b0(CombatController* a1, TESObjectWEAP* a2, TESAmmo* a3);  // 14082d7b0
 extern "C" float CombatInventoryItemShield_CalculateScore_2ddd0(CombatController* a1, void* a2);  // 14082ddd0
@@ -582,7 +582,7 @@ struct Struct_140825300_out {
 static_assert(sizeof(Struct_140825300_out) == 0x10, "Struct_140825300_out layout");
 }
 extern "C" int CombatInventory_GetSlot(Struct_140825340* a1, BGSEquipSlot* a2, long long a3);
-extern "C" float CombatInventoryItem_GetMinEquipTime(void* a1);  // 14082ce60
+extern "C" float CombatInventoryItem_GetMinEquipTime(void* self);  // 14082ce60
 namespace {
 struct Item {
     char pad[0x28];
@@ -632,8 +632,8 @@ static_assert(sizeof(Struct_140825510_arr) == 0x18, "Struct_140825510_arr layout
 struct BGSSaveGameBuffer;
 struct VObj;
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
-extern "C" void AITimeStamp_SaveGame(float* a1, BGSSaveGameBuffer* a2);  // 140736f90
-extern "C" void CombatEquipment_SaveGame(char* a1, BGSSaveGameBuffer* a2, void* a3, void* a4);  // 140823720
+extern "C" void AITimeStamp_SaveGame(float* self, BGSSaveGameBuffer* buf);  // 140736f90
+extern "C" void CombatEquipment_SaveGame(char* self, BGSSaveGameBuffer* stream, void* a3, void* a4);  // 140823720
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
 // 140854fa0
 namespace {
@@ -712,12 +712,12 @@ static_assert(sizeof(Struct_140825900_self) == 0x1C8, "Struct_140825900_self lay
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
-extern "C" void CombatEquipment_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140823820
-extern "C" char BSTScatterTable_Insert_2a650(char* a1, unsigned long long* a2, int* a3);  // 14082a650
-extern "C" void ReleaseRefCountedRange_2bc40(char* self, unsigned int a2, unsigned int a3);  // 14082bc40
-extern "C" void NiTObjectArray_RemoveRange_2c510(char* a1, unsigned int a2, unsigned int a3);  // 14082c510
-extern "C" void BSTArray_SetSize_2c870(void* a1, unsigned int a2);  // 14082c870
+extern "C" void AITimeStamp_LoadGame(float* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140736ff0
+extern "C" void CombatEquipment_LoadGame(char* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140823820
+extern "C" char BSTScatterTable_Insert_2a650(char* table, unsigned long long* key, int* value);  // 14082a650
+extern "C" void ReleaseRefCountedRange_2bc40(char* self, unsigned int startIndex, unsigned int count);  // 14082bc40
+extern "C" void NiTObjectArray_RemoveRange_2c510(char* array, unsigned int startIdx, unsigned int removeCount);  // 14082c510
+extern "C" void BSTArray_SetSize_2c870(void* self, unsigned int newSize);  // 14082c870
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 extern "C" bool sub_140ce0cd0(void** arr, unsigned want, int elemSize);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
@@ -856,7 +856,7 @@ extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void BSTScatterTable_Insert_2a7e0(void* self, void* a2, void* a3, void* a4);  // 14082a7e0
 extern "C" void sub_14082b620(char* self);
 extern "C" void EmptyFunction_2bfe0(void* a1, void* a2);  // 14082bfe0
-extern "C" void BSTHashMap_Remove_2c780(void* a1, void* a2);  // 14082c780
+extern "C" void BSTHashMap_Remove_2c780(void* self, void* key);  // 14082c780
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" __declspec(dllimport) int* _errno(void);
@@ -1150,7 +1150,7 @@ struct Struct_140828180_helper {
 static_assert(sizeof(Struct_140828180_helper) == 0xC0, "Struct_140828180_helper layout");
 }
 extern "C" int MagicUtilities_GetAssociatedResource(const MagicItem* o, int flag);  // 1405d51c0
-extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* self, const MagicItem* a2, CombatController* a3);  // 140832a90
+extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* self, const MagicItem* apMagic, CombatController* apCombatController);  // 140832a90
 extern "C" bool CombatMagicItemData_GatherData(CombatMagicItemData* self);  // 140832b20
 extern "C" float CombatMagicItemData_CalculateCost(CombatMagicItemData* self);  // 140832f60
 extern "C" float CombatInventoryItemMagic_CalculateScoreMult(void* a, MagicItem* b, int c, float d);  // 14082ec10
@@ -1335,21 +1335,21 @@ extern "C" float DAT_1420a3490;
 extern "C" int DAT_1420b97e8[];
 extern "C" unsigned char DAT_1420b9808[];
 extern "C" unsigned int DAT_1420b9810;
-extern "C" char CombatEquipment_AddItem(char* a1, char* a2);  // 140823370
-extern "C" void sub_140829b20(void* a1);
-extern "C" Struct_140824bb0* CombatInventoryResourceManager_GetActorValueEntry(char* a1, char* a2, unsigned int a3);  // 140829f30
-extern "C" void CombatController_ScoreAndSortCandidates(void* a1, void* a2, void* a3);  // 14082a940
-extern "C" void CombatInventory_BuildSortedItemList(void* a1, void* a2, void* a3);  // 14082ac10
-extern "C" void BSTScatterTableHolder_ctor(void* a1, void* a2);  // 14082b1e0
-extern "C" char* sub_14082b370(char* a1);
+extern "C" char CombatEquipment_AddItem(char* owner, char* entry);  // 140823370
+extern "C" void sub_140829b20(void* self);
+extern "C" Struct_140824bb0* CombatInventoryResourceManager_GetActorValueEntry(char* self, char* a2, unsigned int key);  // 140829f30
+extern "C" void CombatController_ScoreAndSortCandidates(void* source, void* scrap, void* ctxPtr);  // 14082a940
+extern "C" void CombatInventory_BuildSortedItemList(void* list, void* container, void* ctxPtr);  // 14082ac10
+extern "C" void BSTScatterTableHolder_ctor(void* self, void* src);  // 14082b1e0
+extern "C" char* sub_14082b370(char* self);
 extern "C" void sub_14082b850(char* self);
 extern "C" float CombatUtilities_GetAttackerTargetExtents(char* p1, char* p2);  // 1408669a0
 extern "C" float CombatUtilities_GetAttackerTargetExtents_66a70(void* a1, void* a2);  // 140866a70
 extern "C" float CombatUtilities_CalculateAttackRange(char* a1, char* a2);  // 14086b240
-extern "C" float sub_1408f2d80(char* a1);
-extern "C" void CombatAIFormulas_CalcEffectiveDistance(char* a1, char* a2, void* a3, void* a4);  // 1408f2e50
+extern "C" float sub_1408f2d80(char* self);
+extern "C" void CombatAIFormulas_CalcEffectiveDistance(char* actor, char* other, void* minDistance, void* maxDistance);  // 1408f2e50
 extern "C" __m128 CombatAIFormulas_CalcDesiredRangeScoreMult(void* a1);  // 1408f2fe0
-extern "C" __m128 sub_1408f3680(void* a1);
+extern "C" __m128 sub_1408f3680(void* self);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 // 1415a7fc4

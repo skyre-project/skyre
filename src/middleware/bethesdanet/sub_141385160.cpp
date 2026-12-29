@@ -10,12 +10,12 @@ struct Struct_141385160_a5 {
 };
 static_assert(sizeof(Struct_141385160_a5) == 0x228, "Struct_141385160_a5 layout");
 }
-extern "C" long long bnet_Endpoint_Set(long long a1, unsigned short a3, unsigned int a4, long long a5);  // 141385380
-extern "C" unsigned long long bnet_StringLength(long long a2);  // 14128eb90
-extern "C" void FixedStringW_Assign_84e20(void* dst, long long a2, unsigned long long n);  // 141384e20
+extern "C" long long bnet_Endpoint_Set(long long address, unsigned short port, unsigned int kind, long long endpoint);  // 141385380
+extern "C" unsigned long long bnet_StringLength(long long str);  // 14128eb90
+extern "C" void FixedStringW_Assign_84e20(void* dst, long long text, unsigned long long n);  // 141384e20
 
-extern "C" long long sub_141385160(long long a1, long long a2, unsigned short a3, unsigned int a4, Struct_141385160_a5* a5) {
+extern "C" long long sub_141385160(long long address /* src: GUESS (medium) */, long long a2, unsigned short port /* src: GUESS (medium) */, unsigned int kind /* src: GUESS (medium) */, Struct_141385160_a5* a5) {
     unsigned long long stringLength = bnet_StringLength(a2);
     FixedStringW_Assign_84e20(&a5->unk220, a2, stringLength + 1);
-    return bnet_Endpoint_Set(a1, a3, a4, (long long)a5);
+    return bnet_Endpoint_Set(address, port, kind, (long long)a5);
 }

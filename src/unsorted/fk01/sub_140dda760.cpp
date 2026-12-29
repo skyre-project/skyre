@@ -179,24 +179,24 @@ struct Entry96 {
 
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
-extern "C" char GASGlobalContext_FindRegisteredClass(void* self, char* a2, long long a3, long long* a4);  // 140d24c60
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
+extern "C" char GASGlobalContext_FindRegisteredClass(void* self, char* stringContext, long long className, long long* pctorFunction);  // 140d24c60
 extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* a1, char* a2);  // 140d310b0
-extern "C" void GFxASCharacter_AddToPlayList(char* a1, char* a2);  // 140d31170
-extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(char* a1, char* a2);  // 140d36b00
-extern "C" float GFxASCharacter_SetProtoToPrototypeOf(char* a1, char* a2);  // 140d38650
+extern "C" void GFxASCharacter_AddToPlayList(char* self, char* proot);  // 140d31170
+extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(char* self, char* movieRoot);  // 140d36b00
+extern "C" float GFxASCharacter_SetProtoToPrototypeOf(char* self, char* psrcObj);  // 140d38650
 extern "C" __int64 GArray_GASValue_2_GArrayDefaultPolicy_dtor(char* self);  // 140d3f180
-extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
-extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* a1, unsigned long long* a2);  // 140d5afc0
-extern "C" void GFx_FindClassAndInitializeClassInstance(char* a1);  // 140d5f5e0
-extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* a1, long long a2, unsigned long long a3);  // 140d65850
-extern "C" __int64* GFxMovieDefImpl_GetCharacterCreateInfo(char* a1, __int64* a2, int* a3);  // 140d7f720
-extern "C" __int64 GFxMovieDefImpl_GetNameOfExportedResource(__int64 a1, unsigned char* a2);  // 140d80a90
-extern "C" __int64 GFxButtonCharacter_UnloadCharacterAtIndex(GFxButtonCharacter* a1, unsigned int a2);  // 140ddbab0
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
+extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* self, unsigned long long* other);  // 140d5afc0
+extern "C" void GFx_FindClassAndInitializeClassInstance(char* fnCall);  // 140d5f5e0
+extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* self, long long pheapAddr, unsigned long long newSize);  // 140d65850
+extern "C" __int64* GFxMovieDefImpl_GetCharacterCreateInfo(char* self, __int64* result, int* characterId);  // 140d7f720
+extern "C" __int64 GFxMovieDefImpl_GetNameOfExportedResource(__int64 self, unsigned char* id);  // 140d80a90
+extern "C" __int64 GFxButtonCharacter_UnloadCharacterAtIndex(GFxButtonCharacter* self, unsigned int a2);  // 140ddbab0
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src: GUESS (low) */) {

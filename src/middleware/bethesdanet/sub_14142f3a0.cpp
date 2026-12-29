@@ -49,13 +49,13 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" unsigned int bnet_ParseCountry(const char* s);  // 1413161b0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char ReadJsonString_ee180(void** a1, char* a2, void* a3, char a4, char a5);  // 1413ee180
-extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540
-extern "C" char ReadJsonString_ee900(const char** a1, char* a2, void* a3, bool a4, bool a5);  // 1413ee900
-extern "C" char ReadJsonString_2cb70(const char** a1, char* a2, void* a3, char a4, char a5);  // 14142cb70
+extern "C" char ReadJsonString_ee180(void** context, char* name, void* out, char optional, char nullable);  // 1413ee180
+extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540
+extern "C" char ReadJsonString_ee900(const char** context, char* name, void* out, bool optional, bool nullable);  // 1413ee900
+extern "C" char ReadJsonString_2cb70(const char** context, char* name, void* out, char optional, char nullable);  // 14142cb70
 extern "C" long long bnet_ParseAgeGroup(char* p);  // 14142e620
-extern "C" char ReadJsonBool(void** a1, const char* a2, char* a3, char a4, char a5);  // 141447b10
-extern "C" char ReadJsonDate(void** a1, char* a2, unsigned long long* a3, bool a4);  // 141448540
+extern "C" char ReadJsonBool(void** context, const char* name, char* out, char optional, char nullable);  // 141447b10
+extern "C" char ReadJsonDate(void** context, char* name, unsigned long long* out, bool optional);  // 141448540
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -100,12 +100,12 @@ struct Ctx {
 
 }  // namespace
 
-extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, char* a4) {
+extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, char* buf /* src: GUESS (medium) */) {
     *a3 = 0;
 
-    Ctx ctx1 = {"ConvertInfoResult", a1, a3, a4};
-    Ctx ctx2 = {"ConvertInfoResult", a1, a3, a4};
-    Ctx ctx3 = {"ConvertInfoResult", a1, a3, a4};
+    Ctx ctx1 = {"ConvertInfoResult", a1, a3, buf};
+    Ctx ctx2 = {"ConvertInfoResult", a1, a3, buf};
+    Ctx ctx3 = {"ConvertInfoResult", a1, a3, buf};
 
     Struct_14142f3a0_auth_node* auth_node = nullptr;
     char* beth_node = nullptr;
@@ -116,7 +116,7 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
     if (call_e6bd0(a1, "authentications", &auth_node) == 0 &&
         auth_node->unk30 > 0 &&
         call_e6bd0(auth_node, "bethesda", &beth_node) == 0) {
-        Ctx beth_ctx = {"ConvertInfoResult", beth_node, a3, a4};
+        Ctx beth_ctx = {"ConvertInfoResult", beth_node, a3, buf};
         if (!(char)bnet_Json_ReadString_Required((unsigned long long*)&beth_ctx, (unsigned long long)"service_account_id", (unsigned long long)a2, 0, 0))
             return;
         if (!ReadJsonString_ee900((const char**)&beth_ctx, "service_username", &a2->unk48, false, false))
@@ -138,7 +138,7 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         BNetStr s_country;
         if (!ReadJsonString_ee180((void**)&ctx1, "country", &s_country, 0, 0)) {
             *a3 = 0x1000000010001ULL;
-            FixedText512_Format(a4, "ConvertInfoResult: \"country\" not found");
+            FixedText512_Format(buf, "ConvertInfoResult: \"country\" not found");
             return;
         }
         a2->unk3F8 = bnet_ParseCountry(s_country.c_str());
@@ -148,7 +148,7 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         BNetStr s_state;
         if (!ReadJsonString_ee180((void**)&ctx1, "account_state", &s_state, 0, 0)) {
             *a3 = 0x1000000010001ULL;
-            FixedText512_Format(a4, "ConvertInfoResult: \"account_state\" not found");
+            FixedText512_Format(buf, "ConvertInfoResult: \"account_state\" not found");
             return;
         }
         char* str = s_state.c_str();
@@ -177,7 +177,7 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
     char* status_node = nullptr;
     if (call_e6bd0(a1, "status", &status_node) != 0) {
         *a3 = 0x1000000010001ULL;
-        FixedText512_Format(a4, "ConvertAccountInfoResult: \"status\" not found");
+        FixedText512_Format(buf, "ConvertAccountInfoResult: \"status\" not found");
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in ConvertInfoResult: \"status\" not found");
@@ -196,7 +196,7 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         BNetStr s_type;
         if (!ReadJsonString_ee180((void**)&ctx1, "status.account_type", &s_type, 0, 0)) {
             *a3 = 0x1000000010001ULL;
-            FixedText512_Format(a4, "ConvertInfoResult: \"account_type\" not found");
+            FixedText512_Format(buf, "ConvertInfoResult: \"account_type\" not found");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in ConvertInfoResult: \"account_type\" not found");
@@ -226,7 +226,7 @@ extern "C" void sub_14142f3a0(char* a1, Struct_14142f3a0_a2* a2, uint64_t* a3, c
         BNetStr s_age;
         if (!ReadJsonString_ee180((void**)&ctx1, "age_group", &s_age, 0, 0)) {
             *a3 = 0x1000000010001ULL;
-            FixedText512_Format(a4, "ConvertInfoResult: \"age_group\" not found");
+            FixedText512_Format(buf, "ConvertInfoResult: \"age_group\" not found");
             return;
         }
         a2->unk418 = bnet_ParseAgeGroup(s_age.c_str());

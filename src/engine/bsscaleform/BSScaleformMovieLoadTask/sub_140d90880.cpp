@@ -99,20 +99,20 @@ struct Struct_140d90880_c68 {
 static_assert(sizeof(Struct_140d90880_c68) == 0x28, "Struct_140d90880_c68 layout");
 }
 
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" char* GFxCharacter_GetLocalMatrix3D(char* a1, char* a2);  // 140d33d30
-extern "C" char GFxMovieRoot_IsFocused(char* a1, char* a2);  // 140d4b5c0
-extern "C" char GFxTextDocView_Display(void* a1p, void* a2, void* a3, void* a4, char a5);  // 140e48d20
-extern "C" long long GFxTextDocView_GetViewRect(long long a1);  // 140e4df10
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" char* GFxCharacter_GetLocalMatrix3D(char* self, char* a2);  // 140d33d30
+extern "C" char GFxMovieRoot_IsFocused(char* self, char* ch);  // 140d4b5c0
+extern "C" char GFxTextDocView_Display(void* a1p, void* a2, void* a3, void* a4, char nextFrame);  // 140e48d20
+extern "C" long long GFxTextDocView_GetViewRect(long long self);  // 140e4df10
 extern "C" void sub_140e4f7f0(char* a);
 extern "C" void sub_140e4f800(char* a, char* b, char* c, char* d, unsigned char e);
 
-extern "C" void GRenderer_Cxform_Concatenate(float* a1, const float* a2);  // 140d6e3e0
-extern "C" void MultiplyMatrix4x4(float* a1, const float* a2, const float* a3);  // 140d015b0
-extern "C" void GFx_RecalculateRectToFit16Bit(void* a1, long long a2, void* a3);  // 140e33070
-extern "C" void sub_140e515e0(void* a1, void* a2, void* a3, void* a4);
+extern "C" void GRenderer_Cxform_Concatenate(float* self, const float* a2);  // 140d6e3e0
+extern "C" void MultiplyMatrix4x4(float* product, const float* a2, const float* a3);  // 140d015b0
+extern "C" void GFx_RecalculateRectToFit16Bit(void* matrix, long long bounds, void* a3);  // 140e33070
+extern "C" void sub_140e515e0(void* textEditor, void* context, void* fieldMatrix, void* colorTransform);
 
 extern "C" __m128 DAT_1420cce10[4];
 extern "C" __m128 DAT_1420cce50;

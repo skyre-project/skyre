@@ -18,30 +18,30 @@ struct Buf {
 };
 
 }  // namespace
-extern "C" unsigned int sub_140ab60b0(Buf* a1) {
+extern "C" unsigned int sub_140ab60b0(Buf* track /* src: GUESS (low) */) {
     int i = 0;
-    if (a1->count > 0) {
+    if (track->count > 0) {
         long long off = 0;
         do {
-            unsigned int v4 = a1->tag;
-            char* v5 = (char*)(*(void**)((char*)a1->arr + off));
+            unsigned int v4 = track->tag;
+            char* v5 = (char*)(*(void**)((char*)track->arr + off));
             hkMemoryRouter* val = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = val->heap;
             obj->blockFree(v5, v4);
             ++i;
             off += 8;
-        } while (i < a1->count);
+        } while (i < track->count);
     }
-    int v7 = a1->cap;
-    a1->count = 0;
+    int v7 = track->cap;
+    track->count = 0;
     if (v7 >= 0) {
         hkMemoryAllocator* g = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)g)->bufFree)(g, a1->arr, 8 * (v7 & 0x3fffffff));
+        ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)g)->bufFree)(g, track->arr, 8 * (v7 & 0x3fffffff));
     }
-    a1->arr = 0;
-    a1->cap = 0x80000000u;
-    unsigned int result = a1->tag;
-    a1->copy = result;
-    a1->zero8 = 0;
+    track->arr = 0;
+    track->cap = 0x80000000u;
+    unsigned int result = track->tag;
+    track->copy = result;
+    track->zero8 = 0;
     return result;
 }

@@ -27,17 +27,17 @@ struct RefTarget;
 struct RCObj;
 
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, void* p3);  // 140ec0e50
-extern "C" void* BSString_Append_bacf0(void* p1, const char* p2);  // 1403bacf0
-extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a1, void* a2, int a3, int a4);  // 140f01720
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, void* p3);  // 140ec0e50
+extern "C" void* BSString_Append_bacf0(void* self, const char* src);  // 1403bacf0
+extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* context);  // 140eceac0
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* self, void* dst, int maxLen, int terminator);  // 140f01720
 extern "C" void* BSFixedString_ctor_4c4c0(void* out, const char* str);  // 14034c4c0
 extern "C" char* StripTrailingWhitespace(void* str);  // 140ce7730
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
-extern "C" bool sub_1407c8730(void* a1, void* a2, void* a3);
-extern "C" long long sub_1407c8800(void* a1, const void* a2, void* a3);
+extern "C" bool sub_1407c8730(void* self, void* a2, void* a3);
+extern "C" long long sub_1407c8800(void* self, const void* key, void* out);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTScatterTable_InsertOrAssign_c7cb0(void* self, void* keyPtr, void* valPtr);  // 1407c7cb0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

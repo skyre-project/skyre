@@ -34,10 +34,10 @@ struct Fin {
 };
 }
 
-extern "C" void sub_1412b8440(Struct_1412b8440_a1* a1, char* a2) {
+extern "C" void sub_1412b8440(Struct_1412b8440_a1* a1, char* text /* src: GUESS (medium) */) {
     Key k;
     Fin g = {&k};
-    BSPlatform_ContentId_ctor_5b430(&k, a2);
+    BSPlatform_ContentId_ctor_5b430(&k, text);
     unsigned found = 0xFFFFFFFF;
     unsigned n = a1->unk28;
     unsigned i = 0;

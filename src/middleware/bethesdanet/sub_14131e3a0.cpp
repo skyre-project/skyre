@@ -24,7 +24,7 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_14131e3a0(void** a1, long long* a2, long long* a3, void* a4, long long a5) {
+extern "C" long long sub_14131e3a0(void** a1, long long* a2, long long* a3, void* list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x1B8);
     Struct_14131e3a0_v10* v10 = (Struct_14131e3a0_v10*)a1[1];
     long long r9 = *a3 ? *a3 + 8 : 0;
@@ -36,5 +36,5 @@ extern "C" long long sub_14131e3a0(void** a1, long long* a2, long long* a3, void
     long long r8 = *a2;
     pair.lo = a1[0];
     pair.hi = v10;
-    return bnet_GameAccountGameCodeLoginOperation_ctor(obj, &pair, r8, r9, a4, a5);
+    return bnet_GameAccountGameCodeLoginOperation_ctor(obj, &pair, r8, r9, list, callback);
 }

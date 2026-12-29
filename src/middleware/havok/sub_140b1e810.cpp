@@ -37,11 +37,11 @@ extern "C" float hkpWorld_getCurrentPsiTime(char* a);  // 140b5b3b0
 extern "C" void hkSweepTransformUtil_lerp2_AtOffset_0x60(char* a);  // 140b4f5a0
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
-extern "C" void sub_140b1e810(Struct_140afbaa0* a1, Struct_140b1e810_a2* a2, float t) {
-    if (a1->unk18 || a1->unk20) {
+extern "C" void sub_140b1e810(Struct_140afbaa0* handle /* src: GUESS (low) */, Struct_140b1e810_a2* worldFromHandle /* src: GUESS (low) */, float t) {
+    if (handle->unk18 || handle->unk20) {
         __m128 v[4];
         __m128 w[4];
-        char* v6 = (char*)a1->unk10;
+        char* v6 = (char*)handle->unk10;
         if (v6) {
             hkLocalFrame_getTransformToRoot(v6, v);
         } else {
@@ -54,7 +54,7 @@ extern "C" void sub_140b1e810(Struct_140afbaa0* a1, Struct_140b1e810_a2* a2, flo
             f[5] = 1.0f;
             f[10] = 1.0f;
         }
-        hkpRigidBody* v7 = (hkpRigidBody*)a1->unk18;
+        hkpRigidBody* v7 = (hkpRigidBody*)handle->unk18;
         if (v7) {
             if (t <= 0.0f) {
                 w[0] = *(__m128*)&v7->motion.motionState.transform.rotation.col0.x;
@@ -66,18 +66,18 @@ extern "C" void sub_140b1e810(Struct_140afbaa0* a1, Struct_140b1e810_a2* a2, flo
                 hkpWorld_lock(rb);
                 float f = hkpWorld_getCurrentPsiTime(rb);
                 float s = f + t;
-                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)((Struct_140b1e810_unk18*)a1->unk18)->unk150, s, w);
+                ((void (*)(char*, float, void*))hkSweepTransformUtil_lerp2_AtOffset_0x60)((char*)((Struct_140b1e810_unk18*)handle->unk18)->unk150, s, w);
                 hkpWorld_unlock(rb);
             }
-            hkTransform_setMul(a2, w, v);
+            hkTransform_setMul(worldFromHandle, w, v);
         }
     } else {
-        *(__m128*)&a2->unk00 = _mm_setzero_ps();
-        *(__m128*)&a2->unk10 = _mm_setzero_ps();
-        *(__m128*)&a2->unk20 = _mm_setzero_ps();
-        a2->unk00 = 1.0f;
-        a2->unk14 = 1.0f;
-        a2->unk28 = 1.0f;
-        *(__m128*)&a2->unk30 = _mm_setzero_ps();
+        *(__m128*)&worldFromHandle->unk00 = _mm_setzero_ps();
+        *(__m128*)&worldFromHandle->unk10 = _mm_setzero_ps();
+        *(__m128*)&worldFromHandle->unk20 = _mm_setzero_ps();
+        worldFromHandle->unk00 = 1.0f;
+        worldFromHandle->unk14 = 1.0f;
+        worldFromHandle->unk28 = 1.0f;
+        *(__m128*)&worldFromHandle->unk30 = _mm_setzero_ps();
     }
 }

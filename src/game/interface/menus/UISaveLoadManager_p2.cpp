@@ -37,11 +37,11 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void GFxValue_Release(void*);  // 140575960
-extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Request* a1, int a2, int a3);  // 140632b30
+extern "C" bgs__saveload__Request* BGSSaveLoadRequest_ctor(bgs__saveload__Request* self, int flags, int id);  // 140632b30
 extern "C" void BGSSaveLoadManager_QueueRequest(BGSSaveLoadManager* global, void* pp);  // 1406259e0
-extern "C" void MainMenu_FillCharacterList(char* a1, Struct_14098f170* a3);  // 14098f600
-extern "C" void UISaveLoadManager_RequestSaveList(UISaveLoadManager* a1, void* a3, int flag);  // 14098f910
-extern "C" void UISaveLoadManager_PopulateEntryList(UISaveLoadManager* a1, Struct_14098f170* a3);  // 14098fb90
+extern "C" void MainMenu_FillCharacterList(char* self, Struct_14098f170* a3);  // 14098f600
+extern "C" void UISaveLoadManager_RequestSaveList(UISaveLoadManager* self, void* movieObject, int flag);  // 14098f910
+extern "C" void UISaveLoadManager_PopulateEntryList(UISaveLoadManager* self, Struct_14098f170* movieObject);  // 14098fb90
 struct BSScaleformExternalTexture;
 struct NiTexture;
 extern "C" long long BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* a, NiTexture*);  // 14116f4f0

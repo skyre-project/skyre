@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1408ec0d0_previous) == 0x10, "Struct_1408ec0d0_previ
 }
 struct Opaque_1408ebf80_result;
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct Struct_1408dc9d0;
 extern "C" void* DAT_143254a80;

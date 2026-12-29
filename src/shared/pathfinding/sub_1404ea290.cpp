@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_1404ea290_self) == 0x180, "Struct_1404ea290_self lay
 }
 
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* a1, unsigned short a2, unsigned long long* a3, float* a4);  // 1411b8e30
+extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* self, unsigned short a2, unsigned long long* visitorRef, float* accum);  // 1411b8e30
 
 namespace {
 struct Array8 {

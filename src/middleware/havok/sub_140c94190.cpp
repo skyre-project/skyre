@@ -35,20 +35,20 @@ inline __m128 cross(__m128 a, __m128 b) {
 }
 }
 
-extern "C" int64_t sub_140c94190(__m128* a1, float value0 /* src: GUESS (low) */, __m128* a3, float value1 /* src: GUESS (low) */, __m128* a5) {
-    __m128 v7 = *a3;
-    __m128 directionA = _mm_sub_ps(a1[1], *a1);
-    __m128 directionB = _mm_sub_ps(a3[1], *a3);
-    __m128 farA = *a1;
+extern "C" int64_t sub_140c94190(__m128* ptsA /* src: GUESS (low) */, float value0 /* src: GUESS (low) */, __m128* ptsB /* src: GUESS (low) */, float value1 /* src: GUESS (low) */, __m128* outManifold /* src: GUESS (low) */) {
+    __m128 v7 = *ptsB;
+    __m128 directionA = _mm_sub_ps(ptsA[1], *ptsA);
+    __m128 directionB = _mm_sub_ps(ptsB[1], *ptsB);
+    __m128 farA = *ptsA;
     float directionDot = dot3(_mm_mul_ps(directionA, directionB));
     __m128 nearA;
     const __m128 signs = *(const __m128*)kMask_AllS;
     if (directionDot >= 0.0f) {
-        nearA = *a1;
-        farA = a1[1];
+        nearA = *ptsA;
+        farA = ptsA[1];
     } else {
         directionDot = -directionDot;
-        nearA = a1[1];
+        nearA = ptsA[1];
         directionA = _mm_xor_ps(directionA, signs);
     }
     int index = 0;
@@ -105,37 +105,37 @@ extern "C" int64_t sub_140c94190(__m128* a1, float value0 /* src: GUESS (low) */
     }
 L20:
     __m128 closestA = _mm_mul_ps(splat(t), directionA);
-    float maximumDistance = a5[1].m128_f32[3];
+    float maximumDistance = outManifold[1].m128_f32[3];
     float radiusSum = value0 + value1;
     __m128 sum = _mm_add_ps(closestA, nearA);
-    __m128 closestDifference = _mm_sub_ps(sum, _mm_add_ps(_mm_mul_ps(splat(s), directionB), *a3));
-    a5[1] = closestDifference;
+    __m128 closestDifference = _mm_sub_ps(sum, _mm_add_ps(_mm_mul_ps(splat(s), directionB), *ptsB));
+    outManifold[1] = closestDifference;
     float length = sqrtf(dot3(_mm_mul_ps(closestDifference, closestDifference)));
     float curLength = length;
     float surfaceDistance = length - (value0 + value1);
     float lim = maximumDistance > 0.00000011920929f ? maximumDistance : 0.00000011920929f;
     if (surfaceDistance >= lim) {
-        a5[1] = _mm_mul_ps(splat(1.0f / length), closestDifference);
-        a5[1].m128_f32[3] = surfaceDistance;
+        outManifold[1] = _mm_mul_ps(splat(1.0f / length), closestDifference);
+        outManifold[1].m128_f32[3] = surfaceDistance;
         return result;
     }
     if (length >= 0.00000011920929f) {
-        a5[1] = _mm_mul_ps(splat(1.0f / length), closestDifference);
+        outManifold[1] = _mm_mul_ps(splat(1.0f / length), closestDifference);
     } else {
         curLength = 0.0f;
         __m128 c1 = cross(*(const __m128*)kVec4_1_copy3, directionA);
         __m128 c2 = cross(*(const __m128*)kVec4_1_0_0_0_copy2, directionA);
         __m128 lt = _mm_cmplt_ps(splat(dot3(_mm_mul_ps(c1, c1))), splat(dot3(_mm_mul_ps(c2, c2))));
         __m128 chosenAxis = _mm_or_ps(_mm_and_ps(lt, c2), _mm_andnot_ps(lt, c1));
-        a5[1] = normalize(chosenAxis);
+        outManifold[1] = normalize(chosenAxis);
     }
-    __m128 normalOffset = _mm_mul_ps(splat(value1 - curLength), a5[1]);
-    a5[1].m128_f32[3] = surfaceDistance;
-    *a5 = _mm_add_ps(normalOffset, sum);
+    __m128 normalOffset = _mm_mul_ps(splat(value1 - curLength), outManifold[1]);
+    outManifold[1].m128_f32[3] = surfaceDistance;
+    *outManifold = _mm_add_ps(normalOffset, sum);
     if (savedDeterminant <= ((lengthValueA * 0.2f) * lengthValueB)) {
-        __m128* cursor = a5 + 2;
+        __m128* cursor = outManifold + 2;
         int clipFlags = 0xA;
-        __m128 clippedB = *a3;
+        __m128 clippedB = *ptsB;
         float fractionOnB = -projectionB;
         float inverseLengthA = lengthValueB * (1.0f / lengthProduct);
         float inverseLengthB = lengthValueA * (1.0f / lengthProduct);
@@ -177,7 +177,7 @@ L20:
                         cursor[1] = manifoldDifference;
                         float manifoldLength = sqrtf(v72);
                         if (v72 <= 0.00000011920929f)
-                            cursor[1] = a5[1];
+                            cursor[1] = outManifold[1];
                         else
                             cursor[1] = normalize(manifoldDifference);
                         __m128 cursorOffset = _mm_mul_ps(splat(value1 - manifoldLength), cursor[1]);
@@ -189,7 +189,7 @@ L20:
             if (index == 1)
                 return result;
             nearA = farA;
-            clippedB = a3[1];
+            clippedB = ptsB[1];
             cursor += 2;
             directionA = _mm_xor_ps(directionA, signs);
             directionB = _mm_xor_ps(directionB, signs);

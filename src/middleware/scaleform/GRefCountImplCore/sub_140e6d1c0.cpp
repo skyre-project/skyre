@@ -51,16 +51,16 @@ struct Struct_140e6d1c0_ne {
 static_assert(sizeof(Struct_140e6d1c0_ne) == 0x28, "Struct_140e6d1c0_ne layout");
 }
 typedef unsigned long long u64;
-extern "C" void GHashSetBase_setRawCapacity_73250(void* a1, u64 a2, u64 a3);  // 140e73250
-extern "C" u64 sub_140e6d1c0(u64* a1, u64 a2, u64* a3) {
+extern "C" void GHashSetBase_setRawCapacity_73250(void* a1, u64 heapAddr, u64 a3);  // 140e73250
+extern "C" u64 sub_140e6d1c0(u64* a1, u64 heapAddr /* src: GUESS (medium) */, u64* a3) {
     u64 h = *a3 ^ (*a3 >> 6);
     Struct_140e6d1c0_t* t = (Struct_140e6d1c0_t*)*a1;
     if (t) {
         u64 m = t->unk08;
         if (5 * (u64)t->unk00 > 4 * m + 4)
-            GHashSetBase_setRawCapacity_73250(a1, a2, 2 * m + 2);
+            GHashSetBase_setRawCapacity_73250(a1, heapAddr, 2 * m + 2);
     } else {
-        GHashSetBase_setRawCapacity_73250(a1, a2, 8);
+        GHashSetBase_setRawCapacity_73250(a1, heapAddr, 8);
     }
     Struct_140e6d1c0_tb* tb = (Struct_140e6d1c0_tb*)*a1;
     u64 idx = (u64)tb->unk08 & h;

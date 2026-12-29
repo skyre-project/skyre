@@ -2,7 +2,7 @@
 // sub_1405e18b0: returns true if sub_1402889a0(obj) holds or *obj equals one of three qword slots (+0x260/+0x268/+0x270) of sub_1401544f0().
 #include "types/NiObjectNET.h"
 #include "types/FixedStrings.h"
-extern "C" bool sub_1402889a0(void* a1);
+extern "C" bool sub_1402889a0(void* handle);
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 
 extern "C" bool sub_1405e18b0(int64_t* obj /* src: GUESS (low) */) {

@@ -72,11 +72,11 @@ extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 extern "C" unsigned int hkMapBase_getSizeInBytesFor(unsigned int n);  // 140aa6930
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(Map* m, void* ptr, unsigned int size);  // 140aa69f0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
-extern "C" __int64 sub_140b264a0(char** a1, int a2, int* a3) {
-    char** v3 = a1;
-    int64_t v4 = a2;
+extern "C" __int64 sub_140b264a0(char** infos /* src: GUESS (medium) */, int numInfos /* src: GUESS (medium) */, int* a3) {
+    char** v3 = infos;
+    int64_t v4 = numInfos;
 
     Map map;
     unsigned int reqBytes = hkMapBase_getSizeInBytesFor(0x10);
@@ -163,7 +163,7 @@ extern "C" __int64 sub_140b264a0(char** a1, int a2, int* a3) {
                     ++j;
                     item += 8;
                 } while (j < *countPtr);
-                v3 = a1;
+                v3 = infos;
             }
         }
     } else {
@@ -177,7 +177,7 @@ extern "C" __int64 sub_140b264a0(char** a1, int a2, int* a3) {
         int j = 0;
         do {
             int64_t val = *(int*)firstItem;
-            if ((unsigned int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, val, ~0ULL) == (unsigned int)a2) {
+            if ((unsigned int)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, val, ~0ULL) == (unsigned int)numInfos) {
                 ++matchCount;
                 *a3++ = val;
             }

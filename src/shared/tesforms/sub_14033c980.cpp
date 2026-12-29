@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" int Actor_GetWardState(void* a1);  // 1406d84d0
+extern "C" int Actor_GetWardState(void* self);  // 1406d84d0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;

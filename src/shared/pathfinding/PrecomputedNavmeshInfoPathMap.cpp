@@ -49,8 +49,8 @@ struct TESObjectREFR;
 extern "C" TES* DAT_1432303b8;
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void EmptyFunction_c3370();  // 1404c3370
-extern "C" long long NavMeshInfoMap_ClearAllPrecomputedPathFlags(char* a1);  // 1404c6a80
-extern "C" __int64 sub_1404c8780(char* a1, unsigned char a2, unsigned long long* a3);
+extern "C" long long NavMeshInfoMap_ClearAllPrecomputedPathFlags(char* self);  // 1404c6a80
+extern "C" __int64 sub_1404c8780(char* owner, unsigned char index, unsigned long long* out);
 extern "C" unsigned int TESObjectCELL_CollectReferencesOfBase(TESObjectCELL* a1, void* a2);  // 1404c8960
 extern "C" void* Pathing_MakePathingLocation(Pathing* self, Struct_1411b6f20* result, TESObjectREFR* owner);  // 1404d7280
 extern "C" char* BSTArrayBase_ctor(char* a) throw(...);  // 140ce0970
@@ -61,7 +61,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfoOnly(void* a);  // 1411b7b20
-extern "C" void BSPrecomputedNavmeshInfoPathMap_PrecomputePaths(void* a1, ScrapArray* a2);  // 1411f06c0
+extern "C" void BSPrecomputedNavmeshInfoPathMap_PrecomputePaths(void* self, ScrapArray* a2);  // 1411f06c0
 // 1411f06c0
 namespace {
 struct FunctorGuard {

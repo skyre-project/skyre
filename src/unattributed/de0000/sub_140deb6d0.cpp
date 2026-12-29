@@ -24,7 +24,7 @@ struct Struct_140deb6d0_entry {
 static_assert(sizeof(Struct_140deb6d0_entry) == 0x18, "Struct_140deb6d0_entry layout");
 }
 
-extern "C" long long GHashSet_Add_e6a70(void* a1, void* a1b, void* out, unsigned long long hash);  // 140de6a70
+extern "C" long long GHashSet_Add_e6a70(void* table, void* a1b, void* out, unsigned long long hash);  // 140de6a70
 extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 

@@ -11,11 +11,11 @@ extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void FixedString_Append_fb060(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412fb060
-extern "C" int FindJsonMember_e6be0(char* a1, char* a2, void** a3, int a4);  // 1413e6be0
-extern "C" void std_vector_Emplace_reallocate_27440(void* a1, void* a2, const double* a3);  // 141427440
-extern "C" void std_vector_Emplace_reallocate_275f0(void* a1, void* a2, const double* a3);  // 1414275f0
-extern "C" void std_vector_Reallocate_2b440(void* a1, unsigned long long a2);  // 14142b440
+extern "C" void FixedString_Append_fb060(unsigned long long* self, const char* text, unsigned long long length);  // 1412fb060
+extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int wanted);  // 1413e6be0
+extern "C" void std_vector_Emplace_reallocate_27440(void* self, void* place, const double* item);  // 141427440
+extern "C" void std_vector_Emplace_reallocate_275f0(void* self, void* place, const double* item);  // 1414275f0
+extern "C" void std_vector_Reallocate_2b440(void* self, unsigned long long capacity);  // 14142b440
 extern "C" __declspec(noreturn) void std_vector_Xlen_2b830();
 
 extern "C" __declspec(dllimport) double __cdecl strtod(const char* str, char** endptr);
@@ -70,13 +70,13 @@ struct FixedVectorDouble8 {
 
 }  // namespace
 
-extern "C" int sub_141426420(char* a1, char* a2, FixedVectorDouble8* a3) {
+extern "C" int sub_141426420(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, FixedVectorDouble8* a3) {
     if (a3->begin != a3->end)
         a3->end = a3->begin;
     a3->count = 0;
 
     void* node_ptr = nullptr;
-    int err = FindJsonMember_e6be0(a1, a2, &node_ptr, 2);
+    int err = FindJsonMember_e6be0(root, path, &node_ptr, 2);
     if (err)
         return err;
 

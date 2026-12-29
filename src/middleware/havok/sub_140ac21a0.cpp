@@ -4,7 +4,7 @@
 #include "types/hkSubString.h"
 #include "types/hkMemoryTracker__TypeDefinition.h"
 #include "types/Struct_140ac21a0.h"
-extern "C" hkMemoryTracker__TypeDefinition* hkMemoryTracker_findTypeDefinition(hkMemoryTracker* a1, void* a3);  // 140ac20b0
+extern "C" hkMemoryTracker__TypeDefinition* hkMemoryTracker_findTypeDefinition(hkMemoryTracker* self, void* name);  // 140ac20b0
 
 extern "C" bool* sub_140ac21a0(hkMemoryTracker* self, bool* out /* src: GUESS (medium) */, hkSubString* name) {
     hkMemoryTracker__TypeDefinition* v = hkMemoryTracker_findTypeDefinition(self, name);

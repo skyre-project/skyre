@@ -19,7 +19,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(void);  // 14159dfc0
-extern "C" long long Localization_ResolveLanguageId(BSSysInfoSystemUtility* a1);  // 14159e110
+extern "C" long long Localization_ResolveLanguageId(BSSysInfoSystemUtility* self);  // 14159e110
 
 extern "C" const char* DAT_1420acc80;
 extern "C" UIMessageQueue* DAT_1421a05c0;

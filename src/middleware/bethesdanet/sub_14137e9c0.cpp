@@ -12,7 +12,7 @@ struct Struct_14137e9c0_a1 {
 };
 static_assert(sizeof(Struct_14137e9c0_a1) == 0x28, "Struct_14137e9c0_a1 layout");
 }
-extern "C" void bnet_Messages_MessagePart_dtor(void** a1);  // 14137d4a0
+extern "C" void bnet_Messages_MessagePart_dtor(void** item);  // 14137d4a0
 
 extern "C" void sub_14137e9c0(Struct_14137e9c0_a1* a1) {
     char* begin = a1->unk00;

@@ -58,11 +58,11 @@ struct Obj;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void ActionInput_ctor(void* self, unsigned int a2, Actor* a3, void* a4, void* a5);  // 1401f3a20
+extern "C" void ActionInput_ctor(void* self, unsigned int a2, Actor* refA, void* a4, void* refB);  // 1401f3a20
 extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void hkpAllCdPointCollector_dtor_0b390(char* self);  // 14040b390
-extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);  // 140553580
+extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* self, void* p2, unsigned int value);  // 140553580
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
 extern "C" bool Actor_GetKillQueued(Actor* self);  // 140677c40
 extern "C" void Actor_TakeRagdollFallDamage(Actor* t);  // 140679990
@@ -71,7 +71,7 @@ extern "C" bool Actor_IsPointSubmergedMoreThan(Actor* a, char* b, TESObjectCELL*
 extern "C" void IAnimationGraphManagerHolder_InitRagdoll(IAnimationGraphManagerHolder* self, void* arg);  // 1406b8190
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" void VATS_SetMagicTimeSlowdown(char* self, float a, float b);  // 140808210
-extern "C" void hkpWorld_LinearCast(hkpWorld* param_1, void* param_2, void* param_3, void* param_4, void* param_5);  // 140b59d80
+extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* param_2, void* param_3, void* param_4, void* param_5);  // 140b59d80
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0

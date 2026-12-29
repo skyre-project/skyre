@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140367360_tlsBlock) == 0x628, "Struct_140367360_tlsB
 }
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void TESQuest_ForceLocIntoAlias(TESQuest* a1, unsigned int a2, TESForm* a3);  // 1403d5460
+extern "C" void TESQuest_ForceLocIntoAlias(TESQuest* self, unsigned int formID, TESForm* a3);  // 1403d5460
 extern "C" unsigned DAT_14369a278;
 
 extern "C" char sub_140367360(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* auxA /* src: GUESS (low) */, TESObjectREFR* auxB /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {

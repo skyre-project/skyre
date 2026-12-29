@@ -12,18 +12,18 @@ extern "C" char DAT_141a35238[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Vtable-install + base dtor + flag-driven release (dtor-like, returns this).
-extern "C" GVClass_141a35240* sub_140dbcf90(GVClass_141a35240* a1, char a2) {
-    *(void**)a1 = GASPrototype_GASDate_GASEnvironment_vftable;
-    a1->unk20 = GASPrototype_GASDate_GASEnvironment_vftable_20;
-    a1->unk98 = GASPrototype_GASDate_GASEnvironment_vftable_98;
-    GASPrototypeBase_dtor((Rec*)&a1->unk98);
-    GASObject_dtor((char*)a1);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" GVClass_141a35240* sub_140dbcf90(GVClass_141a35240* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = GASPrototype_GASDate_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASDate_GASEnvironment_vftable_20;
+    self->unk98 = GASPrototype_GASDate_GASEnvironment_vftable_98;
+    GASPrototypeBase_dtor((Rec*)&self->unk98);
+    GASObject_dtor((char*)self);
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(char*, unsigned int))crt_global_delete)((char*)a1, 0xD8);
+        ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0xD8);
     }
-    return a1;
+    return self;
 }

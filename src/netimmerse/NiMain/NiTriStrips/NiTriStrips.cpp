@@ -28,10 +28,10 @@ struct TagScope {
 };
 }
 extern "C" char unk_14369a810[];
-extern "C" NiTriStripsData* NiTriStripsData_ctor_18b90(void* self, unsigned short a2, NiPoint3* a3, long long a4, short a5, short a6, long long a7, long long a8);  // 140f18b90
-extern "C" NiTriStripsData* NiTriStripsData_ctor_18ca0(void* self, unsigned short a2, NiPoint3* a3, long long a4, short a5, short a6, long long a7, long long a8);  // 140f18ca0
-extern "C" NiTriStripsData* NiTriStripsData_ctor_18d20(void* obj, unsigned short a2, NiPoint3* a3, NiPoint3* a4, int a5, short a6, short a7, long long a8, long long a9);  // 140f18d20
-extern "C" NiTriStripsData* sub_140f18da0(void* self, unsigned short a2, NiPoint3* a3, short a4, unsigned short a5, void* a6, void* a7);
+extern "C" NiTriStripsData* NiTriStripsData_ctor_18b90(void* self, unsigned short a2, NiPoint3* a3, long long a4, short a5, short stripCount, long long stripLengths, long long stripLists);  // 140f18b90
+extern "C" NiTriStripsData* NiTriStripsData_ctor_18ca0(void* self, unsigned short a2, NiPoint3* a3, long long a4, short a5, short strips, long long pusStripLengths, long long pusStripLists);  // 140f18ca0
+extern "C" NiTriStripsData* NiTriStripsData_ctor_18d20(void* obj, unsigned short a2, NiPoint3* a3, NiPoint3* a4, int a5, short a6, short stripCount, long long stripLengths, long long stripLists);  // 140f18d20
+extern "C" NiTriStripsData* sub_140f18da0(void* self, unsigned short a2, NiPoint3* a3, short a4, unsigned short stripCount, void* pusStripLengths, void* pusStripLists);
 extern "C" void NiTriBasedGeom_dtor(void** a);  // 140f1f3c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;

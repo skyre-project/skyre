@@ -31,7 +31,7 @@ extern "C" char DAT_1420cf010[];
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a);  // 140f6e600
 extern "C" float* NiQuaternion_UnitInverse(float* out, const float* in);  // 140ef8d30
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" __m128* NiQuaternion_multiply_f96e0(__m128* a1, __m128* a2, float* a3);  // 140ef96e0
+extern "C" __m128* NiQuaternion_multiply_f96e0(__m128* self, __m128* a2, float* rhs);  // 140ef96e0
 extern "C" float NiFloatKey_GenInterp(float a1, char* a2, int a3, unsigned int a4, int* a5, unsigned char a6);  // 140f6ecb0
 extern "C" __m128* NiRotKey_GenInterp(__m128* out, float t, const char* keys, int type, unsigned count, int* lastIdx, unsigned char stride);  // 140f6f860
 extern "C" float* NiPosKey_GenInterp(float* out, float t, char* keys, int type, unsigned n, int* hint, unsigned char stride);  // 140f6fdb0

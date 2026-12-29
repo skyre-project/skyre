@@ -18,7 +18,7 @@
 #include <intrin.h>
 #include "types/ExtraOriginalReference.h"
 #include "global_names.h"  // global names
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" char* ExtraGhost_ctor_81580(char* a, char* b);  // 140181580
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
@@ -111,7 +111,7 @@ struct TagScope_140162550 {
     ~TagScope_140162550() { *slot = old; }
 };
 }
-extern "C" void BaseExtraList_RemoveExtraByType(long long param_1, unsigned long long param_2) throw(...);  // 14017f8b0
+extern "C" void BaseExtraList_RemoveExtraByType(long long self, unsigned long long param_2) throw(...);  // 14017f8b0
 namespace {
 struct LockGuard {
     char* lk;

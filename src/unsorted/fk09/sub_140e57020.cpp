@@ -18,9 +18,9 @@ struct Opaque_140e57020_obj;
 
 extern "C" void* DAT_143275ae0;
 
-extern "C" void* GLongFormatter_GLongFormatter_UInt(void* a1, void* a2, unsigned int a3);  // 140d6fef0
+extern "C" void* GLongFormatter_GLongFormatter_UInt(void* self, void* a2, unsigned int a3);  // 140d6fef0
 extern "C" void GMsgFormat_AddFormatter(void* self, void* obj, unsigned char flag);  // 140d70d40
-extern "C" char GMsgFormat_NextFormatter(void* a1);  // 140d72dd0
+extern "C" char GMsgFormat_NextFormatter(void* self);  // 140d72dd0
 
 namespace {
 struct EmbeddedArena {

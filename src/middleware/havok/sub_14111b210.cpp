@@ -134,23 +134,23 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, int n0);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" char* sub_14111bc50(void* out, float a2, void* a3, void* a4, void* a5);
-extern "C" void hkGeomConvexHullBuilder_getCommonTangent(void* a1, void* a2, void* a3, __m128* a4);  // 14111c0e0
-extern "C" void hkGeomConvexHullBuilder_findWeightedNeighbours(void* a1, void* a2, void* a3, short a4, void* a5, void* a6, void* a7, RefSlot* a8);  // 14111c4f0
-extern "C" void sub_14111cb00(Struct_14111b210* a1, void* a2, void* a3, short a4, void* a5, void* a6, void* a7, RefSlot* a8, RefSlot* a9);
-extern "C" void sub_14111ce80(void* a1, void* a2, RefSlot* a3, RefSlot* a4, void* a5);
-extern "C" void* hkGeomConvexHullBuilder_findWrapping(void* a1, void* a2, void* a3, void* a4);  // 14111d170
-extern "C" void hkGeomConvexHullBuilder_createMergedHull(void* a1, void* a2, void* a3, void* a4);  // 14111da30
+extern "C" char* sub_14111bc50(void* out, float collinearTolerance, void* hullA, void* hullB, void* merged);
+extern "C" void hkGeomConvexHullBuilder_getCommonTangent(void* a1, void* a2, void* a3, __m128* direction);  // 14111c0e0
+extern "C" void hkGeomConvexHullBuilder_findWeightedNeighbours(void* tolerances, void* a2, void* a3, short a4, void* a5, void* a6, void* a7, RefSlot* neighboursOut);  // 14111c4f0
+extern "C" void sub_14111cb00(Struct_14111b210* tolerances, void* vertices, void* referenceNormal, short a4, void* a5, void* segmentEnd, void* segmentStart, RefSlot* a8, RefSlot* a9);
+extern "C" void sub_14111ce80(void* parameters, void* line, RefSlot* neighboursA, RefSlot* neighboursB, void* lines);
+extern "C" void* hkGeomConvexHullBuilder_findWrapping(void* hullA, void* hullB, void* lines, void* wrapping);  // 14111d170
+extern "C" void hkGeomConvexHullBuilder_createMergedHull(void* hullA, void* hullB, void* wrapping, void* merged);  // 14111da30
 extern "C" void EdgeEntryLess();  // 14111f770
 extern "C" void hkAlgorithm_quickSortRecursive_EdgeEntry(void* data, int low, unsigned int high, void* cmp);  // 14111f790
 
-extern "C" __int64 sub_14111b210(Struct_14111b210* a1, Struct_14111b210_a2* a2, Struct_14111b210_a3* a3, uint64_t* a4) {
+extern "C" __int64 sub_14111b210(Struct_14111b210* tolerances /* src: GUESS (medium) */, Struct_14111b210_a2* hullA /* src: GUESS (medium) */, Struct_14111b210_a3* hullB /* src: GUESS (medium) */, uint64_t* a4) {
     int iter = 0;
-    *a4 = a2->unk00;
-    if (*sub_14111bc50(&iter, a1->unk08, a2, a3, a4))
+    *a4 = hullA->unk00;
+    if (*sub_14111bc50(&iter, tolerances->unk08, hullA, hullB, a4))
         return 0;
 
-    uint64_t baseVerts = a2->unk00;
+    uint64_t baseVerts = hullA->unk00;
     unsigned int result = 1;
 
     InplaceArr32_1 initArr;
@@ -159,12 +159,12 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* a1, Struct_14111b210_a2* a2, 
     initArr.capAndFlags = 0x80000001;
 
     __m128 baseAxis;
-    hkGeomConvexHullBuilder_getCommonTangent(a2, a3, initArr.storage, &baseAxis);
+    hkGeomConvexHullBuilder_getCommonTangent(hullA, hullB, initArr.storage, &baseAxis);
 
     ArrData* curList = (ArrData*)&initArr;
     __m128 savedAxis = baseAxis;
-    float tol = a1->unk20;
-    int limit = a2->unk10 + 2 + a3->unk10;
+    float tol = tolerances->unk20;
+    int limit = hullA->unk10 + 2 + hullB->unk10;
 
     InplaceArrPtr_64 allocList;
     allocList.data = allocList.storage;
@@ -342,9 +342,9 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* a1, Struct_14111b210_a2* a2, 
                         dirArg = savedAxis;
                     }
 
-                    hkGeomConvexHullBuilder_findWeightedNeighbours(a1, a2, &dirArg, entry->flags, p0, v0Ptr, v1Ptr, &slotA);
-                    hkGeomConvexHullBuilder_findWeightedNeighbours(a1, a3, &dirArg, entry->flags, entry->p1, v0Ptr, v1Ptr, &slotB);
-                    sub_14111cb00(a1, (void*)a3->unk00, &dirArg, entry->flags, entry, v0Ptr, v1Ptr, &slotA, &slotB);
+                    hkGeomConvexHullBuilder_findWeightedNeighbours(tolerances, hullA, &dirArg, entry->flags, p0, v0Ptr, v1Ptr, &slotA);
+                    hkGeomConvexHullBuilder_findWeightedNeighbours(tolerances, hullB, &dirArg, entry->flags, entry->p1, v0Ptr, v1Ptr, &slotB);
+                    sub_14111cb00(tolerances, (void*)hullB->unk00, &dirArg, entry->flags, entry, v0Ptr, v1Ptr, &slotA, &slotB);
                     sub_14111ce80(stepParams, entry, &slotA, &slotB, nextList);
 
                     slotB.size = 0;
@@ -375,7 +375,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* a1, Struct_14111b210_a2* a2, 
             if (nextCount > 1)
                 hkAlgorithm_quickSortRecursive_EdgeEntry(nextList->data, 0, nextCount - 1, (void*)&EdgeEntryLess);
 
-            hkGeomConvexHullBuilder_findWrapping(a2, a3, nextList, &outArr);
+            hkGeomConvexHullBuilder_findWrapping(hullA, hullB, nextList, &outArr);
             if (outArr.size != 0)
                 break;
 
@@ -406,7 +406,7 @@ extern "C" __int64 sub_14111b210(Struct_14111b210* a1, Struct_14111b210_a2* a2, 
 
     allocList.size = 0;
     if (outArr.size != 0) {
-        hkGeomConvexHullBuilder_createMergedHull(a2, a3, &outArr, a4);
+        hkGeomConvexHullBuilder_createMergedHull(hullA, hullB, &outArr, a4);
         result = 0;
     }
 

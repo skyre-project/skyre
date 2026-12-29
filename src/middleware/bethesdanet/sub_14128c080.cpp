@@ -14,15 +14,15 @@ extern "C" char DAT_141acd380[];
 
 typedef char (*BoolFn)(char*);
 
-extern "C" void sub_14128c080(void* a1, char a2, const char* a3) {
-    if (!a2 && !((BoolFn)sub_141258690)((char*)3)) {
+extern "C" void sub_14128c080(void* a1, char condition /* src: GUESS (low) */, const char* message /* src: GUESS (low) */) {
+    if (!condition && !((BoolFn)sub_141258690)((char*)3)) {
         if (g_bnet_Logger_pCallback && g_bnet_LogCategoryLevels[g_bnet_LogCategory_BdkMemory] <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                str_FixedStringWarningAddBNETFIXEDSTRING,
-                                               a3);
+                                               message);
         if (((BoolFn)sub_1412584b0)((char*)3))
             bnet_ReportLog_bdk_memory((void*)3,
                                       str_FixedStringWarningAddBNETFIXEDSTRING,
-                                      a3);
+                                      message);
     }
 }

@@ -4,8 +4,8 @@ extern "C" void hkMatrixNm_assign(void* a, void* b, void* c);  // 140bf83f0
 extern "C" void* hkMatrixNm_sub(void* a, void* b);  // 140bf6ef0
 
 struct Opaque_140bf6f30_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140bf6f30(void* self, void* a2, Opaque_140bf6f30_a3* a3) {
-    if (self != a2)
-        hkMatrixNm_assign(self, a2, a3);
-    return hkMatrixNm_sub(self, a3);
+extern "C" void* sub_140bf6f30(void* self, void* rhs /* src: GUESS (medium) */, Opaque_140bf6f30_a3* other /* src: GUESS (medium) */) {
+    if (self != rhs)
+        hkMatrixNm_assign(self, rhs, other);
+    return hkMatrixNm_sub(self, other);
 }

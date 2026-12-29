@@ -155,7 +155,7 @@ struct RefGuard_1408f71e0 {
 }
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
 extern "C" char Actor_UsesHorseControls(Actor* self);  // 1406ab930
-extern "C" void WrapAngleToRange(float* a1, float a2, float a3);  // 14055d520
+extern "C" void WrapAngleToRange(float* value, float rangeMin, float rangeMax);  // 14055d520
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_1417ed6b0;

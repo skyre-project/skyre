@@ -27,10 +27,10 @@ struct Opaque_14093a700_fadeObject;
 // Opaque_14093a700_fadeTarget: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14093a700_fadeTarget;
 extern "C" long long* GFxValue_assign(long long* slot /* src: GUESS (low) */, long long* source /* src: GUESS (low) */);  // 1405759c0
-extern "C" unsigned char GFxValue_ObjectInterface_GotoAndPlay_f5e50(void** a1, void* a2, void* a3, unsigned char a4);  // 140cf5e50
+extern "C" unsigned char GFxValue_ObjectInterface_GotoAndPlay_f5e50(void** self, void* pdata, void* frame, unsigned char stop);  // 140cf5e50
 extern "C" void HUDData_GenerateHUDMessage(const char* name, bool on);  // 140936340
-extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** a1, void* a2, int a3, unsigned char a4);  // 140cf5dc0
-extern "C" char GFxValue_ObjectInterface_SetText_f8450(void** a1, void* a2, void* a3, unsigned char a4);  // 140cf8450
+extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** self, void* characterHandle, int frame, unsigned char stop);  // 140cf5dc0
+extern "C" char GFxValue_ObjectInterface_SetText_f8450(void** self, void* pdata, void* ptext, unsigned char ishtml);  // 140cf8450
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

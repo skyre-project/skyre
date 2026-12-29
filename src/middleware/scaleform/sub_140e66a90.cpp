@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140e66a90_a1) == 0x38, "Struct_140e66a90_a1 layout")
 }
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
 extern "C" unsigned char sub_140e05000(char* a, void* out, void* ctx, float f, void* z);
-extern "C" long long GFxFillStyle_Apply(unsigned char* a1, GFxDisplayContext* a2, float a3, void* a4);
+extern "C" long long GFxFillStyle_Apply(unsigned char* self, GFxDisplayContext* a2, float scaleMultiplier, void* s9gImgAdjust);
 
 namespace {
 struct Out28 {  // sub_140e05000's 0x28-byte out record (+8 holds a 24-byte cxform built by sub_140d03aa0)

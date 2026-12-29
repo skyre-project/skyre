@@ -41,7 +41,7 @@ extern "C" char* DAT_14369acb8;
 extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long UI_DialogYesNo_InitChildWidgets(void* self, void* out16, long long a2, void* v19, void* v17);  // 1415e8080
+extern "C" long long UI_DialogYesNo_InitChildWidgets(void* self, void* out16, long long labelText, void* yesHandler, void* noHandler);  // 1415e8080
 extern "C" void std_vector_EmplaceReallocate_2f9c0(void* vec, void* pos, void* item);  // 14012f9c0
 typedef unsigned long long u64;
 extern "C" char DAT_1420da571;
@@ -78,7 +78,7 @@ extern "C" char DAT_141b5c180[];
 // sub_1416049c0  name: Options::CreateYesNoDialog  // src: GUESS (confidence: medium) (allocates 0x148-byte UI_DialogYesNo, sets vtable, appends to global list; sole caller is RegisterCre)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1416049c0: build UI_DialogYesNo (0x148 bytes), run callbacks on two source objects, append to global list.
-long long Options::CreateYesNoDialog(long long a2, Struct_1416049c0* a3__p, void* a4__p) {
+long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) */, Struct_1416049c0* a3__p, void* a4__p) {
     SKD_FN(1416049c0);
     Struct_1416049c0* sourceB = a3__p;
     Struct_1416049c0_a3* sourceA = (Struct_1416049c0_a3*)a4__p;
@@ -133,7 +133,7 @@ long long Options::CreateYesNoDialog(long long a2, Struct_1416049c0* a3__p, void
         if (srcB)
             statusB = (*(long long (**)(void*, void*))(*(char**)srcB + 0))(srcB, resultB);
     }
-    ret = UI_DialogYesNo_InitChildWidgets(dialog, &outBuf, a2, resultB, resultA);  // src: GUESS (low)
+    ret = UI_DialogYesNo_InitChildWidgets(dialog, &outBuf, labelText, resultB, resultA);  // src: GUESS (low)
     dialogSlot = dialog;
     {
         Struct_1416049c0_list* list = (Struct_1416049c0_list*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)

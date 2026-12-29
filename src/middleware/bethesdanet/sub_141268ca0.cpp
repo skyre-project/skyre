@@ -2,7 +2,7 @@
 // Uninitialized copy of 0xC0-byte elements via sub_1412638b0.
 #include <stdint.h>
 
-extern "C" void unknown_copy_constructor(void* a1, const void* a2);  // 1412638b0
+extern "C" void unknown_copy_constructor(void* self, const void* other);  // 1412638b0
 
 namespace {
 struct ElemC0 {

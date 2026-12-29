@@ -65,6 +65,7 @@ struct AllocF {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140917a90(BGSConstructibleObject* a1, Struct_140917a90_a2* a2) {
     for (unsigned i = 0; i < a1->requiredItems.numContainerObjects; ++i) {
         char** arr = (char**)a1->requiredItems.containerObjects;
@@ -78,7 +79,7 @@ extern "C" int sub_140917a90(BGSConstructibleObject* a1, Struct_140917a90_a2* a2
             v11 = sub_140239600(flt, v9, (char*)&f);  // retail r8 = &f (the QIF temp)
         else
             v11 = 0;
-        char* v12 = (char*)TESForm_GetFullName(v9);
+        char* fullName = (char*)TESForm_GetFullName(v9);
         AllocF af;
         af.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         af.owner = (char*)a2;
@@ -86,7 +87,7 @@ extern "C" int sub_140917a90(BGSConstructibleObject* a1, Struct_140917a90_a2* a2
         af.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         if (v13 != 0xFFFFFFFFu) {
             Struct_140917a90_e* e = &((Struct_140917a90_e*)a2->unk00)[v13];
-            e->unk00 = v12;
+            e->unk00 = fullName;
             int t = 0;
             if (v11 >= 0) t = v11;
             e->unk08 = t;

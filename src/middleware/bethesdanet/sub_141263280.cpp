@@ -9,8 +9,8 @@ struct Struct_141263280_p {
 };
 static_assert(sizeof(Struct_141263280_p) == 0x20, "Struct_141263280_p layout");
 }
-extern "C" long long* std_vector_vector_Copy_6cb90(long long* a1, long long* a2);  // 14126cb90
-extern "C" char* bnet_FixedVector_unsigned_int64_CopyInline(char* a1, char* a2);  // 14126f490
+extern "C" long long* std_vector_vector_Copy_6cb90(long long* a1, long long* other);  // 14126cb90
+extern "C" char* bnet_FixedVector_unsigned_int64_CopyInline(char* self, char* a2);  // 14126f490
 
 namespace {
 struct SelfGuard {
@@ -20,10 +20,10 @@ struct SelfGuard {
 };
 }
 
-extern "C" long long* sub_141263280(long long* self, long long* a2) {
+extern "C" long long* sub_141263280(long long* self, long long* other /* src: GUESS (medium) */) {
     SelfGuard g(self);
-    std_vector_vector_Copy_6cb90(self, a2);
+    std_vector_vector_Copy_6cb90(self, other);
     ((Struct_141263280_p*)g.p)->unk18 = 0;
-    bnet_FixedVector_unsigned_int64_CopyInline((char*)self, (char*)a2);
+    bnet_FixedVector_unsigned_int64_CopyInline((char*)self, (char*)other);
     return self;
 }

@@ -31,12 +31,12 @@ extern "C" char DAT_141b58020[];
 
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void* GStringBuffer_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdcb0
+extern "C" void* GStringBuffer_AppendChar(unsigned long long* self, unsigned int ch);  // 140cfdcb0
 extern "C" void GStringBuffer_Clear(char* a);  // 140cfe2e0
-extern "C" long long GString_GetFirstCharAt(unsigned long long* a1, long long a2, unsigned long long* a3);  // 140cfea80
-extern "C" long long GStringBuffer_GetLength(char* a1);  // 140cfeba0
+extern "C" long long GString_GetFirstCharAt(unsigned long long* packedHandle, long long count, unsigned long long* outCursor);  // 140cfea80
+extern "C" long long GStringBuffer_GetLength(char* self);  // 140cfeba0
 extern "C" unsigned int sub_140cfebe0(char* a, char* b);
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
@@ -55,7 +55,7 @@ struct ValObj {
 };
 }
 
-extern "C" unsigned char sub_140d87f70(GASEnvironment* a1, void* a2, unsigned long long* a3) {
+extern "C" unsigned char sub_140d87f70(GASEnvironment* environment /* src: GUESS (low) */, void* objectInterface /* src: GUESS (low) */, unsigned long long* packedHandle /* src: GUESS (medium) */) {
     StrBuf buf1;
     StrBuf buf2;
     unsigned long long iter;
@@ -66,14 +66,14 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* a1, void* a2, unsigned lo
     GStringBuffer_ctor_fcaa0((char*)&buf1, GMemory_pGlobalHeap);
     GStringBuffer_ctor_fcaa0((char*)&buf2, GMemory_pGlobalHeap);
 
-    if ((*(unsigned long long*)(*a3 & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) == 0) {
+    if ((*(unsigned long long*)(*packedHandle & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) == 0) {
         sub_140cfd1d0((char*)&buf2);
         sub_140cfd1d0((char*)&buf1);
         return 0;
     }
 
     bool inName = true;
-    unsigned int ch = GString_GetFirstCharAt(a3, 0, &iter);
+    unsigned int ch = GString_GetFirstCharAt(packedHandle, 0, &iter);
     char* emptyStr = str_Empty_19;
 
     while (ch != 0) {
@@ -81,7 +81,7 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* a1, void* a2, unsigned lo
             ch = 0x0A;
         if (ch == 0x26) {
             char* valPtr = buf2.data ? buf2.data : emptyStr;
-            long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&a1->StringContext_pContext))->StringManager;
+            long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
             Struct_140d87f70_sVal* sVal = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
             ++sVal->unk10;
             val.str = (void**)sVal;
@@ -90,13 +90,13 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* a1, void* a2, unsigned lo
 
             char* keyPtr = buf1.data ? buf1.data : emptyStr;
             flag = 0;
-            mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&a1->StringContext_pContext))->StringManager;
+            mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
             Struct_140d87f70_sVal* sKey = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, keyPtr, buf1.size);
             keyStr = (Struct_140d87f70_keyStr*)sKey;
             ++sKey->unk10;
 
-            (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)a2 + 0x18))(
-                a2, (char*)a1, (void***)&keyStr, &val, &flag);
+            (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
+                objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
             if ((keyStr->unk10)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)keyStr);
@@ -116,12 +116,12 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* a1, void* a2, unsigned lo
         } else {
             GStringBuffer_AppendChar((unsigned long long*)&buf2, ch);
         }
-        ch = sub_140cfebe0((char*)a3, (char*)&iter);
+        ch = sub_140cfebe0((char*)packedHandle, (char*)&iter);
     }
 
     if (GStringBuffer_GetLength((char*)&buf1) != 0) {
         char* valPtr = buf2.data ? buf2.data : emptyStr;
-        long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&a1->StringContext_pContext))->StringManager;
+        long long mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
         Struct_140d87f70_sVal* sVal = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, valPtr, buf2.size);
         ++sVal->unk10;
         val.str = (void**)sVal;
@@ -131,13 +131,13 @@ extern "C" unsigned char sub_140d87f70(GASEnvironment* a1, void* a2, unsigned lo
         flag = 0;
         if (buf1.data)
             emptyStr = buf1.data;
-        mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&a1->StringContext_pContext))->StringManager;
+        mgr = *(long long*)&((GASGlobalContext*)(*(int64_t*)&environment->StringContext_pContext))->StringManager;
         Struct_140d87f70_sVal* sKey = (Struct_140d87f70_sVal*)GASStringManager_CreateStringNode_0a130(mgr, emptyStr, buf1.size);
         keyStr = (Struct_140d87f70_keyStr*)sKey;
         ++sKey->unk10;
 
-        (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)a2 + 0x18))(
-            a2, (char*)a1, (void***)&keyStr, &val, &flag);
+        (*(void(__fastcall**)(void*, char*, void***, ValObj*, char*))(*(char**)objectInterface + 0x18))(
+            objectInterface, (char*)environment, (void***)&keyStr, &val, &flag);
 
         if ((keyStr->unk10)-- == 1)
             GASStringNode_ReleaseNode((Obj*)keyStr);

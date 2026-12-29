@@ -20,7 +20,7 @@ extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
-extern "C" void WeakPtr_Lock_132d0(char* a1, void* a2);  // 1414132d0
+extern "C" void WeakPtr_Lock_132d0(char* weakPtr, void* outPtr);  // 1414132d0
 
 namespace {
 struct RefBlock {

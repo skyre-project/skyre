@@ -275,7 +275,7 @@ extern "C" void bhkICharOrientationController_dtor(void** a) throw(...);  // 141
 extern "C" void crt_global_delete(void* p, unsigned long long size) throw(...);  // 141177a80
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void bhkQuadOrientationController_FindSupportPoint(bhkQuadOrientationController* a1, bhkCharacterController* a2, int idx, void* out);
+extern "C" void bhkQuadOrientationController_FindSupportPoint(bhkQuadOrientationController* self, bhkCharacterController* controller, int idx, void* out);
 extern "C" float atanf_a9936(float x);
 extern "C" float DAT_1418e2960;
 extern "C" float DAT_1420d1984;

@@ -7,7 +7,7 @@ struct NiObjectNET;
 extern "C" char DAT_14331c618[];
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(NiObjectNET* param_1, NiExtraData* param_2);  // 140eead40
+extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(NiObjectNET* self, NiExtraData* node);  // 140eead40
 namespace {
 struct LockRelease {
     char* l;  // src: GUESS (medium)

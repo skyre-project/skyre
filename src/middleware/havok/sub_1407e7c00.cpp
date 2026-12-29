@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1407e7c00_v7) == 0xF4, "Struct_1407e7c00_v7 layout")
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
-extern "C" void hkpAllRayHitTempCollector_ctor(void* a1);  // 1406b9ee0
+extern "C" void hkpAllRayHitTempCollector_ctor(void* self);  // 1406b9ee0
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);  // 14107cb70
 
@@ -157,17 +157,17 @@ struct RefPtr {
 
 }  // namespace
 
-extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* a2, Actor* a3) {
+extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* pos /* src: GUESS (low) */, Actor* target /* src: GUESS (low) */) {
     Struct_1407e7c00_sub40* sub40 = (Struct_1407e7c00_sub40*)a1->data.objectReference;
     if ((sub40->unkDC >> 4) & 1) {
         return true;
     }
 
     Struct_1407e7c00_v7* v7 = nullptr;
-    if (a3) {
-        v7 = (Struct_1407e7c00_v7*)a3->Get3D2();
+    if (target) {
+        v7 = (Struct_1407e7c00_v7*)target->Get3D2();
     }
-    if ((char*)a3 == TESObjectREFR_pPlayerRefr) {
+    if ((char*)target == TESObjectREFR_pPlayerRefr) {
         char* g = g_pPlayer;
         v7 = (Struct_1407e7c00_v7*)(*(char*(__fastcall**)(char*, uint32_t))(*(char**)g + 0x378))(g, 0);
     }
@@ -175,7 +175,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* a2, Actor* a3) {
         return false;
     }
 
-    TESObjectCELL* cell = a3->parentCell;
+    TESObjectCELL* cell = target->parentCell;
     if (!cell) {
         return false;
     }
@@ -201,7 +201,7 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* a2, Actor* a3) {
     rayInfo.zero_b0 = _mm_setzero_si128();
     rayInfo.zero_c0 = 0;
 
-    char* char_ref = ((char)a3->formType == 0x3E) ? (char*)a3 : nullptr;
+    char* char_ref = ((char)target->formType == 0x3E) ? (char*)target : nullptr;
     uint32_t col_group;
     if (char_ref && Actor_GetCharController(char_ref) != nullptr) {
         bhkCharacterController* ctrl = (bhkCharacterController*)Actor_GetCharController(char_ref);
@@ -224,12 +224,12 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* a2, Actor* a3) {
     float dy = scale * a1->negativeVelocity.y;
     float dx = scale * a1->negativeVelocity.x;
 
-    float sx = dx + a2[0];
-    a2[0] = sx;
-    float sy = dy + a2[1];
-    a2[1] = sy;
-    float sz = dz + a2[2];
-    a2[2] = sz;
+    float sx = dx + pos[0];
+    pos[0] = sx;
+    float sy = dy + pos[1];
+    pos[1] = sy;
+    float sz = dz + pos[2];
+    pos[2] = sz;
 
     rayInfo.filter_info = col_group | 0x2B;
 
@@ -273,9 +273,9 @@ extern "C" unsigned int sub_1407e7c00(Explosion* a1, float* a2, Actor* a3) {
 
     while (i < collector.size) {
         float frac = ((Struct_1407e7c00_hits*)((char*)hits + offset))->unk10;
-        float diff_z = (target_z - a2[2]) * frac;
-        float diff_y = (target_y - a2[1]) * frac;
-        float diff_x = (target_x - a2[0]) * frac;
+        float diff_z = (target_z - pos[2]) * frac;
+        float diff_y = (target_y - pos[1]) * frac;
+        float diff_x = (target_x - pos[0]) * frac;
 
         if ((double)a1->negativeVelocity.z < thresh_dir) {
             float dist_sq = (diff_x * diff_x + diff_y * diff_y) + diff_z * diff_z;

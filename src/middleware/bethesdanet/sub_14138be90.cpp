@@ -7,15 +7,15 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14138be90(void* a1) {
+extern "C" void* sub_14138be90(void* request /* src: GUESS (low) */) {
     void* result = 0;
-    if (a1) {
-        result = (*(void* (**)(void*, int))(*(char**)a1 + 0))(a1, 0);
+    if (request) {
+        result = (*(void* (**)(void*, int))(*(char**)request + 0))(request, 0);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             result = f;
             if (f)
-                return ((void* (*)(void*))f)(a1);
+                return ((void* (*)(void*))f)(request);
         }
     }
     return result;

@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140c61a40_a1) == 0x28, "Struct_140c61a40_a1 layout")
 
 extern "C" int hkMapBase_findKey(void* p, unsigned long long k);  // 140aa6700
 
-extern "C" int sub_140c61a40(Struct_140c61a40_a1* self, unsigned long long a2, int index /* src: GUESS (medium) */) {
+extern "C" int sub_140c61a40(Struct_140c61a40_a1* self, unsigned long long key /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
     long long unk00 = self->unk00;
     long long wordIndex = 2LL * index;
     int result = ((Struct_140c61a40_unk00_el*)unk00)[index].unk08;
@@ -57,7 +57,7 @@ extern "C" int sub_140c61a40(Struct_140c61a40_a1* self, unsigned long long a2, i
         result = index;
         _mm_storeu_si128((__m128i*)element, _mm_loadu_si128((__m128i*)&((Struct_140c61a40_unk00_el*)unk00)[savedResult]));
     } else {
-        Struct_140c61a40_v11* entry = &((Struct_140c61a40_v11*)self->unk10)[(long long)hkMapBase_findKey(&self->unk10, a2)];
+        Struct_140c61a40_v11* entry = &((Struct_140c61a40_v11*)self->unk10)[(long long)hkMapBase_findKey(&self->unk10, key)];
         unk20 = *(int*)&entry->unk08;
         if (unk20 == index) {
             entry->unk08 = -1;

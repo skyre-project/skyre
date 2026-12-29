@@ -16,10 +16,10 @@ extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
-extern "C" void sub_1405ae4b0(Struct_1405ae4b0_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, void* a4) {
+extern "C" void sub_1405ae4b0(Struct_1405ae4b0_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
     unsigned long long v8[87];
     if (*a2 == 0) {
-        BSPlatform_BSUserContent_ctor_84ba0(v8, a4);
+        BSPlatform_BSUserContent_ctor_84ba0(v8, other);
         MarketplaceContent_AddOrUpdate(v8);
         BSPlatform_BSUserContent_dtor_5d0f0(v8);
     }

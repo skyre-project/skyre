@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" void GArrayDataBase_GFxLineStyle_Reserve_7a7e0(void* a1, void* a2, long long a3);  // 140e7a7e0
+extern "C" void GArrayDataBase_GFxLineStyle_Reserve_7a7e0(void* self, void* pheapAddr, long long newCapacity);  // 140e7a7e0
 
 namespace {
 struct Elem16 {

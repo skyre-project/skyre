@@ -26,15 +26,15 @@ struct Struct_140dcd440_p {
 static_assert(sizeof(Struct_140dcd440_p) == 0x10, "Struct_140dcd440_p layout");
 }
 
-extern "C" uint64_t GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void* a1, void* a2, uint64_t newMask);  // 140dcea60
+extern "C" uint64_t GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void* self, void* heapOwner, uint64_t newMask);  // 140dcea60
 
-extern "C" uint64_t sub_140dcd440(Struct_140dcd440_a1* table /* src: GUESS (medium) */, Opaque_140dcd440_a2* a2) {
+extern "C" uint64_t sub_140dcd440(Struct_140dcd440_a1* table /* src: GUESS (medium) */, Opaque_140dcd440_a2* heapOwner /* src: GUESS (medium) */) {
     Struct_140dcd440_p* p = table->unk00;
     if (!p)
-        return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, a2, 8);
+        return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, heapOwner, 8);
     uint64_t mask = p->unk08;
     uint64_t count = p->unk00;
     if (5 * count <= 4 * mask + 4)
         return count;
-    return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, a2, 2 * mask + 2);
+    return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, heapOwner, 2 * mask + 2);
 }

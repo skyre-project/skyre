@@ -78,13 +78,13 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" char BSScatterTable_Insert_b64f0(char* a1, unsigned* a2, volatile long** a3, void* a4);  // 1409b64f0
 extern "C" char BSTHashMap_Insert_b6a90(char* a1, unsigned* a2, volatile long** a3, void* a4);  // 1409b6a90
 extern "C" char BSTHashMap_Insert_b6c80(char* a1, unsigned* a2, volatile long** a3, void* a4);  // 1409b6c80
-extern "C" void ClearSharedEntryArray(char* a1);  // 1409b7100
-extern "C" void ReleaseEntryArray_b7200(char* a1);  // 1409b7200
-extern "C" unsigned char BSTHashMapBase_GetAt_b7860(char* a1, unsigned* a2, long** a3);  // 1409b7860
-extern "C" unsigned char BSTHashMap_Lookup_b7930(char* a1, unsigned* a2, volatile signed __int32** a3);  // 1409b7930
+extern "C" void ClearSharedEntryArray(char* arr);  // 1409b7100
+extern "C" void ReleaseEntryArray_b7200(char* self);  // 1409b7200
+extern "C" unsigned char BSTHashMapBase_GetAt_b7860(char* self, unsigned* key, long** outRef);  // 1409b7860
+extern "C" unsigned char BSTHashMap_Lookup_b7930(char* map, unsigned* key, volatile signed __int32** outRef);  // 1409b7930
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" void BSFixedString_Release(void* a1);  // 140eb1100
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
 namespace {

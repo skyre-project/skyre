@@ -72,8 +72,8 @@ static_assert(sizeof(Struct_140d7f870_a2) == 0x10, "Struct_140d7f870_a2 layout")
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0: AddRef
 extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0: Release
 extern "C" long long BSTHashMap_BSFixedString_FindIndex(char* tbl, unsigned long long* key);  // 140d7ae60
-extern "C" long long GFxResourceBinding_GetResourceData_Locked_80f00(char* a1, void** out, unsigned int idx);  // 140d80f00
-extern "C" GFxResource* GFxResourceHandle_GetResourceAndBinding(void* a1, char* a2);  // 140d80e50
+extern "C" long long GFxResourceBinding_GetResourceData_Locked_80f00(char* self, void** out, unsigned int idx);  // 140d80f00
+extern "C" GFxResource* GFxResourceHandle_GetResourceAndBinding(void* self, char* binding);  // 140d80e50
 extern "C" void GArrayDataBase_GPtr_GFxMovieDefImpl_Reserve(void* arr, void* owner, unsigned long long n);  // 140d81f90
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -91,7 +91,7 @@ struct PtrArr {
 };
 }  // namespace
 
-extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* a2, unsigned long long a3, void* a4) {
+extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* pdata /* src: GUESS (medium) */, unsigned long long a3, void* a4) {
     Struct_140d7f870_state* state = (Struct_140d7f870_state*)((Struct_140d7f870_unk18*)(((Struct_140d7f870_unk38*)(*(void**)&a1->pBindData))->unk18))->unk40;
     int v40 = 0;
     HitRec hit;
@@ -132,16 +132,16 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* a2, unsi
     bool result;
     if (found) {
         if (hit.kind == 1) {
-            GFxResourceBinding_GetResourceData_Locked_80f00((char*)&impl->ResourceBinding_pHeap, (void**)a2, (unsigned int)(unsigned long long)hit.res);
-            result = a2->unk00 != 0;
+            GFxResourceBinding_GetResourceData_Locked_80f00((char*)&impl->ResourceBinding_pHeap, (void**)pdata, (unsigned int)(unsigned long long)hit.res);
+            result = pdata->unk00 != 0;
         } else {
-            a2->unk08 = &impl->ResourceBinding_pHeap;
+            pdata->unk08 = &impl->ResourceBinding_pHeap;
             void* r = GFxResourceHandle_GetResourceAndBinding(&hit, (char*)((Struct_140d7f870_unk38*)(*(void**)&a1->pBindData))->unk30);
             if (r)
                 GFxResource_AddRef_077d0(r);
-            if (a2->unk00)
-                GFxResource_Release_07fb0(a2->unk00);
-            a2->unk00 = r;
+            if (pdata->unk00)
+                GFxResource_Release_07fb0(pdata->unk00);
+            pdata->unk00 = r;
             result = r != 0;
         }
     } else {
@@ -184,7 +184,7 @@ extern "C" bool sub_140d7f870(GFxMovieDefImpl* a1, Struct_140d7f870_a2* a2, unsi
         bool hitChild = false;
         while (j < n) {
             void* c = arr.data[j];
-            if (c && sub_140d7f870((GFxMovieDefImpl*)c, a2, a3, 0)) {
+            if (c && sub_140d7f870((GFxMovieDefImpl*)c, pdata, a3, 0)) {
                 hitChild = true;
                 break;
             }

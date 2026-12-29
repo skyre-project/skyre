@@ -4,7 +4,7 @@ struct Opaque_140223f80_target;
 
 // Opaque_140223f80_source: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140223f80_source;
-extern "C" char sub_140225f90(void* a1, void* a2, unsigned int* out, unsigned char flag);
+extern "C" char sub_140225f90(void* node, void* target, unsigned int* out, unsigned char flag);
 
 extern "C" unsigned int sub_140223f80(Opaque_140223f80_target* target /* src: GUESS (low) */, Opaque_140223f80_source* source /* src: GUESS (low) */, unsigned char flag /* src: GUESS (low) */) {
     unsigned int outValue = 0;  // src: GUESS (medium)

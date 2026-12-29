@@ -11,15 +11,15 @@ struct Provider {
 };
 
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" void Journal_InputMapping_FillButtons(void* a1, void* a2, void* a3);  // 1409a83c0
-extern "C" void RemapHandler_Finish(char* a1);  // 1409a8d00
-extern "C" unsigned char sub_140ceee40(void* a1, void* a2, unsigned a3, int a4);
+extern "C" void RemapHandler_Finish(char* entry);  // 1409a8d00
+extern "C" unsigned char sub_140ceee40(void* self, void* eventID, unsigned device, int a4);
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
@@ -58,7 +58,8 @@ struct RemapHandler {
 };
 }  // namespace
 
-extern "C" long long sub_1409a8af0(RemapHandler* a1, InputEvent** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1409a8af0(RemapHandler* entry /* src: GUESS (medium) */, InputEvent** a2) {
     InputEvent* ev = *a2;
     if (ev && ev->eventType == 0) {
         bool validDevice = false;
@@ -79,40 +80,40 @@ extern "C" long long sub_1409a8af0(RemapHandler* a1, InputEvent** a2) {
         }
         if (ev->value != 0.0f && ev->heldDownSecs == 0.0f) {
             char* str = nullptr;
-            BSFixedString_ctor_b0f90(&str, a1->unk10);
+            BSFixedString_ctor_b0f90(&str, entry->unk10);
             bool success = false;
             if (sub_140ceee40(ControlMap_pInstance, &str, ev->deviceType, ev->idCode)) {
                 success = true;
-                GFxValue_ObjectInterface_RemoveElements(a1->val18.pObjectInterface, (char*)a1->val18.value, 0, -1);
+                GFxValue_ObjectInterface_RemoveElements(entry->val18.pObjectInterface, (char*)entry->val18.value, 0, -1);
                 GFxValue dummy = {nullptr, 0, 0, 0};
-                Journal_InputMapping_FillButtons(a1->unk08, &a1->val18, &dummy);
+                Journal_InputMapping_FillButtons(entry->unk08, &entry->val18, &dummy);
             }
 
             Provider resp;
             resp.vftable = vtbl_14196f5d8;
             EHVectorConstructorIterator(resp.args, 0x18, 2, (void(__cdecl*)(void*))GFxValue_ctor_75550, (void(__cdecl*)(void*))GFxValue_Release);
 
-            GFxValue* arg1 = (GFxValue*)(resp.args + 0x18);
+            GFxValue* tag = (GFxValue*)(resp.args + 0x18);
             GFxValue tmp;
             tmp.pObjectInterface = nullptr;
             tmp.type = 2;
             *(unsigned char*)&tmp.value = success ? 1 : 0;
             resp.count = 2;
 
-            if ((arg1->type >> 6) & 1) {
-                GFxValue_ObjectInterface_ObjectRelease(arg1->pObjectInterface, (char*)arg1, (int*)arg1->value);
-                arg1->pObjectInterface = nullptr;
+            if ((tag->type >> 6) & 1) {
+                GFxValue_ObjectInterface_ObjectRelease(tag->pObjectInterface, (char*)tag, (int*)tag->value);
+                tag->pObjectInterface = nullptr;
             }
 
             unsigned int t = tmp.type;
             void* pObj = tmp.pObjectInterface;
-            arg1->type = t;
+            tag->type = t;
             long long val = tmp.value;
-            arg1->value = val;
+            tag->value = val;
 
             if ((t >> 6) & 1) {
-                arg1->pObjectInterface = pObj;
-                GFxValue_ObjectInterface_ObjectAddRef(pObj, (char*)arg1, (int*)val);
+                tag->pObjectInterface = pObj;
+                GFxValue_ObjectInterface_ObjectAddRef(pObj, (char*)tag, (int*)val);
                 val = tmp.value;
                 t = tmp.type;
                 pObj = tmp.pObjectInterface;
@@ -122,8 +123,8 @@ extern "C" long long sub_1409a8af0(RemapHandler* a1, InputEvent** a2) {
                 GFxValue_ObjectInterface_ObjectRelease(pObj, (char*)&tmp, (int*)val);
             }
 
-            FxValue_AssignAndInvokeCall(a1->unk08, (int*)"FinishRemapMode", &resp);
-            RemapHandler_Finish((char*)a1);
+            FxValue_AssignAndInvokeCall(entry->unk08, (int*)"FinishRemapMode", &resp);
+            RemapHandler_Finish((char*)entry);
             CRT_EHVectorDestructorIterator(resp.args, 0x18, 2, (void (*)(void*))GFxValue_Release);
             resp.vftable = vtbl_14196f398;
             BSFixedString_Release(&str);

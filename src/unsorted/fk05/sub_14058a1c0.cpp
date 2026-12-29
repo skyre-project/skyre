@@ -119,7 +119,7 @@ struct Rec {
 }
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" void* std_shared_ptr_assign_8eec0(void** dest, void** src);  // 14058eec0
 extern "C" void DownloadQueue_Update();  // 14059bc40
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0

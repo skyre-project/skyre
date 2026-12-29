@@ -30,8 +30,8 @@ struct Struct_140512ac0_self {
 static_assert(sizeof(Struct_140512ac0_self) == 0x170, "Struct_140512ac0_self layout");
 }
 
-extern "C" long long sub_1405128a0(void* a1);
-extern "C" long long BSResource_ClaimTableSlot(void* a1, BSResourceCacheSlot* a2);  // 140513730
+extern "C" long long sub_1405128a0(void* self);
+extern "C" long long BSResource_ClaimTableSlot(void* tableBase, BSResourceCacheSlot* node);  // 140513730
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void EmptyFunction_12d60(void* p);  // 140512d60

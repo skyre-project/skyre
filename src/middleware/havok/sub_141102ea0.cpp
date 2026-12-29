@@ -39,7 +39,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" long long crt_getShapeChildren(char* a, void* out);  // 141103010
-extern "C" long long sub_141102ea0(Struct_141102ea0_a1* a1, char* a2);
+extern "C" long long sub_141102ea0(Struct_141102ea0_a1* self, char* a2);
 
 extern "C" long long sub_141102ea0(Struct_141102ea0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */) {
     long long unk08 = self->unk08;

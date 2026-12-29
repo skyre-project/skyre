@@ -44,7 +44,7 @@ extern "C" char DAT_1418e63b0[];
 extern "C" char str_1418455a0[];
 extern "C" char DAT_14181cae8[];
 extern "C" void* BGSStoryEventManager_func();
-extern "C" unsigned int BGSStoryEventManager_RegisterEvent(BGSStoryEventManager* p1, void* p2, void* p3, void* p4, unsigned char p5);
+extern "C" unsigned int BGSStoryEventManager_RegisterEvent(BGSStoryEventManager* self, void* str, void* p3, void* ptr, unsigned char flagIn);
 extern "C" unsigned int* BGSStoryEventMember_ctor(void* self, unsigned int id, void* arg, void* b);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
 

@@ -24,8 +24,8 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" void* std_shared_ptr_ctor_eb860(void** a1, void* a2);  // 1412eb860
-extern "C" void sub_1412ebae0(long long* a1);
+extern "C" void* std_shared_ptr_ctor_eb860(void** self, void* object);  // 1412eb860
+extern "C" void sub_1412ebae0(long long* self);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" __declspec(noreturn) void std_Xbad_function_call();
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* from, void* to, int is_ref);  // 1415a97da
@@ -66,8 +66,8 @@ struct SharedPtrVoid {
 
 }  // namespace
 
-extern "C" void sub_1412ec3d0(unsigned long long a1, int a2, long long* a3) {
-    void* req = BSPlatform_BSAsyncRequestMap_Find(a1);
+extern "C" void sub_1412ec3d0(unsigned long long key /* src: GUESS (medium) */, int a2, long long* a3) {
+    void* req = BSPlatform_BSAsyncRequestMap_Find(key);
     if (req) {
         Struct_1412ec3d0_castReq* castReq = (Struct_1412ec3d0_castReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14218ecd0, 0);
         if (castReq && castReq->unk80) {
@@ -106,7 +106,7 @@ extern "C" void sub_1412ec3d0(unsigned long long a1, int a2, long long* a3) {
                 }
 
                 unsigned long long sizeArg = totalSize2;
-                unsigned long long keyArg = a1;
+                unsigned long long keyArg = key;
                 int resArg = a2;
 
                 void* target = castReq->unk80;
@@ -117,7 +117,7 @@ extern "C" void sub_1412ec3d0(unsigned long long a1, int a2, long long* a3) {
                     target, &resArg, &keyArg, &spCopy, &sizeArg);
             }
         }
-        BSPlatform_BSAsyncRequestMap_Remove(a1);
+        BSPlatform_BSAsyncRequestMap_Remove(key);
     }
     if (a3) {
         sub_1412ebae0(a3);

@@ -4,7 +4,7 @@
 #include "types/hkSubString.h"
 #include "global_names.h"
 extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
-extern "C" float hkString_atof(const char* a1);  // 140aa5ad0
+extern "C" float hkString_atof(const char* in);  // 140aa5ad0
 extern "C" char* hkSubString_equals_bb490(char* self, char* out, char* key);  // 140abb490
 extern "C" char* DAT_141a1edc8[];
 extern "C" unsigned int DAT_141a1edb0[];

@@ -2,7 +2,7 @@
 // sub_140abaa50: if sub_140aba8f0(a1,a2) >= 0 return *(i64*)(a1+0x10) + result, else 0
 #include "types/hkTrackerTypeTreeTextCache.h"
 #include "types/hkTrackerTypeTreeNode.h"
-extern "C" int hkTrackerTypeTreeTextCache_getTypeIndex(hkTrackerTypeTreeTextCache* a1, void* a2);
+extern "C" int hkTrackerTypeTreeTextCache_getTypeIndex(hkTrackerTypeTreeTextCache* self, void* type);
 
 extern "C" long long sub_140abaa50(hkTrackerTypeTreeTextCache* self, hkTrackerTypeTreeNode* type) {
     int v = hkTrackerTypeTreeTextCache_getTypeIndex(self, type);

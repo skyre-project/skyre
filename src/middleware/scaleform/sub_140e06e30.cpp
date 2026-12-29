@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140e06e30_p) == 0xB0, "Struct_140e06e30_p layout");
 extern "C" int GFxDrawingContext_AddLineStyle(void* a, void* b);  // 140e06ca0
 extern "C" GFxFillStyle* GFxLineStyle_CreateComplexFill(long long a);  // 140e04690
 
-extern "C" GFxFillStyle* sub_140e06e30(GFxDrawingContext* a1) {
-    if (!a1->FreshLineStyle)
-        a1->PathPacker_Line = GFxDrawingContext_AddLineStyle(a1->Shapes, &a1->LineStyle);
-    Struct_140e06e30_p* p = (Struct_140e06e30_p*)a1->Shapes;
+extern "C" GFxFillStyle* sub_140e06e30(GFxDrawingContext* drawingContext /* src: GUESS (low) */) {
+    if (!drawingContext->FreshLineStyle)
+        drawingContext->PathPacker_Line = GFxDrawingContext_AddLineStyle(drawingContext->Shapes, &drawingContext->LineStyle);
+    Struct_140e06e30_p* p = (Struct_140e06e30_p*)drawingContext->Shapes;
     long long t = p->unkA0 - 0x20 + (p->unkA8 << 5);
     return GFxLineStyle_CreateComplexFill(t);
 }

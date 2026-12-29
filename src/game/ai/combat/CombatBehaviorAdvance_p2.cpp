@@ -131,13 +131,13 @@ extern "C" float DAT_14324430c;
 extern "C" float DAT_1420a1f00;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void CombatAimController_ClearAim(char* a);  // 14080a280
-extern "C" CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(void* a1, void* a2, int a3, float a4, char a5);  // 14080ab90
-extern "C" char* CombatTargetLocationSearch_ctor(char* a1, char* a2, char* a3, float a4);  // 140858db0
-extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(void* a1, void* a2);  // 14085a770
-extern "C" void* CreateFindTargetLocationCombatPath_875c0(void* a1, void* a2, void* a3, void* a4, int a5);  // 1408875c0
+extern "C" CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(void* self, void* a2, int a3, float a4, char a5);  // 14080ab90
+extern "C" char* CombatTargetLocationSearch_ctor(char* self, char* a2, char* targetForm, float a4);  // 140858db0
+extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(void* self, void* search);  // 14085a770
+extern "C" void* CreateFindTargetLocationCombatPath_875c0(void* self, void* goalSrc, void* a3, void* policySrc, int a5);  // 1408875c0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void NiPointerAssign_d9500(void* a1, void* a2);  // 1408d9500
-extern "C" char* CombatPathDestinationRef_ctor(char* a1, char* a2, float a3);  // 1408dbce0
+extern "C" void NiPointerAssign_d9500(void* self, void* rhs);  // 1408d9500
+extern "C" char* CombatPathDestinationRef_ctor(char* self, char* target, float radius);  // 1408dbce0
 extern "C" void CombatAIFormulas_CalcAdvanceRanges(void* a1, void* a2, float* a3, float* a4);  // 1408f1c90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 // 140cde250

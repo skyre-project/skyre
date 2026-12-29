@@ -5,7 +5,7 @@
 #include <intrin.h>
 
 extern "C" void bnet_SmallVector_bnet_OwnedPointer_dtor(__int64* a1);  // 141390c40
-extern "C" __int64* bnet_SmallVector_assign(__int64* a1, __int64* a2);  // 1413916e0
+extern "C" __int64* bnet_SmallVector_assign(__int64* self, __int64* other);  // 1413916e0
 
 namespace {
 

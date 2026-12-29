@@ -60,7 +60,7 @@ extern "C" char DAT_1431df470[];
 extern "C" char DAT_1420d6920[];
 extern "C" char DAT_1420d6928[];
 extern "C" int DAT_14219deb8;
-extern "C" long long WorldCameraMode_SwitchWorldToLOD(void* a1);  // 1409a0a40
+extern "C" long long WorldCameraMode_SwitchWorldToLOD(void* self);  // 1409a0a40
 extern "C" void Sky_StoreCloudTextures(Sky* self);  // 140418660
 extern "C" void Sky_SetMode(Sky* self, int x);  // 140411660
 extern "C" TESWaterReflections* TESWaterSystem_FindWaterReflectionCubeMap(void* a, bool b);  // 14052cf60

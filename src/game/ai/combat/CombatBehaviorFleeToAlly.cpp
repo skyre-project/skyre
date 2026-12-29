@@ -72,8 +72,8 @@ extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" float BGSWorldLocation_GetDistanceSquared(const float* a1, const float* a2);  // 1402a0ef0
-extern "C" bool CombatManager_GetWanttoHelpGroup(void* a1, Actor* a2, char* a3);  // 140852560
+extern "C" float BGSWorldLocation_GetDistanceSquared(const float* self, const float* pos2);  // 1402a0ef0
+extern "C" bool CombatManager_GetWanttoHelpGroup(void* self, Actor* actor, char* groupOwner);  // 140852560
 extern "C" char CombatController_CheckMovement(void* ctl, void* pos, float range);  // 140563180
 extern "C" CombatPath* CombatPathUtilities_CreatePath_ece50(void* attacker, void* list, int kind);  // 1408ece50
 extern "C" bool Actor_DoesSwim(char* actor);  // 140673b00

@@ -38,6 +38,7 @@ extern "C" DWORD DAT_14325a844;
 extern "C" char DAT_1419c0528[];
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkTrackerTypeLayout* sub_140ac63a0(hkTrackerCachedHashMapLayoutHandler* self, hkTrackerTypeTreeNode* type /* src: LE_MAP */, hkTrackerLayoutCalculator* calc) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
@@ -58,8 +59,8 @@ extern "C" hkTrackerTypeLayout* sub_140ac63a0(hkTrackerCachedHashMapLayoutHandle
 
     char* cache = (char*)calc->typeCache;
     int* node = hkTrackerTypeTreeCache_newNamedNode_be2d0(cache, 0x12, "hkCachedHashMap::Elem", true);
-    char* v9 = hkTrackerTypeTreeCache_newText(cache, "hkCachedHashMap::Elem*");
-    void* parseType = hkTrackerTypeTreeParser_parseType_b9aa0(v9, cache);
+    char* typeName = hkTrackerTypeTreeCache_newText(cache, "hkCachedHashMap::Elem*");
+    void* parseType = hkTrackerTypeTreeParser_parseType_b9aa0(typeName, cache);
     if (!hkTrackerLayoutCalculator_getLayout(calc, node)) {
         tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         mm = tls->heap;

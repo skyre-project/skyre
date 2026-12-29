@@ -12,12 +12,12 @@ struct Struct_1413e5690_v6 {
 static_assert(sizeof(Struct_1413e5690_v6) == 0x217A8, "Struct_1413e5690_v6 layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* WinHttpRequest_ctor(void* obj, void* a2, void* pv);  // 141446840
+extern "C" void* WinHttpRequest_ctor(void* obj, void* body, void* pv);  // 141446840
 extern "C" void* bnet_DeleteObject_e5520(void* p);  // 1413e5520
 
-extern "C" void* sub_1413e5690(void** a1, char** a2, long long priority /* src: GUESS (medium) */, char* a4) {
+extern "C" void* sub_1413e5690(void** a1, char** body /* src: GUESS (medium) */, long long priority /* src: GUESS (medium) */, char* a4) {
     long long v9 = priority;
-    Struct_1413e5690_v6* requestBody = (Struct_1413e5690_v6*)*a2;
+    Struct_1413e5690_v6* requestBody = (Struct_1413e5690_v6*)*body;
     if (((char*)requestBody)[0x217a8]) {
         if (a4[8])
             requestBody->unk217A0 = *(long long*)a4;
@@ -28,7 +28,7 @@ extern "C" void* sub_1413e5690(void** a1, char** a2, long long priority /* src: 
         ((char*)requestBody)[0x217a8] = 1;
     }
     void* memory = g_bnet_ModDetails_dtor_pItem(0x3008);
-    a1[0] = WinHttpRequest_ctor(memory, a2, &v9);
+    a1[0] = WinHttpRequest_ctor(memory, body, &v9);
     a1[1] = (void*)bnet_DeleteObject_e5520;
     return a1;
 }

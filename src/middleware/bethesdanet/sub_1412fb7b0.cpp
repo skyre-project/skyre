@@ -12,7 +12,7 @@ struct Struct_1412fb7b0_a1 {
 static_assert(sizeof(Struct_1412fb7b0_a1) == 0x10, "Struct_1412fb7b0_a1 layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_f8590(void* out, void* pin, void* a3, unsigned long long a4);  // 1412f8590
+extern "C" void** bnet_std_Functional_ctor_f8590(void* out, void* pin, void* buffer, unsigned long long room);  // 1412f8590
 
 namespace {
 struct Holder {
@@ -24,11 +24,11 @@ struct Holder {
 };
 }
 
-extern "C" void* sub_1412fb7b0(Struct_1412fb7b0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412fb7b0(Struct_1412fb7b0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder h;
     void* unk08 = out;
     unk08 = self->unk08;
-    long long* functional = (long long*)bnet_std_Functional_ctor_f8590(&h, &unk08, a3, a4);
+    long long* functional = (long long*)bnet_std_Functional_ctor_f8590(&h, &unk08, buffer, room);
     *(long long*)out = *functional;
     ((long long*)out)[1] = functional[1];
     functional[0] = 0;

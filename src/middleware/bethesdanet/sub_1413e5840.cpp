@@ -35,7 +35,7 @@ struct Struct_1413e5840_a2 {
 static_assert(sizeof(Struct_1413e5840_a2) == 0xFC8, "Struct_1413e5840_a2 layout");
 }
 
-extern "C" void FixedString_Append_e5ca0(void* a1, void* a2, long long n);  // 1413e5ca0
+extern "C" void FixedString_Append_e5ca0(void* self, void* text, long long n);  // 1413e5ca0
 
 extern "C" long long sub_1413e5840(Struct_1413e5840_a1* a1, Struct_1413e5840_a2* a2) {
     try {

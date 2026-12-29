@@ -17,15 +17,15 @@ extern "C" void RefCountedObject_Release(void* p);  // 140aa2890
 extern "C" unsigned int DAT_14325a840;
 extern "C" char* DAT_14325a808;
 
-extern "C" void sub_140aa29b0(char* a1, int a2, int a3) {
+extern "C" void sub_140aa29b0(char* objects /* src: GUESS (low) */, int count /* src: GUESS (low) */, int a3) {
     Struct_140aa26b0* g = (Struct_140aa26b0*)hkSingleton_hkReferencedObjectLock_s_instance;
     long long stride = a3;
     if (g->unk10 == 0 || (unsigned int)(size_t)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23DF4554) {
-        if (a2 > 0) {
-            long long n = a2;
+        if (count > 0) {
+            long long n = count;
             do {
-                RefCountedObject_Release(*(void**)a1);
-                a1 += stride;
+                RefCountedObject_Release(*(void**)objects);
+                objects += stride;
                 --n;
             } while (n);
         }
@@ -37,11 +37,11 @@ extern "C" void sub_140aa29b0(char* a1, int a2, int a3) {
             g->unk14 = 1;
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, (LPVOID)(size_t)0x23DF4554);
         }
-        if (a2 > 0) {
-            long long n = a2;
+        if (count > 0) {
+            long long n = count;
             do {
-                RefCountedObject_Release(*(void**)a1);
-                a1 += stride;
+                RefCountedObject_Release(*(void**)objects);
+                objects += stride;
                 --n;
             } while (n);
         }

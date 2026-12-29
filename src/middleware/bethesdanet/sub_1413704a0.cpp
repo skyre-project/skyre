@@ -15,7 +15,7 @@ struct Struct_1413704a0_v8 {
 static_assert(sizeof(Struct_1413704a0_v8) == 0xCD9, "Struct_1413704a0_v8 layout");
 }
 
-extern "C" void FixedString_2047_Append(long long* p1, long long p2, unsigned long long p3);  // 1412716a0
+extern "C" void FixedString_2047_Append(long long* p1, long long from, unsigned long long size);  // 1412716a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
@@ -25,11 +25,11 @@ extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char ConvertUploadPartResponse(void* a1, void* a2, void* a3, void* a4);  // 141401e30
+extern "C" char ConvertUploadPartResponse(void* json, void* url, void* error, void* request);  // 141401e30
 
-extern "C" void sub_1413709f0(void* a1, void* a2);
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" void sub_1413709f0(void* client, void* reply);
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -63,12 +63,13 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_1413704a0(void** a1, void** a2, Struct_14134a900* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1413704a0(void** client /* src: GUESS (medium) */, void** a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* resp_node = a2;
-    sub_1413709f0(a1, a3);
-    long long v6 = bnet_Mods_MapError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void (**)(void*, void*, long long))(*(char**)a1 + 0x20))(a1, a2, v6);
+    sub_1413709f0(client, reply);
+    long long v6 = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)reply)) {
+        (*(void (**)(void*, void*, long long))(*(char**)client + 0x20))(client, a2, v6);
     } else {
         BnetString s;
         long long err_code = 0;
@@ -76,10 +77,10 @@ extern "C" void** sub_1413704a0(void** a1, void** a2, Struct_14134a900* a3) {
         err_buf.f8 = 0;
         err_buf.str[0] = 0;
 
-        char* v7 = bnet_HttpResponse_GetJson((char*)a3);
-        int find_err = ((int (*)(char*, const char*, void*))FindJsonMemberDefault)(v7, "platform.response", &resp_node);
+        char* json = bnet_HttpResponse_GetJson((char*)reply);
+        int find_err = ((int (*)(char*, const char*, void*))FindJsonMemberDefault)(json, "platform.response", &resp_node);
         if (find_err) {
-            (*(void (**)(void*, const char*))(*(char**)a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(void*, const char*))(*(char**)client + 0x30))(client, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in UploadPartRequest: \"platform.response\" not found");
@@ -88,14 +89,14 @@ extern "C" void** sub_1413704a0(void** a1, void** a2, Struct_14134a900* a3) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in UploadPartRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void*, void*, long long))(*(char**)a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(void*, void*, long long))(*(char**)client + 0x20))(client, a2, 0x1000000010001LL);
         } else {
             ConvertUploadPartResponse(resp_node, &s, &err_code, &err_buf);
             if (err_code) {
-                (*(void (**)(void*, char*))(*(char**)a1 + 0x30))(a1, err_buf.str);
-                (*(void (**)(void*, void*, long long))(*(char**)a1 + 0x20))(a1, a2, err_code);
+                (*(void (**)(void*, char*))(*(char**)client + 0x30))(client, err_buf.str);
+                (*(void (**)(void*, void*, long long))(*(char**)client + 0x20))(client, a2, err_code);
             } else {
-                Struct_1413704a0_v8* v8 = (Struct_1413704a0_v8*)a1[0x4605];
+                Struct_1413704a0_v8* v8 = (Struct_1413704a0_v8*)client[0x4605];
                 BnetString* dst = (BnetString*)&v8->unk80;
                 dst->len = 0;
                 dst->inline_buf[0] = 0;
@@ -127,9 +128,9 @@ extern "C" void** sub_1413704a0(void** a1, void** a2, Struct_14134a900* a3) {
                 s.end = s.ptr;
 
                 v8->unkCD8 = 1;
-                *(long long*)((char*)a1[0x4605] + 0x8A0) = v6;
-                void* v11 = a1[0x4605];
-                a1[0x4605] = nullptr;
+                *(long long*)((char*)client[0x4605] + 0x8A0) = v6;
+                void* v11 = client[0x4605];
+                client[0x4605] = nullptr;
                 a2[0] = v11;
                 a2[1] = (void*)bnet_DeleteObject_09e30;
             }

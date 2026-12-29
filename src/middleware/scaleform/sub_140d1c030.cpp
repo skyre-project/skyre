@@ -53,8 +53,8 @@ struct Struct_140d1c030_v9 {
 };
 static_assert(sizeof(Struct_140d1c030_v9) == 0x10, "Struct_140d1c030_v9 layout");
 }
-extern "C" unsigned long long sub_140d1c030(long long* a1, long long* a2) {
-    Struct_140d1c030_v2* tableData = (Struct_140d1c030_v2*)*a1;
+extern "C" unsigned long long sub_140d1c030(long long* table /* src: GUESS (low) */, long long* a2) {
+    Struct_140d1c030_v2* tableData = (Struct_140d1c030_v2*)*table;
     if (!tableData)
         return 0xFFFFFFFFFFFFFFFFull;
     unsigned long long unk08 = tableData->unk08;

@@ -14,8 +14,8 @@ struct Struct_140f6c1c0_accumArray_el {
 };
 static_assert(sizeof(Struct_140f6c1c0_accumArray_el) == 0x68, "Struct_140f6c1c0_accumArray_el layout");
 }
-extern "C" void NiQuatTransform_HierInvert(void* a1, void* a2);  // 140f5fce0
-extern "C" float* NiQuatTransform_HierApply(void* a1, void* a2, void* a3);  // 140f5fe60
+extern "C" void NiQuatTransform_HierInvert(void* srcTriple, void* outRecord);  // 140f5fce0
+extern "C" float* NiQuatTransform_HierApply(void* parent, void* out, void* child);  // 140f5fe60
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_141a53380;
 extern "C" float DAT_1420cf250;

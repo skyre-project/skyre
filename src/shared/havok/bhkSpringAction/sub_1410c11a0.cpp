@@ -46,7 +46,7 @@ struct Struct_1410c11a0_dest {
 };
 static_assert(sizeof(Struct_1410c11a0_dest) == 0x50, "Struct_1410c11a0_dest layout");
 }
-extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* a1, void* a2);  // 1410ede20
+extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* self, void* a2);  // 1410ede20
 
 extern "C" void sub_1410c11a0(bhkRefObject* self, Struct_141093370* dest /* src: GUESS (low) */) {
     bhkBinaryAction_CopyCinfo(self, dest);

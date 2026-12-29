@@ -58,7 +58,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 
 struct Opaque_1410efef0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410efef0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) */, Struct_1410efef0_a2* connectivity /* src: GUESS (medium) */, Opaque_1410efef0_a3* a3) {
+extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) */, Struct_1410efef0_a2* connectivity /* src: GUESS (medium) */, Opaque_1410efef0_a3* mat /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = tls->heap;
     Struct_1410efef0_v9* vertices = (Struct_1410efef0_v9*)heap->blockAlloc(0x20);
@@ -75,7 +75,7 @@ extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) *
     }
     hkpConvexVerticesShape_getOriginalVertices(object, vertices);
     for (int i = 0; i < (int)vertices->unk08; ++i)
-        hkVector4_setTransformedPos_a71c0((char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i], a3,
+        hkVector4_setTransformedPos_a71c0((char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i], mat,
                                           (char*)&((Struct_hkpCdBody_motion_el*)vertices->unk00)[(long long)i]);
     long long index = 0;
     long long unk28 = connectivity->unk28;

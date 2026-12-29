@@ -13,7 +13,7 @@ struct hkaPose {
     SKD_METHOD void* accessUnsyncedPoseLocalSpace();    // sub_140aa00d0
     SKD_METHOD void enforceSkeletonConstraintsLocalSpace(); // sub_140aa01e0
     SKD_METHOD void* calculateBoneModelSpace(int idx /* src: GUESS (high) */); // sub_140aa0650
-    SKD_METHOD Struct_140a9f000* Construct_140a9f000(void* arg2__p, unsigned long long value /* src: GUESS (medium) */, void** arg4 /* src: GUESS (low) */); // sub_140a9f000
+    SKD_METHOD Struct_140a9f000* Construct_140a9f000(void* arg2__p, unsigned long long value /* src: GUESS (medium) */, void** pose /* src: GUESS (low) */); // sub_140a9f000
     SKD_METHOD Struct_140a9f000* Construct_140a9f060(long long space /* name src: FO4_PDB */, __int64 skeleton /* name src: FO4_PDB */, long long pose /* name src: FO4_PDB */, int numBones /* name src: FO4_PDB */); // sub_140a9f060
     SKD_METHOD void syncModelSpace();                   // sub_140a9f4e0
     SKD_METHOD char* accessUnsyncedPoseModelSpace();    // sub_140aa0110

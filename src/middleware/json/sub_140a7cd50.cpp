@@ -17,27 +17,27 @@ static_assert(sizeof(Struct_140a7cd50_a1) == 0x28, "Struct_140a7cd50_a1 layout")
 
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 
-// Swaps two records (flag byte, qwords, bit-8 of dword at +8, three qwords); calls sub_140a7cbd0(a2); returns a1.
-extern "C" void* sub_140a7cd50(Struct_140a7cd50_a1* a1, JsonValueNode* other /* name src: FO4_PDB */) {
-    unsigned char b = a1->unk08;
-    a1->unk08 = *(unsigned char*)&other->valueType;
+// Swaps two records (flag byte, qwords, bit-8 of dword at +8, three qwords); calls sub_140a7cbd0(a2); returns dst.
+extern "C" void* sub_140a7cd50(Struct_140a7cd50_a1* dst /* src: GUESS (medium) */, JsonValueNode* other /* name src: FO4_PDB */) {
+    unsigned char b = dst->unk08;
+    dst->unk08 = *(unsigned char*)&other->valueType;
     *(unsigned char*)&other->valueType = b;
-    long long t = a1->unk00;
-    a1->unk00 = (long long)other->unk00;
+    long long t = dst->unk00;
+    dst->unk00 = (long long)other->unk00;
     *(long long*)&other->unk00 = t;
-    unsigned v = *(unsigned*)&a1->unk08;
-    *(unsigned*)&a1->unk08 = v ^ ((other->valueType ^ v) & 0x100u);
+    unsigned v = *(unsigned*)&dst->unk08;
+    *(unsigned*)&dst->unk08 = v ^ ((other->valueType ^ v) & 0x100u);
     other->valueType &= ~0x100u;
     other->valueType |= v & 0x100u;
-    long long c = a1->unk10;
-    a1->unk10 = other->child;
+    long long c = dst->unk10;
+    dst->unk10 = other->child;
     other->child = c;
-    long long d = a1->unk18;
-    a1->unk18 = other->sibling;
+    long long d = dst->unk18;
+    dst->unk18 = other->sibling;
     other->sibling = d;
-    long long e = a1->unk20;
-    a1->unk20 = other->parent;
+    long long e = dst->unk20;
+    dst->unk20 = other->parent;
     other->parent = e;
     Json_Value_dtor((char*)other);
-    return a1;
+    return dst;
 }

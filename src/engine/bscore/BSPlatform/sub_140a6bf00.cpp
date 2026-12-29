@@ -87,12 +87,12 @@ extern "C" char DAT_141b58020[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void sub_140a6b590(void* a1);
-extern "C" uint64_t sub_140a6b9c0(void* a1);
-extern "C" void sub_140a6d020(void* a1, void* a2);
-extern "C" void RemoveInstalledContentEntry(void* a1, BSPlatformNamedEntryArray* a2, char a3);  // 140a76bb0
-extern "C" void* FindEntryByNameAndId(void* a1, void* a2);  // 140a76d00
-extern "C" BSPlatformNamedEntry* FindEntryByName_76ee0(const char* a1, void* a2);  // 140a76ee0
+extern "C" void sub_140a6b590(void* self);
+extern "C" uint64_t sub_140a6b9c0(void* self);
+extern "C" void sub_140a6d020(void* a1, void* keyRecord);
+extern "C" void RemoveInstalledContentEntry(void* self, BSPlatformNamedEntryArray* array, char destroy);  // 140a76bb0
+extern "C" void* FindEntryByNameAndId(void* key, void* entries);  // 140a76d00
+extern "C" BSPlatformNamedEntry* FindEntryByName_76ee0(const char* name, void* arr);  // 140a76ee0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20

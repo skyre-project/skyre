@@ -35,7 +35,7 @@ struct ScrapArray {
 };
 
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" __int64 TESWorldSpace_BuildMapMarkerList_10ea0(char* a1, char* a2, unsigned char a3);  // 140310ea0
+extern "C" __int64 TESWorldSpace_BuildMapMarkerList_10ea0(char* self, char* other, unsigned char a3);  // 140310ea0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" TESFullName* TESObjectREFR_GetMapMarkerData(TESObjectREFR* a);  // 140301120
 extern "C" bool MapMarkerData_GetHidden(char* a);  // 140190b80

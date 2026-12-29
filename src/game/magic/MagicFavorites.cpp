@@ -60,8 +60,8 @@ struct Actor;
 struct TESForm;
 extern "C" unsigned int DAT_1420bb118;
 extern "C" char* DAT_143230778;
-extern "C" bool BSTArray_SetCount_7fe90(void* a1, unsigned int a2);  // 14017fe90
-extern "C" unsigned char Actor_HasSpell(void* a1, TESForm* a2, Actor* a3);  // 1406d7710
+extern "C" bool BSTArray_SetCount_7fe90(void* arr, unsigned int want);  // 14017fe90
+extern "C" unsigned char Actor_HasSpell(void* self, TESForm* spell, Actor* a3);  // 1406d7710
 extern "C" unsigned char Actor_HasShout(char* a, __int64 aw2);  // 1406d7750
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
@@ -165,8 +165,8 @@ extern "C" float MagicFormulas_CalcDualCastCost(void* a, float b);  // 1404221c0
 extern "C" int MagicUtilities_GetAssociatedResource(const MagicItem* o, int flag);  // 1405d51c0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
-extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a1);  // 1408b4860
-extern "C" bool CombatBehaviorContextMagic_CheckDualCastSpells(CombatBehaviorTreeNode* a1);  // 1408b4d00
+extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* self);  // 1408b4860
+extern "C" bool CombatBehaviorContextMagic_CheckDualCastSpells(CombatBehaviorTreeNode* self);  // 1408b4d00
 // 1408b4d00
 namespace {
 

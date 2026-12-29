@@ -3,7 +3,7 @@
 #include "types/hkpTransformAgent.h"
 #include <intrin.h>
 
-extern "C" long long hkpTransformAgent_updateShapeCollectionFilter(hkpTransformAgent* a1, __m128** a2, long long a3, long long a4, long long a5);  // 140c8a5c0
+extern "C" long long hkpTransformAgent_updateShapeCollectionFilter(hkpTransformAgent* self, __m128** bodyA, long long bodyB, long long input, long long constraintOwner);  // 140c8a5c0
 
 extern "C" long long sub_140c8af90(hkpTransformAgent* self, long long bodyA, __m128** bodyB, long long input, long long constraintOwner) {  // src: GUESS (confidence: low) (read off the code: a1 -> hkpTransformAgent)
     return hkpTransformAgent_updateShapeCollectionFilter(self, bodyB, bodyA, input, constraintOwner);

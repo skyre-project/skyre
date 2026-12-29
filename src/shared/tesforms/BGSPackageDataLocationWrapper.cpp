@@ -24,7 +24,7 @@ struct Opaque_14044e330_input;
 // Opaque_14044e370_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044e370_out;
 
-extern "C" void IAIWorldLocation_Destroy(void* p1);  // 140450980
+extern "C" void IAIWorldLocation_Destroy(void* self);  // 140450980
 extern "C" char DAT_1418c5648[];
 extern "C" char DAT_1418c5670[];
 extern "C" char DAT_1418c5518[];

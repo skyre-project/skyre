@@ -317,7 +317,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSJobs_JobList_AddJob(char** self, void* a, void* b);  // 140ebb070
-extern "C" void UpdateAnimatedRefsJob(unsigned int a1);  // 1402b7c40
+extern "C" void UpdateAnimatedRefsJob(unsigned int idx);  // 1402b7c40
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char* DAT_1431df168;
@@ -380,14 +380,14 @@ struct EventSource {};
 typedef unsigned long long ulonglong;
 extern "C" ulonglong BSTEventSource_SendEvent_b4e50(EventSource* self, void* evn);  // 1401b4e50
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void TESRegion_SetCurrentWeather(char* a1, void* a2);  // 14024f820
-extern "C" long long TESRegion_SelectWeather(char* a1);  // 14024f8a0
+extern "C" void TESRegion_SetCurrentWeather(char* self, void* apWeather);  // 14024f820
+extern "C" long long TESRegion_SelectWeather(char* self);  // 14024f8a0
 extern "C" char** sub_1402e7560(char* a);
 extern "C" char* TESObjectREFR_GetEmittanceSource(char* a);  // 140301ff0
-extern "C" long long Sky_SetColor(char* a1, float* a2, unsigned char* a3, float a4);  // 140414cf0
-extern "C" void Sky_FillColorBlend(void* a1, unsigned char* a2, void* a3, float a4, void* a5, void* a6);  // 140416760
-extern "C" void Sky_FillColorBlendColors(void* a1, unsigned char* a2, void* a3, void* a4, int a5, void* a6, void* a7);  // 140416a20
-extern "C" void sub_1402d4ee0(void* a1, void* a2);
+extern "C" long long Sky_SetColor(char* self, float* color, unsigned char* a3, float a4);  // 140414cf0
+extern "C" void Sky_FillColorBlend(void* self, unsigned char* a2, void* a3, float a4, void* a5, void* a6);  // 140416760
+extern "C" void Sky_FillColorBlendColors(void* self, unsigned char* colorOut, void* srcA, void* srcB, int baseIndex, void* idxA, void* idxB);  // 140416a20
+extern "C" void sub_1402d4ee0(void* self, void* a2);
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5bdc8;
@@ -444,7 +444,7 @@ __forceinline void walk(char* cell /* src: GUESS (high) */, char* tmpl /* src: G
 }
 }
 struct IAllocatorFunctor_1402bae30;
-extern "C" void UpdateAnimationJob(unsigned a1);  // 1402cd200
+extern "C" void UpdateAnimationJob(unsigned tableIndex);  // 1402cd200
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" unsigned DAT_1431df160;
@@ -641,7 +641,7 @@ extern "C" unsigned TESObjectCELL_GetGroupSubBlockKey(TESObjectCELL* cell);  // 
 extern "C" char TESForm_BelongsInGroup(TESForm* cell, unsigned* hdr, unsigned char exact);  // 1401e6ab0
 extern "C" char TESForm_FormIDMatchesWithoutIndex(void* worldspace, unsigned label);  // 1401e6bb0
 extern "C" unsigned int BGSLightingTemplate_GetDataAmbient(char* a);  // 140295600
-extern "C" void ExtraDataList_SetRegionList(BaseExtraList* self, long long param_2);  // 14016f3f0
+extern "C" void ExtraDataList_SetRegionList(BaseExtraList* self, long long apList);  // 14016f3f0
 extern "C" unsigned long long ExtraDataList_GetRegionList(BaseExtraList* self);  // 14016f540
 namespace {
 struct TagScope_1402bed50 {
@@ -713,7 +713,7 @@ extern "C" TESFile* TESFile_GetThreadSafeParent(void* a);  // 1401ce8b0
 extern "C" TESFile* TESForm_GetFile(TESForm* a, unsigned int b);  // 1401e5ae0
 extern "C" unsigned long long TESFile_GetInteriorOffsetForCell(void* a, TESObjectCELL* b);  // 1401cb6a0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void sub_1402c40c0(void* a, void* b);
 extern "C" char DAT_1417fbf68[];
 namespace {
@@ -829,7 +829,7 @@ struct Struct_1402cff30_subObj {
 };
 static_assert(sizeof(Struct_1402cff30_subObj) == 0xF0, "Struct_1402cff30_subObj layout");
 }
-extern "C" bool TESObjectCELL_TestRenderCostAt(void* a1, float* pos, void* a3);  // 1402c63f0
+extern "C" bool TESObjectCELL_TestRenderCostAt(void* self, float* pos, void* limits);  // 1402c63f0
 namespace {
 struct Entry {
     char* ptr;
@@ -968,7 +968,7 @@ struct Struct_1402daa80_posBlock {
 };
 static_assert(sizeof(Struct_1402daa80_posBlock) == 0xF8, "Struct_1402daa80_posBlock layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char* TESObjectREFR_GetMultiBoundRef(char* a);  // 140301da0
 extern "C" char* TESObjectCELL_GetMultiboundRefMap(TESObjectCELL* self);  // 1402cb160
 extern "C" unsigned int DAT_14219e55c;

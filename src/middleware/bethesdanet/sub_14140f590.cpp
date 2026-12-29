@@ -24,14 +24,14 @@ extern "C" void sub_1414122d0(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" unsigned long long sub_14140f590(long long* a1, long long a2) {
-    long long oldBegin = a1[0];
+extern "C" unsigned long long sub_14140f590(long long* allocator /* src: GUESS (medium) */, long long a2) {
+    long long oldBegin = allocator[0];
     long long insertOffset = a2 - oldBegin;
-    long long oldSize = (a1[1] - oldBegin) >> 6;
+    long long oldSize = (allocator[1] - oldBegin) >> 6;
     if (oldSize == 0x3FFFFFFFFFFFFFFLL)
         std_vector_Xlen_121c0((void*)oldBegin);
     unsigned long long newSize = (unsigned long long)oldSize + 1;
-    unsigned long long oldCapacity = (a1[2] - oldBegin) >> 6;
+    unsigned long long oldCapacity = (allocator[2] - oldBegin) >> 6;
     unsigned long long halfCapacity = oldCapacity >> 1;
     unsigned long long newCapacity;
     if (oldCapacity <= 0x3FFFFFFFFFFFFFFULL - halfCapacity) {
@@ -61,29 +61,29 @@ extern "C" unsigned long long sub_14140f590(long long* a1, long long a2) {
         entry->unk20 = 0;
         entry->unk08 = *(long long*)((long long)alignedOffset + v12);
         v24 = (long long)entry;
-        long long oldEnd = a1[1];
-        long long reloadedBegin = a1[0];
+        long long oldEnd = allocator[1];
+        long long reloadedBegin = allocator[0];
         if (a2 == oldEnd) {
-            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)oldEnd, (void*)v12, a1);
+            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)oldEnd, (void*)v12, allocator);
         } else {
-            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)a2, (void*)v12, a1);
+            std_Uninitialized_move_0x40((void*)reloadedBegin, (void*)a2, (void*)v12, allocator);
             v24 = copy;
-            std_Uninitialized_move_0x40((void*)a2, (void*)a1[1], (void*)unk40, a1);
+            std_Uninitialized_move_0x40((void*)a2, (void*)allocator[1], (void*)unk40, allocator);
         }
     } catch (...) {
-        sub_141411da0(a1, v24, v26);
-        sub_1414122d0((char*)a1, (char*)elementCount);
+        sub_141411da0(allocator, v24, v26);
+        sub_1414122d0((char*)allocator, (char*)elementCount);
         throw;
     }
-    if (a1[0]) {
-        std_Destroy_range_0x40_0f520((void*)a1[0], (void*)a1[1], a1);
+    if (allocator[0]) {
+        std_Destroy_range_0x40_0f520((void*)allocator[0], (void*)allocator[1], allocator);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr((void*)a1[0]);
+                g_bnet_ModDetails_dtor_ptr((void*)allocator[0]);
         }
     }
-    a1[0] = copy;
-    a1[1] = copy + (long long)(newSize << 6);
-    a1[2] = (long long)byteCount + copy;
-    return alignedOffset + (unsigned long long)a1[0];
+    allocator[0] = copy;
+    allocator[1] = copy + (long long)(newSize << 6);
+    allocator[2] = (long long)byteCount + copy;
+    return alignedOffset + (unsigned long long)allocator[0];
 }

@@ -484,9 +484,9 @@ extern "C" void BSResource_RetireQueue_Drain(void* queue, void** ptab);  // 1404
 extern "C" void JobManager_dtor(void* p);  // 14042ab00
 extern "C" void ModelDatabase_FreeLoadRequest(void* q, void* v);  // 14042c840
 struct FullObj;
-extern "C" void sub_14042adb0(FullObj* a1);
+extern "C" void sub_14042adb0(FullObj* self);
 extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(unsigned long long base, unsigned long long item);  // 14042c8e0
-extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FlushReleases_2d4a0(long long param_1, char param_2);  // 14042d4a0
+extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FlushReleases_2d4a0(long long base, char resetFlag);  // 14042d4a0
 extern "C" char DAT_1418be998[];
 extern "C" uint64_t DAT_1431e1180;
 namespace {
@@ -521,7 +521,7 @@ struct Rel {
 }
 extern "C" void BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(void* a, void* b);  // 14050e210
 extern "C" void BSResourceEntryPool_DrainReleaseSlot(void* self, void* pair, void* extra);  // 14050cec0
-extern "C" void* BSResource_EntryDB_BGSBttDB_DBTraits_FindEntrySlot(void* self, void* a2, void* a3) throw(...);  // 140510120
+extern "C" void* BSResource_EntryDB_BGSBttDB_DBTraits_FindEntrySlot(void* self, void* key, void* a3) throw(...);  // 140510120
 extern "C" void BSTScatterTable_Rehash_0f920(char* self) throw(...);  // 14050f920
 extern "C" char DAT_1420b3350[];
 namespace {
@@ -549,7 +549,7 @@ struct DrainGuard {
 };
 }
 extern "C" void sub_14051da40(void* self, void* pair, void* extra);
-extern "C" void* BSScatterTable_FindKeySlot(char* self, void* a2, void* a3) throw(...);  // 140520ad0
+extern "C" void* BSScatterTable_FindKeySlot(char* self, void* keyWords, void* a3) throw(...);  // 140520ad0
 extern "C" void BSTScatterTable_Rehash_20150(char* self) throw(...);  // 140520150
 extern "C" char DAT_1420b3490[];
 namespace {
@@ -566,7 +566,7 @@ extern "C" void BSResource_DrainDeferredQueue_ca1f0(void* self, void* pair, void
 extern "C" char DAT_141a6b050[];
 extern "C" long long DAT_1431a4fb0;
 extern "C" void ReturnItemToSlotTable(unsigned long long base, unsigned long long item);  // 140fd47d0
-extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(long long param_1, char param_2);  // 140fd83c0
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(long long self, char drainAll);  // 140fd83c0
 extern "C" void sub_140fd72c0(void* p);
 namespace {
 struct DrainGuard_140fd76f0 {

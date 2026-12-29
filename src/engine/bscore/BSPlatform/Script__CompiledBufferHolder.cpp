@@ -2,7 +2,7 @@
 // Layout: types/Script__CompiledBufferHolder.h
 #include "types/Script__CompiledBufferHolder.h"
 #include "types/Script.h"
-extern "C" void BSTimer_dtor(Script* a1);  // 140ce3e00
+extern "C" void BSTimer_dtor(Script* self);  // 140ce3e00
 
 // sub_140611120  name: Script::CompiledBufferHolder::~CompiledBufferHolder  // src: GUESS (confidence: medium) (calls Script::ReleaseCompiledBuffer)
 // locals: src: GUESS (confidence: medium) (named from their use)

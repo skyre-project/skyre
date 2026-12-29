@@ -24,15 +24,15 @@ struct Struct_140da22f0_node {
 };
 static_assert(sizeof(Struct_140da22f0_node) == 0x20, "Struct_140da22f0_node layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* p2);  // 140d0fbb0
-extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* p1, long long p2);  // 140d15850
+extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* collector);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
-extern "C" long long sub_140da22f0(void* p1, GRefCountCollector_323* p2) {
+extern "C" long long sub_140da22f0(void* p1, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
     Struct_140d0fdd0* self = (Struct_140d0fdd0*)p1;
     char* result;
-    GASObject_ForEachChild_GC((long long)p1, p2);
-    GASFunctionRefBase_ForEachChild_GC_15850(&self->unk70, (long long)p2);
-    result = (char*)(GASFunctionRefBase_ForEachChild_GC_15850(&self->unk88, (long long)p2));
+    GASObject_ForEachChild_GC((long long)p1, collector);
+    GASFunctionRefBase_ForEachChild_GC_15850(&self->unk70, (long long)collector);
+    result = (char*)(GASFunctionRefBase_ForEachChild_GC_15850(&self->unk88, (long long)collector));
     Struct_140da22f0_v5* v5 = (Struct_140da22f0_v5*)self->unkA0;
     if (v5) {
         unsigned long long v6 = v5->unk08;
@@ -41,11 +41,11 @@ extern "C" long long sub_140da22f0(void* p1, GRefCountCollector_323* p2) {
             if (result) {
                 Struct_140da22f0_node* node = (Struct_140da22f0_node*)result;
                 if ((--node->unk10 & 0x8000000u) == 0) {
-                    node->unk18 = (void*)((GRefCountBaseGC_323*)((char*)p2->pLastPtr->pNext))->pPrev;
-                    node->unk08 = (char*)p2->pLastPtr->pNext;
-                    *(void**)&((GRefCountBaseGC_323*)((char*)p2->pLastPtr->pNext))->pPrev = node;
-                    *(void**)(char**)&p2->pLastPtr->pNext = node;
-                    p2->pLastPtr = (GRefCountBaseGC_323*)node;
+                    node->unk18 = (void*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
+                    node->unk08 = (char*)collector->pLastPtr->pNext;
+                    *(void**)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = node;
+                    *(void**)(char**)&collector->pLastPtr->pNext = node;
+                    collector->pLastPtr = (GRefCountBaseGC_323*)node;
                     node->unk10 |= 0x8000000u;
                 }
             }

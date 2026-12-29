@@ -51,7 +51,7 @@ struct Struct_14013e210_s {
 static_assert(sizeof(Struct_14013e210_s) == 0x58, "Struct_14013e210_s layout");
 }
 
-extern "C" void std_vector_Tidy_3b090(long long* a1);  // 14013b090
+extern "C" void std_vector_Tidy_3b090(long long* self);  // 14013b090
 
 extern "C" void* sub_14013e210(void* a1, void* a2) {
     Struct_14013e210_d* d = (Struct_14013e210_d*)a1;

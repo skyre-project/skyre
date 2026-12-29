@@ -9,7 +9,7 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" int DAT_14219e55c;
 namespace {
 // Struct_1408db0f0_request_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408db0f0_request::unk00; class not known)

@@ -13,7 +13,7 @@ struct Struct_140ab0970_tlsData {
 static_assert(sizeof(Struct_140ab0970_tlsData) == 0x60, "Struct_140ab0970_tlsData layout");
 }
 
-extern "C" unsigned int hkStatisticsCollector_getReferencedObjectSize(__int64 a1, __int64 a2);  // 140ab06c0
+extern "C" unsigned int hkStatisticsCollector_getReferencedObjectSize(__int64 self, __int64 object);  // 140ab06c0
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
 

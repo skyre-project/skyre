@@ -41,7 +41,7 @@ void* hkIstream::ctor(char* a2) {
 
 // sub_140c59da0  name: hkIstream::hkIstream  // src: EXE (RTTI hkIstream; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140c59da0: construct hkIstream-like wrapper; alloc 0x28 via TLS manager, init via sub_140cba4d0.
-void* hkIstream::ctor_59da0(void* a2, unsigned int a3) {
+void* hkIstream::ctor_59da0(void* a2, unsigned int memSize /* src: GUESS (medium) */) {
     SKD_FN(140c59da0);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
     *(void**)this = vtbl_141a171a8;
@@ -49,7 +49,7 @@ void* hkIstream::ctor_59da0(void* a2, unsigned int a3) {
     hkMemoryAllocator* mgr = tls->heap;
     hkMemoryStreamReader* v7 = (hkMemoryStreamReader*)mgr->blockAlloc(0x28);
     v7->memSizeAndFlags = 0x28;
-    hkMemoryStreamReader* r = hkMemoryStreamReader_ctor(v7, a2, a3, 2);
+    hkMemoryStreamReader* r = hkMemoryStreamReader_ctor(v7, a2, memSize, 2);
     this->streamReader = r;
     return this;
 }

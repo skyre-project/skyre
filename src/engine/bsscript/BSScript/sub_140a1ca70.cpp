@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_140a1ca70_stopFn) == 0x58, "Struct_140a1ca70_stopFn 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* tmp, BSScript__IVirtualMachine* v);  // 1409fece0
-extern "C" void Papyrus_VisualEffect_Play(BSScript__Internal__VirtualMachine* a1, unsigned a2, BGSReferenceEffect* a3, TESObjectREFR* a4, float a5, TESObjectREFR* a6);  // 140a1c850
-extern "C" int Papyrus_VisualEffect_Stop(BSScript__Internal__VirtualMachine* a1, unsigned int a2, BGSReferenceEffect* a3, TESObjectREFR* a4);  // 140a1c9d0
+extern "C" void Papyrus_VisualEffect_Play(BSScript__Internal__VirtualMachine* self, unsigned a2, BGSReferenceEffect* effect, TESObjectREFR* target, float duration, TESObjectREFR* a6);  // 140a1c850
+extern "C" int Papyrus_VisualEffect_Stop(BSScript__Internal__VirtualMachine* self, unsigned int a2, BGSReferenceEffect* a3, TESObjectREFR* target);  // 140a1c9d0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;

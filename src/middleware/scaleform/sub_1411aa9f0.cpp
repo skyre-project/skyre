@@ -30,64 +30,65 @@ extern "C" char str_141aba198[];
 extern "C" char str_141aba1b8[];
 extern "C" char str_141aba1d0[];
 
-extern "C" void sub_1411aa9f0(Struct_141196a30* a1, PngInfoStruct* a2, unsigned a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1411aa9f0(Struct_141196a30* png /* src: GUESS (medium) */, PngInfoStruct* info /* src: GUESS (medium) */, unsigned len /* src: GUESS (medium) */) {
     u8 buf[0x110];
     u8* v15 = buf;
-    u8* v16 = buf + 4;
+    u8* buffer = buf + 4;
     u8* v17 = buf + 0x10;
     const char* msg;
-    u32 v3 = a1->flags;
-    unsigned long long v4 = a3;
+    u32 v3 = png->flags;
+    unsigned long long length = len;
     if ((v3 & 1) == 0) {
-        png_error(a1, str_MissingIHDRBeforeTRNS);
+        png_error(png, str_MissingIHDRBeforeTRNS);
     } else {
         if ((v3 & 4) != 0) {
             msg = str_InvalidTRNSAfterIDAT;
             goto warn_skip;
         }
-        if (a2 && ((u8)a2->bitDepth & 0x10) != 0) {
+        if (info && ((u8)info->bitDepth & 0x10) != 0) {
             msg = str_DuplicateTRNSChunk;
             goto warn_skip;
         }
     }
     {
-        u8 ct = a1->unk256;
+        u8 ct = png->unk256;
         if (ct == 0) {
-            if ((unsigned)v4 != 2) {
+            if ((unsigned)length != 2) {
                 msg = str_IncorrectTRNSChunkLength;
                 goto warn_skip;
             }
-            png_read_data_a18c0(a1, v15, 2);
-            png_calculate_crc(a1, v15, 2);
+            png_read_data_a18c0(png, v15, 2);
+            png_calculate_crc(png, v15, 2);
             u16 v8 = v15[0];
-            a1->unk24A = 1;
-            a1->unk2F0 = v15[1] + (v8 << 8);
+            png->unk24A = 1;
+            png->unk2F0 = v15[1] + (v8 << 8);
         } else if (ct == 2) {
-            if ((unsigned)v4 != 6) {
+            if ((unsigned)length != 6) {
                 msg = str_IncorrectTRNSChunkLength;
                 goto warn_skip;
             }
-            png_read_data_a18c0(a1, v16, 6);
-            png_calculate_crc(a1, v16, 6);
-            u16 v9 = v16[0];
-            a1->unk24A = 1;
-            u16 v10 = v16[3];
-            a1->unk2EA = v16[1] + (v9 << 8);
-            u16 v11 = v10 + (v16[2] << 8);
-            u16 v12 = v16[5];
-            a1->unk2EC = v11;
-            a1->unk2EE = v12 + (v16[4] << 8);
+            png_read_data_a18c0(png, buffer, 6);
+            png_calculate_crc(png, buffer, 6);
+            u16 v9 = buffer[0];
+            png->unk24A = 1;
+            u16 v10 = buffer[3];
+            png->unk2EA = buffer[1] + (v9 << 8);
+            u16 v11 = v10 + (buffer[2] << 8);
+            u16 v12 = buffer[5];
+            png->unk2EC = v11;
+            png->unk2EE = v12 + (buffer[4] << 8);
         } else if (ct == 3) {
-            if (((u32)a1->flags & 2) == 0) png_warning_a16f0(a1, str_MissingPLTEBeforeTRNS);
-            if ((unsigned)v4 <= a1->unk248 && (unsigned)v4 <= 0x100) {
-                if (!(unsigned)v4) {
-                    png_warning_a16f0(a1, str_ZeroLengthTRNSChunk);
-                    png_crc_finish(a1, 0);
+            if (((u32)png->flags & 2) == 0) png_warning_a16f0(png, str_MissingPLTEBeforeTRNS);
+            if ((unsigned)length <= png->unk248 && (unsigned)length <= 0x100) {
+                if (!(unsigned)length) {
+                    png_warning_a16f0(png, str_ZeroLengthTRNSChunk);
+                    png_crc_finish(png, 0);
                     return;
                 }
-                png_read_data_a18c0(a1, v17, v4);
-                png_calculate_crc(a1, v17, v4);
-                a1->unk24A = v4;
+                png_read_data_a18c0(png, v17, length);
+                png_calculate_crc(png, v17, length);
+                png->unk24A = length;
             } else {
                 msg = str_IncorrectTRNSChunkLength;
                 goto warn_skip;
@@ -98,13 +99,13 @@ extern "C" void sub_1411aa9f0(Struct_141196a30* a1, PngInfoStruct* a2, unsigned 
         }
     }
 LABEL_23:
-    if (!png_crc_finish(a1, 0)) {
-        png_set_tRNS(a1, a2, v17, (u16)a1->unk24A, ((Struct_1411aa9f0_a1*)a1)->unk2E8);
+    if (!png_crc_finish(png, 0)) {
+        png_set_tRNS(png, info, v17, (u16)png->unk24A, ((Struct_1411aa9f0_a1*)png)->unk2E8);
         return;
     }
-    a1->unk24A = 0;
+    png->unk24A = 0;
     return;
 warn_skip:
-    png_warning_a16f0(a1, msg);
-    png_crc_finish(a1, v4);
+    png_warning_a16f0(png, msg);
+    png_crc_finish(png, length);
 }

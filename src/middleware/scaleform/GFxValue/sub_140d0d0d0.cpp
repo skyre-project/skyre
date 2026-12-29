@@ -28,15 +28,15 @@ struct Struct_140d0d0d0_v18 {
 static_assert(sizeof(Struct_140d0d0d0_v18) == 0x18, "Struct_140d0d0d0_v18 layout");
 }
 extern "C" double GASValue_ToNumber(void* v, char* env);  // 140d0e090
-extern "C" unsigned int GASValue_ToInt32(void* a1, char* a2);  // 140d0dfc0
+extern "C" unsigned int GASValue_ToInt32(void* a1, char* env);  // 140d0dfc0
 extern "C" long long* GASValue_ToStringImpl(void* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void* GASValue_ToPrimitive(void* a1, void* a2, char* a3, int flag);  // 140d0e690
 extern "C" void GASValue_DropRefs(void* self);  // 140d0cd70
-extern "C" long long* GASValue_GetCharacterNamePath(GASValue* a1, char* a2);  // 140d0cf70
+extern "C" long long* GASValue_GetCharacterNamePath(GASValue* self, char* environment);  // 140d0cf70
 extern "C" unsigned char Scaleform_GFx_NumberUtil_IsNaN(double a);  // 140d0d400: isnan
 
-extern "C" unsigned char sub_140d0d0d0(GASValue* a1, GASEnvironment* a2, GASValue* a3);
+extern "C" unsigned char sub_140d0d0d0(GASValue* self, GASEnvironment* environment, GASValue* a3);
 
 namespace {
 struct Value {

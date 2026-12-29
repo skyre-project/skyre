@@ -39,8 +39,8 @@ struct PtrVec {
 extern "C" char** DAT_14369adb0;
 extern "C" unsigned int DAT_14369adc0;
 
-extern "C" void* std_vector_ctor_1cc90(void* a1, const void* a2);  // 14011cc90
-extern "C" void CollectAndReportEntryNames(unsigned int a1, void* a2);  // 1415c17a0
+extern "C" void* std_vector_ctor_1cc90(void* self, const void* other);  // 14011cc90
+extern "C" void CollectAndReportEntryNames(unsigned int a1, void* entries);  // 1415c17a0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* a1, int a2, long long a3, char a4);  // 1415ee420
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();

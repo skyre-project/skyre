@@ -35,19 +35,20 @@ extern "C" void* bnet_Optional_Get_Checked(void*);  // 14133a0c0
 extern "C" void bnet_FixedVector_push_back_74a60(void*, void*);  // 141274a60
 extern "C" int DAT_141acdecc;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14133d920(Struct_14133d920_a1* self /* src: GUESS (medium) */) {
     char* languageName = (char*)sub_1412b4b20();
     if (languageName && *languageName) {
-        char* v3 = (char*)sub_1412b4b20();
+        char* text = (char*)sub_1412b4b20();
         if (((char*)self)[0x150]) {
             Struct_14133d920_v6* languageText = (Struct_14133d920_v6*)bnet_Optional_value_84170(&self->unk40);
             languageText->unk08 = 0;
             ((char*)languageText)[0x10] = 0;
-            FixedString_Assign_OrWarn_70690(languageText, v3);
+            FixedString_Assign_OrWarn_70690(languageText, text);
         } else {
             self->unk48 = 0;
             ((char*)self)[0x50] = 0;
-            FixedString_Assign_OrWarn_70690(&self->unk40, v3);
+            FixedString_Assign_OrWarn_70690(&self->unk40, text);
             ((char*)self)[0x150] = 1;
         }
     }

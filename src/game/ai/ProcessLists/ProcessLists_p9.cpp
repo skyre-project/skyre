@@ -177,11 +177,11 @@ struct Guard {
 struct ProcessLists;
 struct Tracker;
 extern "C" void* BSSimpleList_delete_7bfd0(void* self, unsigned int flags);  // 14017bfd0
-extern "C" long long BSTArray_dtor_038f0(void* a1);  // 1402038f0
-extern "C" void* sub_14078b5a0(void* a1);
-extern "C" void EscortActorPackageData_ClearNodeList(void* a1);  // 14078b620
-extern "C" void ReleaseRefCountedArray_8b740(void* a1);  // 14078b740
-extern "C" long long ReleaseSharedPtrPair(void* a1);  // 14078b870
+extern "C" long long BSTArray_dtor_038f0(void* self);  // 1402038f0
+extern "C" void* sub_14078b5a0(void* node);
+extern "C" void EscortActorPackageData_ClearNodeList(void* self);  // 14078b620
+extern "C" void ReleaseRefCountedArray_8b740(void* array);  // 14078b740
+extern "C" long long ReleaseSharedPtrPair(void* self);  // 14078b870
 extern "C" void Crime_dtor(void* self);  // 1407b6e80
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" void* DAT_143245540;
@@ -448,7 +448,7 @@ static_assert(sizeof(Struct_14077be80_p) == 0x2C, "Struct_14077be80_p layout");
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" float Calendar_GetTimeScale(void* a);  // 140646160
 extern "C" bool AIProcess_CheckCombatDelayTimer(void* a);  // 1406e98c0
-extern "C" unsigned int ProcessLists_AddActorToTempChangeList(ProcessLists* param_1, Actor* param_2);  // 1407812e0
+extern "C" unsigned int ProcessLists_AddActorToTempChangeList(ProcessLists* listOwner, Actor* actor);  // 1407812e0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_1421a05d0;
@@ -542,10 +542,10 @@ struct Struct_14077d0e0_self {
 };
 static_assert(sizeof(Struct_14077d0e0_self) == 0xB0, "Struct_14077d0e0_self layout");
 }
-extern "C" long long Calendar_GetYear(void* a1);  // 140645ef0
-extern "C" int Calendar_GetMonth(void* a1);  // 140645fa0
-extern "C" bool Calendar_GetDay(void* a1);  // 140645fc0
-extern "C" float Calendar_GetHour(void* a1);  // 140645fe0
+extern "C" long long Calendar_GetYear(void* self);  // 140645ef0
+extern "C" int Calendar_GetMonth(void* self);  // 140645fa0
+extern "C" bool Calendar_GetDay(void* self);  // 140645fc0
+extern "C" float Calendar_GetHour(void* self);  // 140645fe0
 extern "C" void Actor_InitPackageLocations_867d0(Actor* a, void* b);  // 1406867d0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" float DAT_143244174;
@@ -698,9 +698,9 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" char* sub_1411f2d90(char* a);
 extern "C" void BSTMessageQueue_AtExit();  // 14178dcb0
 extern "C" bool BSPathManager_QPaused(char* a);  // 1411f3b10
-extern "C" void Actor_SetLifeState(long long* param_1, unsigned long long param_2_in);  // 140693200
+extern "C" void Actor_SetLifeState(long long* self, unsigned long long param_2_in);  // 140693200
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" void Actor_InitPackageLocations_867e0(char* a1, bool a2, char** a3);  // 1406867e0
+extern "C" void Actor_InitPackageLocations_867e0(char* a1, bool a2, char** outPathRequest);  // 1406867e0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void ReleaseRefCountedArrayElements(int* self);  // 14071c030
 extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
@@ -808,7 +808,7 @@ static_assert(sizeof(Struct_14077e5d0_self) == 0x180, "Struct_14077e5d0_self lay
 namespace {
 struct L;
 }
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* a1, TESObjectREFR* a2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 // 1402676c0
 struct MemoryManager;
 extern "C" void BSSimpleList_RemoveAll_8c2b0(L* self, void (*cb)(void*, void*), Opaque_14078c2b0_arg* arg);
@@ -1253,10 +1253,10 @@ struct Struct_1407833d0_refList {
 };
 static_assert(sizeof(Struct_1407833d0_refList) == 0x28, "Struct_1407833d0_refList layout");
 }
-extern "C" void ExtraDataList_RemoveFollowerExtra(ExtraDataList* a1);  // 140162d10
-extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* param_1, Actor* param_2);  // 140180a90
-extern "C" int Actor_GetCurrentProcessType(Actor* a1);  // 140675520
-extern "C" bool Actor_CanSkipActorUpdate(TESObjectREFR* a1);  // 140675840
+extern "C" void ExtraDataList_RemoveFollowerExtra(ExtraDataList* self);  // 140162d10
+extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* self, Actor* predicateArg);  // 140180a90
+extern "C" int Actor_GetCurrentProcessType(Actor* self);  // 140675520
+extern "C" bool Actor_CanSkipActorUpdate(TESObjectREFR* self);  // 140675840
 extern "C" void Actor_RestoreHealth_c45b0(Actor* self, float p2);  // 1406c45b0
 extern "C" void Actor_RestoreHealth_c4620(Actor* self, float a);  // 1406c4620
 extern "C" void sub_1406c4730(Actor* self, float a);
@@ -1355,9 +1355,9 @@ static_assert(sizeof(Struct_140784240_cur) == 0x208, "Struct_140784240_cur layou
 }
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned int idx);  // 1401573e0
 extern "C" unsigned int* Actor_GetMountHandle(Actor* self, void* outValue);  // 1406d3120
-extern "C" void AIProcess_CalculateLightValue(void* a1, Actor* a2, bool a3);  // 140726250
-extern "C" void AIProcess_ResolveEquipmentQueue(void* a1, Actor* a2);  // 140720d90
-extern "C" char Actor_UpdateQueuedScenegraph(Actor* a1);  // 14067e300
+extern "C" void AIProcess_CalculateLightValue(void* self, Actor* actor, bool a3);  // 140726250
+extern "C" void AIProcess_ResolveEquipmentQueue(void* self, Actor* actor);  // 140720d90
+extern "C" char Actor_UpdateQueuedScenegraph(Actor* self);  // 14067e300
 extern "C" char ShadowSceneNode_UpdateObjectLighting(char* s, NiAVObject* p, char flag);  // 14150e780
 extern "C" char ProcessLists_UpdateActorAnimScenegraph(unsigned* a1, char a2);  // 140784240
 extern "C" float DAT_143275608;
@@ -1390,9 +1390,9 @@ struct Struct_140784770_item {
 };
 static_assert(sizeof(Struct_140784770_item) == 0x40, "Struct_140784770_item layout");
 }
-extern "C" void* ClearLinkedList_8c200(void** a1, void* (*a2)(void*, void*), Opaque_14078c200_callbackArg* a3);
+extern "C" void* ClearLinkedList_8c200(void** list, void* (*callback)(void*, void*), Opaque_14078c200_callbackArg* callbackArg);
 extern "C" void MuzzleFlash_Reset(void* self);  // 1407f5a50
-extern "C" void MuzzleFlash_Update(ReferenceEffectLightAttachment* a1, float a2, TESObjectREFR* a3);  // 1407f5c70
+extern "C" void MuzzleFlash_Update(ReferenceEffectLightAttachment* self, float dt, TESObjectREFR* obj);  // 1407f5c70
 // 1415a743c
 namespace {
 struct ListNode_140784770 {
@@ -1522,7 +1522,7 @@ struct HandleRef {
     }
 };
 }
-extern "C" char Actor_IsFollowing_9ff80(Actor* param_1, Actor* param_2);  // 14069ff80
+extern "C" char Actor_IsFollowing_9ff80(Actor* self, Actor* handle);  // 14069ff80
 extern "C" bool Actor_IsEscortingPlayer(Actor* self);  // 1406a00c0
 extern "C" char DAT_14185c194[];
 extern "C" char DAT_14192d600[];
@@ -1558,8 +1558,8 @@ extern "C" float DAT_1420aa2e0;
 struct BSTempEffect;
 extern "C" void* DAT_1421a3df8;
 extern "C" unsigned int DAT_1420b2ea0;
-extern "C" void BGSDecalManager_LoadDecalsFromLoadBuffer(void* a1, BGSLoadGameBuffer* a2);  // 140200160
-extern "C" BSTempEffect* BSTempEffect_CreateEffectForLoadGame(unsigned char a1);  // 1404a9a70
+extern "C" void BGSDecalManager_LoadDecalsFromLoadBuffer(void* self, BGSLoadGameBuffer* loadBuffer);  // 140200160
+extern "C" BSTempEffect* BSTempEffect_CreateEffectForLoadGame(unsigned char aeType);  // 1404a9a70
 extern "C" char BSTArray_AppendAddRef_89df0(void* src, void* dst);  // 140789df0
 extern "C" bool BSTArray_Resize_8c3c0(void* arr, unsigned int count);  // 14078c3c0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
@@ -1836,7 +1836,7 @@ extern "C" void ProcessLists_GetActorsWithinRangeOfPoint(ProcessLists*, void*, f
 // Opaque_140787e10_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140787e10_out;
 extern "C" float DAT_1417ed6a8;
-extern "C" long long FindNearestRefCandidate(ProcessLists* a1, float* a2, float a3, char* a4, char a5);  // 14078b1f0
+extern "C" long long FindNearestRefCandidate(ProcessLists* handleList, float* searchPos, float searchRadius, char* bestRef, char ignoreHeight);  // 14078b1f0
 // 14078b1f0
 namespace {
 struct QueryCtx {

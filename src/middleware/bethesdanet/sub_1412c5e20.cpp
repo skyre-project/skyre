@@ -18,6 +18,7 @@ extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 14125
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 extern "C" unsigned long long BSPlatform_Mods_Purchase(void* a, void* b, void* c);  // 1412c5eb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_1412c5e20(void* a1, void* a2) {
     Struct_1412c5e20_self* self = (Struct_1412c5e20_self*)a1;
     unsigned* statusSlot = (unsigned*)&a1;
@@ -28,7 +29,7 @@ extern "C" unsigned sub_1412c5e20(void* a1, void* a2) {
     callbackStorage[0] = std_Func_impl_no_alloc_lambda_06ccc8604b61f2cd09364280ed33d423_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     callbackStorage[1] = statusSlot;
     callbackStorage[7] = callbackStorage;
-    unsigned long long v4 = BSPlatform_Mods_Purchase(self, a2, callbackStorage);
-    BSPlatform_BSAsyncRequestMap_Wait(v4);
+    unsigned long long key = BSPlatform_Mods_Purchase(self, a2, callbackStorage);
+    BSPlatform_BSAsyncRequestMap_Wait(key);
     return *statusSlot;
 }

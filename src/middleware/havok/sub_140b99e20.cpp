@@ -60,7 +60,7 @@ extern "C" void* hkpRigidBody_getStoredDynamicMotion(void* p);  // 140b4d460: st
 extern "C" void hkMatrix3_sub(void* self, void* m);  // 140aab170: hkMatrix3::sub
 extern "C" void hkMatrix3_TransformVector(void* out, void* p, void* q);  // 140aa7140: hkVector4::setMul3(matrix, v)
 extern "C" void hkMatrix3_setMul(void* out, void* a, void* b);  // 140aaae50: hkMatrix3::setMul
-extern "C" int hkMatrix3_invert(__m128* a1, float a2);  // 140aaab90: hkMatrix3::invert
+extern "C" int hkMatrix3_invert(__m128* columns, float epsilon);  // 140aaab90: hkMatrix3::invert
 
 extern "C" void sub_140b99e20(hkpMouseSpringAction* self, hkStepInfo* stepInfo) {
     __m128 impulse;  // rsp+0x20

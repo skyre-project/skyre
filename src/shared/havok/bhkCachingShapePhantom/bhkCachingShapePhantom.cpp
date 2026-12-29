@@ -130,7 +130,7 @@ struct TagScope_141096750 {
 }
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" char* hkpCachingShapePhantom_ctor(char* a1, void* a2, char* a3, int a4);  // 140b66080
+extern "C" char* hkpCachingShapePhantom_ctor(char* self, void* a2, char* transform, int flag);  // 140b66080
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c

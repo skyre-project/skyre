@@ -10,7 +10,7 @@
 #include <new>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" int DAT_14219e55c;
 namespace {
 // Struct_1405322f0_DAT_143204168_el: the part of an object this function uses; src: SHAPE (a view, class not known)

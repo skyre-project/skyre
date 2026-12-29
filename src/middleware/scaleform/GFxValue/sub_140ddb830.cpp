@@ -5,7 +5,7 @@
 
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
-extern "C" unsigned int GFxStream_ReadUInt(char* a1, int a2);  // 140d79a00
+extern "C" unsigned int GFxStream_ReadUInt(char* self, int numBits);  // 140d79a00
 
 namespace {
 

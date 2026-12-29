@@ -112,7 +112,7 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_14181ab90;
 extern "C" __m128 DAT_141b5c730;
-extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* param_1, float param_2, float param_3, float param_4);  // 140ede800
+extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* self, float param_2, float param_3, float param_4);  // 140ede800
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 namespace {
 struct Vec3 {
@@ -121,10 +121,10 @@ struct Vec3 {
 };
 }
 struct NiAVObject;
-extern "C" char* TESWorldSpace_GetWorldMapData(void* a1);  // 14030e0c0
-extern "C" bool TESCamera_GetCameraRoot(char* a1, void** a2);  // 140558e10
+extern "C" char* TESWorldSpace_GetWorldMapData(void* self);  // 14030e0c0
+extern "C" bool TESCamera_GetCameraRoot(char* self, void** aspRoot);  // 140558e10
 extern "C" unsigned char MapCameraStates_World_PickLand(char* a1, float a2, float a3, float* a4);  // 1409976d0
-extern "C" void MapCameraStates_World_RestrictPosition(void* a1, void* a2, void* a3);  // 140998580
+extern "C" void MapCameraStates_World_RestrictPosition(void* self, void* out, void* pt);  // 140998580
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float DAT_1420bc3f0;
@@ -222,7 +222,7 @@ extern "C" char* TESWorldSpace_GetTerrainManager(TESWorldSpace* a);
 extern "C" void* sub_1405166e0(char* a, void* b, unsigned char c);
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);
 extern "C" void NiPick_dtor(char* self);
-extern "C" unsigned long long NiPick_PickObjects(int* param_1, void* param_2, void* param_3, char param_4);
+extern "C" unsigned long long NiPick_PickObjects(int* self, void* param_2, void* param_3, char resetCount);
 extern "C" float DAT_141986500;
 extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
@@ -289,8 +289,8 @@ static_assert(sizeof(Struct_140998060_self) == 0x70, "Struct_140998060_self layo
 }
 extern "C" char* TESRegionPoint_ctor(void* a, float b, float c);
 extern "C" char* TESRegionPointList_ctor(void* a, void* b);
-extern "C" char TESRegionPointList_Add(void* a1, void* a2, float a3);
-extern "C" unsigned char MapCameraStates_World_UpdateLandHeightPick(MapCameraStates__World* a1);
+extern "C" char TESRegionPointList_Add(void* self, void* point, float a3);
+extern "C" unsigned char MapCameraStates_World_UpdateLandHeightPick(MapCameraStates__World* self);
 namespace {
 
 struct Vec2 {

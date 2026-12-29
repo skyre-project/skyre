@@ -9,7 +9,7 @@ struct Opaque_141572c60_ctx;
 
 extern "C" char DAT_141b4c378[];
 extern "C" void BSShapeConstructor_dtor(BSShapeConstructor* a);  // 14158fb70
-extern "C" void BSGeometryConstructor_AddShape(void* a1, void* a2, __int64 a3, __int64 a4, __int64 a5);  // 141572e80
+extern "C" void BSGeometryConstructor_AddShape(void* self, void* arShapeConstructor, __int64 arCenter, __int64 arColor, __int64 a5);  // 141572e80
 
 namespace {
 struct Arrow {

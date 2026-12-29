@@ -10,8 +10,8 @@
 struct NiCloningProcess;
 struct NiPSysFieldModifier;
 struct NiPoint3;
-extern "C" unsigned long long NiPSysFieldModifier_CopyMembers(NiPSysFieldModifier* a1, NiPSysFieldModifier* a2, NiCloningProcess* a3);  // 140fc0dc0
-extern "C" long long NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* a1, long long a2);  // 140fb0f80
+extern "C" unsigned long long NiPSysFieldModifier_CopyMembers(NiPSysFieldModifier* self, NiPSysFieldModifier* dst, NiCloningProcess* a3);  // 140fc0dc0
+extern "C" long long NiPSysGravityFieldModifier_SetDirection(NiPSysGravityFieldModifier* self, long long kDirection);  // 140fb0f80
 extern "C" void NiPoint3_Unitize(NiPoint3* p);  // 1402b6540
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

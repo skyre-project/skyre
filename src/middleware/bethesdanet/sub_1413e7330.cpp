@@ -2,7 +2,7 @@
 // sub_1413e7330: parse a token (sub_1413e6db0) that must contain neither '.' nor '-', copy it into a std::string-like
 // temp, convert it with sub_1413da870 and store the result in *a3; returns 0 or an errno-style code (0x16 = EINVAL).
 #include "global_names.h"  // global names
-extern "C" unsigned int bnet_JsonNode_Find(void* a1, char* a2, unsigned long long* range, int a4);  // 1413e6db0
+extern "C" unsigned int bnet_JsonNode_Find(void* json, char* str, unsigned long long* range, int kind);  // 1413e6db0
 extern "C" void FixedString_Append_fb060(void* p, unsigned long long s, unsigned long long n);  // 1412fb060
 extern "C" unsigned long long sub_1413da870(const char* a);
 extern "C" void* (*DAT_143356368)(unsigned);
@@ -12,9 +12,9 @@ extern "C" void (*DAT_143356370)(void*);
 
 struct StrBuf { void* ptr; unsigned long long b; unsigned long long end; unsigned long long d; char sso; };
 
-extern "C" unsigned int sub_1413e7330(void* a1, char* a2, unsigned long long* a3) {
+extern "C" unsigned int sub_1413e7330(void* json /* src: GUESS (medium) */, char* str /* src: GUESS (medium) */, unsigned long long* a3) {
     unsigned long long range[2] = {0, 0};   // begin, length
-    unsigned int rc = bnet_JsonNode_Find(a1, a2, range, 4);
+    unsigned int rc = bnet_JsonNode_Find(json, str, range, 4);
     if (rc)
         return rc;
     const char* begin = (const char*)range[0];

@@ -7,8 +7,8 @@
 
 extern "C" void* DAT_1432423b8;
 
-extern "C" unsigned BSTSmallArray_BSFixedString_32_Add(unsigned* a1, void* a2);  // 1407a2190
-extern "C" unsigned BSTSmallArray_BSFixedString_8_Add(unsigned* a1, void* const* a2);  // 1407a2220
+extern "C" unsigned BSTSmallArray_BSFixedString_32_Add(unsigned* arr, void* src);  // 1407a2190
+extern "C" unsigned BSTSmallArray_BSFixedString_8_Add(unsigned* array, void* const* item);  // 1407a2220
 extern "C" void* MovementHandlerAgentDirectControl_GetAgentType_a2b00(void);  // 1407a2b00
 extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
 extern "C" void* MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(void);  // 1407a56f0

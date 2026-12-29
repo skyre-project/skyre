@@ -52,7 +52,7 @@ struct Opaque_1405e2500_initA;
 struct Opaque_1405e2500_initB;
 struct Opaque_1405e2500_tlsBlock;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
-extern "C" void ScriptEffect_ctor(void* self, void* a1, void* a2, void* a3);
+extern "C" void ScriptEffect_ctor(void* self, void* apCaster, void* apSpell, void* apEffect);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;

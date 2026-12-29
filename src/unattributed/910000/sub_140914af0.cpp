@@ -76,11 +76,11 @@ extern "C" long long* ExtraDataList_dtor_c6f30(long long* list, unsigned flag) n
 extern "C" unsigned char TESContainer_IsGold(char* a);  // 1401e0d00
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" unsigned char InventoryEntryData_IsOwnedBy_Impl(char* a1, char* a2, char* a3, unsigned char a4);  // 140229900
+extern "C" unsigned char InventoryEntryData_IsOwnedBy_Impl(char* self, char* a2, char* a3, unsigned char fallbackResult);  // 140229900
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
-extern "C" char InventoryEntryData_IsPlayable(char* a1);  // 140940d00
+extern "C" char InventoryEntryData_IsPlayable(char* inventoryEntryData);  // 140940d00
 
 namespace {
 // Unlinks item from the list rooted at head; the head node is kept and refilled from its successor.

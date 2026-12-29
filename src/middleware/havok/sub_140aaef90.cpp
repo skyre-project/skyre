@@ -3,7 +3,7 @@
 #include "types/hkOstream.h"
 
 
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 
 extern "C" void* sub_140aaef90(hkOstream* self /* src: GUESS (medium) */, bool b /* name src: FO4_PDB */) {
     const char* v3 = "false";

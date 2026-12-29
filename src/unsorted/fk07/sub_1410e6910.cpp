@@ -21,7 +21,7 @@ struct QuantizedVertices {
 
 extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkVector4_setTransformedPos_a7390(__m128* a1, __m128* a2, __m128* a3);  // 140aa7390
+extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, __m128* transform, __m128* point);  // 140aa7390
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410e6910(QuantizedVertices* src, float scale, __m128* xf, ArrData* dst) {

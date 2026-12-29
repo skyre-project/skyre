@@ -3,10 +3,10 @@
 extern "C" void bnet_FixedVector_clear_747a0(void* p);  // 1412747a0
 extern "C" void std_vector_dtor_73ee0(void* p);  // 141273ee0
 
-extern "C" void sub_14126f090(void* a1) {
+extern "C" void sub_14126f090(void* self /* src: GUESS (medium) */) {
     try {
-        bnet_FixedVector_clear_747a0(a1);
-        std_vector_dtor_73ee0(a1);
+        bnet_FixedVector_clear_747a0(self);
+        std_vector_dtor_73ee0(self);
     } catch (...) {
         throw;
     }

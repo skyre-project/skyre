@@ -22,21 +22,21 @@ static __forceinline void FreeVec(long long* v) {
 }
 }
 
-extern "C" void sub_1412a1d30(long long* a1) {
+extern "C" void sub_1412a1d30(long long* item /* src: GUESS (medium) */) {
     try {
-        bnet_FixedVector_0x900_dtor(a1 + 0x1BE);
-        FreeVec(a1 + 0x19E);
-        FreeVec(a1 + 0x17A);
-        FreeVec(a1 + 0x169);
-        FreeVec(a1 + 0x160);
-        FreeVec(a1 + 0x143);
-        FreeVec(a1 + 0x119);
-        FreeVec(a1 + 0x10E);
-        FreeVec(a1 + 0x102);
-        FreeVec(a1 + 0xF4);
-        FreeVec(a1 + 0xE5);
+        bnet_FixedVector_0x900_dtor(item + 0x1BE);
+        FreeVec(item + 0x19E);
+        FreeVec(item + 0x17A);
+        FreeVec(item + 0x169);
+        FreeVec(item + 0x160);
+        FreeVec(item + 0x143);
+        FreeVec(item + 0x119);
+        FreeVec(item + 0x10E);
+        FreeVec(item + 0x102);
+        FreeVec(item + 0xF4);
+        FreeVec(item + 0xE5);
     } catch (...) {
         throw;
     }
-    bnet_FixedVector_dtor_a1a60(a1);
+    bnet_FixedVector_dtor_a1a60(item);
 }

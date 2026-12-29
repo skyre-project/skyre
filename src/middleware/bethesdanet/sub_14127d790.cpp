@@ -44,7 +44,7 @@ struct UserContent {
 
 }  // compile_fix: to global scope
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
-extern "C" char* BSPlatform_BSUserContent_ctor_5cf90(char* a1, char* a2);  // 14125cf90
+extern "C" char* BSPlatform_BSUserContent_ctor_5cf90(char* self, char* src);  // 14125cf90
 namespace {
 struct TempContent {
     char data[0x2e0];
@@ -114,9 +114,9 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" char bnet_IsForThisPlatform(void* a1);  // 1412b4760
+extern "C" char bnet_IsForThisPlatform(void* platforms);  // 1412b4760
 
-extern "C" int BSPlatform_GetBNetResultFromError(uint64_t a1);  // 1412b4840
+extern "C" int BSPlatform_GetBNetResultFromError(uint64_t key);  // 1412b4840
 extern "C" void BSPlatform_BSUserContent_ctor_84ba0(void* dst, void* src);  // 140584ba0
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 
@@ -125,15 +125,15 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char desc_14217baf8[];
 extern "C" char desc_14217be20[];
 
-extern "C" void sub_14127d790(uint64_t a1, uint64_t* a2) {
-    ((void (*)(uint64_t, uint64_t, uint64_t*))BSPlatform_LogOperationResult_Stripped)(a2[0], a2[3], a2 + 4);
-    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(a2[0]);
+extern "C" void sub_14127d790(uint64_t a1, uint64_t* rec /* src: GUESS (low) */) {
+    ((void (*)(uint64_t, uint64_t, uint64_t*))BSPlatform_LogOperationResult_Stripped)(rec[0], rec[3], rec + 4);
+    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(rec[0]);
     if (reqBase) {
         Struct_14127d790_req* req = (Struct_14127d790_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_14217be20, 0);
         if (req) {
-            int res = BSPlatform_GetBNetResultFromError(a2[3]);
+            int res = BSPlatform_GetBNetResultFromError(rec[3]);
             ContentArray arr;
-            Struct_14127d790_list* list = (Struct_14127d790_list*)a2[1];
+            Struct_14127d790_list* list = (Struct_14127d790_list*)rec[1];
             if (!res && list) {
                 char* cur = list->unk28;
                 char* end = cur + 0x5768 * ((list->unk30 - cur) / 0x5768);
@@ -165,7 +165,7 @@ extern "C" void sub_14127d790(uint64_t a1, uint64_t* a2) {
             }
             void* fn = req->unk80;
             if (fn) {
-                uint64_t keyArg = a2[0];
+                uint64_t keyArg = rec[0];
                 int resArg = res;
                 (*(void (**)(void*, int*, uint64_t*, ArrayAlloc*))(*(uint64_t*)fn + 0x10))(
                     fn,
@@ -175,10 +175,10 @@ extern "C" void sub_14127d790(uint64_t a1, uint64_t* a2) {
             }
         }
     }
-    BSPlatform_BSAsyncRequestMap_Remove(a2[0]);
-    void (*cleanup)(uint64_t) = (void (*)(uint64_t))a2[2];
+    BSPlatform_BSAsyncRequestMap_Remove(rec[0]);
+    void (*cleanup)(uint64_t) = (void (*)(uint64_t))rec[2];
     if (cleanup) {
-        cleanup(a2[1]);
+        cleanup(rec[1]);
     }
-    a2[1] = 0;
+    rec[1] = 0;
 }

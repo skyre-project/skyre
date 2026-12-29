@@ -9,9 +9,9 @@ struct Obj_sub_141123de0 {
     void* __vftable;
 };
 }
-extern "C" void* sub_141123de0(Obj_sub_141123de0* a1, char a2) {
-    a1->__vftable = hkGeometryProcessing_IFunction_hkVector4_float_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x10u);
-    return a1;
+extern "C" void* sub_141123de0(Obj_sub_141123de0* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = hkGeometryProcessing_IFunction_hkVector4_float_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x10u);
+    return self;
 }

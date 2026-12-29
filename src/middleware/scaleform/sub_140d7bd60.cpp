@@ -42,13 +42,13 @@ static_assert(sizeof(Struct_140d7bd60_result) == 0x10, "Struct_140d7bd60_result 
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140d7bd60(long long* a1) {
-    Struct_140d7bd60_result* result = (Struct_140d7bd60_result*)(*a1);
+extern "C" long long sub_140d7bd60(long long* table /* src: GUESS (low) */) {
+    Struct_140d7bd60_result* result = (Struct_140d7bd60_result*)(*table);
     if (result) {
         char* cursor = nullptr;
         long long remaining = result->unk08 + 1;
         do {
-            long long entries = *a1;
+            long long entries = *table;
             if (((Struct_140d7bd60_cursor*)((char*)cursor + entries))->unk10 != -2) {
                 if (_InterlockedExchangeAdd(&((GString__DataDesc*)(((Struct_140d7bd60_cursor_b*)((char*)cursor + entries))->unk20 & ~3LL))->RefCount, -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(((Struct_140d7bd60_cursor*)((char*)cursor + entries))->unk20 & ~3LL));
@@ -57,8 +57,8 @@ extern "C" long long sub_140d7bd60(long long* a1) {
             cursor += 0x20;
             --remaining;
         } while (remaining);
-        result = (Struct_140d7bd60_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1));
-        *a1 = 0;
+        result = (Struct_140d7bd60_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *table));
+        *table = 0;
     }
     return (long long)result;
 }

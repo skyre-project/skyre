@@ -50,27 +50,27 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
 extern "C" void hkRefPtr_Release(void* a);  // 140c5aa10
-extern "C" __m128i* hkDataObject_getHandle(void** a1, __m128i* a2);  // 140c5adb0
+extern "C" __m128i* hkDataObject_getHandle(void** self, __m128i* a2);  // 140c5adb0
 extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
 extern "C" int hkDataObject_isNull(void* a);  // 140c5ae30
 extern "C" int sub_140c5ae40(char* a);
 extern "C" int sub_140c5ae50(char* a, int idx);
 extern "C" int sub_140c5ae60(char* a, int idx);
-extern "C" long long hkDataObject_getMemberValue(void** a1, long long a2, int idx);  // 140c5ae70
+extern "C" long long hkDataObject_getMemberValue(void** self, long long valueOut, int idx);  // 140c5ae70
 extern "C" void* sub_140c5aea0(char* a, int idx);
 extern "C" void hkDataClass_dtor(void* a);  // 140c5b3e0
 extern "C" int hkDataClass_getNumMembers(char* a);  // 140c5b530
 extern "C" int sub_140c5b550(char* a, void* b);
 extern "C" int hkBinaryTagfileWriter_IsMemberSet(char* a1, __m128i* a2);  // 140c6a7a0
 extern "C" void* Writer_MemberWriteFlags_ctor(void* a1, int a2);  // 140c6a9d0
-extern "C" char* sub_140c6b8f0(char* a1, char* a2, char* a3);
+extern "C" char* sub_140c6b8f0(char* writer, char* objectOut, char* implPtr);
 extern "C" unsigned int hkMapBase_getWithDefault_6bf10(char* a1, long long* a2, unsigned int a3);  // 140c6bf10
-extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(char* a1, void* a2, __m128i* a3, unsigned int a4);  // 140c6c060
-extern "C" void Writer_scanObjectMembers(char* a1, void* a2, ArrData* a3, unsigned int a4);  // 140c6c460
-extern "C" long long PackBitField(char* a1, char* a2);  // 140c6ce10
+extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(char* a1, void* allocator, __m128i* key, unsigned int a4);  // 140c6c060
+extern "C" void Writer_scanObjectMembers(char* writer, void* object, ArrData* pending, unsigned int insideStruct);  // 140c6c460
+extern "C" long long PackBitField(char* flags, char* packed);  // 140c6ce10
 extern "C" void Writer_writeClass(char* a1, void* a2);  // 140c6d1b0
 
-extern "C" void sub_140c6c9d0(Struct_140c6b6c0* a1, void* a2, void** a3, uint32_t a4) {
+extern "C" void sub_140c6c9d0(Struct_140c6b6c0* writer /* src: GUESS (medium) */, void* world /* src: GUESS (low) */, void** a3, uint32_t a4) {
     void* v24;
     ArrData stackArr;
     void* v28;
@@ -108,30 +108,30 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* a1, void* a2, void** a3, uint32_
         uint64_t low = _mm_cvtsi128_si64(item.id);
         uint64_t high = *(uint64_t*)&((Struct_140c6c9d0_id*)(&item.id))->unk08;
         if (low != 0 || high != 0) {
-            (*(void (**)(void*, void**, WorkItem*))(*(char**)a2 + 0x50))(a2, &v29, &item);
-            sub_140c6b8f0((char*)&a1->unk88, (char*)&v24, (char*)&v29);
+            (*(void (**)(void*, void**, WorkItem*))(*(char**)world + 0x50))(world, &v29, &item);
+            sub_140c6b8f0((char*)&writer->unk88, (char*)&v24, (char*)&v29);
             if (!hkDataObject_isNull(&v24)) {
                 v33 = *hkDataObject_getHandle(&v24, &v37);
-                if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)a1)->unk58, (long long*)&v33, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
+                if (hkMapBase_getWithDefault_6bf10((char*)((Struct_140c6c9d0_a1*)writer)->unk58, (long long*)&v33, 0xFFFFFFFFu) == 0xFFFFFFFFu) {
                     hkDataObject_getClass((char**)&v24, (char*)&v28);
-                    Writer_writeClass((char*)a1, &v28);
+                    Writer_writeClass((char*)writer, &v28);
                     int cnt = hkDataClass_getNumMembers((char*)&v28);
                     Writer_MemberWriteFlags_ctor(&bitArr, cnt);
                     int it = sub_140c5ae40((char*)&v24);
                     while (sub_140c5ae50((char*)&v24, it)) {
                         hkDataObject_getMemberValue(&v24, (long long)&v36, it);
-                        if (hkBinaryTagfileWriter_IsMemberSet((char*)a1, &v36)) {
+                        if (hkBinaryTagfileWriter_IsMemberSet((char*)writer, &v36)) {
                             void* key = sub_140c5aea0((char*)&v24, it);
                             int bitIdx = sub_140c5b550((char*)&v28, key);
                             *((uint8_t*)bitArr.data + bitIdx) = 1;
                         }
                         it = sub_140c5ae60((char*)&v24, it);
                     }
-                    unsigned int v14 = a1->unk60 & 0x7FFFFFFFu;
+                    unsigned int v14 = writer->unk60 & 0x7FFFFFFFu;
                     v33 = *hkDataObject_getHandle(&v24, &v38);
-                    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)((Struct_140c6c9d0_a1*)a1)->unk58, &hkContainerHeapAllocator_s_alloc, &v33, v14);
+                    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)((Struct_140c6c9d0_a1*)writer)->unk58, &hkContainerHeapAllocator_s_alloc, &v33, v14);
 
-                    ArrData* outArr = (ArrData*)&a1->unk78;
+                    ArrData* outArr = (ArrData*)&writer->unk78;
                     if (outArr->size == (outArr->capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore((void***)&hkContainerTempAllocator_s_alloc, outArr, 0x18);
                     }
@@ -139,18 +139,18 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* a1, void* a2, void** a3, uint32_
                     OutEntry* entry = (OutEntry*)outArr->data + outIdx;
                     outArr->size = outIdx + 1;
                     entry->id = *hkDataObject_getHandle(&v24, &v39);
-                    entry->offset = a1->unk70;
+                    entry->offset = writer->unk70;
                     uint32_t entryIndex;
                     if (item.flag != 0) {
                         entryIndex = 0xFFFFFFFFu;
                     } else {
-                        entryIndex = a1->unk50;
-                        a1->unk50 = entryIndex + 1;
+                        entryIndex = writer->unk50;
+                        writer->unk50 = entryIndex + 1;
                     }
                     entry->index = entryIndex;
 
-                    intptr_t oldBytes = a1->unk70;
-                    int curCap = a1->unk74 & 0x3FFFFFFF;
+                    intptr_t oldBytes = writer->unk70;
+                    int curCap = writer->unk74 & 0x3FFFFFFF;
                     int addBytes = ((bitArr.size + 7) & ~7) / 8;
                     int reqCap = (int)oldBytes + addBytes;
                     if (curCap < reqCap) {
@@ -158,11 +158,11 @@ extern "C" void sub_140c6c9d0(Struct_140c6b6c0* a1, void* a2, void** a3, uint32_
                         if (reqCap < doubleCap) {
                             reqCap = doubleCap;
                         }
-                        hkArrayUtil_reserve((void***)&hkContainerTempAllocator_s_alloc, (ArrData*)&a1->unk68, reqCap, 1);
+                        hkArrayUtil_reserve((void***)&hkContainerTempAllocator_s_alloc, (ArrData*)&writer->unk68, reqCap, 1);
                     }
-                    a1->unk70 += addBytes;
-                    PackBitField((char*)&bitArr, (char*)a1->unk68 + oldBytes);
-                    Writer_scanObjectMembers((char*)a1, &v24, &stackArr, 0);
+                    writer->unk70 += addBytes;
+                    PackBitField((char*)&bitArr, (char*)writer->unk68 + oldBytes);
+                    Writer_scanObjectMembers((char*)writer, &v24, &stackArr, 0);
 
                     int bCap = bitArr.capAndFlags;
                     bitArr.size = 0;

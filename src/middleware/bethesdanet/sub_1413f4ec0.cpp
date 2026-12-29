@@ -20,14 +20,14 @@ extern "C" void* std_Uninitialized_move_f8280(char* begin, char* end, char* dst,
 extern "C" void sub_1413f8f40(void* self, char* elem);
 extern "C" long long std_vector_Change_array_02130(char* self, char* buf, long long n1, long long n2);  // 141402130
 
-extern "C" char* sub_1413f4ec0(char** a1, char* a2) {
-    ptrdiff_t idx = (a2 - a1[0]) / 0x108;
-    ptrdiff_t old_size = (a1[1] - a1[0]) / 0x108;
+extern "C" char* sub_1413f4ec0(char** allocator /* src: GUESS (medium) */, char* last /* src: GUESS (medium) */) {
+    ptrdiff_t idx = (last - allocator[0]) / 0x108;
+    ptrdiff_t old_size = (allocator[1] - allocator[0]) / 0x108;
     if (old_size == 0xF83E0F83E0F83ELL)
         std_vector_Xlen_74200();
 
     size_t new_size = (size_t)old_size + 1;
-    size_t old_cap = (a1[2] - a1[0]) / 0x108;
+    size_t old_cap = (allocator[2] - allocator[0]) / 0x108;
     size_t half_cap = old_cap >> 1;
     size_t new_cap;
     if (old_cap <= 0xF83E0F83E0F83EULL - half_cap) {
@@ -44,21 +44,21 @@ extern "C" char* sub_1413f4ec0(char** a1, char* a2) {
     char* after_elem = (char*)&elem->unk108;
 
     try {
-        sub_1413f8f40(a1, (char*)elem);
-        char* old_end = a1[1];
+        sub_1413f8f40(allocator, (char*)elem);
+        char* old_end = allocator[1];
         char* dst = new_vec;
-        char* src = a1[0];
-        if (a2 != old_end) {
-            std_Uninitialized_move_f8280(src, a2, new_vec, a1);
+        char* src = allocator[0];
+        if (last != old_end) {
+            std_Uninitialized_move_f8280(src, last, new_vec, allocator);
             dst = after_elem;
-            old_end = a1[1];
-            src = a2;
+            old_end = allocator[1];
+            src = last;
         }
-        std_Uninitialized_move_f8280(src, old_end, dst, a1);
+        std_Uninitialized_move_f8280(src, old_end, dst, allocator);
     } catch (...) {
         throw;
     }
 
-    std_vector_Change_array_02130((char*)a1, new_vec, new_size, new_cap);
-    return a1[0] + off_bytes;
+    std_vector_Change_array_02130((char*)allocator, new_vec, new_size, new_cap);
+    return allocator[0] + off_bytes;
 }

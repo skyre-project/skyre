@@ -2,8 +2,8 @@
 #include "types/MarketplaceContent.h"
 extern "C" void* FindMarketplaceContent(char* obj);  // 1405869a0
 
-extern "C" unsigned char sub_1405891d0(char* a1) {
-    MarketplaceContent* r = (MarketplaceContent*)FindMarketplaceContent(a1);
+extern "C" unsigned char sub_1405891d0(char* key /* src: GUESS (low) */) {
+    MarketplaceContent* r = (MarketplaceContent*)FindMarketplaceContent(key);
     if (r)
         return r->unk8C;
     return 0;

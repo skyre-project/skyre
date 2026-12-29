@@ -4,11 +4,11 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void BNETRequestList_SetCallback(char* self, long long id, void* sp);  // 1405f74e0
-extern "C" long long BNETRequester_OnFileData(int a1, void* a2, void** a3, void* a4);  // 1405faa90
-extern "C" long long BSPlatform_BSBethesdaPlatform_StartFileRequest(char* a1, char* a2, char* a3);  // 141257b00
+extern "C" long long BNETRequester_OnFileData(int a1, void* a2, void** bufferPtr, void* a4);  // 1405faa90
+extern "C" long long BSPlatform_BSBethesdaPlatform_StartFileRequest(char* a1, char* fileRequest, char* a3);  // 141257b00
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 extern "C" char vtbl_1419001f0[];
@@ -38,12 +38,12 @@ struct SharedPtrVoid {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_1405f6220(long long a1, unsigned int a2, unsigned char* a3, SharedPtrVoid* a4) {
+extern "C" unsigned long long sub_1405f6220(long long requester /* src: GUESS (low) */, unsigned int requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, SharedPtrVoid* a4) {
     SharedPtrVoid& guard = *a4;
     (void)guard;
     char* mgr = static_cast<char*>(BSWin32SystemUtility_func());
     if (mgr[0x11f] == 0) {
-        BNETRequester_QueueRequestResponse(a1, a2, a3, 0x30);
+        BNETRequester_QueueRequestResponse(requester, requestCode, srcName, 0x30);
         RefBlock* r = a4->rep;
         if (r) {
             if (_InterlockedExchangeAdd(&r->uses, -1) == 1) {
@@ -63,9 +63,9 @@ extern "C" unsigned long long sub_1405f6220(long long a1, unsigned int a2, unsig
 
     long long res = BSPlatform_BSBethesdaPlatform_StartFileRequest(g_pBSPlatform_BSBethesdaPlatform, a4->ptr, reinterpret_cast<char*>(fnObj));
     if (res == -1) {
-        BNETRequester_QueueRequestResponse(a1, a2, a3, 2);
+        BNETRequester_QueueRequestResponse(requester, requestCode, srcName, 2);
     } else {
-        BNETRequestList_Add(reinterpret_cast<char*>(a1 + 8), a2, a3, reinterpret_cast<void*>(res));
+        BNETRequestList_Add(reinterpret_cast<char*>(requester + 8), requestCode, srcName, reinterpret_cast<void*>(res));
         RefBlock* r2 = a4->rep;
         if (r2) {
             _InterlockedIncrement(&r2->uses);
@@ -74,7 +74,7 @@ extern "C" unsigned long long sub_1405f6220(long long a1, unsigned int a2, unsig
         void* copySp[2];
         copySp[0] = a4->ptr;
         copySp[1] = r2;
-        BNETRequestList_SetCallback(reinterpret_cast<char*>(a1 + 8), res, copySp);
+        BNETRequestList_SetCallback(reinterpret_cast<char*>(requester + 8), res, copySp);
     }
 
     RefBlock* r = a4->rep;

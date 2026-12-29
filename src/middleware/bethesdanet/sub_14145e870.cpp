@@ -10,7 +10,7 @@ extern "C" void (*DAT_143356370)(void*);
 extern "C" void* off_141B1DAA8;
 extern "C" void* off_141AE7B00;
 
-extern "C" void* bnet_WebSocketJob_ctor(char* a1, uint64_t a2, uint64_t* a3, void* a4, uint16_t a5, void* a6, uint64_t* a7, uint64_t* a8, void* a9);  // 141460900
+extern "C" void* bnet_WebSocketJob_ctor(char* self, uint64_t a2, uint64_t* a3, void* text, uint16_t a5, void* urlText, uint64_t* a7, uint64_t* a8, void* a9);  // 141460900
 extern "C" void DestroyObject_6b720(void*** a);  // 14146b720
 
 namespace {

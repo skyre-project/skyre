@@ -123,7 +123,7 @@ struct IAllocatorFunctor_141052e20 {
     void* allocator;
 };
 }
-extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* a1, void* a2);  // 140b87570
+extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* instance, void* constraintOwner);  // 140b87570
 extern "C" void bhkRigidBody_RemoveActCon(char* self, long long value);  // 141059170
 extern "C" void bhkUtilFunctions_RemoveSpringConstraints(NiAVObject*);  // 141052e20
 namespace {

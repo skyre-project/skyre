@@ -41,10 +41,10 @@ static_assert(sizeof(Struct_1413a5df0_v3) == 0x190, "Struct_1413a5df0_v3 layout"
 }
 
 extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
-extern "C" void bnet_Session_SetAccountInfo_Locked(void* a1, void* a2);  // 141309140
+extern "C" void bnet_Session_SetAccountInfo_Locked(void* self, void* a2);  // 141309140
 extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250
-extern "C" void bnet_SetStepResult(void* a1, int a2, unsigned long long a3, const void* a4);  // 1414250e0
+extern "C" void bnet_SetStepResult(void* results, int step, unsigned long long error, const void* response);  // 1414250e0
 
 namespace {
 

@@ -181,7 +181,7 @@ extern "C" char DAT_1431e0530[];
 extern "C" char DAT_14209c990[];
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void BSTScatterTable_u64_u64_insertOrAssign(char* a, long long* b, long long* c, char* d, unsigned long long e);  // 1403caca0
-extern "C" float sub_140420900(Actor* a1, float a2);
+extern "C" float sub_140420900(Actor* self, float a2);
 extern "C" float DAT_1420aa460;
 struct Opaque_140547910_ctx;
 extern "C" unsigned char AnimationSystemUtils_GetClipInfoFromEvent(void*, unsigned, void*, void*);  // 140547a50
@@ -273,12 +273,12 @@ struct PlayerCharacter;
 struct Biped;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* DAT_14219e5e8;
-extern "C" void ModelLoader_QueueReference(long long param_1, TESObjectREFR* param_2, unsigned param_3, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(long long self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
 extern "C" void Actor_RemoveFarSkinObject(Actor* self);  // 140676030
 extern "C" void AIProcess_SetFarGeometry(char* a, char* b);  // 140701e20
 extern "C" unsigned char AIProcess_QFarGeometry(char* a);  // 140701e40
 extern "C" void AIProcess_Set3DUpdateFlag(char* a, char* b);  // 140724600
-extern "C" void* PlayerCharacter_GetItemCount(void* a1, TESBoundObject* a2);  // 1402e8630
+extern "C" void* PlayerCharacter_GetItemCount(void* self, TESBoundObject* a2);  // 1402e8630
 namespace {
 // Struct_140676210_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140676210_newRef {
@@ -291,20 +291,20 @@ extern "C" unsigned* ExtraDataList_GetAshPileRef(void* list, unsigned* out);  //
 extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(void* self);  // 140169670
 extern "C" void BaseExtraList_RemoveExtraByType_0x41(char* a);  // 14016ff80
 extern "C" void ExtraDataList_RemoveSavedHavokData(char* a);  // 1401701b0
-extern "C" bool ExtraDataList_HasAlias(long long a1);  // 140172e00
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" bool ExtraDataList_HasAlias(long long self);  // 140172e00
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
 extern "C" unsigned char TESActorBaseData_IsLeveledBase(char* a);  // 1401dcb60
 extern "C" void TESActorBaseData_CalcTemplateForRef(char* self, void** ref, bool keepState);  // 1401dcba0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" bool TESObjectREFR_GetEditorDead(TESForm* self);  // 1402e3c90
-extern "C" char TESObjectREFR_HasAliasedObject(TESObjectREFR* a1);  // 1402e5ac0
+extern "C" char TESObjectREFR_HasAliasedObject(TESObjectREFR* self);  // 1402e5ac0
 extern "C" void TESObjectREFR_MarkAsDeleted(TESObjectREFR* self);  // 1402f3980
 extern "C" void TESObjectREFR_SetLeveledCreature(Actor* self, TESNPC* a, TESNPC* b);  // 1403016e0
 extern "C" void sub_140618240(char* a, void* b);
 extern "C" void GarbageCollector_Add_4df30(char* self, long long* obj);  // 14064df30
-extern "C" void TaskQueueInterface_QueueTask_68170(char* a1, Actor* a2);  // 140668170
+extern "C" void TaskQueueInterface_QueueTask_68170(char* self, Actor* a2);  // 140668170
 extern "C" void* AIProcess_ctor(char* self);  // 1406e66a0
 extern "C" void ProcessLists_AddReference(char* self, int* val, int idx);  // 14077a890
 extern "C" int DAT_14219e55c;
@@ -400,13 +400,13 @@ extern "C" unsigned char ExtraDataList_GetCanNotWear(char* s);  // 1401647c0
 extern "C" void BipedAnim_dtor(char* self);  // 140217d30
 extern "C" void ItemChange_SetItemOwnership(InventoryEntryData* self, void* item);  // 140229db0
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" long long* InventoryChanges_GetWornItem(long long* param_1, int param_2, char param_3, char param_4, char param_5);  // 140236bb0
+extern "C" long long* InventoryChanges_GetWornItem(long long* self, int selector, char param_3, char param_4, char param_5);  // 140236bb0
 extern "C" Struct_14069e080* WeaponUtils_GetWeaponHandBoneName(int kind, char flag);  // 140288950
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
-extern "C" void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR* param_1, long long* param_2);  // 1402e87e0
+extern "C" void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR* self, long long* source);  // 1402e87e0
 extern "C" void TESObjectREFR_SetDroppedItemData(TESObjectREFR* a, TESObjectREFR* b);  // 140303a80
 extern "C" void CombatController_CallState_60f10(char* a, int b);  // 140560f10
-extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long param_1, long long* param_2, unsigned char param_3, long long param_4);  // 140720740
+extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long self, long long* weaponEntry, unsigned char isLeftHand, long long param_4);  // 140720740
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, long long* p);  // 140721400
 extern "C" NiNode* AIProcess_GetShieldBone(AIProcess* self, char** ref);  // 1407214c0
 extern "C" void* AIProcess_GetLastBoundWeapon(AIProcess* self);  // 140726fc0
@@ -582,7 +582,7 @@ struct Actor;
 struct TESObjectREFR;
 extern "C" void* DAT_1431df300;
 extern "C" unsigned char Actor_RequestLOS(Actor* self, Actor* a, unsigned int b);  // 1406a2400
-extern "C" bool PlayerCharacter_HasLOSToTarget(PlayerCharacter* a1, TESObjectREFR* a2, void* a3);  // 14074bbe0
+extern "C" bool PlayerCharacter_HasLOSToTarget(PlayerCharacter* self, TESObjectREFR* target, void* isInFrustum);  // 14074bbe0
 
 // sub_1402f63c0  name: TESObjectREFR::RemoveWeaponHelper  // src: LE_MAP (?RemoveWeaponHelper@TESObjectREFR@@IAEXW4BIPED_OBJECT@@ABV?$BSTSmartPointer@VBipedAnim@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 13.5, gap 8.5)
 void Actor::ReleaseEquippedHandle(unsigned int slot /* src: GUESS (low) */, s64* equippedHandle /* src: GUESS (medium) */) {

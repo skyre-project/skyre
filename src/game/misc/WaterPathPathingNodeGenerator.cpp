@@ -82,7 +82,7 @@ struct Struct_141241e70_rangeData {
 };
 static_assert(sizeof(Struct_141241e70_rangeData) == 0x10, "Struct_141241e70_rangeData layout");
 }
-extern "C" void* BSPathingLocation_ctor_b6760(void* buf, Struct_1412418c0* a2);  // 1411b6760
+extern "C" void* BSPathingLocation_ctor_b6760(void* buf, Struct_1412418c0* arLoc);  // 1411b6760
 extern "C" void BSTArray_Add_42160(void* self, void* a, void* b);  // 141242160
 extern "C" unsigned char WaterNodeAndTangentModifyFunctor_call(void* pair, void* p);  // 141243a40
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30

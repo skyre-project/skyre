@@ -14,10 +14,10 @@ struct Struct_140b27910_v8 {
 };
 static_assert(sizeof(Struct_140b27910_v8) == 0x28, "Struct_140b27910_v8 layout");
 }
-extern "C" __int64 sub_140b27910(hkbFootIkControlsModifier* self, __int64 a2, int a3) {
+extern "C" __int64 sub_140b27910(hkbFootIkControlsModifier* self, __int64 a2, int numLegs /* src: GUESS (low) */) {
     __int64 size = self->legs.size;
     __int64 index = 0;
-    __int64 copy = a3;
+    __int64 copy = numLegs;
     __int64 result = 0;
     if (size > 0) {
         char* cursor = (char*)(a2 + 0x2C);

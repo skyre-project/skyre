@@ -9,11 +9,11 @@ struct Struct_14133a6d0_a1 {
 };
 static_assert(sizeof(Struct_14133a6d0_a1) == 0x10, "Struct_14133a6d0_a1 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_34c20(void* out, void* a2);  // 141334c20
+extern "C" void* bnet_CallbackParams_ctor_34c20(void* out, void* other);  // 141334c20
 extern "C" void* BSPlatform_UserContentCollectionCallback(void* self, void* v);  // 14132f940
 
-extern "C" void* sub_14133a6d0(Struct_14133a6d0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_14133a6d0(Struct_14133a6d0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char buf[0x450];
-    void* v = bnet_CallbackParams_ctor_34c20(buf, a2);
+    void* v = bnet_CallbackParams_ctor_34c20(buf, other);
     return BSPlatform_UserContentCollectionCallback(&self->unk08, v);
 }

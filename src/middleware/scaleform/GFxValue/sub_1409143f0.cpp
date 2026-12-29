@@ -80,7 +80,7 @@ struct Rel {
 };
 }
 
-extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS (medium) */, Struct_1409143f0_a2* a2) {
+extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS (medium) */, Struct_1409143f0_a2* handle /* src: GUESS (medium) */) {
     unsigned cnt = itemArray->unk10;
     if (cnt) {
         char** unk00 = (char**)itemArray->unk00;
@@ -90,7 +90,7 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                 {
                     bool isStealing = false;
                     char* v21 = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)a2, &v21);
+                    BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)handle, &v21);
                     Rel g(v21);
                     TESObjectREFR* refr = (TESObjectREFR*)v21;
                     if (refr) {
@@ -98,7 +98,7 @@ extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS 
                         if ((char)refr->formType == 0x3e)
                             actorReference = refr;
                         bool isLivingActor = actorReference != 0 && !actorReference->IsDead(0);
-                        if (!a2->unk04) {
+                        if (!handle->unk04) {
                             bool go = isLivingActor;
                             if (!go) {
                                 TESObjectREFR* ownedReference = 0;

@@ -12,7 +12,7 @@ struct Struct_141446c10_a1 {
 };
 static_assert(sizeof(Struct_141446c10_a1) == 0x2FE8, "Struct_141446c10_a1 layout");
 }
-extern "C" float sub_141446c10(Struct_141446c10_a1* a1);
+extern "C" float sub_141446c10(Struct_141446c10_a1* self);
 
 extern "C" float sub_141446c10(Struct_141446c10_a1* self /* src: GUESS (medium) */) {
     char* o = (char*)self - 0x18;

@@ -5,7 +5,7 @@
 #include <stdint.h>
 struct BSImagespaceShaderISParallaxMaskBlurVCS;
 
-extern "C" BSImagespaceShaderISParallaxMaskBlurVCS* BSImagespaceShaderISParallaxMaskBlurVCS_dtor(BSImagespaceShaderISParallaxMaskBlurVCS* a1, char a2);  // 141508c50
+extern "C" BSImagespaceShaderISParallaxMaskBlurVCS* BSImagespaceShaderISParallaxMaskBlurVCS_dtor(BSImagespaceShaderISParallaxMaskBlurVCS* self, char flags);  // 141508c50
 
 extern "C" BSImagespaceShaderISParallaxMaskBlurVCS* sub_141507678(NiBoneMatrixSetterI* self, char flags) {
     return BSImagespaceShaderISParallaxMaskBlurVCS_dtor((BSImagespaceShaderISParallaxMaskBlurVCS*)((uintptr_t)self - 0x10), flags);

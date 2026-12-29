@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1413a93a0_self) == 0xCB0, "Struct_1413a93a0_self lay
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141b03460[];
 extern "C" char DAT_141b03478[];
-extern "C" void* bnet_DeleteObject_a6b10(void* a1);  // 1413a6b10
+extern "C" void* bnet_DeleteObject_a6b10(void* callback);  // 1413a6b10
 
 namespace {
 typedef long long* (*VCall)(void*, long long*, void*, int, int);

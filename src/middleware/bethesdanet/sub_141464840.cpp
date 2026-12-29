@@ -95,9 +95,9 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
-extern "C" long long bnet_WebSocketJob_AppendPayload(char* a1, long long* a2);  // 141465af0
+extern "C" long long bnet_WebSocketJob_AppendPayload(char* self, long long* frameHeader);  // 141465af0
 extern "C" void sub_14146e8c0();
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
@@ -109,7 +109,7 @@ extern "C" void bnet_WebSocketJob_FinishFrame(void* a1);  // 14146d220
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void bnet_WebSocketJob_OnCloseFrame(void* a1, void* a2);  // 14146cbd0
 extern "C" void bnet_WebSocketJob_Terminate(void* a1);  // 14146ced0
-extern "C" void sub_14146bdc0(void* a1);
+extern "C" void sub_14146bdc0(void* self);
 
 extern "C" unsigned int DAT_1420d5020;
 extern "C" long long DAT_143356368;
@@ -173,9 +173,9 @@ struct CallbackPair {
 
 }  // namespace
 
-extern "C" void sub_141464840(Struct_141464840_a1* a1) {
+extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) */) {
     for (;;) {
-        Struct_141464840_ws* ws = (Struct_141464840_ws*)a1->unk40;
+        Struct_141464840_ws* ws = (Struct_141464840_ws*)self->unk40;
         Struct_141464840_buf_hdr* buf_hdr = (Struct_141464840_buf_hdr*)&ws->unk1D8;
         unsigned long long avail = buf_hdr->unk18;
         const Struct_141464840_data* data = buf_hdr->unk00;
@@ -230,7 +230,7 @@ extern "C" void sub_141464840(Struct_141464840_a1* a1) {
         }
 
         if (!frame_size) {
-            sub_14146bdc0(a1);
+            sub_14146bdc0(self);
             return;
         }
 
@@ -239,35 +239,35 @@ extern "C" void sub_141464840(Struct_141464840_a1* a1) {
         case 0: {
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                    bnet_Log_BDK_Network_f8170((void*)1, "WebSocket - Continuation frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_Log_BDK_Network_f8170((void*)1, "WebSocket - Continuation frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    bnet_ReportLog_bdk_network_f81e0((void*)1, "WebSocket - Continuation frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_ReportLog_bdk_network_f81e0((void*)1, "WebSocket - Continuation frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
             }
             Slice arg_slice = frame_slice;
-            bnet_WebSocketJob_AppendPayload((char*)a1, (long long*)&arg_slice);
+            bnet_WebSocketJob_AppendPayload((char*)self, (long long*)&arg_slice);
 
-            Struct_141464840_w* w = (Struct_141464840_w*)a1->unk40;
+            Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
             long long p0 = w->unk1200;
             if (p0 != w->unk1208) {
                 w->unk1208 = p0;
             }
             w->unk1218 = 0;
-            ((Struct_141464840_unk60*)a1->unk60)->unk108 = 0x2000000000014LL;
+            ((Struct_141464840_unk60*)self->unk60)->unk108 = 0x2000000000014LL;
 
             {
                 WebStr err_str("Continuation frames not supported");
-                FixedString_FixedString_Copy_627a0((long long)(a1->unk60 + 0x110), (long long)&err_str);
+                FixedString_FixedString_Copy_627a0((long long)(self->unk60 + 0x110), (long long)&err_str);
             }
 
             {
                 CallbackPair cb;
-                cb.fn_arg = (long long)a1->unk60;
-                cb.fn_dtor = (void (*)(long long))a1->unk68;
-                a1->unk60 = 0;
-                a1->unk68 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk58, &cb.fn_arg);
+                cb.fn_arg = (long long)self->unk60;
+                cb.fn_dtor = (void (*)(long long))self->unk68;
+                self->unk60 = 0;
+                self->unk68 = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk58, &cb.fn_arg);
             }
             return;
         }
@@ -276,52 +276,52 @@ extern "C" void sub_141464840(Struct_141464840_a1* a1) {
         case 2: {
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                    Struct_141464840_w* w = (Struct_141464840_w*)a1->unk40;
+                    Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
                     bnet_Log_BDK_Network_f8170(nullptr, "WebSocket - Payload received, %zu bytes (WebSocketJob OperationId: %llu)", w->unk1218, w->unk180);
                 }
                 if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    Struct_141464840_w* w = (Struct_141464840_w*)a1->unk40;
+                    Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
                     bnet_ReportLog_bdk_network_f81e0(nullptr, "WebSocket - Payload received, %zu bytes (WebSocketJob OperationId: %llu)", w->unk1218, w->unk180);
                 }
             }
             Slice arg_slice = frame_slice;
-            bnet_WebSocketJob_AppendPayload((char*)a1, (long long*)&arg_slice);
+            bnet_WebSocketJob_AppendPayload((char*)self, (long long*)&arg_slice);
 
             if ((const signed char)data->unk00 < 0) {
-                *(a1->unk40 + 0x2221) = 1;
-                bnet_WebSocketJob_FinishFrame(a1);
+                *(self->unk40 + 0x2221) = 1;
+                bnet_WebSocketJob_FinishFrame(self);
                 return;
             }
 
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                    bnet_Log_BDK_Network_f8170((void*)1, "WebSocket - Fragmented frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_Log_BDK_Network_f8170((void*)1, "WebSocket - Fragmented frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    bnet_ReportLog_bdk_network_f81e0((void*)1, "WebSocket - Fragmented frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_ReportLog_bdk_network_f81e0((void*)1, "WebSocket - Fragmented frames not supported (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
             }
 
-            Struct_141464840_w* w = (Struct_141464840_w*)a1->unk40;
+            Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
             long long p0 = w->unk1200;
             if (p0 != w->unk1208) {
                 w->unk1208 = p0;
             }
             w->unk1218 = 0;
-            ((Struct_141464840_unk60*)a1->unk60)->unk108 = 0x2000000000014LL;
+            ((Struct_141464840_unk60*)self->unk60)->unk108 = 0x2000000000014LL;
 
             {
                 WebStr err_str("Fragmented frames not supported");
-                FixedString_FixedString_Copy_627a0((long long)(a1->unk60 + 0x110), (long long)&err_str);
+                FixedString_FixedString_Copy_627a0((long long)(self->unk60 + 0x110), (long long)&err_str);
             }
 
             {
                 CallbackPair cb;
-                cb.fn_arg = (long long)a1->unk60;
-                cb.fn_dtor = (void (*)(long long))a1->unk68;
-                a1->unk60 = 0;
-                a1->unk68 = 0;
-                bnet_JobQueueSet_Push_dd9e0((char**)&a1->unk58, &cb.fn_arg);
+                cb.fn_arg = (long long)self->unk60;
+                cb.fn_dtor = (void (*)(long long))self->unk68;
+                self->unk60 = 0;
+                self->unk68 = 0;
+                bnet_JobQueueSet_Push_dd9e0((char**)&self->unk58, &cb.fn_arg);
             }
             return;
         }
@@ -329,31 +329,31 @@ extern "C" void sub_141464840(Struct_141464840_a1* a1) {
         case 8: {
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                    bnet_Log_BDK_Network_f8170((void*)1, "WebSocket - Connection Close frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_Log_BDK_Network_f8170((void*)1, "WebSocket - Connection Close frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    bnet_ReportLog_bdk_network_f81e0((void*)1, "WebSocket - Connection Close frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_ReportLog_bdk_network_f81e0((void*)1, "WebSocket - Connection Close frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
             }
             Slice arg_slice = frame_slice;
-            bnet_WebSocketJob_OnCloseFrame(a1, &arg_slice);
-            bnet_WebSocketJob_Terminate(a1->unk40);
+            bnet_WebSocketJob_OnCloseFrame(self, &arg_slice);
+            bnet_WebSocketJob_Terminate(self->unk40);
             return;
         }
 
         case 9: {
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                    bnet_Log_BDK_Network_f8170(nullptr, "WebSocket - Ping frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_Log_BDK_Network_f8170(nullptr, "WebSocket - Ping frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
                 if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    bnet_ReportLog_bdk_network_f81e0(nullptr, "WebSocket - Ping frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_ReportLog_bdk_network_f81e0(nullptr, "WebSocket - Ping frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
             }
             Slice arg_slice = frame_slice;
-            bnet_WebSocketJob_AppendPayload((char*)a1, (long long*)&arg_slice);
+            bnet_WebSocketJob_AppendPayload((char*)self, (long long*)&arg_slice);
 
-            Struct_141464840_w* w = (Struct_141464840_w*)a1->unk40;
+            Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
             unsigned long long plen = w->unk1218;
             const unsigned char* pptr = (const unsigned char*)w->unk1200;
             if (pptr == (const unsigned char*)w->unk1208) {
@@ -373,17 +373,17 @@ extern "C" void sub_141464840(Struct_141464840_a1* a1) {
         case 10: {
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                    bnet_Log_BDK_Network_f8170(nullptr, "WebSocket - Pong frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_Log_BDK_Network_f8170(nullptr, "WebSocket - Pong frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
                 if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    bnet_ReportLog_bdk_network_f81e0(nullptr, "WebSocket - Pong frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)a1->unk40)->unk180);
+                    bnet_ReportLog_bdk_network_f81e0(nullptr, "WebSocket - Pong frame received (WebSocketJob OperationId: %llu)", ((Struct_141464840_unk40*)self->unk40)->unk180);
                 }
             }
             Slice arg_slice = frame_slice;
-            bnet_WebSocketJob_AppendPayload((char*)a1, (long long*)&arg_slice);
+            bnet_WebSocketJob_AppendPayload((char*)self, (long long*)&arg_slice);
 
         reset_payload_and_loop:
-            Struct_141464840_w* w = (Struct_141464840_w*)a1->unk40;
+            Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
             long long p0 = w->unk1200;
             if (p0 != w->unk1208) {
                 w->unk1208 = p0;

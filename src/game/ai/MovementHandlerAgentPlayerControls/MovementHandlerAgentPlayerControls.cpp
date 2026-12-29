@@ -327,10 +327,10 @@ extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" bool PlayerCamera_QFreeRotationMode(TESCamera* self);  // 1408f8ff0
 extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
-extern "C" float PlayerControls_GetLerpGraphValue(PlayerControls* a1, int a2, float a3);  // 1407ae280
-extern "C" char PlayerControls_QIsRunning(void* a1);  // 1407ae080
+extern "C" float PlayerControls_GetLerpGraphValue(PlayerControls* self, int useAltPairs, float a3);  // 1407ae280
+extern "C" char PlayerControls_QIsRunning(void* self);  // 1407ae080
 extern "C" float IMovementState_GetMaxSpeed(void* self);  // 1411d67b0
-extern "C" float IMovementState_GetMinSpeed(void* a1);  // 1411d6760
+extern "C" float IMovementState_GetMinSpeed(void* self);  // 1411d6760
 extern "C" float MovementUtils_ComputeCurrentSpeedForDirection(const float* a1, const char* a2);  // 14120e980
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2, float a3);  // 14120e310
 extern "C" char* MovementMessageFreezeDirection_ctor(char* a, char* b);  // 14121ad50

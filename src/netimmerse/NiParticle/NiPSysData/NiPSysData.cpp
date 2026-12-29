@@ -45,7 +45,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a628d8[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" NiParticlesData* NiParticlesData_ctor(void* a1);  // 140f145f0
+extern "C" NiParticlesData* NiParticlesData_ctor(void* self);  // 140f145f0
 namespace {
 struct TagScope {
     unsigned old;

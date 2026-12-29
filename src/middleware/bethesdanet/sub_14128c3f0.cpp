@@ -38,26 +38,26 @@ struct Str {
 };
 }
 
-extern "C" void sub_14128c3f0(int a1, int a2, const char* a3, const char* a4, va_list_t a5) {
+extern "C" void sub_14128c3f0(int level /* src: GUESS (medium) */, int cat /* src: GUESS (medium) */, const char* tag /* src: GUESS (medium) */, const char* format /* src: GUESS (medium) */, va_list_t arguments /* src: GUESS (medium) */) {
     if (!g_bnet_Logger_pCallback) return;
     long long prefixLength = 0;
     char buffer[112];
     buffer[0] = 0;
     char prefixStorage[8];
-    const char* logLevelName = GetLogLevelName(a1);
-    bnet_FixedString_Format_8d8e0(prefixStorage, str_Log, a3, logLevelName);
+    const char* logLevelName = GetLogLevelName(level);
+    bnet_FixedString_Format_8d8e0(prefixStorage, str_Log, tag, logLevelName);
     long long prefixEnd = prefixLength;
     if (g_bnet_LogCategoryLevels[g_bnet_WebSocketJob_CheckReceiveFrame_index]) {
         char buf[0x800];
         SafeStringCopy(buffer, buf, 0x800);
-        unsigned long long lineLength = prefixEnd + (long long)bnet_FormatText_Thunk(buf + prefixEnd, 0x800 - prefixEnd, a4, a5);
+        unsigned long long lineLength = prefixEnd + (long long)bnet_FormatText_Thunk(buf + prefixEnd, 0x800 - prefixEnd, format, arguments);
         if (lineLength > 0x7FE) lineLength = 0x7FE;
         buf[lineLength] = 0xA;
         unsigned long long terminatorIndex = lineLength + 1;
         if (terminatorIndex >= 0x800) crt_report_rangecheckfailure();
         buf[terminatorIndex] = 0;
-        int logger = a1;
-        int copy = a2;
+        int logger = level;
+        int copy = cat;
         char* savedBuf = buf;
         (*(void (**)(void*, int*, int*, char**))(*(char**)g_bnet_Logger_pCallback + 8))(g_bnet_Logger_pCallback, &logger, &copy, &savedBuf);
     } else {
@@ -67,13 +67,13 @@ extern "C" void sub_14128c3f0(int a1, int a2, const char* a3, const char* a4, va
         s.c = 0;
         s.sso = 0;
         s.x = 0;
-        bnet_FixedString_FormatAfter(&s, buffer, prefixLength + 1, a4, a5);
+        bnet_FixedString_FormatAfter(&s, buffer, prefixLength + 1, format, arguments);
         unsigned long long stringLength = bnet_StringLength(Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
         bnet_FixedString_Append_8bbf0(&s, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t, stringLength);
         char* sso = &s.sso;
         if (s.b != s.ptr) sso = s.ptr;
-        int copy = a2;
-        int logger = a1;
+        int copy = cat;
+        int logger = level;
         char* savedSso = sso;
         (*(void (**)(void*, int*, int*, char**))(*(char**)g_bnet_Logger_pCallback + 8))(g_bnet_Logger_pCallback, &logger, &copy, &savedSso);
     }

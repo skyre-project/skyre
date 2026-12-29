@@ -10,7 +10,7 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src,
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_14197b778[];

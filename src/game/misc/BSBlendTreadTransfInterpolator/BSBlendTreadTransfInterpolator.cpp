@@ -40,7 +40,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 extern "C" char DAT_141a55b70[];
-extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(void* a1);  // 140f5c720
+extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(void* self);  // 140f5c720
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_141a52964;
 extern "C" float DAT_141a53380;
@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_140f6cf00_a1) == 0x4C, "Struct_140f6cf00_a1 layout")
 }
 extern "C" void* vtbl_141a55b70[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator* a1, NiBlendInterpolator* a2, void* a3);
+extern "C" long long NiBlendInterpolator_CopyMembers(NiBlendInterpolator* self, NiBlendInterpolator* a2, void* a3);
 extern "C" NiBlendInterpolator* NiBlendInterpolator_ctor_5ccf0(NiBlendInterpolator* self);
 // 140f5ccf0
 namespace {

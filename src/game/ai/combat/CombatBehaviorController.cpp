@@ -179,7 +179,7 @@ static_assert(sizeof(Struct_14086def0_curSlot) == 0x8, "Struct_14086def0_curSlot
 }
 extern "C" __declspec(thread) char* combat_tls6a0;
 extern "C" bool BSTArrayBase_InsertUninitialized(void* size, void* functor, void* data, unsigned int cap, unsigned int index, int elemSize);  // 140ce0ab0
-extern "C" void CombatBehaviorController_QueueThread(void* a1, void* node);  // 14086e1c0
+extern "C" void CombatBehaviorController_QueueThread(void* self, void* node);  // 14086e1c0
 // 14086e1c0
 namespace {
 struct Functor {
@@ -302,8 +302,8 @@ static_assert(sizeof(Struct_14086e7a0_slot) == 0x8, "Struct_14086e7a0_slot layou
 }
 typedef uint64_t u64;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned r9);  // 140637e70
-extern "C" long long BuildThreadMap(char* a1, CombatBehaviorThread* a2);  // 14086ecf0
-extern "C" void** BSScrapMap_dtor_6f060(char* a1);  // 14086f060
+extern "C" long long BuildThreadMap(char* self, CombatBehaviorThread* node);  // 14086ecf0
+extern "C" void** BSScrapMap_dtor_6f060(char* self);  // 14086f060
 extern "C" bool BSMapBase_unsigned_int_CombatBehaviorThread_IsKeysEqual(char* a, char* b, char* c);  // 14086f4d0
 extern "C" unsigned int BSMapBase_unsigned_int_CombatBehaviorThread_KeyToHashIndex(char* a, char* b);  // 14086f4e0
 extern "C" void CombatBehaviorResource_LoadGame(void* ctrl, char* s);  // 140871c90

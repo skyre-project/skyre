@@ -15,7 +15,7 @@ struct Struct_140c79ba0_p {
 static_assert(sizeof(Struct_140c79ba0_p) == 0x28, "Struct_140c79ba0_p layout");
 }
 
-extern "C" void* hkpBoxBoxAgent_createBoxBoxAgent(void* a1, void* a2, void* a3, void* a4);  // 140c7a280
+extern "C" void* hkpBoxBoxAgent_createBoxBoxAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c7a280
 extern "C" void* hkpBoxBoxAgent_staticGetPenetrations_79ff0(void* a1, void* a2, void* a3, void* a4);  // 140c79ff0
 extern "C" void* hkpGskBaseAgent_staticGetClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140cc2b00
 extern "C" void* hkpIterativeLinearCastAgent_staticLinearCast(void* a1, void* a2, void* a3, void* a4);  // 140cc2120

@@ -3,7 +3,7 @@
 #include "types/hkpAllCdPointCollector.h"
 #include <stdint.h>
 
-extern "C" long long quicksort_partition_records64(void* a1, int a2, int a3, unsigned char a4);  // 1407e9810
+extern "C" long long quicksort_partition_records64(void* items, int lo, int hi, unsigned char a4);  // 1407e9810
 
 namespace {
 struct EmptyTag {};

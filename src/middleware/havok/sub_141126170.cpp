@@ -85,7 +85,7 @@ extern "C" int hkKdTreeAabbQueryUtils_queryAabbIterative(void* obj, char* rec, v
 extern "C" int hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
 
 struct Opaque_141126170_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_141126170(Opaque_141126170_a1* a1, Struct_141126170_a2* a2) {
+extern "C" int sub_141126170(Opaque_141126170_a1* lpCriticalSection /* src: GUESS (medium) */, Struct_141126170_a2* a2) {
     Struct_141126170_tls* tls = (Struct_141126170_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141126170_cur* cur = (Struct_141126170_cur*)tls->unk08;
     if ((unsigned long long)cur < tls->unk18) {
@@ -128,5 +128,5 @@ extern "C" int sub_141126170(Opaque_141126170_a1* a1, Struct_141126170_a2* a2) {
         cur2->unk08 = __rdtsc();
         tls2->unk08 = (unsigned long long)&cur2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(a1, a2, a2, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a2, a2, 0);
 }

@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1405f7ea0_pair) == 0x10, "Struct_1405f7ea0_pair layo
 }
 
 // sub_1405fce10 is AppendSharedPtrNode (known name, comment only).
-extern "C" long long sub_1405fce10(void* a1, void* a2);
+extern "C" long long sub_1405fce10(void* srcShared, void* listHead);
 
 extern "C" void sub_1405f7ea0(Struct_1405f7ea0_self* self /* src: GUESS (low) */, Struct_1405f7ea0_pair* pair /* src: GUESS (medium) */) {
     CRITICAL_SECTION* lock = (CRITICAL_SECTION*)&self->unk08;  // src: GUESS (medium) lock lives at +8

@@ -159,8 +159,8 @@ extern "C" char DAT_14331c460[];
 extern "C" void* DAT_1431ec8d8;
 extern "C" char vtbl_141868420[];
 extern "C" char vtbl_141868408[];
-extern "C" bool BSPathing_DoAABBsOverlap(void* a1, float* a2, float* a3, float* a4, float* a5);  // 1411bc2c0
-extern "C" bool IsPointInBox(float* a1, float** a2, float a3, float a4);  // 1411f27c0
+extern "C" bool BSPathing_DoAABBsOverlap(void* self, float* boxAMax, float* boxAMin, float* boxBMin, float* boxBMax);  // 1411bc2c0
+extern "C" bool IsPointInBox(float* pos, float** xform, float a3, float a4);  // 1411f27c0
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb320
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 namespace {

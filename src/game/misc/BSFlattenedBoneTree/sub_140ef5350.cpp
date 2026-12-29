@@ -23,7 +23,7 @@ struct Struct_140ef5350_p2 {
 static_assert(sizeof(Struct_140ef5350_p2) == 0x18, "Struct_140ef5350_p2 layout");
 }
 extern "C" char DAT_14331d718[];
-extern "C" unsigned long long sub_140ef5350(NiNode* p1, Struct_140ef5350_p2* p2);
+extern "C" unsigned long long sub_140ef5350(NiNode* p1, Struct_140ef5350_p2* searchRecord);
 
 extern "C" unsigned long long sub_140ef5350(NiNode* rootNode /* src: GUESS (low) */, Struct_140ef5350_p2* searchRecord /* src: GUESS (medium) */) {
     BSFlattenedBoneTree* const self = (BSFlattenedBoneTree*)rootNode;  // src: GUESS (medium) -- rootNode viewed as the tree

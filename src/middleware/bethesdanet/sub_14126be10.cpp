@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include <new>
 
-extern "C" __int64* std_vector_0x60_vector_Copy(__int64* a1, __int64* a2);  // 14126c060
-extern "C" long long* bnet_FixedVector_assign_6f200(long long* a1, long long* a2);  // 14126f200
+extern "C" __int64* std_vector_0x60_vector_Copy(__int64* a1, __int64* other);  // 14126c060
+extern "C" long long* bnet_FixedVector_assign_6f200(long long* self, long long* other);  // 14126f200
 
 namespace {
 struct BaseObj {

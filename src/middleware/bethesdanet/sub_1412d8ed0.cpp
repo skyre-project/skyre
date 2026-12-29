@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_143356368[];
-extern "C" long long bnet_Mods_DownloadCollectionRequest_ctor(void* p, void* pair, long long x, int a3, long long a4);  // 141360ce0
+extern "C" long long bnet_Mods_DownloadCollectionRequest_ctor(void* p, void* pair, long long x, int options, long long callback);  // 141360ce0
 
 namespace {
 struct Pair {
@@ -15,7 +15,7 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_1412d8ed0(void** a1, long long* a2, int a3, long long a4) {
+extern "C" long long sub_1412d8ed0(void** a1, long long* a2, int options /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23088);
     Pair v;
     _mm_storeu_si128((__m128i*)&v, _mm_setzero_si128());
@@ -27,5 +27,5 @@ extern "C" long long sub_1412d8ed0(void** a1, long long* a2, int a3, long long a
     long long r8 = *a2;
     v.first = a1[0];
     v.second = r10;
-    return bnet_Mods_DownloadCollectionRequest_ctor(obj, &v, r8, a3, a4);
+    return bnet_Mods_DownloadCollectionRequest_ctor(obj, &v, r8, options, callback);
 }

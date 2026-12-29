@@ -97,7 +97,7 @@ struct M128DU {
     }
 };
 extern "C" BSTempEffect* BSTempEffect_ctor_a9860(char* self, void* obj, float f);  // 1404a9860
-extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* a1, void* a2);  // 1404b8a50
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* self, void* key);  // 1404b8a50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void* vtbl_1418d8818[];
@@ -198,7 +198,7 @@ extern "C" void BSTerrainEffect_SampleAdjustments(BSTerrainEffect* self, void* a
 extern "C" void BSTerrainEffect_ApplyAdjustments(void* self);  // 1404b7de0
 extern "C" void AttachPhysicsWorldHandlerRecursive(NiObject* node, void* arg);  // 1404b8340
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, char* p1, char* p2, unsigned char b, unsigned char c);  // 140667a80
-extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* p1, bhkWorld* p2, unsigned d);  // 1406683f0
+extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* target, bhkWorld* extra, unsigned d);  // 1406683f0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" float DAT_14219e5f0;

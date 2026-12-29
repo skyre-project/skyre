@@ -25,7 +25,7 @@ struct Struct_140e06d70_v2 {
 };
 static_assert(sizeof(Struct_140e06d70_v2) == 0x3C, "Struct_140e06d70_v2 layout");
 }
-extern "C" void GFxPathPacker_Pack(void* a1, void* a2, void* a3);  // 140e29220
+extern "C" void GFxPathPacker_Pack(void* path, void* a2, void* a3);  // 140e29220
 namespace {
 // Struct_140e06f20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e06f20_unk00 {
@@ -75,7 +75,7 @@ struct M128IU {
 };
 }
 extern "C" void sub_140e291b0(char* subObj /* src: GUESS (low) */, char* screenX /* src: GUESS (low) */, char* screenY /* src: GUESS (low) */);
-extern "C" void GFxPathPacker_SetMoveTo(void* a1, int a2, int a3, unsigned int a4);  // 140e2b620
+extern "C" void GFxPathPacker_SetMoveTo(void* path, int a2, int a3, unsigned int flags);  // 140e2b620
 namespace {
 // Struct_140e074e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e074e0_a1 {

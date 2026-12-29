@@ -85,7 +85,7 @@ struct ScrapBuf {
 };
 }
 extern "C" void BGSMenuDisplayObject_InitComponent(char* self, unsigned long long p2);  // 1401d8ff0
-extern "C" void BGSEquipType_InitComponent(char* self, char* p2);  // 1401d7240
+extern "C" void BGSEquipType_InitComponent(char* self, char* form);  // 1401d7240
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
@@ -114,7 +114,7 @@ struct Struct_1403881c0_slot {
 };
 static_assert(sizeof(Struct_1403881c0_slot) == 0x8, "Struct_1403881c0_slot layout");
 }
-extern "C" long long BGSLocalizedString_QLength(char* const* a1);  // 14020d280
+extern "C" long long BGSLocalizedString_QLength(char* const* _byteswap_ulong);  // 14020d280
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 namespace {
 // Struct_140387df0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)

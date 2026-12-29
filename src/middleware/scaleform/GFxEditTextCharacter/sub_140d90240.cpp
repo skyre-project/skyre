@@ -36,21 +36,21 @@ struct GlyphIter {
 
 extern "C" unsigned short DAT_141a273a8[];
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" int G_towlower(unsigned short a1);  // 140cfc3e0
-extern "C" int G_towupper(unsigned short a1);  // 140cfc470
-extern "C" uint64_t crt_wcslen(const unsigned short* a1);  // 140cfc570
-extern "C" GlyphIter* GRangeDataArray_GetIteratorAt(void* a1, GlyphIter* out, int64_t ch);  // 140d92710
-extern "C" bool sub_140d94d30(GFxEditTextCharacter* a1);
-extern "C" bool GFxEditTextCharacter_IsSelectable(void* a1);  // 140d94d60
-extern "C" char* GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* a1);  // 140d95550
-extern "C" char GFxEditTextCharacter_UpdateVariable(GFxEditTextCharacter* a1);  // 140d9e690
+extern "C" int G_towupper(unsigned short ch);  // 140cfc470
+extern "C" uint64_t crt_wcslen(const unsigned short* str);  // 140cfc570
+extern "C" GlyphIter* GRangeDataArray_GetIteratorAt(void* sortedEntries, GlyphIter* out, int64_t ch);  // 140d92710
+extern "C" bool sub_140d94d30(GFxEditTextCharacter* textField);
+extern "C" bool GFxEditTextCharacter_IsSelectable(void* textField);  // 140d94d60
+extern "C" char* GFxEditTextCharacter_NotifyChanged(GFxEditTextCharacter* self);  // 140d95550
+extern "C" char GFxEditTextCharacter_UpdateVariable(GFxEditTextCharacter* self);  // 140d9e690
 extern "C" uint64_t StyledText_GetTextLength(void* a1);  // 140e40800
-extern "C" uint64_t GetWideStringLength_40870(void* a1);  // 140e40870
+extern "C" uint64_t GetWideStringLength_40870(void* self);  // 140e40870
 extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
-extern "C" char GFxTextEditorKit_OnChar(void* a1, int a2);  // 140e522a0
+extern "C" char GFxTextEditorKit_OnChar(void* task, int a2);  // 140e522a0
 extern "C" void sub_140e538a0(char* a, char* b);
-extern "C" void Initialize_53920(GFxTextCompositionString* a1, unsigned short* a2, unsigned long long a3);  // 140e53920
+extern "C" void Initialize_53920(GFxTextCompositionString* self, unsigned short* a2, unsigned long long a3);  // 140e53920
 
 extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */, const unsigned short* text /* src: GUESS (medium) */, uint64_t textLen /* src: GUESS (medium) */) {
     Struct_140d96270* fieldState = (Struct_140d96270*)self->unk118;  // src: GUESS (medium)

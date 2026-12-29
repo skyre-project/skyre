@@ -3,7 +3,7 @@
 #include "types/Struct_140605670.h"
 #include <stdint.h>
 
-extern "C" long long DownloadAll_SetCallbacks(void* a1, void* a2, void* a3);  // 140605bc0
+extern "C" long long DownloadAll_SetCallbacks(void* self, void* srcA, void* srcB);  // 140605bc0
 
 namespace {
 struct Buf64 {

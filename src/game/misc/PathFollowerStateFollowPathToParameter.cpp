@@ -53,14 +53,14 @@ static_assert(sizeof(Struct_141245e80_unk20) == 0xA4, "Struct_141245e80_unk20 la
 extern "C" void** IPathFollowerState_ctor(void** a);  // 141245570
 extern "C" char DAT_141acb3b0[];
 extern "C" char PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection(char* a2, float* out);  // 141246500
-extern "C" float BSPathingSolution_ComputeDistanceBetweenParameters(char* a1, float a2, float a3);  // 1411d8460
+extern "C" float BSPathingSolution_ComputeDistanceBetweenParameters(char* self, float lo, float hi);  // 1411d8460
 extern "C" float atan2f_a996c(float y, float x);  // 1415a996c
 extern "C" float DAT_1420ced88;
 extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
 extern "C" void IPathFollowerState_dtor(void** a);  // 141245590
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" bool BSPathingSolution_FindPointOnPath(MovementAgentPathFollowerStandard* a1, float a3, float tol, bool forward, int* flags, float* v, float one);
+extern "C" bool BSPathingSolution_FindPointOnPath(MovementAgentPathFollowerStandard* self, float sampleParam, float tol, bool forward, int* flags, float* v, float one);
 struct MovementAgentPathFollowerStandard;
 namespace {
 // Struct_141246500_dir: the part of an object this function uses; src: SHAPE (a view, class not known)

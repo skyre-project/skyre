@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140e9f0e0_unk00) == 0x10, "Struct_140e9f0e0_unk00 la
 }
 extern "C" void* GFxGlyphRasterCache_GlyphTable_Get(void* a, void* b);  // 140e9efb0
 // a4 is passed zero-extended (retail movzx r9d,sil): typed unsigned int on the callee side.
-extern "C" GFxGlyphNode* GFxGlyphRasterCache_rasterizeAndPack(Struct_140ea0760* self, void* a2, void* a3, unsigned int a4, void* a5, int a6, void* a7);  // 140ea11b0
+extern "C" GFxGlyphNode* GFxGlyphRasterCache_rasterizeAndPack(Struct_140ea0760* self, void* ren, void* glyphParam, unsigned int canUseRaster, void* shape, int subpixelSize, void* log);  // 140ea11b0
 
 // a2 is a 64-bit passthrough to sub_140ea11b0 (retail mov rbp,rdx ... mov rdx,rbp): typed void*, not int.
 // Looks up a node via sub_140e9efb0 and moves its list entry to the head of the list at self+0xad0.

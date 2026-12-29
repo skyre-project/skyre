@@ -40,7 +40,7 @@ struct Opaque_1405c6150_refData;
 struct Obj;
 extern "C" void* DetectionCollector_ctor(DetectionCollector* self, int n);  // 1407c4d10
 extern "C" Actor* MagicTarget_GetTargetAsActor(MagicTarget* p);  // 1405d26e0
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" char DAT_1418f7160[];
 extern "C" int DAT_14219e55c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80

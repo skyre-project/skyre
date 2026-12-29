@@ -57,9 +57,9 @@ struct TESObjectREFR;
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(TESObjectREFR* a);  // 1402e4b10
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" long long BGSConstructFormsMap_AddForm(void* obj, TESForm* a3, int a4, int a5);  // 1401f8d60
+extern "C" long long BGSConstructFormsMap_AddForm(void* obj, TESForm* form, int a4, int a5);  // 1401f8d60
 extern "C" char BSTHashMap_Insert_fcc60(void* self, void* key, void* out1, void* out2);  // 1401fcc60
-extern "C" unsigned int BGSConstructCellsMap_AddCellForm_f9210(void* obj, TESForm* a2, Actor* a3, unsigned int a4, unsigned int a5);  // 1401f9210
+extern "C" unsigned int BGSConstructCellsMap_AddCellForm_f9210(void* obj, TESForm* form, Actor* a3, unsigned int a4, unsigned int a5);  // 1401f9210
 extern "C" char DAT_142079200[];
 extern "C" char DAT_1420791f8[];
 extern "C" MemoryManager DAT_14369a810;

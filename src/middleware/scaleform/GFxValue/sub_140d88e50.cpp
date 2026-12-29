@@ -69,7 +69,7 @@ extern "C" char DAT_141a30608[];
 extern "C" char DAT_141a2dc58[];
 extern "C" void* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0

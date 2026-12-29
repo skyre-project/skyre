@@ -29,7 +29,7 @@ struct Struct_140637c30_dataPtr {
 static_assert(sizeof(Struct_140637c30_dataPtr) == 0x8, "Struct_140637c30_dataPtr layout");
 }
 struct BSStringPool__Entry;
-extern "C" int NiBinaryStream_Read(NiBinaryStream* a1, long long a2, long long a3);  // 140614170
+extern "C" int NiBinaryStream_Read(NiBinaryStream* self, long long a2, long long a3);  // 140614170
 extern "C" unsigned long long* BGSSaveLoadScrapBuffer_AllocateBuffer(char* owner, unsigned int allocSize);  // 140638080
 namespace {
 struct TagScope {
@@ -82,7 +82,7 @@ struct TagScope_140637d20 {
     ~TagScope_140637d20() { *slot = old; }
 };
 }
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" float Float16ToFloat32(unsigned short half_bits);  // 140fde8b0
 
 // sub_1406378a0  name: BGSLoadGameBuffer::Load  // src: LE_MAP (?Load@BGSLoadGameBuffer@@QAEXPAVBGSSaveLoadFile@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

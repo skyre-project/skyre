@@ -35,8 +35,8 @@ struct Struct_140e04710_a1 {
 static_assert(sizeof(Struct_140e04710_a1) == 0x28, "Struct_140e04710_a1 layout");
 }
 extern "C" void GFx_MakeGradientRamp(unsigned* ramp, long long stops, unsigned int count, float gamma);  // 140e05530
-extern "C" unsigned sub_140e041b0(char* a1, long long a2);
-extern "C" char* GImage_CreateImage(int fmt, unsigned w, unsigned h, long long a3);  // 140e6a2d0
+extern "C" unsigned sub_140e041b0(char* gradientSrc, long long paramsIn);
+extern "C" char* GImage_CreateImage(int fmt, unsigned w, unsigned h, long long alloc);  // 140e6a2d0
 extern "C" void GImage_SetPixelRGBA(char* img, unsigned x, unsigned y, unsigned color);  // 140e6bbe0
 extern "C" float crt_floorf(float x);  // 1415a9a50: floorf
 extern "C" float crt_sqrtf(float x);  // 1415a9a7a: sqrtf
@@ -46,15 +46,15 @@ static __forceinline unsigned SwapRB(unsigned c) {
     return (c & 0xFF000000u) | ((c >> 16) & 0xFFu) | ((((c & 0xFFu) << 8) | ((c >> 8) & 0xFFu)) << 8);
 }
 
-extern "C" GImage* sub_140e04710(GFxGradientData* a1, GFxGradientParams* a2, GMemoryHeap* a3) {
+extern "C" GImage* sub_140e04710(GFxGradientData* gradientSrc /* src: GUESS (medium) */, GFxGradientParams* a2, GMemoryHeap* a3) {
     unsigned ramp[256];
     unsigned v3 = 0;
     Struct_140e04710_v7* v7 = 0;
     float gamma = 1.0f;
-    if (a1->LinearRGB)
+    if (gradientSrc->LinearRGB)
         gamma = 2.17f;
-    GFx_MakeGradientRamp(ramp, (long long)a1->pRecords, a1->RecordCount, gamma);
-    switch (a1->Type) {
+    GFx_MakeGradientRamp(ramp, (long long)gradientSrc->pRecords, gradientSrc->RecordCount, gamma);
+    switch (gradientSrc->Type) {
     case 0x10: {
         v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, 0x100, 1, (long long)a3);
         if (v7 && v7->unk14) {
@@ -68,7 +68,7 @@ extern "C" GImage* sub_140e04710(GFxGradientData* a1, GFxGradientParams* a2, GMe
         break;
     }
     case 0x12: {
-        unsigned n = sub_140e041b0((char*)a1, (long long)a2);
+        unsigned n = sub_140e041b0((char*)gradientSrc, (long long)a2);
         unsigned v32 = 1;
         v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)a3);
         if (v7) {
@@ -103,14 +103,14 @@ extern "C" GImage* sub_140e04710(GFxGradientData* a1, GFxGradientParams* a2, GMe
         break;
     }
     case 0x13: {
-        unsigned n = sub_140e041b0((char*)a1, (long long)a2);
+        unsigned n = sub_140e041b0((char*)gradientSrc, (long long)a2);
         unsigned v10 = 1;
         v7 = (Struct_140e04710_v7*)GImage_CreateImage(1, n, n, (long long)a3);
         if (v7) {
             unsigned lim = n - 1;
             float c = (float)v7->unk18 * 0.5f;
             float r = c - 1.0f;
-            float fx = r * a1->FocalRatio;
+            float fx = r * gradientSrc->FocalRatio;
             float r2 = r * r;
             float k0 = r2 - ((fx * fx) + 0.0f);
             if (k0 == 0.0f) {

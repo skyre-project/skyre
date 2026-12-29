@@ -54,19 +54,19 @@ extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(void* self, void* p);  // 140cdfc60
-extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(char* a1, const char* a2, int a3);  // 140614490
+extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(char* self, const char* str, int a3);  // 140614490
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" void sub_14061efe0(char* a1, char* a2);
-extern "C" void BGSSaveLoadFileEntry_CalculateFileTime(char* a1);  // 1406147a0
+extern "C" void sub_14061efe0(char* self, char* a2);
+extern "C" void BGSSaveLoadFileEntry_CalculateFileTime(char* self);  // 1406147a0
 extern "C" unsigned int BSSaveDataSystemUtility_Entry_GetFileNameValid(char* a);  // 14159aed0
 extern "C" unsigned int BSSaveDataSystemUtility_Entry_GetSaveNumber(char* a);  // 14159aeb0
 extern "C" unsigned int BSSaveDataSystemUtility_Entry_GetSaveType(char* a);  // 14159af60
 extern "C" unsigned int BSSaveDataSystemUtility_Entry_GetCharacterID(char* a);  // 14159aea0
 extern "C" void sub_1406149e0(char* a, unsigned int b);
 extern "C" void sub_1406149c0(char* a, unsigned int b);
-extern "C" long SaveFileSort(void* a1, void* a2);  // 14062a590
+extern "C" long SaveFileSort(void* firstTime, void* secondTime);  // 14062a590
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void* alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 
 extern "C" MemoryManager DAT_14369a810;

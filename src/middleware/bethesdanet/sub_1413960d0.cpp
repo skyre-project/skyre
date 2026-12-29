@@ -21,8 +21,8 @@ struct Struct_1413960d0_a1 {
 static_assert(sizeof(Struct_1413960d0_a1) == 0x10, "Struct_1413960d0_a1 layout");
 }
 
-extern "C" long long FixedString_FixedString_Move_86720(long long a1, long long a2);  // 141386720
-extern "C" long long bnet_NotificationUser_OnConnectFailed(void* a1, long long a2, void* a3);  // 141397730
+extern "C" long long FixedString_FixedString_Move_86720(long long dst, long long a2);  // 141386720
+extern "C" long long bnet_NotificationUser_OnConnectFailed(void* self, long long a2, void* text);  // 141397730
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

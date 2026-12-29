@@ -288,7 +288,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD char IsOnFlyingMount_Condition(Actor* context /* src: GUESS (low) */, Opaque_140332d70_unused* unused /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */); // sub_140332d70
     SKD_METHOD char IsTorchOut_Condition(Opaque_140334a80_reserved1* reserved1 /* src: GUESS (low) */, Opaque_140334a80_reserved2* reserved2 /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */); // sub_140334a80
     SKD_METHOD char IsShieldOut_Condition(Opaque_140334b80_ctx2* ctx2 /* src: GUESS (low) */, Opaque_140334b80_ctx3* ctx3 /* src: GUESS (low) */, double* outShielded /* src: GUESS (medium) */); // sub_140334b80
-    SKD_METHOD char GetReplacedItemType_Condition(Opaque_14033b6f0_arg2* arg2 /* src: GUESS (low) */, Opaque_14033b6f0_arg3* arg3 /* src: GUESS (low) */, double* out /* src: GUESS (medium) */); // sub_14033b6f0
+    SKD_METHOD char GetReplacedItemType_Condition(Opaque_14033b6f0_arg2* which /* src: GUESS (low) */, Opaque_14033b6f0_arg3* arg3 /* src: GUESS (low) */, double* out /* src: GUESS (medium) */); // sub_14033b6f0
     SKD_METHOD char IsExitingInstant_Condition(Opaque_14033dcf0_context* context /* src: GUESS (low) */, Opaque_14033dcf0_extra* extra /* src: GUESS (low) */, double* outValue /* src: GUESS (medium) */); // sub_14033dcf0
     SKD_METHOD int ClearReferenceLists();               // sub_140382a60
     SKD_METHOD char* GetImageSpace(unsigned idx /* src: GUESS (high) time-of-day slot index */); // sub_140419c30
@@ -298,7 +298,7 @@ struct TESForm : public BaseFormComponent {
     SKD_METHOD void UpdateMuzzleFlash(Projectile* projectile /* src: GUESS (medium) */); // sub_1407f6360
     SKD_METHOD void* RaceSexMenu_FindNthEntryByByte(int slot /* src: GUESS (medium) */, int byteValue /* src: GUESS (medium) */, int wantedIndex /* src: GUESS (medium) */); // sub_140973930
     SKD_METHOD void AddItem(TESObjectMISC* form /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */, unsigned char applyFlag /* src: GUESS (low) */, unsigned logArg /* src: GUESS (low) */, void* logObj /* src: GUESS (low) */); // sub_140a56220
-    SKD_METHOD void RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */, bool silent /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */, void* vm__p); // sub_140a5db60
+    SKD_METHOD void RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */, bool silent /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, void* vm__p); // sub_140a5db60
     SKD_METHOD void RemoveFromDataStructures(bool force /* src: GUESS (medium) */); // sub_1401e5d60
     SKD_METHOD TESForm* DeletingDtor(int flags /* src: GUESS (medium) */);       // sub_1401e7910
     SKD_METHOD __int64 ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* src: GUESS (low) */, unsigned char skipGlobalScan /* src: GUESS (low) */); // sub_140310d90

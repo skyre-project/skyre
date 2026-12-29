@@ -3,6 +3,6 @@
 
 extern "C" char* GASTransformCtorFunction_delete(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140daa7e0
 
-extern "C" char* sub_140daa71c(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASTransformCtorFunction_delete(self - 0x20, a2);
+extern "C" char* sub_140daa71c(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASTransformCtorFunction_delete(self - 0x20, flags);
 }

@@ -2,7 +2,7 @@
 // sub_141289ac0: for each 0x150-byte element in [first, last), call sub_1412893f0(elem).
 extern "C" void BSPlatform_CatalogItem_dtor(void* elem);  // 1412893f0
 
-extern "C" void sub_141289ac0(void* a1, char* first, char* last) {
+extern "C" void sub_141289ac0(void* allocator /* src: GUESS (low) */, char* first, char* last) {
     if (first != last) {
         char* p = first;
         do {

@@ -82,7 +82,7 @@ static_assert(sizeof(Struct_140e3d690_src) == 0x88, "Struct_140e3d690_src layout
 }
 
 extern "C" unsigned long long GStringDH_CopyConstructHelper(void* out, void* in, void* p);  // 140cfe3d0
-extern "C" void GFxTextParagraphFormat_CopyTabStops(void* param_1, void* param_2);  // 140dfe500
+extern "C" void GFxTextParagraphFormat_CopyTabStops(void* self, void* payload);  // 140dfe500
 
 // Copy-constructs a record: dst is the new object, src the source record.
 extern "C" void sub_140e3d690(Struct_140e3d690_dst* dst /* src: GUESS (medium) */, Struct_140e3d690_src* src /* src: GUESS (medium) */) {

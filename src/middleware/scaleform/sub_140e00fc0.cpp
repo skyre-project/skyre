@@ -28,7 +28,7 @@ struct RefObj {
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(RefObj* p);  // 140cf3270
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
-extern "C" long long* GFxMovieRoot_GetFocusedCharacter(char* a1, long long* a2, unsigned int a3);  // 140e00f30
+extern "C" long long* GFxMovieRoot_GetFocusedCharacter(char* self, long long* outResult, unsigned int a3);  // 140e00f30
 
 extern "C" unsigned int sub_140e00fc0(GFxMovieRoot* a1, Struct_140e00fc0_a2* a2) {
     if (a1->Imm32Dll_hImm32 == nullptr) {

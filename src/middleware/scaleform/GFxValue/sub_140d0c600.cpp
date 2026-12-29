@@ -42,7 +42,7 @@ struct Var {
 #define RC(p) (((Struct_RC_p*)p)->unk10)
 }
 
-extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int a3) {
+extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int amount /* src: GUESS (low) */) {
     Var var, v20;
     long long v16, amountText, valueText;
 
@@ -62,7 +62,7 @@ extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int a
         if (!c)
             GASStringNode_ReleaseNode(valueNode);
         v20.tag = 4;
-        *(int*)&v20.pl = a3;
+        *(int*)&v20.pl = amount;
         GASValue_ToStringImpl((char*)&v20.tag, &amountText, (long long)environment, -1, 0);
         GASValue_ToStringImpl((char*)&var.tag, &valueText, (long long)environment, -1, 0);
         GASString_plus_08f30(&valueText, &v16, &amountText);
@@ -90,7 +90,7 @@ extern "C" void sub_140d0c600(GASValue* self, GASEnvironment* environment, int a
         if (!c2)
             GASStringNode_ReleaseNode(releasedValueNode);
     } else {
-        double d = GASValue_ToNumber((Val*)&var, (char*)environment) + (double)a3;
+        double d = GASValue_ToNumber((Val*)&var, (char*)environment) + (double)amount;
         if (self->T >= 5u)
             GASValue_DropRefs(self);
         *(double*)&*(long long*)&self->unk08 = d;

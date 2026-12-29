@@ -55,7 +55,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSPlatform_CategoryEntry_ParseJson(char* a1, const char* a2);  // 14129c4c0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned BSPlatform_GetBNetResultFromError(long long a1);  // 1412b4840
+extern "C" unsigned BSPlatform_GetBNetResultFromError(long long key);  // 1412b4840
 
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
@@ -83,10 +83,11 @@ inline const char* str3(char* rec) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14129cc20(char** a1, char** a2) {
-    long long v4 = (long long)a2[3];
-    BSPlatform_LogOperationResult_Stripped(a2[0], (void*)v4, a2 + 4);
-    if (!v4) {
+    long long key = (long long)a2[3];
+    BSPlatform_LogOperationResult_Stripped(a2[0], (void*)key, a2 + 4);
+    if (!key) {
         char** listData = (char**)a2[1];
         if (listData) {
             char* rec = listData[0];
@@ -149,7 +150,7 @@ extern "C" void* sub_14129cc20(char** a1, char** a2) {
             }
         }
     }
-    *(unsigned*)(*a1 + 0x10) = BSPlatform_GetBNetResultFromError(v4);
+    *(unsigned*)(*a1 + 0x10) = BSPlatform_GetBNetResultFromError(key);
     *(long long*)(*a1 + 8) = -1;
     void* result = a2[2];
     if (result)

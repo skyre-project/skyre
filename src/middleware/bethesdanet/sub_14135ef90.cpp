@@ -47,7 +47,7 @@ extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long
 extern "C" int crt_memcpy_s_5f280(void* dest, size_t destSize, const void* src, size_t count);  // 14135f280
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
 
-extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* a2) {
+extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* response /* src: GUESS (medium) */) {
     char c1[8];
     long long tmp[3];
     SBuf u;
@@ -65,7 +65,7 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* a2
     unsigned long long v5 = 0;
     u.len = 0;
     u.buf[0] = 0;
-    long long* r = bnet_HttpResponse_GetErrorMessage((char*)a2, tmp);
+    long long* r = bnet_HttpResponse_GetErrorMessage((char*)response, tmp);
     char* p = (char*)r[0];
     char* end = p + r[1];
     char esc = 0;
@@ -111,8 +111,8 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* a2
             if (++p == end) break;
         }
     }
-    cur.v25 = a2->status;
-    cur.v26 = a2->code;
+    cur.v25 = response->status;
+    cur.v26 = response->code;
     cur.s.len = 0;
     cur.s.buf[0] = 0;
     FixedString_Append_8baf0((char*)&cur.s, u.buf, v5);
@@ -130,6 +130,6 @@ extern "C" long long sub_14135ef90(Struct_14135ef90_self* self, HttpResponse* a2
     rec->unk2C0 = 0;
     FixedString_Append_8baf0((char*)&rec->unk2B0, nxt.buf, nxt.len);
     void** vt = (void**)self->unk00;
-    long long res = ((long long (*)(char*, unsigned, unsigned))vt[5])((char*)self, a2->status, a2->code);
+    long long res = ((long long (*)(char*, unsigned, unsigned))vt[5])((char*)self, response->status, response->code);
     return ((long long (*)(char*, long long))vt[6])((char*)self, res);
 }

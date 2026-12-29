@@ -8,7 +8,7 @@ struct BSXFlags;
 struct NiNode;
 typedef void* VisitFn;
 extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90
-extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);  // 14104d720
+extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
 extern "C" char DAT_1420d16f8[];
 
 namespace {

@@ -12,9 +12,9 @@ static_assert(sizeof(Struct_140db0324_sub) == 0x20, "Struct_140db0324_sub layout
 // GVClass_141a32e88: the GFxValue class that sub_140db0490 works on; src: SHAPE (opaque placeholder, class not known)
 struct GVClass_141a32e88;
 
-extern "C" GVClass_141a32e88* GASStageProto_delete(GVClass_141a32e88* a1, unsigned int a2);  // 140db0490
+extern "C" GVClass_141a32e88* GASStageProto_delete(GVClass_141a32e88* self, unsigned int flags);  // 140db0490
 
-extern "C" GVClass_141a32e88* sub_140db0324(Struct_140db0324_sub* self /* src: GUESS (high) */, unsigned int a2 /* src: GUESS (high) (passed through unchanged) */) {
+extern "C" GVClass_141a32e88* sub_140db0324(Struct_140db0324_sub* self /* src: GUESS (high) */, unsigned int flags /* src: GUESS (high) (passed through unchanged) */) {
     char* enclosing = (char*)self - 0x20;
-    return GASStageProto_delete((GVClass_141a32e88*)enclosing, a2);
+    return GASStageProto_delete((GVClass_141a32e88*)enclosing, flags);
 }

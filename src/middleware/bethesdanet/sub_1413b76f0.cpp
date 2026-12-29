@@ -21,14 +21,14 @@ struct TmpGuard {
 };
 }
 
-extern "C" void* bnet_std_Functional_ctor_b70d0(void* out, void* pp, void* a3, unsigned long long a4);  // 1413b70d0
+extern "C" void* bnet_std_Functional_ctor_b70d0(void* out, void* pp, void* buffer, unsigned long long room);  // 1413b70d0
 
-extern "C" void* sub_1413b76f0(Struct_1413b76f0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1413b76f0(Struct_1413b76f0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void* ret;
     {
         TmpGuard t;
         void* unk08 = self->unk08;
-        void** r = (void**)bnet_std_Functional_ctor_b70d0(&t, &unk08, a3, a4);
+        void** r = (void**)bnet_std_Functional_ctor_b70d0(&t, &unk08, buffer, room);
         ((void**)out)[0] = r[0];
         ((void**)out)[1] = r[1];
         r[0] = 0;

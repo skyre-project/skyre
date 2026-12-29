@@ -49,8 +49,8 @@ struct Struct_14084c7d0_refObj {
 };
 static_assert(sizeof(Struct_14084c7d0_refObj) == 0x10, "Struct_14084c7d0_refObj layout");
 }
-extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* a1, const CombatController* a2);  // 1408339f0
-extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCaster* a1, const CombatController* a2);  // 140833bb0
+extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* self, const CombatController* apCombatController);  // 1408339f0
+extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCaster* self, const CombatController* combatController);  // 140833bb0
 extern "C" char DAT_141953718[];
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*) throw(...);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c

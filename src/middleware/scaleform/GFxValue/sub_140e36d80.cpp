@@ -7,7 +7,7 @@
 // Opaque_140e36d80_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e36d80_a1;
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long GUTF8Util_DecodeString(unsigned short* a1, const char* a2, long long a3);  // 140d04c20
+extern "C" long long GUTF8Util_DecodeString(unsigned short* buffer, const char* text, long long numCharacters);  // 140d04c20
 extern "C" bool GFxTextStyleManager_ParseCSSImpl_wchar_t(void* self, void* buf, long long len);  // 140e34120
 
 extern "C" bool sub_140e36d80(Opaque_140e36d80_a1* self, const char* buffer, s64 length) {

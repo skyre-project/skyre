@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141434a00_a1) == 0x21FC0, "Struct_141434a00_a1 layou
 }
 
 struct Q;
-extern "C" void SessionTokenRequest_ctor(void* self, const char* s, int z, long long a3, int ch);  // 14145a330
+extern "C" void SessionTokenRequest_ctor(void* self, const char* s, int z, long long callback, int ch);  // 14145a330
 extern "C" void* bnet_UserRegistry_FindKey(void* p);  // 141305380
 extern "C" void sub_1413d70e0(char* a, unsigned long long b);
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
@@ -40,18 +40,18 @@ struct RelGuard {
 };
 }
 
-extern "C" unsigned long long* sub_141434a00(Struct_141434a00_a1* self, void** a2, long long a3) {
-    SessionTokenRequest_ctor(self, "/create-anonymous-account", 0, a3, 0x10);
+extern "C" unsigned long long* sub_141434a00(Struct_141434a00_a1* self, void** session /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
+    SessionTokenRequest_ctor(self, "/create-anonymous-account", 0, callback, 0x10);
     self->unk00 = DAT_141b15ea8;
-    void* key = bnet_UserRegistry_FindKey(*a2);
+    void* key = bnet_UserRegistry_FindKey(*session);
     sub_1413d70e0((char*)self, (unsigned long long)key);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*a2);
+    unsigned int baseLanguage = bnet_User_GetBaseLanguage_Locked(*session);
     unsigned long long v7 = ((unsigned long long (*)(unsigned int))bnet_GetLanguageTag_Thunk)(baseLanguage);
     JsonWriter_WriteTextMember(&self->unk21FB8, "language", (void*)v7);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     {
-        RelGuard g = {(volatile long*)a2[1]};
+        RelGuard g = {(volatile long*)session[1]};
     }
     return (unsigned long long*)self;
 }

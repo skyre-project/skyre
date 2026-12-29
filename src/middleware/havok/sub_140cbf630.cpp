@@ -48,6 +48,7 @@ __forceinline void mm_free(void* p, unsigned size) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140cbf630(hkPackfileData* self) {
     (*(void**)self) = hkPackfileData_vftable;
     hkPackfileData_callDestructors((char*)self);
@@ -55,9 +56,9 @@ extern "C" void** sub_140cbf630(hkPackfileData* self) {
     if ((int)self->unk60 > 0) {
         long long offset = 0;
         do {
-            void* v4 = *(void**)((char*)(void*)self->unk58 + offset);
+            void* text = *(void**)((char*)(void*)self->unk58 + offset);
             Struct_140cbf630_tls* tls = (Struct_140cbf630_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryAllocator_SizedHeaderFree(tls->unk58, v4);
+            hkMemoryAllocator_SizedHeaderFree(tls->unk58, text);
             ++index;
             offset += 8;
         } while (index < (int)self->unk60);

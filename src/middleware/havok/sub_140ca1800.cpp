@@ -19,7 +19,7 @@ extern "C" char DAT_1419ebee8[];
 extern "C" char DAT_141a1b258[];
 extern "C" char DAT_1420bce08[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
-extern "C" void hkpArrayAction_referenceBodies(hkpArrayAction* a1);  // 140ca1be0
+extern "C" void hkpArrayAction_referenceBodies(hkpArrayAction* self);  // 140ca1be0
 
 extern "C" hkpArrayAction* sub_140ca1800(hkpArrayAction* a1, Struct_140ca1800_a2* a2, char* a3) {
     *(int*)&a1->memSizeAndFlags = 0x1ffff;

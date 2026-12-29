@@ -23,11 +23,11 @@ struct Obj_sub_140baafc0 {
     void* __vftable;
 };
 }
-extern "C" void* sub_140baafc0(Obj_sub_140baafc0* a1, char a2) {
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140baafc0_a1*)a1)->unk08, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
+extern "C" void* sub_140baafc0(Obj_sub_140baafc0* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140baafc0_a1*)self)->unk08, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();
-    a1->__vftable = hkpSaveContactPointsUtil_EntitySelector_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x18);
-    return a1;
+    self->__vftable = hkpSaveContactPointsUtil_EntitySelector_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x18);
+    return self;
 }

@@ -18,13 +18,13 @@ static_assert(sizeof(Struct_14133a5f0_v2) == 0x28, "Struct_14133a5f0_v2 layout")
 
 typedef void* (*FnT)(void*);
 
-extern "C" void* bnet_CallbackParams_ctor_34ba0(void* buf, void* a2);  // 141334ba0
+extern "C" void* bnet_CallbackParams_ctor_34ba0(void* buf, void* other);  // 141334ba0
 extern "C" void ProcessUserContentListRequest(void* a, void* b, void* c, void* d, const char* name);  // 14133d380
 
-extern "C" void* sub_14133a5f0(void* unusedArg /* src: GUESS (low) */, void* a2) {
+extern "C" void* sub_14133a5f0(void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1120];
     try {
-        Struct_14133a5f0_v2* callbackParams = (Struct_14133a5f0_v2*)bnet_CallbackParams_ctor_34ba0(paramsStorage, a2);
+        Struct_14133a5f0_v2* callbackParams = (Struct_14133a5f0_v2*)bnet_CallbackParams_ctor_34ba0(paramsStorage, other);
         ProcessUserContentListRequest(callbackParams->unk00, callbackParams->unk08, callbackParams->unk18, &callbackParams->unk20,
                                       "GetVerifiedCreatorBundlesAsync");
         FnT fn = *(FnT*)&callbackParams->unk10;

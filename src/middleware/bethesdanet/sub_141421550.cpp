@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_RetryRequestTask_delete(void* self /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (high) */);  // 141421560
 
-extern "C" void* sub_141421550(char* self /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (high) */) {
-    return bnet_RetryRequestTask_delete(self - 0x18, a2);
+extern "C" void* sub_141421550(char* self /* src: GUESS (high) */, unsigned long long flags /* src: GUESS (high) */) {
+    return bnet_RetryRequestTask_delete(self - 0x18, flags);
 }

@@ -8,6 +8,6 @@ struct Opaque_140d6b310_a1;
 
 extern "C" void* GASArrayObject_delete(Opaque_140d6b310_a1* a1 /* src: SHAPE (opaque) */, char a2 /* src: GUESS (low) (passed through unchanged) */);
 
-extern "C" void* sub_140d6b1f0(char* a1 /* src: GUESS (high) (the subobject pointer; the enclosing object sits 0x20 before it) */, char a2 /* src: GUESS (low) (passed through unchanged) */) {
-    return GASArrayObject_delete((Opaque_140d6b310_a1*)(a1 - 0x20), a2);
+extern "C" void* sub_140d6b1f0(char* self /* src: GUESS (high) (the subobject pointer; the enclosing object sits 0x20 before it) */, char flags /* src: GUESS (low) (passed through unchanged) */) {
+    return GASArrayObject_delete((Opaque_140d6b310_a1*)(self - 0x20), flags);
 }

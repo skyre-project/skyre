@@ -64,12 +64,12 @@ extern "C" Alloc140aa66b0 DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(Map* m, Alloc140aa66b0* alloc, int count);  // 140aa6d10
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 extern "C" RefObj* hkpSerializedAgentNnEntry_ctor(void* mem);  // 140baae60
 extern "C" int hkpSaveContactPointsUtil_serializeCollisionEntry(void* a1, unsigned long long a2, unsigned long long a3, RefObj* a4);  // 140ba9a60
-extern "C" long long hkpPhysicsSystemWithContacts_addContact(void* a1, char* a2);  // 140ba66a0
+extern "C" long long hkpPhysicsSystemWithContacts_addContact(void* self, char* referencedObject);  // 140ba66a0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkMapBase_dtor(void* m);  // 140aa6510

@@ -41,7 +41,7 @@ extern "C" void BSTScatterTable_InsertOrAssign_e8cf0(void* tbl, unsigned long lo
 extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* list, long long node);  // 1404e97f0
 extern "C" long long BSTaskletManager_QInstance();  // 140ec3870
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(char* self);  // 1404ea080
-extern "C" void CombatNavmeshSearchT_FlattenHitList(char* self, long long node, long long a4, Struct_1404f01e0* a5);  // 1404e8990
+extern "C" void CombatNavmeshSearchT_FlattenHitList(char* self, long long node, long long hitArray, Struct_1404f01e0* contactArray);  // 1404e8990
 static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
 struct IAllocatorFunctor;
 extern "C" char DAT_1418de258[];

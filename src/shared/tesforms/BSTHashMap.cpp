@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" long long BSTScatterTableBase_ClearEachImpl(void* a1, void* a2, bool a3);  // 1401fc700
+extern "C" long long BSTScatterTableBase_ClearEachImpl(void* container, void* a2, bool clearOuter);  // 1401fc700
 extern "C" void TESFormArray_Free(void* self);  // 1401fd4f0
 extern "C" void TESFormPtrArray_Clear(void* self);  // 1401fd5b0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c

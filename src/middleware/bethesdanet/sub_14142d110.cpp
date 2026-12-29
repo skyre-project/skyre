@@ -5,10 +5,10 @@
 extern "C" unsigned short bnet_ParseHex4(const char* hex4);  // 14128edf0
 extern "C" void FixedString_Append_18560(void* out, const char* bytes, unsigned long long);  // 141318560
 
-extern "C" void sub_14142d110(char** a1, void* a2) {
-    char* cur = a1[0];
+extern "C" void sub_14142d110(char** text /* src: GUESS (medium) */, void* a2) {
+    char* cur = text[0];
     bool escaped = false;
-    char* end = a1[0] + (unsigned long long)a1[1];
+    char* end = text[0] + (unsigned long long)text[1];
     if (cur == end)
         return;
     for (char* i = cur + 5;; ++i) {
@@ -57,7 +57,7 @@ extern "C" void sub_14142d110(char** a1, void* a2) {
                     }
                     ++p;
                 } while (p != i);
-                end = a1[0] + (unsigned long long)a1[1];
+                end = text[0] + (unsigned long long)text[1];
             }
             cur += 4;
             i += 4;

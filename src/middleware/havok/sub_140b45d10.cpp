@@ -7,10 +7,11 @@ extern "C" int getBestHit(void* a, unsigned int b, void* c, void* d, int e, void
 
 struct Opaque_140b45d10_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b45d10_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140b45d10(hkpMultiSphereShape* self, bool* out /* src: GUESS (medium) */, Opaque_140b45d10_a3* input, Opaque_140b45d10_a4* output) {
     unsigned char buffer[32];
-    unsigned char v11[32];
-    int v8 = castRayInternal(input, &self->spheres[0], self->numSpheres, v11, buffer);
-    *out = getBestHit(&self->spheres[0], self->numSpheres, v11, buffer, v8, input, output) != -1;
+    unsigned char fractions[32];
+    int count = castRayInternal(input, &self->spheres[0], self->numSpheres, fractions, buffer);
+    *out = getBestHit(&self->spheres[0], self->numSpheres, fractions, buffer, count, input, output) != -1;
     return out;
 }

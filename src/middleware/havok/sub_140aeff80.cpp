@@ -13,7 +13,7 @@ struct Struct_140aeff80_rootObject_el {
 
 extern "C" bool* hkClass_hasVtable(char* node, bool* out);  // 140ab1cd0
 extern "C" int hkString_atoi(const char* a, int b);  // 140aa5ab0
-extern "C" int hkClass_getNumMembers(const void* a1);  // 140ab1b50
+extern "C" int hkClass_getNumMembers(const void* listHead);  // 140ab1b50
 extern "C" char* hkClass_getMember_b19d0(char* self, int idx);  // 140ab19d0
 extern "C" int hkString_strNcmp(const char* a, const char* b, int c);  // 140aa5920
 extern "C" char* hkClassMember_getStructClass(char* a);  // 140ab1030

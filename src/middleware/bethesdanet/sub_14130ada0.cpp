@@ -21,9 +21,9 @@ struct ReleaseGuard {
 
 extern "C" unsigned long long* bnet_std_Functional_ctor_09e70(void*, void*, void*, unsigned long long);  // 141309e70
 
-extern "C" unsigned long long* sub_14130ada0(Struct_14130ada0_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_14130ada0(Struct_14130ada0_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     ReleaseGuard g;
-    unsigned long long* src = bnet_std_Functional_ctor_09e70(&g, &self->unk08, a3, a4);
+    unsigned long long* src = bnet_std_Functional_ctor_09e70(&g, &self->unk08, buffer, room);
     out[0] = src[0];
     out[1] = src[1];
     src[0] = 0;

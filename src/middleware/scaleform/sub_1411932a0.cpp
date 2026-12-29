@@ -9,7 +9,7 @@ struct Opaque_1411932a0_a4;
 struct Opaque_1411932a0_a3;
 // Opaque_1411932a0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411932a0_a2;
-extern "C" long long GHeapGranulator_ReallocInPlace(void* obj, void* a2, void* a3, void* a4, unsigned long long a5);  // 1411a5080
+extern "C" long long GHeapGranulator_ReallocInPlace(void* obj, void* memory, void* oldSize, void* newSize, unsigned long long alignSize);  // 1411a5080
 
 extern "C" long long sub_1411932a0(GVClass_141ab7960* self, Opaque_1411932a0_a2* oldPtr /* src: GUESS (medium) */, Opaque_1411932a0_a3* oldSize /* src: GUESS (medium) */, Opaque_1411932a0_a4* newSize /* src: GUESS (medium) */, u64 alignSize /* src: GUESS (medium) */) {
     return GHeapGranulator_ReallocInPlace(self->unk08, oldPtr, oldSize, newSize, alignSize);

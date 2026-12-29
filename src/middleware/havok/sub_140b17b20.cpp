@@ -11,10 +11,10 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkbSenseHandleModifier_ctor_17580(void* a, void* b);  // 140b17580
 
-extern "C" void* sub_140b17b20(hkbSenseHandleModifier* a1) {
+extern "C" void* sub_140b17b20(hkbSenseHandleModifier* other /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     hkbSenseHandleModifier* v3 = (hkbSenseHandleModifier*)obj->blockAlloc(0xE0u);
     v3->memSizeAndFlags = 0xE0;
-    return hkbSenseHandleModifier_ctor_17580(v3, a1);
+    return hkbSenseHandleModifier_ctor_17580(v3, other);
 }

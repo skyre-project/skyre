@@ -128,7 +128,7 @@ extern "C" void BGSDestructibleObjectForm_Destroy(void*, int);  // 1401d6850
 extern "C" void* _alloca(size_t);
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" void DestructibleObjectStage_CreateReplacementModel(char* self);  // 1401d2410
-extern "C" void* BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* a1, unsigned char a2);  // 1401d2fc0
+extern "C" void* BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* self, unsigned char count);  // 1401d2fc0
 extern "C" long long TESModel_LoadModelChildDataChunk(char* a1, long long a2);  // 1401eaf00
 extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(void* reg, unsigned* blob, unsigned size, unsigned version);  // 1401ecdc0
 namespace {
@@ -224,7 +224,7 @@ static_assert(sizeof(Struct_1401d5ac0_slot) == 0x20, "Struct_1401d5ac0_slot layo
 }
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
 extern "C" int QueuedFile_GetChildCount(void* self);  // 140fc7a10
-extern "C" void BGSDestructibleObjectForm_QueueFiles(TESForm* a1, TESBoundObject* a2, unsigned int prio, void* obj);  // 1401d5820
+extern "C" void BGSDestructibleObjectForm_QueueFiles(TESForm* self, TESBoundObject* a2, unsigned int prio, void* obj);  // 1401d5820
 
 // sub_1401d26f0  name: BGSDestructibleObjectForm::~BGSDestructibleObjectForm  // src: FO4_PDB (order: between 1401d26b0 and 1401d2760; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 40, here 62)
 // sub_1401d26f0 -- BGSDestructibleObjectForm component dtor body: free the data block, reset to

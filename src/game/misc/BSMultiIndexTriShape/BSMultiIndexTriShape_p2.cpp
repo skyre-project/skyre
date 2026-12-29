@@ -43,7 +43,7 @@ extern "C" char DAT_1433d49d8[];
 struct BSTriShape;
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" BSTriShape* BSTriShape_ctor_f2250(void* a1);  // 140ef2250
+extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
 extern "C" char vtbl_141b4c5a0[];
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];

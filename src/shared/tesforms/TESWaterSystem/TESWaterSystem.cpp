@@ -356,11 +356,11 @@ extern "C" char* ExtraDataList_GetWaterEnvMapName(char* self);  // 140173340
 extern "C" bool BSResource_IsTextureKnown(const char* path);  // 140fd6320
 extern "C" TESWaterReflections* TESWaterSystem_EnableWaterSystem(TESWaterSystem* self);  // 14052cee0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void* TESWaterReflections_ctor(void* a1, void* a2, void* a3, unsigned short a4, const char* Source);  // 140527fe0
+extern "C" void* TESWaterReflections_ctor(void* self, void* params, void* outRef, unsigned short initFlags, const char* Source);  // 140527fe0
 extern "C" bool TESWaterForm_TestFlags_07010(char* a);  // 140307010
 extern "C" bool TESWaterForm_TestFlags_07060(char* a);  // 140307060
 extern "C" void TESWaterNormals_Update(void* p);  // 140528cd0
-extern "C" char* TESWaterSystem_CreateWaterObject(char* self, unsigned* a2);  // 14052dc00
+extern "C" char* TESWaterSystem_CreateWaterObject(char* self, unsigned* position);  // 14052dc00
 extern "C" BSCullingProcess* BSCullingProcess_ctor(void* self, long long owner);  // 140fed6e0
 extern "C" char* Main_WorldRootCamera();  // 14065c480
 struct ShadowSceneNode;
@@ -452,7 +452,7 @@ extern "C" void BSTArray_ReleaseAndRemoveRange(char* arr, unsigned start, unsign
 extern "C" void BSTArray_RemoveRange_2fa40(char* arr, unsigned start, unsigned count);  // 14052fa40
 extern "C" void BSTArray_RemoveRange_2fb00(void** arr, unsigned idx, unsigned cnt);  // 14052fb00
 extern "C" void BSTArray_RemoveRange_2fbc0(void** arr, unsigned idx, unsigned cnt);  // 14052fbc0
-extern "C" unsigned long QueueNiRefObjectForDeferredRelease(RefObj** a1);  // 140eec430
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(RefObj** slotRef);  // 140eec430
 namespace {
 
 struct SpinLockGuard {
@@ -761,14 +761,14 @@ struct Struct_1405299b0_v55 {
 };
 static_assert(sizeof(Struct_1405299b0_v55) == 0x38, "Struct_1405299b0_v55 layout");
 }
-extern "C" float Sun_GetIntensity(char* a1);  // 14041b230
-extern "C" __int64 BGSWaterAudio_SetUnderWater(__int64 a1, char a2);  // 140524080
-extern "C" void TESWaterSystem_UpdateWaterDisplacementGeometry(TESWaterSystem* a1);  // 14052a890
-extern "C" void TESWaterSystem_UpdateWaterDisplacementSimulation(TESWaterSystem* a1);  // 14052ac30
-extern "C" bool TESWaterSystem_ComputeWaterVisibility(TESWaterSystem* a1, TESWaterObject* a2, void* a3, void* a4);  // 14052c760
-extern "C" void ComputeWaterReflectionEdgePoints(TESWaterSystem* a1);  // 14052ddf0
-extern "C" void ImageSpaceEffectOption_InitOptionFlags(ImageSpaceEffectOption* a1);  // 14052f6a0
-extern "C" void hkpPlaneShape_ctor(void* a1, __m128* a2, __m128* a3, __m128* a4);  // 140b3a2f0
+extern "C" float Sun_GetIntensity(char* self);  // 14041b230
+extern "C" __int64 BGSWaterAudio_SetUnderWater(__int64 self, char begin);  // 140524080
+extern "C" void TESWaterSystem_UpdateWaterDisplacementGeometry(TESWaterSystem* self);  // 14052a890
+extern "C" void TESWaterSystem_UpdateWaterDisplacementSimulation(TESWaterSystem* self);  // 14052ac30
+extern "C" bool TESWaterSystem_ComputeWaterVisibility(TESWaterSystem* self, TESWaterObject* water, void* a3, void* process);  // 14052c760
+extern "C" void ComputeWaterReflectionEdgePoints(TESWaterSystem* waterPlane);  // 14052ddf0
+extern "C" void ImageSpaceEffectOption_InitOptionFlags(ImageSpaceEffectOption* self);  // 14052f6a0
+extern "C" void hkpPlaneShape_ctor(void* self, __m128* plane, __m128* aabbCenter, __m128* aabbHalfExtents);  // 140b3a2f0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_141b5bdb0;
@@ -906,12 +906,12 @@ extern "C" unsigned int DAT_143486938;
 extern "C" unsigned int DAT_143486948;
 extern "C" unsigned int DAT_143486950;
 extern "C" char DAT_143486988[];
-extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned int a3, char a4);  // 141009960
+extern "C" float BSGraphics_Renderer_UpdateViewPort(void* self, int width, unsigned int height, char a4);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
-extern "C" void BSGraphics_Renderer_SetClearColor(void* a1, float a2, float a3, float a4, float a5);  // 14100a3f0
+extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float a2, float a3, float a4, float a5);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(void* a);  // 14100a460
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
-extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* a1, unsigned int a2, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
+extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned int index, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
 // 1414ee060
 namespace {
 struct ScatterNode {
@@ -966,8 +966,8 @@ extern "C" bool BSCullingProcess_TestBaseVisibility(BSCullingProcess* rcx, void*
 extern "C" bool BSCompoundFrustum_ProcessMultiBound(char* self, void* p2);  // 140ff7ae0
 extern "C" void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum* rcx, void* rdx, unsigned int r8);  // 140ff91e0
 extern "C" void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum* rcx, void* rdx, unsigned int r8);  // 140ff9230
-extern "C" long long ShadowSceneNode_UpdateMultiboundVisibility_10db0(ShadowSceneNode* a1, int* a2, Opaque_14052c760_a3* a3, BSCullingProcess* a4);  // 141510db0
-extern "C" unsigned char HighActorCuller_CullActorList(float* a1, NiCullingProcess* a2, BSMultiBound* a3);  // 141514ce0
+extern "C" long long ShadowSceneNode_UpdateMultiboundVisibility_10db0(ShadowSceneNode* self, int* a2, Opaque_14052c760_a3* a3, BSCullingProcess* process);  // 141510db0
+extern "C" unsigned char HighActorCuller_CullActorList(float* eye, NiCullingProcess* cullProc, BSMultiBound* bound);  // 141514ce0
 extern "C" bool BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders(const Pt* a1, NiCullingProcess* a2, BSMultiBoundAABB* a3);  // 141514e70
 // 141514e70
 namespace {

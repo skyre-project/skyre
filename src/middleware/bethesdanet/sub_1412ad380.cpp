@@ -5,9 +5,9 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 typedef void (*ReleaseFn)(void*);
 
-extern "C" void* sub_1412ad380(void* a1, char a2) {
+extern "C" void* sub_1412ad380(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        Struct_1412817b0* p = (Struct_1412817b0*)a1;
+        Struct_1412817b0* p = (Struct_1412817b0*)self;
         ReleaseFn f = *(ReleaseFn*)&p->unk88;
         if (f)
             f(p->unk80);
@@ -16,9 +16,9 @@ extern "C" void* sub_1412ad380(void* a1, char a2) {
         if (g)
             g(p->unk08);
         p->unk08 = 0;
-        if (a2 & 1)
-            operator_delete_sized(a1, 0x1e20);
-        return a1;
+        if (flags & 1)
+            operator_delete_sized(self, 0x1e20);
+        return self;
     } catch (...) {
         throw;
     }

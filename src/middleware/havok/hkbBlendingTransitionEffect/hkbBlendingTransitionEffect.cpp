@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_140b1bff0_v10) == 0x90, "Struct_140b1bff0_v10 layout
 extern "C" void hkbTransitionEffect_ctor_00150(void* self);  // 140b00150
 extern "C" char DAT_1419e2d88[];
 extern "C" void hkbTransitionEffect_ctor_001c0(char* self, char* src);  // 140b001c0
-extern "C" unsigned char hkbTransitionEffect_needSelfTransition(void* self, void* a2, unsigned long long v4);  // 140b00310
+extern "C" unsigned char hkbTransitionEffect_needSelfTransition(void* self, void* context, unsigned long long toGenerator);  // 140b00310
 extern "C" float DAT_141829400;
 struct ArrData;
 extern "C" char DAT_1420bce08[];

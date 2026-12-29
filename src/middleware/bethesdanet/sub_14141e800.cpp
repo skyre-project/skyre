@@ -38,11 +38,11 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c3
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
-extern "C" __int64 sub_141418900(__int64* a1, __int64 a2, const unsigned short* a3, int a4, const wchar_t* a5, __m128i* a6, __int64 a7, __int64 a8);
-extern "C" void FixedString_Append_1dc00(long long* a1, const unsigned short* a2, unsigned long long a3);  // 14141dc00
+extern "C" __int64 sub_141418900(__int64* a1, __int64 proxyOut, const unsigned short* urlText, int a4, const wchar_t* a5, __m128i* callbackPtr, __int64 a7, __int64 onDone);
+extern "C" void FixedString_Append_1dc00(long long* self, const unsigned short* text, unsigned long long length);  // 14141dc00
 extern "C" void* bnet_WebSocket_FillConnectHeaders(void* a1, __int64 a2);  // 14141ef00
-extern "C" void bnet_FixedString_1024_wchar_t_Assign(void* a1, const char* a2, unsigned long long a3);  // 14141fc80
-extern "C" void* sub_141420330(void* a1p, void* a2p);
+extern "C" void bnet_FixedString_1024_wchar_t_Assign(void* self, const char* source, unsigned long long count);  // 14141fc80
+extern "C" void* sub_141420330(void* result, void* list);
 
 namespace {
 
@@ -139,11 +139,11 @@ struct QueryStringBuf {
 
 }  // namespace
 
-extern "C" __int64 sub_14141e800(__int64* a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6) {
+extern "C" __int64 sub_14141e800(__int64* socket /* src: GUESS (low) */, __int64 proxyOut /* src: GUESS (medium) */, __int64 address /* src: GUESS (low) */, __int64 settings /* src: GUESS (low) */, __int64 a5, __int64 onDone /* src: GUESS (medium) */) {
     __m128i view;
-    *reinterpret_cast<__int64*>(&view) = a2;
+    *reinterpret_cast<__int64*>(&view) = proxyOut;
 
-    Struct_14141e800_cfg* cfg = (Struct_14141e800_cfg*)(*(char* (**)(__int64, unsigned int))(*reinterpret_cast<__int64*>(a4) + 8))(a4, 0xC);
+    Struct_14141e800_cfg* cfg = (Struct_14141e800_cfg*)(*(char* (**)(__int64, unsigned int))(*reinterpret_cast<__int64*>(settings) + 8))(settings, 0xC);
     const char* scheme = "ws://";
     if (*(unsigned char*)&cfg->unk442 != 0) {
         scheme = "wss://";
@@ -174,7 +174,7 @@ extern "C" __int64 sub_14141e800(__int64* a1, __int64 a2, __int64 a3, __int64 a4
         }
     }
 
-    QueryParamList params(a3);
+    QueryParamList params(address);
     QueryStringBuf query(&params);
 
     unsigned long long qlen = query.len;
@@ -192,14 +192,14 @@ extern "C" __int64 sub_14141e800(__int64* a1, __int64 a2, __int64 a3, __int64 a4
     }
 
     sub_141418900(
-        a1,
-        a2,
+        socket,
+        proxyOut,
         urlStr,
         *(unsigned short*)&cfg->unk440,
         L"/v1/connect",
         &view,
         a5,
-        a6);
+        onDone);
 
-    return a2;
+    return proxyOut;
 }

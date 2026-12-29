@@ -30,7 +30,7 @@ struct Opaque_140faa990_radiiCopy;
 
 // Opaque_140faa990_rotationAnglesCopy: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140faa990_rotationAnglesCopy;
-extern "C" void NiCloningProcess_AddCloneMapping(void* a1, void* a2, void* a3);  // 140edc750
+extern "C" void NiCloningProcess_AddCloneMapping(void* self, void* value, void* owner);  // 140edc750
 extern "C" void* crt_NiMalloc(unsigned long long size);  // 140eac790
 extern "C" void crt_NiFree(char* str);  // 140eaca30
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec

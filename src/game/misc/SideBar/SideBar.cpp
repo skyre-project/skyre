@@ -106,8 +106,8 @@ extern "C" char DAT_141b58fa0[];
 extern "C" char DAT_141b59b80[];
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
 extern "C" void SideBar_OpenSelectedCategory(SideBar* self);  // 1415fb8b0
-extern "C" __int64 SideBar_AdvanceSelection(__int64 a1);  // 1415fbca0
-extern "C" void SideBar_MoveToPrevEnabledItem(SideBar* a1);  // 1415fbe70
+extern "C" __int64 SideBar_AdvanceSelection(__int64 self);  // 1415fbca0
+extern "C" void SideBar_MoveToPrevEnabledItem(SideBar* self);  // 1415fbe70
 extern "C" char vtbl_141b59b80[];
 namespace {
 
@@ -153,7 +153,7 @@ __forceinline void UpdateScrollTarget(char* self /* src: GUESS (high) */, float 
 extern "C" int PopMenuViewport();  // 1415d3220
 extern "C" unsigned long long PushMenuViewport(char* a1);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
-extern "C" long long I_bottomBar_UpdateLayout(char* a1);  // 1415e4ea0
+extern "C" long long I_bottomBar_UpdateLayout(char* self);  // 1415e4ea0
 extern "C" char vtbl_141b59790[];
 extern "C" char vtbl_141b599b8[];
 extern "C" char vtbl_141b59cc8[];
@@ -196,7 +196,7 @@ static __forceinline void draw_scroller(char* scroller /* src: GUESS (medium) */
 }
 
 }
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char vtbl_141b59880[];
 namespace {

@@ -28,7 +28,7 @@ extern "C" int sub_141305310(void* p);
 extern "C" unsigned bnet_UserHandle_GetLanguage(void* p);  // 141305530
 extern "C" void* bnet_Url_Url_WithFlags(void* buf, const char* s, unsigned char n);  // 1413e59d0
 extern "C" void* bnet_GetCountryCode(int v);  // 141317430
-extern "C" void Request_SetSession(void* self, void* a2, int zero);  // 1413d4750
+extern "C" void Request_SetSession(void* self, void* owner, int zero);  // 1413d4750
 extern "C" void bnet_Legal_ListDocumentsRequest_Base_ctor(void* self, unsigned one, void* v, int zero, const wchar_t* a4, bool f1, bool f2);  // 1414241f0
 
 namespace {
@@ -45,7 +45,7 @@ struct StrTemp {
 };
 }
 
-extern "C" void* sub_1414242a0(void* self, void* object /* src: GUESS (low) */, Struct_1414242a0_a3* a3, const wchar_t* a4) {
+extern "C" void* sub_1414242a0(void* self, void* object /* src: GUESS (low) */, Struct_1414242a0_a3* a3, const wchar_t* callback /* src: GUESS (medium) */) {
     int state = sub_141305310(object);
     unsigned language = bnet_UserHandle_GetLanguage(object);
     long long* urlWithFlags;
@@ -63,7 +63,7 @@ extern "C" void* sub_1414242a0(void* self, void* object /* src: GUESS (low) */, 
         long long v14 = *urlWithFlags;
         if (urlWithFlags[2] == *urlWithFlags)
             v14 = (long long)(urlWithFlags + 4);
-        bnet_Legal_ListDocumentsRequest_Base_ctor(self, 1u, (void*)v14, 0, a4, false, false);
+        bnet_Legal_ListDocumentsRequest_Base_ctor(self, 1u, (void*)v14, 0, callback, false, false);
     }
     *(char**)self = DAT_141b139d0;
     bnet_Request_AddStandardHeaders(self);

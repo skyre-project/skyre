@@ -36,7 +36,7 @@ extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
-extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2);  // 1415bde20
+extern "C" void* MarketplaceContent_ctor_bde20(char* self, long long* pooled);  // 1415bde20
 extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(void* self, void* a);  // 14058b1d0
 extern "C" void* MarketplaceContent_GetOrCreate(void* a);  // 14058c5e0
 extern "C" char DAT_1417c8ed8[];   // api-ms-win-crt-runtime-l1-1-0.dll _invalid_parameter_noinfo_noreturn

@@ -13,7 +13,7 @@ struct Struct_Y_i_el {
     float unk04;  // 04
 };
 }
-extern "C" long long GTessellator_buildEdgeList(long long* a1, unsigned a2, unsigned a3, int a4, unsigned a5, unsigned a6);  // 140e8f2c0
+extern "C" long long GTessellator_buildEdgeList(long long* self, unsigned start, unsigned numEdges, int step, unsigned leftStyle, unsigned rightStyle);  // 140e8f2c0
 
 namespace {
 inline float Y(char* a1, int i) {

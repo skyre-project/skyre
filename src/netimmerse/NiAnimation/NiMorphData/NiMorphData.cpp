@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140f81680_otherTarget) == 0x10, "Struct_140f81680_ot
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" char* sub_140f81910(char* a);
-extern "C" long long NiMorphData_MorphTarget_dtor(char* a1);  // 140f81930
+extern "C" long long NiMorphData_MorphTarget_dtor(char* self);  // 140f81930
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -96,7 +96,7 @@ struct Elem {
 };
 
 }
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 namespace {
 typedef long long (*WriteFn)(void*, void*, unsigned, int*, int);

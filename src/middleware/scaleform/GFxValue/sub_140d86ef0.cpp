@@ -23,8 +23,8 @@ extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
 extern "C" void GString_ctor_fc9d0(unsigned long long* p);  // 140cfc9d0
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" unsigned long long GString_Remove(long long* a1, unsigned long long a2, unsigned long long a3);  // 140cff160
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" unsigned long long GString_Remove(long long* strRef, unsigned long long offset, unsigned long long count);  // 140cff160
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char DAT_141a2edd0[];

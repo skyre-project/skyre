@@ -8,7 +8,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14134bad0(Struct_141328320* p, char a2) {
+extern "C" void* sub_14134bad0(Struct_141328320* p, char flags /* src: GUESS (medium) */) {
     p->unk00 = bnet_Mods_CollectionMediaRequest_Base_vftable;
     void (*f)(void*) = *(void (**)(void*))(&p->unk23030);
     if (f)
@@ -16,7 +16,7 @@ extern "C" void* sub_14134bad0(Struct_141328320* p, char a2) {
     p->unk23028 = 0;
     bnet_TextBuffers_Clear((void**)&p->unk21FB8);
     bnet_Request_dtor_283c0((char*)p);
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(void*, unsigned))&operator_delete_sized)(p, 0x23040);
     return p;
 }

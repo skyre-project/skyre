@@ -9,7 +9,7 @@ struct ArrData {
     unsigned cap;
 };
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" void* sub_140b32860(hkResourceContainer* a1, ArrData* a2);
+extern "C" void* sub_140b32860(hkResourceContainer* a1, ArrData* resourcesOut);
 
 extern "C" void* sub_140b32860(hkResourceContainer* a1, ArrData* resourcesOut /* name src: FO4_PDB */) {
     void* i = ((void* (*)(void*, unsigned, void*))(*(hkResourceContainer_vtbl**)a1)->findContainerByName)(a1, 0, 0);

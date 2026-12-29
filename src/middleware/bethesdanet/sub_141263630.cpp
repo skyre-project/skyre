@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <new>
 
-extern "C" long long* std_vector_ctor_6c2a0(long long* a1, long long* a2);  // 14126c2a0
+extern "C" long long* std_vector_ctor_6c2a0(long long* self, long long* other);  // 14126c2a0
 
 namespace {
 

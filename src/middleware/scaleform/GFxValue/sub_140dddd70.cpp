@@ -96,13 +96,13 @@ static_assert(sizeof(Struct_140dddd70_v7) == 0x110, "Struct_140dddd70_v7 layout"
 extern "C" char DAT_141a39c88[], DAT_141a39d10[], DAT_141a399a8[], DAT_141a399f0[], DAT_141a39a98[],
     GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20[], GASPrototype_GASBitmapFilterObject_vftable_108[], GASBitmapFilterProto_vftable[], GASBitmapFilterProto_vftable_20[], GASBitmapFilterProto_vftable_108[];
 extern "C" void GASCFunctionObject_ctor_16080(void* obj, void* ctx, void*);  // 140d16080
-extern "C" void* GASGlobalContext_GetPrototype(void* a2, int v);  // 140d27de0
+extern "C" void* GASGlobalContext_GetPrototype(void* self, int v);  // 140d27de0
 extern "C" void GASObject_ctor_10ff0(void* obj, void* ctx);  // 140d10ff0
 extern "C" void GRenderer_Cxform_ctor(void* p);  // 140d6dcf0
 extern "C" void GASValue_dtor(void* p);  // 140d0be30
 extern "C" void GASObject_SetConstMemberRaw(void* sub, void* owner, void* ctx, void* out);  // 140d13210
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(void* set, void* set2, void* key, unsigned long long hash);  // 140d1bc20
-extern "C" void* GASValue_ctor_0baa0(void* tmp, void* a1);  // 140d0baa0
+extern "C" void* GASValue_ctor_0baa0(void* tmp, void* src);  // 140d0baa0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* obj);  // 140cf6c80
 
 namespace {
@@ -134,7 +134,8 @@ __forceinline unsigned long long hashInt(const int* p) {
 }
 }
 
-extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunction* a1, Struct_140dddd70* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunction* src /* src: GUESS (medium) */, Struct_140dddd70* a2) {
     Ctx ctx;
     ctx.owner = a2;
     ctx.tag = 8;
@@ -147,13 +148,13 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     } else {
         v6 = 0;
     }
-    (((Struct_140dddd70_a1*)a1)->unk10) = 0;
-    (*(void**)a1) = v6;
-    a1->pRCC = 0;
+    (((Struct_140dddd70_a1*)src)->unk10) = 0;
+    (*(void**)src) = v6;
+    src->pRCC = 0;
     void* alloc2 = a2->unk520;
     Struct_140dddd70_v7* v7 = (Struct_140dddd70_v7*)(*(AllocFn*)(*(char**)alloc2 + 0x50))(alloc2, 0x148, 0);
     if (v7) {
-        char* v8 = (char*)GASGlobalContext_GetPrototype(a2, 1);
+        char* prototype = (char*)GASGlobalContext_GetPrototype(a2, 1);
         GASObject_ctor_10ff0(v7, &ctx);
         v7->__vftable = GASBitmapFilterObject_vftable;
         v7->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
@@ -175,10 +176,10 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
             (*(CallFn*)(*(char**)sub + 0x50))(sub, &ctx, ((Struct_140dddd70_a2*)a2)->unk280, tmpA, &tmpB);
             GASValue_dtor(tmpA);
         }
-        if (v8)
-            addRef(v8);
+        if (prototype)
+            addRef(prototype);
         releaseRef((char*)v7->pProto);
-        v7->pProto = v8;
+        v7->pProto = prototype;
         Struct_140dddd70_s* s = (Struct_140dddd70_s*)&v7->unk108;
         s->unk18 = 0;
         s->unk08 = 0;
@@ -190,7 +191,7 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
         v7->__vftable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
         v7->objectInterfaceVtable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
         s->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
-        GASObject_SetConstMemberRaw(s, v7, &ctx, a1);
+        GASObject_SetConstMemberRaw(s, v7, &ctx, src);
         v7->__vftable = GASBitmapFilterProto_vftable;
         v7->objectInterfaceVtable = GASBitmapFilterProto_vftable_20;
         s->unk00 = GASBitmapFilterProto_vftable_108;
@@ -210,9 +211,9 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     Struct_140ddf870* cb = (Struct_140ddf870*)a2->unk548;
     Struct_140de1380* v15 = cb->unk20;
     char tag0 = 0;
-    void* r = GASValue_ctor_0baa0(keyv, a1);
+    void* r = GASValue_ctor_0baa0(keyv, src);
     (((CallFn)v15->unk50))(&cb->unk20, &ctx, &a2->unk138, r, &tag0);
     GASValue_dtor(keyv);
     releaseRef((char*)v7);
-    return a1;
+    return src;
 }

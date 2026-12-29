@@ -35,13 +35,13 @@ extern "C" int hkMapBase_getWithDefault_6bf10(char* self, char* key, unsigned in
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" void hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(char* self, char* g, char* key, int n);  // 140c6c060
 
-// Table lookup-or-insert keyed by a3, result copied into a2.
-extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium) */, char* objectOut /* src: GUESS (medium) */, char* a3) {
+// Table lookup-or-insert keyed by implPtr, result copied into a2.
+extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium) */, char* objectOut /* src: GUESS (medium) */, char* implPtr /* src: GUESS (medium) */) {
     __m128i handleStorage;
     __m128i v15;
     char* uniqueObject;
-    if (!writer->unk00 || hkDataObject_isNull(a3)) goto L12;
-    hkDataObject_getHandle(a3, (char*)&handleStorage);
+    if (!writer->unk00 || hkDataObject_isNull(implPtr)) goto L12;
+    hkDataObject_getHandle(implPtr, (char*)&handleStorage);
     v15 = handleStorage;
     {
         int foundIndex = hkMapBase_getWithDefault_6bf10((char*)&writer->unk08, (char*)&v15, 0xFFFFFFFFu);
@@ -52,11 +52,11 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
             return objectOut;
         }
     }
-    (*(void (**)(void*, char**, char*))(*(char**)writer->unk00 + 0x18))(writer->unk00, &uniqueObject, a3);
-    if (!hkDataObject_differs((char*)&uniqueObject, a3)) {
+    (*(void (**)(void*, char**, char*))(*(char**)writer->unk00 + 0x18))(writer->unk00, &uniqueObject, implPtr);
+    if (!hkDataObject_differs((char*)&uniqueObject, implPtr)) {
         hkRefPtr_Release((char*)&uniqueObject);
     L12:
-        hkDataObject_ctor_5a910(objectOut, a3);
+        hkDataObject_ctor_5a910(objectOut, implPtr);
         return objectOut;
     }
     {

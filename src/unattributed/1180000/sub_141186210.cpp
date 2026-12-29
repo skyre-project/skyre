@@ -18,7 +18,7 @@ struct Struct_141186210_ctxPtrs {
 static_assert(sizeof(Struct_141186210_ctxPtrs) == 0x28, "Struct_141186210_ctxPtrs layout");
 }
 extern "C" void png_set_sig_bytes(char* t, int n);  // 141197380
-extern "C" void png_read_info(long long p1, unsigned long long p2);  // 141197f10
+extern "C" void png_read_info(long long self, unsigned long long info);  // 141197f10
 extern "C" void png_read_update_info(char* png, void* arg);  // 141198e90
 extern "C" void sub_1411a0ed0(char* a);
 extern "C" void sub_1411a0ee0(char* a);

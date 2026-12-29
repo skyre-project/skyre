@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1411f3580_node) == 0x18, "Struct_1411f3580_node layo
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" unsigned int PathingTaskData_GetRayCastPath(void* obj, void* a3, void* a4, void* a5);  // 1411f4b40
+extern "C" unsigned int PathingTaskData_GetRayCastPath(void* obj, void* key0, void* key1, void* a5);  // 1411f4b40
 extern "C" unsigned int DAT_14369a278;
 
 namespace {

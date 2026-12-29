@@ -7,16 +7,16 @@
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
-extern "C" void* bnet_Telemetry_SendGameStop(void* a1, void* a2, void* a3);  // 1412f6be0
+extern "C" void* bnet_Telemetry_SendGameStop(void* a1, void* session, void* a3);  // 1412f6be0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" char* bnet_GetPlayerMap();  // 1412fc9c0
 extern "C" char* sub_1412fd130();
-extern "C" void* std_Tree_Extract_ff530(void* a1, void* a2);  // 1412ff530
+extern "C" void* std_Tree_Extract_ff530(void* tree, void* erased);  // 1412ff530
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
-extern "C" void** bnet_User_GetSession_Locked_05930(char* a1, void** a2);  // 141305930
+extern "C" void** bnet_User_GetSession_Locked_05930(char* self, void** out);  // 141305930
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
-extern "C" void* sub_1413891e0(void* a1, void* a2, void* a3);
+extern "C" void* sub_1413891e0(void* a1, void* operation, void* a3);
 
 extern "C" char vtbl_141ad4928[];
 extern "C" char vtbl_141addbf8[];
@@ -157,6 +157,7 @@ struct TreeNode {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141306510(SharedPtr* a1) {
     SharedPtr* v1 = a1;
     bnet_GetGlobalContext();
@@ -189,7 +190,7 @@ extern "C" char sub_141306510(SharedPtr* a1) {
     bnet_User_GetSession_Locked_05930(reinterpret_cast<char*>(tmp.ptr), &req.out_ptr);
     ReleaseRefAdd(tmp.rep);
 
-    void* v5 = v1->ptr;
+    void* session = v1->ptr;
     CallbackEvent cb_ev;
     cb_ev.ctx = 0;
     cb_ev.fn = nullptr;
@@ -212,7 +213,7 @@ extern "C" char sub_141306510(SharedPtr* a1) {
     ResultHolder res1;
     uint64_t mgr = *reinterpret_cast<uint64_t*>(bnet_GetGlobalContext() + 0x1A70);
     if (mgr && *reinterpret_cast<uint8_t*>(mgr + 0xB958) && !*reinterpret_cast<uint8_t*>(mgr + 0xB959)) {
-        bnet_Telemetry_SendGameStop(&res1, v5, &cb_ev);
+        bnet_Telemetry_SendGameStop(&res1, session, &cb_ev);
     } else {
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(res1.head);
     }
@@ -235,10 +236,10 @@ extern "C" char sub_141306510(SharedPtr* a1) {
         _InterlockedIncrement(&r8->uses);
         r8 = req.out_rep;
     }
-    void* v9 = req.out_ptr;
+    void* outPtr = req.out_ptr;
     ReleaseRefAdd(r8);
 
-    if (v9) {
+    if (outPtr) {
         CallbackVoid cb_void;
         cb_void.ctx = 0;
         cb_void.fn = nullptr;

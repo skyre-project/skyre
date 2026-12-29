@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" long long NiPointer_Release_20e30(void* a1);  // 140220e30
+extern "C" long long NiPointer_Release_20e30(void* slot);  // 140220e30
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* sub_140f52fa0(void* a);
 

@@ -43,18 +43,18 @@ struct TriCtx {
 };
 }
 
-extern "C" unsigned char sub_141147180(Struct_141147180_a1* self /* src: GUESS (medium) */, void** a2, float value /* src: GUESS (low) */, char a4) {
+extern "C" unsigned char sub_141147180(Struct_141147180_a1* self /* src: GUESS (medium) */, void** shape /* src: GUESS (low) */, float value /* src: GUESS (low) */, char useTree /* src: GUESS (low) */) {
     unsigned char buf[32];
     TriCtx ctx;
-    ctx.pb = a2;
+    ctx.pb = shape;
     ctx.t = value;
     ctx.vt = hkgpMesh_CollideShapeTriangle_vftable;
     ctx.pa = self->unk40;
-    Struct_141147180_v5* shapeVtable = (Struct_141147180_v5*)*a2;
+    Struct_141147180_v5* shapeVtable = (Struct_141147180_v5*)*shape;
     ctx.pc = 0;
     ctx.flag = 0;
-    ctx.f2 = a4;
-    void* container = (*(void* (**)(void*, void*))shapeVtable->unk18)(a2, buf);
+    ctx.f2 = useTree;
+    void* container = (*(void* (**)(void*, void*))shapeVtable->unk18)(shape, buf);
     hkAabbTreeQueryUtils_queryAabb(&self->unk50, container, &ctx);
     return ctx.flag;
 }

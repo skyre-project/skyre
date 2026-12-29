@@ -68,7 +68,7 @@ struct Struct_140ea0c90_i {
 static_assert(sizeof(Struct_140ea0c90_i) == 0x48, "Struct_140ea0c90_i layout");
 }
 
-extern "C" void GFxGlyphSlotQueue_releaseSlot(void* a1, void* node);  // 140ea2440
+extern "C" void GFxGlyphSlotQueue_releaseSlot(void* self, void* node);  // 140ea2440
 
 extern "C" void** sub_140ea0c90(GFxGlyphSlotQueue* self, GFxGlyphDynaSlot* from, GFxGlyphDynaSlot* glyphDynaSlot, __int16 a4) {
     Struct_140ea0c90_i* i = (Struct_140ea0c90_i*)from;

@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-extern "C" void** bnet_std_Functional_ctor_33230(void** a1, long long a2, void** a3, unsigned long long a4);  // 141333230
+extern "C" void** bnet_std_Functional_ctor_33230(void** self, long long a2, void** buffer, unsigned long long room);  // 141333230
 
 namespace {
 struct Guard {
@@ -16,10 +16,10 @@ struct Guard {
 }
 
 // Calls sub_141333230 into a guard temp, moves the 16-byte result into *a2, clears the source, runs guard cleanup.
-extern "C" void** sub_141339d50(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_141339d50(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void** savedOut = out;
-    void** functional = bnet_std_Functional_ctor_33230((void**)&g, (long long)&savedOut, (void**)a3, a4);
+    void** functional = bnet_std_Functional_ctor_33230((void**)&g, (long long)&savedOut, (void**)buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

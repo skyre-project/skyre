@@ -20,7 +20,7 @@ struct Struct_140ab6360_b {
 static_assert(sizeof(Struct_140ab6360_b) == 0x20, "Struct_140ab6360_b layout");
 }
 
-extern "C" void hkMemoryTrack_write(void* a1, void* a2, unsigned int a3);  // 140ab6180
+extern "C" void hkMemoryTrack_write(void* self, void* data, unsigned int numBytes);  // 140ab6180
 extern "C" void hkMemoryTrack_clear(void* a2);  // 140ab60b0
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];

@@ -4,16 +4,16 @@
 #include <stddef.h>
 #include <stdint.h>
 
-extern "C" void** GASStringManager_CreateStringNode_0a130(GASStringManager* p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(GASStringManager* self, char* str, unsigned long long len);  // 140d0a130
 
-extern "C" void** sub_140d09c80(GASStringManager* p1, char* p2) {
-    if (!p2)
-        return (void**)(void*)p1->pEmptyStringNode;
+extern "C" void** sub_140d09c80(GASStringManager* self /* src: GUESS (medium) */, char* str /* src: GUESS (medium) */) {
+    if (!str)
+        return (void**)(void*)self->pEmptyStringNode;
 
     unsigned long long len = 0xFFFFFFFFFFFFFFFFULL;
     do {
         ++len;
-    } while (p2[len] != 0);
+    } while (str[len] != 0);
 
-    return GASStringManager_CreateStringNode_0a130(p1, p2, len);
+    return GASStringManager_CreateStringNode_0a130(self, str, len);
 }

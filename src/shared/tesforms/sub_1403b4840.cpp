@@ -12,7 +12,7 @@ struct Struct_1403b4840_self {
 static_assert(sizeof(Struct_1403b4840_self) == 0xE8, "Struct_1403b4840_self layout");
 }
 extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
-extern "C" long long BGSLocalizedString_QLength(void* a1);  // 14020d280
+extern "C" long long BGSLocalizedString_QLength(void* _byteswap_ulong);  // 14020d280
 extern "C" char DAT_14185c0c8[];
 
 extern "C" char* sub_1403b4840(Struct_1403b4840_self* self /* src: GUESS (high) */, int index /* src: GUESS (high) */, int mode /* src: GUESS (medium) */) {

@@ -2,7 +2,7 @@
 // sub_140cc13d0: parses an 'x'-prefixed 8-hex-digit float bit pattern or delegates to sub_140cc1c30
 #include <stdint.h>
 
-extern "C" long long hkFloatParseUtil_parseFloat(char* a1, float* a2);  // 140cc1c30
+extern "C" long long hkFloatParseUtil_parseFloat(char* str, float* valueOut);  // 140cc1c30
 
 namespace {
 struct StrSpan {

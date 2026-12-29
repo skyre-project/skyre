@@ -36,6 +36,7 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Allo
 extern "C" void hkbRagdollDriver_setRagdoll(hkbRagdollDriver* self, char* nw);  // 140ac6b80
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
     *(void**)self = hkbRagdollDriver_vftable;
     hkbRagdollDriver_setRagdoll(self, 0);
@@ -46,10 +47,10 @@ extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
         hkMemoryAllocator* obj = tls->heap;
         obj->blockFree(v2, (unsigned)(0x30 * v3));
     }
-    char* v5 = (char*)self->ragdollPoseHiResLocal;
-    if (v5) {
+    char* text = (char*)self->ragdollPoseHiResLocal;
+    if (text) {
         Struct_140ac6a00_tls* tls = (Struct_140ac6a00_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryAllocator_SizedHeaderFree(tls->unk58, v5);
+        hkMemoryAllocator_SizedHeaderFree(tls->unk58, text);
     }
     hkMapBase_clearAndDeallocate_a66b0(&self->unk70, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();

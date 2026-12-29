@@ -78,7 +78,7 @@ typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" void BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(char* self, void* a2, void* a3, void* a4);  // 14148a0c0
+extern "C" void BSScript_ObjectBindPolicy_LoadFromBoundInfoBuffer(char* self, void* auiCObjHandle, void* akHandleReaderWriter, void* in);  // 14148a0c0
 extern "C" void BSMemStorage_dtor(char* self);  // 140ec16c0
 extern "C" void BSScript_IHandleReaderWriter_dtor(void** a);  // 14148fc10
 extern "C" SkyrimVM* DAT_1421a36e0;  // class: SkyrimVM (te: singleton (methods retail calls on it + heap scan))

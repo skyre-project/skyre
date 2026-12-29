@@ -54,7 +54,7 @@
 #include "types/NiPoint3.h"
 #include "types/IProcedureTreeExecState.h"
 struct Opaque_1402e47d0_a2;
-extern "C" void TESForm_SetOnLocalMap(void* a1, void* a2);  // 1401e5fd0
+extern "C" void TESForm_SetOnLocalMap(void* self, void* show);  // 1401e5fd0
 extern "C" long long DAT_1432303b8;
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 namespace {
@@ -242,7 +242,7 @@ extern "C" void* DAT_1431df260;
 extern "C" void* DAT_14219e5e8;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-extern "C" void ModelLoader_QueueReference(long long param_1, TESObjectREFR* param_2, unsigned param_3, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(long long self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
 extern "C" bool ModelLoader_IsReferenceQueued(char* a, char* b);  // 140196600
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" bool Actor_OutsideSkyCellRange(Actor* a);  // 140675c30
@@ -407,10 +407,10 @@ static_assert(sizeof(Struct_1402f0380_tail) == 0x48, "Struct_1402f0380_tail layo
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned long long ExtraDataList_GetMultiBoundData(void* self);  // 14016a870
-extern "C" void ExtraDataList_SetMultiBound(void* self, long long* param_2);  // 14016a8a0
-extern "C" BSOcclusionBox* ExtraDataList_GetOcclusionShape(void* p1);  // 14016aa20
-extern "C" BGSPrimitiveBox* ExtraDataList_GetPrimitive(void* p1);  // 14016d850
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void ExtraDataList_SetMultiBound(void* self, long long* multiBound);  // 14016a8a0
+extern "C" BSOcclusionBox* ExtraDataList_GetOcclusionShape(void* self);  // 14016aa20
+extern "C" BGSPrimitiveBox* ExtraDataList_GetPrimitive(void* self);  // 14016d850
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
 // 140ede280
 namespace {
 struct Vec4 {
@@ -525,7 +525,7 @@ struct Struct_1402ffe90_self {
 };
 static_assert(sizeof(Struct_1402ffe90_self) == 0x78, "Struct_1402ffe90_self layout");
 }
-extern "C" void ExtraDataList_SetRadius(void* list, float p2);  // 14016c1f0
+extern "C" void ExtraDataList_SetRadius(void* list, float value);  // 14016c1f0
 extern "C" int DAT_1420a8588;
 extern "C" void* DAT_1431df280;
 extern "C" float DAT_141b5bdc4;
@@ -586,7 +586,7 @@ struct Struct_140301e10_self {
 };
 static_assert(sizeof(Struct_140301e10_self) == 0x78, "Struct_140301e10_self layout");
 }
-extern "C" void ExtraDataList_SetSpawnContainer(ExtraDataList* list, void* p2);  // 140169f70
+extern "C" void ExtraDataList_SetSpawnContainer(ExtraDataList* list, void* newId);  // 140169f70
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
 extern "C" int DAT_14219e55c;

@@ -31,7 +31,7 @@ struct Struct_1412bec50_a3 {
 static_assert(sizeof(Struct_1412bec50_a3) == 0x40, "Struct_1412bec50_a3 layout");
 }
 
-extern "C" void sub_1412c0980(void* a1, void* out, void* a2, void* a3);
+extern "C" void sub_1412c0980(void* self, void* out, void* query, void* callback);
 
 namespace {
 struct Ctl {
@@ -57,21 +57,22 @@ struct Pair {
 };
 }
 
-extern "C" unsigned long long sub_1412bec50(void* object /* src: GUESS (low) */, void* a2, Struct_1412bec50_a3* onDone /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_1412bec50(void* object /* src: GUESS (low) */, void* query /* src: GUESS (medium) */, Struct_1412bec50_a3* onDone /* src: GUESS (medium) */) {
     Tail tail = {(char*)onDone};
     unsigned long long unk58 = 0xFFFFFFFFFFFFFFFFull;
     if (*(void**)object && *((char*)*(void**)object + 0xa)) {
-        alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object v13 (v13,v14), class 25
+        alignas(8) unsigned char v13_ff[0x40];  // frame_fix: retail frame object callback (callback,v14), class 25
         typedef char v13_ff_t[56];
-        v13_ff_t& v13 = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
+        v13_ff_t& callback = *reinterpret_cast<v13_ff_t*>(v13_ff + 0x0);
         typedef volatile long long v14_ff_t;
         v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
         copy = 0;
         void* unk38 = onDone->unk38;
         if (unk38)
-            copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, v13);
+            copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, callback);
         Pair pr;
-        sub_1412c0980(object, &pr, a2, v13);
+        sub_1412c0980(object, &pr, query, callback);
         unk58 = pr.obj->unk58;
         Ctl* sp = pr.sp;
         if (sp) {

@@ -12,7 +12,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20: BSTArrayBase::ReserveSlot
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0: BSScrapArray::Clear
-extern "C" float* sub_14056acc0(void* out, void* a1, void* a2, void* dir);  // NiPSysPlanarCollider::ComputePlaneOffsetVector
+extern "C" float* sub_14056acc0(void* out, void* base, void* src, void* dir);  // NiPSysPlanarCollider::ComputePlaneOffsetVector
 extern "C" char GJKDoSimplex(void* arr, void* dir);  // 1405695b0: GJKDoSimplex
 extern "C" char DAT_1420ced48[];
 extern "C" char DAT_1417efb40[];

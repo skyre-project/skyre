@@ -39,7 +39,7 @@ struct Struct_140d63f70_v8 {
 static_assert(sizeof(Struct_140d63f70_v8) == 0x25E8, "Struct_140d63f70_v8 layout");
 }
 
-extern "C" char GFxSprite_ActsAsButton(char* a1);  // 140d5b700
+extern "C" char GFxSprite_ActsAsButton(char* self);  // 140d5b700
 
 namespace {
 struct Rec16 {

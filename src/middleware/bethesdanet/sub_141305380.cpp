@@ -78,8 +78,8 @@ struct SrwGuard {
 };
 }
 
-extern "C" __int64 sub_141305380(__int64 a1) {
-    SrwGuard g(reinterpret_cast<char* (*)(__int64)>(sub_1412fd130)(a1));
+extern "C" __int64 sub_141305380(__int64 session /* src: GUESS (medium) */) {
+    SrwGuard g(reinterpret_cast<char* (*)(__int64)>(sub_1412fd130)(session));
     char** headPtr = (char**)bnet_GetPlayerMap();
     char* listHead = *headPtr;
     Struct_141305380_v7* unk10 = (Struct_141305380_v7*)*(char**)listHead;
@@ -99,7 +99,7 @@ extern "C" __int64 sub_141305380(__int64 a1) {
                         (*(void (**)(char*))(unk30->unk00 + 8))((char*)unk30);
                 }
             }
-            if (unk28 == (char*)a1)
+            if (unk28 == (char*)session)
                 break;
             Struct_141305380_v10* nextNode = (Struct_141305380_v10*)unk10->unk10;
             if (*(char*)&nextNode->unk19) {

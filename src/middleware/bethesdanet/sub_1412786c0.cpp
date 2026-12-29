@@ -26,7 +26,7 @@ struct Struct_1412786c0_less {
 static_assert(sizeof(Struct_1412786c0_less) == 0x1, "Struct_1412786c0_less layout");
 }
 
-extern "C" bool CompareByNumber18_7a680(void* a1, void** a2, void** a3);  // 14127a680
+extern "C" bool CompareByNumber18_7a680(void* a1, void** left, void** right);  // 14127a680
 
 namespace {
 // A counted copy of a shared pointer, as made for a by-value argument.

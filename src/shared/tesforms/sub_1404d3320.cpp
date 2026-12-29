@@ -140,9 +140,9 @@ struct IAllocatorFunctor;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 
-extern "C" unsigned sub_1404d1540(char* a1, char* a2, char* a3);
-extern "C" void BSTHashMap_Insert_d2310(char* a1, unsigned* a2, char** a3, void* a4);  // 1404d2310
-extern "C" char sub_1404d62d0(ObstacleTaskData* a1, char** a2);
+extern "C" unsigned sub_1404d1540(char* self, char* srcRecord, char* payload);
+extern "C" void BSTHashMap_Insert_d2310(char* map, unsigned* key, char** value, void* a4);  // 1404d2310
+extern "C" char sub_1404d62d0(ObstacleTaskData* self, char** dstRef);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 

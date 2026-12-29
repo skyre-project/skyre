@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140c30790_shape) == 0x48, "Struct_140c30790_shape la
 
 extern "C" unsigned int DAT_14325a844;  // hkMemoryRouter TLS index
 
-extern "C" float** hkPredGskAgent3_sepNormal(float*** a1, int64_t a2, unsigned char* a3, __m128* a4);  // 140c2f850
+extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* a4);  // 140c2f850
 extern "C" void hkpGskCache_init(void* a, long long b, void* c, void* d);  // 140c95760
 extern "C" float hkpCylinderShape_GetCylRadius(char* a);  // 140b42a40
 extern "C" void* hkpCapsuleShape_ctor_3b6e0(void* self, const __m128* vertexA, const __m128* vertexB, float radius);  // 140b3b6e0

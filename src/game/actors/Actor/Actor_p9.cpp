@@ -90,7 +90,7 @@ struct Struct_140672a70_defaultObjs {
     signed char unkC31;  // C31
 };
 }
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" float DAT_1417e2820;
 namespace {
 // Struct_1401649e0_extraData: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -210,7 +210,7 @@ extern "C" void BSFaceGenManager_PrepareHeadPart(void* mgr, char* a, BGSHeadPart
 extern "C" void BSFaceGenManager_PrepareHeadPartForShaders(void* mgr, char* a, char* b, char* c);  // 140433120
 extern "C" void BSFaceGenNiNode_FixSkinInstances_39830(char* a, unsigned long long b, unsigned long long c, bool d);  // 140439830
 extern "C" void TESNPC_AddHeadPart(Struct_14043d490* self, BGSHeadPart* key, bool a, int b);  // 1403bf7f0
-extern "C" unsigned char TESNPC_HasOverlays(char* p1);  // 1403c8c00
+extern "C" unsigned char TESNPC_HasOverlays(char* self);  // 1403c8c00
 extern "C" long long TESNPC_GetBaseOverlays(long long key);  // 1403c8d00
 extern "C" unsigned TESNPC_GetNumBaseOverlays(long long key);  // 1403c8d90
 extern "C" unsigned long long sub_14043d930(void** self, char* flag);
@@ -245,7 +245,7 @@ struct Struct_1405606e0_self {
 static_assert(sizeof(Struct_1405606e0_self) == 0x44, "Struct_1405606e0_self layout");
 }
 extern "C" unsigned char DAT_1420b3ef8;
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
 extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" unsigned char AIProcess_DoesFadeProhibitAction(const AIProcess* a);  // 1406fe020
 namespace {
@@ -553,7 +553,7 @@ struct PlayerCharacter;
 struct Opaque_14066fe00_refA;
 // Opaque_14066fe00_refB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14066fe00_refB;
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
@@ -693,8 +693,8 @@ extern "C" unsigned char ExtraDataList_IsProtectedFromAlias(long long);  // 1401
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 struct TESActorBaseData;
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
-extern "C" int InventoryChanges_GetGoldAmount(InventoryChanges* a1);  // 140239b70
-extern "C" unsigned short TESActorBaseData_func(TESActorBaseData* a1);  // 1401dd3b0
+extern "C" int InventoryChanges_GetGoldAmount(InventoryChanges* self);  // 140239b70
+extern "C" unsigned short TESActorBaseData_func(TESActorBaseData* self);  // 1401dd3b0
 extern "C" char DAT_14209f6b0[];
 extern "C" char DAT_14209f650[];
 extern "C" char DAT_14209f698[];

@@ -74,7 +74,7 @@ extern "C" void* hkpSimpleMeshShape_CreateFromGeometry(void* self);  // 14110d1b
 extern "C" void hkpMoppCompilerInput_ctor(void* buf);  // 1410ec5f0
 extern "C" hkpMoppCode* hkpMoppUtility_buildCode(void* self, void* buf, void*);  // 1410ec6c0
 extern "C" hkpMoppBvTreeShape* hkpMoppBvTreeShape_ctor_41320(hkpMoppBvTreeShape* node, void* a, void* b);  // 140b41320
-extern "C" void hkTjunctionDetector_detect(void* a1, void* v15, long long a2, long long a3, float a4, float a5);  // 14110cd80
+extern "C" void hkTjunctionDetector_detect(void* mesh, void* tree, long long Tjunctions, long long weldedVertices, float junctionTolerance, float weldTolerance);  // 14110cd80
 extern "C" float DAT_1420c2d38;
 extern "C" unsigned long DAT_14325a844;
 

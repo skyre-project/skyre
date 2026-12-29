@@ -70,7 +70,7 @@ struct Guard {
 };
 }
 
-extern "C" __int64* sub_14143fc80(__int64* object /* src: GUESS (low) */, int* a2) {
+extern "C" __int64* sub_14143fc80(__int64* object /* src: GUESS (low) */, int* options /* src: GUESS (low) */) {
     // splitlocal_fix: retail stack record rsp+0x40..0x61 {v15 +0x0, v16 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v15[0x0 + 0x30];
     using slf_v15_t0 = unsigned long long[4];
@@ -79,9 +79,9 @@ extern "C" __int64* sub_14143fc80(__int64* object /* src: GUESS (low) */, int* a
     using slf_v15_t1 = unsigned char;
     slf_v15_t1& firstChar = *reinterpret_cast<slf_v15_t1*>(slf_v15 + 0x0 + 0x20);
     static_assert(sizeof(slf_v15_t1) <= 0x1, "splitlocal_fix: v16 overruns its retail slot");
-    Struct_14143fc80_a2c* bundleOptions = (Struct_14143fc80_a2c*)a2;
+    Struct_14143fc80_a2c* bundleOptions = (Struct_14143fc80_a2c*)options;
     bnet_Url_ctor((char*)object, "/catalog/bundle");  // retail: rdx = str 0x141b17be8
-    int bundleNumber = *a2;
+    int bundleNumber = *options;
     if (bundleNumber) {
         numberText[0] = 0;
         numberText[3] = 0;

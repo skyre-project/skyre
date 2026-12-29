@@ -7,7 +7,7 @@ extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned lo
 extern "C" void hkbFootIkDriver_reset(char* a);  // 140ad41c0
 extern "C" void hkbRagdollDriver_reset(char* a);  // 140ac8e10
 extern "C" void hkbHandIkDriver_reset(char* a);  // 140afac00
-extern "C" void hkbCharacter_freePoseLocal(hkbCharacter* param_1);  // 140ad80f0
+extern "C" void hkbCharacter_freePoseLocal(hkbCharacter* self);  // 140ad80f0
 
 extern "C" hkbBehaviorGraph* sub_140ad7b10(hkbCharacter* self) {
     char out[88];

@@ -111,7 +111,7 @@ struct ProxyObj {
 };
 }
 
-extern "C" void* sub_14146d930(Struct_14146d930_a1* a1, void* a2, StrView* a3, unsigned char a4, void* a5, long long* a6) {
+extern "C" void* sub_14146d930(Struct_14146d930_a1* a1, void* a2, StrView* a3, unsigned char opcode /* src: GUESS (medium) */, void* a5, long long* a6) {
     if (!*(char*)&a1->unk2222) {
         long long* ws = (long long*)a1->unk2280;
         if (ws) {
@@ -123,17 +123,17 @@ extern "C" void* sub_14146d930(Struct_14146d930_a1* a1, void* a2, StrView* a3, u
                     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                             long long opid = a1->unk180;
-                            const char* kind = WebSocketFrame_OpcodeToString(a4);
+                            const char* kind = WebSocketFrame_OpcodeToString(opcode);
                             bnet_Log_BDK_Network_f8170(0, str_WebSocketStartingWritingBytes, kind, a3->n, opid);
                         }
                         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                             long long opid = a1->unk180;
-                            const char* kind = WebSocketFrame_OpcodeToString(a4);
+                            const char* kind = WebSocketFrame_OpcodeToString(opcode);
                             bnet_ReportLog_bdk_network_f81e0(0, str_WebSocketStartingWritingBytes, kind, a3->n, opid);
                         }
                     }
                     StrView v26 = *a3;
-                    (*(void (**)(long long, void*, StrView*, unsigned int, void*, long long*))(*(char**)v11 + 8))(v11, a2, &v26, a4, a5, a6);
+                    (*(void (**)(long long, void*, StrView*, unsigned int, void*, long long*))(*(char**)v11 + 8))(v11, a2, &v26, opcode, a5, a6);
                     return a2;
                 }
             }

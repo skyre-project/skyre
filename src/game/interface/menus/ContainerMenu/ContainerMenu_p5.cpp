@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140911ac0_args) == 0x30, "Struct_140911ac0_args layo
 }
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(void* self);
-extern "C" unsigned GFxValue_Release(char* a1);
+extern "C" unsigned GFxValue_Release(char* self);
 extern "C" bool Inventory3DManager_ToggleItemZoom(void* self);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);
@@ -116,11 +116,11 @@ struct Struct_140911cb0_a1 {
 };
 static_assert(sizeof(Struct_140911cb0_a1) == 0x30, "Struct_140911cb0_a1 layout");
 }
-extern "C" void ControlMap_MapEvents(void* a1, InputEvent* a2);
+extern "C" void ControlMap_MapEvents(void* self, InputEvent* events);
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, void* tag, void* obj);
 extern "C" char** ButtonEvent_Init(char* self, int a2, int a3, float a4, float a5);
 extern "C" void BSFixedString_Release(void* str);
-extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);
+extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* self, void* fxResponseArgs);
 extern "C" char vtbl_141935110[];
 extern "C" char vtbl_14196f548[];
 extern "C" float DAT_141b5be28;

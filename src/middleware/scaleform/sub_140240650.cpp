@@ -4,9 +4,9 @@
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141805898[];
-extern "C" InventoryUtils___A0x3f954fdf__GetWornMaskVisitor* sub_140240650(InventoryUtils___A0x3f954fdf__GetWornMaskVisitor* self, char a2) {
+extern "C" InventoryUtils___A0x3f954fdf__GetWornMaskVisitor* sub_140240650(InventoryUtils___A0x3f954fdf__GetWornMaskVisitor* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = InventoryChanges_IItemChangeVisitor_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(self, 0x10);
     return self;
 }

@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1413e0d00_self) == 0x250, "Struct_1413e0d00_self lay
 extern "C" int bnet_MemCompare(const void*, const void*, unsigned long long);  // 14128ec60
 extern "C" unsigned long long bnet_StringLength(const void* s);  // 14128eb90
 
-extern "C" char* sub_1413e0d00(Struct_1413e0d00_self* self, const void* a2) {
+extern "C" char* sub_1413e0d00(Struct_1413e0d00_self* self, const void* str /* src: GUESS (medium) */) {
     unsigned long long cnt = self->unk240;
     char* begin = self->unk228;
     char* endp = self->unk230;
@@ -58,10 +58,10 @@ extern "C" char* sub_1413e0d00(Struct_1413e0d00_self* self, const void* a2) {
         do {
             long long half = n >> 1;
             Struct_1413e0d00_mid* mid = (Struct_1413e0d00_mid*)((char*)first + (half << 5));
-            unsigned long long klen = bnet_StringLength(a2);
+            unsigned long long klen = bnet_StringLength(str);
             unsigned long long mlen = mid->unk08;
             unsigned long long m = (klen < mlen) ? klen : mlen;
-            int r = bnet_MemCompare(mid->unk00, a2, m);
+            int r = bnet_MemCompare(mid->unk00, str, m);
             if (r == 0 && mlen != klen)
                 r = (mlen > klen) ? one : neg;
             if (r < 0) {
@@ -82,10 +82,10 @@ extern "C" char* sub_1413e0d00(Struct_1413e0d00_self* self, const void* a2) {
         end = begin + off;
     if ((char*)first == end)
         return nullptr;
-    unsigned long long klen = bnet_StringLength(a2);
+    unsigned long long klen = bnet_StringLength(str);
     if (first->unk08 != klen)
         return nullptr;
-    int r = bnet_MemCompare(first->unk00, a2, klen);
+    int r = bnet_MemCompare(first->unk00, str, klen);
     if (r != 0)
         return nullptr;
     return (char*)&first->unk10;

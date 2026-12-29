@@ -34,6 +34,7 @@ static __forceinline const Contour& GetContour(const GlyphPath* path, uint64_t i
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e81470(const GlyphPath* path, int* minX, int* minY, int* maxX, int* maxY) {
     *minX = 0x3FFF;
     *minY = 0x3FFF;
@@ -46,9 +47,9 @@ extern "C" void sub_140e81470(const GlyphPath* path, int* minX, int* minY, int* 
     uint32_t i = 0;
     do {
         const Contour& c = GetContour(path, i);
-        Vertex v0 = GetVertex(path, c.startVertex);
-        int x1 = v0.x >> 1;
-        int y1 = v0.y;
+        Vertex vertex = GetVertex(path, c.startVertex);
+        int x1 = vertex.x >> 1;
+        int y1 = vertex.y;
 
         if (x1 < *minX) *minX = x1;
         if (y1 < *minY) *minY = y1;

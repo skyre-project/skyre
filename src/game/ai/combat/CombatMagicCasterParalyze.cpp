@@ -6,8 +6,8 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" bool CombatMagicCaster_CheckStartCast_339f0(void* a1, void* a2);  // 1408339f0
-extern "C" bool CombatMagicCaster_CheckAlreadyCast_33bb0(void* a1, void* a2);  // 140833bb0
+extern "C" bool CombatMagicCaster_CheckStartCast_339f0(void* self, void* apCombatController);  // 1408339f0
+extern "C" bool CombatMagicCaster_CheckAlreadyCast_33bb0(void* self, void* combatController);  // 140833bb0
 extern "C" __int64 BSTPointerHashMap_FindOrInsert(__int64, void*, void*);  // 14084a5b0
 extern "C" float DAT_14324430c;
 extern "C" float DAT_1420a2fb0;

@@ -57,7 +57,7 @@ struct BSResource {
     static SKD_METHOD long long ClearEntryArray(void* self__p); // sub_14042a470
     static SKD_METHOD long long ClearEntryTable(void* self__p); // sub_14042a500
     static SKD_METHOD void Destruct_14042a700(clib::BSTArray<void>* self); // sub_14042a700
-    static SKD_METHOD void AssignResourceRef(void* a1 /* src: GUESS (low) unused */, void* resourceMgr__p, const char* resourceName /* src: GUESS (medium) lookup name */, void* a4 /* src: GUESS (low) unused */, void* outSlot__p); // sub_14042c0e0
+    static SKD_METHOD void AssignResourceRef(void* ref /* src: GUESS (low) unused */, void* resourceMgr__p, const char* resourceName /* src: GUESS (medium) lookup name */, void* holder /* src: GUESS (low) unused */, void* outSlot__p); // sub_14042c0e0
     static SKD_METHOD void ShutdownRetireQueue_Forced(long long); // sub_140432810
     static SKD_METHOD void FlushDeferredEntries(void* queue__p, void* ctx__p, void* flushArg__p); // sub_140506a30
     static SKD_METHOD long long ClearEntries(void* self__p); // sub_140506d40

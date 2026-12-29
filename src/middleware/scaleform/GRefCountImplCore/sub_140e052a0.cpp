@@ -47,12 +47,13 @@ extern "C" float* GMatrix2D_Append(float* a, float* b);  // 140d034f0
 extern "C" void GMatrix2D_SetInverse(void* a, float* b);  // 140d03ac0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture, GFxDisplayContext* object /* src: GUESS (low) */, float scaleMultiplier, float* s9gImgAdjust) {
-    float v24[6];  // rsp+0x30 matrix (identity, then fill matrix from the record)
+    float matrix[6];  // rsp+0x30 matrix (identity, then fill matrix from the record)
     int imageRect[4];  // rsp+0x20 vtable +0x28 output (origin x, y, ...)
     float m[6];  // rsp+0x48 scale matrix {a4,0,0,0,a4,0}
     void* unk18 = ((Struct_140e052a0_unk68*)(void*)object->pRenderConfig)->unk18;
-    GFxMatrix2D_SetIdentity(v24);
+    GFxMatrix2D_SetIdentity(matrix);
     Struct_140e052a0_v9* resource;
     if (self->pImage != 0 || (resource = (Struct_140e052a0_v9*)self->unk18) == 0) {
         resource = (Struct_140e052a0_v9*)GFxResourceHandle_GetResource((void*)object->pResourceBinding, &self->pImage);
@@ -78,16 +79,16 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
             break;
         }
     }
-    v24[5] = self->unk34;
-    v24[0] = self->ImageMatrix_M_;
-    v24[1] = self->unk24;
-    v24[2] = self->unk28;
-    v24[3] = self->unk2C;
-    v24[4] = self->unk30;
-    if (s9gImgAdjust) GMatrix2D_Append(v24, s9gImgAdjust);
+    matrix[5] = self->unk34;
+    matrix[0] = self->ImageMatrix_M_;
+    matrix[1] = self->unk24;
+    matrix[2] = self->unk28;
+    matrix[3] = self->unk2C;
+    matrix[4] = self->unk30;
+    if (s9gImgAdjust) GMatrix2D_Append(matrix, s9gImgAdjust);
     (*(void (**)(void*, int*))((char*)*imageInfo + 0x28))(imageInfo, imageRect);
     ptexture->unk00 = unk00;
-    GMatrix2D_SetInverse(&ptexture->unk08, v24);
+    GMatrix2D_SetInverse(&ptexture->unk08, matrix);
     m[0] = scaleMultiplier;
     m[1] = 0.0f;
     m[2] = 0.0f;

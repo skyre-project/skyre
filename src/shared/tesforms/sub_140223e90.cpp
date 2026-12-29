@@ -20,7 +20,7 @@ struct VisitCtx {
 }
 
 extern "C" int sub_140225f60(void*, void*);
-extern "C" void bhkWorld_DoObjectRec(NiNode* p1, long long p2, VisitFn cb);  // 14104d720
+extern "C" void bhkWorld_DoObjectRec(NiNode* node, long long ctx, VisitFn cb);  // 14104d720
 
 extern "C" int64_t sub_140223e90(NiNode* container /* src: GUESS (low) */, int32_t index /* src: GUESS (medium) */) {
     VisitCtx ctx;  // src: GUESS (medium) search context passed to the visitor

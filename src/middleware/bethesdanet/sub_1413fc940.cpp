@@ -23,16 +23,16 @@ static_assert(sizeof(Struct_1413fc940_a2) == 0x68, "Struct_1413fc940_a2 layout")
 extern "C" bool ReadJsonDate(void* ctx, const char* name, void* obj, int zero);  // 141448540
 extern "C" bool bnet_Json_ReadNumberMember(void* ctx, const char* name, void* field, int zero, bool dflt);  // 141448370
 
-extern "C" bool sub_1413fc940(void* a1, Struct_1413fc940_a2* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a4) {
+extern "C" bool sub_1413fc940(void* json /* src: GUESS (low) */, Struct_1413fc940_a2* object /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* request /* src: GUESS (low) */) {
     void* v6[4];
     void* v7[4];
     *out = 0;
     v6[2] = out;
     v7[2] = out;
-    v6[1] = a1;
-    v6[3] = a4;
-    v7[1] = a1;
-    v7[3] = a4;
+    v6[1] = json;
+    v6[3] = request;
+    v7[1] = json;
+    v7[3] = request;
     v6[0] = "ConvertAuthorStatsBucket";
     v7[0] = "ConvertAuthorStatsBucket";
     bool r = ReadJsonDate(v7, "bucket", object, 0);

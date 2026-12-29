@@ -109,7 +109,7 @@ extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140
 extern "C" float DAT_14219e5f0;
 extern "C" void TESDataHandler_UnloadCell_bbc80(unsigned long long param_1, TESObjectCELL* cell, unsigned long long param_3, unsigned long long param_4);  // 1401bbc80
 extern "C" void BGSWaterCollisionManager_SetAllEnabled(unsigned int x);  // 1405267c0
-extern "C" long long TES_FreeInteriorBuffer(TES* p1, unsigned char flag);  // 1401ab660
+extern "C" long long TES_FreeInteriorBuffer(TES* self, unsigned char flag);  // 1401ab660
 extern "C" unsigned int DAT_142077750;
 namespace {
 // Struct_1401a7660_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -140,7 +140,7 @@ extern "C" void CreateRefHandle(unsigned int* out, TESObjectREFR* obj);  // 1401
 extern "C" void* sub_1401a4900(TES* self);
 extern "C" void TESObjectCELL_QueueReferences(void* obj, unsigned char flag);  // 1402bf910
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* self);  // 14030db20
-extern "C" void TESObjectCELL_UpdateGrassFade(char* p1);  // 1402cb300
+extern "C" void TESObjectCELL_UpdateGrassFade(char* self);  // 1402cb300
 extern "C" void sub_1402cb270(TESForm*);
 typedef unsigned int u32;
 typedef unsigned long long u64;
@@ -194,7 +194,7 @@ struct Ctx {  // laid out as at [rsp+0x20]
 // Opaque_1401b55b0_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401b55b0_callbackArg;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* sub_1401b55b0(void** a1, void* (*a2)(void*, void*), Opaque_1401b55b0_callbackArg* a3);
+extern "C" void* sub_1401b55b0(void** list, void* (*callback)(void*, void*), Opaque_1401b55b0_callbackArg* callbackArg);
 extern "C" void operator_delete_sized(__int64 aw1) noexcept;  // 1415a743c
 // 1415a743c
 namespace {
@@ -258,7 +258,7 @@ static_assert(sizeof(Struct_1401a7320_self) == 0xD8, "Struct_1401a7320_self layo
 }
 extern "C" long long sub_1402c8400(void* p);
 extern "C" char* DAT_1431a57b8;
-extern "C" void ExteriorCellLoader_QueueCellLoad_a1b90(char* a1, TESForm* a2, bool a3);  // 1402a1b90
+extern "C" void ExteriorCellLoader_QueueCellLoad_a1b90(char* self, TESForm* cell, bool a3);  // 1402a1b90
 namespace {
 // Struct_1401a9160_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401a9160_node {
@@ -314,7 +314,7 @@ struct Struct_1401aa650_outPtr {
 };
 static_assert(sizeof(Struct_1401aa650_outPtr) == 0x8, "Struct_1401aa650_outPtr layout");
 }
-extern "C" void sub_1401ac3d0(TES* a1, void* a2, float* a3, float a4, bool a5, bool a6);
+extern "C" void sub_1401ac3d0(TES* self, void* a2, float* pos, float radius, bool a5, bool a6);
 extern "C" float DAT_1417ed6a8;
 // Opaque_1401ab430_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401ab430_a2;

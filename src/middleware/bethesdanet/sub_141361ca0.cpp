@@ -66,16 +66,16 @@ struct UrlBuilder {
 };
 }
 
-extern "C" void* JsonWriter_ctor_ffec0(void* a1);  // 1412ffec0
+extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
-extern "C" void* bnet_Request_AddAgentHeader_5e8a0(char* a1);  // 14135e8a0
-extern "C" void* bnet_Url_Url_SubscribeSearch(void* a1, void* a2, char* a3);  // 1413d2030
+extern "C" void* bnet_Request_AddAgentHeader_5e8a0(char* self);  // 14135e8a0
+extern "C" void* bnet_Url_Url_SubscribeSearch(void* self, void* path, char* query);  // 1413d2030
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
-extern "C" char AddLanguageHeader(void* a1, long long* a2);  // 1413d40c0
+extern "C" char AddLanguageHeader(void* request, long long* session);  // 1413d40c0
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP* sp, bool flag);  // 1413d48b0
-extern "C" void bnet_Url_AppendQuery(void* a1, char* a2, long long* a3);  // 1413e6020
-extern "C" long long ListWriter_EndList(char* a1);  // 1414061c0
+extern "C" void bnet_Url_AppendQuery(void* a1, char* text, long long* list);  // 1413e6020
+extern "C" long long ListWriter_EndList(char* self);  // 1414061c0
 extern "C" void bnet_QueryArray_Open(void* a1);  // 141406210
 extern "C" void bnet_Url_AppendListItem(void* a1, void* a2, unsigned char a3);  // 141406350
 
@@ -102,12 +102,12 @@ struct SpGuard {
 };
 }
 
-extern "C" void* sub_141361ca0(Struct_141361ca0_a1* a1, uint64_t* a2, Struct_141361ca0_a3* a3, uint64_t* a4) {
-    SpGuard guard{a2};
+extern "C" void* sub_141361ca0(Struct_141361ca0_a1* a1, uint64_t* session /* src: GUESS (low) */, Struct_141361ca0_a3* query /* src: GUESS (medium) */, uint64_t* callback /* src: GUESS (low) */) {
+    SpGuard guard{session};
     UrlBuilder url;
-    Struct_141361ca0_v8* v8 = (Struct_141361ca0_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/subscribe", (char*)a3);
+    Struct_141361ca0_v8* v8 = (Struct_141361ca0_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/subscribe", (char*)query);
 
-    if (a3->unk378 != 0) {
+    if (query->unk378 != 0) {
         JsonBuilder jb;
         jb.p0 = nullptr;
         jb.xmm0 = _mm_setzero_si128();
@@ -117,13 +117,13 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* a1, uint64_t* a2, Struct_141
         jb.w220 = 1;
         bnet_QueryArray_Open(&jb);
 
-        char* cur = a3->unk360;
+        char* cur = query->unk360;
         char* end;
-        if (cur == a3->unk368) {
-            cur = (char*)&a3->unk380;
-            end = (char*)&a3->unk380 + a3->unk378 * 0x60;
+        if (cur == query->unk368) {
+            cur = (char*)&query->unk380;
+            end = (char*)&query->unk380 + query->unk378 * 0x60;
         } else {
-            end = cur + a3->unk378 * 0x60;
+            end = cur + query->unk378 * 0x60;
         }
 
         for (; cur != end; cur += 0x60) {
@@ -147,10 +147,10 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* a1, uint64_t* a2, Struct_141
     *(uint64_t*)a1 = (uint64_t)vtbl_141af5fe0;
     JsonWriter_ctor_ffec0(&a1->unk21FB8);
 
-    a1->unk23028 = a4[0];
-    a1->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    a1->unk23028 = callback[0];
+    a1->unk23030 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     a1->unk23038 = 0;
 
     bnet_Request_AddAgentHeader_5e8a0((char*)a1);
@@ -170,23 +170,23 @@ extern "C" void* sub_141361ca0(Struct_141361ca0_a1* a1, uint64_t* a2, Struct_141
     bnet_Request_AddStandardHeaders(a1);
 
     SP sp1{nullptr, nullptr};
-    volatile long* c1 = (volatile long*)a2[1];
+    volatile long* c1 = (volatile long*)session[1];
     if (c1) {
         _InterlockedIncrement(c1 + 2);
-        c1 = (volatile long*)a2[1];
+        c1 = (volatile long*)session[1];
     }
-    sp1.ptr = (void*)a2[0];
+    sp1.ptr = (void*)session[0];
     sp1.ctrl = (void*)c1;
     bnet_Request_AddSessionToken((Client*)a1, &sp1, false);
 
-    if (a3->unk158 != 0) {
+    if (query->unk158 != 0) {
         SP sp2{nullptr, nullptr};
-        volatile long* c2 = (volatile long*)a2[1];
+        volatile long* c2 = (volatile long*)session[1];
         if (c2) {
             _InterlockedIncrement(c2 + 2);
-            c2 = (volatile long*)a2[1];
+            c2 = (volatile long*)session[1];
         }
-        sp2.ptr = (void*)a2[0];
+        sp2.ptr = (void*)session[0];
         sp2.ctrl = (void*)c2;
         AddLanguageHeader(a1, (long long*)&sp2);
     }

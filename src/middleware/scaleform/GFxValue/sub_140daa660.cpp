@@ -31,16 +31,17 @@ __forceinline void ReleaseMasked(char* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140daa660(GASTransformObject* a1) {
-    GFxCharacterHandle* v8;
+    GFxCharacterHandle* targetHandle;
     ReleaseMasked((char*)a1->PixelBounds);
     ReleaseMasked((char*)a1->ColorTransform);
     ReleaseMasked((char*)a1->Matrix);
-    v8 = a1->TargetHandle;
-    if (v8) {
-        if ((int)--v8->RefCount <= 0) {
-            GFxCharacterHandle_dtor((char*)v8);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v8);
+    targetHandle = a1->TargetHandle;
+    if (targetHandle) {
+        if ((int)--targetHandle->RefCount <= 0) {
+            GFxCharacterHandle_dtor((char*)targetHandle);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, targetHandle);
         }
     }
     GASObject_dtor((char*)a1);

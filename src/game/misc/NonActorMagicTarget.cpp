@@ -20,8 +20,8 @@ extern "C" char DAT_1417e5f20[];
 extern "C" long long* DestroyLinkedNodeChain(void*);  // 14017b760
 extern "C" void* MagicTarget_dtor_d0d60(MagicTarget*);  // 1405d0d60
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" bool MagicTarget_AddTarget(MagicTarget* a1, void* a2);  // 1405d1da0
-extern "C" void MagicTarget_UpdateTarget(MagicTarget* a1, float f);  // 1405d2080
+extern "C" bool MagicTarget_AddTarget(MagicTarget* self, void* arData);  // 1405d1da0
+extern "C" void MagicTarget_UpdateTarget(MagicTarget* self, float f);  // 1405d2080
 extern "C" float DAT_141b5be28;
 
 // sub_14017dfb0  name: NonActorMagicTarget::~NonActorMagicTarget  // src: COMMONLIB (vtable slot 0x0: ~NonActorMagicTarget() override)

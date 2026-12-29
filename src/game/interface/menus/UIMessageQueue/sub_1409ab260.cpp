@@ -44,13 +44,13 @@ extern "C" void TES_InitFadeOutMultipliers();  // 1401aa300
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
-extern "C" void PlayerCharacter_SetDifficultyLevel(void* a1, int a2);  // 140754640
+extern "C" void PlayerCharacter_SetDifficultyLevel(void* self, int index);  // 140754640
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_35c20();  // 140935c20
 extern "C" HUDData* UIMessageQueue_CreateAndAddMessage_36150();  // 140936150
 extern "C" void sub_1409844d0(void* a, unsigned char b);
 extern "C" void sub_1409844e0(void* a, unsigned char b);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" void BSAudioManager_RefreshAllSounds(char* a1);  // 140cd0db0
+extern "C" void BSAudioManager_RefreshAllSounds(char* self);  // 140cd0db0
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
 extern "C" void UIMessageQueue_ReleaseMenuSound(long long* a1, ...);  // 140cd4ac0
 extern "C" void SetGlobal_ee6e0(unsigned char a);  // 140cee6e0

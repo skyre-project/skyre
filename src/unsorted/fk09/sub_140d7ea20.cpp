@@ -22,16 +22,16 @@ struct Struct_140d7ea20_p {
 };
 static_assert(sizeof(Struct_140d7ea20_p) == 0x10, "Struct_140d7ea20_p layout");
 }
-extern "C" void BSTScatterTable_Resize_84290(void* a1, void* a2, unsigned long long a3);  // 140d84290
+extern "C" void BSTScatterTable_Resize_84290(void* tableRef, void* a2, unsigned long long requestedCount);  // 140d84290
 
-extern "C" void sub_140d7ea20(Struct_140d7ea20_a1* object /* src: GUESS (low) */, Struct_140cfe3d0* a2) {
+extern "C" void sub_140d7ea20(Struct_140d7ea20_a1* object /* src: GUESS (low) */, Struct_140cfe3d0* heap /* src: GUESS (low) */) {
     Struct_140d7ea20_p* p = object->unk00;
     if (!p) {
-        BSTScatterTable_Resize_84290(object, a2, 8);
+        BSTScatterTable_Resize_84290(object, heap, 8);
         return;
     }
     unsigned long long mask = p->unk08;
     if (5 * p->unk00 > 4 * mask + 4) {
-        BSTScatterTable_Resize_84290(object, a2, 2 * mask + 2);
+        BSTScatterTable_Resize_84290(object, heap, 2 * mask + 2);
     }
 }

@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140de7760_p) == 0x18, "Struct_140de7760_p layout");
 extern "C" long long GTimer_GetProfileTicks();  // 140df0ed0
 extern "C" void sub_140dea9b0(void*, unsigned int, unsigned int, long long);
 
-extern "C" void sub_140de7760(Struct_140de7760_p* a1) {
-    Struct_140de7760_p* p = a1;
+extern "C" void sub_140de7760(Struct_140de7760_p* timer /* src: GUESS (low) */) {
+    Struct_140de7760_p* p = timer;
     if (p->unk08) {
         s64 v = GTimer_GetProfileTicks();
         sub_140dea9b0(p->unk08, p->unk10, p->unk14, v - p->unk00);

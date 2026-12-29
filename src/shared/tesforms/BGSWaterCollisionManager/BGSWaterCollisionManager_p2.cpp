@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_140526fb0_handleData) == 0x30, "Struct_140526fb0_han
 extern "C" void hkpEntity_Activate(char* self);
 extern "C" float bhkRigidBody_GetInverseMass(void* self);
 extern "C" void sub_140fcb840(void* outTransform, const __m128* pos, const __m128* scale, const __m128* rot);
-extern "C" __int64 BSCurrent_ActionArray_Do(void* a1p, void* a2p);
+extern "C" __int64 BSCurrent_ActionArray_Do(void* self, void* a2p);
 extern "C" void bhkWorld_LockForRead(char* a);
 extern "C" void bhkWorld_UnlockForRead(char* a);
 extern "C" void bhkWorld_LockForWrite(char* a);

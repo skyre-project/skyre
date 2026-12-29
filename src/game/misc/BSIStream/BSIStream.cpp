@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140fe4e10_owned) == 0x18, "Struct_140fe4e10_owned la
 struct Opaque_140eceac0_p4;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, void** pout, bool flag, void* p4);  // 140eceac0
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, void** pout, bool flag, void* context);  // 140eceac0
 extern "C" char DAT_141a6d7f0[];
 namespace {
 // retail frame: ONE record {stream [rsp+0x28], flag byte [rsp+0x30], BSFixedString name [rsp+0x38]}, handed to

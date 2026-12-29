@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140a45f90_found) == 0x18, "Struct_140a45f90_found la
 }
 struct Actor;
 struct MagicCaster;
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" void MagicCaster_InterruptCast(MagicCaster* self, bool depleteEnergy);  // 1405caae0
 extern "C" void Actor_InterruptCast(Actor* self, unsigned char flag);  // 1406d6690
 // Known name (comment only): sub_1405caae0 = MagicCaster::InterruptCast, sub_1406d6690 = Actor::InterruptCast

@@ -9,7 +9,7 @@
 struct GFxTextParagraphFormat;
 typedef uint32_t u32;
 typedef uint64_t u64;
-extern "C" unsigned long long GFxTextFormatPtrWrapper_HashFunctor_operator(void* unused, void* p2);  // 140dfda60
+extern "C" unsigned long long GFxTextFormatPtrWrapper_HashFunctor_operator(void* unused, void* key);  // 140dfda60
 extern "C" void GHashsetCachedEntry_Clear(void* self);  // 140dfe490
 extern "C" bool GFxTextParagraphFormat_TabStopsEqual(GFxTextParagraphFormat* t, void* o);  // 140e00ab0
 extern "C" long long BSTHashMap_Resize_00d10(void* tbl, void* ctx, unsigned long long count);  // 140e00d10

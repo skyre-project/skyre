@@ -120,9 +120,9 @@ namespace {
 struct AabbQuery;
 }
 
-extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
-extern "C" long long hkAabbTree_queryAabb_3b970(__m128* a1, __m128* a2, long long a3);  // 14113b970
-extern "C" void* sub_14115ab20(AabbQuery* a1, void* a2, void* a3);
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
+extern "C" long long hkAabbTree_queryAabb_3b970(__m128* self, __m128* aabb, long long collector);  // 14113b970
+extern "C" void* sub_14115ab20(AabbQuery* a1, void* box, void* collector);
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" float DAT_141829400;

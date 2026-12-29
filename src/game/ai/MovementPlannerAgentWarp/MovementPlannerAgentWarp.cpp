@@ -143,7 +143,7 @@ extern "C" char DAT_14324fe60[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(char* p1);  // 140672e00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(char* self);  // 140672e00
 extern "C" void MovementPlannerAgentWarp_ResetStateToIdle(MovementPlannerAgentWarp* self);  // 1407aa5f0
 extern "C" char* Main_WorldRootCamera();  // 14065c480
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -153,13 +153,13 @@ extern "C" bool BSActorPathingMessageQueue_TryPop(char* self, void* arg);  // 14
 extern "C" char BSActorPathingMessageQueue_Push(char* self, void* p);  // 1411f2ab0
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
-extern "C" int BSPathingSolution_FindPointOnPath(void* a1, float a2, float a3, bool a4, long long a5, long long a6, float a7);  // 1411d8c20
-extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
+extern "C" int BSPathingSolution_FindPointOnPath(void* self, float sampleParam, float a3, bool a4, long long a5, long long a6, float a7);  // 1411d8c20
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* point, long long param_3, long long param_4);  // 1411b6950
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self) throw(...);  // 1411b6ab0
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
 extern "C" bool BSNavmeshInfo_GetNavMesh(char* self, char** out);  // 1411eaa10
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 extern "C" void NiCamera_ScreenSpaceBoundBoundNoClip(NiCamera* world, float* a, float* b, float* c, float eps);  // 140ef0970
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" void operator_delete_sized(void* p, unsigned long long size) throw(...);  // 1415a743c
@@ -345,10 +345,10 @@ struct Rec {
 };
 }
 extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
-extern "C" long long BSPathingLocation_IsCloseTo(void* a1, void* a2, float a3);  // 1411b81a0
+extern "C" long long BSPathingLocation_IsCloseTo(void* self, void* aOtherLoc, float afTolerance);  // 1411b81a0
 extern "C" bool BSPathManager_BuildPath(Struct_1411f2e50* self, char** src, char** dst, bool immediate);  // 1411f30e0
-extern "C" bool MovementPlannerAgentWarp_BuildBackwardRequest(char* a1, void* a2, void* a3, void* a4);  // 1407a9f20
-extern "C" bool MovementPlannerAgentWarp_BuildForwardRequest(char* a1, void* a2, void* a3);  // 1407aa3f0
+extern "C" bool MovementPlannerAgentWarp_BuildBackwardRequest(char* self, void* requestOut, void* forward, void* pathHolder);  // 1407a9f20
+extern "C" bool MovementPlannerAgentWarp_BuildForwardRequest(char* self, void* outRef, void* source);  // 1407aa3f0
 extern "C" unsigned int DAT_1420b8200;
 extern "C" float DAT_1420b8260;
 namespace {

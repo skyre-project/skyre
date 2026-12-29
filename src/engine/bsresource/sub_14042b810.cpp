@@ -33,8 +33,8 @@ extern "C" char DAT_1420b06a0[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" long long BSResource_FindEntrySlot(void* a1, void* a2, void* a3);  // 140430500
-extern "C" void BSScatterTable_Compact_2f3a0(void* a1);  // 14042f3a0
+extern "C" long long BSResource_FindEntrySlot(void* table, void* key, void* target);  // 140430500
+extern "C" void BSScatterTable_Compact_2f3a0(void* table);  // 14042f3a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0

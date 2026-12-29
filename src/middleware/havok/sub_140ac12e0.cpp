@@ -28,7 +28,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
 
 extern "C" void sub_140ac12e0(void* unusedArg /* src: GUESS (low) */, ArrData* object /* src: GUESS (low) */, ArrData* a3) {

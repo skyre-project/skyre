@@ -7,7 +7,7 @@ struct MemoryManager;
 
 extern "C" char* sub_14059c470(char* a, char* b);
 extern "C" unsigned char* stbi_resample_row_v_2(unsigned char* out, unsigned char* in_near, unsigned char* in_far, int w, int hs);  // 14059c480
-extern "C" unsigned char* stbi_resample_row_h_2(unsigned char* a1, unsigned char* a2, long long a3, int a4);  // 14059c6d0
+extern "C" unsigned char* stbi_resample_row_h_2(unsigned char* output, unsigned char* input, long long a3, int width);  // 14059c6d0
 extern "C" unsigned char* stbi_resample_row_generic(unsigned char* out, unsigned char* in_near, unsigned char* in_far, int w, int hs);  // 14059c880
 extern "C" void* MemoryManager_FreeEntryTable(void** a1);  // 1405a0f20
 extern "C" int sub_1405a2d40(void* z);

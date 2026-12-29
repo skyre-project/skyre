@@ -32,16 +32,17 @@ struct TagScope {
 };
 }
 
-extern "C" Struct_14019a5f0* sub_14059d9a0(Struct_14019a5f0* a1, unsigned a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Struct_14019a5f0* sub_14059d9a0(Struct_14019a5f0* a1, unsigned count /* src: GUESS (low) */) {
     TagScope tag;
     a1->unk10 = 0;
-    a1->unk00 = a2;
-    unsigned long long v6 = (unsigned long long)a2 * 0x10ull;
+    a1->unk00 = count;
+    unsigned long long size = (unsigned long long)count * 0x10ull;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    char* p = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v6, 0, false);
+    char* p = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
     if (p) {
-        unsigned long long n = a2;
+        unsigned long long n = count;
         Struct_14059d9a0_q* q = (Struct_14059d9a0_q*)p;
         while (n) {
             *(unsigned*)q = 0;

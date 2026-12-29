@@ -30,10 +30,10 @@ struct Struct_1413d45f0_slot {
 static_assert(sizeof(Struct_1413d45f0_slot) == 0x18, "Struct_1413d45f0_slot layout");
 }
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void FixedString_Append_d4d20(unsigned long long* a1, char* a2, unsigned long long a3);  // 1413d4d20
-extern "C" char FixedString_Append_d4c70(void* a1, void* a2);  // 1413d4c70
+extern "C" void FixedString_Append_d4d20(unsigned long long* self, char* text, unsigned long long length);  // 1413d4d20
+extern "C" char FixedString_Append_d4c70(void* self, void* text);  // 1413d4c70
 extern "C" void FixedString_Assign_OrWarn_d4bc0(void* self, const char* s);  // 1413d4bc0
-extern "C" void FixedString_Append_79590(char* a1, const char* a2, unsigned long long a3);  // 141379590
+extern "C" void FixedString_Append_79590(char* self, const char* text, unsigned long long length);  // 141379590
 extern "C" char DAT_141b588fc[];
 extern "C" unsigned long long DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -62,10 +62,11 @@ struct Str32 {  // FixedString<32>, 0x30 bytes
 static_assert(sizeof(Str32) == 0x30, "Str32 size");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1413d45f0(Struct_1413d45f0_a1* self /* src: GUESS (medium) */, void* a2) {
     Str s;
     Str32 text;
-    unsigned long long stringLength, v5, logIndex;
+    unsigned long long stringLength, length, logIndex;
     const char* sso;
     s.p = 0;
     s.cap = 0;
@@ -75,8 +76,8 @@ extern "C" void sub_1413d45f0(Struct_1413d45f0_a1* self /* src: GUESS (medium) *
     stringLength = bnet_StringLength(str_DoubleQuote);
     FixedString_Append_d4d20((unsigned long long*)&s, str_DoubleQuote, stringLength);
     FixedString_Append_d4c70(&s, a2);
-    v5 = bnet_StringLength(str_DoubleQuote);
-    FixedString_Append_d4d20((unsigned long long*)&s, str_DoubleQuote, v5);
+    length = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20((unsigned long long*)&s, str_DoubleQuote, length);
     sso = s.sso;
     if (s.cap != s.p) sso = (const char*)s.p;
     text.len = 0;

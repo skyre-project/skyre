@@ -27,6 +27,7 @@ struct TagScope {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUESS (medium) */, unsigned int a2, int maxCount /* src: GUESS (medium) */) {
     *(void**)self = SynchronizedQueue_TextureCreator_createTask_Ptr_vftable;
     *(unsigned long long*)&self->queueLock = 0;
@@ -48,10 +49,10 @@ extern "C" SynchronizedQueue* sub_14059d830(SynchronizedQueue* self /* src: GUES
     *(int*)&self->unk18 = maxCount;
     unsigned long long hi;
     unsigned long long lo = _umul128(8ull, (unsigned long long)(unsigned int)(a2 + a2), &hi);
-    unsigned long long v10 = hi ? ~0ull : lo;
+    unsigned long long size = hi ? ~0ull : lo;
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    self->interfaceSlots = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v10, 0, 0);
+    self->interfaceSlots = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, 0);
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void* lockMemory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x18, 0, 0);

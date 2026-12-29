@@ -69,12 +69,12 @@ struct Struct_140d2c950_s25 {
 };
 static_assert(sizeof(Struct_140d2c950_s25) == 0x14, "Struct_140d2c950_s25 layout");
 }
-extern "C" GVClass_141a290c0* GASGlobalObject_ctor(void* a1, void* a2);  // 140d1c3d0
+extern "C" GVClass_141a290c0* GASGlobalObject_ctor(void* self, void* a2);  // 140d1c3d0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" long long GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear(long long* a1);  // 140d1eb50
+extern "C" long long GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear(long long* self);  // 140d1eb50
 extern "C" long long GHashSetBase_Clear_1eaa0(char** a1);  // 140d1eaa0
 extern "C" long long GHashSetBase_Clear_1ebe0(long long* a1);  // 140d1ebe0
 

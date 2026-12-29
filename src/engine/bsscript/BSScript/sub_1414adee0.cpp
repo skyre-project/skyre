@@ -69,7 +69,7 @@ struct Struct_1414adee0_bucket {
 static_assert(sizeof(Struct_1414adee0_bucket) == 0x18, "Struct_1414adee0_bucket layout");
 }
 
-extern "C" void BSScriptHashTable_Resize(void* a1);  // 1414aeae0
+extern "C" void BSScriptHashTable_Resize(void* table);  // 1414aeae0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 

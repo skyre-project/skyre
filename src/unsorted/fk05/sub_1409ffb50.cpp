@@ -31,7 +31,7 @@ struct TESObjectREFR;
 struct VObj;
 struct ScrapArray;
 
-extern "C" void TESLeveledList_CalculateCurrentFormList(TESLeveledList* param_1, unsigned short param_2, unsigned short param_3, void* param_4, int param_5, unsigned char param_6);  // 1401e90f0
+extern "C" void TESLeveledList_CalculateCurrentFormList(TESLeveledList* self, unsigned short reqLevel, unsigned short count, void* outList, int param_5, unsigned char param_6);  // 1401e90f0
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970

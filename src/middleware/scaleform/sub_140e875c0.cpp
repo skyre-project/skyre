@@ -6,7 +6,7 @@ extern "C" double crt_sqrt(double);  // 1415a9a9e
 
 extern "C" void GStrokePath_ClosePolygon(void* self, char a2);  // 140e823a0
 extern "C" unsigned long long GArrayPagedBase_GStrokeVertexType_allocatePage(unsigned long long* a1, unsigned long long a2);  // 140e82700
-extern "C" void GStrokerAA_tessellate(void* a1);  // 140e8b1c0
+extern "C" void GStrokerAA_tessellate(void* self);  // 140e8b1c0
 
 namespace {
 
@@ -106,10 +106,10 @@ struct PathBuilder {
 
 }  // namespace
 
-extern "C" void sub_140e875c0(PathBuilder* a1, SegmentList* a2, int a3) {
-    a1->path.Clear();
-    a1->unk58 = 0;
-    a1->unk78 = 0;
+extern "C" void sub_140e875c0(PathBuilder* self /* src: GUESS (medium) */, SegmentList* a2, int a3) {
+    self->path.Clear();
+    self->unk58 = 0;
+    self->unk78 = 0;
 
     for (uint32_t i = 0; i < a2->count; ++i) {
         Segment& seg = a2->pages[i >> 6][i & 0x3F];
@@ -120,9 +120,9 @@ extern "C" void sub_140e875c0(PathBuilder* a1, SegmentList* a2, int a3) {
         if (!vcount) {
             continue;
         }
-        uint64_t curSize = a1->path.size;
+        uint64_t curSize = self->path.size;
         if (curSize != 0) {
-            PathNode& last = a1->path.Get(curSize - 1);
+            PathNode& last = self->path.Get(curSize - 1);
             uint32_t idx = seg.startIdx;
             Point2D& first = seg.src->pages[idx >> 8][(uint8_t)idx];
             float dx = first.x - last.x;
@@ -130,24 +130,24 @@ extern "C" void sub_140e875c0(PathBuilder* a1, SegmentList* a2, int a3) {
             float dist = (float)crt_sqrt((double)(dx * dx + dy * dy));
             if (!(0.0001f < dist)) {
                 for (uint32_t j = 1; j < seg.count; ++j) {
-                    a1->path.AddPoint(seg.GetVert(j));
+                    self->path.AddPoint(seg.GetVert(j));
                 }
                 continue;
             }
             if (curSize != 0) {
-                GStrokePath_ClosePolygon(&a1->path, 0);
-                GStrokerAA_tessellate(a1);
-                a1->path.Clear();
+                GStrokePath_ClosePolygon(&self->path, 0);
+                GStrokerAA_tessellate(self);
+                self->path.Clear();
                 vcount = seg.count;
             }
         }
         for (uint32_t j = 0; j < vcount; ++j) {
-            a1->path.AddPoint(seg.GetVert(j));
+            self->path.AddPoint(seg.GetVert(j));
         }
     }
 
-    if (a1->path.size > 1) {
-        GStrokePath_ClosePolygon(&a1->path, 0);
-        GStrokerAA_tessellate(a1);
+    if (self->path.size > 1) {
+        GStrokePath_ClosePolygon(&self->path, 0);
+        GStrokerAA_tessellate(self);
     }
 }

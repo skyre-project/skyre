@@ -62,7 +62,8 @@ struct Opaque_14111cb00_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_14111cb00_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_14111cb00_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_14111cb00_a7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_14111cb00(Struct_14111b210* a1, Opaque_14111cb00_a2* a2, Opaque_14111cb00_a3* a3, short a4, void* a5, Opaque_14111cb00_a6* a6, Opaque_14111cb00_a7* a7, RefSlot* a8, RefSlot* a9) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14111cb00(Struct_14111b210* tolerances /* src: GUESS (medium) */, Opaque_14111cb00_a2* vertices /* src: GUESS (medium) */, Opaque_14111cb00_a3* referenceNormal /* src: GUESS (medium) */, short a4, void* a5, Opaque_14111cb00_a6* segmentEnd /* src: GUESS (medium) */, Opaque_14111cb00_a7* segmentStart /* src: GUESS (medium) */, RefSlot* a8, RefSlot* a9) {
     if (a8->st == 1 && a9->st == 1) {
         Pair5* pr = (Pair5*)a5;
         unsigned short* key = pr->lo;
@@ -71,8 +72,8 @@ extern "C" void sub_14111cb00(Struct_14111b210* a1, Opaque_14111cb00_a2* a2, Opa
             key = pr->hi;
         Struct_14111cb00_pa* pa = (Struct_14111cb00_pa*)a8->p;
         Struct_14111cb00_pb* pb = (Struct_14111cb00_pb*)a9->p;
-        float v15 = pb->unk08;
-        if (fabsf(pa->unk08 - v15) < a1->unk0C) {
+        float angle = pb->unk08;
+        if (fabsf(pa->unk08 - angle) < tolerances->unk0C) {
             struct Vec {
                 void* data;
                 int size;
@@ -88,7 +89,7 @@ extern "C" void sub_14111cb00(Struct_14111b210* a1, Opaque_14111cb00_a2* a2, Opa
             __m128 x1 = _mm_loadu_ps((const float*)pb);
             v.size = 2;
             _mm_storeu_ps(v.inl + 4, x1);
-            sub_14111c8a0(a2, a1, v15, a3, key, a6, a7, &v);
+            sub_14111c8a0(vertices, tolerances, angle, referenceNormal, key, segmentEnd, segmentStart, &v);
             if (*(void**)v.data == *(void**)a8->p)
                 ((Struct_14111cb00_p*)a8->p)->unk08 *= 0.5f;
             else

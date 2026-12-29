@@ -2,10 +2,10 @@
 // sub_140aa49c0 -- post-process via sub_140aa5260(a1, a2), then normalise the 16-byte-aligned 4-float vector at a1 in place.
 #include <intrin.h>
 
-extern "C" void hkQuaternionf_set(__m128* a1, float* a2);  // 140aa5260
+extern "C" void hkQuaternionf_set(__m128* self, float* columns);  // 140aa5260
 
-extern "C" void sub_140aa49c0(__m128* a1, float* a2) {
-    hkQuaternionf_set(a1, a2);
+extern "C" void sub_140aa49c0(__m128* a1, float* columns /* src: GUESS (medium) */) {
+    hkQuaternionf_set(a1, columns);
     __m128 v = *a1;
     __m128 sq = _mm_mul_ps(v, v);
     __m128 s1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4e), sq);

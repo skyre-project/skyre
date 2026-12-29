@@ -5,9 +5,9 @@ extern "C" void hkParserBuffer_lexemeCommit(void*);  // 140cc0b50
 extern "C" long long hkXmlLexAnalyzer_matchInBrackets(void*);  // 140cc7b00
 extern "C" long long hkXmlLexAnalyzer_matchOutsideBrackets(void*);  // 140cc7e20
 
-extern "C" long long sub_140cc7a10(hkXmlLexAnalyzer* a1) {
-    hkParserBuffer_lexemeCommit(&a1->buffer);
-    if (((unsigned char)a1->state & 1) != 0)
-        return hkXmlLexAnalyzer_matchInBrackets(a1);
-    return hkXmlLexAnalyzer_matchOutsideBrackets(a1);
+extern "C" long long sub_140cc7a10(hkXmlLexAnalyzer* lexer /* src: GUESS (low) */) {
+    hkParserBuffer_lexemeCommit(&lexer->buffer);
+    if (((unsigned char)lexer->state & 1) != 0)
+        return hkXmlLexAnalyzer_matchInBrackets(lexer);
+    return hkXmlLexAnalyzer_matchOutsideBrackets(lexer);
 }

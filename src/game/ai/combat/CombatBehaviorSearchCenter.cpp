@@ -81,8 +81,8 @@ extern "C" long long Pathing_MakePathingLocation_d7630(Pathing* self, long long 
 // 1404d7630
 struct Struct_1408c78c0;
 extern "C" void BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
-extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* a1, int* a2, float a3, int a4);  // 1408ecad0
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
+extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* self, int* posIn, float a3, int a4);  // 1408ecad0
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0

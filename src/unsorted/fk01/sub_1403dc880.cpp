@@ -12,7 +12,7 @@ struct Opaque_1403dc880_v11;
 
 struct BGSSaveGameBuffer;
 
-extern "C" BGSLocation* ExtraDataList_GetLocation(void* p1);  // 14016a1f0
+extern "C" BGSLocation* ExtraDataList_GetLocation(void* self);  // 14016a1f0
 extern "C" BGSLocation* ExtraDataList_GetEditorLocation(void* self);  // 14016a340
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" BGSLocationRefType* TESObjectREFR_GetLocationRefType(TESObjectREFR* a);  // 140301f50

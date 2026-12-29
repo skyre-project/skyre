@@ -13,7 +13,7 @@
 struct Opaque_140334d50_unusedA3;
 // Opaque_140334d50_unusedA2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140334d50_unusedA2;
-extern "C" bool Script_IsLeftUpConditionFunction(TESObjectREFR* ref, Opaque_140334d50_unusedA2* a2, Opaque_140334d50_unusedA3* a3, double* result);
+extern "C" bool Script_IsLeftUpConditionFunction(TESObjectREFR* ref, Opaque_140334d50_unusedA2* unusedA2, Opaque_140334d50_unusedA3* unusedA3, double* result);
 
 extern "C" bool sub_140358990(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     (void)((void*)self);

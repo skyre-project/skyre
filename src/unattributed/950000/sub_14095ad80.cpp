@@ -21,10 +21,10 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BNetLogin_StartWithoutCallback_0f520();  // 14060f520
 extern "C" void EmptyFunction_23440();  // 140623440
-extern "C" long long sub_14065b4f0(char* a1);
+extern "C" long long sub_14065b4f0(char* self);
 extern "C" void MainMenu_SendMenuProperties(char* self);  // 14095b5e0
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
 extern "C" int sub_14098f520(void* a1);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -34,7 +34,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
-extern "C" long long sub_140d02a80(BSWin32GamerProfile* a1);
+extern "C" long long sub_140d02a80(BSWin32GamerProfile* obj);
 extern "C" void EmptyFunction_02b80();  // 140d02b80
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void sub_1415993f0(void*** a);

@@ -128,10 +128,10 @@ extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" char BSTArray_CopyTo_61eb0(char* a1, char* a2);  // 141261eb0
-extern "C" char BSTArray_std_shared_ptr_assign_62160(char* a1, char* a2);  // 141262160
-extern "C" char BSTArray_CopyTo_626c0(char* a1, char* a2);  // 1412626c0
-extern "C" void** std_shared_ptr_assign_6f510(void** a1, void** a2);  // 14126f510
+extern "C" char BSTArray_CopyTo_61eb0(char* self, char* target);  // 141261eb0
+extern "C" char BSTArray_std_shared_ptr_assign_62160(char* other, char* self);  // 141262160
+extern "C" char BSTArray_CopyTo_626c0(char* from, char* to);  // 1412626c0
+extern "C" void** std_shared_ptr_assign_6f510(void** self, void** other);  // 14126f510
 
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_1417e1408[];

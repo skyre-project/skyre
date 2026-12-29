@@ -34,9 +34,9 @@ static_assert(sizeof(Struct_1408b2560_node) == 0x20, "Struct_1408b2560_node layo
 extern "C" __declspec(thread) char* tls_6a0;
 extern "C" float DAT_14324430c;
 
-extern "C" long long CombatBehavior_StartChildThread(void* a1, void* a2, unsigned int a3, char a4);  // 14086d870
-extern "C" int ConditionalChildSelector_SelectChild(void* a1, const CombatBehaviorTreeNode* a2, int a3);  // 140870110
-extern "C" void CombatBehaviorAccessors_Fail(void* a1, CombatBehaviorThread* a2);  // 1408728f0
+extern "C" long long CombatBehavior_StartChildThread(void* self, void* context, unsigned int index, char flag);  // 14086d870
+extern "C" int ConditionalChildSelector_SelectChild(void* self, const CombatBehaviorTreeNode* list, int startIndex);  // 140870110
+extern "C" void CombatBehaviorAccessors_Fail(void* unusedArg, CombatBehaviorThread* a2);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0

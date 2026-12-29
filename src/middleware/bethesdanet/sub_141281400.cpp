@@ -49,6 +49,7 @@ extern "C" void std_function_Reset_move_85900(void* dst, void* src);  // 1412859
 extern "C" void std_shared_ptr_ctor_80eb0(void* out, void* p);  // 141280eb0
 
 // Builds a shared-pointer result from a functor-holder chain, then releases the old holder state.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141281400(void* a1p, Struct_141281400_a2* a2, Struct_141281400_a3* object /* src: GUESS (low) */) {
     unsigned long long* platform = (unsigned long long*)a1p;
     unsigned long long callbackPair[2];
@@ -115,11 +116,11 @@ LABEL_15:
         ((void (*)(void*, bool))((*(void***)reloadedImpl)[4]))(reloadedImpl, f);
     }
     {
-        unsigned long long v12 = platform[3];
+        unsigned long long size = platform[3];
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         {
-            void* v13 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v12, 0, false);
+            void* v13 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
             Struct_141281400_v15* newBlock;
             volatile long* useCount;
             callbackPair[0] = 0;

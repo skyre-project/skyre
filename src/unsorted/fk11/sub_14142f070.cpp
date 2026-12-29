@@ -39,9 +39,9 @@ namespace {
 struct Src;
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
@@ -50,8 +50,8 @@ extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a
 extern "C" int FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" void UnescapeJsonText_eff90(char** a1, unsigned long long* a2, void* a3, void* a4);  // 1413eff90
-extern "C" void UnescapeJsonText_f07a0(Src* a1, long long* a2, long long a3, long long a4);  // 1413f07a0
-extern "C" char ReadJsonString_066f0(const char** a1, char* a2, void* a3, bool a4, bool a5);  // 1414066f0
+extern "C" void UnescapeJsonText_f07a0(Src* a1, long long* textOut, long long a3, long long a4);  // 1413f07a0
+extern "C" char ReadJsonString_066f0(const char** context, char* name, void* out, bool optional, bool nullable);  // 1414066f0
 extern "C" void UnescapeJsonText_06b80(const char* const* a1, void* a2, __int64 aw3, __int64 aw4);  // 141406b80
 extern "C" void UnescapeJsonText_2d110(char** a1, void* a2, __int64 aw3, __int64 aw4);  // 14142d110
 extern "C" long long UnescapeJsonText_2d670(char** a1, long long a2, __int64 aw3, __int64 aw4);  // 14142d670

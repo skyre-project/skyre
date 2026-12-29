@@ -15,11 +15,11 @@ struct Arr {
 }
 
 // Growable pointer-array slot store: grow backing array if idx >= cap, then data[idx] = alloc(0x1c00); ++count.
-extern "C" void* sub_140e84b30(Arr* a1, unsigned long long a2) {
+extern "C" void* sub_140e84b30(Arr* a1, unsigned long long page /* src: GUESS (low) */) {
     unsigned long long v2 = a1->cap;
     int v;
     void* rax;
-    if (a2 >= v2) {
+    if (page >= v2) {
         void* rdx = a1->data;
         if (rdx) {
             rax = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, rdx, 8 * v2 + 0x200);
@@ -32,7 +32,7 @@ extern "C" void* sub_140e84b30(Arr* a1, unsigned long long a2) {
     }
     v = 2;
     void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0x1c00, &v);
-    a1->data[a2] = result;
+    a1->data[page] = result;
     ++a1->count;
     return result;
 }

@@ -60,11 +60,11 @@ static_assert(sizeof(Struct_140c810a0_a1) == 0x20, "Struct_140c810a0_a1 layout")
 extern "C" unsigned long DAT_14325a844;
 extern "C" char* hkpBvAgent_ctor_81030(void* a, void* b, void* c, void* d);  // 140c81030
 
-extern "C" hkpPhantomAgent* sub_140c810a0(Struct_140c810a0_a1* a1, Struct_140c810a0_a1* a2, void* a3, hkpSimpleConstraintContactMgr* a4) {
+extern "C" hkpPhantomAgent* sub_140c810a0(Struct_140c810a0_a1* a1, Struct_140c810a0_a1* a2, void* a3, hkpSimpleConstraintContactMgr* contactMgr /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkpBvAgent* v9 = (hkpBvAgent*)value->heap->blockAlloc(0x40);
     v9->memSizeAndFlags = 0x40;
-    hkpPhantomAgent* v10 = (hkpPhantomAgent*)hkpBvAgent_ctor_81030(v9, a1, a2, a4);
+    hkpPhantomAgent* v10 = (hkpPhantomAgent*)hkpBvAgent_ctor_81030(v9, a1, a2, contactMgr);
     if (v10->bodyTypeA == 0x1e) {
         Struct_140c810a0_v11* v11 = (Struct_140c810a0_v11*)a2->unk18;
         char* v12 = (char*)a2;

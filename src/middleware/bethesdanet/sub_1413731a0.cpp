@@ -47,7 +47,7 @@ extern "C" unsigned int sub_1412fe180(char* a);
 extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
 extern "C" void sub_1413d4070();
 
-extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* a3, void* a4, void* a5) {
+extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* priceId /* src: GUESS (medium) */, void* a4, void* a5) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
     self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
@@ -77,7 +77,7 @@ extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* a3, void
     bnet_Request_AddPersistentUserIdHeader(self, s38);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WritePriceId_738d0(&self->unk21FB8, a3);
+    JsonWriter_WritePriceId_738d0(&self->unk21FB8, priceId);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_annotation, a4);
     void* librarySettings = bnet_GetLibrarySettings();
     sub_1412fe180((char*)librarySettings);

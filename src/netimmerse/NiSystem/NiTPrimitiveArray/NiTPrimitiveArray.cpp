@@ -140,7 +140,7 @@ extern "C" char DAT_141b48800[];
 extern "C" char DAT_141b487c0[];
 extern "C" char DAT_141b487e0[];
 extern "C" void CombatManager_AddLocalActor(char* self, TESObjectREFR* obj);  // 140853180
-extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Actor* a2);  // 1407c1530
+extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Actor* actor);  // 1407c1530
 
 // sub_1401c7090  name: NiTPrimitiveArray<BGSAddonNode * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (NiTPrimitiveArray<BGSAddonNode * __ptr64>::`scalar deleting destructor', vtable sim 0.68)
 // scalar deleting dtor for NiTArray<BGSAddonNode*>: vtbl store, member teardown, conditional free(0x18)

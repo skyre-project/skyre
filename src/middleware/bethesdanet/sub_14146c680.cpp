@@ -54,22 +54,22 @@ static __forceinline void freeTmp(WTmp& t) {
         g_bnet_ModDetails_dtor_ptr(t.begin);
 }
 
-extern "C" unsigned long long sub_14146c680(CFixed* a1, void* a2, unsigned long long a3) {
+extern "C" unsigned long long sub_14146c680(CFixed* a1, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     try {
         a1->len = 0;
         char* dst = a1->inl;
         a1->inl[0] = 0;
         unsigned long long r = (unsigned long long)a1->begin;
         a1->end = a1->begin;
-        if (a3) {
+        if (length) {
             WTmp t;
             t.begin = 0;
             t.cap = 0;
             t.len = 0;
             t.inl[0] = 0;
             t.end = 0;
-            FixedString_Append_64260(&t, a2, a3);
-            unsigned long long n = bnet_WideToUtf8(0, 0, tdata(t), a3);
+            FixedString_Append_64260(&t, text, length);
+            unsigned long long n = bnet_WideToUtf8(0, 0, tdata(t), length);
             if (n == 0xFFFFFFFFFFFFFFFFULL) {
                 reportFail(t, "FixedString Error: StringUtil::WCharToChar() count failed: Dump: %ls", true);
                 freeTmp(t);
@@ -92,7 +92,7 @@ extern "C" unsigned long long sub_14146c680(CFixed* a1, void* a2, unsigned long 
                 const wchar_t* src = tdata(t);
                 if (a1->cap != a1->begin)
                     dst = a1->begin;
-                r = bnet_WideToUtf8(dst, n + 1, src, a3);
+                r = bnet_WideToUtf8(dst, n + 1, src, length);
                 if (r == 0xFFFFFFFFFFFFFFFFULL)
                     reportFail(t, "FixedString Error: StringUtil::WCharToChar() failed: Dump: %ls", false);
                 freeTmp(t);

@@ -13,11 +13,11 @@
 struct TESDataHandler;
 struct ScrapArray;
 extern "C" unsigned sub_1401b53a0(unsigned a1);
-extern "C" void sub_1403415c0(TESLoadScreen* a1, float* a2);
-extern "C" void* sub_140341680(TESLoadScreen* a1);
+extern "C" void sub_1403415c0(TESLoadScreen* self, float* out);
+extern "C" void* sub_140341680(TESLoadScreen* self);
 extern "C" void QuickSortPointerArray_4c260(void* a1, void* a2, unsigned a3, unsigned a4);  // 14094c260
-extern "C" void QuickSortRange_HeapArray(void* a1, void* a2, unsigned a3, unsigned a4);  // 14094c420
-extern "C" void sub_14094c5d0(void* a1, char a2, void* a3);
+extern "C" void QuickSortRange_HeapArray(void* arr, void* a2, unsigned lo, unsigned hi);  // 14094c420
+extern "C" void sub_14094c5d0(void* self, char index, void* a3);
 extern "C" void* MistMenu_SetLogoNIF(TESModelTextureSwap* a1, float a2, float* a3, float* a4, void* a5, float a6, float a7);  // 140965490
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980

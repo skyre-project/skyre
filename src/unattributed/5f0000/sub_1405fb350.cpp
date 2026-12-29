@@ -38,7 +38,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void BSUserContentCollection_UninitFillCopies(UserContentCollection** a1, unsigned int a2, unsigned int a3, const UserContentCollection* a4);  // 1405fad40
+extern "C" void BSUserContentCollection_UninitFillCopies(UserContentCollection** dstArray, unsigned int startIndex, unsigned int numElems, const UserContentCollection* src);  // 1405fad40
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_1417e1408[];

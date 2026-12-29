@@ -25,16 +25,16 @@ struct Struct_14119a850_png_ptr {
 static_assert(sizeof(Struct_14119a850_png_ptr) == 0x414, "Struct_14119a850_png_ptr layout");
 }
 
-extern "C" long long png_write_sig(char* a1);  // 1411af710
-extern "C" void png_warning_a16f0(char* a1, const char* a2);  // 1411a16f0
-extern "C" void png_write_IHDR(char* a1, unsigned int a2, unsigned int a3, int a4, int a5, int a6, int a7, int a8);  // 1411ac3e0
-extern "C" void WritePNGGammaChunk_ae690(char* a1, double a2);  // 1411ae690
-extern "C" long long png_write_sRGB(char* a1, int a2);  // 1411af620
-extern "C" void png_write_iCCP(void* Buf, const char* a2, int a3, const unsigned char* a4, int a5);  // 1411ae9b0
-extern "C" void png_write_sBIT(char* a1, void* a2, int a3);  // 1411af0c0
-extern "C" void png_write_cHRM(char* a1, double a2, double a3, double a4, double a5, double a6, double a7, double a8, double a9);  // 1411acc10
-extern "C" int png_handle_as_unknown(char* a1, void* a2);  // 1411971c0
-extern "C" long long png_write_chunk_end_ad240(char* a1, long long a2, long long a3, long long a4);  // 1411ad240
+extern "C" long long png_write_sig(char* self);  // 1411af710
+extern "C" void png_warning_a16f0(char* readContext, const char* message);  // 1411a16f0
+extern "C" void png_write_IHDR(char* png_ptr, unsigned int width, unsigned int height, int bit_depth, int color_type, int compression_type, int filter_type, int interlace_type);  // 1411ac3e0
+extern "C" void WritePNGGammaChunk_ae690(char* stream, double gamma);  // 1411ae690
+extern "C" long long png_write_sRGB(char* self, int intent);  // 1411af620
+extern "C" void png_write_iCCP(void* Buf, const char* keyword, int compressionType, const unsigned char* profile, int profileLen);  // 1411ae9b0
+extern "C" void png_write_sBIT(char* png_ptr, void* sbit, int color_type);  // 1411af0c0
+extern "C" void png_write_cHRM(char* png_ptr, double white_x, double white_y, double red_x, double red_y, double green_x, double green_y, double blue_x, double blue_y);  // 1411acc10
+extern "C" int png_handle_as_unknown(char* png, void* name);  // 1411971c0
+extern "C" long long png_write_chunk_end_ad240(char* a1, long long a2, long long a3, long long length);  // 1411ad240
 
 namespace {
 struct PngUnknownChunk {

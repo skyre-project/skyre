@@ -31,11 +31,11 @@ inline int codeA(int b) {  // low nibble form
 }
 }
 
-extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* a2, int a3, int a4) {
-    unsigned char cnt = a2->unk21;
+extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* manifold /* src: GUESS (low) */, int a3, int a4) {
+    unsigned char cnt = manifold->unk21;
     if (cnt < 3) return;
-    if (a2->unk20 >= 4) {
-        a2->unk22 = 1;
+    if (manifold->unk20 >= 4) {
+        manifold->unk22 = 1;
         return;
     }
     int h3 = a3 >> 4;
@@ -44,7 +44,7 @@ extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* a2, int a3, int
     int v10 = (h4 & 1) ? 0 : 2 - ((h4 & 2) != 0);
     int m0 = 0, m1 = 0;
     long long v14 = v10, v15 = v8;
-    unsigned char* p = (unsigned char*)a2;
+    unsigned char* p = (unsigned char*)manifold;
     long long n = cnt;
     do {
         unsigned char b = p[0];
@@ -74,5 +74,5 @@ extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* a2, int a3, int
         p += 4;
         --n;
     } while (n);
-    a2->unk22 = ((m0 & 0x555555) == 0 && (m1 & 0x555555) == 0);
+    manifold->unk22 = ((m0 & 0x555555) == 0 && (m1 & 0x555555) == 0);
 }

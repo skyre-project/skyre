@@ -7,16 +7,16 @@
 
 extern "C" void hkpMoppCodeGenerator_resize(void*);  // 14112b220
 extern "C" void hkpMoppCodeGenerator_addCommand16(void*, unsigned, unsigned);  // 14112ea80
-extern "C" long long sub_14112e380(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, unsigned a2, short a3) {
-    char highByte = a3 >> 8;
+extern "C" long long sub_14112e380(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, unsigned offset /* src: GUESS (medium) */, short count /* src: GUESS (medium) */) {
+    char highByte = count >> 8;
     hkpMoppCodeGenerator* unk20 = (hkpMoppCodeGenerator*)(char*)self->unk20;
-    *(char*)((char*)unk20->unk18 - (int)(unk20->unk14)++ + unk20->unk10 - 1) = a3;
+    *(char*)((char*)unk20->unk18 - (int)(unk20->unk14)++ + unk20->unk10 - 1) = count;
     if (unk20->unk14 >= unk20->unk10)
         hkpMoppCodeGenerator_resize(unk20);
     hkpMoppCodeGenerator* object = (hkpMoppCodeGenerator*)(char*)self->unk20;
     *(char*)((char*)object->unk18 - (int)(object->unk14)++ + object->unk10 - 1) = highByte;
     if (object->unk14 >= object->unk10)
         hkpMoppCodeGenerator_resize(object);
-    hkpMoppCodeGenerator_addCommand16((char*)self->unk20, 0xD, a2);
+    hkpMoppCodeGenerator_addCommand16((char*)self->unk20, 0xD, offset);
     return 5;
 }

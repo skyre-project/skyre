@@ -7,7 +7,7 @@
 
 
 extern "C" long long hkMap_getWithDefault_pairKey(void* self, void* key, int flag);  // 140b712c0
-extern "C" __int64 hkMapBase_remove_714f0(void* a1, __m128i* a2);  // 140b714f0
+extern "C" __int64 hkMapBase_remove_714f0(void* self, __m128i* a2);  // 140b714f0
 extern "C" void BSTScatterTable_Insert_71400(void* self, void* tbl, void* key, long long idx);  // 140b71400
 extern "C" char DAT_1420bce08[];
 

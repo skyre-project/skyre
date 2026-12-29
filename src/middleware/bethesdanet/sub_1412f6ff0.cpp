@@ -40,7 +40,7 @@ struct Blk {
 };
 }
 
-extern "C" long long sub_1412f6ff0(long long a1, long long a2, long long a3, long long a4) {
+extern "C" long long sub_1412f6ff0(long long a1, long long a2, long long ticks /* src: GUESS (medium) */, long long a4) {
     SP sp;
     Out out;
     Blk blk;
@@ -53,7 +53,7 @@ extern "C" long long sub_1412f6ff0(long long a1, long long a2, long long a3, lon
         blk.v15 = 0;
         out.b = 2;
         bnet_SharedOperation_GetUser((void*)a2, &sp);
-        bnet_StartSessionRequest_f5e40((void*)a1, 1, sp.p, &out, (void*)a3, (void*)a4);
+        bnet_StartSessionRequest_f5e40((void*)a1, 1, sp.p, &out, (void*)ticks, (void*)a4);
         volatile Struct_1412f6ff0_v7* controlBlock = (Struct_1412f6ff0_v7*)sp.c;
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {

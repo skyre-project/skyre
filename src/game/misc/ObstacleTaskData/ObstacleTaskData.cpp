@@ -252,15 +252,15 @@ extern "C" char* DAT_1431df208;
 extern "C" char* DAT_1421a05a8;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NavMesh_ctor(void* self);  // 1404b8f60
-extern "C" long long NavMesh_CopyFrom(char* a1, char** a2);  // 1404bc2b0
+extern "C" long long NavMesh_CopyFrom(char* self, char** srcPtr);  // 1404bc2b0
 extern "C" int ObstacleTaskData_SortOperationsFunction(const void* a1, const void* a2);  // 1404d5a30
-extern "C" void QuickSortRecords_d65d0(long long* a1, int (*a2)(const void*, const void*), unsigned a3, unsigned a4);  // 1404d65d0
-extern "C" unsigned char BSNavmesh_AddObstacle(void* a1, void* a2, void* a3);  // 1411e5ef0
-extern "C" unsigned char BSNavmesh_RemoveObstacle_e5fa0(void* a1, void* a2, void* a3);  // 1411e5fa0
-extern "C" unsigned char BSNavmesh_AddClosedDoor(void* a1, void* a2, void* a3);  // 1411e68e0
-extern "C" unsigned char BSNavmesh_RemoveClosedDoor(void* a1, unsigned a2);  // 1411e6bc0
-extern "C" PathingDoor* Pathing_MakePathingDoor(char* a1, unsigned int a2);  // 1404db760
-extern "C" unsigned long NavMeshObstacleManager_AddProcessedTask(char* a1, ObstacleTaskData* a2);  // 1404cabe0
+extern "C" void QuickSortRecords_d65d0(long long* records, int (*compare)(const void*, const void*), unsigned lo, unsigned hi);  // 1404d65d0
+extern "C" unsigned char BSNavmesh_AddObstacle(void* self, void* a2, void* a3);  // 1411e5ef0
+extern "C" unsigned char BSNavmesh_RemoveObstacle_e5fa0(void* self, void* key, void* a3);  // 1411e5fa0
+extern "C" unsigned char BSNavmesh_AddClosedDoor(void* self, void* handle, void* objRef);  // 1411e68e0
+extern "C" unsigned char BSNavmesh_RemoveClosedDoor(void* self, unsigned a2);  // 1411e6bc0
+extern "C" PathingDoor* Pathing_MakePathingDoor(char* self, unsigned int a2);  // 1404db760
+extern "C" unsigned long NavMeshObstacleManager_AddProcessedTask(char* self, ObstacleTaskData* item);  // 1404cabe0
 namespace {
 // refcount at +off; destroyed through vtable slot 0 (this, 1)
 struct Struct_ObstacleTaskData_counted {

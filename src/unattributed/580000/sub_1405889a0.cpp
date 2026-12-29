@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1405889a0_slot) == 0x8, "Struct_1405889a0_slot layou
 struct Opaque_1405889a0_target;
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" void BSPlatform_ContentId_SetFromPath(void* a1, const char* a2);  // 14125ad40
+extern "C" void BSPlatform_ContentId_SetFromPath(void* self, const char* path);  // 14125ad40
 extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1405889a0(Struct_1405889a0_slot* slot /* src: GUESS (medium) */, Opaque_1405889a0_target* target /* src: GUESS (low) */) {

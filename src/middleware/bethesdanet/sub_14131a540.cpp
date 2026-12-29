@@ -5,7 +5,7 @@ extern "C" void bnet_Logger_Write(long long, int, const char*, char*, void*);  /
 extern "C" char DAT_1420d503d;
 extern "C" int DAT_1420d5044;
 
-extern "C" void sub_14131a540(long long a1, char* a2, ...) {
+extern "C" void sub_14131a540(long long level /* src: GUESS (medium) */, char* format /* src: GUESS (medium) */, ...) {
     if (DAT_1420d503d)
-        bnet_Logger_Write(a1, g_bnet_LogCategory_BdkUser, "BDK User", a2, (char*)&a2 + 8);
+        bnet_Logger_Write(level, g_bnet_LogCategory_BdkUser, "BDK User", format, (char*)&format + 8);
 }

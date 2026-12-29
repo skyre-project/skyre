@@ -109,7 +109,7 @@ inline char* lockWeak(char** slot) {
 }
 }
 
-extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: GUESS (low) */, unsigned a3) {
+extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct_140dd75b0_a2* object /* src: GUESS (low) */, unsigned numButtons /* src: GUESS (low) */) {
     Struct_140d8e120* weakProxy = 0;
     Struct_140dd75b0_v7* v7 = (Struct_140dd75b0_v7*)lockWeak((char**)&object->unk10);
     if (v7)
@@ -124,7 +124,7 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
     char wasHandled = 0;
     char focusHandled = 0;
     long long ret = result;
-    if (a3) {
+    if (numButtons) {
         while (true) {
             unsigned buttonBit = (unsigned char)(1 << index);
             if (((changedButtons >> index) & 1) != 0) {
@@ -132,10 +132,10 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
                 if (!toLabel31) {
                     if ((buttonBit & object->unk18) == 0 && v7) {
                         if ((object->unk2C & 4) != 0) {
-                            fire((char*)v7, index ? 0x100000 : 0x800, index, a1, 0);
+                            fire((char*)v7, index ? 0x100000 : 0x800, index, mouseIndex, 0);
                         } else {
                             if ((v7->unkE8 & 0x2000) == 0)
-                                fire((char*)v7, index ? 0x200000 : 0x1000, index, a1, 0);
+                                fire((char*)v7, index ? 0x200000 : 0x1000, index, mouseIndex, 0);
                             wasHandled = 1;
                         }
                     }
@@ -143,7 +143,7 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
                 if (toLabel31 || (buttonBit & object->unk1C) == 0) {
                     if ((buttonBit & object->unk18) != 0) {
                         if (v7)
-                            fire((char*)v7, index ? 0x80000 : 0x400, index, a1, 0);
+                            fire((char*)v7, index ? 0x80000 : 0x400, index, mouseIndex, 0);
                         isSet = true;
                     }
                 }
@@ -160,7 +160,7 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
                             } else {
                                 v30 = 0xff;
                             }
-                            fire((char*)v7, index ? 0x800000 : 0x10000, index, a1, v30);
+                            fire((char*)v7, index ? 0x800000 : 0x10000, index, mouseIndex, v30);
                         }
                         isSet = false;
                     }
@@ -168,7 +168,7 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
                     if (v7) {
                         unsigned char c = v7->unkF1;
                         v7->unkF1 = c + 1;
-                        fire((char*)v7, index ? 0x400000 : 0x8000, index, a1, c);
+                        fire((char*)v7, index ? 0x400000 : 0x8000, index, mouseIndex, c);
                     }
                     isSet = true;
                 }
@@ -180,14 +180,14 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
                     unsigned char c = v11->unkF1;
                     v7 = (Struct_140dd75b0_v7*)v11;
                     v11->unkF1 = c + 1;
-                    fire((char*)v11, index ? 0x400000 : 0x8000, index, a1, c);
+                    fire((char*)v11, index ? 0x400000 : 0x8000, index, mouseIndex, c);
                     isSet = true;
                     done = true;
                 }
                 (void)done;
             }
             ++index;
-            if (index >= a3) {
+            if (index >= numButtons) {
                 result = object->unk18;
                 ret = result;
                 focusHandled = wasHandled;
@@ -205,7 +205,7 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
             } else {
                 v27 = 0xff;
             }
-            fire((char*)v7, 0x4000, 0, a1, v27);
+            fire((char*)v7, 0x4000, 0, mouseIndex, v27);
         }
         if (v11)
             ++v11->unk08;
@@ -215,7 +215,7 @@ extern "C" long long sub_140dd75b0(int a1, Struct_140dd75b0_a2* object /* src: G
         if (v11) {
             unsigned char c = v11->unkF1;
             v11->unkF1 = c + 1;
-            fire((char*)v11, 0x2000, 0, a1, c);
+            fire((char*)v11, 0x2000, 0, mouseIndex, c);
         }
         isSet = true;
     }

@@ -23,7 +23,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile_ctor(void* self, void* a2);  // 1404271b0
+extern "C" BSResourceFaceGenBinaryFile* BSResourceFaceGenBinaryFile_ctor(void* self, void* aFileType);  // 1404271b0
 extern "C" bool BSResourceFaceGenBinaryFile_openForRead_271e0(void* self, void* str, void* a3);  // 1404271e0
 extern "C" void BSResourceFaceGenBinaryFile_close(void* self);  // 140427720
 extern "C" void FutBinaryFileC_dtor(void* self);  // 140427820

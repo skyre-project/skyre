@@ -36,7 +36,7 @@ struct Struct_1411b6cf0_this {
 };
 static_assert(sizeof(Struct_1411b6cf0_this) == 0x30, "Struct_1411b6cf0_this layout");
 }
-extern "C" long long BSPathingLocation_Read(void* a1, BSPathingStreamRead* a2);  // 1411b81e0
+extern "C" long long BSPathingLocation_Read(void* self, BSPathingStreamRead* aStream);  // 1411b81e0
 namespace {
 // Struct_1411b6cf0_handle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6cf0_handle {

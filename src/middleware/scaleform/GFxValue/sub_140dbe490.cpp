@@ -35,14 +35,14 @@ struct Struct_140dbe490_a1 {
 };
 static_assert(sizeof(Struct_140dbe490_a1) == 0x120, "Struct_140dbe490_a1 layout");
 }
-extern "C" void GASCFunctionObject_ctor_16080(char* self, void** a2, void* fn);  // 140d16080
+extern "C" void GASCFunctionObject_ctor_16080(char* self, void** str, void* fn);  // 140d16080
 extern "C" char GASKeyCtorFunction_GlobalCtor(char* a1);  // 140dbf350
-extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(void** a2, char* sub20);  // 140db95c0
+extern "C" void GASAsBroadcaster_InitializeInstance_b95c0(void** stringContext, char* sub20);  // 140db95c0
 extern "C" long long GASStringManager_CreateConstStringNode(void* strMgr, const char* s, unsigned long long, int flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* v);  // 140d0be30
-extern "C" void GASNameFunction_AddConstMembers(char* sub20, void** a2, void* tbl, int flags);  // 140d1d920
-extern "C" void GFxMovieRoot_SetKeyboardListener(void* a3, char* sub70);  // 140d52040
+extern "C" void GASNameFunction_AddConstMembers(char* sub20, void** ctx, void* tbl, int flags);  // 140d1d920
+extern "C" void GFxMovieRoot_SetKeyboardListener(void* self, char* sub70);  // 140d52040
 
 extern "C" char vtbl_141a358b0[];
 extern "C" char vtbl_141a35938[];

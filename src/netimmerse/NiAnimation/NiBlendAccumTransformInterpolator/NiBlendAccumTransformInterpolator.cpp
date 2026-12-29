@@ -188,7 +188,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" void NiQuatTransform_LoadBinary(char* self, NiStream* a2);  // 140f60100
+extern "C" void NiQuatTransform_LoadBinary(char* self, NiStream* kStream);  // 140f60100
 extern "C" void NiMatrix3_LoadBinary(float* m, NiStream* owner);  // 140edfae0
 extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;

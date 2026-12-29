@@ -6,8 +6,8 @@
 struct IAllocatorFunctor;
 struct ScrapArray;
 
-extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* a1, void* a2, void* a3);  // 140569300
-extern "C" char GJKDoSimplex(void* a1, void* a2);  // 1405695b0
+extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* outPoint, void* capsule, void* dir);  // 140569300
+extern "C" char GJKDoSimplex(void* simplex, void* direction);  // 1405695b0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0

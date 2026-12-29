@@ -130,7 +130,7 @@ extern "C" char DAT_1420e0050[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void operator_delete_sized(void*, size_t) noexcept;  // 1415a743c
 typedef void* (*Fn1401f0920)(void*, long long);
-extern "C" void* BSSimpleList_GROUP_REACTION_ptr64_RemoveAll(void** a1, Fn1401f0920 a2, Opaque_1401f0920_ctx* a3);
+extern "C" void* BSSimpleList_GROUP_REACTION_ptr64_RemoveAll(void** head, Fn1401f0920 callback, Opaque_1401f0920_ctx* a3);
 namespace {
 struct TagScope {
     unsigned old;

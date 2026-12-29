@@ -21,7 +21,7 @@ extern "C" void RefCountImpl_AddRef(char* a);  // 140cf31e0
 extern "C" void RefCountImpl_Release(char* a);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(char* a);  // 140cf3270
 
-extern "C" char* sub_140e17ec0(GFxFontResource* self, char* pfont, void** a3) {
+extern "C" char* sub_140e17ec0(GFxFontResource* self, char* pfont, void** src /* src: GUESS (medium) */) {
     (*(void**)self) = GFxResource_vftable;
     self->RefCount = 1;
     (*(void**)self) = GFxFontResource_vftable;
@@ -49,7 +49,7 @@ extern "C" char* sub_140e17ec0(GFxFontResource* self, char* pfont, void** a3) {
     self->pTGData = fontData;
     self->HandlerArrayFlag = 0;
     self->pHandler = 0;
-    GFxResourceKey_assign((void**)&self->unk30, a3);
+    GFxResourceKey_assign((void**)&self->unk30, src);
     self->LowerCaseTop = 0;
     return (char*)self;
 }

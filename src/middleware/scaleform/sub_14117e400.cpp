@@ -6,11 +6,11 @@
 #include <string.h>
 #include <stdint.h>
 
-extern "C" int inflate_95710(uint8_t* param_1, int param_2);  // 140a95710
+extern "C" int inflate_95710(uint8_t* stream, int flushMode);  // 140a95710
 extern "C" int inflateEnd(char* s);  // 140a96fb0
-extern "C" unsigned long long GFxLogBase_GFxStream_LogError(char* a1, long long a2, ...);  // 140d63480
-extern "C" unsigned int GFxStream_ReadToBuffer(char* a1, char* a2, unsigned int a3);  // 140d798a0
-extern "C" long long GFxStream_SetPosition(char* a1, int a2);  // 140d79cc0
+extern "C" unsigned long long GFxLogBase_GFxStream_LogError(char* self, long long format, ...);  // 140d63480
+extern "C" unsigned int GFxStream_ReadToBuffer(char* self, char* destination, unsigned int size);  // 140d798a0
+extern "C" long long GFxStream_SetPosition(char* self, int position);  // 140d79cc0
 extern "C" int sub_1411964c0(char* a, char* b, char* c, char* d);
 
 namespace {

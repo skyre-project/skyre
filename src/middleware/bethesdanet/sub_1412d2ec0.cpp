@@ -10,9 +10,9 @@ struct Struct_1412d2ec0_a1 {
 };
 static_assert(sizeof(Struct_1412d2ec0_a1) == 0x10, "Struct_1412d2ec0_a1 layout");
 }
-extern "C" void* bnet_std_Functional_ctor_d0780(void* out, void** in, void* a3, unsigned long long a4);  // 1412d0780
+extern "C" void* bnet_std_Functional_ctor_d0780(void* out, void** in, void* buffer, unsigned long long room);  // 1412d0780
 
-extern "C" void* sub_1412d2ec0(Struct_1412d2ec0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412d2ec0(Struct_1412d2ec0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     struct Tmp {
         unsigned long long f0;
         void (*f1)(unsigned long long);
@@ -20,7 +20,7 @@ extern "C" void* sub_1412d2ec0(Struct_1412d2ec0_a1* self /* src: GUESS (medium) 
     try {
         Tmp t;
         void* unk08 = self->unk08;
-        unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_d0780(&t, &unk08, a3, a4);
+        unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_d0780(&t, &unk08, buffer, room);
         out[0] = functional[0];
         out[1] = functional[1];
         functional[0] = 0;

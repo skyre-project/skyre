@@ -20,13 +20,14 @@ static_assert(sizeof(Struct_14093cd80_a1) == 0x18, "Struct_14093cd80_a1 layout")
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_14093cd80(Struct_14093cd80_a1* array /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long* where /* src: GUESS (medium) */) {
     int unk10 = array->unk10;
-    long long v6 = (*where - (long long)array->unk00) >> 2;
-    BSTArrayBase_MoveItems(&array->unk10, (char*)array->unk00, v6, unk10 - (unk10 - (int)v6 != 1), (unk10 - (int)v6 != 1), 4);
+    long long dstIdx = (*where - (long long)array->unk00) >> 2;
+    BSTArrayBase_MoveItems(&array->unk10, (char*)array->unk00, dstIdx, unk10 - (unk10 - (int)dstIdx != 1), (unk10 - (int)dstIdx != 1), 4);
     if ((array->unk10)-- == 1)
         *out = 0;
     else
-        *out = (unsigned long long)&((Struct_Container_data_el_2*)array->unk00)[(unsigned)v6];
+        *out = (unsigned long long)&((Struct_Container_data_el_2*)array->unk00)[(unsigned)dstIdx];
     return out;
 }

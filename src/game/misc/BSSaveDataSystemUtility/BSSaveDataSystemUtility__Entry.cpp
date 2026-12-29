@@ -36,8 +36,8 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" bool BGSSaveLoadManager_IsSaveFileNameGenerated(const char* a1);  // 14159ab60
-extern "C" bool BGSSaveLoadManager_IsSaveFileNameAutosave(const char* a1);  // 14159aba0
-extern "C" bool BGSSaveLoadManager_IsSaveFileNameQuicksave(const char* a1);  // 14159abe0
+extern "C" bool BGSSaveLoadManager_IsSaveFileNameAutosave(const char* self);  // 14159aba0
+extern "C" bool BGSSaveLoadManager_IsSaveFileNameQuicksave(const char* self);  // 14159abe0
 extern "C" void BSSaveDataSystemUtility_Entry_SetSaveType(char* a, unsigned int b);  // 14159af70
 extern "C" void BSString_Split(const char* str, const char* delim, void* arr, bool flag);  // 14159cce0
 extern "C" __declspec(dllimport) unsigned long __cdecl strtoul(const char* str, char** endptr, int base);

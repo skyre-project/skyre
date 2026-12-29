@@ -82,12 +82,12 @@ struct Variant {
 extern "C" char* DAT_1432590b0;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" char TESQuest_SetStage(char* a1, unsigned short a2);  // 1403d0dc0
-extern "C" bool GameScript_QuestCallbackMgr_WaitForQuestStage(char* a1, unsigned int a2, unsigned int a3, unsigned int a4, void* a5);  // 1409c6480
-extern "C" long long RemoveEntryByValue(char* a1, int a2, int a3);  // 1409c8bb0
-extern "C" void ScatterTable_Clear_cae60(char* a1);  // 1409cae60
-extern "C" bool SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks(char* a1, unsigned* a2, volatile long** a3);  // 1409cb510
-extern "C" bool BSTHashMap_Erase_cc6d0(char* a1, unsigned* a2);  // 1409cc6d0
+extern "C" char TESQuest_SetStage(char* self, unsigned short stageID);  // 1403d0dc0
+extern "C" bool GameScript_QuestCallbackMgr_WaitForQuestStage(char* self, unsigned int key, unsigned int a3, unsigned int a4, void* a5);  // 1409c6480
+extern "C" long long RemoveEntryByValue(char* self, int key, int matchValue);  // 1409c8bb0
+extern "C" void ScatterTable_Clear_cae60(char* self);  // 1409cae60
+extern "C" bool SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks(char* self, unsigned* key, volatile long** outRef);  // 1409cb510
+extern "C" bool BSTHashMap_Erase_cc6d0(char* map, unsigned* key);  // 1409cc6d0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c

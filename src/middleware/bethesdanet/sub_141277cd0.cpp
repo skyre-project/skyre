@@ -54,15 +54,15 @@ struct Obj3 : Rec {
 static_assert(sizeof(Obj3) == 0x40, "");
 }
 
-extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* object /* src: GUESS (low) */, void* a3, const char* a4, Arr* a5) {
+extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* object /* src: GUESS (low) */, void* a3, const char* src /* src: GUESS (medium) */, Arr* array /* src: GUESS (medium) */) {
     Rec v18;
     Obj3 v23;
     unsigned index = 0;
     bool found = false;
 
-    if (a5->count) {
+    if (array->count) {
         for (;;) {
-            Ent* ent = a5->data + index;
+            Ent* ent = array->data + index;
             Rg tmp;
             BSPlatform_ContentId_ContentId_Copy(&tmp.r, ent);
             tmp.p28 = ent->p28;
@@ -86,7 +86,7 @@ extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* objec
                 found = true;
                 break;
             }
-            if (++index >= a5->count)
+            if (++index >= array->count)
                 break;
         }
     }
@@ -102,9 +102,9 @@ extern "C" void sub_141277cd0(void* unusedArg /* src: GUESS (low) */, Rec* objec
     v23.s30.data = 0;
     v23.s30.len = 0;
     v23.s30.cap = 0;
-    BSString_Set_0d710(&v23.s30, a4, 0);
+    BSString_Set_0d710(&v23.s30, src, 0);
     BSPlatform_ContentId_dtor((char*)copy);
-    BSTArray_Entry_push_back(a5, &v23);
+    BSTArray_Entry_push_back(array, &v23);
     FreeBlockAndNull((void**)&v23.s30);
     BSPlatform_ContentId_dtor((char*)&v23);
     BSPlatform_ContentId_dtor((char*)object);

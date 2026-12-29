@@ -485,7 +485,7 @@ struct LockGuard_14016e8a0 {
 };
 }
 struct TESObjectREFR;
-extern "C" BSExtraData* ExtraDataList_SetStartingPositionPtr(void* param_1, TESObjectREFR* param_2);  // 14015f5a0
+extern "C" BSExtraData* ExtraDataList_SetStartingPositionPtr(void* self, TESObjectREFR* param_2);  // 14015f5a0
 extern "C" char DAT_1417ea6d8[];
 // 140ce3520
 namespace {
@@ -511,7 +511,7 @@ struct LockGuard_140172180 {
 }
 struct ExtraAliasInstanceArray;
 struct IDebugText;
-extern "C" long long ExtraAliasInstanceArray_PrinttoDebugtxtPackageList(ExtraAliasInstanceArray* a1, IDebugText* a2);  // 1401880b0
+extern "C" long long ExtraAliasInstanceArray_PrinttoDebugtxtPackageList(ExtraAliasInstanceArray* self, IDebugText* printer);  // 1401880b0
 namespace {
 // Struct_1401734d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401734d0_rec {

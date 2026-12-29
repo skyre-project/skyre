@@ -59,9 +59,9 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" float BSFixedString_Release(void*);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" __int64 sub_1414997e0(ScriptBTreeEntry* a1, __int64 a2, unsigned int a3);
-extern "C" void sub_141499b10(void* a1, unsigned int a2, const void* a3, unsigned int a4, unsigned int a5);
-extern "C" char* BSTBTreePolicy_NewNode_99b90(char* a1);  // 141499b90
+extern "C" __int64 sub_1414997e0(ScriptBTreeEntry* dst, __int64 table, unsigned int index);
+extern "C" void sub_141499b10(void* dst, unsigned int a2, const void* src, unsigned int a4, unsigned int count);
+extern "C" char* BSTBTreePolicy_NewNode_99b90(char* pool);  // 141499b90
 extern "C" void sub_141499be0(long long a1, unsigned int a2, int a3);
 
 namespace {

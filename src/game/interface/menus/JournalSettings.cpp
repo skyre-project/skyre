@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" unsigned int GetSetting_bGeneralSubtitles_Interface(void*);
 extern "C" unsigned int GetSetting_bDialogueSubtitles_Interface(void*);
-extern "C" char GFxValue_ObjectInterface_GetElement(void* a1, void* a2, int a3, void* a4);
+extern "C" char GFxValue_ObjectInterface_GetElement(void* a1, void* a2, int a3, void* tag);
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, void* tag, void* obj);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);

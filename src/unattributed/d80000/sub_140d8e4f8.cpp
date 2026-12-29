@@ -7,7 +7,7 @@ struct Opaque_140d8e4f8_self;
 // Opaque_140d8e7c0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d8e7c0_a1;
 
-extern "C" void* sub_140d8e7c0(Opaque_140d8e7c0_a1* a1, char a2);
+extern "C" void* sub_140d8e7c0(Opaque_140d8e7c0_a1* self, char flags);
 
 extern "C" void* sub_140d8e4f8(Opaque_140d8e4f8_self* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (medium) (passed through to sub_140d8e7c0 unchanged) */) {
     char* base = (char*)self - 0x98;

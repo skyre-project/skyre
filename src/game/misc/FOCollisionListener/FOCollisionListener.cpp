@@ -42,10 +42,10 @@ struct Struct_1403fbcc0_d2 {
 static_assert(sizeof(Struct_1403fbcc0_d2) == 0x30, "Struct_1403fbcc0_d2 layout");
 }
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
-extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
-extern "C" float hkpContactPoint_GetSeparatingVelocity(char* a1, char* a2, char* a3, char* a4, void* a5);  // 140b53110
-extern "C" unsigned int GetMaterial_fc940(void* a1, unsigned int a2);  // 1403fc940
-extern "C" void GrenadeProjectile_ReportCollision_ebe00(void* a1, void* a2);  // 1407ebe00
+extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
+extern "C" float hkpContactPoint_GetSeparatingVelocity(char* bodyA, char* bodyB, char* a3, char* centerB, void* contactPoint);  // 140b53110
+extern "C" unsigned int GetMaterial_fc940(void* slots, unsigned int slotIdx);  // 1403fc940
+extern "C" void GrenadeProjectile_ReportCollision_ebe00(void* self, void* a2);  // 1407ebe00
 extern "C" float DAT_1417f423c;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_14209e2c0;

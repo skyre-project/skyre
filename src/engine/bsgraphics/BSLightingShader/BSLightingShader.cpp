@@ -591,15 +591,15 @@ extern "C" int DAT_1420d8cec;
 extern "C" float DAT_1420d86e0;
 extern "C" float DAT_1420d86f8;
 extern "C" float DAT_143436408;
-extern "C" long long BSLightingShader_SetTransposedMatrixConstant(void* a1, float* a2, unsigned int a3);  // 14154b6a0
+extern "C" long long BSLightingShader_SetTransposedMatrixConstant(void* self, float* src, unsigned int index);  // 14154b6a0
 extern "C" unsigned long long BSShaderManager_GetCurrentAccumulator();  // 1414ecb90
 extern "C" long long sub_14154c600(LightingConstantBuffer* a1, char* a2, Struct_14154c600* a3, char a4);
-extern "C" void BSLightingShader_FillLightConstantBuffers(void* a1, void* a2, const void* a3, int a4, int a5, float a6, int a7);  // 14154bb90
+extern "C" void BSLightingShader_FillLightConstantBuffers(void* a1, void* a2, const void* a3, int lightCount, int a5, float a6, int a7);  // 14154bb90
 extern "C" void NiTransform_ToCameraRelativeMatrix(float* dst, const float* src);  // 1415170c0
 extern "C" void* BSUtilities_GetInverseWorldMatrix(float* a1, long long a2, float* a3);  // 140fdeec0
-extern "C" void* D3DXVec3TransformNormal_a9c96(void* a1, const void* a2, const void* a3);  // 1415a9c96
+extern "C" void* D3DXVec3TransformNormal_a9c96(void* out, const void* vec, const void* matrix);  // 1415a9c96
 extern "C" void* D3DXVec3Normalize_a9c90(void* pOut, const void* pV);  // 1415a9c90
-extern "C" void* D3DXVec3TransformCoord_a9ca2(void* a1, const void* a2, const void* a3);  // 1415a9ca2
+extern "C" void* D3DXVec3TransformCoord_a9ca2(void* out, const void* a2, const void* a3);  // 1415a9ca2
 extern "C" void* D3DXMatrixMultiply(void* pOut, const void* pM1, const void* pM2);  // 1415a9c7e
 // D3DXMatrixMultiply
 namespace {
@@ -638,7 +638,7 @@ __forceinline void WithPrevEye(unsigned long long* vcb /* src: GUESS (medium) */
 }
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" __declspec(thread) char flag_tls9ec;
-extern "C" uint64_t BSLightingShader_FlushShaderLoads(BSLightingShader* a1);  // 14154afb0
+extern "C" uint64_t BSLightingShader_FlushShaderLoads(BSLightingShader* self);  // 14154afb0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 struct BSFogProperty;
 // Opaque_14154c010_dstSlot0: an object the code only passes on; src: SHAPE (class not known)

@@ -63,7 +63,7 @@ extern "C" unsigned DAT_143350a90;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
-extern "C" long long BSTArray_ConstructDefaultItems_18440(long long* a1, unsigned int a2, unsigned int a3);  // 141218440
+extern "C" long long BSTArray_ConstructDefaultItems_18440(long long* recordTable, unsigned int index, unsigned int count);  // 141218440
 extern "C" long long DestructEntryRange(char** a1, unsigned int a2, unsigned int a3);  // 141218480
 
 // sub_141217fc0  name: MovementMessageWarpToMultiple::MovementMessageWarpToMultiple  // src: FO4_PDB (??0MovementMessageWarpToMultiple@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.3, 5.3 above the next one)

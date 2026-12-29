@@ -3,7 +3,7 @@
 #include "types/hkgpConvexHull.h"
 #include <stdint.h>
 
-extern "C" __int64 hkgpConvexHullImpl_generateIndexedFaces(void* a1, __int64 a2, __int64 a3, bool a4, bool a5);  // 1410f7740
+extern "C" __int64 hkgpConvexHullImpl_generateIndexedFaces(void* hull, __int64 faceSizes, __int64 indices, bool a4, bool rotateToWidestCorner);  // 1410f7740
 
 extern "C" __int64 sub_1410f5270(hkgpConvexHull* self, int inputs, __int64 verticesPerFace, __int64 indices, char maximizeArea) {
     return hkgpConvexHullImpl_generateIndexedFaces(self->data, verticesPerFace, indices, inputs == 0, maximizeArea != 0);

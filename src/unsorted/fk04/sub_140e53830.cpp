@@ -49,7 +49,7 @@ struct Struct_140e53830_a1 {
 static_assert(sizeof(Struct_140e53830_a1) == 0x78, "Struct_140e53830_a1 layout");
 }
 
-extern "C" char GFxTextEditorKit_ScrollToPosition(ScaleformTextEditState* a1, unsigned long long a2, char a3, char a4);  // 140e53520
+extern "C" char GFxTextEditorKit_ScrollToPosition(ScaleformTextEditState* self, unsigned long long a2, char a3, char a4);  // 140e53520
 
 extern "C" char sub_140e53830(Struct_140e53830_a1* editor /* src: GUESS (medium) */, u64 position /* src: GUESS (medium) */) {
     Struct_140e53830_inner* inner = (Struct_140e53830_inner*)editor->unk18;

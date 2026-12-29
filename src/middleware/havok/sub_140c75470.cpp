@@ -23,9 +23,9 @@ extern "C" char DAT_141a193e8[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void hkPlatformObjectWriter_ctor(void* p, void* src, char*, int b);  // 140cb9ff0
-extern "C" void hkBinaryPackfileWriter_fillSectionHeaders(void* a1, void* blob);  // 140c75700
+extern "C" void hkBinaryPackfileWriter_fillSectionHeaders(void* self, void* blob);  // 140c75700
 extern "C" void saveFileHeader(void* a, void* b, void* c, unsigned int d);  // 140c768d0
-extern "C" void hkBinaryPackfileWriter_writeAllObjects(void* a1, void* blob);  // 140c75810
+extern "C" void hkBinaryPackfileWriter_writeAllObjects(void* self, void* blob);  // 140c75810
 extern "C" void hkBinaryPackfileWriter_doDeferredWrites(void* a1, void* blob, unsigned int d);  // 140c760c0
 extern "C" void hkBinaryPackfileWriter_SaveContext_dtor(void* blob);  // 140c765a0
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560

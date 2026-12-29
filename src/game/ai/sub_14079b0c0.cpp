@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14079b0c0_array) == 0x18, "Struct_14079b0c0_array la
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" char sub_14079adb0(PathingStreamLoadGame* a1, void* elem);
+extern "C" char sub_14079adb0(PathingStreamLoadGame* self, void* elem);
 extern "C" void ReleaseRefRange_9ac40(MovementControllerRefArray* arr, unsigned int want, unsigned int n);  // 14079ac40
 
 extern "C" char sub_14079b0c0(PathingStreamLoadGame* self /* src: GUESS (medium) */, MovementControllerRefArray* array /* src: GUESS (medium) */) {

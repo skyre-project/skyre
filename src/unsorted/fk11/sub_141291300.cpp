@@ -7,7 +7,7 @@ struct Opaque_141291300_mgr;
 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" bool sub_1412fcaf0();
-extern "C" __int64 bnet_Engine_Stop(char* a1, long long* a2);  // 1412fef40
+extern "C" __int64 bnet_Engine_Stop(char* self, long long* onStopped);  // 1412fef40
 
 namespace {
 struct ScopedResource {

@@ -77,7 +77,7 @@ struct TagScope {
     ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
+extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80

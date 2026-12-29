@@ -57,7 +57,7 @@ struct Struct_140671c80_handle {
 };
 static_assert(sizeof(Struct_140671c80_handle) == 0x8, "Struct_140671c80_handle layout");
 }
-extern "C" void TransferQueueItems(void* a1p, void* a2p);  // 1406b77a0
+extern "C" void TransferQueueItems(void* srcListPtr, void* dstListPtr);  // 1406b77a0
 extern "C" void Free_e3eb0(Struct_14021eab0* unused, Struct_140218000* p);  // 140ce3eb0
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 namespace {
@@ -99,10 +99,10 @@ struct NiNode;
 struct Actor;
 struct Obj;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" void VerletSimulation_AddGeometry(void* a1, NiNode* a2, unsigned int a3);  // 140601320
+extern "C" void VerletSimulation_AddGeometry(void* self, NiNode* node, unsigned int pinCount);  // 140601320
 extern "C" unsigned int VerletSimulation_AddCapsule(void* a1, NiNode* a2, float a3, const void* a4, const void* a5);  // 140602010
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
-extern "C" bool Actor_GetCollisionBoxBounds(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1406bd990
+extern "C" bool Actor_GetCollisionBoxBounds(void* obj, void* a2, void* a3, void* a4, void* a5);  // 1406bd990
 extern "C" void AIProcess_SetMiddleHigh_FaceTargetSourceNode(void* a, void* b);  // 140728e50
 extern "C" void sub_140728ea0(void* a, void* b, void* c);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
@@ -323,7 +323,7 @@ static_assert(sizeof(Struct_1406a6cb0_refData) == 0xB8, "Struct_1406a6cb0_refDat
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void AnimationSystemUtils_GetMotionStateFunctor_call(void* a1, void* a2);  // 140549320
+extern "C" void AnimationSystemUtils_GetMotionStateFunctor_call(void* self, void* a2);  // 140549320
 // 140549320
 namespace {
 struct RefGuard {
@@ -536,7 +536,7 @@ struct Struct_1406c17f0_a1 {
 };
 static_assert(sizeof(Struct_1406c17f0_a1) == 0x51, "Struct_1406c17f0_a1 layout");
 }
-extern "C" unsigned long long BSTArray_PushBack_bcab0(void* a1, void* a2);  // 1406bcab0
+extern "C" unsigned long long BSTArray_PushBack_bcab0(void* arr, void* value);  // 1406bcab0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {
@@ -672,7 +672,7 @@ extern "C" float sub_1406e29f0(void* a);
 struct Opaque_1406c6f20_arg2;
 // Opaque_1406c6f20_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406c6f20_arg3;
-extern "C" void AIProcess_SetRegenDelay(AIProcess* a1, int a2, float a3);  // 1407001c0
+extern "C" void AIProcess_SetRegenDelay(AIProcess* self, int regenKind, float delaySeconds);  // 1407001c0
 namespace {
 // Struct_1406c8690_root3D: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406c8690_root3D {
@@ -806,7 +806,7 @@ extern "C" float DAT_1420ab930;
 extern "C" void Actor_DoReset3D(void* actor, bool update);  // 140739a40
 extern "C" void* DAT_1432113e8;
 extern "C" void EmptyFunction_66fd0(void*);  // 140a66fd0
-extern "C" void Actor_SetInjured(Actor* p1, unsigned char p2);  // 140673cc0
+extern "C" void Actor_SetInjured(Actor* self, unsigned char flag);  // 140673cc0
 extern "C" bool Actor_GetMount(Actor* self, void* out);  // 1406d32c0
 extern "C" char* DAT_143230778;
 namespace {

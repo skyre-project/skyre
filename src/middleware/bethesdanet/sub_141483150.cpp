@@ -11,7 +11,7 @@ struct Struct_141483150_a1 {
 static_assert(sizeof(Struct_141483150_a1) == 0x10, "Struct_141483150_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_7e620(void* out, void** in, void* a3, unsigned long long a4);  // 14147e620
+extern "C" void* bnet_std_Functional_ctor_7e620(void* out, void** in, void* buffer, unsigned long long room);  // 14147e620
 
 namespace {
 struct ScopeGuard {
@@ -23,10 +23,10 @@ struct ScopeGuard {
 };
 }
 
-extern "C" void* sub_141483150(Struct_141483150_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_141483150(Struct_141483150_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void* unk08 = self->unk08;
     ScopeGuard g;
-    void** functional = (void**)bnet_std_Functional_ctor_7e620(&g, &unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_7e620(&g, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

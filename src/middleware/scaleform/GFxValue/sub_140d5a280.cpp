@@ -15,20 +15,20 @@ extern "C" void GStringLH_ctor_fd1b0(void*);  // 140cfd1b0
 extern "C" void GFxResource_AddRef_077d0(void*);  // 140d077d0
 extern "C" int GString_CompareNoCase(void*, void*);  // 140cfe2f0
 extern "C" void BSFixedString_Set(void*, void*);  // 140cfd440
-extern "C" void* sub_140d5a280(GFxFontHandle* t, Struct_140dfb620* p2, Struct_140d5a280_p3* p3, void* p4, unsigned p5, char* p6) {
-    ((unsigned*)t)[4] = p5;
+extern "C" void* sub_140d5a280(GFxFontHandle* t, Struct_140dfb620* p2, Struct_140d5a280_p3* resource /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, char* movie /* src: GUESS (low) */) {
+    ((unsigned*)t)[4] = flags;
     ((unsigned*)t)[0] = 1;
     *(void**)&t->pFontManager = p2;
     GStringLH_ctor_fd1b0((unsigned*)t + 6);
     ((unsigned*)t)[8] = 0x3f800000;
-    if (p3) GFxResource_AddRef_077d0(p3);
-    *(void**)&t->pFont = p3;
-    if (p6) GFxResource_AddRef_077d0(p6);
-    *(void**)&t->pSourceMovieDef = p6;
+    if (resource) GFxResource_AddRef_077d0(resource);
+    *(void**)&t->pFont = resource;
+    if (movie) GFxResource_AddRef_077d0(movie);
+    *(void**)&t->pSourceMovieDef = movie;
     *(long long*)((unsigned char*)&t->GlyphOffsetX) = 0;
-    if (p4) {
-        void* r = ((void* (*)(void*))(*(void***)p3->unk18)[0x78 / 8])(p3->unk18);
-        if (GString_CompareNoCase(r, p4)) BSFixedString_Set((unsigned*)t + 6, p4);
+    if (str) {
+        void* r = ((void* (*)(void*))(*(void***)resource->unk18)[0x78 / 8])(resource->unk18);
+        if (GString_CompareNoCase(r, str)) BSFixedString_Set((unsigned*)t + 6, str);
     }
     return t;
 }

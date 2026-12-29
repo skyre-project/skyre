@@ -21,7 +21,7 @@ struct Struct_1411eeca0_tri {
 static_assert(sizeof(Struct_1411eeca0_tri) == 0x18, "Struct_1411eeca0_tri layout");
 }
 
-extern "C" bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void* self, const void* p1, const void* p2, const void* tri);  // 1411eee20
+extern "C" bool EditorNavMeshBounds_CheckEdgeAgainstTriangle(void* self, const void* begin, const void* end, const void* tri);  // 1411eee20
 
 namespace {
 

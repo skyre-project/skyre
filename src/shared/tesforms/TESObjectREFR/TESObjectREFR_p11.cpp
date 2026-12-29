@@ -113,7 +113,7 @@ static __forceinline void RemoveLinkData(TESObjectREFR* reference) {
     reference->AddChange(kExtraDataChanged);
 }
 extern "C" void* ExtraDataList_GetEncounterZone(void* list);  // 14016a0a0
-extern "C" void ExtraDataList_SetEncounterZone(char* list, BGSEncounterZone* p2);  // 14016a0d0
+extern "C" void ExtraDataList_SetEncounterZone(char* list, BGSEncounterZone* encounterZone);  // 14016a0d0
 extern "C" void ExtraDataList_SetExtraSayToTopicDialogueItem(void*, DialogueItem*);  // 14016ddf0
 extern "C" void ExtraDataList_SetExtraSayToTopicOnExtra(void*, void*);  // 14016df80
 extern "C" void ExtraDataList_SetActorCauseExtra(void* extraList /* src: GUESS (medium) */, long long param2);  // 140171400
@@ -184,7 +184,7 @@ extern "C" void TESObjectREFR_RefreshInventoryScripts(TESObjectREFR* self);  // 
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" bool ContainerItemExtra_IsDefault(const void* a1);  // 140155ef0
+extern "C" bool ContainerItemExtra_IsDefault(const void* self);  // 140155ef0
 extern "C" void ContainerItemExtra_AddToExtraDataList(char** self, void* a, TESBoundObject* b);  // 140156060
 namespace {
 struct ScrapAnchor {
@@ -293,7 +293,7 @@ struct StrTmp {
     __forceinline ~StrTmp() { BSFixedString_Release((clib::BSFixedString*)&tmp); }
 };
 }
-extern "C" long long sub_140302980(TESObjectREFR* a1, char a2);
+extern "C" long long sub_140302980(TESObjectREFR* self, char a2);
 extern "C" LinkedRefListNode* ExtraDataList_GetActivateRefChildren(void* self);  // 140168b00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 namespace {
@@ -464,7 +464,7 @@ extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" unsigned char Actor_HasObjects(Actor* self, TESKey* key, unsigned reqCount, unsigned flagsB, unsigned slot, Opaque_14068be80_extra* extra);
 extern "C" void Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);  // 1404d71a0
 extern "C" void Pathing_MakePathingLocation_d7630(void* self, void* out, void* key);  // 1404d7630
-extern "C" bool BSPathing_CanCreatePath(long long a1, float* a2, float* a3, long long a4);  // 1411bade0
+extern "C" bool BSPathing_CanCreatePath(long long self, float* a2, float* a3, long long a4);  // 1411bade0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void ResolveHandleToBaseRef(void* self, void* v);  // 140191aa0
 extern "C" char* DAT_1431df298;
@@ -696,7 +696,7 @@ extern "C" float MakeSegment_PointAndDelta(char* a, char* b, char* c);  // 14056
 extern "C" bool DispatchShapePairTest(void* a, void* b);  // 140565570
 extern "C" bool SphereSweep_TimeOfImpact(void* a, void* b, float* outT);  // 140566800
 extern "C" float Actor_GetActorWidthOrRefDiameter(Actor* a);  // 140685970
-extern "C" bool CombatNavmeshSearchT_TestSweptClearance(char* self, float* p0, float* p1, float maxDist);  // 140869a20
+extern "C" bool CombatNavmeshSearchT_TestSweptClearance(char* self, float* start, float* end, float maxDist);  // 140869a20
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be80;

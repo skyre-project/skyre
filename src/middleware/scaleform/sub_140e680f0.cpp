@@ -31,23 +31,23 @@ static_assert(sizeof(Struct_140e680f0_a1) == 0x18, "Struct_140e680f0_a1 layout")
 extern "C" void GConstructorMov_GFxMesh_DestructArray(void* p, unsigned long long n);  // 140e65440
 extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve(long long* self, long long* self2, unsigned long long n);  // 140e67d70
 
-extern "C" void sub_140e680f0(Struct_140e680f0_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" void sub_140e680f0(Struct_140e680f0_a1* self /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (low) */) {
     unsigned long long unk08 = self->unk08;
     Struct_140e680f0_a1* object = self;
-    if (a2 >= unk08) {
-        if (a2 >= (unsigned long long)self->unk10) {
-            GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve((long long*)self, (long long*)object, a2 + (a2 >> 2));
+    if (size >= unk08) {
+        if (size >= (unsigned long long)self->unk10) {
+            GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve((long long*)self, (long long*)object, size + (size >> 2));
         }
     } else {
-        GConstructorMov_GFxMesh_DestructArray((void*)(self->unk00 + (long long)(a2 << 6)), unk08 - a2);
-        if (a2 < ((unsigned long long)object->unk10 >> 1)) {
-            GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve((long long*)self, (long long*)object, a2);
+        GConstructorMov_GFxMesh_DestructArray((void*)(self->unk00 + (long long)(size << 6)), unk08 - size);
+        if (size < ((unsigned long long)object->unk10 >> 1)) {
+            GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve((long long*)self, (long long*)object, size);
         }
     }
-    object->unk08 = a2;
-    if (a2 > unk08) {
+    object->unk08 = size;
+    if (size > unk08) {
         Struct_140e680f0_p* p = &((Struct_140e680f0_p*)object->unk00)[unk08];
-        unsigned long long n = a2 - unk08;
+        unsigned long long n = size - unk08;
         do {
             p->unk18 = 0;
             p->unk20 = 0;

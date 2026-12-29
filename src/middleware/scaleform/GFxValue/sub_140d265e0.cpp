@@ -12,7 +12,7 @@ struct Struct_relcnt_a0 {
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* a3);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
+extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* environment);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
 extern "C" long long GASFnCall_ctor(void* a, void* b, void* c, void* d, int e, int f);  // 140d1c240
 extern "C" char DAT_141a23588[];
 

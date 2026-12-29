@@ -23,34 +23,34 @@ static_assert(sizeof(Struct_1413e50f0_a2) == 0x450, "Struct_1413e50f0_a2 layout"
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
-extern "C" void* bnet_ServerAddress_assign_83fd0(void* a1, void* a2);  // 141383fd0
-extern "C" long long bnet_HttpConnection_ctor(void* a1, void* a2);  // 1413d2c80
+extern "C" void* bnet_ServerAddress_assign_83fd0(void* a1, void* other);  // 141383fd0
+extern "C" long long bnet_HttpConnection_ctor(void* a1, void* other);  // 1413d2c80
 extern "C" long long bnet_HttpConnection_dtor(void* a1);  // 1413d2cf0
-extern "C" void std_vector_Emplace_reallocate_e38c0(void* a1, void* a2, void* a3);  // 1413e38c0
+extern "C" void std_vector_Emplace_reallocate_e38c0(void* elements, void* position, void* entry);  // 1413e38c0
 extern "C" long long std_vector_bnet_ConnectionEntry_Reallocate(long long* self, long long idx);  // 1413e5010
 extern "C" __declspec(noreturn) void std_vector_Xlen_e50b0();
-extern "C" __int64 std_vector_push_back_e5350(__int64* a1, __int64 a2);  // 1413e5350
+extern "C" __int64 std_vector_push_back_e5350(__int64* self, __int64 value);  // 1413e5350
 
 extern "C" unsigned int DAT_1420d5024;
 
-extern "C" void sub_1413e50f0(__int64* a1, Struct_1413e50f0_a2* a2) {
-    if (*a1 != a1[1]) {
-        std_vector_push_back_e5350(a1, (__int64)a2);
-        a1[3] = (a1[1] - *a1) / 0x680;
+extern "C" void sub_1413e50f0(__int64* elements /* src: GUESS (medium) */, Struct_1413e50f0_a2* server /* src: GUESS (low) */) {
+    if (*elements != elements[1]) {
+        std_vector_push_back_e5350(elements, (__int64)server);
+        elements[3] = (elements[1] - *elements) / 0x680;
         return;
     }
 
-    uint64_t newSize = (uint64_t)a1[3] + 1;
+    uint64_t newSize = (uint64_t)elements[3] + 1;
     if (newSize <= 0x14) {
         uint64_t off = newSize * 0x680;
-        bnet_ServerAddress_assign_83fd0((char*)a1 - 0x660 + off, a2);
-        bnet_HttpConnection_ctor((char*)a1 - 0x218 + off, &a2->unk448);
-        ++a1[3];
+        bnet_ServerAddress_assign_83fd0((char*)elements - 0x660 + off, server);
+        bnet_HttpConnection_ctor((char*)elements - 0x218 + off, &server->unk448);
+        ++elements[3];
         return;
     }
 
@@ -69,42 +69,42 @@ extern "C" void sub_1413e50f0(__int64* a1, Struct_1413e50f0_a2* a2) {
         }
     }
 
-    if (newSize > (uint64_t)((a1[2] - *a1) / 0x680)) {
+    if (newSize > (uint64_t)((elements[2] - *elements) / 0x680)) {
         if (newSize > 0x27627627627627ULL)
             std_vector_Xlen_e50b0();
-        std_vector_bnet_ConnectionEntry_Reallocate(a1, newSize);
+        std_vector_bnet_ConnectionEntry_Reallocate(elements, newSize);
     }
 
-    uint64_t count = a1[3];
+    uint64_t count = elements[3];
     uint64_t j = 0;
     uint64_t i = 0;
     if (count) {
-        char* src = (char*)(a1 + 4);
+        char* src = (char*)(elements + 4);
         do {
-            Struct_1413e50f0_end* end = (Struct_1413e50f0_end*)a1[1];
-            if ((char*)a1[2] == (char*)end) {
-                std_vector_Emplace_reallocate_e38c0(a1, end, src);
+            Struct_1413e50f0_end* end = (Struct_1413e50f0_end*)elements[1];
+            if ((char*)elements[2] == (char*)end) {
+                std_vector_Emplace_reallocate_e38c0(elements, end, src);
             } else {
                 bnet_ServerAddress_assign_83fd0(end, src);
                 bnet_HttpConnection_ctor(&end->unk448, src + 0x448);
-                a1[1] += 0x680;
+                elements[1] += 0x680;
             }
-            count = a1[3];
+            count = elements[3];
             ++i;
             src += 0x680;
         } while (i < count);
     }
 
     if (count) {
-        char* p = (char*)(a1 + 4);
+        char* p = (char*)(elements + 4);
         do {
             bnet_HttpConnection_dtor(p + 0x448);
             bnet_ServerAddress_dtor(p);
             ++j;
             p += 0x680;
-        } while (j < (uint64_t)a1[3]);
+        } while (j < (uint64_t)elements[3]);
     }
 
-    std_vector_push_back_e5350(a1, (__int64)a2);
-    a1[3] = (a1[1] - *a1) / 0x680;
+    std_vector_push_back_e5350(elements, (__int64)server);
+    elements[3] = (elements[1] - *elements) / 0x680;
 }

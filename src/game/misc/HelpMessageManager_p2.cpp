@@ -68,10 +68,10 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" void BSFixedString_Release(char** str);
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);
-extern "C" void BSTArray_RemoveRange_450c0(char* a1, int a2, unsigned int a3);
+extern "C" void BSTArray_RemoveRange_450c0(char* self, int index, unsigned int count);
 extern "C" void* InputEvent_QUserEvent_7eed0(void);
-extern "C" HUDData* UIMessageQueue_CreateAndAddHUDMessage(const char** a1);
-extern "C" unsigned BSTArray_AppendPointer_2e490(char* a1, void* a2);
+extern "C" HUDData* UIMessageQueue_CreateAndAddHUDMessage(const char** name);
+extern "C" unsigned BSTArray_AppendPointer_2e490(char* arr, void* src);
 // 14062e490
 namespace {
 struct Functor {

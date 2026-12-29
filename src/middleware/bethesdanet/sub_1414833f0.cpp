@@ -26,12 +26,12 @@ struct Out {
 };
 }
 
-extern "C" Pair* bnet_std_Functional_ctor_7ed20(Out* out, void** in, void* a3, unsigned long long a4);  // 14147ed20
+extern "C" Pair* bnet_std_Functional_ctor_7ed20(Out* out, void** in, void* buffer, unsigned long long room);  // 14147ed20
 
-extern "C" Pair* sub_1414833f0(Struct_1414833f0_a1* self /* src: GUESS (medium) */, Pair* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" Pair* sub_1414833f0(Struct_1414833f0_a1* self /* src: GUESS (medium) */, Pair* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Out o;
     void* unk08 = self->unk08;
-    Pair* functional = bnet_std_Functional_ctor_7ed20(&o, &unk08, a3, a4);
+    Pair* functional = bnet_std_Functional_ctor_7ed20(&o, &unk08, buffer, room);
     out->a = functional->a;
     out->b = functional->b;
     functional->a = 0;

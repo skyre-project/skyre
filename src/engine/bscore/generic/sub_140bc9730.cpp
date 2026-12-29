@@ -5,8 +5,8 @@
 #include <windows.h>
 
 // sub_140bc9aa0 is BSIRagdollDriver::BSIRagdollDriver (constructor), per known names.
-extern "C" char* BShkbAnimationGraph_ctor(char* a1, char* a2, char a3);  // 140bc9aa0
-extern "C" void BShkbAnimationGraph_LoadGame(void* self, AnimationStreamLoadGame* a2);  // 140bd1690
+extern "C" char* BShkbAnimationGraph_ctor(char* self, char* a2, char a3);  // 140bc9aa0
+extern "C" void BShkbAnimationGraph_LoadGame(void* self, AnimationStreamLoadGame* in);  // 140bd1690
 // sub_140bc9cf0 is BShkbAnimationGraph::~BShkbAnimationGraph (destructor), per known names.
 extern "C" __int64 BShkbAnimationGraph_dtor_c9cf0(void* self);  // 140bc9cf0
 

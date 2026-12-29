@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_140ac56d0_a1) == 0x10, "Struct_140ac56d0_a1 layout")
 extern "C" unsigned long long hkMapBase_void_const_findKey(void* self, long long);  // 140ac4c00
 extern "C" void hkMapBase_void_const_remove_Slot(void* self, unsigned long long v);  // 140ac5710
 
-extern "C" int sub_140ac56d0(Struct_140ac56d0_a1* self /* src: GUESS (medium) */, long long a2) {
-    unsigned long long innerIndex = hkMapBase_void_const_findKey(self, a2);
+extern "C" int sub_140ac56d0(Struct_140ac56d0_a1* self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */) {
+    unsigned long long innerIndex = hkMapBase_void_const_findKey(self, key);
     if ((int)innerIndex > self->unk0C)
         return 1;
     hkMapBase_void_const_remove_Slot(self, innerIndex);

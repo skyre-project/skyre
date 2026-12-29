@@ -97,7 +97,7 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(Struct_140aaf000* self, const char*);
 extern "C" char* hkOstream_write_af170(char* a1, float f);  // 140aaf170
-extern "C" void* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* p2);  // 140aaf270
+extern "C" void* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
 extern "C" char DAT_1433377f8[];
 extern "C" void* DAT_14325a898;
 

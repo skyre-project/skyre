@@ -26,7 +26,7 @@ struct Struct_140f439b0_this {
 static_assert(sizeof(Struct_140f439b0_this) == 0x60, "Struct_140f439b0_this layout");
 }
 struct NiIntersector;
-extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int a5);  // 140f43660
+extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" char DAT_141a514c0[];
 extern "C" float DAT_141b5be28;
 extern "C" float NiSqrDistance_Compute_44340(void* pointA /* src: GUESS (medium) */, void* xformM /* src: GUESS (medium) */, void* axis0 /* src: GUESS (low) */, void* axis1 /* src: GUESS (low) */, void* axis2 /* src: GUESS (low) */);

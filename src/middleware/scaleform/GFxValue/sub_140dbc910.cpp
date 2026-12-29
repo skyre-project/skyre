@@ -40,10 +40,10 @@ extern "C" void GMsgFormat_AddFormatter(char* self, char* obj, unsigned char fla
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" int sub_140dbc910(Struct_140dbc910_a1* a1, int* a2) {
-    char res = GMsgFormat_NextFormatter((char*)a1);
+extern "C" int sub_140dbc910(Struct_140dbc910_a1* self /* src: GUESS (medium) */, int* val /* src: GUESS (low) */) {
+    char res = GMsgFormat_NextFormatter((char*)self);
     if (res) {
-        Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&a1->MemPool;
+        Struct_140dbc910_allocBase* allocBase = (Struct_140dbc910_allocBase*)&self->MemPool;
         do {
             void* mem;
             if (allocBase->unk210 >= 0x60) {
@@ -67,11 +67,11 @@ extern "C" int sub_140dbc910(Struct_140dbc910_a1* a1, int* a2) {
                 mem = fn(heap, 0x60, 8, 0);
             }
 
-            char* obj = mem ? GLongFormatter_GLongFormatter_Int(mem, (char*)a1, *a2) : nullptr;
-            GMsgFormat_AddFormatter((char*)a1, obj, 1);
-            res = GMsgFormat_NextFormatter((char*)a1);
+            char* obj = mem ? GLongFormatter_GLongFormatter_Int(mem, (char*)self, *val) : nullptr;
+            GMsgFormat_AddFormatter((char*)self, obj, 1);
+            res = GMsgFormat_NextFormatter((char*)self);
         } while (res);
     }
-    ++a1->FirstArgNum;
+    ++self->FirstArgNum;
     return res;
 }

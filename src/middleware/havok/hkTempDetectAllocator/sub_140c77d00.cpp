@@ -10,10 +10,10 @@ struct Struct_140c77d00_a2 {
 static_assert(sizeof(Struct_140c77d00_a2) == 0x18, "Struct_140c77d00_a2 layout");
 }
 extern "C" int hkString_strLen(void* a1);  // 140aa5a90
-extern "C" void* hkArray_char_AppendBytes(void* a2, void* p, void* a1, int v);  // 140c77c60
+extern "C" void* hkArray_char_AppendBytes(void* self, void* p, void* src, int v);  // 140c77c60
 
 struct Opaque_140c77d00_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c77d00(Opaque_140c77d00_a1* a1, Struct_140c77d00_a2* object /* src: GUESS (low) */) {
-    int v = hkString_strLen(a1);
-    return hkArray_char_AppendBytes(object, object->unk10, a1, v);
+extern "C" void* sub_140c77d00(Opaque_140c77d00_a1* src /* src: GUESS (medium) */, Struct_140c77d00_a2* object /* src: GUESS (low) */) {
+    int v = hkString_strLen(src);
+    return hkArray_char_AppendBytes(object, object->unk10, src, v);
 }

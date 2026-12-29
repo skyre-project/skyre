@@ -30,7 +30,7 @@ extern "C" long long Actor_GetProcessLevel_af250(Actor* self);  // 1406af250
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80: BSPointerHandleManagerInterface::GetSmartPointer
 extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 140687080: Actor::EndInterruptPackage
 extern "C" long long BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
-extern "C" long long BGSProcedureDialogueExecState_ProcessHigh(Struct_140461e60* a1, void** a2);  // 1404620b0: BGSProcedureDialogue::UpdateDialogueState
+extern "C" long long BGSProcedureDialogueExecState_ProcessHigh(Struct_140461e60* self, void** procRef);  // 1404620b0: BGSProcedureDialogue::UpdateDialogueState
 
 extern "C" long long sub_140461e60(Struct_140461e60* self /* src: GUESS (medium) */, void** objRef /* src: GUESS (medium) */) {
     try {

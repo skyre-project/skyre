@@ -31,7 +31,7 @@ struct Frame {
 };
 }
 
-extern "C" __int64 sub_141255450(Struct_141255450_self* self, Rec* object /* src: GUESS (low) */, int a3, __int64 reportReason /* src: GUESS (medium) */, Struct_141255450_a5* a5) {
+extern "C" __int64 sub_141255450(Struct_141255450_self* self, Rec* object /* src: GUESS (low) */, int kind /* src: GUESS (medium) */, __int64 reportReason /* src: GUESS (medium) */, Struct_141255450_a5* a5) {
     __int64 r = -1;
     if (((char*)self)[9] && self->unkE0) {
         Frame f;
@@ -40,7 +40,7 @@ extern "C" __int64 sub_141255450(Struct_141255450_self* self, Rec* object /* src
         if (o)
             f.v16 = (*(__int64 (**)(void*, void*))(*(char**)o))(o, f.v15);
         Rec* p = BSPlatform_ContentId_ContentId_Copy((Rec*)f.v17, object);
-        r = BSPlatform_Mods_ReportContent((char*)self->unkE0, p, a3, reportReason, f.v15);
+        r = BSPlatform_Mods_ReportContent((char*)self->unkE0, p, kind, reportReason, f.v15);
     }
     BSPlatform_ContentId_dtor((char*)object);
     char* unk38 = a5->unk38;

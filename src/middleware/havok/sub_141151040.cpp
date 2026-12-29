@@ -30,8 +30,8 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_141151040(Struct_141151040_a1* a1p, char a2) {
-    Struct_141151040_a1* a1 = a1p;
+extern "C" void* sub_141151040(Struct_141151040_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    Struct_141151040_a1* a1 = self;
     char* data = (char*)a1->unk00;
     int v5 = a1->unk08 - 1;
     long long i = v5;
@@ -54,8 +54,8 @@ extern "C" void* sub_141151040(Struct_141151040_a1* a1p, char a2) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk00, 0x10 * cap2);
     a1->unk00 = 0;
     a1->unk0C = 0x80000000u;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void** obj = (void**)Value->heap;
             ((hkMemoryAllocator*)obj)->blockFree(a1, 0x18);

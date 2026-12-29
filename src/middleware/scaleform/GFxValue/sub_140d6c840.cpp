@@ -12,7 +12,7 @@ struct Struct_140d6c840_a1 {
 };
 static_assert(sizeof(Struct_140d6c840_a1) == 0x80, "Struct_140d6c840_a1 layout");
 }
-extern "C" void GArrayData_Resize_6d620(long long* a1, unsigned long long a2);  // 140d6d620
+extern "C" void GArrayData_Resize_6d620(long long* self, unsigned long long newSize);  // 140d6d620
 
 extern "C" unsigned long long sub_140d6c840(Struct_140d6c840_a1* self, int start, int count) {
     int cnt = self->unk78;

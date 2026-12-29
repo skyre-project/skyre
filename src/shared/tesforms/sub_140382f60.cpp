@@ -13,7 +13,7 @@ struct Struct_140382f60_self {
 };
 static_assert(sizeof(Struct_140382f60_self) == 0x18, "Struct_140382f60_self layout");
 }
-extern "C" unsigned BSTArray_TESForm_Partition(void* a1, void* a2, unsigned a3, unsigned a4);  // 140382d60
+extern "C" unsigned BSTArray_TESForm_Partition(void* forms, void* a2, unsigned first, unsigned last);  // 140382d60
 extern "C" void sub_140382f60(Struct_140382f60_self* self /* src: GUESS (low) */, Opaque_140382f60_data* data /* src: GUESS (low) */, unsigned lo /* src: GUESS (medium) */, unsigned hi /* src: GUESS (medium) */);
 
 extern "C" void sub_140382f60(Struct_140382f60_self* self /* src: GUESS (low) */, Opaque_140382f60_data* data /* src: GUESS (low) */, unsigned lo /* src: GUESS (medium) */, unsigned hi /* src: GUESS (medium) */) {

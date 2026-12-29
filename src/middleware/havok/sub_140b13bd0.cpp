@@ -9,10 +9,10 @@
 extern "C" hkbLookAtModifier* hkbLookAtModifier_ctor_13a70(hkbLookAtModifier* obj, void* a);  // 140b13a70
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkbLookAtModifier* sub_140b13bd0(hkbLookAtModifier* a1) {
+extern "C" hkbLookAtModifier* sub_140b13bd0(hkbLookAtModifier* mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkbLookAtModifier* v3 = (hkbLookAtModifier*)obj->blockAlloc(0xF0);
     v3->memSizeAndFlags = 0xF0;
-    return hkbLookAtModifier_ctor_13a70(v3, a1);
+    return hkbLookAtModifier_ctor_13a70(v3, mod);
 }

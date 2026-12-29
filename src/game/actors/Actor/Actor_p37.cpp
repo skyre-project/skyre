@@ -81,7 +81,7 @@ extern "C" float DAT_1420a0e08;
 extern "C" float DAT_1420a0e20;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" void ExtraDataList_AddFollower(char* list, const int* key, float value);  // 1401628a0
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1, void* param_2, void* param_3, void* param_4);  // 140496a80
 extern "C" void TESPackage_SetScriptPackage(TESPackage* a, bool b);  // 1404973e0
 extern "C" TESPackage* Actor_GetCurrentEditorPackage(char* self);  // 14067f5b0
@@ -102,10 +102,10 @@ struct TagScope_14067ff40 {
 extern "C" char DAT_1421a4280[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" long long TESNPC_ComputeGuardWarnOverrideInteruptPackage(TESNPC* a1, Actor* a2);  // 1403bea20
+extern "C" long long TESNPC_ComputeGuardWarnOverrideInteruptPackage(TESNPC* self, Actor* a2);  // 1403bea20
 struct PackageLocation;
 extern "C" void BGSPackageDataList_RemapInterruptData(char* self, unsigned a, unsigned b, unsigned* c);  // 14044c3e0
-extern "C" unsigned long TESPackage_InitializeChosenPackage(long long param_1, Actor* param_2, void* param_3, void* param_4);  // 14049db00
+extern "C" unsigned long TESPackage_InitializeChosenPackage(long long self, Actor* actor, void* param_3, void* param_4);  // 14049db00
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 extern "C" char* PackageLocation_dtor_a3460(char* a);  // 1404a3460
 extern "C" unsigned char PackageLocation_SetRadius(char* a, char* b);  // 1404a3530
@@ -117,7 +117,7 @@ extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404
 extern "C" void PackageTarget_SetTargValue(char* a, unsigned int b);  // 1404a5cf0
 extern "C" void AIProcess_SetCurrentPackage(char* self, void* a, Actor* b);  // 1406e9970
 extern "C" void GuardActorPackageData_SetWarnedActor(char* self, unsigned* id);  // 1407bbf00
-extern "C" void GuardActorPackageData_SetSuspiciousOf(char* self, Struct_1404a5840* a2);  // 1407bbf70
+extern "C" void GuardActorPackageData_SetSuspiciousOf(char* self, Struct_1404a5840* src);  // 1407bbf70
 namespace {
 
 struct TagScope_1406804d0 {
@@ -167,10 +167,10 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be6c;
 extern "C" char DAT_143350af0[];
 extern "C" void PackageTarget_SetTargReference(char* self, TESObjectREFR* obj);  // 1404a5c40
-extern "C" void Actor_StopMoving(long long p1, float p2, void* p3, void* p4);  // 1406a6050
-extern "C" unsigned long long AIProcess_SetupSpecialIdle(long long param_1, Actor* param_2, unsigned param_3, long long param_4, char param_5, char param_6, long long param_7);  // 1406f0a20
+extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4);  // 1406a6050
+extern "C" unsigned long long AIProcess_SetupSpecialIdle(long long self, Actor* actor, unsigned param_3, long long target, char param_5, char param_6, long long param_7);  // 1406f0a20
 extern "C" void AIProcess_SetPickNewIdle(AIProcess* self, bool b);  // 1406f1280
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" void AIProcess_FillBumpTimer(AIProcess* self);  // 1406fde50
 extern "C" void AIProcess_SetHigh_PlayerActionReaction(char* a, char* b);  // 140700e90
 extern "C" TESPackage* AIProcess_GetRunOncePackage(void* self);  // 140721f50

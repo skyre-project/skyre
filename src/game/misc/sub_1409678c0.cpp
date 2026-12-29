@@ -11,7 +11,7 @@ struct NiUpdateData;
 extern "C" char DAT_1420bb8d4;
 extern "C" char DAT_1420bb890[];
 extern "C" long long CameraTransitionState_Interpolate(void* a, void* b);  // 1409737c0
-extern "C" void NiQuaternion_ToRotation(void* param_1, void* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(void* self, void* rotation);  // 1402fbdf0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 
 namespace {

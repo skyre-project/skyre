@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14159b530_a1) == 0xBD0, "Struct_14159b530_a1 layout"
 
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
-extern "C" long long sub_14159ba30(_A0x5fbdcd4e__LZ4Compression* a1, const char* a2, unsigned long long a3, char* a4, unsigned long long a5);
-extern "C" long long sub_14159bb80(_A0x5fbdcd4e__LZ4Compression* a1, unsigned int a2);
+extern "C" long long sub_14159ba30(_A0x5fbdcd4e__LZ4Compression* a1, const char* src, unsigned long long inputSize, char* dst, unsigned long long maxOut);
+extern "C" long long sub_14159bb80(_A0x5fbdcd4e__LZ4Compression* a1, unsigned int inputSize);
 extern "C" unsigned long long ZLibCompression_GetCompressBound(_A0x5fbdcd4e__ZLibCompression* a1, unsigned int a2);  // 14159bba0
 
 extern "C" unsigned int DAT_141a41400;

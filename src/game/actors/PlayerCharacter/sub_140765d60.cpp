@@ -33,7 +33,7 @@ struct Struct_140765d60_holder {
 static_assert(sizeof(Struct_140765d60_holder) == 0x40, "Struct_140765d60_holder layout");
 }
 
-extern "C" char AnimationSystemUtils_GetEventSourcePointerFromGraph(void* a1, unsigned int a2, void* a3);  // 140765b90
+extern "C" char AnimationSystemUtils_GetEventSourcePointerFromGraph(void* owner, unsigned int index, void* outPtr);  // 140765b90
 
 namespace {
 struct RefGuard {

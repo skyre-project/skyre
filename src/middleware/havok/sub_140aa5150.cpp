@@ -14,7 +14,7 @@ extern "C" const __m128 DAT_1419bb0f0;
 extern "C" const float DAT_141b5be14;
 extern "C" const float DAT_141b5be60;
 
-extern "C" void sub_140aa5150(__m128* a1, const __m128* a2) {
+extern "C" void sub_140aa5150(__m128* rotation /* src: GUESS (low) */, const __m128* a2) {
     __m128 v = *a2;
     __m128 axis0 = kVec4_1_copy3;
     __m128 v_yzx = _mm_shuffle_ps(v, v, 0xC9);
@@ -53,5 +53,5 @@ extern "C" void sub_140aa5150(__m128* a1, const __m128* a2) {
     __m128 invLen = _mm_mul_ss(_mm_mul_ss(half, rsq), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(lenSq, rsq), rsq)));
     __m128 maskedInvLen = _mm_andnot_ps(isZero, invLen);
 
-    *a1 = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(maskedInvLen, maskedInvLen, 0x00), best), kMask_FFF0_copy2);
+    *rotation = _mm_and_ps(_mm_mul_ps(_mm_shuffle_ps(maskedInvLen, maskedInvLen, 0x00), best), kMask_FFF0_copy2);
 }

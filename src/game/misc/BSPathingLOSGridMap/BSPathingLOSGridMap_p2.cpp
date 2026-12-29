@@ -135,8 +135,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" unsigned long long BSPathingLOSGrid_Setup_01340(char* a1, char** a2);  // 141201340
-extern "C" char BSPathingLOSGrid_SetSeenTrianglesFromLOSMap(char* a1, char** a2);  // 141201660
+extern "C" unsigned long long BSPathingLOSGrid_Setup_01340(char* self, char** a2);  // 141201340
+extern "C" char BSPathingLOSGrid_SetSeenTrianglesFromLOSMap(char* self, char** a2);  // 141201660
 extern "C" char BSTScatterTable_Insert_022c0(char* a1, unsigned* a2, unsigned long long* a3, ...);  // 1412022c0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c

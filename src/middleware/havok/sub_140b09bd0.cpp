@@ -7,13 +7,13 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned long DAT_14325a844;
-extern "C" hkbEventDrivenModifier* hkbEventDrivenModifier_ctor_09a60(hkbEventDrivenModifier* obj, void* a1);  // 140b09a60
+extern "C" hkbEventDrivenModifier* hkbEventDrivenModifier_ctor_09a60(hkbEventDrivenModifier* obj, void* eventDrivenModifier);  // 140b09a60
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" hkbEventDrivenModifier* sub_140b09bd0(hkbEventDrivenModifier* a1) {
+extern "C" hkbEventDrivenModifier* sub_140b09bd0(hkbEventDrivenModifier* eventDrivenModifier /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = value->heap;
     hkbEventDrivenModifier* v3 = (hkbEventDrivenModifier*)alloc->blockAlloc(0x68);
     v3->memSizeAndFlags = 0x68;
-    return hkbEventDrivenModifier_ctor_09a60(v3, a1);
+    return hkbEventDrivenModifier_ctor_09a60(v3, eventDrivenModifier);
 }

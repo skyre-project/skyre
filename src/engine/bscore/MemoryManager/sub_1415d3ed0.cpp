@@ -27,7 +27,7 @@ void BSTArray_EmplaceMove(void*, void*);  // array push_back(pair*)
 void* MarketplaceEvent_make_EventHandler(void*, int, void*, int);
 void operator_delete_sized(void*, u64);  // sized operator delete
 extern "C" void sub_1415d24b0(char* a, char* b, char* c);
-extern "C" void Marketplace_UpdatePriceDisplay(Opaque_1415d24e0_self* a1, long long** a2, int a3);
+extern "C" void Marketplace_UpdatePriceDisplay(Opaque_1415d24e0_self* a1, long long** a2, int flag);
 void sub_1415d2690(void);
 extern "C" void sub_1415d26a0(int a1, char**** a2, unsigned a3);
 void Marketplace_UpdateSideBarCategory(void);

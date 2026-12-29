@@ -2,8 +2,8 @@
 // Conditional sized delete (size 0x10) of `this` when bit0 of flags is set; returns this.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412ad240(void* a1, char a2) {
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x10);
-    return a1;
+extern "C" void* sub_1412ad240(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x10);
+    return self;
 }

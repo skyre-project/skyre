@@ -27,8 +27,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417eab50[];
 
-extern "C" __int64 sub_140527b60(Struct_140527b60_a1* object /* src: GUESS (low) */, Struct_140527b60_a2* a2) {
-    __int64 owner = (__int64)a2 + (signed char)a2->unk20;
+extern "C" __int64 sub_140527b60(Struct_140527b60_a1* object /* src: GUESS (low) */, Struct_140527b60_a2* form /* src: GUESS (low) */) {
+    __int64 owner = (__int64)form + (signed char)form->unk20;
     void* v9[2];
     v9[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_16_vftable;
     v9[1] = object;
@@ -41,7 +41,7 @@ extern "C" __int64 sub_140527b60(Struct_140527b60_a1* object /* src: GUESS (low)
         unsigned* newPair = unk08 + 4 * (unsigned)result;
         if (owner)
             hkReferencedObject_AddReference((char*)owner);
-        *(__int64*)newPair = (__int64)a2;
+        *(__int64*)newPair = (__int64)form;
         if (owner)
             hkReferencedObject_AddReference((char*)owner);
         *((__int64*)newPair + 1) = owner;

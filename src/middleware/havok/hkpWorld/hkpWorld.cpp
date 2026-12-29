@@ -175,10 +175,10 @@ struct RayCaster {
 }
 
 // sub_140b54b70  name: hkpWorld::addEntity  // src: LE_MAP (order: between 140b531c0 and 140b54d10, callees or strings agree)
-// sub_140b54b70 -- attach animation node param_2 to controller param_1: assign sequence id,
+// sub_140b54b70 -- attach animation node entity to controller param_1: assign sequence id,
 //   set the two 2-bit-tagged flag words (+0x162/+0x164), run the attach pipeline; recursion
 //   guard at +0xf8 runs deferred cleanup when it returns to zero.
-long long* hkpWorld::addEntity(long long* param_2, unsigned int param_3) {
+long long* hkpWorld::addEntity(long long* entity /* src: GUESS (medium) */, unsigned int param_3) {
     SKD_FN(140b54b70);
     if (this->criticalOperationsLockCount != 0) {
         struct {
@@ -187,45 +187,45 @@ long long* hkpWorld::addEntity(long long* param_2, unsigned int param_3) {
             unsigned int tag;
         } req;
         req.busy = 1;
-        req.obj = param_2;
+        req.obj = entity;
         req.tag = param_3;
         ((void (*)(long long, void*))hkpWorld_queueOperation)((long long)this, &req);
         return 0;
     }
-    hkpEntity_setCachedShapeData(param_2, this, param_2[4]);
-    if (param_2[6] == 0)
-        param_2[6] = (*(long long (**)(void*))(*(long long*)param_2 + 0x28))(param_2);
-    sub_140c02fc0(0.0f, 0.0f, param_2 + 0x2e);
-    *(unsigned int*)&((Struct_140b54b70_param_2*)param_2)->unk162 = 0;
+    hkpEntity_setCachedShapeData(entity, this, entity[4]);
+    if (entity[6] == 0)
+        entity[6] = (*(long long (**)(void*))(*(long long*)entity + 0x28))(entity);
+    sub_140c02fc0(0.0f, 0.0f, entity + 0x2e);
+    *(unsigned int*)&((Struct_140b54b70_param_2*)entity)->unk162 = 0;
     this->lastEntityUID = (int)this->lastEntityUID + 1;
     *(char*)&this->criticalOperationsAllowed = 0;
-    ((Struct_140b54b70_param_2*)param_2)->unk13C = this->lastEntityUID;
-    hkReferencedObject_AddReference(param_2);
-    hkpWorldOperationUtil_addEntitySI(this, param_2, param_3);
+    ((Struct_140b54b70_param_2*)entity)->unk13C = this->lastEntityUID;
+    hkReferencedObject_AddReference(entity);
+    hkpWorldOperationUtil_addEntitySI(this, entity, param_3);
 
     unsigned short hi3 = *(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
     unsigned short hi2 = *(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
-    if ((*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter & 3) < (((Struct_140b54b70_param_2*)param_2)->unk161 & 3))
+    if ((*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter & 3) < (((Struct_140b54b70_param_2*)entity)->unk161 & 3))
         hi2 = ~(unsigned short)*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
-    if (*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter < ((Struct_140b54b70_param_2*)param_2)->unk161)
+    if (*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter < ((Struct_140b54b70_param_2*)entity)->unk161)
         hi3 = ~(unsigned short)*(unsigned char*)&this->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
-    ((Struct_140b54b70_param_2*)param_2)->unk164 = ((Struct_140b54b70_param_2*)param_2)->unk164 & 0x3fff;
-    ((Struct_140b54b70_param_2*)param_2)->unk164 |= (unsigned short)(hi3 << 0xe);
-    ((Struct_140b54b70_param_2*)param_2)->unk162 = ((Struct_140b54b70_param_2*)param_2)->unk162 & 0x3fff;
-    ((Struct_140b54b70_param_2*)param_2)->unk162 |= (unsigned short)(hi2 << 0xe);
+    ((Struct_140b54b70_param_2*)entity)->unk164 = ((Struct_140b54b70_param_2*)entity)->unk164 & 0x3fff;
+    ((Struct_140b54b70_param_2*)entity)->unk164 |= (unsigned short)(hi3 << 0xe);
+    ((Struct_140b54b70_param_2*)entity)->unk162 = ((Struct_140b54b70_param_2*)entity)->unk162 & 0x3fff;
+    ((Struct_140b54b70_param_2*)entity)->unk162 |= (unsigned short)(hi2 << 0xe);
 
     this->criticalOperationsLockCount = this->criticalOperationsLockCount + 1;
     *(char*)&this->criticalOperationsAllowed = 1;
-    hkpWorldOperationUtil_addEntityBP(this, param_2);
-    hkpWorldCallbackUtil_fireEntityAdded(this, param_2);
-    hkpEntityCallbackUtil_fireEntityAdded(param_2);
+    hkpWorldOperationUtil_addEntityBP(this, entity);
+    hkpWorldCallbackUtil_fireEntityAdded(this, entity);
+    hkpEntityCallbackUtil_fireEntityAdded(entity);
     int* g = (int*)&this->criticalOperationsLockCount;
     *g = *g - 1;
     if (*g == 0 && *(char*)&this->blockExecutingPendingOperations == '\0') {
         if (this->pendingOperationsCount != 0) ((void (*)(long long))hkpWorld_executePendingOperations)((long long)this);
         if (this->pendingOperationQueueCount == 1 && this->pendingBodyOperationsCount != 0) ((void (*)(long long))hkpWorld_executePendingBodyOperations)((long long)this);
     }
-    return param_2;
+    return entity;
 }
 
 // sub_140b54d10  name: hkpWorld::RemoveEntity  // src: COMMONLIB (CommonLibSSE-po3)

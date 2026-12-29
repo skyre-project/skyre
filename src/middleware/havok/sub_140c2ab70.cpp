@@ -27,17 +27,17 @@ extern "C" void hkStringPtr_dtor(char* a, void* rdx = 0, void* r8 = 0);  // 140a
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, const void* a, void* r8 = 0);  // 140aa77f0
 extern "C" void hkMemoryAllocator_dtor_aa700(void** a);  // 140aaa700
 extern "C" void hkSerializeUtil_detectFormat(char* a1, int* a2, void* r8 = 0);  // 140c2b6a0
-extern "C" int loadBinaryTagfileIntoWorld(void* a1, void* a2, int* a3, void* a4);  // 140c2c330
-extern "C" long long loadPackfile(void* a1, int* a2, int* a3, long long a4, int a5);  // 140c2c5e0
-extern "C" int loadXmlTagfileIntoWorld(void* a1, void* a2, int* a3, void* a4);  // 140c2ca20
-extern "C" void hkRefPtr_Release(char* a1);  // 140c5aa10
-extern "C" void* hkDataWorldDict_ctor(void* a1, void* a2);  // 140c5b8f0
+extern "C" int loadBinaryTagfileIntoWorld(void* stream, void* world, int* error, void* registry);  // 140c2c330
+extern "C" long long loadPackfile(void* streamIn, int* details, int* errorOut, long long typeReg, int options);  // 140c2c5e0
+extern "C" int loadXmlTagfileIntoWorld(void* stream, void* world, int* error, void* registry);  // 140c2ca20
+extern "C" void hkRefPtr_Release(char* self);  // 140c5aa10
+extern "C" void* hkDataWorldDict_ctor(void* self, void* a2);  // 140c5b8f0
 extern "C" void** hkDataWorldDict_dtor_5b960(void** a1);  // 140c5b960
 extern "C" char* hkDataWorldDict_getContents(char* a1, char* a2);  // 140c5b9e0
-extern "C" long long hkDataObjectUtil_toResourceWithRegistry(char* a1, long long a2);  // 140c65cd0
-extern "C" void hkPooledAllocator_ctor(void* a1);  // 140c76b00
-extern "C" long long sub_140c76b50(char* a1, void* a2, void* a3, void** a4, unsigned a5, void* a6, int a7);
-extern "C" void sub_140c76bc0(void* a1);
+extern "C" long long hkDataObjectUtil_toResourceWithRegistry(char* implPtr, long long a2);  // 140c65cd0
+extern "C" void hkPooledAllocator_ctor(void* self);  // 140c76b00
+extern "C" long long sub_140c76b50(char* pooledAllocator, void* internalAllocator, void* largeAllocator, void** blockAllocator, unsigned a5, void* a6, int a7);
+extern "C" void sub_140c76bc0(void* self);
 extern "C" void EmptyFunction_77b40(void* a1);  // 140c77b40
 
 namespace {

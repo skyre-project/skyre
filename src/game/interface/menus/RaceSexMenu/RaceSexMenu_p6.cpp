@@ -47,7 +47,7 @@ extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(void* a);  // 140cf98b0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" unsigned char ControlMap_SetTextEntryMode(ControlMap* a, bool b);  // 140cefd60
-extern "C" void UI_PostStringMessage(Opaque_140971fd0_menu* a1, const char* a2);
+extern "C" void UI_PostStringMessage(Opaque_140971fd0_menu* a1, const char* src);
 extern "C" void sub_1409720b0();
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" ControlMap* DAT_1431a5690;

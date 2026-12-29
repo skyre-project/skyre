@@ -23,9 +23,9 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void GetContentIdPath(void* self, void* out);  // 140588950
 extern "C" void* SetMarketplaceContentInstalled(void* obj, unsigned char a2, unsigned char a3);  // 1405890b0
-extern "C" bool BSScrapArray_CopyFromArray(void* a1, void* a2);  // 1405ac3b0
-extern "C" unsigned int BSScrapArray_BSPlatform_ContentId_Add(void* a1, void* a2);  // 1405ad990
-extern "C" unsigned int InstalledContent_ProcessModChange(void* a1, void* a2, bool a3);  // 1406092d0
+extern "C" bool BSScrapArray_CopyFromArray(void* src, void* dst);  // 1405ac3b0
+extern "C" unsigned int BSScrapArray_BSPlatform_ContentId_Add(void* self, void* src);  // 1405ad990
+extern "C" unsigned int InstalledContent_ProcessModChange(void* self, void* changeRecord, bool releaseRecord);  // 1406092d0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0

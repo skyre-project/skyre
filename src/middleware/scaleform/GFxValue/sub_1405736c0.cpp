@@ -7,7 +7,7 @@
 extern "C" char* DAT_1431e0138;
 extern "C" void* DAT_1420b4250;
 
-extern "C" bool sub_141253660(char* a1);
+extern "C" bool sub_141253660(char* self);
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890

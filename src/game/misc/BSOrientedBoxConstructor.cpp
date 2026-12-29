@@ -25,7 +25,7 @@ struct Vec3 {
 }
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
-extern "C" bool BSScrapArray_Resize_93c70(void* a1, unsigned int n);  // 141593c70
+extern "C" bool BSScrapArray_Resize_93c70(void* arr, unsigned int n);  // 141593c70
 struct Opaque_141590530_a3;
 namespace {
 struct NiPoint3 {

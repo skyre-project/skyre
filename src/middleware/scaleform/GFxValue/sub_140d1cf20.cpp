@@ -3,9 +3,9 @@
 extern "C" void operator_delete_sized(unsigned long long*, unsigned long long);  // 1415a743c
 extern "C" char DAT_141a28ce8[];
 
-extern "C" unsigned long long* sub_140d1cf20(unsigned long long* a1, char a2) {
-    a1[0] = (unsigned long long)DAT_141a28ce8;
-    if ((a2 & 1) != 0)
-        operator_delete_sized(a1, 0x8);
-    return a1;
+extern "C" unsigned long long* sub_140d1cf20(unsigned long long* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self[0] = (unsigned long long)DAT_141a28ce8;
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x8);
+    return self;
 }

@@ -46,15 +46,15 @@ extern "C" int DAT_141acdecc;
 
 extern "C" unsigned long long sub_1412b4b20();
 extern "C" char* bnet_Optional_value_84170(void* a);  // 141284170
-extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* a2);  // 141270690
+extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
 extern "C" void DestroyObject_9f250(void* p);  // 14129f250
-extern "C" void* bnet_Mods_SearchDefaultCuratedLists_e60c0(void* a1, char* a2, char* a3);  // 1412e60c0
+extern "C" void* bnet_Mods_SearchDefaultCuratedLists_e60c0(void* result, char* options, char* callback);  // 1412e60c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void* bnet_Buffer_Close_6dff0(void** a1);  // 14126dff0
+extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
 
 namespace {
 struct Z16 {

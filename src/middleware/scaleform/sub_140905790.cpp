@@ -45,7 +45,7 @@ extern "C" void ReleaseGFxValueArray(void* /*elem*/, unsigned long long /*n*/); 
 extern "C" void BSTArrayBase_Resize_05c70(void* /*vec*/, void* /*vec*/, unsigned long long /*newcap*/);  // 140905c70
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, Struct_1405759c0* tag, int* obj);  // 140cf6830
 
-extern "C" unsigned long long sub_140905790(Struct_140905790_a1* object /* src: GUESS (low) */, Struct_140905790_a2* a2) {
+extern "C" unsigned long long sub_140905790(Struct_140905790_a1* object /* src: GUESS (low) */, Struct_140905790_a2* val /* src: GUESS (low) */) {
     unsigned long long unk08 = object->unk08;
     unsigned long long newSize = unk08 + 1;
     unsigned long long grow;
@@ -65,12 +65,12 @@ LABEL_7: {
     object->unk08 = newSize;
     Struct_1405759c0* e = (Struct_1405759c0*)&((Struct_140905790_data_el*)data)[(newSize - 1)];
     *(void**)&e->unk00 = 0;
-    e->unk08 = a2->unk08;
-    unsigned long long q = a2->unk10;
+    e->unk08 = val->unk08;
+    unsigned long long q = val->unk10;
     e->unk10 = q;
-    unsigned long long result = a2->unk08 >> 6;
-    if ((a2->unk08 & 0x40) != 0) {
-        void* unk00 = a2->unk00;
+    unsigned long long result = val->unk08 >> 6;
+    if ((val->unk08 & 0x40) != 0) {
+        void* unk00 = val->unk00;
         *(void**)&e->unk00 = unk00;
         GFxValue_ObjectInterface_ObjectAddRef(unk00, e, (int*)q);
     }

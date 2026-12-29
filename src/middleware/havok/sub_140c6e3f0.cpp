@@ -27,7 +27,7 @@ extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5c
 extern "C" void sub_140ab5fe0(char* a, char* b, char* c);
 extern "C" char* hkString_strDup_a5d70(char* a, char* b);  // 140aa5d70
 
-extern "C" long long sub_140c6e3f0(Struct_140c6e3f0_a1* a1, int* text /* name src: FO4_PDB */) {
+extern "C" long long sub_140c6e3f0(Struct_140c6e3f0_a1* reader /* src: GUESS (low) */, int* text /* name src: FO4_PDB */) {
     struct Str {
         char* p;
         int len;
@@ -49,16 +49,16 @@ extern "C" long long sub_140c6e3f0(Struct_140c6e3f0_a1* a1, int* text /* name sr
     s.len = v3 + 1;
     hkString_strNcpy(s.p, (char*)v7, (char*)(long long)v3);
     s.p[v3] = 0;
-    unsigned long long v9 = hkCachedHashMap_findKey_b5750((char**)&a1->unkE8, s.p);
+    unsigned long long v9 = hkCachedHashMap_findKey_b5750((char**)&reader->unkE8, s.p);
     bool v16;
-    hkCachedHashMap_isValid((char*)&a1->unkE8, (char*)&v16, (char*)v9);
+    hkCachedHashMap_isValid((char*)&reader->unkE8, (char*)&v16, (char*)v9);
     long long v10;
     if (v16) {
-        v10 = (long long)hkCachedHashMap_getKey((char*)&a1->unkE8, (char*)v9);
-        sub_140ab5fe0((char*)&a1->unkE8, (char*)v9, (char*)1);
+        v10 = (long long)hkCachedHashMap_getKey((char*)&reader->unkE8, (char*)v9);
+        sub_140ab5fe0((char*)&reader->unkE8, (char*)v9, (char*)1);
     } else {
         v10 = (long long)hkString_strDup_a5d70(s.p, hkContainerHeapAllocator_s_alloc);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unkE8, (const char*)v10, (void*)1);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&reader->unkE8, (const char*)v10, (void*)1);
     }
     s.len = 0;
     if (s.cap >= 0)

@@ -51,7 +51,7 @@ extern "C" void png_write_find_filter(char* self, void* row_info);  // 1411ad650
 extern "C" long long png_write_finish_row(char* self);  // 1411ae490
 extern "C" unsigned long long png_write_start_row(char* self);  // 1411af780
 extern "C" void png_do_write_intrapixel(void* row_info, void* row);  // 1411b03d0
-extern "C" void png_do_write_transformations(char* a1);  // 1411b06d0
+extern "C" void png_do_write_transformations(char* png);  // 1411b06d0
 
 extern "C" char str_141ab8968[];
 

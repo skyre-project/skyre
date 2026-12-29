@@ -12,14 +12,15 @@ extern "C" char DAT_141a3e080[];
 extern "C" char DAT_141a3de90[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e18280(GFxFontDataCompactedGfx* a1) {
     (*(void**)a1) = DAT_141a3e080;
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unk68);
     GRefCountImplCore_dtor_f3100((void**)a1 + 8);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *(void**)&a1->Container);
-    Opaque_140e18280_v2* v2 = (Opaque_140e18280_v2*)((void*)a1->pTextureGlyphData);
-    if (v2)
-        GRefCountNTSImpl_Release(v2);
+    Opaque_140e18280_v2* textureGlyphData = (Opaque_140e18280_v2*)((void*)a1->pTextureGlyphData);
+    if (textureGlyphData)
+        GRefCountNTSImpl_Release(textureGlyphData);
     (*(void**)a1) = GFxFont_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
 }

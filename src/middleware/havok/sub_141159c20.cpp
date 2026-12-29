@@ -59,19 +59,19 @@ struct Struct_141159c20_tls {
 static_assert(sizeof(Struct_141159c20_tls) == 0x20, "Struct_141159c20_tls layout");
 }
 
-extern "C" hkOstream* hkOstream_ctor_aedb0(void* a1, void* a2);  // 140aaedb0
+extern "C" hkOstream* hkOstream_ctor_aedb0(void* self, void* array);  // 140aaedb0
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
-extern "C" long long hkOArchive_write8u(char* a1, char a2);  // 140ab7940
-extern "C" long long hkOArchive_write32(long long a1, int a2);  // 140ab79d0
-extern "C" long long hkOArchive_write32u(void* a1, int a2);  // 140ab7a00
+extern "C" long long hkOArchive_write8u(char* self, char byteValue);  // 140ab7940
+extern "C" long long hkOArchive_write32(long long self, int number);  // 140ab79d0
+extern "C" long long hkOArchive_write32u(void* self, int number);  // 140ab7a00
 extern "C" void hkOArchive_writeRaw(char* a, void* b, int c);  // 140ab7e30
 extern "C" char* sub_140b2f430(char* a);
-extern "C" void hkSerializeUtil_savePackfile(void* a1, void* a2, void* a3, void* a4, void* a5, int a6);  // 140c2b360
-extern "C" void hkRefPtr_Release(void* a1);  // 140c5aa10
-extern "C" char* hkDataWorldNative_ctor(char* a1, unsigned char a2);  // 140c63f80
+extern "C" void hkSerializeUtil_savePackfile(void* object, void* klass, void* writer, void* packFileOptions, void* userListener, int options);  // 140c2b360
+extern "C" void hkRefPtr_Release(void* self);  // 140c5aa10
+extern "C" char* hkDataWorldNative_ctor(char* self, unsigned char accessSerializeIgnored);  // 140c63f80
 extern "C" void* hkDataWorldNative_dtor_64040(char* self);  // 140c64040
-extern "C" char* hkDataWorldNative_getContents(char* a1, char* a2);  // 140c64120
-extern "C" void hkDataWorldNative_setContents(char* a1, void* a2, void* a3);  // 140c64550
+extern "C" char* hkDataWorldNative_getContents(char* self, char* a2);  // 140c64120
+extern "C" void hkDataWorldNative_setContents(char* self, void* object, void* klass);  // 140c64550
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" void* DAT_143260f70;

@@ -31,12 +31,12 @@ struct MeshData {
 };
 }  // namespace
 
-extern "C" void sub_141086bf0(__m128* a1, __m128* a2) {
+extern "C" void sub_141086bf0(__m128* a1, __m128* mat /* src: GUESS (medium) */) {
     uint32_t i = 0;
-    a1[3] = a2[0];
-    a1[4] = a2[1];
-    a1[5] = a2[2];
-    a1[6] = a2[3];
+    a1[3] = mat[0];
+    a1[4] = mat[1];
+    a1[5] = mat[2];
+    a1[6] = mat[3];
     MeshData* mesh = (MeshData*)((Struct_141086bf0_a1*)a1)->unk98;
     ((Struct_141086bf0_a1*)a1)->unk90 = ((Struct_141086bf0_a1*)a1)->unkA0;
     a1[7] = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
@@ -54,7 +54,7 @@ extern "C" void sub_141086bf0(__m128* a1, __m128* a2) {
             tmp = _mm_move_ss(tmp, _mm_set_ss(z));
             pt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), a1[10]);
             __m128 xformed;
-            hkVector4_setTransformedPos_a71c0(&xformed, a2, &pt);
+            hkVector4_setTransformedPos_a71c0(&xformed, mat, &pt);
             ++i;
             a1[7] = _mm_min_ps(a1[7], xformed);
             a1[8] = _mm_max_ps(a1[8], xformed);

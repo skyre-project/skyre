@@ -3,7 +3,7 @@
 #include "types/MovementHandlerAgentAngleController.h"
 #include "types/IMovementHandlerAgent.h"
 struct MovementHandlerAgentAngleController;
-extern "C" MovementHandlerAgentAngleController* MovementHandlerAgentAngleController_dtor(void* a1, char a2);  // 14122b3f0
+extern "C" MovementHandlerAgentAngleController* MovementHandlerAgentAngleController_dtor(void* self, char flags);  // 14122b3f0
 
 extern "C" MovementHandlerAgentAngleController* sub_14122b3dc(IMovementHandlerAgent* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return MovementHandlerAgentAngleController_dtor((char*)subobject - 0x18, deleteFlags);

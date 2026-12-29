@@ -14,8 +14,8 @@ struct Struct_1405a4eb0_self {
 static_assert(sizeof(Struct_1405a4eb0_self) == 0x820, "Struct_1405a4eb0_self layout");
 }
 
-extern "C" long long BSBufferedWriter_Grow(void* a1, void* a2, int a3);  // 1405a7590
-extern "C" int DecodeHuffmanSymbol_a7680(void* a1, void* a2);  // 1405a7680
+extern "C" long long BSBufferedWriter_Grow(void* self, void* cursor, int a3);  // 1405a7590
+extern "C" int DecodeHuffmanSymbol_a7680(void* reader, void* table);  // 1405a7680
 
 extern "C" int DAT_1420b406c[];
 extern "C" int DAT_1420b40ec[];

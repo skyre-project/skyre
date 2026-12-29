@@ -67,7 +67,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" short* hkpConstraintInstance_FindModifierAtom(hkpConstraintInstance* a, unsigned int b);  // 140b83270
-extern "C" void hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* param_1, long long* param_2, short* param_3);  // 140b82f10
+extern "C" void hkpWorldConstraintUtil_addModifier(hkpConstraintInstance* self, long long* constraintOwner, short* param_3);  // 140b82f10
 
 extern "C" void* sub_140b86be0(void* contactManager /* src: GUESS (medium) */, long long a2, long long unusedArg /* src: GUESS (low) */, void* constraintOwner, void* massFactorsA /* src: GUESS (medium) */, void* massFactorsB /* src: GUESS (medium) */) {
     void* result = (*(void* (**)(void*))(*(char**)contactManager + 0x80))(contactManager);

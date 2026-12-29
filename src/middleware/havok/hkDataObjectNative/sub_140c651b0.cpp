@@ -17,7 +17,7 @@ struct Struct_140c651b0_p {
 };
 static_assert(sizeof(Struct_140c651b0_p) == 0x19, "Struct_140c651b0_p layout");
 }
-extern "C" void hkClassMemberAccessor_ctor_b0160(void* out, char* src, long long a3);  // 140ab0160
+extern "C" void hkClassMemberAccessor_ctor_b0160(void* out, char* src, long long memberName);  // 140ab0160
 extern "C" unsigned long long hkClassMemberAccessor_getClassMember(char* a);  // 140ab01d0
 extern "C" char* hkClassMemberAccessor_asReal(char* a, char* b);  // 140ab0270
 extern "C" char* hkClassMemberAccessor_asHalf(char* a, char* b);  // 140ab0290

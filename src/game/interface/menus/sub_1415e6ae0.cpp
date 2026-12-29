@@ -31,7 +31,7 @@ struct Struct_1415e6ae0_child {
 static_assert(sizeof(Struct_1415e6ae0_child) == 0x68, "Struct_1415e6ae0_child layout");
 }
 extern "C" char vtbl_141b5a398[];
-extern "C" __int64 RemovePointerFromArray_e7470(char* a1, void* a2);  // 1415e7470
+extern "C" __int64 RemovePointerFromArray_e7470(char* self, void* item);  // 1415e7470
 extern "C" void operator_delete_sized(void* p, unsigned long long bytes);  // 1415a743c
 
 extern "C" void sub_1415e6ae0(UI_bottomBar* self) {

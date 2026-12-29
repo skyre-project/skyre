@@ -26,19 +26,20 @@ static_assert(sizeof(Struct_140d1c690_v5) == 0x18, "Struct_140d1c690_v5 layout")
 
 extern "C" void GArrayDataBase_Reserve_175c0(void* a, void* b, unsigned long long n);  // 140d175c0
 
-extern "C" void** sub_140d1c690(GASExecutionContext__WithStackHolder* self, void* a2, Struct_140d1c690_a3* object /* src: GUESS (low) */) {
-    self->unk00 = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_140d1c690(GASExecutionContext__WithStackHolder* self, void* heap /* src: GUESS (low) */, Struct_140d1c690_a3* object /* src: GUESS (low) */) {
+    self->unk00 = heap;
     if (object) {
-        Struct_140d1c690_v5* v5 = (Struct_140d1c690_v5*)(*(void* (**)(void*, int, int))(*(char**)a2 + 0x50))(a2, 0x18, 0);
-        Struct_140d1c690_v5* stackArray = v5;
-        if (v5) {
-            v5->unk00 = 0;
-            v5->unk08 = 0;
-            v5->unk10 = 0;
+        Struct_140d1c690_v5* pheapAddr = (Struct_140d1c690_v5*)(*(void* (**)(void*, int, int))(*(char**)heap + 0x50))(heap, 0x18, 0);
+        Struct_140d1c690_v5* stackArray = pheapAddr;
+        if (pheapAddr) {
+            pheapAddr->unk00 = 0;
+            pheapAddr->unk08 = 0;
+            pheapAddr->unk10 = 0;
             unsigned long long unk08 = (unsigned long long)object->unk08;
             void* unk00 = object->unk00;
             if (unk08) {
-                GArrayDataBase_Reserve_175c0(v5, v5, unk08 + (unk08 >> 2));
+                GArrayDataBase_Reserve_175c0(pheapAddr, pheapAddr, unk08 + (unk08 >> 2));
                 void* destination = stackArray->unk00;
                 stackArray->unk08 = (void*)unk08;
                 memcpy(destination, unk00, 0x10 * unk08);

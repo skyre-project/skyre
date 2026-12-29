@@ -19,7 +19,7 @@ struct ListNode;
 extern "C" unsigned int BaseExtraList_ItemsInList(BaseExtraList* self);  // 1401573b0
 extern "C" void ExtraDataList_dtor_57470(void* self);  // 140157470
 extern "C" void ExtraDataList_RemoveOriginalReferenceExtra(char* self);  // 140164230
-extern "C" unsigned int* ExtraDataList_GetOriginalReference(long long a1, unsigned int* a2);  // 1401642a0
+extern "C" unsigned int* ExtraDataList_GetOriginalReference(long long self, unsigned int* out);  // 1401642a0
 extern "C" unsigned short ExtraDataList_GetCount_648f0(BaseExtraList* self);  // 1401648f0
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20: InventoryChanges
 extern "C" void BaseExtraList_RemoveExtraByType_0x24(char* a);  // 14016e870

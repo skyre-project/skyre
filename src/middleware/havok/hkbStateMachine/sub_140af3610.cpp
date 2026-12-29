@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140af3610_e) == 0x58, "Struct_140af3610_e layout");
 }
 struct Map;
 extern "C" void hkbStateMachine_insertActiveEvents(hkbStateMachine__TransitionInfoArray* p, Map*);  // 140af93c0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
 extern "C" long long sub_140af3610(hkbStateMachine* a1, Map* activeEvents /* name src: FO4_PDB */) {

@@ -55,20 +55,20 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" float Actor_GetActorValuePercentage(char* self, unsigned int a2);  // 140679a00
-extern "C" void sub_14075d520(PlayerCharacter* self, bool a2);
-extern "C" long long GFxValue_SetNumber(char* a1, double a2);  // 140909030
-extern "C" void EnemyHealth_SetPercent(EnemyHealth* a1);  // 140939320
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
-extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** a1, void* a2, int a3, unsigned char a4);  // 140cf5dc0
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" float Actor_GetActorValuePercentage(char* self, unsigned int actorValue);  // 140679a00
+extern "C" void sub_14075d520(PlayerCharacter* self, bool direction);
+extern "C" long long GFxValue_SetNumber(char* self, double value);  // 140909030
+extern "C" void EnemyHealth_SetPercent(EnemyHealth* self);  // 140939320
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
+extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** self, void* characterHandle, int frame, unsigned char stop);  // 140cf5dc0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf7330
-extern "C" char GFxValue_ObjectInterface_SetText_f8450(void** a1, void* a2, void* a3, unsigned char a4);  // 140cf8450
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, char* info);  // 140cf7330
+extern "C" char GFxValue_ObjectInterface_SetText_f8450(void** self, void* pdata, void* ptext, unsigned char ishtml);  // 140cf8450
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
-extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
+extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" float DAT_1417ed6a0;
@@ -137,9 +137,9 @@ struct DisplayInfo {
 
 }
 extern "C" bool Actor_IsActorValueDamaged(void* self, unsigned v);  // 1406c44f0
-extern "C" void sub_1409390e0(void* a1, void* a2);
+extern "C" void sub_1409390e0(void* self, void* a2);
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
-extern "C" long long HUDObject_Teardown(char* a1);  // 14093ba60
+extern "C" long long HUDObject_Teardown(char* self);  // 14093ba60
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 namespace {
 struct BaseObj {

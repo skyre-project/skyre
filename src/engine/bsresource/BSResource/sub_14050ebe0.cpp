@@ -40,15 +40,15 @@ static_assert(sizeof(Struct_14050ebe0_shapeData) == 0x50, "Struct_14050ebe0_shap
 }
 
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, void* expected);  // 140151e20
-extern "C" void BGSDistantTreeBlock_Read(void* a1, NiBinaryStream* a2);  // 14050b670
+extern "C" void BGSDistantTreeBlock_Read(void* self, NiBinaryStream* a2);  // 14050b670
 extern "C" unsigned int BSResource_GetOrLoadEntry(void* a1, void* a2, void* a3, void* a4, void* a5);  // 14050e830
-extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(BGSTerrainManager* param_1, void* param_2, void* param_3);  // 140516500
+extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(BGSTerrainManager* self, void* cellX, void* cellY);  // 140516500
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;

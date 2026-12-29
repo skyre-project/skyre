@@ -22,8 +22,8 @@ extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" JsonNode* std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(void* self);  // 140a7e4d0
 extern "C" void* GetLastSegmentedElement(Struct_140a88ca0* self);  // 140a81a30
 extern "C" void* Json_Value_at_7d520(void* self, unsigned int index);  // 140a7d520
-extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* a2);  // 140a89100
-extern "C" unsigned long long std_deque_Json_Reader_ErrorInfo_push_back(void* a1v, void* a2v);  // 140a898f0
+extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* valuePtr);  // 140a89100
+extern "C" unsigned long long std_deque_Json_Reader_ErrorInfo_push_back(void* a1v, void* rec);  // 140a898f0
 extern "C" bool Json_Reader_readToken(void* self, void* token);  // 140a8c060
 extern "C" bool Json_Reader_readValue(void* self);  // 140a8cae0
 extern "C" bool Json_Reader_recoverFromError(void* self, int skipUntilToken);  // 140a8d260

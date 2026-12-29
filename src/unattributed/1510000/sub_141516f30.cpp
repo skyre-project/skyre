@@ -4,7 +4,7 @@
 
 // Opaque_141516f30_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141516f30_target;
-extern "C" long long sub_141517dc0(void* a1, void* a2);
+extern "C" long long sub_141517dc0(void* object, void* vector);
 
 extern "C" long long sub_141516f30(Opaque_141516f30_target* target /* src: GUESS (low) */, s64 value /* src: GUESS (low) */) {
     // Copy into a local so its address can be passed to the callee.

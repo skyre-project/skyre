@@ -4,9 +4,9 @@ struct Rec;
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 
-extern "C" Rec* sub_140d11e00(Rec* r, char a2) {
+extern "C" Rec* sub_140d11e00(Rec* r, char flags /* src: GUESS (medium) */) {
     GASPrototypeBase_dtor(r);
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         operator_delete_sized(r, 0x40);
     return r;
 }

@@ -10,10 +10,10 @@ struct Struct_1402f84d0_p {
 };
 static_assert(sizeof(Struct_1402f84d0_p) == 0xC, "Struct_1402f84d0_p layout");
 }
-// Smart-pointer release: decrement refcount at +8 of *a1; on last ref call vtable[1].
-extern "C" void sub_1402f84d0(char** a1) {
+// Smart-pointer release: decrement refcount at +8 of *arr; on last ref call vtable[1].
+extern "C" void sub_1402f84d0(char** arr /* src: GUESS (low) */) {
     try {
-        Struct_1402f84d0_p* p = (Struct_1402f84d0_p*)*a1;
+        Struct_1402f84d0_p* p = (Struct_1402f84d0_p*)*arr;
         if (p) {
             if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {
                 ((NiRefObject*)p)->DeleteThis();

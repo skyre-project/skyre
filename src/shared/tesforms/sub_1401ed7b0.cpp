@@ -4,7 +4,7 @@
 
 extern "C" void* BSFixedString_ctor_b1040(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140eb1040
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" unsigned int sub_1401edf80(void* a1, void* p);
+extern "C" unsigned int sub_1401edf80(void* node, void* p);
 
 namespace {
 struct Guard {  // src: GUESS (medium) (RAII wrapper whose dtor calls sub_140eb1100)

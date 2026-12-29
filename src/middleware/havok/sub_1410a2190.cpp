@@ -53,7 +53,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a8b040[];
 extern "C" char DAT_1419c09c0[];
 extern "C" void hkpConstraintProjector_ctor(void* p, int z);  // 1410a20d0
-extern "C" void hkpConstraintProjectorInternal_project(void* c, void* a2, void* a3, float a4);  // 1410a2a60
+extern "C" void hkpConstraintProjectorInternal_project(void* c, void* constraints, void* root, float timestep);  // 1410a2a60
 extern "C" unsigned long long hkpConstraintProjectorInternal_dtor(void* c, unsigned long long hi, void* tls);  // 1410a2550
 
 namespace {

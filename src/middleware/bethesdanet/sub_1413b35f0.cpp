@@ -3,7 +3,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates 0x23040 bytes, initialises a 56-byte stack record from a1, and returns sub_141435630(alloc, record, a2).
 extern "C" void* bnet_Operation_Operation_Copy(void* out, void* src);  // 14130c790
-extern "C" __int64 bnet_Session_LogoutRequest_ctor(void* mem, void* rec, __int64 a2);  // 141435630
+extern "C" __int64 bnet_Session_LogoutRequest_ctor(void* mem, void* rec, __int64 pay);  // 141435630
 extern "C" void* (*DAT_143356368)(unsigned int size);
 
 namespace {
@@ -12,9 +12,9 @@ struct Rec7 {
 };
 }
 
-extern "C" __int64 sub_1413b35f0(void* a1, __int64 a2) {
+extern "C" __int64 sub_1413b35f0(void* other /* src: GUESS (medium) */, __int64 pay /* src: GUESS (medium) */) {
     Rec7 operationCopy;
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    void* v5 = bnet_Operation_Operation_Copy(&operationCopy, a1);
-    return bnet_Session_LogoutRequest_ctor(memory, v5, a2);
+    void* v5 = bnet_Operation_Operation_Copy(&operationCopy, other);
+    return bnet_Session_LogoutRequest_ctor(memory, v5, pay);
 }

@@ -30,7 +30,7 @@ extern "C" volatile long DAT_14331c620;
 extern "C" void* vtbl_1417fffb8[];
 extern "C" void* vtbl_1418bfcb0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" bool BSTHashMap_Erase_36700(BSFaceGenModelMap* a1, void* a2);  // 140436700
+extern "C" bool BSTHashMap_Erase_36700(BSFaceGenModelMap* self, void* key);  // 140436700
 extern "C" char BSTScatterTable_Insert_36870(void*, void*, void*, void*);  // 140436870
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520

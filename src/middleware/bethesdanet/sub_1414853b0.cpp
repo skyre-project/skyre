@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1414853b0_a1) == 0x10, "Struct_1414853b0_a1 layout")
 }
 
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" long long bnet_SecureSocket_ReportError_Receive(void** a1, long long a2, long long a3);  // 141486810
+extern "C" long long bnet_SecureSocket_ReportError_Receive(void** a1, long long a2, long long text);  // 141486810
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);

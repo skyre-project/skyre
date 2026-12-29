@@ -9,7 +9,7 @@ struct Struct_140aa69c0_a1 {
 };
 static_assert(sizeof(Struct_140aa69c0_a1) == 0x10, "Struct_140aa69c0_a1 layout");
 }
-extern "C" int hkMapBase_findKey(void* self, unsigned long long a3);  // 140aa6700
+extern "C" int hkMapBase_findKey(void* self, unsigned long long key);  // 140aa6700
 
 extern "C" bool* sub_140aa69c0(Struct_140aa69c0_a1* self, bool* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     *out = (int)hkMapBase_findKey(self, key) <= self->unk0C;

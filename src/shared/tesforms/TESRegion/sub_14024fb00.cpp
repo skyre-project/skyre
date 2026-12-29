@@ -25,7 +25,7 @@ struct Struct_14024fb00_owner {
 static_assert(sizeof(Struct_14024fb00_owner) == 0x10, "Struct_14024fb00_owner layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_14024fb00(Struct_14024fb00_owner* a1);
+extern "C" void* sub_14024fb00(Struct_14024fb00_owner* owner);
 extern "C" void* sub_14024fb00(Struct_14024fb00_owner* owner /* src: GUESS (medium) */) {
     Struct_14024fb00_child* node = (Struct_14024fb00_child*)owner->unk08;  // src: GUESS (medium)
     Opaque_14024fb00_ret* ret;  // src: GUESS (low) (reused for next-link address, then free result)

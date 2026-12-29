@@ -15,17 +15,18 @@ struct Arr {
 extern "C" void GArrayDataBase_GASString_Reserve(void* self, void* self2, unsigned long long n);  // 140d00720
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
-extern "C" void sub_140d007c0(Arr* a1, unsigned long long a2) {
-    Arr* v4 = a1;
-    unsigned long long v2 = a1->size;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d007c0(Arr* self /* src: GUESS (medium) */, unsigned long long a2) {
+    Arr* pheapAddr = self;
+    unsigned long long v2 = self->size;
     unsigned long long v9;
     if (a2 >= v2) {
-        if (a2 >= a1->cap) {
+        if (a2 >= self->cap) {
             v9 = a2 + (a2 >> 2);
             goto LABEL_10;
         }
     } else {
-        Obj** p = a1->data + (v2 - 1);
+        Obj** p = self->data + (v2 - 1);
         unsigned long long n = v2 - a2;
         if (v2 != a2) {
             do {
@@ -36,18 +37,18 @@ extern "C" void sub_140d007c0(Arr* a1, unsigned long long a2) {
                 n--;
             } while (n);
         }
-        if (a2 < (a1->cap >> 1)) {
+        if (a2 < (self->cap >> 1)) {
             v9 = a2;
-            a1 = v4;
+            self = pheapAddr;
         LABEL_10:
-            GArrayDataBase_GASString_Reserve(a1, v4, v9);
+            GArrayDataBase_GASString_Reserve(self, pheapAddr, v9);
         }
     }
-    v4->size = a2;
+    pheapAddr->size = a2;
     if (a2 > v2) {
-        Obj** q = v4->data + v2;
+        Obj** q = pheapAddr->data + v2;
         for (unsigned long long i = a2 - v2; i; --i) {
-            Obj* f = v4->fill;
+            Obj* f = pheapAddr->fill;
             *q++ = f;
             ++f->rc;
         }

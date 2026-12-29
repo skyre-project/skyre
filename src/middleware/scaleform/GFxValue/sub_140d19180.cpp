@@ -32,7 +32,7 @@ extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GASValue_SetAsFunction(void* self, void** out);  // 140d0d660
-extern "C" void GAS_ASnativeMouseButtonStates(char* a1);  // 140d261c0
+extern "C" void GAS_ASnativeMouseButtonStates(char* fnCall);  // 140d261c0
 
 namespace {
 struct Frame {

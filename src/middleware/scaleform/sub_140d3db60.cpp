@@ -56,7 +56,7 @@ extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  /
 extern "C" unsigned char StripFilenameFromPath(unsigned long long* s);  // 140df2d50
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" GFxLoadStates* GFxLoadStates_ctor_f71d0(void* a, void* b, void* c, long long);  // 140df71d0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250

@@ -100,14 +100,14 @@ static_assert(sizeof(Struct_1405e6450_cdBody) == 0x30, "Struct_1405e6450_cdBody 
 extern "C" void BaseExtraList_RemoveExtra(char* list, int type);  // 140157020
 extern "C" void ExtraDataList_NotifyGuardsAboutActivation(char* self, void* p2, TESObjectREFR* p3);  // 1401719a0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void BaseExtraList_RemoveExtraByType(long long param_1, unsigned long long param_2);  // 14017f8b0
+extern "C" void BaseExtraList_RemoveExtraByType(long long self, unsigned long long type);  // 14017f8b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* a1);  // 140404740
-extern "C" bool MagicUtilities_IsValidTelekinesisRef(void* a1);  // 1405d54b0
-extern "C" char* PlayerCharacter_CreateMouseSpring(PlayerCharacter* a1, void* a2, int a3, float a4, char a5);  // 140752630
+extern "C" bool MagicUtilities_IsValidTelekinesisRef(void* self);  // 1405d54b0
+extern "C" char* PlayerCharacter_CreateMouseSpring(PlayerCharacter* self, void* ref, int grabType, float distance, char forceGrab);  // 140752630
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);  // 140b3a8f0
-extern "C" void hkpWorld_getPenetrations(void* a1, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
+extern "C" void hkpWorld_getPenetrations(void* self, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
 extern "C" void* hkpSimpleShapePhantom_ctor_62260(void** self, void* a, void* b, int c);  // 140b62260
 extern "C" void* hkpSimpleShapePhantom_dtor_622c0(void* a1);  // 140b622c0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0

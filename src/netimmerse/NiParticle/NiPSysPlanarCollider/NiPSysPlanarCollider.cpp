@@ -112,7 +112,7 @@ __forceinline void RecordHit(NiPSysPlanarCollider& collider, const ni_math::Poin
     collider.collisionPoint.z = point.z;
 }
 }
-extern "C" long long NiPSysCollider_Update(NiPSysCollider* a1, float a2, NiPSysData* a3, unsigned short a4, int* a5, int a6, void* a7);  // 140fc1f30
+extern "C" long long NiPSysCollider_Update(NiPSysCollider* self, float a2, NiPSysData* a3, unsigned short index, int* records, int a6, void* a7);  // 140fc1f30
 struct NiPoint3 {
     float x, y, z;
 };

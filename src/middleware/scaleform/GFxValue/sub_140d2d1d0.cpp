@@ -11,16 +11,16 @@
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" size_t sub_140d2d1d0(GASActionBufferData* self, GFxStreamContext* streamContext, unsigned int a3) {
+extern "C" size_t sub_140d2d1d0(GASActionBufferData* self, GFxStreamContext* streamContext, unsigned int size /* src: GUESS (medium) */) {
     GFxStreamContext* p = streamContext;
-    size_t bufferLen = a3;
+    size_t bufferLen = size;
     if (p->CurBitIndex)
         ++*(size_t*)&(*(int64_t*)&p->CurByteIndex);
     p->CurBitIndex = 0;
     GMemoryHeap* g = GMemory_pGlobalHeap;
-    void* buffer = ((void* (*)(void*, void*, unsigned int, int))g->vtbl->AllocAutoHeap_E)(g, self, a3, 0);
+    void* buffer = ((void* (*)(void*, void*, unsigned int, int))g->vtbl->AllocAutoHeap_E)(g, self, size, 0);
     self->pBuffer = buffer;
-    crt_memcpy(buffer, (char*)p->pData + (size_t)(*(int64_t*)&p->CurByteIndex), a3);
+    crt_memcpy(buffer, (char*)p->pData + (size_t)(*(int64_t*)&p->CurByteIndex), size);
     self->BufferLen = (int)bufferLen;
     size_t position = *(int64_t*)&p->CurByteIndex;
     if (p->CurBitIndex)

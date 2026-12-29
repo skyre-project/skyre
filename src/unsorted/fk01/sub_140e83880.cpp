@@ -7,8 +7,8 @@ struct GCompoundShape;
 
 extern "C" long long GCompoundShape_BeginPath_628b0(void* self, int a2, int a3, int a4);  // 140e628b0
 extern "C" void GCompoundShape_ClosePath(GCompoundShape* self);  // 140e62c80
-extern "C" long long sub_140e82a50(void* self, void* a2, const void* p0, const void* p1, float len, int cap);
-extern "C" long long GStroker_calcJoin(void* self, GCompoundShape* a2, const void* prev, const void* curr, const void* next, float prevLen, float currLen);  // 140e82d90
+extern "C" long long sub_140e82a50(void* self, void* dstShape, const void* firstVertex, const void* secondVertex, float len, int cap);
+extern "C" long long GStroker_calcJoin(void* self, GCompoundShape* dstShape, const void* prev, const void* curr, const void* next, float prevLen, float currLen);  // 140e82d90
 
 namespace {
 

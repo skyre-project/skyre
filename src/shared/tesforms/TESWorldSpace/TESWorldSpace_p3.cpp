@@ -181,17 +181,17 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void* TESTexture_dtor_f2a20(void** self);  // 1401f2a20
-extern "C" void sub_14028ff50(char* a1);
+extern "C" void sub_14028ff50(char* self);
 extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(long long* self);  // 1402d0fb0
 extern "C" void* sub_14030f470(void* self);
 extern "C" void TESWorldSpace_ClearPortalGraph(char* cell);  // 14030fa00
-extern "C" unsigned int TESWorldSpace_ClearPersistentRefData(char* a1);  // 140310230
-extern "C" void TESWorldSpace_FreeOffsetData(char* a1);  // 140313250
+extern "C" unsigned int TESWorldSpace_ClearPersistentRefData(char* self);  // 140310230
+extern "C" void TESWorldSpace_FreeOffsetData(char* self);  // 140313250
 extern "C" void sub_1403142b0(char* p);
-extern "C" void ClearAndFreeElementArray_14370(char* a1);  // 140314370
-extern "C" void sub_140314430(char* a1);
-extern "C" void BSTArrayBase_Destroy_144f0(char* a1);  // 1403144f0
-extern "C" void BGSTerrainManager_dtor(void* a1);  // 140515ee0
+extern "C" void ClearAndFreeElementArray_14370(char* self);  // 140314370
+extern "C" void sub_140314430(char* self);
+extern "C" void BSTArrayBase_Destroy_144f0(char* self);  // 1403144f0
+extern "C" void BGSTerrainManager_dtor(void* self);  // 140515ee0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float BSFixedString_Release(void*);  // 140eb1100

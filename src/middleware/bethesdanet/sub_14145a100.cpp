@@ -5,14 +5,14 @@ extern "C" void bnet_Session_TokenResponse_dtor(void* a1);  // 14145a490
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14145a100(void* a1) {
+extern "C" void* sub_14145a100(void* session /* src: GUESS (low) */) {
     void* result;
-    if (a1) {
-        bnet_Session_TokenResponse_dtor(a1);
+    if (session) {
+        bnet_Session_TokenResponse_dtor(session);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(void*))result)(a1);
+                return ((void* (*)(void*))result)(session);
         }
     }
     return result;

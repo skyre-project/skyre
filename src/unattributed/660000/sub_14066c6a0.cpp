@@ -37,8 +37,8 @@ static_assert(sizeof(Struct_14066c6a0_childInfo) == 0x138, "Struct_14066c6a0_chi
 }
 
 extern "C" char DAT_1420d663c;
-extern "C" void sub_14066c180(void* a1);
-extern "C" float sub_14066cbc0(char** a1, char** a2);
+extern "C" void sub_14066c180(void* obj);
+extern "C" float sub_14066cbc0(char** a1, char** slot);
 extern "C" void BSJobs_JobList_AddJob(void*, void*, void*, int);
 
 namespace {

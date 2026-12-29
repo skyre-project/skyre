@@ -84,7 +84,7 @@ extern "C" long long LooseFileStream_ReadCacheBlock(void* sub, unsigned long lon
                                                     unsigned long long a4, void* primary, int field18);
 extern "C" int BSSystemFile_DoReadAsync(void* primary /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned len /* src: GUESS (medium) */, long long out /* src: GUESS (medium) */, void* subObject /* src: GUESS (medium) */);  // 140ec0790
 extern "C" int BSSystemFile_DoWriteAsync(void* primary /* src: GUESS (medium) */, const void* buffer /* src: GUESS (medium) */, unsigned size /* src: GUESS (medium) */, long long offset /* src: GUESS (low) */, void* statusSink /* src: GUESS (low) */);  // 140ec0840
-extern "C" int BSSystemFile_DoTruncate(void* primary, long long a2);  // 140ebfec0
+extern "C" int BSSystemFile_DoTruncate(void* primary, long long delta);  // 140ebfec0
 
 // sub_140ed57d0  name: BSResource::LooseFileAsyncStream::~LooseFileAsyncStream  // src: GUESS (confidence: high) (resets vtables, destroys functor at +0x50 and base, conditionally frees 0x98-byte object on flag bit)
 // sub_140ed57d0 -- BSResource::{anon}::LooseFileAsyncStream deleting destructor (this = full object).

@@ -45,14 +45,14 @@ extern "C" long long DAT_1420d6040;
 extern "C" char DAT_141afe290[];
 extern "C" char vtbl_141ae91c0[];
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_User(int level, const char* msg);  // 14131a540
 extern "C" void bnet_ReportLog_bdk_user(int level, const char* msg);  // 14131a580
 extern "C" void DestroyObject_884f0(void*** a);  // 1413884f0
-extern "C" void* bnet_Session_Refresh(void* a1, char* a2, char* a3);  // 1413892f0
+extern "C" void* bnet_Session_Refresh(void* result, char* session, char* onResult);  // 1413892f0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490: EnterCriticalSection
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0: LeaveCriticalSection

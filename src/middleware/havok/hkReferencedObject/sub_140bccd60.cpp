@@ -61,7 +61,7 @@ struct Struct_140bccd60_out {
 static_assert(sizeof(Struct_140bccd60_out) == 0x38, "Struct_140bccd60_out layout");
 }
 
-extern "C" void hkbGeneratorOutput_Blend(void* a1, void* a2, float a3, void* a4);  // 140aed200
+extern "C" void hkbGeneratorOutput_Blend(void* pose, void* a2, float a3, void* a4);  // 140aed200
 extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
 
 extern "C" uint16_t sub_140bccd60(BShkbAnimationGraph* self, float a2, void** a3, uint16_t a4) {

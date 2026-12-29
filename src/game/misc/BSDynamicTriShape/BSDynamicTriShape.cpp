@@ -23,8 +23,8 @@ struct NiCloningProcess;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" BSTriShape* BSTriShape_ctor_f2250(void* a1);  // 140ef2250
-extern "C" void* BSGeometry_CopyMembers(void* a1, void* a2, NiCloningProcess* a3);  // 140efc040
+extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
+extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);  // 140efc040
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -137,10 +137,10 @@ struct BSParticleShaderProperty;
 struct BSShaderProperty;
 // Opaque_141533cc0_vertexData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141533cc0_vertexData;
-extern "C" unsigned int sub_1415336e0(BSShaderProperty* p1);
-extern "C" void BSParticleShaderProperty_FillParticleVertexBuffer(BSParticleShaderProperty* p1, void* p2, unsigned int p3);  // 141533870
-extern "C" void BSDynamicTriShape_SetDynamicDataSize(void* p1, unsigned int p2);  // 140efd770
-extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
+extern "C" unsigned int sub_1415336e0(BSShaderProperty* self);
+extern "C" void BSParticleShaderProperty_FillParticleVertexBuffer(BSParticleShaderProperty* self, void* p2, unsigned int particleCount);  // 141533870
+extern "C" void BSDynamicTriShape_SetDynamicDataSize(void* self, unsigned int newSize);  // 140efd770
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* self);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 
 // sub_140efd000  name: BSDynamicTriShape::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone(NiCloningProcess& a_cloning) override)

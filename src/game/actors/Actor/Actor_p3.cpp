@@ -78,7 +78,7 @@ extern "C" void Actor_UnloadPermanentMagic(Actor* self);  // 1406d6520
 extern "C" bool AIProcess_CheckforNewPackage(long long* self, Actor* a, unsigned char force);  // 1406e8240
 extern "C" void AIProcess_MoveToLow(AIProcess* a);  // 1406f0750
 extern "C" void AIProcess_FinishDying(AIProcess* a, char* b);  // 1406f5ec0
-extern "C" bool PlayerCharacter_IsActorFollowingEscortingPlayer(Actor* a1, Actor* a2);  // 140749bd0
+extern "C" bool PlayerCharacter_IsActorFollowingEscortingPlayer(Actor* self, Actor* actor);  // 140749bd0
 extern "C" long long ProcessLists_RemoveMoveToEntry(ProcessLists* self, unsigned int* keyPtr);  // 14077e4e0
 extern "C" void RefrInteraction_Desync(Actor* self);  // 14078d010
 extern "C" float Calendar_GetHour(void* a);  // 140645fe0

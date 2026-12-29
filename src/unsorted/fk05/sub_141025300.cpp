@@ -16,7 +16,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 14010ba30
-extern "C" void DirectX_ComputePitch(int a1, unsigned long long a2, unsigned long long a3, void* a4, void* a5, unsigned int a6);  // 1410203a0
+extern "C" void DirectX_ComputePitch(int format, unsigned long long width, unsigned long long height, void* rowBytes, void* totalBytes, unsigned int flags);  // 1410203a0
 extern "C" long long MemoryManager_FreeAligned16(void* a1);  // 141020770
 extern "C" int DirectX_SaveToTGAMemory(void* a1, void* a2);  // 1410250e0
 extern "C" void DirectX_Copy24bppScanline(void* dst, unsigned long long dstSize, const void* src, unsigned long long srcSize);  // 141025650

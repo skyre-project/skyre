@@ -113,15 +113,15 @@ extern "C" char DAT_1432768f6;
 extern "C" unsigned int libpadGiantLock();  // 140ea4a00
 extern "C" int crt_libpadCheckValidHandle(unsigned int a1);  // 140ea3c80
 extern "C" void sub_140e7b090(char* a);
-extern "C" unsigned int scePad_FindHandle(unsigned int a1, char** out, bool b);  // 140ea4380
-extern "C" void crt_libpadGetMotionFilter(unsigned int a1, char* out);  // 140ea4b80
+extern "C" unsigned int scePad_FindHandle(unsigned int id, char** out, bool b);  // 140ea4380
+extern "C" void crt_libpadGetMotionFilter(unsigned int handle, char* out);  // 140ea4b80
 extern "C" unsigned int GetGlobal_a5f30();  // 140ea5f30
 extern "C" void libpadGiantUnlock();  // 140ea4a30
 extern "C" unsigned int crt_libpadResetAccl(char* a);  // 140ea4bb0
 extern "C" unsigned int sub_140ea4bc0(char* a);
 extern "C" unsigned int sub_140ea4bd0(char* a);
 
-extern "C" unsigned int sub_140e7b860(unsigned int a1, Struct_140e7b860_a2* object /* src: GUESS (low) */) {
+extern "C" unsigned int sub_140e7b860(unsigned int idx /* src: GUESS (low) */, Struct_140e7b860_a2* object /* src: GUESS (low) */) {
     union {
         char v15;
         char v15_room[0x10];
@@ -133,10 +133,10 @@ extern "C" unsigned int sub_140e7b860(unsigned int a1, Struct_140e7b860_a2* obje
         return 0x80920001;
     if (libpadGiantLock())
         return 0x809200FF;
-    if (crt_libpadCheckValidHandle(a1) >= 0) {
+    if (crt_libpadCheckValidHandle(idx) >= 0) {
         sub_140e7b090((char*)object);
-        if (!scePad_FindHandle(a1, (char**)&v16, true)) {
-            crt_libpadGetMotionFilter(a1, &v15);
+        if (!scePad_FindHandle(idx, (char**)&v16, true)) {
+            crt_libpadGetMotionFilter(idx, &v15);
             if (v16->unk148) {
                 char isConnected = GetGlobal_a5f30();
                 Struct_140e7b860_v7* copy = (Struct_140e7b860_v7*)v16;

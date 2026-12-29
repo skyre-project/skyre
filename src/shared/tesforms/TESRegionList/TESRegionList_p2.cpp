@@ -54,7 +54,7 @@ struct Node_140255320 {
 };
 }
 extern "C" void NiPoint2_ctor(void* p);  // 140259190
-extern "C" long long TESRegionList_GetDerivedData_558b0(void* a1, unsigned int a2, float* a3, TESWorldSpace* a4);  // 1402558b0
+extern "C" long long TESRegionList_GetDerivedData_558b0(void* self, unsigned int typeCode, float* queryPoint, TESWorldSpace* areaSpace);  // 1402558b0
 namespace {
 // Struct_1402555a0_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402555a0_listNode {
@@ -99,7 +99,7 @@ static_assert(sizeof(Struct_1402558b0_reg) == 0x28, "Struct_1402558b0_reg layout
 extern "C" char vtbl_14180a1b8[];
 extern "C" char DAT_1431a5390[];
 extern "C" bool TESRegionList_Add(char* self, TESRegion* item);  // 140255270
-extern "C" void* TESRegionList_ClearNodes(void** a1);  // 140255d20
+extern "C" void* TESRegionList_ClearNodes(void** listHead);  // 140255d20
 extern "C" bool TESRegionPointList_IsInsideRegion(long long* self, float* pt);  // 14025ad80
 // 1415a743c
 namespace {

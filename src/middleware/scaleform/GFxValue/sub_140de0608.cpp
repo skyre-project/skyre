@@ -13,6 +13,6 @@ extern "C" void* GASGlowFilterProto_delete(Struct_140de0790_p* a1 /* src: SHAPE 
                                            char a2 /* src: GUESS (confidence: low) (dl, passed through untouched) */);
 
 extern "C" void* sub_140de0608(char* embeddedBase /* src: GUESS (confidence: medium) (rcx; the enclosing object starts kEmbeddedBaseOffset bytes before it) */,
-                               char a2 /* src: GUESS (confidence: low) (rdx, forwarded unchanged) */) {
-    return GASGlowFilterProto_delete(reinterpret_cast<Struct_140de0790_p*>(embeddedBase - kEmbeddedBaseOffset), a2);
+                               char flags /* src: GUESS (confidence: low) (rdx, forwarded unchanged) */) {
+    return GASGlowFilterProto_delete(reinterpret_cast<Struct_140de0790_p*>(embeddedBase - kEmbeddedBaseOffset), flags);
 }

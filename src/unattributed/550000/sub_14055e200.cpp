@@ -106,8 +106,8 @@ extern "C" void CombatBehaviorRangedAttack_Exit(void* a);  // 14055dc90
 extern "C" Struct_14055d960* GetCombatBehaviorContext();  // 14055f610
 extern "C" bool CombatProjectileAimController_CheckRange(char* a);  // 14080ba70
 extern "C" void CombatProjectileAimController_UpdateAimPoint(char* a);  // 14080c230
-extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, long long param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* self, int formIndex);  // 14080e4c0
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* self, long long request, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" float sub_1408f3410(char* a1, char* a2);
 

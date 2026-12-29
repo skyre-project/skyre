@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140be7a70_entry) == 0x10, "Struct_140be7a70_entry la
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" long long* BSTArray_T_ctor(void* self, void* src);  // 140bea660
 extern "C" long long BSTArray_CtorWithCapacity(void* self, unsigned int n);  // 140bead90
-extern "C" bool BSAnimationSetRequest_DemandSet(void* a1);  // 140bea050
+extern "C" bool BSAnimationSetRequest_DemandSet(void* self);  // 140bea050
 extern "C" void BSTArray_dtor_1bff0(void* self);  // 14071bff0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

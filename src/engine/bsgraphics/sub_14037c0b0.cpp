@@ -13,8 +13,8 @@
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
-extern "C" __int64 sub_141530d90(char* a1, int a2);
-extern "C" __int64 sub_141530e60(void* a1, int a2);
+extern "C" __int64 sub_141530d90(char* self, int idx);
+extern "C" __int64 sub_141530e60(void* self, int mode);
 extern "C" __int64 sub_141530ed0(char* self, float v);
 
 extern "C" void* DAT_1431dfb70;

@@ -27,10 +27,10 @@ struct Guard {
 };
 }
 
-extern "C" void** sub_1412af200(Struct_1412af200_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_1412af200(Struct_1412af200_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void* src = self->unk08;
-    void** functional = bnet_std_Functional_ctor_a97a0(&g.p, &src, a3, a4);
+    void** functional = bnet_std_Functional_ctor_a97a0(&g.p, &src, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

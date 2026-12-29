@@ -519,7 +519,7 @@ struct Struct_14089b3c0;
 extern "C" void CombatObject_Save(void* stream, VObj* obj);  // 140854fa0
 extern "C" void CombatPathingSearchPolicyStandard_SaveGame(Struct_14089b3c0* src, BGSSaveGameBuffer* buf);  // 1408e44b0
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(void* stream);  // 140855090
-extern "C" long long CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* a2);  // 1408e45b0
+extern "C" long long CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* buffer);  // 1408e45b0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" int DAT_143254fd0;
 extern "C" int DAT_143254fcc;
@@ -529,8 +529,8 @@ extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode)
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" int CombatPathingGoalPolicyRetreat_GetClassType();  // 140889a80
-extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1408ee740
-extern "C" void CombatPathingGoalPolicyRetreat_SaveGame(void* sub, BGSSaveGameBuffer* a2);  // 1408ee6e0
+extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(void* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 1408ee740
+extern "C" void CombatPathingGoalPolicyRetreat_SaveGame(void* sub, BGSSaveGameBuffer* dst);  // 1408ee6e0
 extern "C" unsigned CombatPathingGoalPolicyFindAttackLocation_GetClassType(void);  // 1408928e0
 extern "C" void CombatNavmeshSearch_GetGoalPolicy(void* a, void* b);  // 14088f1d0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
@@ -545,8 +545,8 @@ extern "C" unsigned int CombatPathingGoalPolicyFlank_GetClassType();  // 14089d8
 extern "C" unsigned int CombatPathingSearchPolicyFlank_GetClassType();  // 14089d9c0
 extern "C" void CombatPathingGoalPolicyFlank_assign(void* a, void* b);  // 14089c9f0
 extern "C" long long CombatPathingSearchPolicyFlank_assign(void* dstp, void* srcp);  // 14089b4b0
-extern "C" void CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* a1, void* a2);  // 14085d210
-extern "C" void* CombatPathingSearchPolicyFlank_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 14089b400
+extern "C" void CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* self, void* stream);  // 14085d210
+extern "C" void* CombatPathingSearchPolicyFlank_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 14089b400
 extern "C" void CombatPathingSearchPolicyFlank_dtor(void* p);  // 14089c980
 extern "C" unsigned CombatPathingGoalPolicyFlee_GetClassType(void);  // 1408a7dd0
 extern "C" unsigned CombatPathingGoalPolicyFindHideCover_StaticInit(void);  // 1408a7d40
@@ -570,8 +570,8 @@ extern "C" char* CombatPathingGoalPolicySearchWander_assign(void* dst, void* src
 extern "C" void CombatPathingGoalPolicySearchWander_dtor(void*);  // 1408ce880
 extern "C" unsigned CombatPathingGoalPolicySearch_GetClassType(void);  // 1408cfa70
 extern "C" long long CombatPathingGoalPolicySearch_assign(void* dst, void* src);  // 1408c9bc0
-extern "C" void CombatPathingGoalPolicySearch_SaveGame(void* self, BGSSaveGameBuffer* a2);  // 1408c9a50
-extern "C" void CombatPathingGoalPolicySearch_LoadGame(void* self, BGSLoadGameBuffer* a2);  // 1408c9b10
+extern "C" void CombatPathingGoalPolicySearch_SaveGame(void* self, BGSSaveGameBuffer* buf);  // 1408c9a50
+extern "C" void CombatPathingGoalPolicySearch_LoadGame(void* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 1408c9b10
 extern "C" void CombatPathingGoalPolicySearch_dtor(void* self);  // 1408ce7d0
 extern "C" unsigned CombatPathingGoalPolicyFindCover_GetClassType(void);  // 1408d71e0
 namespace {

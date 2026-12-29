@@ -38,9 +38,9 @@ struct Guard {
 };
 }
 
-extern "C" unsigned long long sub_141291070(unsigned long long a1) {
+extern "C" unsigned long long sub_141291070(unsigned long long key /* src: GUESS (medium) */) {
     Pair pair;
-    bnet_UserRegistry_Find((Out*)&pair, a1);
+    bnet_UserRegistry_Find((Out*)&pair, key);
     Guard g;
     g.p = &pair;
     unsigned long long result;

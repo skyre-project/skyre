@@ -126,11 +126,11 @@ struct Struct_14046b030_ctx {
 };
 static_assert(sizeof(Struct_14046b030_ctx) == 0x70, "Struct_14046b030_ctx layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);  // 1403010a0
 extern "C" char BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor(char* a1, char* a2);  // 14046c110
-extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* a1, void* a2, float* a3, float a4, float* a5, float a6, char (*a7)(char*, char*), char* a8);  // 1401ba6c0
+extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* self, void* obj, float* a3, float a4, float* a5, float a6, char (*a7)(char*, char*), char* a8);  // 1401ba6c0
 extern "C" void NiPoint3_Unitize(float* vec);  // 1402b6540
 extern "C" float DAT_141835a28;
 extern "C" float DAT_141b5bf54;

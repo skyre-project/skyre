@@ -14,7 +14,7 @@ struct Struct_141612df0_ctx {
 };
 static_assert(sizeof(Struct_141612df0_ctx) == 0x18, "Struct_141612df0_ctx layout");
 }
-extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* self, void* a2, int idx);  // 141613100
+extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* self, void* range, int idx);  // 141613100
 
 extern "C" bool sub_141612df0(Struct_141612df0* self, Struct_141612df0_ctx* ctx /* src: GUESS (low) */) {
     int oldBlock = self->unk78;  // src: GUESS (medium)

@@ -88,9 +88,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" long long sub_140e57540(long long* a1, unsigned long long a2, long long** a3, unsigned long long a4);
-extern "C" void BSTArray_Resize_5fb20(char* self, unsigned long long a2);  // 140e5fb20
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
+extern "C" long long sub_140e57540(long long* self, unsigned long long heapOwner, long long** a3, unsigned long long a4);
+extern "C" void BSTArray_Resize_5fb20(char* self, unsigned long long newSize);  // 140e5fb20
 
 extern "C" void sub_140e5d1d0(Struct_140e5d1d0_a1* a1, void* a2) {
     typedef void(__fastcall * ReadFn)(void*, void*, uint64_t);

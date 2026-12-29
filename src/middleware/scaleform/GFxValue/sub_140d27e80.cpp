@@ -48,7 +48,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* p);  // 140cf6c80
 extern "C" void GASValue_DropRefs(void* v);  // 140d0cd70
 extern "C" char DAT_141a23588[];
 
-extern "C" unsigned char sub_140d27e80(GASEnvironment* a1, GASString* a2, GASValue* a3, void* a4, void* a5, GASValue* a6, int a7);
+extern "C" unsigned char sub_140d27e80(GASEnvironment* self, GASString* varname, GASValue* presult, void* pwithStack, void* ppnewTarget, GASValue* powner, int excludeFlags);
 
 namespace {
 struct Args {

@@ -32,6 +32,7 @@ extern "C" void GFxShapeBase_ResetCache(void* p);  // 140e2b4d0
 extern "C" void GFxPathPacker_SetMoveTo(void* p, unsigned a, unsigned b, int c);  // 140e2b620
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e06ae0(GFxDrawingContext* self, char newShapeFlag) {
     if (self->PathPacker_EdgesIndex == 0)
         return 0;
@@ -39,20 +40,20 @@ extern "C" char sub_140e06ae0(GFxDrawingContext* self, char newShapeFlag) {
         GFxPathPacker_ClosePath(&self->PathPacker_Fill0);
     if (((char*)self)[0xb8]) {
         Struct_140e06ae0_v4* shapes = (Struct_140e06ae0_v4*)(*(char**)&self->Shapes);
-        // splitlocal_fix: retail stack record rsp+0x20..0x66 {v7 +0x0, v8 +0x20, v9 +0x45} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x20..0x66 {path +0x0, v8 +0x20, v9 +0x45} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v7[0x0 + 0x50];
         using slf_v7_t0 = char[32];
-        slf_v7_t0& v7 = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
-        static_assert(sizeof(slf_v7_t0) <= 0x20, "splitlocal_fix: v7 overruns its retail slot");
+        slf_v7_t0& path = *reinterpret_cast<slf_v7_t0*>(slf_v7 + 0x0 + 0x0);
+        static_assert(sizeof(slf_v7_t0) <= 0x20, "splitlocal_fix: path overruns its retail slot");
         using slf_v7_t1 = void*;
         slf_v7_t1& v8 = *reinterpret_cast<slf_v7_t1*>(slf_v7 + 0x0 + 0x20);
         static_assert(sizeof(slf_v7_t1) <= 0x25, "splitlocal_fix: v8 overruns its retail slot");
         using slf_v7_t2 = volatile char;
         slf_v7_t2& hasPath = *reinterpret_cast<slf_v7_t2*>(slf_v7 + 0x0 + 0x45);
         static_assert(sizeof(slf_v7_t2) <= 0x1, "splitlocal_fix: v9 overruns its retail slot");
-        sub_140e247a0(v7);
+        sub_140e247a0(path);
         hasPath = 1;
-        GFxPathPacker_Pack(v7, &shapes->unk40, &shapes->unk58);
+        GFxPathPacker_Pack(path, &shapes->unk40, &shapes->unk58);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v8);
     }
     Struct_140e06ae0_v5* currentShapes = (Struct_140e06ae0_v5*)(*(char**)&self->Shapes);

@@ -7,13 +7,13 @@ extern "C" unsigned int hkaMatrix_float_Width(void* a);  // 140cb9300
 extern "C" char* hkaMatrix_float_call_b8860(void* a, char* b, char* c);  // 140cb8860
 extern "C" char* hkaMatrix_float_call_b8850(char* a, char* b);  // 140cb8850
 extern "C" float hkaMatrix_float_call_b8890(void* a, char* b, char* c);  // 140cb8890
-extern "C" char* hkaCGSolver_float_SolveOneColumn(char* a1, void* a2, char* a3, char* a4, int a5, float a6);  // 140cb90d0
+extern "C" char* hkaCGSolver_float_SolveOneColumn(char* converged, void* a2, char* a3, char* a4, int maxSteps, float tolerance);  // 140cb90d0
 extern "C" long long hkaMatrix_float_dtor(char* a1);  // 140cb8650
 
 struct Opaque_140cb8f10_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cb8f10_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cb8f10_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140cb8f10(char* a1, Opaque_140cb8f10_a2* initial /* src: GUESS (medium) */, Opaque_140cb8f10_a3* a3, Opaque_140cb8f10_a4* rightSide /* src: GUESS (medium) */, int a5, float value /* src: GUESS (low) */) {
+extern "C" char* sub_140cb8f10(char* a1, Opaque_140cb8f10_a2* initial /* src: GUESS (medium) */, Opaque_140cb8f10_a3* a3, Opaque_140cb8f10_a4* rightSide /* src: GUESS (medium) */, int maxSteps /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
     char buffer[8];
     char solutionColumn[24];
     char rightColumn[24];
@@ -32,7 +32,7 @@ extern "C" char* sub_140cb8f10(char* a1, Opaque_140cb8f10_a2* initial /* src: GU
                 float val4 = hkaMatrix_float_call_b8890(rightSide, (char*)(long long)i, (char*)(long long)col);
                 *(float*)hkaMatrix_float_call_b8850(rightColumn, (char*)(long long)i) = val4;
             }
-            if (!*hkaCGSolver_float_SolveOneColumn(buffer, initial, solutionColumn, rightColumn, a5, value)) {
+            if (!*hkaCGSolver_float_SolveOneColumn(buffer, initial, solutionColumn, rightColumn, maxSteps, value)) {
                 *a1 = 0;
                 hkaMatrix_float_dtor(rightColumn);
                 hkaMatrix_float_dtor(solutionColumn);

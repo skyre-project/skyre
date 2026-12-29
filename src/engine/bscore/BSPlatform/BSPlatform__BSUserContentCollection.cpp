@@ -40,7 +40,7 @@ struct CtorGuard {
 };
 }
 extern "C" void BSUserContentCollection_ctor_74f70(void* self);  // 141274f70
-extern "C" void BSPlatform_BSUserCollection_assign(void* self, long long a2);  // 1412755e0
+extern "C" void BSPlatform_BSUserCollection_assign(void* self, long long source);  // 1412755e0
 namespace {
 struct UCBase {
     __forceinline UCBase(void* p) { BSUserContentCollection_ctor_74f70(p); }

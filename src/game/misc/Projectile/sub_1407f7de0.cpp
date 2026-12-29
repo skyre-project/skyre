@@ -16,12 +16,12 @@ struct Struct_140ebb1b0;
 struct Opaque_140ebb1b0_c;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
-extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* param_1, TESObjectREFR* param_2);  // 1402bfe20
+extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* self, TESObjectREFR* ref);  // 1402bfe20
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_d03f0(unsigned* h, char** out);  // 1405d03f0
-extern "C" bool Projectile_WobbleControl_Update(char* a1);  // 1407f7360
+extern "C" bool Projectile_WobbleControl_Update(char* self);  // 1407f7360
 extern "C" void Projectile_Kill(char* self);  // 1407f9d70
-extern "C" void sub_140804f80(float a1, __int64* a2);
+extern "C" void sub_140804f80(float value, __int64* refPtr);
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSJobs_JobList_Submit(void** a, Struct_140ebb1b0* b, Opaque_140ebb1b0_c* c);
 extern "C" void TaskGroupHandle_Wait(char* a);  // 140ebb1d0

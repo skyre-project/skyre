@@ -17,7 +17,7 @@
 #include "types/ExtraScale.h"
 #include "types/ExtraPackageData.h"
 #include "types/CustomActorPackageData.h"
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);
 extern "C" float DAT_1417e2820;
 
 // sub_140164920  name: ExtraDataList::GetTimeLeft  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; ExtraDataList::GetTimeLeft: gives the time of ExtraTimeLeft (0x27), a default without it; the player's torch burns by it)

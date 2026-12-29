@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 namespace {
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);
 extern "C" unsigned int DAT_14219e55c;
 
 // sub_140530810  name: BGSInfectionEvent::BGSInfectionEvent  // src: FO4_PDB (order: between 140530710 and 140530870; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 78, here 78)

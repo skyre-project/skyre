@@ -135,7 +135,7 @@ extern "C" __m128 DAT_1418ea790;
 extern "C" __m128 DAT_141864da0;
 extern "C" float DAT_141b5be28;
 
-extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
+extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
 
 namespace {
 

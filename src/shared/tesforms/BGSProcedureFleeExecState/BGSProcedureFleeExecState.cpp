@@ -218,15 +218,15 @@ struct Struct_14046a120_state {
 };
 static_assert(sizeof(Struct_14046a120_state) == 0x70, "Struct_14046a120_state layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* a1, void* a2, void* a3, float a4, void* a5, float a6, void* a7, void* a8);  // 1401ba6c0
+extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* self, void* obj, void* a3, float a4, void* a5, float a6, void* a7, void* a8);  // 1401ba6c0
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
-extern "C" void BGSProcedureFleeExecState_UpdateAvoidedRefList(char* a1, Actor* a2);  // 14046b750
-extern "C" unsigned* BGSProcedureFleeExecState_GetClosestAvoidedRef(char* a1, unsigned* out, unsigned* in);  // 14046b910
+extern "C" void BGSProcedureFleeExecState_UpdateAvoidedRefList(char* self, Actor* a2);  // 14046b750
+extern "C" unsigned* BGSProcedureFleeExecState_GetClosestAvoidedRef(char* self, unsigned* out, unsigned* in);  // 14046b910
 extern "C" char BGSProcedureFleeExecState_EvaluateReferenceforTeleportDoor(char* a1, Actor* a2);  // 14046c110
-extern "C" void BGSProcedureFleeExecState_BuildPath(char* a1, char*** a2, bool a3);  // 14046c5d0
-extern "C" void BGSProcessContext_SetNodeSucceeded(char*** a1);  // 1404965e0
+extern "C" void BGSProcedureFleeExecState_BuildPath(char* self, char*** a2, bool a3);  // 14046c5d0
+extern "C" void BGSProcessContext_SetNodeSucceeded(char*** self);  // 1404965e0
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
@@ -409,7 +409,7 @@ static_assert(sizeof(Struct_14046c500_self) == 0x40, "Struct_14046c500_self layo
 // Opaque_1406f45c0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406f45c0_ctx;
 extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* p1, Actor* p2, unsigned int p3, unsigned int p4, TESForm* p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned int p3, unsigned int p4, TESForm* form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" bool PlayerCharacter_IsImportantConversationRunning(PlayerCharacter* a);  // 140756930
 extern "C" float DAT_1420a4d90;
 extern "C" float DAT_1420a4da8;
@@ -494,15 +494,15 @@ struct Rec {
 };
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" int ResolveHandleToBaseRef(int* a1, char* a2);  // 140191aa0
+extern "C" int ResolveHandleToBaseRef(int* entry, char* outRef);  // 140191aa0
 extern "C" char* TESObjectREFR_GetTeleport(char* a);  // 140301090
-extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(void* a1);  // 140447930
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
-extern "C" int* BGSProcedureFleeExecState_CreateAvoidNodeArray(char* a1);  // 14046bdc0
+extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(void* self);  // 140447930
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
+extern "C" int* BGSProcedureFleeExecState_CreateAvoidNodeArray(char* self);  // 14046bdc0
 extern "C" void BSTArray_dtor_6cf60(long long* self);  // 14046cf60
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, Actor* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation_d75a0(void* a, void* out, void* c, TESObjectCELL* d, TESWorldSpace* e);  // 1404d75a0
-extern "C" long long Pathing_MakePathingLocation_d7630(long long a1, long long a2, float* a3);  // 1404d7630
+extern "C" long long Pathing_MakePathingLocation_d7630(long long self, long long outHandle, float* pos);  // 1404d7630
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" char* PathingRequestFlee_ctor_f4e80(char* s);  // 1404f4e80
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
@@ -573,7 +573,7 @@ struct Struct_14046bc90_self {
 };
 static_assert(sizeof(Struct_14046bc90_self) == 0x70, "Struct_14046bc90_self layout");
 }
-extern "C" char sub_14046c370(char* a1, char* a2);
+extern "C" char sub_14046c370(char* self, char* a2);
 extern "C" long long DAT_1431ec7b8;
 namespace {
 struct Ctx {

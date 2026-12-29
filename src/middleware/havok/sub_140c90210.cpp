@@ -150,7 +150,7 @@ extern "C" unsigned int hkVector4Util_packQuaternionIntoInt32(const void* v);  /
 extern "C" int hkpBoxBoxCollisionDetection_checkIntersection_91a20(void* s, const void* tol);  // 140c91a20
 extern "C" long long hkpBoxBoxCollisionDetection_checkIntersection_92380(void* s, void* manifold, void* feature, void* res);  // 140c92380
 extern "C" void hkVector4_setRotatedDir(void* out, const void* m, const void* v);  // 140aa7180
-extern "C" int hkpBoxBoxManifold_addPoint(void* manifold, long long a2, long long a3, void* feature);  // 140c90180
+extern "C" int hkpBoxBoxManifold_addPoint(void* manifold, long long bodyA, long long bodyB, void* feature);  // 140c90180
 extern "C" void hkpBoxBoxCollisionDetection_checkCompleteness(void* s, void* manifold, int a3, int a4);  // 140c932b0
 
 namespace {

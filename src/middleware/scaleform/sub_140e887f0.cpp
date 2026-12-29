@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140e887f0_a5) == 0x40, "Struct_140e887f0_a5 layout")
 
 // GStrokerAA in sub_140e887f0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-extern "C" long long GStrokerAA_addTriangle(char* a1, unsigned int a2, unsigned int a3, int a4);  // 140e87b80
-extern "C" unsigned int GStrokerAA_addVertex(void* a1, float a2, float a3, int a4);  // 140e87bf0
+extern "C" long long GStrokerAA_addTriangle(char* self, unsigned int firstVertex, unsigned int secondVertex, int thirdVertex);  // 140e87b80
+extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
 
 extern "C" void sub_140e887f0(GStrokerAA* self, float* firstVertex /* src: GUESS (medium) */, float* secondVertex /* src: GUESS (medium) */, float length /* src: GUESS (medium) */, Struct_140e887f0_a5* widths /* src: GUESS (medium) */, bool endFlag /* src: GUESS (medium) */) {
     float startWidth = endFlag ? widths->unk04 : widths->unk00;

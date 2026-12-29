@@ -401,7 +401,7 @@ struct MarketplaceContent_140586410 {
 };
 
 }
-extern "C" void MarketplaceContent_CopyFrom_89ed0(char* a1, char* a2);  // 140589ed0
+extern "C" void MarketplaceContent_CopyFrom_89ed0(char* self, char* a2);  // 140589ed0
 extern "C" void dtor_14125ac80(void*);
 extern "C" void dtor_140ce7930(void*);
 extern "C" void dtor_140ce0cb0(void*);
@@ -588,7 +588,7 @@ struct Entry {
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a1, void* a2);  // 1415bd0a0
+extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* self, void* source);  // 1415bd0a0
 extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 namespace {
 __forceinline IAllocatorFunctor::~IAllocatorFunctor() noexcept {

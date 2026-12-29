@@ -131,7 +131,7 @@ struct Tmp {
 }
 #pragma warning(disable : 4190)
 extern "C" void BSSystemFile_assign(void* target, const Tmp& tmp);  // 140ec01e0
-extern "C" int BSResource_LooseFileLocation_CreateAsyncStreamFromNames(void* handle, const char* dir, const char* name, void* a2, void* scratch, bool flag);  // 140ed44c0
+extern "C" int BSResource_LooseFileLocation_CreateAsyncStreamFromNames(void* handle, const char* dir, const char* name, void* out, void* scratch, bool flag);  // 140ed44c0
 extern "C" char BSFixedString_write(void* out, const char* s);  // 140eb1120
 extern "C" int BSResource_LooseFileStreamBase_OpenFile(void* self, bool a, bool b);  // 140ed6b20
 extern "C" int BSSystemFile_DoGetSize(void* base, void* outSize);  // 140ec0710

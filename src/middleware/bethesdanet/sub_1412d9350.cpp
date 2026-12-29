@@ -15,7 +15,7 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_1412d9350(long long* a1, long long* collectionIdPtr /* src: GUESS (medium) */, long long a3) {
+extern "C" long long sub_1412d9350(long long* a1, long long* collectionIdPtr /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
     Pair v;
     v.lo = 0;
@@ -29,5 +29,5 @@ extern "C" long long sub_1412d9350(long long* a1, long long* collectionIdPtr /* 
     long long collectionId = collectionIdPtr[0];
     v.hi = v7;
     v.lo = v9;
-    return bnet_Mods_PublishCollectionRequest_ctor(alloc, &v, collectionId, a3);
+    return bnet_Mods_PublishCollectionRequest_ctor(alloc, &v, collectionId, callback);
 }

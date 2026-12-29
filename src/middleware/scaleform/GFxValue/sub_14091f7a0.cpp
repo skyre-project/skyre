@@ -36,7 +36,7 @@ struct Struct_14091f7a0_v3 {
 };
 static_assert(sizeof(Struct_14091f7a0_v3) == 0x18, "Struct_14091f7a0_v3 layout");
 }
-extern "C" __int64 ClearList(Struct_14091f7a0* a1);  // 14091f830
+extern "C" __int64 ClearList(Struct_14091f7a0* self);  // 14091f830
 
 extern "C" __int64 sub_14091f7a0(Struct_14091f7a0* object /* src: GUESS (low) */) {
     Struct_14091f7a0_v2* unk00 = (Struct_14091f7a0_v2*)object->unk00;

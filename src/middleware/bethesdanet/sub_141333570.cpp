@@ -15,17 +15,17 @@ extern "C" char DAT_141af0078[];
 extern "C" char DAT_141af00a0[];
 extern "C" char DAT_141acd8d0[];
 
-extern "C" void** sub_141333570(void** self, void** a2, void** out /* src: GUESS (medium) */, unsigned long long a4) {
-    if (a4 >= 0x18) {
+extern "C" void** sub_141333570(void** self, void** capture /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (low) */) {
+    if (room >= 0x18) {
         *self = out;
         out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_69;
         out[1] = 0;
         out[2] = 0;
-        out[1] = a2[0];
-        out[2] = a2[1];
+        out[1] = capture[0];
+        out[2] = capture[1];
         self[1] = (void*)DestroyObject_3b870;
-        a2[0] = 0;
-        a2[1] = 0;
+        capture[0] = 0;
+        capture[1] = 0;
         out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_70;
         return self;
     }
@@ -40,10 +40,10 @@ extern "C" void** sub_141333570(void** self, void** a2, void** out /* src: GUESS
     p[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_69;
     p[1] = 0;
     p[2] = 0;
-    p[1] = a2[0];
-    p[2] = a2[1];
-    a2[0] = 0;
-    a2[1] = 0;
+    p[1] = capture[0];
+    p[2] = capture[1];
+    capture[0] = 0;
+    capture[1] = 0;
     p[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_70;
     self[1] = (void*)bnet_DeleteObject_322f0;
     return self;

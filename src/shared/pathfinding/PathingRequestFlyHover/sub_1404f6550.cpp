@@ -10,7 +10,7 @@ struct Rec {
 };
 }
 
-extern "C" unsigned int BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(void* a1, void* a2);  // 1404f6840
+extern "C" unsigned int BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(void* array, void* src);  // 1404f6840
 extern "C" unsigned int BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(void* self, unsigned int want);  // 1404f6a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0

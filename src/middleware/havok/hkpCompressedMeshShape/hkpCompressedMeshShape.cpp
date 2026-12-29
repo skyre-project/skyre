@@ -106,12 +106,12 @@ extern "C" char* hkpShapeCollection_ctor(char* a, char* b, char* c);  // 140b492
 extern "C" char DAT_141a97020[];
 extern "C" char DAT_141a97090[];
 extern "C" char DAT_141829440[];
-extern "C" char* hkpTriangleUtil_isDegenerate(char* a1, __m128* a2, __m128* a3, __m128* a4, float a5);  // 140b3e920
+extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* a3, __m128* a4, float tolerance);  // 140b3e920
 extern "C" unsigned int hkpCompressedMeshShape_Chunk_getNextIndex(void* a1, int a2, int* a3);  // 1410e67b0
 extern "C" float DAT_1420c2d38;
-extern "C" void hkVector4_setTransformedPos_a7390(__m128* a1, __m128* a2, __m128* a3);  // 140aa7390
-extern "C" __m128* hkpConvexVerticesShape_ctor_3a9a0(void* a1, float a2);  // 140c3a9a0
-extern "C" void hkpCompressedMeshShape_Chunk_getTriangle(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4, float a5, __m128* a6, __m128* a7, __m128* a8);  // 1410e66a0
+extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, __m128* transform, __m128* point);  // 140aa7390
+extern "C" __m128* hkpConvexVerticesShape_ctor_3a9a0(void* self, float radius);  // 140c3a9a0
+extern "C" void hkpCompressedMeshShape_Chunk_getTriangle(const void* self, unsigned long long i0, unsigned long long i1, unsigned long long i2, float scale, __m128* out0, __m128* out1, __m128* out2);  // 1410e66a0
 extern "C" char DAT_141867480[];
 extern "C" char DAT_141867490[];
 extern "C" char vtbl_1419ea130[];

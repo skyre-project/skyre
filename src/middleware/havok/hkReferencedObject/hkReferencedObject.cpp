@@ -20,7 +20,7 @@ extern "C" char* DAT_14325a808;
 extern "C" unsigned DAT_14325a840;
 extern "C" char DAT_14325acd0[];
 extern "C" char* hkClass_HasMembersAboveRoot(char* out, void* p);  // 140aa8f20
-extern "C" void hkStatisticsCollectorUtil_addClassContentsAll_a8e80(void* a1, void* a3, void* a2);  // 140aa8e80
+extern "C" void hkStatisticsCollectorUtil_addClassContentsAll_a8e80(void* object, void* classData, void* collector);  // 140aa8e80
 
 // sub_140aa26b0  name: hkReferencedObject::AddReference  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140aa26b0 -- bump a per-object (+0xa, 16-bit) reference count, serialised by the global
@@ -52,12 +52,12 @@ void hkReferencedObject::AddReference() {
 // sub_140aa2c40  name: hkReferencedObject::calcContentStatistics  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x2 of hkReferencedObject; Havok's name for it; CommonLib: CalcContentStatistics)
 // sub_140aa2c40: null/sentinel-guarded dispatch via sub_140aa8f20 flag check, then sub_140aa8e80.
 // locals: src: GUESS (confidence: medium) (named from their use)
-void hkReferencedObject::calcContentStatistics(void* a2, void* classData) {
+void hkReferencedObject::calcContentStatistics(void* collector /* src: GUESS (medium) */, void* classData) {
     SKD_FN(140aa2c40);
     hkReferencedObject* referencedObject = this;
     char hasMembers;
     if (classData && (char*)classData != hkReferencedObjectClass) {
         if (*hkClass_HasMembersAboveRoot(&hasMembers, classData))
-            hkStatisticsCollectorUtil_addClassContentsAll_a8e80(referencedObject, classData, a2);
+            hkStatisticsCollectorUtil_addClassContentsAll_a8e80(referencedObject, classData, collector);
     }
 }

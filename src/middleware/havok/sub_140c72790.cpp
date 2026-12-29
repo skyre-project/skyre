@@ -14,22 +14,22 @@ struct StrBuf {
 extern "C" void*** DAT_1420bce00;
 
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
-extern "C" void* hkStringBuf_append(char* a1, const void* a2, int a3);  // 140aae3a0
+extern "C" void* hkStringBuf_append(char* self, const void* text, int length);  // 140aae3a0
 extern "C" void hkOstream_write_af340(void* a, const char* b, int c);  // 140aaf340
 extern "C" void hkOstream_printf(void* self, const char* fmt, ...);  // 140aaf360
-extern "C" long long hkFloatParseUtil_calcFloatTextWithPoint(float a1, char* a2);  // 140cc1ba0
+extern "C" long long hkFloatParseUtil_calcFloatTextWithPoint(float a1, char* buffer);  // 140cc1ba0
 
 struct Opaque_140c72790_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c72790(const char* a1, Opaque_140c72790_a2* a2, const float* a3, int a4) {
-    if (a4 <= 0)
+extern "C" void sub_140c72790(const char* a1, Opaque_140c72790_a2* stream /* src: GUESS (medium) */, const float* reals /* src: GUESS (medium) */, int numReals /* src: GUESS (medium) */) {
+    if (numReals <= 0)
         return;
 
-    intptr_t count = a4;
+    intptr_t count = numReals;
     for (intptr_t i = 0; i < count; ++i) {
         if (i != 0)
-            hkOstream_printf(a2, " ");
+            hkOstream_printf(stream, " ");
 
-        float val = a3[i];
+        float val = reals[i];
         union {
             float f;
             uint32_t u;
@@ -65,7 +65,7 @@ extern "C" void sub_140c72790(const char* a1, Opaque_140c72790_a2* a2, const flo
             hkFloatParseUtil_calcFloatTextWithPoint(val, (char*)&s1);
         }
 
-        hkOstream_write_af340(a2, s1.data, s1.size - 1);
+        hkOstream_write_af340(stream, s1.data, s1.size - 1);
         int cap1 = s1.capAndFlags;
         s1.size = 0;
         if (cap1 >= 0) {

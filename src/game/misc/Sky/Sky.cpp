@@ -300,8 +300,8 @@ extern "C" uint32_t DAT_14219e55c;
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void Sky_ClearReferenceEffects(Sky* self);  // 140418580
 extern "C" void Sky_ClearSounds(Sky* self, char freeHead);  // 140418e10
-extern "C" void ReleaseRefCountedArrayEntries_19650(void* a1);  // 140419650
-extern "C" void Sky_ClearSavedWeatherState(char* a1);  // 1404199a0
+extern "C" void ReleaseRefCountedArrayEntries_19650(void* array);  // 140419650
+extern "C" void Sky_ClearSavedWeatherState(char* self);  // 1404199a0
 extern "C" void ReferenceEffectController_dtor_dd150(void** a);  // 1405dd150
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -470,9 +470,9 @@ struct SkyObj {
 };
 
 }
-extern "C" void Sky_ActivateWeatherSounds(char* a1, unsigned long long a2);  // 1404178d0
-extern "C" long long sub_14041aab0(char* a1);
-extern "C" char** Sun_RemoveTextures(Sun* a1);  // 14041ca70
+extern "C" void Sky_ActivateWeatherSounds(char* self, unsigned long long a2);  // 1404178d0
+extern "C" long long sub_14041aab0(char* self);
+extern "C" char** Sun_RemoveTextures(Sun* self);  // 14041ca70
 namespace {
 struct RefObj_140411660 {
     Struct_140411660_vt* vt;
@@ -492,22 +492,22 @@ struct ArrayObj {
 };
 }
 extern "C" ArrayObj* DAT_143435c48;
-extern "C" long long ExtraDataList_GetRoomImageSpace(long long a1);  // 14016bbb0
+extern "C" long long ExtraDataList_GetRoomImageSpace(long long self);  // 14016bbb0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void* TESObjectCELL_GetImageSpaceBaseData(char* self);  // 1402bf340
-extern "C" void* sub_1402cb190(TESObjectCELL* a1);
+extern "C" void* sub_1402cb190(TESObjectCELL* self);
 extern "C" char Moon_UpdatePhase(char* a1);  // 14040d370
-extern "C" void Sky_UpdateWeather(char* a1);  // 140412810
-extern "C" void Sky_UpdateColors(char* a1);  // 140412df0
-extern "C" void Sky_UpdateFog(char* a1);  // 140413a30
-extern "C" void Sky_UpdateSound(char* a1);  // 140414180
-extern "C" void Sky_UpdateAurora(char* a1);  // 140414780
-extern "C" void Sky_HandleClimateChange(char* a1);  // 140414fe0
+extern "C" void Sky_UpdateWeather(char* self);  // 140412810
+extern "C" void Sky_UpdateColors(char* self);  // 140412df0
+extern "C" void Sky_UpdateFog(char* self);  // 140413a30
+extern "C" void Sky_UpdateSound(char* self);  // 140414180
+extern "C" void Sky_UpdateAurora(char* self);  // 140414780
+extern "C" void Sky_HandleClimateChange(char* self);  // 140414fe0
 struct Struct_140645ef0;
-extern "C" void Sky_UpdateEffects(char* a1);  // 1404182d0
+extern "C" void Sky_UpdateEffects(char* self);  // 1404182d0
 extern "C" float Calendar_GetHour(const Struct_140645ef0* self);  // 140645fe0
-extern "C" unsigned Calendar_GetDaysPassed(void* a1);  // 140646000
+extern "C" unsigned Calendar_GetDaysPassed(void* self);  // 140646000
 extern "C" char* sub_14065c8d0();
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
@@ -572,21 +572,21 @@ extern "C" uint64_t DAT_143435c90;
 extern "C" uint32_t DAT_143435c98;
 extern "C" float BGSLightingTemplate_GetLightFadeStart(char* a);  // 140295920
 extern "C" float BGSLightingTemplate_GetLightFadeEnd(char* a);  // 140295940
-extern "C" int TESObjectCELL_GetDataAmbientColor(char* a1, float* a2);  // 1402bbe40
-extern "C" void TESObjectCELL_GetAmbientColor(char* a1, float* a2);  // 1402bc1b0
-extern "C" void TESObjectCELL_GetLandColorRGB(char* a1, float* a2);  // 1402bc240
-extern "C" BGSLightingTemplate* Sky_GetCurrentRoomLightingTemplate(char* a1);  // 140419b30
-extern "C" BGSLightingTemplate* Sky_GetPreviousRoomLightingTemplate(char* a1);  // 140419c80
-extern "C" void BGSLightingTemplate_GetDataAmbientColor(char* a1, float* a2);  // 140295610
-extern "C" void BGSLightingTemplate_GetDataDirectionalColor(char* a1, float* a2);  // 140295690
-extern "C" void BGSLightingTemplate_UnpackPackedColorRGB(char* a1, float* a2);  // 1402957a0
-extern "C" void BGSLightingTemplate_UnpackPackedRGBToFloat3(char* a1, float* a2);  // 140295800
-extern "C" float TESObjectCELL_GetLightFadeStart(char* a1);  // 1402bc540
-extern "C" float TESObjectCELL_GetLightFadeEnd(char* a1);  // 1402bc5b0
-extern "C" void TESObjectCELL_GetDataDirectionalAmbientColors(char* a1, void* a2, void* a3, float* a4);  // 1402bc790
-extern "C" void Sky_UpdateColorsFromTemplate(char* a1);  // 140415d50
-extern "C" void Sky_FillColorBlend(char* a1, void* a2, void* a3, float a4, int* a5, int* a6);  // 140416760
-extern "C" void Sky_GetDirectionalAmbientColorsFromTemplate(char* a1, void* a2, BGSLightingTemplate* a3, float a4, void* a5, void* a6, float* a7);  // 140416fc0
+extern "C" int TESObjectCELL_GetDataAmbientColor(char* self, float* acolColor);  // 1402bbe40
+extern "C" void TESObjectCELL_GetAmbientColor(char* self, float* rgb);  // 1402bc1b0
+extern "C" void TESObjectCELL_GetLandColorRGB(char* self, float* outRGB);  // 1402bc240
+extern "C" BGSLightingTemplate* Sky_GetCurrentRoomLightingTemplate(char* self);  // 140419b30
+extern "C" BGSLightingTemplate* Sky_GetPreviousRoomLightingTemplate(char* self);  // 140419c80
+extern "C" void BGSLightingTemplate_GetDataAmbientColor(char* self, float* out);  // 140295610
+extern "C" void BGSLightingTemplate_GetDataDirectionalColor(char* self, float* out);  // 140295690
+extern "C" void BGSLightingTemplate_UnpackPackedColorRGB(char* self, float* out);  // 1402957a0
+extern "C" void BGSLightingTemplate_UnpackPackedRGBToFloat3(char* self, float* out);  // 140295800
+extern "C" float TESObjectCELL_GetLightFadeStart(char* self);  // 1402bc540
+extern "C" float TESObjectCELL_GetLightFadeEnd(char* self);  // 1402bc5b0
+extern "C" void TESObjectCELL_GetDataDirectionalAmbientColors(char* self, void* a2, void* a3, float* outFresnel);  // 1402bc790
+extern "C" void Sky_UpdateColorsFromTemplate(char* self);  // 140415d50
+extern "C" void Sky_FillColorBlend(char* self, void* a2, void* a3, float a4, int* a5, int* a6);  // 140416760
+extern "C" void Sky_GetDirectionalAmbientColorsFromTemplate(char* self, void* lighting, BGSLightingTemplate* previousLighting, float blend, void* a5, void* specularColor, float* fresnel);  // 140416fc0
 extern "C" void BSShaderManager_SetDirectionalAmbientColors(void* a1, void* a2, float a3);  // 1414ec3b0
 namespace {
 struct Vec3 {
@@ -618,7 +618,7 @@ extern "C" unsigned char DAT_1420b3368;
 extern "C" SceneGraph* DAT_143230740;
 extern "C" float Sky_GetBeginSunriseColors(Sky* self);  // 140419ab0
 extern "C" float Sky_GetEndSunsetColors(Sky* self);  // 140419bb0
-extern "C" void Sky_UpdateFogFromTemplate(float* a1);  // 140416050
+extern "C" void Sky_UpdateFogFromTemplate(float* self);  // 140416050
 extern "C" float BGSLightingTemplate_GetFogFar(char* a);  // 1402958a0
 extern "C" float BGSLightingTemplate_GetFogNear(char* a);  // 140295880
 extern "C" float BGSLightingTemplate_GetFogPower(char* a);  // 1402958c0

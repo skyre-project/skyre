@@ -18,11 +18,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void* sub_1412fa910(Struct_1412fa910_a1* a1, char a2) {
-    CRT_EHVectorDestructorIterator(&a1->unkF8, 0x40, 2, (void (*)(void*))bnet_JobShard_dtor_f9f20);
-    a1->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
-    bnet_TaskList_dtor((void**)a1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x178);
-    return a1;
+extern "C" void* sub_1412fa910(Struct_1412fa910_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, (void (*)(void*))bnet_JobShard_dtor_f9f20);
+    self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+    bnet_TaskList_dtor((void**)self);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x178);
+    return self;
 }

@@ -16,14 +16,14 @@ static_assert(sizeof(Struct_14133df30_a1) == 0x1C8, "Struct_14133df30_a1 layout"
 }
 extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
 extern "C" void md5_init(void*);  // 1413da8f0
-extern "C" void* sub_14133df30(Struct_14133df30_a1* a1) {
-    a1->unk1A0 = 0;
-    a1->unk1A8 = 0;
-    a1->unk1B0 = 0;
-    a1->unk1B8 = 0;
-    a1->unk1C0 = 0;
-    *(volatile unsigned long long*)&a1->unk1A8 = *(volatile unsigned long long*)&a1->unk1A0;
-    crt_memset(a1, 0, 0x1a0);
-    md5_init(a1);
-    return a1;
+extern "C" void* sub_14133df30(Struct_14133df30_a1* dest /* src: GUESS (medium) */) {
+    dest->unk1A0 = 0;
+    dest->unk1A8 = 0;
+    dest->unk1B0 = 0;
+    dest->unk1B8 = 0;
+    dest->unk1C0 = 0;
+    *(volatile unsigned long long*)&dest->unk1A8 = *(volatile unsigned long long*)&dest->unk1A0;
+    crt_memset(dest, 0, 0x1a0);
+    md5_init(dest);
+    return dest;
 }

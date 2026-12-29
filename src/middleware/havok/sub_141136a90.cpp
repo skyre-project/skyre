@@ -69,20 +69,21 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void hkAabbTree_buildBranch_33ed0(char* a1, void* a2, void* a3, int a4, void* a5, ArrData* a6, char a7);  // 141133ed0
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_visitNodes(char* a1, void* a2, int a3);  // 141134ba0
-extern "C" unsigned long long hkAabbTree_collectNodes_35390(char* a1, unsigned short a2, ArrData* a3, ArrData* a4);  // 141135390
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_refitNode(char* a1, void* a2, unsigned short a3, unsigned int a4);  // 141135bb0
+extern "C" void hkAabbTree_buildBranch_33ed0(char* self, void* boxes, void* userData, int count, void* node, ArrData* leaves, char usesOldLeaves);  // 141133ed0
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_visitNodes(char* self, void* root, int a3);  // 141134ba0
+extern "C" unsigned long long hkAabbTree_collectNodes_35390(char* self, unsigned short firstNode, ArrData* a3, ArrData* a4);  // 141135390
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_refitNode(char* self, void* node, unsigned short index, unsigned int next);  // 141135bb0
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode_Size48(char* a, char* b);  // 141135e70
-extern "C" void* hkAabbTreeNodeManager_deleteNode_372f0(char* a1, short a2);  // 1411372f0
+extern "C" void* hkAabbTreeNodeManager_deleteNode_372f0(char* self, short index);  // 1411372f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141136a90(Struct_141136a90_a1* a1) {
     ArrData arr4;
     ArrData arr3;
     ArrData arr2;
     ArrData arr1;
 
-    unsigned short v1 = a1->unk18;
+    unsigned short firstNode = a1->unk18;
     arr4.data = nullptr;
     arr4.size = 0;
     arr4.capAndFlags = 0x80000000;
@@ -90,7 +91,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* a1) {
     arr3.size = 0;
     arr3.capAndFlags = 0x80000000;
 
-    hkAabbTree_collectNodes_35390((char*)a1, v1, &arr3, &arr4);
+    hkAabbTree_collectNodes_35390((char*)a1, firstNode, &arr3, &arr4);
 
     int n3 = arr3.size;
     int i = 0;

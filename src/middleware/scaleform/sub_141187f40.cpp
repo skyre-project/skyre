@@ -8,14 +8,14 @@ extern "C" void GTextureD3D11_YUV_texture_destructor(void* p);  // 141187ad0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_141187f40(Opaque_141187f40_a1* a1, char a2) {
-    GTextureD3D11_YUV_texture_destructor(a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" void* sub_141187f40(Opaque_141187f40_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    GTextureD3D11_YUV_texture_destructor(self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0xe0);
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0xe0);
     }
-    return a1;
+    return self;
 }

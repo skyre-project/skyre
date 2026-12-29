@@ -106,7 +106,7 @@ extern "C" bool bnet_Library_IsRunning(char* self);  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_UpdateContentPreferenceRequest_ctor(char* a1, unsigned long long* a2, char* a3, unsigned long long* a4);  // 14136f390
+extern "C" void* bnet_Mods_UpdateContentPreferenceRequest_ctor(char* self, unsigned long long* a2, char* a3, unsigned long long* a4);  // 14136f390
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" char* (*DAT_143356368)(size_t);
@@ -128,7 +128,7 @@ struct TaskWrap {
 
 }  // namespace
 
-extern "C" char* sub_1412e8b90(char* a1, unsigned long long a2, Struct_1412e8b90_a3* a3, Factory* a4) {
+extern "C" char* sub_1412e8b90(char* a1, unsigned long long key /* src: GUESS (medium) */, Struct_1412e8b90_a3* a3, Factory* a4) {
     if (!bnet_Library_IsRunning(a1)) {
         Holder hTemp;
         Holder* hRes = a4->vtbl->create(a4, &hTemp);
@@ -136,10 +136,10 @@ extern "C" char* sub_1412e8b90(char* a1, unsigned long long a2, Struct_1412e8b90
     } else {
         Holder h19;
         a4->vtbl->create(a4, &h19);
-        ((Struct_1412e8b90_ptr*)h19.ptr)->unk4B8 = a2;
+        ((Struct_1412e8b90_ptr*)h19.ptr)->unk4B8 = key;
 
         Out v21;
-        bnet_UserRegistry_Find(&v21, a2);
+        bnet_UserRegistry_Find(&v21, key);
 
         if (std_shared_ptr_ReleaseAndTest(&SP(v21))) {
             char* contentId = a3->unk20;

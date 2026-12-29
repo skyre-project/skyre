@@ -12,10 +12,10 @@ struct Struct_1412f9660_a1 {
 static_assert(sizeof(Struct_1412f9660_a1) == 0x40, "Struct_1412f9660_a1 layout");
 }
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
-extern "C" void* sub_1412f9660(Struct_1412f9660_a1* a1) {
-    bnet_CriticalSection_ctor(a1);
-    a1->unk28 = 0;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    return a1;
+extern "C" void* sub_1412f9660(Struct_1412f9660_a1* queue /* src: GUESS (medium) */) {
+    bnet_CriticalSection_ctor(queue);
+    queue->unk28 = 0;
+    queue->unk30 = 0;
+    queue->unk38 = 0;
+    return queue;
 }

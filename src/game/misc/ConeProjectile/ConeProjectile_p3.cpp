@@ -80,8 +80,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" void BGSWaterCollisionManager_PlaySplashEffects_249c0(float size, float* pos);  // 1405249c0
 extern "C" void hkpAllRayHitTempCollector_ctor(void* self);  // 1406b9ee0
 extern "C" BGSMaterialType* Projectile_GetMaterialAtImpact(void* a, float* pos, void* body, int material);  // 1407ff170
-extern "C" void Projectile_SpawnCollisionEffects(Projectile* self, TESObjectREFR* a2, float* pos, float* normal, int a5, bool a6);  // 140801a50
-extern "C" Struct_1407e2e50* GetCdBodyShapeCollection(char* a1);  // 141051cc0
+extern "C" void Projectile_SpawnCollisionEffects(Projectile* self, TESObjectREFR* hitRef, float* pos, float* normal, int materialId, bool useRotationMatrix);  // 140801a50
+extern "C" Struct_1407e2e50* GetCdBodyShapeCollection(char* self);  // 141051cc0
 extern "C" void bhkCollisionFilter_SetLayerCollisionMask(char* self, int layer, unsigned long long mask);  // 14107cb70
 extern "C" char DAT_1417ed6c0[];
 extern "C" char vtbl_1417fde30[];

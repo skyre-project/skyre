@@ -3,7 +3,7 @@
 // sub_141428d80: copy 16-byte payload from *a2 into a heap block, hand it to sub_1414289c0 with cleanup sub_1414261c0 via RAII guard, return a1.
 #include "global_names.h"  // global names
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
-extern "C" long long* bnet_OwnedPointer_assign_289c0(long long* a1, long long* a2);  // 1414289c0
+extern "C" long long* bnet_OwnedPointer_assign_289c0(long long* self, long long* other);  // 1414289c0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
 namespace {

@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_1405a46b0_a1) == 0x4764, "Struct_1405a46b0_a1 layout
 }
 
 extern "C" unsigned long long stb_image_jpeg_grow_buffer_a31e0(unsigned int* a1);  // 1405a31e0
-extern "C" int JPEGDecoder_DecodeBlock(void* a1, int16_t* a2, void* a3, void* a4, void* a5, int a6, void* a7);  // 1405a3380
-extern "C" int stbi_jpeg_decode_block_prog_ac_a37c0(void* a1, int16_t* a2, void* a3, void* a4);  // 1405a37c0
-extern "C" int stbi_jpeg_decode_block_prog_dc(void* a1, int16_t* a2, void* a3, int a4);  // 1405a3e50
+extern "C" int JPEGDecoder_DecodeBlock(void* bitReader, int16_t* coeffs, void* huffDc, void* huffAc, void* fastLut, int compIdx, void* quantTable);  // 1405a3380
+extern "C" int stbi_jpeg_decode_block_prog_ac_a37c0(void* a1, int16_t* data, void* hac, void* fac);  // 1405a37c0
+extern "C" int stbi_jpeg_decode_block_prog_dc(void* a1, int16_t* data, void* hdc, int a4);  // 1405a3e50
 
 namespace {
 struct CompInfo {

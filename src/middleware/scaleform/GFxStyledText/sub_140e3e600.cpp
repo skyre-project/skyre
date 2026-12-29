@@ -4,7 +4,7 @@
 #include "types/ScaleformStyledTextRecord.h"
 typedef unsigned long long u64;
 extern "C" ScaleformStyledTextRecord* Scaleform_Render_Text_StyledText_AppendNewParagraph(char* self, void* p);  // 140e3c150
-extern "C" void GFxTextParagraph_AppendTermNull(u64* self, void* p2, long long p3);  // 140e3ca90
+extern "C" void GFxTextParagraph_AppendTermNull(u64* self, void* pallocator, long long pdefTextFmt);  // 140e3ca90
 typedef u64* (*Fn3)(u64*, void*, long long);
 
 extern "C" u64* sub_140e3e600(u64* self /* src: GUESS (medium) */) {

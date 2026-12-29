@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __int64 hkLineSegmentUtil_closestLineSegLineSeg(__m128* a1, __m128* a2, __m128* a3, __m128* a4, __m128* a5);  // 140c01870
+extern "C" __int64 hkLineSegmentUtil_closestLineSegLineSeg(__m128* startA, __m128* directionA, __m128* startB, __m128* directionB, __m128* result);  // 140c01870
 
 extern "C" float DAT_141829400;
 extern "C" __m128 DAT_141864da0;
@@ -21,12 +21,12 @@ struct SegDistOut {
 };
 }  // namespace
 
-extern "C" __int64 sub_140c948d0(__m128* a1, float a2, __m128* a3, float a4, float a5, __m128* a6) {
-    __m128 d1 = _mm_sub_ps(a1[1], a1[0]);
-    __m128 d2 = _mm_sub_ps(a3[1], a3[0]);
+extern "C" __int64 sub_140c948d0(__m128* startA /* src: GUESS (medium) */, float a2, __m128* startB /* src: GUESS (medium) */, float a4, float a5, __m128* a6) {
+    __m128 d1 = _mm_sub_ps(startA[1], startA[0]);
+    __m128 d2 = _mm_sub_ps(startB[1], startB[0]);
     SegDistOut out;
 
-    int res = hkLineSegmentUtil_closestLineSegLineSeg(a1, &d1, a3, &d2, &out.p);
+    int res = hkLineSegmentUtil_closestLineSegLineSeg(startA, &d1, startB, &d2, &out.p);
     float distSq = _mm_cvtss_f32(out.distSq);
     float rSum = a2 + a4;
     float maxDist = rSum + a5;

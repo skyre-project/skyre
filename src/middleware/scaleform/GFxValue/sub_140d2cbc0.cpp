@@ -18,13 +18,13 @@ static_assert(sizeof(Struct_140d2cbc0_unkF0) == 0x558, "Struct_140d2cbc0_unkF0 l
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 
-extern "C" unsigned char* sub_140d2cbc0(GASEnvironment* self, GASValue* out /* src: GUESS (medium) */, char* a3) {
-    unsigned char ch = *(unsigned char*)a3;
+extern "C" unsigned char* sub_140d2cbc0(GASEnvironment* self, GASValue* out /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
+    unsigned char ch = *(unsigned char*)src;
     long long prototypeOffset;
     if (ch == 2) {
         prototypeOffset = 0x38;
@@ -43,7 +43,7 @@ extern "C" unsigned char* sub_140d2cbc0(GASEnvironment* self, GASValue* out /* s
         GASPagedStack_GASValue_32_PushPage((long long*)&self->Stack);
         v8 = (long long)(*(void**)&self->Stack);
     }
-    GASValue_ctor_0b700((char*)v8, a3);
+    GASValue_ctor_0b700((char*)v8, src);
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(self,
                                                          ((Struct_140d2cbc0_unkF0*)(*(int64_t*)&self->StringContext_pContext))->unk550,
                                                          (char*)(*(int64_t*)&self->StringContext_pContext) + prototypeOffset,

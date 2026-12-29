@@ -3,6 +3,6 @@
 
 extern "C" char* GASColorCtorFunction_delete(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140da01e0
 
-extern "C" char* sub_140da0110(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (medium) (the second register is not changed, so it is passed on as it arrived) */) {
-    return GASColorCtorFunction_delete(a1 - 0x20, a2);
+extern "C" char* sub_140da0110(char* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) (the second register is not changed, so it is passed on as it arrived) */) {
+    return GASColorCtorFunction_delete(self - 0x20, flags);
 }

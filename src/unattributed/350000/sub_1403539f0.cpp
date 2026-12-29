@@ -22,7 +22,7 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" PlayerCharacter* DAT_143230778;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void AIProcess_SetDoorActivated(AIProcess* a, void* b, void* c);  // 1406f6e10
 
 extern "C" bool sub_1403539f0(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* script, ScriptLocals* ctx, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {

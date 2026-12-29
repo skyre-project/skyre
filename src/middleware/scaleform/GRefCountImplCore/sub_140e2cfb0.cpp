@@ -150,11 +150,11 @@ extern "C" char vtbl_141a3cca8[];
 extern "C" char vtbl_141a3ccb8[];
 extern "C" float DAT_141a3ebd4;
 
-extern "C" void GArrayDataBase_Reserve_0ee10(Struct_140e0ee10* a1, long long a2, unsigned long long a3);
-extern "C" void*** GFxTextureGlyphData_GetTextureGlyph(char* a1, unsigned int a2);  // 140e1b1d0
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
-extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
-extern "C" void sub_140e2bfc0(void* a1, void* a2, void* a3, uint64_t a4);
+extern "C" void GArrayDataBase_Reserve_0ee10(Struct_140e0ee10* self, long long pheapAddr, unsigned long long newCapacity);
+extern "C" void*** GFxTextureGlyphData_GetTextureGlyph(char* self, unsigned int glyphIndex);  // 140e1b1d0
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
+extern "C" void sub_140e2bfc0(void* holder, void* a2, void* a3, uint64_t a4);
 extern "C" void ArrayData_Resize(void* a1, void* a2, uint64_t a3);  // 140e2cd90
 
 namespace {
@@ -171,7 +171,7 @@ struct PairArg {
 };
 }  // namespace
 
-extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* a2, Struct_140e2cfb0_a3* a3) {
+extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* buffer /* src: GUESS (medium) */, Struct_140e2cfb0_a3* a3) {
     void* obj18 = a3->unk18;
     uint32_t initCount = (*(uint32_t(__fastcall**)(void*))(*(char**)obj18 + 0x70))(obj18);
     if (!initCount)
@@ -319,7 +319,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* a2, St
                 if (valPtr) {
                     mappedIdx = *valPtr;
                 } else {
-                    uint32_t curOutLen = *(uint32_t*)&a2->unk08;
+                    uint32_t curOutLen = *(uint32_t*)&buffer->unk08;
                     PairArg pair;
                     pair.key = &key;
                     pair.val = &curOutLen;
@@ -328,21 +328,21 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* a1, Struct_140e2cfb0_a2* a2, St
                     mappedIdx = 0xFFFFFFFF;
                 }
 
-                uint64_t outSize = a2->unk08;
-                uint64_t outCap = a2->unk10;
+                uint64_t outSize = buffer->unk08;
+                uint64_t outCap = buffer->unk10;
                 uint64_t nextSize = outSize + 1;
                 if (nextSize < outSize) {
                     if (nextSize < (outCap >> 1)) {
-                        ArrayData_Resize(a2, a2, nextSize);
+                        ArrayData_Resize(buffer, buffer, nextSize);
                     }
                 } else {
                     if (nextSize >= outCap) {
-                        ArrayData_Resize(a2, a2, (nextSize >> 2) + nextSize);
+                        ArrayData_Resize(buffer, buffer, (nextSize >> 2) + nextSize);
                     }
                 }
 
-                a2->unk08 = nextSize;
-                Struct_140e2cfb0_outElem* outElem = (Struct_140e2cfb0_outElem*)(*(char**)a2 + nextSize * 0x30 - 0x30);
+                buffer->unk08 = nextSize;
+                Struct_140e2cfb0_outElem* outElem = (Struct_140e2cfb0_outElem*)(*(char**)buffer + nextSize * 0x30 - 0x30);
                 outElem->unk00 = (uint64_t)a3;
                 outElem->unk08 = i;
                 outElem->unk0C = mappedIdx;

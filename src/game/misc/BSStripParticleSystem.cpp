@@ -22,7 +22,7 @@ struct MemoryManager;
 struct NiCloningProcess;
 extern "C" void* vtbl_141a60160[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* a1, void* a2, NiCloningProcess* a3);
+extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* src, void* dst, NiCloningProcess* a3);
 // 140f99cb0
 namespace {
 

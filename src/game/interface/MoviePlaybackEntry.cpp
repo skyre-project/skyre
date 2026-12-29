@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "global_names.h"  // global names
-extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* a1);  // 1411b22e0
+extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* self);  // 1411b22e0
 namespace {
 // Struct_1411b22e0_Fin_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b22e0_Fin_p {

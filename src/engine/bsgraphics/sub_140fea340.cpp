@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140fea340_tmpB) == 0x10, "Struct_140fea340_tmpB layo
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
-extern "C" void sub_140feaf60(void* unused, SkinPartitionIndexBuffer* p2, void* p3);
+extern "C" void sub_140feaf60(void* unused, SkinPartitionIndexBuffer* dst, void* src);
 extern "C" void* BSGraphics_Renderer_CreateVertexBuffer(void* self, unsigned int size, void* src, unsigned int stride, unsigned long long vertexDesc, bool dynamic);  // 14100d6f0
 extern "C" void DestroySkinPartitionNode(void* a1, void* node);  // 14100d8d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c

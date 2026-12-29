@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include <intrin.h>
-extern "C" void CombatBehaviorThread_dtor(void* param_1);
+extern "C" void CombatBehaviorThread_dtor(void* self);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);

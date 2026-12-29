@@ -91,12 +91,12 @@ struct VObj;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void EffectItem_dtor(void* a1);  // 140148380
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void BGSCreatedObjectManager_AddPotion(char* a1, long long a2, long long a3);  // 14063f270
-extern "C" char* CraftingSubMenus_CraftingSubMenu_ctor(char* a1, long long* a2, long long a3, long long a4);  // 14091abb0
-extern "C" void CraftingSubMenus_AlchemyMenu_CreateItemList(char* a1);  // 140920fd0
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateCraftingInfo(char* a1, unsigned a2);  // 140922000
-extern "C" void CraftingSubMenus_CraftingSubMenu_SetMenuDescription(char* a1, void* a2);  // 1409264c0
-extern "C" __int64 CraftingSubMenus_AlchemyMenu_SetSelectedIndex(char* a1, int a2);  // 1409269e0
+extern "C" void BGSCreatedObjectManager_AddPotion(char* self, long long a2, long long a3);  // 14063f270
+extern "C" char* CraftingSubMenus_CraftingSubMenu_ctor(char* self, long long* movieRef, long long ctxArg, long long nameArg);  // 14091abb0
+extern "C" void CraftingSubMenus_AlchemyMenu_CreateItemList(char* self);  // 140920fd0
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateCraftingInfo(char* self, unsigned actorValueIndex);  // 140922000
+extern "C" void CraftingSubMenus_CraftingSubMenu_SetMenuDescription(char* self, void* a2);  // 1409264c0
+extern "C" __int64 CraftingSubMenus_AlchemyMenu_SetSelectedIndex(char* self, int a2);  // 1409269e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -105,7 +105,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char vtbl_141973ff8[];
 extern "C" char vtbl_141974040[];
@@ -203,7 +203,7 @@ extern "C" void MenuConfirm_SetFalse();  // 140905d20
 extern "C" void SendUIMessage_On_16ac0();  // 140916ac0
 extern "C" void SendUIMessage_On_16af0();  // 140916af0
 extern "C" void CraftingSubMenus_AlchemyMenu_CanFadeItemInfo();  // 14091edd0
-extern "C" void CraftingSubMenus_AlchemyMenu_ChooseItem(char* a1);  // 14091f150
+extern "C" void CraftingSubMenus_AlchemyMenu_ChooseItem(char* self);  // 14091f150
 extern "C" void sub_1409268e0();
 extern "C" void CraftingSubMenu_Update3DItemPreview();  // 140926bd0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
@@ -251,8 +251,8 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* other);  // 14091c770
 extern "C" void CraftingSubMenus_AlchemyMenu_CraftItem(char* self);  // 14091fab0
-extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(char* a1, void* a2);  // 1409265a0
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(char* self, void* craft);  // 1409265a0
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
@@ -358,10 +358,10 @@ struct Owner;
 using ll = long long;
 }
 extern "C" void InventoryEntryData_dtor(Owner* self);
-extern "C" char ItemChange_IsQuestObject(char* p1);
-extern "C" ll* TESObjectREFR_GetInventoryItemAt(char* a1, unsigned int a2, char a3);
-extern "C" unsigned int TESObjectREFR_GetInventoryItemCount(char* a1, char a2, unsigned char a3);
-extern "C" int CraftingItem_CompareNames(void*** a1, void*** a2);
+extern "C" char ItemChange_IsQuestObject(char* self);
+extern "C" ll* TESObjectREFR_GetInventoryItemAt(char* self, unsigned int index, char a3);
+extern "C" unsigned int TESObjectREFR_GetInventoryItemCount(char* self, char a2, unsigned char a3);
+extern "C" int CraftingItem_CompareNames(void*** entryA, void*** entryB);
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);
 extern "C" void operator_delete_sized(void* p, size_t size);
 extern "C" void CraftingSubMenus_AlchemyMenu_UpdateIngredientList(void* self);
@@ -413,7 +413,7 @@ struct Opaque_1409265a0_value;
 struct Owner_1409265a0;
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" char DAT_141973ca8[];
-extern "C" long long* BGSCreatedObjectManager_ReplaceRefCountedPtr(long long* a1, TESForm* a2);
+extern "C" long long* BGSCreatedObjectManager_ReplaceRefCountedPtr(long long* slot, TESForm* newObj);
 extern "C" InventoryEntryData* InventoryEntryData_ctor(InventoryEntryData* self, TESForm* a, unsigned int b);
 extern "C" void Inventory3DManager_LoadInventoryItem_3ddd0(Inventory3DManager* p, InventoryEntryData* x);
 extern "C" long long CraftingSubMenu_SetItemInfo_Entry(void* self, InventoryEntryData* v);

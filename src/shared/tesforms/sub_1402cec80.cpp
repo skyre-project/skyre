@@ -77,8 +77,8 @@ static_assert(sizeof(Struct_1402cec80_ctx) == 0x20, "Struct_1402cec80_ctx layout
 }
 
 extern "C" bool TESObjectCELL_GetActorInLockList(TESObjectCELL* self, TESObjectREFR* other);  // 1402be800
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
-extern "C" bool Actor_GetCurrentPathfindingGoal_a7020(Actor* a1, void* a2);  // 1406a7020
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
+extern "C" bool Actor_GetCurrentPathfindingGoal_a7020(Actor* self, void* a2);  // 1406a7020
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 

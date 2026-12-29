@@ -83,7 +83,7 @@ extern "C" void NiPoint3_SaveBinary(char* dst, NiStream* ctx);  // 140edc070
 extern "C" void NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier*, const char*, void*, float, float, char, float);  // 140fc1110
 extern "C" char DAT_141a62ab0[];
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
-extern "C" __int64 NiTransform_Invert_f5510(float* a1, __m128* a2);  // 1407f5510
+extern "C" __int64 NiTransform_Invert_f5510(float* src, __m128* dst);  // 1407f5510
 extern "C" bool NiPoint3_Unitize(void* v);  // 1402b6540
 namespace {
 

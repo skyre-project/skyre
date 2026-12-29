@@ -88,9 +88,9 @@ extern "C" char vtbl_141a3b360[];
 
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" long long sub_140de6870(long long* a1, long long a2, long long** a3, long long a4);
-extern "C" IterPair* BSScatterTable_LookupKey(long long* a1, IterPair* a2, uint64_t* a3);  // 140de9b70
-extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** a1, void* a2, unsigned long long a3);  // 140deb4f0
+extern "C" long long sub_140de6870(long long* map, long long heap, long long** valueRef, long long hashMask);
+extern "C" IterPair* BSScatterTable_LookupKey(long long* table, IterPair* out, uint64_t* key);  // 140de9b70
+extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** array, void* a2, unsigned long long newCapacity);  // 140deb4f0
 
 extern "C" void* sub_140dea710(int64_t a1, uint32_t a2, uint32_t a3, uint32_t a4) {
     int64_t count = a4;

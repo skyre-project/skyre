@@ -57,13 +57,13 @@ static_assert(sizeof(Struct_140baeaa0_tagData) == 0x20, "Struct_140baeaa0_tagDat
 }
 
 extern "C" int hkpCollisionDispatcher_GetAgentTypeFromProcessFunc(void* a1);  // 140baadb0
-extern "C" unsigned __int64 sub_140baec60(void** a1, char* a2);
-extern "C" unsigned __int64 sub_140baede0(void* a1);
-extern "C" unsigned __int64 sub_140baee80(void* a1);
-extern "C" unsigned __int64 sub_140baeee0(void* a1);
-extern "C" unsigned __int64 sub_140baef80(void* a1);
-extern "C" unsigned __int64 sub_140baf000(void* a1);
-extern "C" unsigned __int64 SwapEndian16x4(void* a1);  // 140baf090
+extern "C" unsigned __int64 sub_140baec60(void** a1, char* list);
+extern "C" unsigned __int64 sub_140baede0(void* record);
+extern "C" unsigned __int64 sub_140baee80(void* record);
+extern "C" unsigned __int64 sub_140baeee0(void* record);
+extern "C" unsigned __int64 sub_140baef80(void* block);
+extern "C" unsigned __int64 sub_140baf000(void* record);
+extern "C" unsigned __int64 SwapEndian16x4(void* cursor);  // 140baf090
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140baeaa0(void** ctx /* src: GUESS (medium) */, Struct_140baeaa0_record* record /* src: GUESS (medium) */, Struct_140baeaa0_tagData* tagData /* src: GUESS (low) */, bool useAlt /* src: GUESS (medium) */, uint32_t* outSize /* src: GUESS (medium) */, Struct_140baeaa0_outFlag* outFlag /* src: GUESS (medium) */) {

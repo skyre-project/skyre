@@ -26,7 +26,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 extern "C" void* sub_1412b71c0();
 extern "C" void DestroyObject_cbba0(void*** a);  // 1412cbba0
-extern "C" char* bnet_Mods_StartReviewContentRequest(char* a1, unsigned long long a2, const char** a3, void* a4);  // 1412e7410
+extern "C" char* bnet_Mods_StartReviewContentRequest(char* a1, unsigned long long key, const char** contentId, void* a4);  // 1412e7410
 
 extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ad4928[];
@@ -74,14 +74,14 @@ struct ScopeGuard {
 };
 }
 
-extern "C" unsigned int sub_1412c6280(Struct_1412c6280_a1* a1, char* a2) {
-    ScopeGuard guard{a2};
+extern "C" unsigned int sub_1412c6280(Struct_1412c6280_a1* a1, char* content /* src: GUESS (low) */) {
+    ScopeGuard guard{content};
     int state = 0;
     unsigned int res = 5;
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
         res = 1;
-        const char* str = BSPlatform_ContentId_GetText(a2);
+        const char* str = BSPlatform_ContentId_GetText(content);
 
         CallbackObj cb;
         cb.capture = &res;

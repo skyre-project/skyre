@@ -131,7 +131,7 @@ extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void** GASObject_ctor_10f50(void** self, GASEnvironment* ctx);  // 140d10f50
-extern "C" long long GASArrayObject_PushBack_6cd40(char* a1, char* a2);  // 140d6cd40
+extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);  // 140d6cd40
 
 extern "C" float DAT_141b5be8c;
 

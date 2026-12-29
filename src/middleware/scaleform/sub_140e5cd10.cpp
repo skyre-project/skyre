@@ -75,43 +75,43 @@ struct RefObj {
 
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" void GStringLH_ctor_fd1b0(void* a1);  // 140cfd1b0
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" long long GHashSet_Add_e6a70(long long* a1, long long a2, unsigned long long** a3, unsigned long long a4);  // 140de6a70
-extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
+extern "C" long long GHashSet_Add_e6a70(long long* table, long long a2, unsigned long long** entry, unsigned long long hash);  // 140de6a70
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 extern "C" void GFxAmpFuncTreeItem_Read(void* a1, void* a2, unsigned int a3);  // 140e5c8f0
-extern "C" long long readString_621d0(void* a1, void* a2);  // 140e621d0
+extern "C" long long readString_621d0(void* file, void* text);  // 140e621d0
 
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3b328[];
 extern "C" char vtbl_141a3b338[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* a1, void** a2, unsigned int a3) {
+extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* stats /* src: GUESS (low) */, void** a2, unsigned int version /* src: GUESS (low) */) {
     typedef void (*ReadFn)(void*, void*, uint64_t);
     typedef void* (*AllocFn)(void*, void*, uint64_t, int*);
 
-    readString_621d0(a2, (uint64_t*)a1 + 2);
+    readString_621d0(a2, (uint64_t*)stats + 2);
 
     unsigned int count1 = 0;
     (*(ReadFn*)((char*)*a2 + 0x50))(a2, &count1, 4);
 
     uint64_t newSize = count1;
-    uint64_t oldSize = a1->unk20;
-    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&a1->unk18, &a1->unk18, count1);
+    uint64_t oldSize = stats->unk20;
+    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&stats->unk18, &stats->unk18, count1);
     if (newSize > oldSize) {
         uint64_t diff = newSize - oldSize;
         if (diff) {
-            memset((void*)&((Struct_140e5cd10_unk18_el*)a1->unk18)[oldSize], 0, 8 * diff);
+            memset((void*)&((Struct_140e5cd10_unk18_el*)stats->unk18)[oldSize], 0, 8 * diff);
         }
     }
 
     unsigned int i = 0;
-    if (a1->unk20) {
+    if (stats->unk20) {
         uint64_t idx = 0;
         do {
             int stat = 2;
-            uint64_t* obj = (uint64_t*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, a1, 0x48, &stat);
+            uint64_t* obj = (uint64_t*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, stats, 0x48, &stat);
             if (obj) {
                 obj[1] = 0;
                 obj[2] = 0;
@@ -131,14 +131,14 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* a1, void** a2, unsigned int a
                 obj = nullptr;
             }
 
-            RefObj** slot = (RefObj**)&((Struct_140e5cd10_unk18_el*)a1->unk18)[idx];
+            RefObj** slot = (RefObj**)&((Struct_140e5cd10_unk18_el*)stats->unk18)[idx];
             if (*slot) {
                 RefCountImpl_Release(*slot);
             }
             *slot = (RefObj*)obj;
-            GFxAmpFuncTreeItem_Read(((Struct_140e5cd10_unk18_el*)a1->unk18)[idx].unk00, a2, a3);
+            GFxAmpFuncTreeItem_Read(((Struct_140e5cd10_unk18_el*)stats->unk18)[idx].unk00, a2, version);
             idx = ++i;
-        } while (i < a1->unk20);
+        } while (i < stats->unk20);
     }
 
     unsigned int count2 = 0;
@@ -151,7 +151,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* a1, void** a2, unsigned int a
             unsigned long long key = keyTmp;
 
             int stat = 2;
-            Struct_140e5cd10_item* item = (Struct_140e5cd10_item*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, a1, 0x30, &stat);
+            Struct_140e5cd10_item* item = (Struct_140e5cd10_item*)(*(AllocFn*)(*(char**)GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, stats, 0x30, &stat);
             if (item) {
                 ((uint64_t*)item)[1] = 0;
                 item->unk10 = 0;
@@ -194,7 +194,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* a1, void** a2, unsigned int a
             (*(ReadFn*)((char*)*a2 + 0x50))(a2, &f2c, 4);
             item->unk2C = f2c;
 
-            Struct_140e5cd10_table* table = (Struct_140e5cd10_table*)a1->unk30;
+            Struct_140e5cd10_table* table = (Struct_140e5cd10_table*)stats->unk30;
             unsigned long long val = (unsigned long long)item;
             unsigned long long* pair[2];
             pair[0] = &key;
@@ -238,7 +238,7 @@ extern "C" void sub_140e5cd10(Struct_140e5cd10_a1* a1, void** a2, unsigned int a
                 goto done_insert;
             }
         insert_new:
-            GHashSet_Add_e6a70((long long*)&a1->unk30, (long long)&a1->unk30, pair, hash);
+            GHashSet_Add_e6a70((long long*)&stats->unk30, (long long)&stats->unk30, pair, hash);
         done_insert:
             if (val) {
                 RefCountImpl_Release((RefObj*)val);

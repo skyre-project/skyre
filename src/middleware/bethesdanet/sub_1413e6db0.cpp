@@ -59,18 +59,18 @@ __forceinline int Leaf(const Node* n, unsigned long long* out, int type) {
 }
 }
 
-extern "C" int sub_1413e6db0(Node* a1, const char* a2, unsigned long long* a3, int a4) {
-    if (!*a2)
-        return Leaf(a1, a3, a4);
+extern "C" int sub_1413e6db0(Node* json /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, unsigned long long* text /* src: GUESS (medium) */, int kind /* src: GUESS (medium) */) {
+    if (!*str)
+        return Leaf(json, text, kind);
     Segs s;
-    bnet_SplitString(a2, '.', &s);
+    bnet_SplitString(str, '.', &s);
     unsigned long long cnt = s.count;
     if (!cnt)
         return 0x1e;
-    unsigned long long nk = a1->nkids;
+    unsigned long long nk = json->nkids;
     if (!nk)
         return 0x1f;
-    Node* n = a1;
+    Node* n = json;
     unsigned long long idx = 0;
     size_t off = 0;
     for (;;) {
@@ -93,7 +93,7 @@ extern "C" int sub_1413e6db0(Node* a1, const char* a2, unsigned long long* a3, i
             return 0x21;
         n = kid;
         if (++idx == cnt)
-            return Leaf(n, a3, a4);
+            return Leaf(n, text, kind);
         nk = n->nkids;
         if (!nk)
             return 0x21;

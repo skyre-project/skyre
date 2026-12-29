@@ -179,21 +179,21 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" long long MagicCaster_ProcessQuickRelease(long long* param_1, long long* param_2, long long* param_3, void* param_4, unsigned char param_5);  // 1405cab50
-extern "C" void AIProcess_Update3DModel_Impl(long long param_1, long long* param_2);  // 1406f6720
-extern "C" bool AIProcess_GetUpdate3DModelFlag(long long a1);  // 140724680
-extern "C" void sub_1407416b0(Actor* a1);
-extern "C" void ItemList_ClearItems(char* a1);  // 140904f70
-extern "C" void ContainerMenu_SetCategoriesList(IMenu* a1);  // 1409126e0
-extern "C" void ContainerMenu_RefreshItemList_12a80(void* a1);  // 140912a80
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" long long MagicCaster_ProcessQuickRelease(long long* self, long long* spell, long long* sourceRef, void* param_4, unsigned char param_5);  // 1405cab50
+extern "C" void AIProcess_Update3DModel_Impl(long long self, long long* actor);  // 1406f6720
+extern "C" bool AIProcess_GetUpdate3DModelFlag(long long self);  // 140724680
+extern "C" void sub_1407416b0(Actor* self);
+extern "C" void ItemList_ClearItems(char* self);  // 140904f70
+extern "C" void ContainerMenu_SetCategoriesList(IMenu* self);  // 1409126e0
+extern "C" void ContainerMenu_RefreshItemList_12a80(void* self);  // 140912a80
 extern "C" bool BSTArray_BinarySearch_U64(void* a1, void* a2);  // 140914640
-extern "C" bool Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
-extern "C" unsigned char ItemMenu_InvokeSelectCategory(void* a1, double a2);  // 140942370
-extern "C" double GetItemCategoryIndex(void* a1);  // 140942450
-extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
-extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* a1, void** a2);  // 140966cc0
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" bool Inventory3DManager_ToggleItemZoom(char* self);  // 14093e2a0
+extern "C" unsigned char ItemMenu_InvokeSelectCategory(void* a1, double category);  // 140942370
+extern "C" double GetItemCategoryIndex(void* filterName);  // 140942450
+extern "C" void* ItemCard_ctor(char* outRec, void** srcRef);  // 140947110
+extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* self, void** a2);  // 140966cc0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
@@ -293,7 +293,7 @@ struct FxArgs1 {
 
 }
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
-extern "C" unsigned char TESObjectREFR_IsAnOwner(long long p1, long long* p2, char p3, unsigned char p4);  // 140300cf0
+extern "C" unsigned char TESObjectREFR_IsAnOwner(long long self, long long* candidate, char checkOwnership, unsigned char defaultResult);  // 140300cf0
 extern "C" bool UI_QPauseMenuDisabled(char* a);  // 1411696e0
 extern "C" unsigned char UIMessageQueue_HasMessage(char* a, char* b, int c);  // 14116e0d0
 extern "C" char* DAT_14219e5c0;
@@ -459,7 +459,7 @@ static_assert(sizeof(Struct_140911310_itemCardCtx) == 0x58, "Struct_140911310_it
 extern "C" float TESWeightForm_GetFormWeight(char* self);  // 1401f37b0
 extern "C" void* InventoryEntryData_GetFavoriteExtraList(char* self);  // 140228c60
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" int TESObjectREFR_GetStealValue(void* a1, void** a2, int a3, bool a4);  // 14022b5e0
+extern "C" int TESObjectREFR_GetStealValue(void* self, void** entryData, int count, bool includeUnowned);  // 14022b5e0
 extern "C" int AiFormulas_ComputePickpocketSuccess(float a1, float a2, unsigned int a3, float a4, PlayerCharacter* a5, __int64 a6, char a7, __int64 a8);  // 14041d860
 extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 140447180
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
@@ -467,8 +467,8 @@ extern "C" unsigned Actor_RequestDetectionLevel(char* self, Actor* b, int c);  /
 extern "C" __int64 ItemList_GetSelectedItem(char* a1);  // 140905290
 extern "C" unsigned int ItemList_Item_GetFilterFlag(char* a1);  // 140915090
 extern "C" bool sub_140940f40(char* a);
-extern "C" void ItemCard_SetItem(void* a1, void* a2, unsigned char a3);  // 1409472c0
-extern "C" long long FxDelegateArgs_Respond(long long a1, long long* a2);  // 14117a8a0
+extern "C" void ItemCard_SetItem(void* self, void* a2, unsigned char a3);  // 1409472c0
+extern "C" long long FxDelegateArgs_Respond(long long self, long long* fxResponseArgs);  // 14117a8a0
 namespace {
 
 struct GFxValue_140911310 {
@@ -609,13 +609,13 @@ struct RefGuard_1409120d0 {
     }
 };
 }
-extern "C" long long ExtraDataList_GetItemDropper(long long a1);  // 1401660c0
+extern "C" long long ExtraDataList_GetItemDropper(long long self);  // 1401660c0
 extern "C" void* ItemChange_GetItemOwnership(char* self);  // 140228900
-extern "C" char ItemChange_IsQuestObject(char* p1);  // 140228e90
-extern "C" unsigned char ItemChange_IsMatchingQuestItem(long long a1, long long a2);  // 1402292f0
+extern "C" char ItemChange_IsQuestObject(char* self);  // 140228e90
+extern "C" unsigned char ItemChange_IsMatchingQuestItem(long long self, long long a2);  // 1402292f0
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void BSTEventSource_Event_SendEvent_151a0(void* a1, void* a2);  // 1409151a0
-extern "C" void BSTEventSource_Event_SendEvent_153e0(void* a1, void* a2);  // 1409153e0
+extern "C" void BSTEventSource_Event_SendEvent_151a0(void* src, void* evt);  // 1409151a0
+extern "C" void BSTEventSource_Event_SendEvent_153e0(void* source, void* event);  // 1409153e0
 extern "C" void* ChestsLooted_GetEventSource();  // 140915620
 extern "C" void* ItemsPickpocketed_GetEventSource();  // 140915710
 extern "C" void* InventoryListUtils_GetTransferExtra(void* a1, unsigned int a2, bool a3);  // 140941290
@@ -625,7 +625,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" const char* DAT_1420ac110;
 struct FxResponseArgsList;
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
-extern "C" long long ReleaseGFxValueArray(void* a1, long long a2);  // 140905220
+extern "C" long long ReleaseGFxValueArray(void* entries, long long count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(void* a1, const void* a2);  // 140905790
 extern "C" void ItemList_AddCategories(FxResponseArgsList* args, const char* str, bool flag);  // 1409404e0
 // 1409404e0
@@ -713,26 +713,26 @@ struct Provider_140912a80;
 }
 extern "C" unsigned int TESContainer_GetBlockStolenItems(char* a);  // 1401e0a00
 extern "C" void** TESObjectREFR_GetInventoryChanges(void* a);  // 14022b2c0
-extern "C" InventoryChanges* TESObjectREFR_MakeInventoryChanges(long long param_1);  // 14022b2e0
-extern "C" TESContainer* TESObjectREFR_GetContainer(char* a1);  // 1402e8660
-extern "C" void ItemList_SortItemsByValue(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1409030c0
-extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
-extern "C" void ItemList_SortItemsByName(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 140903340
-extern "C" long long ItemList_SetEntryEnabled(char* a1, char* a2);  // 14090f870
-extern "C" void DisableHeavyItemsFunc_FindEncumbrance(char* a1, unsigned* a2);  // 14090fa80
+extern "C" InventoryChanges* TESObjectREFR_MakeInventoryChanges(long long self);  // 14022b2e0
+extern "C" TESContainer* TESObjectREFR_GetContainer(char* self);  // 1402e8660
+extern "C" void ItemList_SortItemsByValue(__int64* items, __int64 order, unsigned int first, unsigned int last);  // 1409030c0
+extern "C" void ItemList_QuickSort(long long* a1, long long ascending, unsigned int lo, unsigned int hi);  // 140903200
+extern "C" void ItemList_SortItemsByName(long long* items, long long order, unsigned int first, unsigned int last);  // 140903340
+extern "C" long long ItemList_SetEntryEnabled(char* a1, char* containerMenuItemEntry);  // 14090f870
+extern "C" void DisableHeavyItemsFunc_FindEncumbrance(char* self, unsigned* handle);  // 14090fa80
 extern "C" void sub_140913150(void* self);
 extern "C" void ContainerMenu_UpdateDroppedItems(void* self);  // 1409132f0
-extern "C" void InventoryListUtils_AddAllItems(void* a1, void* a2, void* a3);  // 140913eb0
-extern "C" long long ItemList_SetStealingFlags(char* a1, char* a2);  // 1409143f0
-extern "C" void ItemList_Update_ByFilter(void* a1, void* a2);  // 1409146d0
+extern "C" void InventoryListUtils_AddAllItems(void* a1, void* changes, void* a3);  // 140913eb0
+extern "C" long long ItemList_SetStealingFlags(char* itemArray, char* handle);  // 1409143f0
+extern "C" void ItemList_Update_ByFilter(void* a1, void* compare);  // 1409146d0
 extern "C" long long InventoryListUtils_ItemChangeComparator_dtor(char* self);  // 1409149e0
 extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
 extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
 extern "C" void ItemList_FindSelectedItem(void* a1, void* a2, void* a3);  // 1409402c0
 extern "C" void* InventoryListUtils_ItemChangeComparator_ctor(void* a1);  // 1409413c0
 extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
-extern "C" long long BestInClass_AddItem(long long a1, long long a2);  // 140941da0
-extern "C" void BestInClassEquipment_MarkItems(char* a1);  // 140941f20
+extern "C" long long BestInClass_AddItem(long long self, long long item);  // 140941da0
+extern "C" void BestInClassEquipment_MarkItems(char* player);  // 140941f20
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
 // 1415a7fc4
@@ -831,8 +831,8 @@ struct Rec {
     char v13;
 };
 }
-extern "C" void ItemList_RemoveItems(ItemList* a1, const void* a2);  // 140903920
-extern "C" void ProcessFilteredOwnerEntries(ItemList* a1, InventoryChanges* a2, void* a3, void* a4);  // 140913fe0
+extern "C" void ItemList_RemoveItems(ItemList* self, const void* object);  // 140903920
+extern "C" void ProcessFilteredOwnerEntries(ItemList* a1, InventoryChanges* owner, void* a3, void* a4);  // 140913fe0
 // 140913fe0
 namespace {
 struct RefrGuard {

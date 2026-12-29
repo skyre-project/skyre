@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140e60440_a1) == 0x24, "Struct_140e60440_a1 layout")
 }
 
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" long long FuncTreeItem_Write(void* a1, void* a2, unsigned int a3);  // 140e601b0
-extern "C" unsigned long long writeString(char* a1, unsigned long long* a2);  // 140e626f0
+extern "C" long long FuncTreeItem_Write(void* a1, void* text, unsigned int version);  // 140e601b0
+extern "C" unsigned long long writeString(char* a1, unsigned long long* taggedPtr);  // 140e626f0
 
 namespace {
 
@@ -79,24 +79,24 @@ __forceinline HashIter MakeIter(HashTableData** table) {
 
 }  // namespace
 
-extern "C" void sub_140e60440(GFxAmpFunctionTreeStats* a1, GFile* a2, unsigned int a3) {
+extern "C" void sub_140e60440(GFxAmpFunctionTreeStats* a1, GFile* text /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
     uint64_t buf;
 
-    writeString((char*)a2, (unsigned long long*)&a1->ViewName);
+    writeString((char*)text, (unsigned long long*)&a1->ViewName);
 
     *(uint32_t*)&buf = ((Struct_140e60440_a1*)a1)->unk20;
-    (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 4);
+    (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
     for (uint64_t i = 0; i < *(uint64_t*)&((Struct_140e60440_a1*)a1)->unk20; ++i) {
         void* elem = ((void**)(*(uint64_t*)&a1->FunctionRoots))[i];
-        FuncTreeItem_Write(elem, a2, a3);
+        FuncTreeItem_Write(elem, text, version);
     }
 
     HashTableData** tablePtr = (HashTableData**)&a1->FunctionInfo;
     HashTableData* d = *tablePtr;
     uint64_t count = d ? d->count : 0;
     *(uint32_t*)&buf = count;
-    (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 4);
+    (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
     HashIter it = MakeIter(tablePtr);
     HashTableData** tbl = it.table;
@@ -104,28 +104,28 @@ extern "C" void sub_140e60440(GFxAmpFunctionTreeStats* a1, GFile* a2, unsigned i
 
     while (tbl && *tbl && (int64_t)idx <= (int64_t)(*tbl)->maxIdx) {
         buf = (*tbl)->nodes[idx].key;
-        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 8);
+        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 8);
 
         unsigned long long* strPtr = (unsigned long long*)((*tbl)->nodes[idx].val + 0x10);
         *(uint32_t*)&buf = GString_GetLength(strPtr);
-        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 4);
+        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
         for (uint64_t j = 0; j < GString_GetLength(strPtr); ++j) {
             *(uint8_t*)&buf = *(uint8_t*)&((Struct_140e60440_j*)((char*)j + (*strPtr & ~3ULL)))->unk0C;
-            (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 1);
+            (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 1);
         }
 
         *(uint32_t*)&buf = *(uint32_t*)&((Struct_140e60440_val*)((*tbl)->nodes[idx].val))->unk18;
-        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 4);
+        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
         buf = *(uint64_t*)&((Struct_140e60440_val*)((*tbl)->nodes[idx].val))->unk20;
-        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 8);
+        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 8);
 
         *(uint32_t*)&buf = *(uint32_t*)&((Struct_140e60440_val*)((*tbl)->nodes[idx].val))->unk28;
-        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 4);
+        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
         *(uint32_t*)&buf = *(uint32_t*)&((Struct_140e60440_val*)((*tbl)->nodes[idx].val))->unk2C;
-        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)a2 + 0x48))((char*)a2, &buf, 4);
+        (*(void (**)(char*, void*, uint64_t))(*(uint64_t*)text + 0x48))((char*)text, &buf, 4);
 
         HashTableData* cur = *tbl;
         uint64_t maxIdx = cur->maxIdx;

@@ -25,9 +25,9 @@ extern "C" void GFxVertexArray_AppendVertices(void* a, void* b);  // 140e86e20
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" int* sub_140e86b40(int* object /* src: GUESS (low) */, int* a2) {
+extern "C" int* sub_140e86b40(int* object /* src: GUESS (low) */, int* source /* src: GUESS (medium) */) {
     Blk* A = (Blk*)object;
-    Blk* B = (Blk*)a2;
+    Blk* B = (Blk*)source;
     int sourceCount = B->n0;
     int ownCapacity = A->n1;
     int ownVertexSize = A->sub->v1;
@@ -66,6 +66,6 @@ extern "C" int* sub_140e86b40(int* object /* src: GUESS (low) */, int* a2) {
         A->sub = (Sub*)formatDescription;
         A->n1 = totalBytes / (unsigned)((Sub*)formatDescription)->v1;
     }
-    GFxVertexArray_AppendVertices(object, a2);
+    GFxVertexArray_AppendVertices(object, source);
     return object;
 }

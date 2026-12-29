@@ -81,7 +81,7 @@ struct TagScope_140505710 {
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
-extern "C" int sub_141516ee0(void* a1, long long a2, long long a3, long long a4);
+extern "C" int sub_141516ee0(void* self, long long a2, long long a3, long long a4);
 extern "C" void BSFixedString_Release_On_8dfd0();  // 14178dfd0
 extern "C" void BSFixedString_Release_On_8dfe0();  // 14178dfe0
 extern "C" void BSFixedString_Release_On_8dff0();  // 14178dff0

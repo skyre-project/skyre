@@ -18,10 +18,10 @@ struct Val;
 
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" Val* GASFnCall_Arg(char* a1, unsigned int idx);  // 140d0c7f0
+extern "C" Val* GASFnCall_Arg(char* self, unsigned int idx);  // 140d0c7f0
 extern "C" unsigned int GASValue_ToUInt32(Val* v, char* env);  // 140d0eff0
-extern "C" unsigned int sub_140e09260(unsigned long long* a1);
-extern "C" unsigned char sub_140e099b0(unsigned long long* a1, unsigned long long a2, unsigned long long a3);
+extern "C" unsigned int sub_140e09260(unsigned long long* arr);
+extern "C" unsigned char sub_140e099b0(unsigned long long* entries, unsigned long long rangeBegin, unsigned long long rangeEnd);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
 extern "C" void sub_140dcf100(GASFnCall* a1) {

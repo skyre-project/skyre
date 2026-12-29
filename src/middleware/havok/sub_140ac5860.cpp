@@ -10,11 +10,11 @@ struct Struct_140ac5860_a1 {
 };
 static_assert(sizeof(Struct_140ac5860_a1) == 0x10, "Struct_140ac5860_a1 layout");
 }
-extern "C" long long hkMapBase_int_findKey(void* a1, long long a2);  // 140ac4c50
-extern "C" void hkMapBase_remove_c58a0(void* a1, long long a2);  // 140ac58a0
+extern "C" long long hkMapBase_int_findKey(void* self, long long key);  // 140ac4c50
+extern "C" void hkMapBase_remove_c58a0(void* self, long long slot);  // 140ac58a0
 
-extern "C" long long sub_140ac5860(Struct_140ac5860_a1* self /* src: GUESS (medium) */, long long a2) {
-    long long iterator = hkMapBase_int_findKey(self, a2);
+extern "C" long long sub_140ac5860(Struct_140ac5860_a1* self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */) {
+    long long iterator = hkMapBase_int_findKey(self, key);
     if ((int)iterator > self->unk0C)
         return 1;
     hkMapBase_remove_c58a0(self, iterator);

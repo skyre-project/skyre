@@ -23,11 +23,11 @@ struct Tmp {
 };
 }
 
-extern "C" long long* sub_141339b70(Struct_141339b70_self* self, long long* out, void** a3, size_t a4) {
+extern "C" long long* sub_141339b70(Struct_141339b70_self* self, long long* out, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
     try {
         Tmp t;
         Pair16 in = *(Pair16*)&self->unk08;
-        long long* r = (long long*)bnet_std_Functional_ctor_32df0(&t, &in, a3, a4);
+        long long* r = (long long*)bnet_std_Functional_ctor_32df0(&t, &in, buffer, room);
         out[0] = r[0];
         out[1] = r[1];
         r[0] = 0;

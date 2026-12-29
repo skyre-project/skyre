@@ -114,8 +114,8 @@ extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" unsigned long long CombatPathT_GetRequest_8acb0(char* a);  // 14088acb0
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void CombatPath_SetSpeed_d95e0(void* a1, int a2);  // 1408d95e0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" long long CombatPathUtilities_CreatePath_ecc80(char* a1, long long a2, float a3, int a4);  // 1408ecc80
 extern "C" void CombatAIFormulas_CalcAdvanceRanges(void* a1, void* a2, float* a3, float* a4);  // 1408f1c90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250

@@ -173,7 +173,7 @@ struct MapEntry {
 };
 
 }
-extern "C" int BSScrapArray_CopyFromBSTArray(void* v, void* a3);  // 1407b62b0
+extern "C" int BSScrapArray_CopyFromBSTArray(void* v, void* dstArr);  // 1407b62b0
 namespace {
 struct LockRel {
     void* g;  // src: GUESS (medium) -- lock guard owner word pointer

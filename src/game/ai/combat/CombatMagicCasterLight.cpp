@@ -13,8 +13,8 @@
 #include "global_names.h"  // global names
 struct CombatController;
 struct CombatMagicCaster;
-extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* a1, const CombatController* a2);  // 1408339f0
-extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCaster* a1, const CombatController* a2);  // 140833bb0
+extern "C" bool CombatMagicCaster_CheckStartCast_339f0(CombatMagicCaster* self, const CombatController* apCombatController);  // 1408339f0
+extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(CombatMagicCaster* self, const CombatController* combatController);  // 140833bb0
 extern "C" bool CombatController_IsSearching(CombatController* p);  // 140561310
 extern "C" void NiRefObject_dtor_54f30(NiRefObject*);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
@@ -26,7 +26,7 @@ extern "C" unsigned int CombatController_IsFleeing(void* a);  // 140561300
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" char CombatMagicCaster_CheckCost(void* a1, CombatInventoryItemMagicT* a2);  // 140833660
 extern "C" char CombatMagicCaster_CheckAlreadyCast_338f0(Actor* a1, MagicItem* a2);  // 1408338f0
-extern "C" bool Actor_CalculateDarkEnoughForTorch(Actor* a1);  // 140691050
+extern "C" bool Actor_CalculateDarkEnoughForTorch(Actor* self);  // 140691050
 // 140691050: Actor::CalculateDarkEnoughForTorch
 namespace {
 struct Handle {

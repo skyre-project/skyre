@@ -14,8 +14,8 @@ struct Struct_141425980_a1 {
 static_assert(sizeof(Struct_141425980_a1) == 0x21FC0, "Struct_141425980_a1 layout");
 }
 
-extern "C" char* bnet_Url_ctor(char* self, void* a2);  // 1413e5980
-extern "C" long long FixedString_FixedString_Format_7eb20(long long a1, const char* a2, ...);  // 14137eb20
+extern "C" char* bnet_Url_ctor(char* self, void* text);  // 1413e5980
+extern "C" long long FixedString_FixedString_Format_7eb20(long long a1, const char* format, ...);  // 14137eb20
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
@@ -24,7 +24,7 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070(void* req);
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" __int64 Request_SetSession(unsigned long long* a1, void* a2, char a3);  // 1413d4750
+extern "C" __int64 Request_SetSession(unsigned long long* self, void* owner, char isOptional);  // 1413d4750
 
 extern "C" char DAT_141b13c38[];
 extern "C" char DAT_141b58908[];
@@ -73,7 +73,7 @@ struct BigUrlBuf {
 };
 }
 
-extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* a2, unsigned int a3, uint64_t* a4) {
+extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* owner /* src: GUESS (medium) */, unsigned int document /* src: GUESS (low) */, uint64_t* callback /* src: GUESS (low) */) {
     {
         BigUrlBuf bigUrlBuf;
         uint64_t* url = (uint64_t*)bnet_Url_ctor((char*)&bigUrlBuf, str_legalDocumentsAccept);
@@ -84,7 +84,7 @@ extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* a2, unsigned
             dynStr.f18 = 0;
             dynStr.inline_buf[0] = 0;
             dynStr.len = 0;
-            FixedString_FixedString_Format_7eb20((long long)&dynStr, str_U, a3);
+            FixedString_FixedString_Format_7eb20((long long)&dynStr, str_U, document);
             const char* inline_buf = dynStr.inline_buf;
             if (dynStr.cap_or_sso != dynStr.data) {
                 inline_buf = dynStr.data;
@@ -99,10 +99,10 @@ extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* a2, unsigned
         bnet_Request_ctor_d39a0(self, 1, v10, 1, 0, 0);
         *(uint64_t*)self = (uint64_t)bnet_HttpRequest_bool_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
-        ((uint64_t*)self)[0x4605] = a4[0];
-        ((uint64_t*)self)[0x4606] = a4[1];
-        a4[0] = 0;
-        a4[1] = 0;
+        ((uint64_t*)self)[0x4605] = callback[0];
+        ((uint64_t*)self)[0x4606] = callback[1];
+        callback[0] = 0;
+        callback[1] = 0;
         ((uint64_t*)self)[0x4607] = 0;
         bnet_Request_AddAgentHeader_b8930((char*)self);
 
@@ -114,6 +114,6 @@ extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* a2, unsigned
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070(self);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    Request_SetSession((unsigned long long*)self, a2, 0);
+    Request_SetSession((unsigned long long*)self, owner, 0);
     return (uint64_t*)self;
 }

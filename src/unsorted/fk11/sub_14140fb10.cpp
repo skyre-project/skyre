@@ -6,11 +6,11 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" void* std_Uninitialized_move_0x970(void* a1, void* a2, void* a3);  // 1414103a0
+extern "C" void* std_Uninitialized_move_0x970(void* self, void* a2, void* a3);  // 1414103a0
 extern "C" void* bnet_Messages_MessagePart_ctor(void* self);  // 141410540
-extern "C" void std_vector_Change_array_11c80(void* self, void* a2, unsigned long long a3, unsigned long long a4);  // 141411c80
+extern "C" void std_vector_Change_array_11c80(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 141411c80
 extern "C" __declspec(noreturn) void std_vector_Xlen_12200();
-extern "C" void* crt_memset(void* a1, int Val, unsigned long long Size);  // 1415a97f8
+extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);  // 1415a97f8
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);

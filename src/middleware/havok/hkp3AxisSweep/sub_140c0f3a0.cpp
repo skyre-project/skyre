@@ -51,10 +51,10 @@ static_assert(sizeof(Struct_140c0f3a0_axis) == 0x10, "Struct_140c0f3a0_axis layo
 }
 
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator instance
-extern "C" long long hkp3AxisSweep_beginOverlapCheckMarker(char* a1, char* a2, int a3, char* a4, char* a5);  // 140c10cd0
-extern "C" long long hkp3AxisSweep_endOverlapCheckMarker(char* a1, char* a2, int a3, char* a4, char* a5);  // 140c10da0
-extern "C" long long hkp3AxisSweep_beginOverlap(char* a1, char* a2, char* a3);  // 140c10e90
-extern "C" long long hkp3AxisSweep_addPair_10f10(long long a1, long long a2, char* a3);  // 140c10f10
+extern "C" long long hkp3AxisSweep_beginOverlapCheckMarker(char* grid, char* node, int a3, char* a4, char* pairs);  // 140c10cd0
+extern "C" long long hkp3AxisSweep_endOverlapCheckMarker(char* self, char* nodeA, int nodeIndexA, char* nodeB, char* delPairs);  // 140c10da0
+extern "C" long long hkp3AxisSweep_beginOverlap(char* self, char* other, char* pairs);  // 140c10e90
+extern "C" long long hkp3AxisSweep_addPair_10f10(long long self, long long other, char* a3);  // 140c10f10
 
 namespace {
 

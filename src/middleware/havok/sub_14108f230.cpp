@@ -78,9 +78,9 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_141b5be28;
 
 extern "C" void* hkpLimitedHingeConstraintData_ctor(void* a1);  // 140b64410
-extern "C" void hkpLimitedHingeConstraintData_setMotor(char* a1, char* a2);  // 140b64ca0
+extern "C" void hkpLimitedHingeConstraintData_setMotor(char* self, char* motor);  // 140b64ca0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2);  // 1410910a0
+extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {
 struct TagScope {

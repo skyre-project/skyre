@@ -84,8 +84,8 @@ struct Struct_140e96cd0_vt {
 };
 static_assert(sizeof(Struct_140e96cd0_vt) == 0x30, "Struct_140e96cd0_vt layout");
 }
-extern "C" long long GFxVertexArray_Resize(unsigned int* a1, unsigned int a2);  // 140e87340
-extern "C" void GArrayDataBase_unsigned_short_Reserve(void** a1, void* a2, unsigned long long a3);  // 140e67a50
+extern "C" long long GFxVertexArray_Resize(unsigned int* a1, unsigned int count);  // 140e87340
+extern "C" void GArrayDataBase_unsigned_short_Reserve(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e67a50
 
 namespace {
 typedef void (*EmitFn)(void* self, void* dst, float x, float y, int zero);

@@ -16,7 +16,7 @@ struct ArrData {
 };
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
-extern "C" void* hkResourceContainer_findAllResourceRecursively(void* a1, ArrData* a2);  // 140b32860
+extern "C" void* hkResourceContainer_findAllResourceRecursively(void* a1, ArrData* resourcesOut);  // 140b32860
 
 namespace {
 struct Str {

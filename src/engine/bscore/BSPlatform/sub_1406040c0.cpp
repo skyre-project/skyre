@@ -8,7 +8,7 @@ typedef uint64_t u64;
 struct Rec;
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void BuildManifestPath(void* a1, void* a2, const char* a3, void* a4);  // 140647570
+extern "C" void BuildManifestPath(void* a1, void* a2, const char* subPath, void* a4);  // 140647570
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

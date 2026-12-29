@@ -8,7 +8,7 @@
 struct Actor;
 extern "C" char* CombatController_GetState(char* a);  // 14055fc90
 extern "C" float CombatAIFormulas_CalcMeleeAttackChance(Actor* a1, Actor* a2);  // 1408f2720
-extern "C" float CombatAIFormulas_CalcSpecialAttackChance(Actor* a1);  // 1408f2900
+extern "C" float CombatAIFormulas_CalcSpecialAttackChance(Actor* self);  // 1408f2900
 extern "C" char vtbl_1418ed530[];  // condition: the chance from a float function of the attacker
 extern "C" char vtbl_141959ce8[];  // condition: the chance from a float function of the attacker and the target
 extern "C" char vtbl_1419624b0[];  // CombatBehaviorContextMelee, from an item of CombatBehaviorEquipContext, CombatBehaviorContextMelee::ATTACK_TYPE

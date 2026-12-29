@@ -110,8 +110,8 @@ extern "C" unsigned int TESClass_GetMaximumTrainingLevel(char* a);  // 1403b2b10
 extern "C" float GamePlayFormulas_GetSkillTrainingCost(unsigned int a1);  // 140421c40
 extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
 extern "C" char* Actor_GetClass(char* a);  // 140686640
-extern "C" void Actor_PayGoldToActor(char* p1, void* p2, unsigned p3);  // 14068a930
-extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
+extern "C" void Actor_PayGoldToActor(char* self, void* p2, unsigned p3);  // 14068a930
+extern "C" int TESObjectREFR_GetGoldAmount(char* self);  // 14068be50
 extern "C" void sub_140749a20(char* a, char* b, char* c);
 extern "C" void BSTEventSource_SendEvent_86520(Source* src, void* evt);  // 140986520
 extern "C" Source* TimesTrained_QEventSource(void);  // 140986760
@@ -146,7 +146,7 @@ struct GFxVal {
 
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
+extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);  // 140442fd0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" int DAT_1420a8750;
 extern "C" int DAT_1420a8768;

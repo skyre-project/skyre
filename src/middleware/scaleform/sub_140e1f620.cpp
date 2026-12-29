@@ -26,7 +26,7 @@ struct Struct_140e1f620_v14 {
 };
 static_assert(sizeof(Struct_140e1f620_v14) == 0x20, "Struct_140e1f620_v14 layout");
 }
-extern "C" long long GFxLogBase_GFxLog_LogWarning(long long a1, const char* fmt, ...);  // 140d816c0
+extern "C" long long GFxLogBase_GFxLog_LogWarning(long long self, const char* fmt, ...);  // 140d816c0
 
 extern "C" unsigned int sub_140e1f620(Struct_140e1f620* self, Struct_140e1f620_a2* log) {
     char upperLetters[16] = {'H', 'E', 'F', 'T', 'U', 'V', 'W', 'X', 'Z', 0};

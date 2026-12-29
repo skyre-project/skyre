@@ -118,8 +118,8 @@ extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void GFxValue_Release(void* p);  // 140575960
-extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* mgr, unsigned a2, int* p1, float* p2, float* p3, void* p4);  // 14078dc10
-extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
+extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* mgr, unsigned index, int* out, float* yComponent, float* zComponent, void* factor);  // 14078dc10
+extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);  // 140442fd0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 namespace {
 struct Rec {
@@ -172,15 +172,15 @@ extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsi
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" char* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" int BGSConstructibleObject_GetRequiredItems(BGSConstructibleObject* a1, char* a2);  // 140917a90
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(CraftingSubMenus__CraftingSubMenu* a1, long long a2, long long* a3, char a4);  // 140927d50
-extern "C" void InventoryMenu_PopulatePlayerStats(GFxObj* a1);  // 140966d10
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(CraftingSubMenus__CraftingSubMenu* self, long long a2, long long* a3, char showAll);  // 140927d50
+extern "C" void InventoryMenu_PopulatePlayerStats(GFxObj* gfxObj);  // 140966d10
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" char GFxValue_ObjectInterface_DeleteMember(char** a1, char* a2, const char* a3, bool a4);  // 140cf4dd0
-extern "C" bool GFxValue_ObjectInterface_HasMember(char** a1, char* a2, const char* a3, bool a4);  // 140cf5ef0
+extern "C" char GFxValue_ObjectInterface_DeleteMember(char** self, char* object, const char* name, bool isCharacter);  // 140cf4dd0
+extern "C" bool GFxValue_ObjectInterface_HasMember(char** self, char* object, const char* name, bool isCharacter);  // 140cf5ef0
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" long long DAT_1420af068;
 namespace {

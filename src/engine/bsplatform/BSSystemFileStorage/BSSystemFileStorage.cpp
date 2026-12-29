@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 extern "C" char vtbl_141a42f48[];
 extern "C" void BSStorage_dtor(BSStorage* self);  // 140ec1680
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* member, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* member, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* member);  // 140ebfdc0
 namespace {
 struct StorageBase {

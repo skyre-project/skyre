@@ -58,11 +58,11 @@ static_assert(sizeof(Struct_1405da5b0_actorRef) == 0xD0, "Struct_1405da5b0_actor
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char CommandEffect_Update(CommandEffect* self, float x);  // 1405c4970
 extern "C" unsigned char ActiveEffect_ShouldDispelOnDeath(char* a);  // 1405bcb70
-extern "C" void AIProcess_SetReanimateData(AIProcess* a1, long long a2, void* a3);  // 140701680
+extern "C" void AIProcess_SetReanimateData(AIProcess* self, long long a2, void* a3);  // 140701680
 extern "C" void BSAnimationGraphManager_ForEachGraph(void* graphMgr, bool* out);  // 1405dac30
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" void* ActionInput_ctor(void* self, int a2, char* a3, void* a4, char* a5);  // 1401f3a20
+extern "C" void* ActionInput_ctor(void* self, int a2, char* refA, void* a4, char* refB);  // 1401f3a20
 extern "C" void* BSFixedString_ctor_f3330(void* out);  // 1401f3330
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

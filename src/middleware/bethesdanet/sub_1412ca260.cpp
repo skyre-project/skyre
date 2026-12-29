@@ -24,10 +24,10 @@ struct Hold {
 };
 }
 
-extern "C" void** sub_1412ca260(Struct_1412ca260_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_1412ca260(Struct_1412ca260_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Hold h;
     void* unk08 = self->unk08;
-    void** functional = (void**)bnet_std_Functional_ctor_c7a60(&h, &unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_c7a60(&h, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = nullptr;

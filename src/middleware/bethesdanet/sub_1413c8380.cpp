@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1413c8380_r10) == 0xC, "Struct_1413c8380_r10 layout"
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* bnet_Session_GameAccountAuthRequest_ctor(void* mgr, void* pair, void* p2, void* p3, void* a4);  // 1414378b0
+extern "C" void* bnet_Session_GameAccountAuthRequest_ctor(void* mgr, void* pair, void* p2, void* p3, void* callback);  // 1414378b0
 
 namespace {
 struct Pair {
@@ -25,7 +25,7 @@ struct Pair {
 };
 }
 
-extern "C" void* sub_1413c8380(void** a1, void** a2, void** a3, void* a4) {
+extern "C" void* sub_1413c8380(void** a1, void** a2, void** a3, void* callback /* src: GUESS (medium) */) {
     void* mgr = g_bnet_ModDetails_dtor_pItem(0x23048);
     Pair pair;
     _mm_storeu_si128((__m128i*)&pair, _mm_setzero_si128());
@@ -38,5 +38,5 @@ extern "C" void* sub_1413c8380(void** a1, void** a2, void** a3, void* a4) {
     void* p2 = *a2;
     pair.a = a1[0];
     pair.b = r10;
-    return bnet_Session_GameAccountAuthRequest_ctor(mgr, &pair, p2, p3, a4);
+    return bnet_Session_GameAccountAuthRequest_ctor(mgr, &pair, p2, p3, callback);
 }

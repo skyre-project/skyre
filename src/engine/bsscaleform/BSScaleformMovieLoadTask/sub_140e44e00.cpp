@@ -18,7 +18,7 @@ struct Opaque_140e44e00_ctx;
 
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
-extern "C" void sub_140e44b80(void* self, void* a2, unsigned long long n);
+extern "C" void sub_140e44b80(void* self, void* allocator, unsigned long long n);
 
 extern "C" void sub_140e44e00(Struct_140e44b80* array /* src: GUESS (medium) */, Opaque_140e44e00_ctx* ctx /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (high) */) {
     unsigned long long oldCount = array->unk08;  // src: GUESS (high)

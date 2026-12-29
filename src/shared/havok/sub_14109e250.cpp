@@ -147,7 +147,7 @@ extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" char* bhkRagdollTemplateData_ctor_9e070(char* a1);  // 14109e070
+extern "C" char* bhkRagdollTemplateData_ctor_9e070(char* self);  // 14109e070
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;

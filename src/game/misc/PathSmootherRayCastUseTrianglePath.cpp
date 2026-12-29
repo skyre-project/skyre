@@ -110,8 +110,8 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSTHashMap_Insert_0db80(void* self, unsigned long long* pEntry, unsigned* pIdx, void** pSlot);  // 14120db80
-extern "C" char sub_14120de60(void* a1, void* a2, void* a3);
-extern "C" unsigned char CombatNavmeshSearchT_RaycastNavmesh_0c1d0(void* a1, void* out, void* a3, void* a4);  // 14120c1d0
+extern "C" char sub_14120de60(void* cache, void* keyIn, void* key);
+extern "C" unsigned char CombatNavmeshSearchT_RaycastNavmesh_0c1d0(void* input, void* out, void* filter, void* result);  // 14120c1d0
 namespace {
 struct Frame {  // rsp+0x20 ..
     void* p17[2];                       // 0x20

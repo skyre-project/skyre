@@ -60,18 +60,18 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" void* bnet_Url_Url_WithFlags(void* buf, const char* s, char c);  // 1413e59d0
 extern "C" void bnet_Wallet_ListWalletsRequest_Base_ctor(void* self, int id, void* p, int z, const wchar_t* w, bool b1, bool b2);  // 14139f230
 
-extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned long long* a2, Vec* a3, unsigned char* a4, const wchar_t* a5) {
+extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned long long* pair /* src: GUESS (low) */, Vec* val /* src: GUESS (low) */, unsigned char* flag /* src: GUESS (low) */, const wchar_t* a5) {
     char ch;
     char hasFlag;
     volatile int cleanupState = 0;
     unsigned long long v27[506];
     SP v20;
     Vec vector;
-    hasFlag = a4[1];
+    hasFlag = flag[1];
     if (hasFlag)
-        ch = a4[0];
+        ch = flag[0];
     v20.p = &ch;
-    vector = *a3;
+    vector = *val;
     Vec vectorCopy = vector;
     Struct_14139f2e0_v9* urlWithFlags = (Struct_14139f2e0_v9*)bnet_Url_Url_WithFlags(v27, "/wallet/user_wallets", 0x26);
     cleanupState = 1;
@@ -108,16 +108,16 @@ extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned 
     bnet_Request_AddStandardHeaders(self);
     v20.p = 0;
     v20.rc = 0;
-    unsigned long long controlBlock = a2[1];
+    unsigned long long controlBlock = pair[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a2[1];
+        controlBlock = pair[1];
     }
-    v20.p = (void*)a2[0];
+    v20.p = (void*)pair[0];
     v20.rc = (RC*)controlBlock;
     bnet_Request_AddSessionToken((Client*)self, v20, false);
     sub_1413d4070();
-    RC* releasedBlock = (RC*)a2[1];
+    RC* releasedBlock = (RC*)pair[1];
     if (releasedBlock) {
         if (_InterlockedExchangeAdd(&releasedBlock->strong, -1) == 1) {
             ((void (*)(RC*))releasedBlock->vt[0])(releasedBlock);
@@ -125,7 +125,7 @@ extern "C" unsigned long long* sub_14139f2e0(unsigned long long* self, unsigned 
                 ((void (*)(RC*))releasedBlock->vt[1])(releasedBlock);
         }
     }
-    if (a4[1])
-        a4[1] = 0;
+    if (flag[1])
+        flag[1] = 0;
     return self;
 }

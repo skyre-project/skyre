@@ -19,8 +19,8 @@ struct Struct_140e88c40_a1 {
 };
 static_assert(sizeof(Struct_140e88c40_a1) == 0xA8, "Struct_140e88c40_a1 layout");
 }
-extern "C" int GStrokerAA_addVertex(void* a1, float x, float y, int z);  // 140e87bf0
-extern "C" long long GStrokerAA_addTriangle(char* a1, unsigned int a2, unsigned int a3, int a4);  // 140e87b80
+extern "C" int GStrokerAA_addVertex(void* self, float x, float y, int z);  // 140e87bf0
+extern "C" long long GStrokerAA_addTriangle(char* self, unsigned int firstVertex, unsigned int secondVertex, int thirdVertex);  // 140e87b80
 
 extern "C" int sub_140e88c40(GStrokerAA* self, float* firstVertex /* src: GUESS (medium) */, float* secondVertex /* src: GUESS (medium) */, float length, GStrokerAA__WidthsType* strokerAAWidthsType) {
     float normalX = (secondVertex[1] - firstVertex[1]) / length;

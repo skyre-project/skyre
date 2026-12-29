@@ -6,7 +6,7 @@
 #include "types/hkMemoryRouter.h"
 #include "global_names.h"  // global names
 
-extern "C" void* hkpSimulationIsland_dtor_7bb50(char* a1);  // 140b7bb50
+extern "C" void* hkpSimulationIsland_dtor_7bb50(char* self);  // 140b7bb50
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 

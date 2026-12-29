@@ -15,7 +15,7 @@ extern "C" void Record_dtor(void* p);  // 1412895e0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" void sub_141289a00(Struct_141289a00_self* self /* src: GUESS (medium) */, void* a2, __int64 a3, __int64 a4) {
+extern "C" void sub_141289a00(Struct_141289a00_self* self /* src: GUESS (medium) */, void* block /* src: GUESS (medium) */, __int64 size /* src: GUESS (medium) */, __int64 capacity /* src: GUESS (medium) */) {
     if (self->unk00) {
         char* unk08 = self->unk08;
         char* unk00 = self->unk00;
@@ -33,7 +33,7 @@ extern "C" void sub_141289a00(Struct_141289a00_self* self /* src: GUESS (medium)
         }
         ((void (*)(void*))operator_delete_sized)(unk00);
     }
-    self->unk00 = (char*)a2;
-    self->unk08 = (char*)a2 + (a3 << 6);
-    self->unk10 = (char*)a2 + (a4 << 6);
+    self->unk00 = (char*)block;
+    self->unk08 = (char*)block + (size << 6);
+    self->unk10 = (char*)block + (capacity << 6);
 }

@@ -21,7 +21,7 @@ struct Opaque_14043da10_rtti;
 
 extern "C" char DAT_1433d49d8[];
 
-extern "C" int sub_14043da10(NiObject* a1, Struct_14043da10_a2* a2);
+extern "C" int sub_14043da10(NiObject* self, Struct_14043da10_a2* a2);
 
 namespace {
 struct Vec3 {

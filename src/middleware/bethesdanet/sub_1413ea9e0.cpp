@@ -74,7 +74,7 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
 extern "C" void std_vector_0x60_Emplace_reallocate_f5750(VecHdr* self, char* end);  // 1413f5750
 extern "C" char* std_vector_Reallocate_034f0(VecHdr* self, long long n);  // 1414034f0
 extern "C" __declspec(noreturn) void std_vector_Xlen_04240();
@@ -98,7 +98,7 @@ extern "C" bool sub_1413ea9e0(
     char** a1,
     char* a2,
     void (*a3)(void*, char*, char*, char*),
-    VecHdr* a4,
+    VecHdr* alloc /* src: GUESS (medium) */,
     bool a5,
     bool a6) {
     TempVec tmp;
@@ -107,18 +107,18 @@ extern "C" bool sub_1413ea9e0(
     if (err == 0) {
         void** end = tmp.end;
         int64_t count = end - tmp.begin;
-        int64_t cap = (a4->cap - a4->begin) / 0x60;
+        int64_t cap = (alloc->cap - alloc->begin) / 0x60;
         if (static_cast<uint64_t>(count) > static_cast<uint64_t>(cap)) {
             if (static_cast<uint64_t>(count) > 0x2AAAAAAAAAAAAAALL) {
                 std_vector_Xlen_04240();
             }
-            std_vector_Reallocate_034f0(a4, count);
+            std_vector_Reallocate_034f0(alloc, count);
             end = tmp.end;
         }
         for (void** it = tmp.begin; it != end; ++it) {
-            Struct_1413ea9e0_cur* cur = (Struct_1413ea9e0_cur*)a4->end;
-            if (a4->cap == (char*)cur) {
-                std_vector_0x60_Emplace_reallocate_f5750(a4, (char*)cur);
+            Struct_1413ea9e0_cur* cur = (Struct_1413ea9e0_cur*)alloc->end;
+            if (alloc->cap == (char*)cur) {
+                std_vector_0x60_Emplace_reallocate_f5750(alloc, (char*)cur);
             } else {
                 *(uint64_t*)&cur->unk21 = 0;
                 *(uint64_t*)&cur->unk29 = 0;
@@ -139,9 +139,9 @@ extern "C" bool sub_1413ea9e0(
                 *reinterpret_cast<uint64_t*>((char*)((Struct_1413ea9e0_cur_2*)cur)->unk48) = 0;
                 *reinterpret_cast<uint64_t*>((char*)((Struct_1413ea9e0_cur_2*)cur)->unk50) = 0;
                 *reinterpret_cast<uint64_t*>((char*)((Struct_1413ea9e0_cur_2*)cur)->unk58) = 0;
-                a4->end += 0x60;
+                alloc->end += 0x60;
             }
-            a3(*it, a4->end - 0x60, a1[2], a1[3]);
+            a3(*it, alloc->end - 0x60, a1[2], a1[3]);
             if (*reinterpret_cast<uint64_t*>(a1[2]) != 0) {
                 return false;
             }

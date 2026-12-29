@@ -31,9 +31,9 @@ extern "C" void sub_1412f4df0(Q* self, const char* key, unsigned long long v);
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void* DAT_141ae93f8;
 
-extern "C" void sub_1412f59f0(Q* object /* src: GUESS (low) */, void* a2, char* a3, void* a4) {
+extern "C" void sub_1412f59f0(Q* object /* src: GUESS (low) */, void* a2, char* a3, void* ticks /* src: GUESS (medium) */) {
     unsigned long long v13;
-    bnet_ToMilliseconds(a4, &v13);
+    bnet_ToMilliseconds(ticks, &v13);
     JsonWriter_BeginObject_Named(object, "metadata");
     JsonWriter_WriteTextMember((void*)object, "eventType", a2);
     Struct_1412f59f0_v8* globalContext = (Struct_1412f59f0_v8*)bnet_GetGlobalContext();

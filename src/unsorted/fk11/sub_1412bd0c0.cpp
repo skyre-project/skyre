@@ -19,8 +19,8 @@ extern "C" char vtbl_141add9a8[];
 extern "C" char vtbl_141add9c8[];
 
 extern "C" void* bnet_DeleteObject_baca0(void* p);  // 1412baca0
-extern "C" void* bnet_CallbackParams_ctor_bbda0(void* a1, void* a2);  // 1412bbda0
-extern "C" void* bnet_OwnedPointer_assign_bc100(void* a1, void* a2);  // 1412bc100
+extern "C" void* bnet_CallbackParams_ctor_bbda0(void* self, void* other);  // 1412bbda0
+extern "C" void* bnet_OwnedPointer_assign_bc100(void* self, void* other);  // 1412bc100
 
 namespace {
 

@@ -26,7 +26,7 @@ extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" void ActorEquipManager_UnequipSlot(Struct_1406de5c0* self, Actor* actor, BGSEquipSlot* x, bool flag);  // 1406dce50
 extern "C" unsigned char GetUserEventIndex(void* str);  // 14092cef0
 extern "C" bool FavoritesMenu_UseHotkeyItem(unsigned char a1, long long a2);  // 14092d0d0
-extern "C" void Menu_SendUserEvent(Struct_140a670e0* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(Struct_140a670e0* a1, unsigned char flag);  // 14098e7b0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930

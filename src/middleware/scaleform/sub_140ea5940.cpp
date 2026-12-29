@@ -22,7 +22,7 @@ struct Struct_140ea5940_a3 {
 };
 static_assert(sizeof(Struct_140ea5940_a3) == 0x20, "Struct_140ea5940_a3 layout");
 }
-extern "C" long long sub_140ea5940(long long a1, Struct_140ea5940_a2* a2, Struct_140ea5940_a3* a3) {
+extern "C" long long sub_140ea5940(long long map /* src: GUESS (low) */, Struct_140ea5940_a2* a2, Struct_140ea5940_a3* a3) {
     const unsigned short* p3 = (const unsigned short*)a3;
     if (a3->unk18 >= 8u) p3 = (const unsigned short*)a3->unk00;
     const unsigned short* p2 = (const unsigned short*)a2;

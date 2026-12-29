@@ -26,7 +26,7 @@ extern "C" void* SetMarketplaceContentInstalled(char* obj, unsigned char a2, uns
 extern "C" void sub_1405983c0(char* obj, uint64_t count);
 extern "C" long long MissingContent_LoadNext();  // 140598f10
 extern "C" __int64 BSPlatform_NotifyCreationsAllDownloaded();  // 14059b480
-extern "C" unsigned char InstalledContent_HasEntry(char* a1, char* a2);  // 1406081b0
+extern "C" unsigned char InstalledContent_HasEntry(char* self, char* a2);  // 1406081b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* ptr, size_t size) noexcept;  // 1415a743c

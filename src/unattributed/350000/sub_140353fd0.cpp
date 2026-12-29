@@ -10,7 +10,7 @@
 struct TESObjectREFR;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char IsCurrentFurnitureObj_Condition_31ee0(TESForm* a1, char* a2, void* a3, double* a4);  // 140331ee0
+extern "C" char IsCurrentFurnitureObj_Condition_31ee0(TESForm* self, char* target, void* a3, double* result);  // 140331ee0
 
 extern "C" char sub_140353fd0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     // 3-slot record filled by the parser; slot 0 is forwarded on success

@@ -15,7 +15,7 @@ struct Struct_1411606e0_a2 {
 };
 static_assert(sizeof(Struct_1411606e0_a2) == 0x28, "Struct_1411606e0_a2 layout");
 }
-extern "C" void hkKdTreeBuildingUtils_buildTree(void* a1, void* a2, void* a3, unsigned a4, int a5, unsigned a6, void* a7);  // 1411605e0
+extern "C" void hkKdTreeBuildingUtils_buildTree(void* buffers, void* treeOut, void* projEntOut, unsigned treeOutSize, int numPrims, unsigned numAvailableEmptyNodes, void* maxDepthOut);  // 1411605e0
 
 struct Opaque_1411606e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_1411606e0(Opaque_1411606e0_a1* object /* src: GUESS (low) */, Struct_1411606e0_a2* a2) {

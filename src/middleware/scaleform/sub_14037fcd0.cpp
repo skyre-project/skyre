@@ -18,7 +18,7 @@ extern "C" void ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" const char* DAT_1420b4760;
 extern "C" char DAT_141b58020[];
 
-extern "C" char sub_14037fcd0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, int* a8) {
+extern "C" char sub_14037fcd0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* a6, double* a7, int* off /* src: GUESS (medium) */) {
     char v16[520];
     // splitlocal_fix: retail stack record rsp+0x50..0x164 {v13 +0x0, v15 +0x110} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x120];
@@ -33,7 +33,7 @@ extern "C" char sub_14037fcd0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData*
     const char* volatile& v14 = *reinterpret_cast<const char* volatile*>(slf_v13 + 0x108);
     v14 = nullptr;
     v15 = 0;
-    char result = Script_ParseParameters((char*)a1, (char*)a2, (unsigned*)a8, (long long)a3, (long long)a4, (char*)a5, (long long)a6, v16);
+    char result = Script_ParseParameters((char*)a1, (char*)a2, (unsigned*)off, (long long)a3, (long long)a4, (char*)script, (long long)a6, v16);
     if (result) {
         v14 = nullptr;
         v15 = 0;

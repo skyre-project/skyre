@@ -135,9 +135,9 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(char* self, unsigned v);  // 1409b0ce0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" bool BSScript_Variable_WriteVariable(unsigned* a1, BSMemStorage* a2, char* a3);  // 141490c60
-extern "C" void BSScript_ObjectTypeInfo_GetNameForVariable(void* a1, void* a2, unsigned int a3);  // 141492e00
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* const* a3);  // 1414ab680
+extern "C" bool BSScript_Variable_WriteVariable(unsigned* self, BSMemStorage* stream, char* ctx);  // 141490c60
+extern "C" void BSScript_ObjectTypeInfo_GetNameForVariable(void* self, void* a2, unsigned int index);  // 141492e00
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* const* source);  // 1414ab680
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 
@@ -247,11 +247,11 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" bool BSScript_Variable_ReadVariable(Variant* v, void* store, void* a3, void* a4, bool* a5);  // 141491000
+extern "C" bool BSScript_Variable_ReadVariable(Variant* v, void* store, void* reader, void* log, bool* okFlag);  // 141491000
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aaa10
-extern "C" unsigned char BSScript_Internal_ReadableTypeTable_GetTypeIndexArray(void** a1, void* a2, ScrapArray* a3);  // 1414ac250
+extern "C" unsigned char BSScript_Internal_ReadableTypeTable_GetTypeIndexArray(void** self, void* a2, ScrapArray* a3);  // 1414ac250
 extern "C" const unsigned int DAT_141b26ebc;
 namespace {
 __forceinline ScrapArray::ScrapArray() : vtbl(nullptr), data(nullptr), cap(0) {
@@ -464,12 +464,12 @@ static_assert(sizeof(Struct_14148f770_obj) == 0x8, "Struct_14148f770_obj layout"
 }
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f00
 extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
-extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* a1, const void* a2, void* a3, int a4);  // 14148f100
-extern "C" void BSTBTree_dtor(void* a1);  // 14148ff60
+extern "C" unsigned int BSScript_Object_CountReferencesToTarget(void* set, const void* target, void* a3, int depth);  // 14148f100
+extern "C" void BSTBTree_dtor(void* self);  // 14148ff60
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
-extern "C" void* BSScript_Variable_FromArray(void* a1, void* a2);  // 141490a30
-extern "C" void BSScript_Array_dtor(void* a1);  // 14149bce0
-extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* a1, const void* a2, void* a3, int a4);  // 14149c4c0
+extern "C" void* BSScript_Variable_FromArray(void* self, void* src);  // 141490a30
+extern "C" void BSScript_Array_dtor(void* self);  // 14149bce0
+extern "C" unsigned int BSScript_Array_CountReferencesToTarget(const void* array, const void* target, void* visited, int depth);  // 14149c4c0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {

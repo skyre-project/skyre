@@ -271,18 +271,18 @@ static __forceinline int FindIdx(const int* base /* src: GUESS (medium) */, long
     return -1;
 }
 }
-extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(char* a1);  // 140b4d460
+extern "C" hkpMotion* hkpRigidBody_getStoredDynamicMotion(char* self);  // 140b4d460
 extern "C" float bhkRigidBody_GetInverseMass(void*);  // 140b4f4b0
 extern "C" float DAT_1419ba8c0[];
 extern "C" char DAT_1420d1a10[];
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, hkpWorldObject* self, int key);  // 141047d80
 extern "C" char* bhkWorldObject_GetShape(bhkRefObject* self);  // 1402fa1f0
-extern "C" void* sub_1410693a0(void* a1p, void* a2p);
+extern "C" void* sub_1410693a0(void* self, void* srcp);
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void BitArray_ClearBit(void* p, int n);  // 140b402b0
-extern "C" long long ClearAndFreeArrayPair(void* a1);  // 141069160
+extern "C" long long ClearAndFreeArrayPair(void* self);  // 141069160
 namespace {
 const float K_TO_HAVOK = 69.99124908447266f;
 const float K_FROM_HAVOK = 0.014287499710917473f;

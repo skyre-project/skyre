@@ -44,9 +44,9 @@ struct Struct_140aecbb0_e {
 static_assert(sizeof(Struct_140aecbb0_e) == 0xE, "Struct_140aecbb0_e layout");
 }
 extern "C" int hkbGeneratorOutput_GetMaskSize(int);  // 140aedb60
-extern "C" void sub_140aecbb0(unsigned p1, int n, char* src, Struct_140aecbb0_dst_el* dst) {
+extern "C" void sub_140aecbb0(unsigned numBytes /* src: GUESS (low) */, int n, char* src, Struct_140aecbb0_dst_el* dst) {
     long long i = 0;
-    *(unsigned*)dst = p1;
+    *(unsigned*)dst = numBytes;
     ((unsigned*)dst)[1] = n;
     int off = (n + 1) * 0x10;
     if (0 < n) {

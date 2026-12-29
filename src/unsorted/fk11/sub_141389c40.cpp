@@ -43,13 +43,13 @@ extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void* FixedString_FixedString_Format_fff60(void* a1, int a2, __int64 aw3, __int64 aw4);  // 1412fff60
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
-extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
+extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
 extern "C" char JsonWriter_BeginArray(char* a1);  // 141300d00
-extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
+extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char JsonWriter_BeginObject_AsMember(char* self);  // 141301190
-extern "C" unsigned long long* FixedString_assign_Move_28600(unsigned long long* a1, unsigned long long* a2);  // 141328600
-extern "C" void JsonWriter_WriteUInt16(Buf* a1, unsigned short a2);  // 141389a40
+extern "C" unsigned long long* FixedString_assign_Move_28600(unsigned long long* dst, unsigned long long* other);  // 141328600
+extern "C" void JsonWriter_WriteUInt16(Buf* a1, unsigned short number);  // 141389a40
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

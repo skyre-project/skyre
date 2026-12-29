@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140896e80_ctx) == 0xE0, "Struct_140896e80_ctx layout
 struct Actor;
 extern "C" unsigned _tls_index;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" bool CombatTargetLocation_CheckAngle(void* a1, const NiPoint3* a2, const NiPoint3* a3, float a4);  // 140858be0
+extern "C" bool CombatTargetLocation_CheckAngle(void* self, const NiPoint3* from, const NiPoint3* to, float scale);  // 140858be0
 extern "C" bool CombatTargetMapUtilities_ReserveCurrentLocation(TESObjectREFR* a1, TESObjectREFR* a2, void* a3);  // 14085ca40
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a, const TESObjectREFR* b);  // 14086a730
 // 14086a730

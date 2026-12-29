@@ -27,7 +27,7 @@ struct TESRegionDataList;
 struct Opaque_14025a2f0_target;
 extern "C" TESRegionData* TESRegionDataList_Find(TESRegionDataList* head, int key);  // 140251400
 extern "C" void* RTDynamicCast_a97da(void* input, long vfdelta, void* srctype, void* dsttype, int isref);  // 1415a97da
-extern "C" long long TESWeatherList_GetWeatherOfType(void* self, unsigned int a2);  // 14030a500
+extern "C" long long TESWeatherList_GetWeatherOfType(void* self, unsigned int bitIndex);  // 14030a500
 extern "C" char DAT_1420e2040[];
 extern "C" char DAT_1420e2068[];
 extern "C" char TESWeatherList_UsesWeather(void* sub, TESWeather* arg);  // 14030a580

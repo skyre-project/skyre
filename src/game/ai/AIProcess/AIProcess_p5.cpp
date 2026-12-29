@@ -211,12 +211,12 @@ extern "C" void AIProcess_ProcessCustom(void* self, void* actor, bool force, boo
 extern "C" int Actor_GetCurrentProcessType(void* actor);  // 140675520
 extern "C" bool TESPackage_GetOncePerDay(char* a);  // 140497320
 extern "C" bool TESPackage_GetIsCreated(char* a);  // 140497360
-extern "C" unsigned char Calendar_GetDay(const char* a1);  // 140645fc0
-extern "C" float Calendar_GetHour(const char* a1);  // 140645fe0
+extern "C" unsigned char Calendar_GetDay(const char* self);  // 140645fc0
+extern "C" float Calendar_GetHour(const char* self);  // 140645fe0
 extern "C" void Actor_SetRunOnceExtraPackage(void* actor, void* pkg, unsigned long long a3);  // 14069fe70
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void ClearIntrusiveListNodes(void* node, long long a, long long b);  // 1406eff50
-extern "C" bool AIProcess_CheckforNewPackage_High(void* self, void* actor, char p3);  // 14070d050
+extern "C" bool AIProcess_CheckforNewPackage_High(void* self, void* actor, char force);  // 14070d050
 extern "C" bool AIProcess_CheckforNewPackage_MiddleHigh(void* self, void* actor, char flag);  // 14072ef10
 extern "C" bool AIProcess_CheckforNewPackage_Priv(void* self, void* actor, bool force);  // 1406ece20
 extern "C" unsigned char Actor_IsWaitingOnPath(void* actor);  // 1406a6960
@@ -311,9 +311,9 @@ static_assert(sizeof(Struct_1406ed650_v20) == 0x1B, "Struct_1406ed650_v20 layout
 struct Opaque_1406a58b0_loc;
 // Opaque_1406ed650_v32: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406ed650_v32;
-extern "C" float TESPackage_GetPackageRadiusActorToRefTarget(long long param_1, long long* param_2, long long param_3, long long param_4);  // 14049e410
+extern "C" float TESPackage_GetPackageRadiusActorToRefTarget(long long self, long long* param_2, long long param_3, long long param_4);  // 14049e410
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObjectREFR* a, float f, Opaque_1406a58b0_loc* d);
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, Actor* p3, long long p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, long long p4);  // 1406f5520
 extern "C" void AIProcess_ClearTarget_MiddleHigh(char* self);  // 140720580
 extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580
 extern "C" float DAT_141b5bf7c;
@@ -388,7 +388,7 @@ struct ActionInput;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
-extern "C" void Actor_StopInteractingQuick(Actor* param_1, unsigned char param_2);  // 1406d2a40
+extern "C" void Actor_StopInteractingQuick(Actor* self, unsigned char isInstant);  // 1406d2a40
 extern "C" void sub_140725e60(char* a, float b);
 extern "C" bool TESActionData_Process(char* a);  // 14078db80
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
@@ -452,8 +452,8 @@ struct Struct_1406f2c20_renderData {
 static_assert(sizeof(Struct_1406f2c20_renderData) == 0x60, "Struct_1406f2c20_renderData layout");
 }
 extern "C" void ReturnObjectArrayToPool(char* self, char flag);  // 1406bd610
-extern "C" void* RequestWeaponAnimationChange_1f500(Actor* a1, unsigned char a2, unsigned short a3, unsigned short a4, int* a5, void* a6, MiddleHighProcessData* a7);  // 14071f500
-extern "C" WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback_ctor(void* self, char* a2, void* a3, void* a4);  // 140734270
+extern "C" void* RequestWeaponAnimationChange_1f500(Actor* self, unsigned char useAltSet, unsigned short leftValue, unsigned short rightValue, int* a5, void* animationSetCallbackFunctor, MiddleHighProcessData* middleHighProcessData);  // 14071f500
+extern "C" WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback_ctor(void* self, char* aiProcess, void* actor, void* a4);  // 140734270
 extern "C" void AnimationFileManagerSingleton_CancelRequest(char* self, void* arg);  // 140be7920
 extern "C" char* DAT_1431e0b30;
 namespace {
@@ -605,7 +605,7 @@ struct Struct_1406f3d30_tempObj {
 };
 static_assert(sizeof(Struct_1406f3d30_tempObj) == 0x2C, "Struct_1406f3d30_tempObj layout");
 }
-extern "C" int RandomDialogueFunctor_call(void* param_1, void* param_2);  // 14071ccf0
+extern "C" int RandomDialogueFunctor_call(void* actorRef, void* handle);  // 14071ccf0
 typedef unsigned long long u64;
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120

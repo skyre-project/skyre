@@ -30,7 +30,7 @@ struct Map;
 extern "C" void* DAT_14325bb10;
 extern "C" unsigned long long hkMapBase_findKey(char* m, unsigned long long key);  // 140aa6700
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(long long* self, unsigned long long idxq);  // 140aa6bf0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
 extern "C" void sub_140abedb0(Struct_140abedb0_a1* self, unsigned long long ptr /* name src: FO4_PDB */) {
     EnterCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);

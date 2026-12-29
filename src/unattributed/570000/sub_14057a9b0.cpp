@@ -12,7 +12,7 @@ struct Struct_14057a9b0_inflater {
 };
 static_assert(sizeof(Struct_14057a9b0_inflater) == 0x10, "Struct_14057a9b0_inflater layout");
 }
-extern "C" int InflateOutputBuffer_Grow(char* a1, __int64 a2, unsigned long long a3);  // 14057b180
+extern "C" int InflateOutputBuffer_Grow(char* self, __int64 writePos, unsigned long long need);  // 14057b180
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" long long DAT_1432049e0;
 

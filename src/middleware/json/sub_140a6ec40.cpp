@@ -38,10 +38,11 @@ struct Str {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140a6ec40(Struct_140a6eb30* self /* src: GUESS (medium) */) {
     char buffer[40];
     char builder[48];
-    char v11[0x110];
+    char stream[0x110];
     Str s;
     bool result;
     const char* unk108;
@@ -50,13 +51,13 @@ extern "C" bool sub_140a6ec40(Struct_140a6eb30* self /* src: GUESS (medium) */) 
     unk108 = str_Empty_19;
     if (self->unk108)
         unk108 = (const char*)self->unk108;
-    std_basic_ifstream_char_ctor(v11, unk108, 1, 0x40, 1);
-    result = ((bool (*)(void*))import_good_ios_base_std_QEBA_NXZ)(v11 + *(int*)(*(char**)v11 + 4));
+    std_basic_ifstream_char_ctor(stream, unk108, 1, 0x40, 1);
+    result = ((bool (*)(void*))import_good_ios_base_std_QEBA_NXZ)(stream + *(int*)(*(char**)stream + 4));
     if (result) {
         Json_CharReaderBuilder_ctor(builder);
         _mm_storeu_si128((__m128i*)&s.size, _mm_load_si128((const __m128i*)kInt4_0_0_f_0));
         s.buf[0] = 0;
-        result = Json_parseFromStream(builder, v11, buffer, &s, 1);
+        result = Json_parseFromStream(builder, stream, buffer, &s, 1);
         if (s.cap >= 0x10) {
             char* q = s.p;
             unsigned long long n = s.cap + 1;
@@ -72,13 +73,13 @@ extern "C" bool sub_140a6ec40(Struct_140a6eb30* self /* src: GUESS (medium) */) 
         s.buf[0] = 0;
         Json_CharReaderBuilder_dtor(builder);
     }
-    if (!std_basic_filebuf_close(v11 + 0x10))
-        ((void (*)(void*, int, int))import_setstate_basic_ios_DU_char_traits_D_std_std_QEAAXH_N_Z)(v11 + *(int*)(*(char**)v11 + 4), 2, 0);
-    *(void**)(v11 + *(int*)(*(char**)v11 + 4)) = std_basic_ifstream_char_std_char_traits_char_vftable_at_b0;
-    *(int*)(v11 + *(int*)(*(char**)v11 + 4) - 4) = *(int*)(*(char**)v11 + 4) - 0xB0;  // retail v10+off+0x2c == v11+off-4 (adjacent frame objects)
-    std_basic_filebuf_char_dtor(v11 + 0x10);
-    ((void (*)(void*))import_1_basic_istream_DU_char_traits_D_std_std_UEAA_XZ)(v11 + 0x18);
-    ((void (*)(void*))import_1_basic_ios_DU_char_traits_D_std_std_UEAA_XZ)(v11 + 0xB0);
+    if (!std_basic_filebuf_close(stream + 0x10))
+        ((void (*)(void*, int, int))import_setstate_basic_ios_DU_char_traits_D_std_std_QEAAXH_N_Z)(stream + *(int*)(*(char**)stream + 4), 2, 0);
+    *(void**)(stream + *(int*)(*(char**)stream + 4)) = std_basic_ifstream_char_std_char_traits_char_vftable_at_b0;
+    *(int*)(stream + *(int*)(*(char**)stream + 4) - 4) = *(int*)(*(char**)stream + 4) - 0xB0;  // retail v10+off+0x2c == stream+off-4 (adjacent frame objects)
+    std_basic_filebuf_char_dtor(stream + 0x10);
+    ((void (*)(void*))import_1_basic_istream_DU_char_traits_D_std_std_UEAA_XZ)(stream + 0x18);
+    ((void (*)(void*))import_1_basic_ios_DU_char_traits_D_std_std_UEAA_XZ)(stream + 0xB0);
     if (result && !Json_Value_isNull(buffer) && (sub_140a6efd0((char*)self, buffer) || ContentCatalog_CheckVersion((char*)self, buffer))) {
         ContentCatalog_Load(self);
     }

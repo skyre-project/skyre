@@ -28,7 +28,7 @@ struct Struct_1410ba570_cinfo {
 };
 static_assert(sizeof(Struct_1410ba570_cinfo) == 0x28, "Struct_1410ba570_cinfo layout");
 }
-extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* a1, long long a2) throw(...);  // 141091830
+extern "C" void** bhkConstraint_dtor_91830(bhkConstraint* self, long long a2) throw(...);  // 141091830
 extern "C" char DAT_141a8f7a8[];
 extern "C" int DAT_1433389e0;
 extern "C" unsigned int DAT_14369a278;

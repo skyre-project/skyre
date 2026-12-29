@@ -71,22 +71,22 @@ struct Struct_140d088d0_t {
 };
 static_assert(sizeof(Struct_140d088d0_t) == 0x10, "Struct_140d088d0_t layout");
 }
-extern "C" void* GHashSetBase_GASStringNode_SetRawCapacity(void** a1, void* a2, unsigned long long a3);  // 140d0ad50
+extern "C" void* GHashSetBase_GASStringNode_SetRawCapacity(void** table, void* heapOwner, unsigned long long count);  // 140d0ad50
 
-extern "C" void* sub_140d088d0(void** a1, void* a2, void** a3) {
+extern "C" void* sub_140d088d0(void** table /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, void** a3) {
     unsigned long long h = ((Struct_140d088d0_a3*)(*a3))->unk14;
-    Struct_140d088d0_t* t = (Struct_140d088d0_t*)*a1;
+    Struct_140d088d0_t* t = (Struct_140d088d0_t*)*table;
     if (t == 0) {
-        GHashSetBase_GASStringNode_SetRawCapacity(a1, a2, 8);
+        GHashSetBase_GASStringNode_SetRawCapacity(table, heapOwner, 8);
     } else {
         unsigned long long cnt = t->unk00;
         unsigned long long cap = t->unk08;
         if (5ULL * cnt > 4ULL * cap + 4ULL)
-            GHashSetBase_GASStringNode_SetRawCapacity(a1, a2, 2ULL * cap + 2ULL);
+            GHashSetBase_GASStringNode_SetRawCapacity(table, heapOwner, 2ULL * cap + 2ULL);
     }
-    unsigned long long idx = ((Struct_140d088d0_a1*)(*a1))->unk08 & h;
-    ++*(unsigned long long*)*a1;
-    Struct_140d088d0_base* base = (Struct_140d088d0_base*)*a1;
+    unsigned long long idx = ((Struct_140d088d0_a1*)(*table))->unk08 & h;
+    ++*(unsigned long long*)*table;
+    Struct_140d088d0_base* base = (Struct_140d088d0_base*)*table;
     Struct_140d088d0_node* node = (Struct_140d088d0_node*)(&((Struct_140d088d0_base_el*)base)[idx].unk00);
     void* key = node->unk10;
     void* result;

@@ -14,8 +14,8 @@ extern "C" bool sub_1415e4ba0(char* a, char* b);
 extern "C" bool sub_1415e4bc0(char* a, char* b);
 extern "C" bool sub_1415e4be0(char* a, char* b);
 extern "C" bool sub_1415e4c00(char* a, char* b);
-extern "C" bool BSString_CILessThan(void* a1, void* a2);  // 1415e4c20
-extern "C" bool sub_1415e4c50(const char* a1, const char* a2);
+extern "C" bool BSString_CILessThan(void* lhs, void* rhs);  // 1415e4c20
+extern "C" bool sub_1415e4c50(const char* lhs, const char* rhs);
 
 extern "C" void sub_1415e4c80(int sortKind /* src: GUESS (low) */, int order /* src: GUESS (low) */, T** range /* src: GUESS (low) */) {
     T* first = range[0];

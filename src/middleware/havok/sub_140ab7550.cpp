@@ -34,30 +34,30 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 }  // namespace
-extern "C" unsigned int sub_140ab7550(Struct_140ab7550_a1* a1, int a2, ArrData* a3, int* a4) {
+extern "C" unsigned int sub_140ab7550(Struct_140ab7550_a1* type /* src: GUESS (low) */, int a2, ArrData* bits /* src: GUESS (low) */, int* bitsOver /* src: GUESS (low) */) {
     unsigned int v4 = 0;
-    a3->size = 0;
-    int i = a1->unk10 - 1;
+    bits->size = 0;
+    int i = type->unk10 - 1;
     long long idx = i;
     if (i >= 0) {
         long long off = idx << 4;
         do {
             if (!a2)
                 break;
-            char* base = (char*)a1->items;
+            char* base = (char*)type->items;
             int m = *(int*)(base + off);
             if ((a2 & m) == m) {
                 void* v = ((Struct_140ab7550_base*)((char*)base + off))->unk08;
-                if (a3->size == (int)(a3->cap & 0x3FFFFFFF))
-                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 8);
-                a3->data[a3->size++] = v;
+                if (bits->size == (int)(bits->cap & 0x3FFFFFFF))
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, bits, 8);
+                bits->data[bits->size++] = v;
                 a2 &= ~m;
             }
             off -= 16;
             --idx;
         } while (idx >= 0);
     }
-    *a4 = a2;
+    *bitsOver = a2;
     v4 = (a2 != 0);
     return v4;
 }

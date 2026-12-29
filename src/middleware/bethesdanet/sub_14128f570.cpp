@@ -1,8 +1,8 @@
 // name: bnet::GetEnvironmentSocketUrl  // src: GUESS (confidence: high) (returns the notification WebSocket URL string for a given environment ID)
 // sub_14128f570: returns the notification WebSocket URL string for a given environment ID.
 
-extern "C" const char* sub_14128f570(int a1) {
-    switch (a1) {
+extern "C" const char* sub_14128f570(int environment /* src: GUESS (low) */) {
+    switch (environment) {
     case 1:
         return "wss://dev-notification-websocket.bnet.run";
     case 2:

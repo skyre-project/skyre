@@ -37,16 +37,16 @@ struct Struct_14146cbd0_a1 {
 static_assert(sizeof(Struct_14146cbd0_a1) == 0x70, "Struct_14146cbd0_a1 layout");
 }
 
-extern "C" void FixedString_Append_71060(long long* a1, const char* src, unsigned long long n);  // 141271060
+extern "C" void FixedString_Append_71060(long long* self, const char* src, unsigned long long n);  // 141271060
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" __int64 WebSocket_ConsumeFrame(__int64* a1, __int64 a2);  // 141465510
+extern "C" __int64 WebSocket_ConsumeFrame(__int64* self, __int64 frame);  // 141465510
 extern "C" void sub_14146e8c0();
 extern "C" void crt_report_rangecheckfailure(void);  // 1415a8630
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" unsigned long long ByteSwap64_6e830(unsigned long long x);  // 14146e830
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void bnet_SetCloseEvent(void* a1, void* a2);  // 14145f980
+extern "C" void bnet_SetCloseEvent(void* self, void* event);  // 14145f980
 
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);

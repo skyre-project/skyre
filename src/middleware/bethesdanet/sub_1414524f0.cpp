@@ -28,11 +28,11 @@ struct Struct_1414524f0_s {
 static_assert(sizeof(Struct_1414524f0_s) == 0x28, "Struct_1414524f0_s layout");
 }
 
-extern "C" void FixedString_Append_53610(long long* a1, const char* a2, unsigned long long a3);  // 141453610
+extern "C" void FixedString_Append_53610(long long* self, const char* text, unsigned long long length);  // 141453610
 
-extern "C" long long* sub_1414524f0(long long* self, long long* a2) {
+extern "C" long long* sub_1414524f0(long long* self, long long* other /* src: GUESS (medium) */) {
     Struct_1414524f0_d* d = (Struct_1414524f0_d*)self;
-    Struct_1414524f0_s* s = (Struct_1414524f0_s*)a2;
+    Struct_1414524f0_s* s = (Struct_1414524f0_s*)other;
     d->unk00 = 0;
     d->unk08 = 0;
     d->unk10 = 0;
@@ -43,7 +43,7 @@ extern "C" long long* sub_1414524f0(long long* self, long long* a2) {
         if (s->unk10 == s->unk00) {
             FixedString_Append_53610(self, (const char*)&s->unk20, s->unk18);
         } else {
-            if (self != a2) {
+            if (self != other) {
                 d->unk00 = s->unk00;
                 d->unk08 = s->unk08;
                 d->unk10 = s->unk10;

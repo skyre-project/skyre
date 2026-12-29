@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140e21f10_a1) == 0x70, "Struct_140e21f10_a1 layout")
 
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_SetCurveTolerance(char* a, float f);  // 140e636a0
-extern "C" void GFxPathData_PathsIterator_AddForTessellation(void* ctx, char* a2);  // 140e25d80
+extern "C" void GFxPathData_PathsIterator_AddForTessellation(void* ctx, char* compoundShape);  // 140e25d80
 
 namespace {
 struct Ctx {

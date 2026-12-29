@@ -92,26 +92,27 @@ extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
-extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* a1, Struct_140c5ba10_a2* cinfo /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* dataWorldDict /* src: GUESS (medium) */, Struct_140c5ba10_a2* cinfo /* name src: FO4_PDB */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
     hkDataClassDict* obj = (hkDataClassDict*)alloc->blockAlloc(0x60);
     obj->memSize = 0x60;
-    Struct_140c5ba10_v8* v8 = (Struct_140c5ba10_v8*)hkDataClassDict_ctor(obj, a1, cinfo->unk00, cinfo->unk08);
+    Struct_140c5ba10_v8* klass = (Struct_140c5ba10_v8*)hkDataClassDict_ctor(obj, dataWorldDict, cinfo->unk00, cinfo->unk08);
     void* v7 = cinfo->unk10;
     if (v7) {
-        hkReferencedObject* v9 = (hkReferencedObject*)hkCachedHashMap_getWithDefault(((Struct_140c5ba10_tracker*)a1->tracker)->unk08, v7, 0);
+        hkReferencedObject* v9 = (hkReferencedObject*)hkCachedHashMap_getWithDefault(((Struct_140c5ba10_tracker*)dataWorldDict->tracker)->unk08, v7, 0);
         if (v9)
             ++((Struct_140c5ba10_v9*)v9)->unk0C;
-        Struct_140c5ba10_v11* v11 = (Struct_140c5ba10_v11*)v8->parent;
+        Struct_140c5ba10_v11* v11 = (Struct_140c5ba10_v11*)klass->parent;
         if (v11) {
             if (--v11->unk0C == 0)
                 (*(void (**)(void*, int))(v11->unk00))(v11, 1);
         }
-        v8->parent = v9;
+        klass->parent = v9;
     }
-    ++v8->unk0C;
-    hkDataWorldDict_ObjectTracker_trackClass(a1->tracker, v8);
+    ++klass->unk0C;
+    hkDataWorldDict_ObjectTracker_trackClass(dataWorldDict->tracker, klass);
     int i = 0;
     if (cinfo->unk20 > 0) {
         __int64 off = 0;
@@ -121,7 +122,7 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* a1,
             void* rdi = r15->unk00;
             void* rbx;
             if (rdi) {
-                void* tab = ((Struct_140c5ba10_tracker*)a1->tracker)->unk78;
+                void* tab = ((Struct_140c5ba10_tracker*)dataWorldDict->tracker)->unk78;
                 rbx = hkCachedHashMap_getWithDefault(tab, rdi, 0);
                 if (!rbx) {
                     rbx = hkString_strDup_a5e80(rdi);
@@ -130,8 +131,8 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* a1,
             } else {
                 rbx = 0;
             }
-            long long v19 = hkDataWorldDict_ObjectTracker_internClassNameHandle(a1->tracker, &v22, r15->unk10);
-            hkDataClassDict_addMember(v8, rbx, r15->unk08, v19, r15->unk0C, 0);
+            long long v19 = hkDataWorldDict_ObjectTracker_internClassNameHandle(dataWorldDict->tracker, &v22, r15->unk10);
+            hkDataClassDict_addMember(klass, rbx, r15->unk08, v19, r15->unk0C, 0);
             if (v22)
                 hkReferencedObject_RemoveReference(v22);
             ++i;
@@ -139,5 +140,5 @@ extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c5ba10(hkDataWorldDict* a1,
             off += 0x20;
         } while (i < cinfo->unk20);
     }
-    return (hkDataClassImpl*)v8;
+    return (hkDataClassImpl*)klass;
 }

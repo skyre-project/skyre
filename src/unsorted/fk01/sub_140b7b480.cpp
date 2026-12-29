@@ -81,7 +81,7 @@ struct Struct_140b7b480_c0 {
 static_assert(sizeof(Struct_140b7b480_c0) == 0x30, "Struct_140b7b480_c0 layout");
 }
 
-extern "C" long long hkpWorldAgentUtil_addAgent(char* a1, char* a2, Struct_140b7b480* a3);  // 140b7ed40
+extern "C" long long hkpWorldAgentUtil_addAgent(char* collA, char* collB, Struct_140b7b480* input);  // 140b7ed40
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b7b480(Struct_140b7b480_a1* worldRoot /* src: GUESS (medium) */, Struct_140b7b480_a2* pairInfo /* src: GUESS (medium) */) {

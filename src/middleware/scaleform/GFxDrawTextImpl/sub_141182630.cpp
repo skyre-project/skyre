@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "global_names.h"  // global names
-extern "C" long long GFxTextDocView_GetViewRect(long long a1);  // 140e4df10
+extern "C" long long GFxTextDocView_GetViewRect(long long self);  // 140e4df10
 extern "C" char DAT_141a2b270[];
 
 // sub_141182630: out = *(__m128*)sub_140e4df10(self->+0x18) / DAT_141a2b270; returns out

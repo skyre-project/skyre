@@ -27,8 +27,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 extern "C" void sub_140ee3980_dummy_unused_decl();
 extern "C" NiStream* NiStream_ctor(void* p);  // 140ee3980
 extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0

@@ -45,17 +45,17 @@ struct Src {
 }
 
 extern "C" int bnet_JsonNode_ReadStringView(const void* a, const void* b, void* out);  // 1413e71d0
-extern "C" unsigned char ReadJsonList_e9450(char** a1, const char* a2, void (*a3)(unsigned long long, long long, void*, void*), long long* a4, char a5, char a6);  // 1413e9450
-extern "C" unsigned char ReadJsonEnum_ed6a0(char* a1, const char* a2, unsigned char* (*a3)(const char**, unsigned char*), unsigned long long* a4, unsigned char a5);  // 1413ed6a0
-extern "C" bool ReadJsonString_edc60(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 1413edc60
-extern "C" bool ReadJsonString_ee180(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 1413ee180
-extern "C" bool bnet_Json_ReadString_Required(const void* p1, const void* p2, void* p3, bool p4, bool p5);  // 1413ee540
-extern "C" bool ReadJsonString_ee900(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 1413ee900
-extern "C" void UnescapeJsonText_f07a0(const void* a1, void* a2, long long a3, long long a4);  // 1413f07a0
-extern "C" bool ConvertHardwarePlatforms(void* a1, void* a2, void* a3, void* a4);  // 141400330
-extern "C" __int64 UploadStateFromText(__int64 a1, const char* a2);  // 141401e80
-extern "C" bool ReadJsonDate(const void* a1, const char* a2, void* a3, bool a4);  // 141448540
-extern "C" bool ReadJsonUInt64(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 141448b90
+extern "C" unsigned char ReadJsonList_e9450(char** context, const char* name, void (*convert)(unsigned long long, long long, void*, void*), long long* out, char optional, char nullable);  // 1413e9450
+extern "C" unsigned char ReadJsonEnum_ed6a0(char* context, const char* name, unsigned char* (*convert)(const char**, unsigned char*), unsigned long long* out, unsigned char optional);  // 1413ed6a0
+extern "C" bool ReadJsonString_edc60(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1413edc60
+extern "C" bool ReadJsonString_ee180(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1413ee180
+extern "C" bool bnet_Json_ReadString_Required(const void* p1, const void* p2, void* p3, bool optional, bool nullable);  // 1413ee540
+extern "C" bool ReadJsonString_ee900(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1413ee900
+extern "C" void UnescapeJsonText_f07a0(const void* a1, void* textOut, long long a3, long long a4);  // 1413f07a0
+extern "C" bool ConvertHardwarePlatforms(void* json, void* platforms, void* error, void* request);  // 141400330
+extern "C" __int64 UploadStateFromText(__int64 result, const char* name);  // 141401e80
+extern "C" bool ReadJsonDate(const void* context, const char* name, void* out, bool optional);  // 141448540
+extern "C" bool ReadJsonUInt64(const void* context, const char* name, void* out, bool optional, bool nullable);  // 141448b90
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1413ffeb0(Opaque_1413ffeb0_a1* object /* src: GUESS (low) */, Struct_1413ffeb0_a2* result /* src: GUESS (low) */, Struct_1413ffeb0_a3* out /* src: GUESS (medium) */, Opaque_1413ffeb0_a4* extra /* src: GUESS (low) */) {

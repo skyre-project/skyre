@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_140a9f0e0_a1) == 0x10, "Struct_140a9f0e0_a1 layout")
 }
 extern "C" void hkaPose_syncLocalSpace(void*);  // 140a9f1e0
 
-extern "C" void* sub_140a9f0e0(Struct_140a9f0e0_a1* a1) {
-    hkaPose_syncLocalSpace(a1);
-    return &a1->unk08;
+extern "C" void* sub_140a9f0e0(Struct_140a9f0e0_a1* pose /* src: GUESS (medium) */) {
+    hkaPose_syncLocalSpace(pose);
+    return &pose->unk08;
 }

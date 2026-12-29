@@ -31,7 +31,7 @@ extern "C" char DAT_1418e94a8[];
 extern "C" char DAT_1418e9558[];
 extern "C" void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void* a);  // 140553eb0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils_QueuedReferenceAnimationTask_delete_46cb0(void* a1, unsigned char a2);
+extern "C" AnimationSystemUtils__QueuedReferenceAnimationTask* AnimationSystemUtils_QueuedReferenceAnimationTask_delete_46cb0(void* self, unsigned char a2);
 struct IAnimationGraphManagerLoadingTask;
 namespace {
 // Struct_14019b650_member: a record only this function uses, as far as it is known; src: SHAPE (class not known)

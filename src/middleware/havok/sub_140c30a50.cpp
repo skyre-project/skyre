@@ -168,6 +168,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1419c09c0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) */, int* numKeysOut /* src: GUESS (medium) */, Struct_140c30a50_a3* shapeKeyConsumer /* src: GUESS (medium) */) {
     Struct_140c30a50_v3* monitorStream = (Struct_140c30a50_v3*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c30a50_v7* unk08 = (Struct_140c30a50_v7*)monitorStream->unk08;
@@ -264,9 +265,9 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
 
     int maskedBits = (keyBytes + 0x7F) & ~0x7F;
     hkMemoryRouter* stackReleaser = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v38 = (maskedBits + 0xF) & ~0xF;
-    if (maskedBits > stackReleaser->stack.slabSize || (uint64_t)(current + v38) != (unsigned long long)stackReleaser->stack.cur || (unsigned long long)stackReleaser->stack.firstNonLifoEnd == (uint64_t)current) {
-        hkLifoAllocator_slowBlockFree((Lifo*)stackReleaser, current, v38);
+    int size = (maskedBits + 0xF) & ~0xF;
+    if (maskedBits > stackReleaser->stack.slabSize || (uint64_t)(current + size) != (unsigned long long)stackReleaser->stack.cur || (unsigned long long)stackReleaser->stack.firstNonLifoEnd == (uint64_t)current) {
+        hkLifoAllocator_slowBlockFree((Lifo*)stackReleaser, current, size);
     } else {
         stackReleaser->stack.cur = current;
     }

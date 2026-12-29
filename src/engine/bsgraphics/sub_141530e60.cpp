@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141530e60_base) == 0x88, "Struct_141530e60_base layo
 extern "C" void powf_Thunk();  // 141532820
 extern "C" void ApplyInverseGamma();  // 141532830
 extern "C" void Math_NormalizedExponentialCurve();  // 141532850
-extern "C" float sub_1415328c0(float a1, float a2);
+extern "C" float sub_1415328c0(float value, float exponent);
 extern "C" __int64 BSGraphics_FillVolumetricLightingNoise(void*, void*, void*);  // 141532730
 
 extern "C" __int64 sub_141530e60(Struct_141530e60* self /* src: GUESS (high) */, int mode /* src: GUESS (high) */) {

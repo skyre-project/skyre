@@ -34,7 +34,7 @@ struct GFxValue;
 extern "C" void UIBlurManager_DecrementBlurCount(char* a);  // 14098caa0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, GFxValue* t, int* p);  // 140cf6890
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void SleepWaitMenu_OK(void* a1);  // 1409752a0
+extern "C" void SleepWaitMenu_OK(void* self);  // 1409752a0
 extern "C" void UIMessageQueue_AddMessage_On_75370();  // 140975370
 extern "C" void PlayMenuAcceptSound();  // 140991e00
 extern "C" char DAT_141b5a298[];
@@ -99,7 +99,7 @@ static_assert(sizeof(Struct_140974e00_data) == 0x21, "Struct_140974e00_data layo
 struct Source;
 struct IMenu;
 extern "C" void sub_140665f80();
-extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* a1);  // 140741580
+extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* self);  // 140741580
 extern "C" HUDData* UIMessageQueue_CreateAndQueueMessage_354b0(void);  // 1409354b0
 extern "C" void BSTEventSource_Event_SendEvent_75900(void* src, void* evt);  // 140975900
 extern "C" char* HoursPassed_QEventSource();  // 140975b40
@@ -107,7 +107,7 @@ extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
-extern "C" long long UIMessageQueue_HasMessage(void* a1, void* a2, int a3);  // 14116e0d0
+extern "C" long long UIMessageQueue_HasMessage(void* self, void* key, int id);  // 14116e0d0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" double DAT_141839ea8;
 extern "C" float DAT_141b5be28;

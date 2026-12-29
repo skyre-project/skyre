@@ -5,7 +5,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char HasParentRelationship_Condition(long long a1, long long a2, long long a3, double* a4);  // 14033c850
+extern "C" char HasParentRelationship_Condition(long long self, long long other, long long a3, double* result);  // 14033c850
 
 extern "C" char sub_140367bc0(
     SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, /* src: GUESS (medium) */

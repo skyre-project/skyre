@@ -17,11 +17,11 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a2b938[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e082e0(Struct_140e082e0_self* self, char a2) {
+extern "C" void* sub_140e082e0(Struct_140e082e0_self* self, char flags /* src: GUESS (medium) */) {
     GFxStaticTextCharacterDef_dtor(&self->unk48);
     self->unk00 = GFxResource_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             mm->vtbl->Free(mm, self);
             return self;

@@ -11,7 +11,7 @@ struct Opaque_1414497c0_a3;
 // Opaque_1414497c0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414497c0_a4;
 
-extern "C" void FixedString_Append_702c0(void* a1, const char* a2, unsigned long long a3);  // 1412702c0
+extern "C" void FixedString_Append_702c0(void* self, const char* text, unsigned long long length);  // 1412702c0
 extern "C" unsigned short bnet_ParseHex4(const void* self, void* a2, void* a3, void* a4);  // 14128edf0
 
 namespace {

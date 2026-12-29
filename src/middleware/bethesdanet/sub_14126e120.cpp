@@ -2,11 +2,11 @@
 // sub_14126e120: if (this->byte[0xD8]) return sub_1412725f0(this); else return stale rax.
 #include <windows.h>
 extern "C" long long bnet_Optional_Reset_725f0(void* p);  // 1412725f0
-extern "C" long long sub_14126e120(char* a1) {
+extern "C" long long sub_14126e120(char* self /* src: GUESS (medium) */) {
     long long r;
     try {
-        if (a1[0xd8])
-            return bnet_Optional_Reset_725f0(a1);
+        if (self[0xd8])
+            return bnet_Optional_Reset_725f0(self);
     } catch (...) {
         throw;
     }

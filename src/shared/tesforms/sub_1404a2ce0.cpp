@@ -9,7 +9,7 @@
 struct TESFile;
 struct TESForm;
 
-extern "C" void* BSSimpleList_RemoveAll_a32a0(void** a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);  // 1404a32a0
+extern "C" void* BSSimpleList_RemoveAll_a32a0(void** list, void* (*callback)(void*, unsigned long long), unsigned long long a3);  // 1404a32a0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0

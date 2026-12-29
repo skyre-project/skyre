@@ -12,16 +12,17 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" long long hkMemoryAllocator_SizedHeaderFree(void* alloc, void* p);  // 140aa3a70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14112b220(hkpMoppCodeGenerator* self) {
     unsigned int v2 = 2 * (unsigned int)self->unk10;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* v4 = (char*)hkMemoryRouter_easyAlloc((void**)Value->heap, v2);
     hkString_memSet(v4, (char*)0xCD, (char*)(uintptr_t)(unsigned int)self->unk10);
     hkString_memCpy(v4 + self->unk10, (char*)self->unk18, (char*)(intptr_t)self->unk10);
-    char* v5 = (char*)self->unk18;
+    char* text = (char*)self->unk18;
     self->unk10 *= 2;
     hkMemoryRouter* Value2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    long long result = hkMemoryAllocator_SizedHeaderFree(Value2->heap, v5);
+    long long result = hkMemoryAllocator_SizedHeaderFree(Value2->heap, text);
     self->unk18 = v4;
     return result;
 }

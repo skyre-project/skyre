@@ -43,23 +43,23 @@ static inline void CopyRec(Rec9C* d, const Rec9C* s) {
     d->q[6] = s->q[6];
 }
 
-extern "C" void sub_140d31650(Rec9C* a1, u64 a2, Rec9C* a3) {
+extern "C" void sub_140d31650(Rec9C* dst /* src: GUESS (medium) */, u64 count /* src: GUESS (low) */, Rec9C* src /* src: GUESS (medium) */) {
     s64 i = 0;
-    if (a2 >= 4) {
-        s64 blocks = ((a2 - 4) >> 2) + 1;
+    if (count >= 4) {
+        s64 blocks = ((count - 4) >> 2) + 1;
         i = blocks * 4;
         do {
-            CopyRec(a1, a3);
-            CopyRec(a1 + 1, a3 + 1);
-            CopyRec(a1 + 2, a3 + 2);
-            CopyRec(a1 + 3, a3 + 3);
-            a1 += 4;
-            a3 += 4;
+            CopyRec(dst, src);
+            CopyRec(dst + 1, src + 1);
+            CopyRec(dst + 2, src + 2);
+            CopyRec(dst + 3, src + 3);
+            dst += 4;
+            src += 4;
         } while (--blocks);
     }
-    for (; i < a2; ++i) {
-        CopyRec(a1, a3);
-        ++a1;
-        ++a3;
+    for (; i < count; ++i) {
+        CopyRec(dst, src);
+        ++dst;
+        ++src;
     }
 }

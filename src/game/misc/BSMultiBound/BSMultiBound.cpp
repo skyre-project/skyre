@@ -27,7 +27,7 @@ extern "C" int DAT_14369ac98;
 #include "global_names.h"  // global names
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long NiCloningProcess_AddCloneMapping(long long a1, long long a2, char* a3);  // 140edc750
+extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiObject_LoadBinary(void*);  // 140edc790
 extern "C" long long NiStream_ReadLinkID(NiStream*);  // 140ee50f0
 // sub_140fcd6e0: swap refcounted pointer at a1+0x18 with sub_140ee5390(a2), releasing the old one.

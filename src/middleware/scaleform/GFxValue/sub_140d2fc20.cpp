@@ -65,26 +65,26 @@ struct Entry {  // 0x38 bytes, laid over table + index * 0x38 (the first 0x10 by
 };
 }  // namespace
 
-extern "C" void sub_140d2fc20(void** a1, void* a2, Struct_140d2fc20_a3* a3, unsigned long long a4) {
+extern "C" void sub_140d2fc20(void** a1, void* heapOwner /* src: GUESS (low) */, Struct_140d2fc20_a3* node /* src: GUESS (low) */, unsigned long long hash /* src: GUESS (low) */) {
     void** self = a1;
     Struct_140d2fc20_table* table = (Struct_140d2fc20_table*)(*self);
     if (!table) {
-        GHashSetBase_GHashNode_setRawCapacity(a1, a2, 8);
+        GHashSetBase_GHashNode_setRawCapacity(a1, heapOwner, 8);
     } else {
         unsigned long long mask = table->unk08;
         if (table->unk00 * 5 > mask * 4 + 4)
-            GHashSetBase_GHashNode_setRawCapacity(a1, a2, mask * 2 + 2);
+            GHashSetBase_GHashNode_setRawCapacity(a1, heapOwner, mask * 2 + 2);
     }
     table = (Struct_140d2fc20_table*)(*self);
-    unsigned long long home = a4 & table->unk08;
+    unsigned long long home = hash & table->unk08;
     ++table->unk00;
     Struct_140d2fc20_base* base = (Struct_140d2fc20_base*)*self;
     Entry* nat = (Entry*)((Struct_140d2fc20_base_el*)base)[home].unk00;
     long long next = nat->next;
     if (next == -2) {
         nat->next = -1;
-        memcpy(nat->key, a3, 0x10);
-        GArray_GASValue_ctor(nat->value, &a3->unk10);
+        memcpy(nat->key, node, 0x10);
+        GArray_GASValue_ctor(nat->value, &node->unk10);
         nat->home = home;
         return;
     }
@@ -100,8 +100,8 @@ extern "C" void sub_140d2fc20(void** a1, void* a2, Struct_140d2fc20_a3* a3, unsi
         fresh->home = nat->home;
         memcpy(fresh->key, nat->key, 0x10);
         GArray_GASValue_ctor(fresh->value, nat->value);
-        memcpy(nat->key, a3, 0x10);
-        GArrayBase_GArrayData_assign(nat->value, &a3->unk10);
+        memcpy(nat->key, node, 0x10);
+        GArrayBase_GArrayData_assign(nat->value, &node->unk10);
         nat->next = freeIdx;
     } else {
         long long* link = &((Entry*)((Struct_140d2fc20_base_el*)base)[owner].unk00)->next;
@@ -112,8 +112,8 @@ extern "C" void sub_140d2fc20(void** a1, void* a2, Struct_140d2fc20_a3* a3, unsi
         memcpy(fresh->key, nat->key, 0x10);
         GArray_GASValue_ctor(fresh->value, nat->value);
         *link = freeIdx;
-        memcpy(nat->key, a3, 0x10);
-        GArrayBase_GArrayData_assign(nat->value, &a3->unk10);
+        memcpy(nat->key, node, 0x10);
+        GArrayBase_GArrayData_assign(nat->value, &node->unk10);
         nat->next = -1;
     }
     nat->home = home;

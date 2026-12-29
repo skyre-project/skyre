@@ -111,7 +111,7 @@ struct Struct_140e708c0_v9 {
 };
 static_assert(sizeof(Struct_140e708c0_v9) == 0x20, "Struct_140e708c0_v9 layout");
 }
-extern "C" long long GFxFontCacheManagerImpl_setRenderer(char* a1, char* a2);  // 140e73970
+extern "C" long long GFxFontCacheManagerImpl_setRenderer(char* self, char* renderer);  // 140e73970
 
 extern "C" unsigned int DAT_1420ce7f4[];
 

@@ -156,13 +156,13 @@ inline __m128 xf(const __m128* m, __m128 in) {
 typedef void (*CastVf)(char*, long long*, In*, Res*);
 }  // namespace
 
-extern "C" unsigned char sub_1410542d0(hkpWorldObject* a1, __m128* a2) {
+extern "C" unsigned char sub_1410542d0(hkpWorldObject* phantom /* src: GUESS (low) */, __m128* ray /* src: GUESS (low) */) {
     Arr arr;
     Res res;
     In in;
     long long v57;
     unsigned char ret = 0;
-    Struct_1410542d0_guard* guard = (Struct_1410542d0_guard*)*(char**)&a1->world;
+    Struct_1410542d0_guard* guard = (Struct_1410542d0_guard*)*(char**)&phantom->world;
     if (guard) {
         char* g = guard->unk430;
         if (g) bhkWorld_LockForRead(g);
@@ -171,9 +171,9 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* a1, __m128* a2) {
     res.k0 = res.k1 = 0xffffffff;
     res.z = 0;
     res.id = 0xffffffff;
-    in.filter = ((Struct_1410542d0_a2*)a2)->unk24;
-    hkpWorld* sh = a1->world;
-    if (*((char*)((Struct_1410542d0_a2*)a2)->unk20) && sh && sh->collisionFilter)
+    in.filter = ((Struct_1410542d0_a2*)ray)->unk24;
+    hkpWorld* sh = phantom->world;
+    if (*((char*)((Struct_1410542d0_a2*)ray)->unk20) && sh && sh->collisionFilter)
         in.user = (long long)((Struct_1410542d0_collisionFilter*)sh->collisionFilter)->unk20;
     else
         in.user = 0;
@@ -192,8 +192,8 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* a1, __m128* a2) {
     arr.data = (char*)cur;
     arr.capFlags = 0x80000014;
     arr.data2 = (char*)cur;
-    v57 = (long long)&a1->collidable;
-    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&a1->collidable, &arr);
+    v57 = (long long)&phantom->collidable;
+    hkpLinkedCollidable_getCollisionEntriesSorted((char*)&phantom->collidable, &arr);
     long long n = arr.size;
     if (n > 0) {
         long long off = 0;
@@ -203,21 +203,21 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* a1, __m128* a2) {
             Struct_1410542d0_node* node = link->unk18;
             if ((long long)node == self) node = link->unk20;
             char* shape = node->unk00;
-            if (shape && bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter_pInstance, ((Struct_1410542d0_a2*)a2)->unk24, node->unk2C)) {
+            if (shape && bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter_pInstance, ((Struct_1410542d0_a2*)ray)->unk24, node->unk2C)) {
                 const __m128* m = (const __m128*)node->unk10;
-                in.from = xf(m, _mm_loadu_ps((const float*)&a2[0]));
-                in.to = xf(m, _mm_loadu_ps((const float*)&a2[1]));
+                in.from = xf(m, _mm_loadu_ps((const float*)&ray[0]));
+                in.to = xf(m, _mm_loadu_ps((const float*)&ray[1]));
                 res.frac = 1.0f;
                 res.k0 = res.k1 = 0xffffffff;
                 res.z = 0;
                 res.id = 0xffffffff;
                 (*(CastVf*)(*(char**)shape + 0x40))(shape, &v57, &in, &res);
                 if (*(char*)&v57) {
-                    if (!hit || res.frac < ((Struct_1410542d0_a2*)a2)->unk40) {
+                    if (!hit || res.frac < ((Struct_1410542d0_a2*)ray)->unk40) {
                         hit = 1;
-                        ((Struct_1410542d0_a2*)a2)->unk40 = res.frac;
-                        _mm_storeu_ps((float*)&a2[3], res.pos);
-                        ((Struct_1410542d0_a2*)a2)->unk80 = (char*)node;
+                        ((Struct_1410542d0_a2*)ray)->unk40 = res.frac;
+                        _mm_storeu_ps((float*)&ray[3], res.pos);
+                        ((Struct_1410542d0_a2*)ray)->unk80 = (char*)node;
                     }
                 }
             }
@@ -225,9 +225,9 @@ extern "C" unsigned char sub_1410542d0(hkpWorldObject* a1, __m128* a2) {
         } while (--n);
         ret = 0;
     }
-    Struct_1410542d0_best* best = (Struct_1410542d0_best*)((Struct_1410542d0_a2*)a2)->unk80;
+    Struct_1410542d0_best* best = (Struct_1410542d0_best*)((Struct_1410542d0_a2*)ray)->unk80;
     if (best) {
-        hkVector4_setRotatedDir(a2 + 3, (const __m128*)best->unk10, a2 + 3);
+        hkVector4_setRotatedDir(ray + 3, (const __m128*)best->unk10, ray + 3);
         ret = 1;
     }
     int sz = arr.size;

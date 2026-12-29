@@ -3,7 +3,8 @@
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int sub_1412fc940(char* a);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_141290f30(void) {
-    char* v0 = (char*)bnet_GetLibrarySettings();
-    return sub_1412fc940(v0);
+    char* librarySettings = (char*)bnet_GetLibrarySettings();
+    return sub_1412fc940(librarySettings);
 }

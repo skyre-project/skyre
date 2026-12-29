@@ -30,14 +30,14 @@ extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  /
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" unsigned char BGSDynamicPersistenceManager_DemoteReference(unsigned long long param_1, long long* param_2, TESForm* param_3, char param_4);  // 140204ba0
-extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* p1);  // 1402057e0
+extern "C" unsigned char BGSDynamicPersistenceManager_DemoteReference(unsigned long long self, long long* param_2, TESForm* param_3, char force);  // 140204ba0
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* lockHolder);  // 1402057e0
 extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();  // 140205810
 extern "C" bool BSTHashMap_Erase_951b0(char* self, int* key);  // 1402951b0
-extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* param_1, TESObjectREFR* param_2);  // 1402bfe20
-extern "C" void GarbageCollector_Add_4dab0(long long param_1, long long* param_2, char param_3);  // 14064dab0
+extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* self, TESObjectREFR* ref);  // 1402bfe20
+extern "C" void GarbageCollector_Add_4dab0(long long self, long long* reference, char removeFromCell);  // 14064dab0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" void BSTaskManager_CancelTask(long long param_1, long long* param_2, unsigned long long p3, unsigned long long p4);  // 140fc2e10
+extern "C" void BSTaskManager_CancelTask(long long self, long long* task, unsigned long long p3, unsigned long long p4);  // 140fc2e10
 
 namespace {
 

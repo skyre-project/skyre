@@ -5,10 +5,10 @@
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_14010f570(char* a1, unsigned int a2, unsigned int a3) {
-  if (a3) {
+extern "C" void sub_14010f570(char* a1, unsigned int a2, unsigned int count /* src: GUESS (medium) */) {
+  if (count) {
     char* p = *(char**)a1 + ((unsigned long long)a2 << 4);
-    unsigned int n = a3;
+    unsigned int n = count;
     do {
       void* v = *(void**)p;
       if (v) {

@@ -60,20 +60,20 @@ struct Struct_1413a3c30_subObj {
 static_assert(sizeof(Struct_1413a3c30_subObj) == 0x98, "Struct_1413a3c30_subObj layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int a1, unsigned int a2, long long a3);  // 1413406c0
-extern "C" void Delete_a25b0(void** a1);  // 1413a25b0
-extern "C" void sub_1413a32e0(void* a1, void* a2);
+extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int status, unsigned int errorCode, long long errorBody);  // 1413406c0
+extern "C" void Delete_a25b0(void** object);  // 1413a25b0
+extern "C" void sub_1413a32e0(void* client, void* reply);
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char ConvertServerlessTransactionResult(const char* a1, __int64 a2, const char* a3, const char* a4);  // 1414076c0
+extern "C" char ConvertServerlessTransactionResult(const char* json, __int64 result, const char* error, const char* request);  // 1414076c0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -102,16 +102,16 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_1413a3c30(void** a1, void** a2, Struct_1413a3c30_a3* a3) {
+extern "C" void** sub_1413a3c30(void** client /* src: GUESS (medium) */, void** a2, Struct_1413a3c30_a3* reply /* src: GUESS (medium) */) {
     void* jsonNode = a2;
-    sub_1413a32e0(a1, a3);
-    long long status = bnet_CommerceResultFromHttpStatus(a3->status, a3->code, a3->context);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);
+    sub_1413a32e0(client, reply);
+    long long status = bnet_CommerceResultFromHttpStatus(reply->status, reply->code, reply->context);
+    if (bnet_HttpResponse_HasError((char*)reply)) {
+        (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, status);
     } else {
-        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        char* root = bnet_HttpResponse_GetJson((char*)reply);
         if (((unsigned int (*)(char*, const char*, void*))FindJsonMemberDefault)(root, "platform.response", &jsonNode)) {
-            (*(void (**)(void**, const char*))(*(char**)a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(void**, const char*))(*(char**)client + 0x30))(client, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in ServerlessDebitRequest: \"platform.response\" not found");
@@ -120,7 +120,7 @@ extern "C" void** sub_1413a3c30(void** a1, void** a2, Struct_1413a3c30_a3* a3) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ServerlessDebitRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, 0x1000000010001LL);
         } else {
             Struct_1413a3c30_obj* obj = (Struct_1413a3c30_obj*)g_bnet_ModDetails_dtor_pItem(0xD0);
             memset(&obj->unk21, 0, 0xAF);
@@ -151,13 +151,13 @@ extern "C" void** sub_1413a3c30(void** a1, void** a2, Struct_1413a3c30_a3* a3) {
             long long parseErr;
             ConvertServerlessTransactionResult((const char*)jsonNode, (__int64)obj, (const char*)&parseErr, (const char*)&errBuf);
             if (parseErr) {
-                (*(void (**)(void**, char*))(*(char**)a1 + 0x30))(a1, errBuf.text);
-                (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, parseErr);
+                (*(void (**)(void**, char*))(*(char**)client + 0x30))(client, errBuf.text);
+                (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, parseErr);
                 Delete_a25b0((void**)obj);
             } else {
-                Struct_1413a3c30_subObj* subObj = (Struct_1413a3c30_subObj*)a1[0x4605];
+                Struct_1413a3c30_subObj* subObj = (Struct_1413a3c30_subObj*)client[0x4605];
                 subObj->unk90 = status;
-                Struct_1413a3c30_dest* dest = (Struct_1413a3c30_dest*)a1[0x4605];
+                Struct_1413a3c30_dest* dest = (Struct_1413a3c30_dest*)client[0x4605];
                 DeleterFn oldDel = *(DeleterFn*)&dest->unk88;
                 *(DeleterFn*)&dest->unk88 = &Delete_a25b0;
                 guard.del = oldDel;
@@ -168,8 +168,8 @@ extern "C" void** sub_1413a3c30(void** a1, void** a2, Struct_1413a3c30_a3* a3) {
                     oldDel((void**)oldPtr);
                 }
                 dest->unk4C8 = 1;
-                void* finalPtr = a1[0x4605];
-                a1[0x4605] = 0;
+                void* finalPtr = client[0x4605];
+                client[0x4605] = 0;
                 a2[0] = finalPtr;
                 a2[1] = (void*)&bnet_DeleteObject_09e30;
                 if (oldDel) {

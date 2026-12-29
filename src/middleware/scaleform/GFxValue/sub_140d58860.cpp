@@ -9,12 +9,12 @@
 struct Val;
 
 extern "C" GFxSprite* GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
-extern "C" Val* GASFnCall_Arg(char* a1, int a2);  // 140d0c7f0
+extern "C" Val* GASFnCall_Arg(char* self, int depth);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned int GASValue_ToUInt32(Val* v, char* env);  // 140d0eff0
-extern "C" void* GFxSprite_AcquirePath(GFxSprite* a1, unsigned char a2);  // 140d5b600
-extern "C" int GFxDrawingContext_SetFill(char* a1, int a2);  // 140e07370
-extern "C" int sub_140e074e0(char* a1);
+extern "C" void* GFxSprite_AcquirePath(GFxSprite* self, unsigned char newShapeFlag);  // 140d5b600
+extern "C" int GFxDrawingContext_SetFill(char* self, int rgba);  // 140e07370
+extern "C" int sub_140e074e0(char* self);
 
 extern "C" float DAT_141b5bf6c;
 extern "C" float DAT_141b5bf14;

@@ -23,7 +23,7 @@ struct Struct_140d31c90_d {
 static_assert(sizeof(Struct_140d31c90_d) == 0xF8, "Struct_140d31c90_d layout");
 }
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" GFxCharacterHandle* GFxCharacterHandle_ctor(char* a1, char** a2, void* a3, void* a4);  // 140d30470
+extern "C" GFxCharacterHandle* GFxCharacterHandle_ctor(char* self, char** name, void* pparent, void* pcharacter);  // 140d30470
 extern "C" void** GFxMovieRoot_CreateNewInstanceName(GFxMovieRoot* self, void** out);  // 140d45a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 

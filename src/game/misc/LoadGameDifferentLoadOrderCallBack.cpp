@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_14062c500_DAT_143223e60) == 0x2B1, "Struct_14062c500
 }
 extern "C" char DAT_14190b0c8[];
 extern "C" char DAT_1418eec28[];
-extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* a1, void* a2);  // 14062a160
-extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void** a2, int a3, bool a4, bool a5);  // 14062b950
-extern "C" unsigned char sub_140a69f30(char* a1, char* a2);
+extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* self, void* a2);  // 14062a160
+extern "C" void* bgs_saveload_LoadRequest_ctor(void* self, void** srcPtr, int a3, bool a4, bool a5);  // 14062b950
+extern "C" unsigned char sub_140a69f30(char* a1, char* srcArr);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

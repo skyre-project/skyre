@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140a16d00_forceAlias) == 0x58, "Struct_140a16d00_for
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void** BSScript_TypeTraits_BGSLocation_QTypeInfo(void** out, void* owner);  // 140a16b70
-extern "C" void Papyrus_LocationAlias_Clear(BSScript__Internal__VirtualMachine* a1, unsigned int a2, BGSLocAlias* a3);  // 140a16c30
+extern "C" void Papyrus_LocationAlias_Clear(BSScript__Internal__VirtualMachine* a1, unsigned int a2, BGSLocAlias* alias);  // 140a16c30
 extern "C" void Papyrus_LocationAlias_GetLocation();  // 140a16c80
 extern "C" void LocationAlias_ForceLocationTo();  // 140a16ca0
 extern "C" MemoryManager DAT_14369a810;

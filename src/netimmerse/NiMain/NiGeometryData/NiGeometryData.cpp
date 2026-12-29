@@ -41,9 +41,9 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" void NiStream_GetGroupFromID(char* a1, unsigned int a2);  // 140ee54b0
+extern "C" void NiStream_GetGroupFromID(char* self, unsigned int index);  // 140ee54b0
 extern "C" int NiColorA_LoadBinary_f33a0(NiStream* a1, Opaque_140ef33a0_buffer* a2, int a3);
-extern "C" int NiBound_LoadBinary(char* a1, NiStream* a2);  // 140eff4a0
+extern "C" int NiBound_LoadBinary(char* self, NiStream* kStream);  // 140eff4a0
 namespace {
 
 struct StreamReader {
@@ -64,10 +64,10 @@ __forceinline void* MMAlloc(unsigned long long size, unsigned int align) {
 struct NiStream;
 extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" int NiColorA_SaveBinary_f33e0(NiStream* a1, void* a2, int a3);  // 140ef33e0
-extern "C" int NiBound_SaveBinary(char* a1, NiStream* a2);  // 140eff500
+extern "C" int NiBound_SaveBinary(char* self, NiStream* kStream);  // 140eff500
 namespace {
 struct Streamer {
     char pad0[8];

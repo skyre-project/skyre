@@ -11,7 +11,7 @@ struct Struct_1414699a0_a1 {
 static_assert(sizeof(Struct_1414699a0_a1) == 0x10, "Struct_1414699a0_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_5d300(void* out, void* p, void* a3, unsigned long long a4);  // 14145d300
+extern "C" void* bnet_std_Functional_ctor_5d300(void* out, void* p, void* buffer, unsigned long long room);  // 14145d300
 
 namespace {
 struct Hold {
@@ -24,9 +24,9 @@ struct Hold {
 }
 
 // Moves the 16-byte pair returned by sub_14145d300(a1+8) into *a2, zeroes the source, runs its deleter.
-extern "C" void* sub_1414699a0(Struct_1414699a0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1414699a0(Struct_1414699a0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Hold h;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5d300(&h, &self->unk08, a3, a4);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5d300(&h, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

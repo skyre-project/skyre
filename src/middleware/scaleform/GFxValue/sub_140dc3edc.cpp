@@ -3,6 +3,6 @@
 
 extern "C" long long GASSelectionCtorFunction_delete(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140dc3ff0
 
-extern "C" long long sub_140dc3edc(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASSelectionCtorFunction_delete(a1 - 0x20, a2);
+extern "C" long long sub_140dc3edc(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASSelectionCtorFunction_delete(self - 0x20, flags);
 }

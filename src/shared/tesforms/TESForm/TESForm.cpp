@@ -1015,7 +1015,7 @@ struct LockGuard {
 };
 }
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
-extern "C" char BGSSaveLoadGame_AddChange(char* a1, int* a2, unsigned a3, char a4);  // 140616ce0
+extern "C" char BGSSaveLoadGame_AddChange(char* self, int* a2, unsigned flags, char force);  // 140616ce0
 namespace {
 struct TagScope_1401e5b30 {
     unsigned old;
@@ -1150,7 +1150,7 @@ extern "C" char DAT_1420dbb88[];
 extern "C" char IsSurvivalModeEnabled(void);  // 1409924d0
 extern "C" char* DAT_1431df2b0;
 extern "C" void TESObjectREFR_GetModel(TESObjectREFR* self);  // 1402eeb70
-extern "C" char* TESBipedModelForm_GetWorldModel_df750(TESForm* a1, TESObjectREFR* a2);  // 1401df750
+extern "C" char* TESBipedModelForm_GetWorldModel_df750(TESForm* self, TESObjectREFR* a2);  // 1401df750
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void ProcessLists_ProcessActorsAnimationPose(void* visitor /* src: GUESS (low) */, void* target /* src: GUESS (low) */);  // 14077aab0
 extern "C" ProcessLists* DAT_14219e570;
@@ -1214,7 +1214,7 @@ extern "C" float DAT_14207ba40;
 extern "C" char DAT_1418293f0[];
 extern "C" char* ExtraDataList_GetOrCreateMissingIDExtra(char* self);  // 1401671c0
 extern "C" void sub_140167c20(void* self, long long* visitor);
-extern "C" void* ExtraDataList_GetActivateData(void* self, TESForm* param_2);  // 1401680a0
+extern "C" void* ExtraDataList_GetActivateData(void* self, TESForm* form);  // 1401680a0
 extern "C" void ExtraDataList_RemoveActivateRecord(BaseExtraList* self, TESObjectREFR* param_2, long long param_3, long long param_4);  // 140168590
 extern "C" char* ExtraDataList_GetActivateRefChildren(void* self);  // 140168b00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -1343,7 +1343,7 @@ extern "C" char DAT_141837e5c[];
 extern "C" char DAT_141837e64[];
 extern "C" char DAT_141837e70[];
 extern "C" char DAT_141837e80[];
-extern "C" unsigned char Actor_IsIgnoringCombat(char* p1);  // 1406c98c0
+extern "C" unsigned char Actor_IsIgnoringCombat(char* self);  // 1406c98c0
 extern "C" char str_141837ec0[];
 extern "C" char str_141837ed0[];
 extern "C" unsigned char Actor_GetEssential(Actor* p, unsigned int z);  // 140674000
@@ -1379,7 +1379,7 @@ extern "C" char DAT_141839938[];
 extern "C" char DAT_141839ab4[];
 extern "C" char DAT_141839abc[];
 extern "C" char DAT_141839ac8[];
-extern "C" unsigned char Actor_ShouldSkipFallOutBehavior(long long param_1, unsigned int param_2);  // 140674970
+extern "C" unsigned char Actor_ShouldSkipFallOutBehavior(long long self, unsigned int axis);  // 140674970
 extern "C" char str_141839af0[];
 extern "C" void TESQuestStage_SetDone(void* rcx, void* rdx, bool r8);  // 1403e19b0
 extern "C" void BGSQuestObjective_SetState(void* rcx, int edx);  // 14039b500
@@ -1432,14 +1432,14 @@ __forceinline uint64_t GetParam(unsigned short* a2, unsigned i, unsigned count) 
 extern "C" void* AIProcess_GetMuzzleFlash(long long obj);  // 1406ff360
 extern "C" void AIProcess_ClearMuzzleFlashes(long long obj);  // 1406ff380
 extern "C" void sub_1406ff2b0(long long obj, long long a2, long long a3);
-extern "C" void ProcessLists_SpawnReferenceMuzzleFlash(void* ctx, Projectile* a2, long long a3);  // 1407845e0
+extern "C" void ProcessLists_SpawnReferenceMuzzleFlash(void* ctx, Projectile* projectile, long long a3);  // 1407845e0
 typedef unsigned long long u64;
 extern "C" char vtbl_1417efb40[];
 extern "C" unsigned short TESObjectREFR_GetCalcLevel_00b90(void* a, bool jitter);  // 140300b90
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void TESLeveledList_CalculateCurrentFormList(long long* param_1, unsigned short param_2, unsigned short param_3, long long param_4,
                                                         int param_5, unsigned char param_6);
-extern "C" bool TESContainer_ContainerCanHoldForm(TESObjectMISC* a1);  // 1401e0c50
+extern "C" bool TESContainer_ContainerCanHoldForm(TESObjectMISC* form);  // 1401e0c50
 extern "C" void TESLeveledList_AddCalcedObject(void* self, void* form, int count, void* extra);  // 1401e98e0
 extern "C" void SkyrimScript_LogFormError(TESForm* self, void* ctx, BSScript__Internal__VirtualMachine* obj, int arg4, unsigned arg5);  // 1409cf6e0
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
@@ -1479,12 +1479,12 @@ struct ScrapArray_140a5db60 {
 }
 extern "C" void ExtraCannotWear_ctor(BaseExtraList* list, bool set);  // 1401604f0
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
-extern "C" unsigned long long InventoryChanges_GetLeveledCalculatedBaseObject(void** p1, void* p2);  // 140233e80
+extern "C" unsigned long long InventoryChanges_GetLeveledCalculatedBaseObject(void** self, void* target);  // 140233e80
 extern "C" bool TESObjectREFR_IsCellLoaded(char* self);  // 1402e4a60
 extern "C" bool TESObjectREFR_WearingObject(char* self, TESBoundObject* key);  // 1402e83b0
 extern "C" void MagicTarget_Dispel_d0db0(void** obj, TESBoundObject* key, unsigned char flag);  // 1405d0db0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
-extern "C" int SkyrimScript_GetItemCount(char* a1, TESObjectMISC* a2, VObj* a3, unsigned int a4);  // 140a56fa0
+extern "C" int SkyrimScript_GetItemCount(char* container, TESObjectMISC* item, VObj* a3, unsigned int a4);  // 140a56fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" char vtbl_1417e1408[];
 namespace {
@@ -2244,7 +2244,7 @@ char TESForm::IsShieldOut_Condition(Opaque_140334b80_ctx2* ctx2 /* src: GUESS (l
 
 // sub_14033b6f0  name: GetReplacedItemType_Condition  // src: EXE (script command table entry 14208ba10 "GetReplacedItemType": its condition function)
 // sub_14033b6f0: stores (double)(int)sub_1406ffe80(obj->+0xf8) into *out when resolvable; always returns 1.
-char TESForm::GetReplacedItemType_Condition(Opaque_14033b6f0_arg2* arg2 /* src: GUESS (low) */, Opaque_14033b6f0_arg3* arg3 /* src: GUESS (low) */, double* out /* src: GUESS (medium) */) {
+char TESForm::GetReplacedItemType_Condition(Opaque_14033b6f0_arg2* which /* src: GUESS (low) */, Opaque_14033b6f0_arg3* arg3 /* src: GUESS (low) */, double* out /* src: GUESS (medium) */) {
     SKD_FN(14033b6f0);
     Actor* self /* src: GUESS (medium) */ = (Actor*)this;
     Actor* target = 0;  // src: GUESS (medium)
@@ -2255,7 +2255,7 @@ char TESForm::GetReplacedItemType_Condition(Opaque_14033b6f0_arg2* arg2 /* src: 
         if (target) {
             AIProcess* inner = target->currentProcess;  // src: GUESS (low)
             if (inner)
-                *out = sub_1406ffe80(inner, arg2);
+                *out = sub_1406ffe80(inner, which);
         }
     }
     return 1;
@@ -2579,7 +2579,7 @@ finish:
 // sub_140a5db60  name: SkyrimScript::`anonymous namespace'::mem_ObjectReference_RemoveItem  // src: LE_MAP (?mem_ObjectReference_RemoveItem@?A0xfa5e5c7d@SkyrimScript@@YAXPAVIVirtualMachine@BSScript@@IPAVTESObjectREFR@@PAVTESForm@@I_N1@Z, matched within its source file (tools: small pool), confidence: medium: score 12.3, gap 9.4)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstruct sub_140a5db60: removes item(s) (or TESFormList contents) from an actor/container inventory
-void TESForm::RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */, bool silent /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */, void* vm__p) {
+void TESForm::RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsigned int itemCount /* src: GUESS (medium) */, bool silent /* src: GUESS (low) */, void* extra /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, void* vm__p) {
     SKD_FN(140a5db60);
     VObj* vm /* src: GUESS (low) */ = (VObj*)vm__p;
     ScrapArrayRAII scrap;
@@ -2626,7 +2626,7 @@ void TESForm::RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsi
     unsigned int sz = scrap.arr.size;
     void** cur;
     void** base;
-    if (sz != 0 || (SkyrimScript_LogFormError(miscItem, "is not a valid inventory item", (BSScript__Internal__VirtualMachine*)vmCtx /* src: GUESS (low) */, arg6, 2), (sz = scrap.arr.size) != 0)) {
+    if (sz != 0 || (SkyrimScript_LogFormError(miscItem, "is not a valid inventory item", (BSScript__Internal__VirtualMachine*)vmCtx /* src: GUESS (low) */, stackId, 2), (sz = scrap.arr.size) != 0)) {
         base = scrap.arr.data;
         cur = base;
     } else {
@@ -2665,7 +2665,7 @@ void TESForm::RemoveItem(TESObjectMISC* miscItem /* src: GUESS (medium) */, unsi
         }
 
         if (actor) {
-            unsigned int maxCount = SkyrimScript_GetItemCount(self, miscItem, vmCtx, arg6);  // src: GUESS (low)
+            unsigned int maxCount = SkyrimScript_GetItemCount(self, miscItem, vmCtx, stackId);  // src: GUESS (low)
             if (maxCount < itemCount) {
                 itemCount = maxCount;
             }

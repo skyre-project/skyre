@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_1414786a0_a2) == 0x290, "Struct_1414786a0_a2 layout"
 }
 
 extern "C" int _stricmp(const char*, const char*);
-extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* a2, long long* a3, char a4, char a5);  // 141448370
-extern "C" char ReadJsonFlag(char** a1, const char* a2, bool* a3, char a4);  // 141448430
-extern "C" char ReadJsonUInt64(void** a1, char* a2, unsigned long long* a3, char a4, char a5);  // 141448b90
-extern "C" char ReadJsonString_4ea40(void** a1, char* a2, unsigned long long* a3, char a4, char a5);  // 14144ea40
-extern "C" char ReadJsonString_77a50(void** a1, char* a2, void* a3, char a4, char a5);  // 141477a50
+extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* str, long long* a3, char a4, char a5);  // 141448370
+extern "C" char ReadJsonFlag(char** context, const char* name, bool* out, char optional);  // 141448430
+extern "C" char ReadJsonUInt64(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 141448b90
+extern "C" char ReadJsonString_4ea40(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 14144ea40
+extern "C" char ReadJsonString_77a50(void** context, char* name, void* out, char optional, char nullable);  // 141477a50
 extern "C" void ConvertDetails_FromJson(void* a1, char* a2, void* a3, void* a4);  // 141478170
 
 extern "C" long long DAT_143356368;

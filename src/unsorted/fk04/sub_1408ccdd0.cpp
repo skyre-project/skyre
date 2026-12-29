@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1408ccdd0_a1) == 0x150, "Struct_1408ccdd0_a1 layout"
 struct BGSLoadGameBuffer;
 
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* self, void* dst, unsigned int n, int align);  // 140637e70
-extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1408e45b0
+extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* buffer);  // 1408e45b0
 
 extern "C" void sub_1408ccdd0(CombatPathingRequestGeneric* request /* src: GUESS (medium) */, BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
     request->CombatPathingRequest::LoadGame(buffer);

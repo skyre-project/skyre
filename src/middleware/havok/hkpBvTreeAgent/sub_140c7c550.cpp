@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_140c7c550_mon3) == 0x20, "Struct_140c7c550_mon3 layo
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" void* DAT_1420bce08;
 
-extern "C" void CalcLinearCastAabb(void* a1, Struct_140c7c550* a2, void* a3, void* a4);  // 140c7e390
+extern "C" void CalcLinearCastAabb(void* bodyA, Struct_140c7c550* bodyB, void* input, void* aabb);  // 140c7e390
 
 namespace {
 struct InplaceUIntArray128 {
@@ -107,7 +107,7 @@ struct CdBodyPair {
 };
 }  // namespace
 
-extern "C" void sub_140c7c550(hkpCdBody* a1, Struct_140c7c550* a2, void** a3, hkpCdPointCollector* a4, void* a5) {
+extern "C" void sub_140c7c550(hkpCdBody* bodyA /* src: GUESS (medium) */, Struct_140c7c550* bodyB /* src: GUESS (medium) */, void** input /* src: GUESS (medium) */, hkpCdPointCollector* a4, void* a5) {
     Struct_140c7c550_mon1* mon1 = (Struct_140c7c550_mon1*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7c550_cur1* cur1 = (Struct_140c7c550_cur1*)mon1->unk08;
     if ((char*)cur1 < (char*)mon1->unk18) {
@@ -118,9 +118,9 @@ extern "C" void sub_140c7c550(hkpCdBody* a1, Struct_140c7c550* a2, void** a3, hk
     }
 
     char queryOut[32];
-    CalcLinearCastAabb(a1, a2, a3, queryOut);
+    CalcLinearCastAabb(bodyA, bodyB, input, queryOut);
 
-    void* tree = a2->unk00;
+    void* tree = bodyB->unk00;
     InplaceUIntArray128 hits;
     hits.data = hits.storage;
     hits.capacityAndFlags = 0x80000080;
@@ -137,11 +137,11 @@ extern "C" void sub_140c7c550(hkpCdBody* a1, Struct_140c7c550* a2, void** a3, hk
     }
 
     unsigned int* p = hits.data;
-    int shapeType = a1->shape->type;
+    int shapeType = bodyA->shape->type;
     CdBodyPair pair;
-    pair.parent = a2;
+    pair.parent = bodyB;
     unsigned int* end = hits.data + hits.size;
-    pair.motion = a2->unk10;
+    pair.motion = bodyB->unk10;
 
     void* container = (*(void*(__fastcall**)(void*))(*(char**)tree + 0x20))(tree);
 
@@ -155,18 +155,18 @@ extern "C" void sub_140c7c550(hkpCdBody* a1, Struct_140c7c550* a2, void** a3, hk
         intptr_t typeIdx = shapeType;
         char shapeBuf[512];
         do {
-            void* filter = (char*)a3[3] + 0x18;
+            void* filter = (char*)input[3] + 0x18;
             const char* allow = (*(const char*(__fastcall**)(void*, int*, void**, void*, void**, void*, unsigned int))(*(char**)filter + 0x8))(
-                filter, &shapeType, a3, a1, (void**)a2, container, *p);
+                filter, &shapeType, input, bodyA, (void**)bodyB, container, *p);
             if (*allow) {
                 Struct_140c7c550_childShape* childShape = (Struct_140c7c550_childShape*)(*(void*(__fastcall**)(void*, unsigned int, char*))(*(char**)container + 0x28))(
                     container, *p, shapeBuf);
-                char* dispTable = (char*)a3[0];
+                char* dispTable = (char*)input[0];
                 pair.key = *p;
                 pair.body = childShape;
                 uintptr_t slot = *(unsigned char*)((typeIdx << 5) + dispTable + childShape->unk18 + 0x2B0) + 0x45;
                 (*(void(__fastcall**)(void*, CdBodyPair*, void**, void*, void*))(dispTable + slot * 0x28))(
-                    a1, &pair, a3, a4, a5);
+                    bodyA, &pair, input, a4, a5);
             }
             ++p;
             ++idx;

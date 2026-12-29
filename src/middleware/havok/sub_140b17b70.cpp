@@ -13,11 +13,11 @@ struct Struct_140b17b70_output {
     short unk32;  // 32
 };
 }
-extern "C" void hkbSenseHandleModifier_computeSensorPosWS(hkbSenseHandleModifier* self, void* a2, void** a3, void* out);  // 140b17c60
+extern "C" void hkbSenseHandleModifier_computeSensorPosWS(hkbSenseHandleModifier* self, void* context, void** output, void* out);  // 140b17c60
 extern "C" void hkbSenseHandleModifier_getDistanceRange(char* self, int* f12, int* f11);  // 140b17e50
 extern "C" void hkbSenseHandleModifier_updateHandleIn(hkbSenseHandleModifier* self, void* out, float f3, float f4);  // 140b18700
 extern "C" void hkbSenseHandleModifier_senseHandle(hkbSenseHandleModifier* self, void* out, float x, float y, void* a5);  // 140b17fc0
-extern "C" void hkbSenseHandleModifier_senseInCharacterSkeletons(char* self, void* out, float x, float y, void* a5);  // 140b18450
+extern "C" void hkbSenseHandleModifier_senseInCharacterSkeletons(char* self, void* out, float x, float y, void* context);  // 140b18450
 extern "C" long long sub_140b18b80(char* self);
 
 extern "C" long long sub_140b17b70(hkbSenseHandleModifier* self, hkbContext* context /* src: FO4_PDB */, void** output) {

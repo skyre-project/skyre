@@ -63,14 +63,15 @@ extern "C" void DestroyObject_bd590(void*** a);  // 1412bd590
 extern "C" unsigned int sub_1412e28b0();
 extern "C" void bnet_Mods_StartStatsRequest_290e0();  // 1413290e0
 
-extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* src /* src: GUESS (medium) */) {
     long long v4 = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
-        // splitlocal_fix: retail stack record rsp+0x28..0x60 {v12 +0x0, v13 +0x30} as ONE object (were separate locals)
+        // splitlocal_fix: retail stack record rsp+0x28..0x60 {requestTexts +0x0, v13 +0x30} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v12[0x8 + 0x40];
         using slf_v12_t0 = unsigned long long[6];
-        slf_v12_t0& v12 = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
-        static_assert(sizeof(slf_v12_t0) <= 0x30, "splitlocal_fix: v12 overruns its retail slot");
+        slf_v12_t0& requestTexts = *reinterpret_cast<slf_v12_t0*>(slf_v12 + 0x8 + 0x0);
+        static_assert(sizeof(slf_v12_t0) <= 0x30, "splitlocal_fix: requestTexts overruns its retail slot");
         using slf_v12_t1 = long long;
         slf_v12_t1& v13 = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x8 + 0x30);
         static_assert(sizeof(slf_v12_t1) <= 0x8, "splitlocal_fix: v13 overruns its retail slot");
@@ -79,13 +80,13 @@ extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* 
         unsigned char fr[0x500];
         Struct_1412ba180_lam* lam = (Struct_1412ba180_lam*)(fr + 0x18);
 
-        v12[0] = 0;
+        requestTexts[0] = 0;
         v13 = 0;
-        v12[1] = a1[0];
-        v12[2] = (unsigned long long)str_STANDARD;
-        v12[3] = a1[1];
-        v12[4] = a1[2];
-        v12[5] = 1;
+        requestTexts[1] = a1[0];
+        requestTexts[2] = (unsigned long long)str_STANDARD;
+        requestTexts[3] = a1[1];
+        requestTexts[4] = a1[2];
+        requestTexts[5] = 1;
         v13 = sub_1412e28b0();
 
         lam->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_8;
@@ -103,7 +104,7 @@ extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* 
         *(void**)fr = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
 
         void** v7 = ((void** (*)())sub_1412b71c0)();
-        ((void (*)(void*, void*, void*, void*))bnet_Mods_StartStatsRequest_290e0)(out, *v7, v12, fr);
+        ((void (*)(void*, void*, void*, void*))bnet_Mods_StartStatsRequest_290e0)(out, *v7, requestTexts, fr);
 
         if (((Struct_1412ba180_fr*)fr)->unk10)
             ((void (*)(void*))((Struct_1412ba180_fr*)fr)->unk10)(((Struct_1412ba180_fr*)fr)->unk08);
@@ -118,7 +119,7 @@ extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* 
             lam->unk4E0 = p;
             void** r9;
             if (p)
-                r9 = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, out, (void**)a2);
+                r9 = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, out, (void**)src);
             else
                 r9 = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(rbx, (unsigned long long)r9);
@@ -127,11 +128,11 @@ extern "C" long long sub_1412ba180(unsigned long long* a1, Struct_1412ba180_a2* 
         std_shared_ptr_dtor_84e80(v17);
     }
 
-    long long v10 = a2->unk38;
+    long long v10 = src->unk38;
     if (v10) {
-        unsigned char dl = (v10 != (long long)a2);
+        unsigned char dl = (v10 != (long long)src);
         (*(void (**)(void*, unsigned char))(*(char**)v10 + 0x20))((void*)v10, dl);
-        a2->unk38 = 0;
+        src->unk38 = 0;
     }
     return v4;
 }

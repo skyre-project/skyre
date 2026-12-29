@@ -6,13 +6,13 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpConvexVerticesConnectivityUtil_findConnectivity(void* self);  // 1410eedf0
 extern "C" void hkpConvexVerticesShape_setConnectivity(hkpConvexVerticesShape* self, void* p, bool b);  // 140c3b920
 
-extern "C" int sub_1410eed80(hkpConvexVerticesShape* a1) {
-    if (a1->connectivity)
+extern "C" int sub_1410eed80(hkpConvexVerticesShape* shape /* src: GUESS (medium) */) {
+    if (shape->connectivity)
         return 0;
-    void* v = hkpConvexVerticesConnectivityUtil_findConnectivity(a1);
+    void* v = hkpConvexVerticesConnectivityUtil_findConnectivity(shape);
     if (!v)
         return 1;
-    hkpConvexVerticesShape_setConnectivity(a1, v, true);
+    hkpConvexVerticesShape_setConnectivity(shape, v, true);
     hkReferencedObject_RemoveReference((RefObj*)v);
     return 0;
 }

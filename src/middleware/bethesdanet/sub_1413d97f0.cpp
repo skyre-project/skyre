@@ -16,8 +16,8 @@ extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_d7f30(void* p);  // 1413d7f30
-extern "C" void* bnet_MakeOperation_AndQueueCallback_d83f0(void* a1, long long a2, long long* a3);  // 1413d83f0
-extern "C" void* bnet_Catalog_ListCategoryChildrenRequest_ctor(void* mem, long long a2, void* a3);  // 14143edc0
+extern "C" void* bnet_MakeOperation_AndQueueCallback_d83f0(void* a1, long long error, long long* callback);  // 1413d83f0
+extern "C" void* bnet_Catalog_ListCategoryChildrenRequest_ctor(void* mem, long long options, void* callback);  // 14143edc0
 
 extern "C" void* (*DAT_143356368)(size_t);
 
@@ -41,7 +41,7 @@ struct TaskPacket {
 };
 }  // namespace
 
-extern "C" void* sub_1413d97f0(void* a1, long long a2, void* a3) {
+extern "C" void* sub_1413d97f0(void* a1, long long options /* src: GUESS (medium) */, void* a3) {
     bool is_async = bnet_Library_IsRunning();
     void** vtbl = *(void***)a3;
     if (!is_async) {
@@ -53,7 +53,7 @@ extern "C" void* sub_1413d97f0(void* a1, long long a2, void* a3) {
         ScopedPtr sp_inner;
         void* inner = ((void* (*)(void*, void*))vtbl[3])(a3, &sp_inner);
         void* raw = g_bnet_ModDetails_dtor_pItem(0x23040);
-        void* obj = bnet_Catalog_ListCategoryChildrenRequest_ctor(raw, a2, inner);
+        void* obj = bnet_Catalog_ListCategoryChildrenRequest_ctor(raw, options, inner);
 
         TaskPacket pkt;
         pkt.ptr = obj;

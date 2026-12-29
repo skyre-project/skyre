@@ -101,8 +101,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a5f790[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" __int64 NiParticleSystem_CopyMembers(char* a1, char* a2, char* a3);  // 140f98d00
-extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* a1);  // 140f99cb0
+extern "C" __int64 NiParticleSystem_CopyMembers(char* src, char* dst, char* a3);  // 140f98d00
+extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* self);  // 140f99cb0
 namespace {
 
 struct TagScope {
@@ -141,8 +141,8 @@ struct NiMeshParticleSystem_140f9e3d0 {
 
 }
 extern "C" char DAT_14331f1e8[];
-extern "C" void NiParticleSystem_UpdateSelectedDownwardPass(NiParticleSystem* a1, unsigned* a2, unsigned long long);  // 140f99aa0
-extern "C" void NiParticleSystem_UpdateRigidDownwardPass(NiParticleSystem* a1, unsigned int* a2, int);  // 140f99b20
+extern "C" void NiParticleSystem_UpdateSelectedDownwardPass(NiParticleSystem* self, unsigned* data, unsigned long long);  // 140f99aa0
+extern "C" void NiParticleSystem_UpdateRigidDownwardPass(NiParticleSystem* self, unsigned int* rec, int);  // 140f99b20
 extern "C" void NiParticleSystem_SetSelectiveUpdateFlags(void* self, char* a2, bool a3, char* a4);  // 140f99ba0
 extern "C" char DAT_141a5f790[];
 extern "C" void NiParticleSystem_UpdateWorldData();  // 140f99e20
@@ -251,7 +251,7 @@ long long NiMeshParticleSystem::UpdateSelectedDownwardPass(unsigned* data /* src
 
 // sub_140f9e7b0  name: NiMeshParticleSystem::UpdateRigidDownwardPass  // src: COMMONLIB (vtable slot 0x2e: void UpdateRigidDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2) override)
 // sub_140f9e7b0: if updateData[1] bit1 set, set bit8 and return updateData[1]>>1; else call sub_140f99b20, store *updateData to a1+0x198.
-__int64 NiMeshParticleSystem::UpdateRigidDownwardPass(unsigned int* updateData /* src: GUESS (medium) */, int a3) {
+__int64 NiMeshParticleSystem::UpdateRigidDownwardPass(unsigned int* updateData /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
     SKD_FN(140f9e7b0);
     unsigned int f = updateData[1];
     unsigned int r = f >> 1;
@@ -259,7 +259,7 @@ __int64 NiMeshParticleSystem::UpdateRigidDownwardPass(unsigned int* updateData /
         updateData[1] = f | 0x100u;
         return r;
     }
-    NiParticleSystem_UpdateRigidDownwardPass((NiParticleSystem*)this, updateData, a3);
+    NiParticleSystem_UpdateRigidDownwardPass((NiParticleSystem*)this, updateData, flags);
     r = updateData[0];
     *(unsigned int*)&this->time = r;
     return r;

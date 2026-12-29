@@ -128,7 +128,7 @@ struct Obj_140eed7d0 {
     void** vt;
     volatile long rc;
 };
-extern "C" long long NiNode_DetachChild(NiNode* a1, NiAVObject* a2, Obj_140eed7d0** a3);  // 140ee1d60
+extern "C" long long NiNode_DetachChild(NiNode* self, NiAVObject* child, Obj_140eed7d0** a3);  // 140ee1d60
 namespace {
 struct RefRel {
     Obj_140eed7d0* p;
@@ -171,7 +171,7 @@ struct RefGuard_140eeda90 {
 extern "C" void NiNode_SetAt(NiNode* self, unsigned idx, Obj* child, Obj** prev);  // 140ee2150
 extern "C" void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(void* sparse, unsigned int idx, int* val);  // 140eee390
 extern "C" void NiNode_UpdateRigidDownwardPass(NiNode* self, char* updateData, unsigned flags);  // 140ee2a40
-extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int bucketIndex);  // 140ee0f30
 struct Node;
 extern "C" char DAT_141a480a8[];
 extern "C" void crt_NiFree(char* a) throw(...);  // 140eaca30

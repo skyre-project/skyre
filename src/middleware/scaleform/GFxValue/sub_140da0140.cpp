@@ -25,7 +25,7 @@ extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" void GASObject_dtor(char* self);  // 140d116d0
 
-extern "C" void* sub_140da0140(Struct_140da0140_p* self, char a2) {
+extern "C" void* sub_140da0140(Struct_140da0140_p* self, char flags /* src: GUESS (medium) */) {
     Struct_140da0140_p* p = self;
     p->unk00 = GASPrototype_GASColorObject_GASEnvironment_vftable;
     p->unk20 = GASPrototype_GASColorObject_GASEnvironment_vftable_20;
@@ -40,8 +40,8 @@ extern "C" void* sub_140da0140(Struct_140da0140_p* self, char a2) {
         }
     }
     GASObject_dtor((char*)self);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, self);
             return self;

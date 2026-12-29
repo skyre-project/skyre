@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1412c1dc0_first_el) == 0x60, "Struct_1412c1dc0_first
 extern "C" void* (*DAT_143356368)(uint64_t);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* std_Copy_unchecked(void* a1, void* a2, void* a3);  // 1412649a0
-extern "C" void* std_vector_Ucopy_688d0(void* a1, void* a2, void* a3, void* a4);  // 1412688d0
+extern "C" void* std_Copy_unchecked(void* first, void* last, void* to);  // 1412649a0
+extern "C" void* std_vector_Ucopy_688d0(void* self, void* first, void* last, void* to);  // 1412688d0
 extern "C" __declspec(noreturn) void std_vector_Xlen_74180(void);
 
 namespace {

@@ -78,6 +78,7 @@ extern "C" long long GASPagedStack_GASValue_32_Pop3(long long* p);  // 140d2c850
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a2d918[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* environment, GFxASCharacter* asCharacter, int a4, int a5) {
     int unk04 = a5;
     long long ppath;
@@ -89,12 +90,12 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
     using slf_v24_t1 = int;
     slf_v24_t1& progressBytes = *reinterpret_cast<slf_v24_t1*>(slf_v24 + 0x8 + 0x4);
     static_assert(sizeof(slf_v24_t1) <= 0x4, "splitlocal_fix: v25 overruns its retail slot");
-    unsigned long long v22[9];
+    unsigned long long pmemAddr[9];
     Struct_140d86010_v26* constStringNode;
     long long index;
     long long descNode;
     Struct_140d86010_v12* entry;
-    void* v13;
+    void* key;
     unsigned long long stack, reloadedStack, v16;
     int firstArgBottomIndex;
     char* pthis;
@@ -114,14 +115,14 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
             entry->unk00 = a4;
             entry->unk04 = unk04;
         } else {
-            v22[0] = (unsigned long long)&ppath;
+            pmemAddr[0] = (unsigned long long)&ppath;
             copy = a4;
             progressBytes = unk04;
-            v22[1] = (unsigned long long)&copy;
-            v13 = GString_BernsteinHashFunctionCIS((ppath & 0xFFFFFFFFFFFFFFFCull) + 0xC,
+            pmemAddr[1] = (unsigned long long)&copy;
+            key = GString_BernsteinHashFunctionCIS((ppath & 0xFFFFFFFFFFFFFFFCull) + 0xC,
                                                    *(unsigned long long*)(ppath & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull,
                                                    0x1505);
-            GHashSetBase_Add_84fb0(&self->unk68, &self->unk68, v22, v13);
+            GHashSetBase_Add_84fb0(&self->unk68, &self->unk68, pmemAddr, key);
         }
         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d86010_xFFFFFFFFFFFFFFFCull*)(ppath & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCull));

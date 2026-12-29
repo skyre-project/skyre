@@ -3,7 +3,7 @@
 #include "types/MovementAgentActorState.h"
 struct MovementAgentActorState;
 struct Opaque_1411caf20_a1;
-extern "C" MovementAgentActorState* MovementAgentActorState_dtor_cafd0(MovementAgentActorState* a1, char a2);  // 1411cafd0
+extern "C" MovementAgentActorState* MovementAgentActorState_dtor_cafd0(MovementAgentActorState* self, char freeSelf);  // 1411cafd0
 
 extern "C" MovementAgentActorState* sub_1411caf20(Opaque_1411caf20_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return MovementAgentActorState_dtor_cafd0((MovementAgentActorState*)((char*)subobject - 0x18), deleteFlags);

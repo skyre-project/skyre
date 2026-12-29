@@ -78,7 +78,7 @@ extern "C" void* GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" void GASValue_SetAsObject(void* var, GASObject* obj);  // 140d0d6d0
 extern "C" void GFxCharacterHandle_dtor(void* p);  // 140d30920
-extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(void* a1, void* a2);  // 140d42390
+extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(void* pmovieRoot, void* pqueueEntry);  // 140d42390
 // 140d42390
 namespace {
 __forceinline void ClearNode20(char* node) {

@@ -300,7 +300,7 @@ struct Struct_140399a90_entry {
 };
 static_assert(sizeof(Struct_140399a90_entry) == 0x10, "Struct_140399a90_entry layout");
 }
-extern "C" unsigned long long BGSQuestInstanceText_AddAlias(void* a1, BGSBaseAlias* a2, TESQuest* a3);  // 140399680
+extern "C" unsigned long long BGSQuestInstanceText_AddAlias(void* self, BGSBaseAlias* entry, TESQuest* arg);  // 140399680
 // Opaque_140399b70_aux: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140399b70_aux;
 extern "C" unsigned int DAT_14369a278;

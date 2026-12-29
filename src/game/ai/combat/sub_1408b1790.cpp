@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1408b1790_threadCtx) == 0x160, "Struct_1408b1790_thr
 }
 // sub_1408b1790: serialize two 4-byte fields and a float to a stream, then bind a TLS-cached 0x198-byte object to self+8.
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void** CombatBehaviorThread_ctor(void** param_1, long long param_2, void* param_3);  // 140872ae0
+extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BGSLoadGameBuffer;

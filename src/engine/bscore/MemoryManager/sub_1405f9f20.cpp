@@ -11,9 +11,9 @@ struct Struct_1405f9f20_DAT_1432049c0 {
 static_assert(sizeof(Struct_1405f9f20_DAT_1432049c0) == 0x10, "Struct_1405f9f20_DAT_1432049c0 layout");
 }
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" bool BNETRequestList_Take(void* a1, void* a2, void* a3);  // 1405f7950
+extern "C" bool BNETRequestList_Take(void* a1, void* key, void* out);  // 1405f7950
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" void BNETRequester_QueueIntResponse(void* obj, int a1, const void* p, int a3);  // 1405f8320
+extern "C" void BNETRequester_QueueIntResponse(void* obj, int result, const void* p, int value);  // 1405f8320
 extern "C" void* DAT_1432049c0;
 
 namespace {

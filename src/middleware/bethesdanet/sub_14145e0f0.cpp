@@ -48,7 +48,7 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141b1ca60[];
 extern "C" char vtbl_141b1ca78[];
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" long long* bnet_OwnedPointer_assign_62870(long long* a1, long long* a2);  // 141462870
+extern "C" long long* bnet_OwnedPointer_assign_62870(long long* self, long long* other);  // 141462870
 
 namespace {
 struct ScopedDeleter {

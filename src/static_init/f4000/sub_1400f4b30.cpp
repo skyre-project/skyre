@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1400f4b30_DAT_14324f418) == 0x320, "Struct_1400f4b30
 }
 // sub_1400f4b30: TLS-guarded AutoRegister factory init for MovementHandlerAgentDirectionPassThrough, then atexit tail.
 extern "C" void* BSFixedString_GetDirectionPassThrough(void);  // 14122c550
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long param_1, long long* param_2, long long* param_3);  // 1407a3560
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long self, long long* key, long long* value);  // 1407a3560
 extern "C" void MovementAgent_RegisterSaveType(char c, void* a);  // 141220170
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -33,9 +33,10 @@ extern "C" int DAT_14324f738;
 extern "C" void* DAT_1433510e8;
 extern "C" unsigned DAT_14369a278;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f4b30(void) {
   try {
-    void* v0 = BSFixedString_GetDirectionPassThrough();
+    void* directionPassThrough = BSFixedString_GetDirectionPassThrough();
     DAT_1433510e8 = AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentDirectionPassThrough_MovementAgent_BSTCreateFactoryM;
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tlsb = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
@@ -52,9 +53,9 @@ extern "C" int sub_1400f4b30(void) {
       }
     }
     long long* v4 = (long long*)&DAT_1433510e8;
-    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
+    BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)directionPassThrough, (long long*)&v4);
     DAT_1433510e8 = AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectionPassThrough_vftable;
-    MovementAgent_RegisterSaveType(5, v0);
+    MovementAgent_RegisterSaveType(5, directionPassThrough);
     return crt_atexit(dtor_1417b7590);
   } catch (...) {
     throw;

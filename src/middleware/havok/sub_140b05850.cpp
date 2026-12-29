@@ -103,13 +103,13 @@ static_assert(sizeof(Struct_140b05850_a1) == 0xC8, "Struct_140b05850_a1 layout")
 extern "C" char vtbl_1419dd4b8[];
 
 extern "C" void hkbRagdollDriver_addAttachedRigidBody(char* a1, unsigned long long a2);  // 140ac8f70
-extern "C" void* hkbContext_getWorld(void* a1);  // 140acae70
-extern "C" void* sub_140acaec0(void* a1);
-extern "C" void hkbSharedEventQueue_Enqueue(char* a1, int* a2, char* a3, char* a4);  // 140acaf90
-extern "C" Struct_140afc150* hkbAttachmentManager_attach(void* a1, void* a2, void* a3, char* a4);
-extern "C" __int64 hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
-extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, char* obj, int p3, int p4);  // 140b56fd0
-extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" void* hkbContext_getWorld(void* self);  // 140acae70
+extern "C" void* sub_140acaec0(void* self);
+extern "C" void hkbSharedEventQueue_Enqueue(char* a1, int* a2, char* sender, char* eventIdMap);  // 140acaf90
+extern "C" Struct_140afc150* hkbAttachmentManager_attach(void* self, void* world, void* setup, char* targets);
+extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
+extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, char* obj, int p3, int flag);  // 140b56fd0
+extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
 namespace {

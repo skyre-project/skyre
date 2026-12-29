@@ -61,12 +61,12 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
-extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);  // 140553580
+extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* self, void* p2, unsigned int value);  // 140553580
 extern "C" void Actor_StartKillMove(Actor* t, TESObjectREFR* obj);  // 1406cc740
 extern "C" unsigned char ActorState_DoClearMoveModeBits(char* a, char* b);  // 1406e14d0
 extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
 extern "C" void ActorStateManger_SetSitSleepState(Actor* self, unsigned int id);  // 1406e1bd0
-extern "C" unsigned char AIProcess_FindAttackData(AIProcess* t, TESObjectREFR* a, void* b, void** p4);  // 140700c80
+extern "C" unsigned char AIProcess_FindAttackData(AIProcess* t, TESObjectREFR* a, void* b, void** dst);  // 140700c80
 extern "C" char* sub_1408f98f0(char* a, char* b);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 // 140ce0a20

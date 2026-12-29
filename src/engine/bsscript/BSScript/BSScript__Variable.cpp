@@ -38,7 +38,7 @@ struct Struct_141490410_self {
 static_assert(sizeof(Struct_141490410_self) == 0x10, "Struct_141490410_self layout");
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void BSScript_Variable_FromObject_90830(void* self, void* param_2);  // 141490830
+extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);  // 141490830
 extern "C" void* BSScript_Variable_FromArray(void* self, void* out);  // 141490a30
 extern "C" long long BSScript_Variable_FromString(void* self, void* p);  // 1414906d0
 namespace {
@@ -136,9 +136,9 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
-extern "C" void BSScript_Variable_SetToNone(void* a1);  // 141490410
+extern "C" void BSScript_Variable_SetToNone(void* self);  // 141490410
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
-extern "C" void BSScript_Array_dtor(void* a1);  // 14149bce0
+extern "C" void BSScript_Array_dtor(void* self);  // 14149bce0
 extern "C" bool CompiledScriptLoader_ReadStringIndex_aa930(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aa930
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aaa10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c

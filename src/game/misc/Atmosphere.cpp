@@ -164,7 +164,7 @@ struct LoadParams {
 }
 extern "C" void SkyObject_Update();  // 14041a2f0
 extern "C" char* BSShaderManager_GetFogProperty(char* a);  // 1414ec040
-extern "C" void NiCamera_SetViewFrustum(void* a1, void* a2);  // 140eefae0
+extern "C" void NiCamera_SetViewFrustum(void* self, void* a2);  // 140eefae0
 extern "C" int32_t DAT_14323042c;
 extern "C" SceneGraph* DAT_143230740;
 extern "C" __m128 DAT_143436610;

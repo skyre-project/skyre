@@ -57,8 +57,8 @@ static_assert(sizeof(Struct_1407bcda0_obj) == 0x78, "Struct_1407bcda0_obj layout
 }
 struct IAllocatorFunctor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned BSTArray_PushBack_8fc50(char* a1, unsigned* a2);  // 14018fc50
-extern "C" void TESObjectREFR_SetTargeted(char* a1, bool a2);  // 1402e4920
+extern "C" unsigned BSTArray_PushBack_8fc50(char* array, unsigned* value);  // 14018fc50
+extern "C" void TESObjectREFR_SetTargeted(char* self, bool on);  // 1402e4920
 extern "C" char* TESObjectREFR_GetLinkedRef(char* a, __int64 aw2);  // 140302050
 struct IAllocatorFunctor_1407bcbc0;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor_1407bcbc0* alloc, unsigned cap, unsigned arg);  // 140ce0a20

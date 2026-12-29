@@ -33,12 +33,12 @@ typedef long long (*VFn)(void*, ...);
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
-extern "C" __int64 GFxStream_CloseTag(char* a1);  // 140d78090
-extern "C" void GFxStream_Initialize(char* self, void* a2, unsigned long long a3, char* a4);  // 140d781d0
-extern "C" unsigned int GFxStream_OpenTag_78420(Struct_140d271d0* a1);  // 140d78420
+extern "C" __int64 GFxStream_CloseTag(char* self);  // 140d78090
+extern "C" void GFxStream_Initialize(char* self, void* pinput, unsigned long long plog, char* pparseControl);  // 140d781d0
+extern "C" unsigned int GFxStream_OpenTag_78420(Struct_140d271d0* self);  // 140d78420
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" int GFxStream_ReadRect(Struct_140d271d0* a1, float* a2);  // 140d79150
-extern "C" long long GFxLog_LogMessageByType(void* a1, long long a2, const char* a3, ...);  // 140df6080
+extern "C" int GFxStream_ReadRect(Struct_140d271d0* self, float* rect);  // 140d79150
+extern "C" long long GFxLog_LogMessageByType(void* self, long long messageType, const char* pfmt, ...);  // 140df6080
 extern "C" void GFxExporterInfoImpl_ReadExporterInfoTag(char* out, Struct_140d271d0* self, unsigned int tag);  // 140df6220
 
 extern "C" char DAT_141a3bf20[];
@@ -67,79 +67,79 @@ __forceinline char* GetExporterInfo(char* p) {
 }
 }
 
-extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, GFxLog* a3, void* a4, GFxParseControl* a5, bool a6) {
+extern "C" bool sub_140df5c00(Struct_140d271d0* processInfo /* src: GUESS (low) */, char* a2, GFxLog* log /* src: GUESS (low) */, void* parseControl /* src: GUESS (low) */, GFxParseControl* pparseControl /* src: GUESS (medium) */, bool parseMessages /* src: GUESS (low) */) {
     char* stream = a2;
-    a1->unk270 = ((VFn)(*(void***)a2)[4])(a2);
+    processInfo->unk270 = ((VFn)(*(void***)a2)[4])(a2);
     unsigned sig = 0;
     ((VFn)(*(void***)stream)[10])(stream, &sig, 4);
     unsigned fileLen = 0;
     ((VFn)(*(void***)stream)[10])(stream, &fileLen, 4);
-    a1->unk280 = fileLen;
-    a1->unk274 = a1->unk270 + fileLen;
+    processInfo->unk280 = fileLen;
+    processInfo->unk274 = processInfo->unk270 + fileLen;
     unsigned version = sig >> 24;
     unsigned magic = sig & 0xFFFFFF;
-    a1->unk278 = 0;
-    a1->unk284 = version;
-    a1->unk2A0 = 0;
+    processInfo->unk278 = 0;
+    processInfo->unk284 = version;
+    processInfo->unk2A0 = 0;
     unsigned firstByte = (unsigned char)sig;
     if (magic != 0x535746 && magic != 0x535743 && magic != 0x584647 && magic != 0x584643) {
-        if (a3)
-            GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedFileDoesNotStart);
+        if (log)
+            GFxLogBase_LogError_FromSubobject((char*)&log->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedFileDoesNotStart);
         return false;
     }
     if ((sig & 0xFF0000) == 0x580000)
-        a1->unk2A0 = 0x10;
+        processInfo->unk2A0 = 0x10;
     if (firstByte == 0x43)
-        a1->unk2A0 |= 1;
+        processInfo->unk2A0 |= 1;
 
     bool doLog;
-    if (a3 && a5 && (*(unsigned char*)&a5->ParseFlags & 1)) {
-        doLog = a6;
-        if (a6)
-            GFxLog_LogMessageByType(a3, 0x30, str_SWFFileVersionFileLength, version, fileLen);
+    if (log && pparseControl && (*(unsigned char*)&pparseControl->ParseFlags & 1)) {
+        doLog = parseMessages;
+        if (parseMessages)
+            GFxLog_LogMessageByType(log, 0x30, str_SWFFileVersionFileLength, version, fileLen);
     } else {
         doLog = false;
     }
 
     RefCountImpl_AddRef(stream);
     if (firstByte == 0x43) {
-        if (!a4) {
-            if (a3)
-                GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderUnableToReadCompressedSWF);
+        if (!parseControl) {
+            if (log)
+                GFxLogBase_LogError_FromSubobject((char*)&log->__vftable_GFxLogBase, str_ErrorGFxLoaderUnableToReadCompressedSWF);
             if (stream)
                 RefCountImpl_Release((RefObj*)stream);
             return false;
         }
         if (doLog)
-            GFxLog_LogMessageByType(a3, 0x30, str_SWFFileIsCompressed);
-        char* zstream = (char*)((VFn)(*(void***)a4)[1])(a4, stream);
+            GFxLog_LogMessageByType(log, 0x30, str_SWFFileIsCompressed);
+        char* zstream = (char*)((VFn)(*(void***)parseControl)[1])(parseControl, stream);
         RefCountImpl_Release((RefObj*)stream);
         stream = zstream;
-        a1->unk274 = a1->unk280 - 8;
+        processInfo->unk274 = processInfo->unk280 - 8;
     }
 
-    GFxStream_Initialize((char*)a1, stream, (unsigned long long)a3, (char*)a5);
-    GFxStream_ReadRect(a1, (float*)((Struct_140df5c00_a1*)a1)->unk288);
-    a1->unk298 = (float)(int)ReadU16((char*)a1) * 0.00390625f;
-    a1->unk29C = ReadU16((char*)a1);
+    GFxStream_Initialize((char*)processInfo, stream, (unsigned long long)log, (char*)pparseControl);
+    GFxStream_ReadRect(processInfo, (float*)((Struct_140df5c00_a1*)processInfo)->unk288);
+    processInfo->unk298 = (float)(int)ReadU16((char*)processInfo) * 0.00390625f;
+    processInfo->unk29C = ReadU16((char*)processInfo);
 
     bool ok = true;
-    if ((a1->unk2A0 & 0x10) &&
-        (unsigned)(a1->unk54 - a1->unk50 + (int)a1->unk4C) < a1->unk274) {
-        if (GFxStream_OpenTag_78420(a1) == 0x3E8) {
-            char* exp = (char*)((Struct_140df5c00_a1*)a1)->unk2A8;
-            GFxExporterInfoImpl_ReadExporterInfoTag(exp, a1, 0x3E8);
+    if ((processInfo->unk2A0 & 0x10) &&
+        (unsigned)(processInfo->unk54 - processInfo->unk50 + (int)processInfo->unk4C) < processInfo->unk274) {
+        if (GFxStream_OpenTag_78420(processInfo) == 0x3E8) {
+            char* exp = (char*)((Struct_140df5c00_a1*)processInfo)->unk2A8;
+            GFxExporterInfoImpl_ReadExporterInfoTag(exp, processInfo, 0x3E8);
             if ((((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) < 0x300 ||
                 (((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) > 0x400) {
-                if (a3)
-                    GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedNoExporterInfo);
+                if (log)
+                    GFxLogBase_LogError_FromSubobject((char*)&log->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedNoExporterInfo);
                 ok = false;
             } else {
-                GFxStream_CloseTag((char*)a1);
+                GFxStream_CloseTag((char*)processInfo);
             }
         } else {
-            if (a3)
-                GFxLogBase_LogError_FromSubobject((char*)&a3->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedIncompatibleGFX);
+            if (log)
+                GFxLogBase_LogError_FromSubobject((char*)&log->__vftable_GFxLogBase, str_ErrorGFxLoaderReadFailedIncompatibleGFX);
             ok = false;
         }
     }

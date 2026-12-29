@@ -89,7 +89,7 @@ extern "C" char* std_map_std_wstring_Insert_unique(long long* map, char* out, ch
 extern "C" int crt_libpadGetBcd(unsigned short version);  // 140ea40b0
 extern "C" unsigned char scePad_IsSupportedDevice(unsigned short vendor, unsigned short product, int version);  // 140ea4850
 extern "C" unsigned char scePad_IsWirelessAdaptor(unsigned short vendor, unsigned short product);  // 140ea4820
-extern "C" int ReadHidFeatureReport(void* HidDeviceObject, uint8_t* a2, uint8_t a3, uint16_t a4);  // 140ea88b0
+extern "C" int ReadHidFeatureReport(void* HidDeviceObject, uint8_t* outBuf, uint8_t outLen, uint16_t reportLen);  // 140ea88b0
 extern "C" long long scePad_LockDeviceTable(void);  // 140ea49b0
 extern "C" void scePad_UnlockDeviceTable();  // 140ea49e0
 extern "C" void* scePad_AddDevice(const char* a1, const wchar_t* a2, bool a3);  // 140ea7b40

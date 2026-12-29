@@ -10,11 +10,11 @@ struct Rec {
     unsigned short w;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(long long self, Rec* rec, unsigned p3, unsigned p4);  // 140b34770
-extern "C" void* hkpHeightFieldAgent_createHeightFieldAAgent(void* a1, void* a2, void* a3, void* a4);  // 1410d3470
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_d3ff0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4);  // 1410d3ff0
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_d3fb0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdPointCollector* a4);  // 1410d3fb0
+extern "C" void* hkpHeightFieldAgent_createHeightFieldAAgent(void* a1, void* bodyB, void* input, void* contactMgr);  // 1410d3470
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_d3ff0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 1410d3ff0
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_d3fb0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 1410d3fb0
 extern "C" void hkpSymmetricAgent_hkpHeightFieldAgent_staticLinearCast();  // 1410d4030
-extern "C" long long hkpHeightFieldAgent_createHeightFieldAgent(void* a1, long long a2, long long a3, long long a4);  // 1410d3500
+extern "C" long long hkpHeightFieldAgent_createHeightFieldAgent(void* bodyA, long long bodyB, long long input, long long mgr);  // 1410d3500
 extern "C" void hkpHeightFieldAgent_staticGetPenetrations();  // 1410d26f0
 extern "C" void hkpHeightFieldAgent_staticGetClosestPoints();  // 1410d2a60
 extern "C" void hkpHeightFieldAgent_staticLinearCast();  // 1410d2f20

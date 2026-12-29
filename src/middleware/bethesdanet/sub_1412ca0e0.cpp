@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412ca0e0: forward-call sub_1412c7760, move 16-byte record out of result, zero source, run optional cleanup callback.
 #include <windows.h>
-extern "C" void** bnet_std_Functional_ctor_c7760(void* h, void*** pp, void* a3, void* a4);  // 1412c7760
+extern "C" void** bnet_std_Functional_ctor_c7760(void* h, void*** pp, void* buffer, void* room);  // 1412c7760
 namespace {
 struct Hold {
     __int64 v;
@@ -12,10 +12,10 @@ struct Hold {
     }
 };
 }
-extern "C" void** sub_1412ca0e0(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_1412ca0e0(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Hold h;
     void** savedOut = out;
-    void** functional = bnet_std_Functional_ctor_c7760(&h, &savedOut, a3, a4);
+    void** functional = bnet_std_Functional_ctor_c7760(&h, &savedOut, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

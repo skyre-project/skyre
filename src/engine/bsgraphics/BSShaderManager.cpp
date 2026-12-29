@@ -48,7 +48,7 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* buf);  // 140cddfd0
 extern "C" void* BSFixedString_ctor_b0f90(void* str, const char* text);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* NiSourceTexture_Create_f3b40(void* name);  // 140ef3b40
-extern "C" void* BSGraphics_Renderer_CreateTextureFromBuffer(void* dev, unsigned w, unsigned h, void* pixels, int a5, int fmt, bool a7);  // 14100de60
+extern "C" void* BSGraphics_Renderer_CreateTextureFromBuffer(void* dev, unsigned w, unsigned h, void* pixels, int kind, int fmt, bool dynamic);  // 14100de60
 extern "C" extern char DAT_143331f40[];
 namespace {
 struct Tex {
@@ -123,9 +123,9 @@ static_assert(sizeof(Struct_1414e9f80_vtbl) == 0x10, "Struct_1414e9f80_vtbl layo
 }
 struct NiCamera;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" long long NiPointer_BSShaderAccumulator_dtor(void* a1);  // 140202350
+extern "C" long long NiPointer_BSShaderAccumulator_dtor(void* refHolder);  // 140202350
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void sub_1414ed480(void* a1);
+extern "C" void sub_1414ed480(void* self);
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
 extern "C" void* sub_141531200(void* self);
 extern "C" void BSLight_KillSDM();  // 141576a90

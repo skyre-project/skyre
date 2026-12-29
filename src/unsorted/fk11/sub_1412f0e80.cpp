@@ -18,13 +18,13 @@ extern "C" int DAT_1420d5024;
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" char* std_vector_Emplace_reallocate_ee7d0(void* a1, void* a2, const char* a3);  // 1412ee7d0
-extern "C" unsigned long long std_vector_unsigned_char_resize(void* a1, unsigned long long a2);  // 1412ee950
-extern "C" long long std_vector_unsigned_char_reserve(void* a1, long long a2);  // 1412f0d80
+extern "C" char* std_vector_Emplace_reallocate_ee7d0(void* self, void* place, const char* item);  // 1412ee7d0
+extern "C" unsigned long long std_vector_unsigned_char_resize(void* a1, unsigned long long size);  // 1412ee950
+extern "C" long long std_vector_unsigned_char_reserve(void* a1, long long capacity);  // 1412f0d80
 extern "C" __declspec(noreturn) void std_vector_Xlen_f0e40();
 
 namespace {

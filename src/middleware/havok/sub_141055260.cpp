@@ -10,10 +10,10 @@ struct Obj_sub_141055260 {
     void* __vftable;
 };
 }
-extern "C" void* sub_141055260(Obj_sub_141055260* a1, char a2) {
-    a1->__vftable = hkConstraintCinfo_vftable;
-    hkConstraintCinfo_SetData((char*)a1, nullptr);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x28u);
-    return a1;
+extern "C" void* sub_141055260(Obj_sub_141055260* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = hkConstraintCinfo_vftable;
+    hkConstraintCinfo_SetData((char*)self, nullptr);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x28u);
+    return self;
 }

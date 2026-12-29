@@ -18,8 +18,8 @@ extern "C" char DAT_1419b5a40[];
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void _invalid_parameter_noinfo_noreturn();
 
-extern "C" void* sub_140a7e220(void* a1, char a2) {
-    Struct_140a7e220_p* p = (Struct_140a7e220_p*)a1;
+extern "C" void* sub_140a7e220(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    Struct_140a7e220_p* p = (Struct_140a7e220_p*)self;
     p->unk00 = Json_FastWriter_vftable;
     unsigned long long cap = p->unk20;
     if (cap >= 0x10) {
@@ -35,7 +35,7 @@ extern "C" void* sub_140a7e220(void* a1, char a2) {
     p->unk20 = 0xF;
     *(char*)&p->unk08 = 0;
     p->unk00 = Json_Writer_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x30);
-    return a1;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x30);
+    return self;
 }

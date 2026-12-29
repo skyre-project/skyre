@@ -49,29 +49,29 @@ static_assert(sizeof(Struct_140d57860_root) == 0x138, "Struct_140d57860_root lay
 struct Obj;
 struct Val;
 
-extern "C" void GMatrix3D_EncloseTransform(float* a1, float* a2, float* a3, char a4);  // 140d00cb0
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
+extern "C" void GMatrix3D_EncloseTransform(float* self, float* result, float* rect, char hasPerspective);  // 140d00cb0
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
-extern "C" unsigned char GASEnvironment_GetVariable(char* a1, void* a2, unsigned char* a3, void* a4, void* a5, void* a6, int a7);  // 140d27e80
-extern "C" float* GFxCharacter_GetLevelMatrix(void* a1, void* a2);  // 140d33ca0
-extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
-extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
+extern "C" unsigned char GASEnvironment_GetVariable(char* self, void* varname, unsigned char* presult, void* pwithStack, void* ppnewTarget, void* powner, int excludeFlags);  // 140d27e80
+extern "C" float* GFxCharacter_GetLevelMatrix(void* self, void* out);  // 140d33ca0
+extern "C" long long GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
+extern "C" long long GFxCharacter_GetView3D(char* self, char checkAncestors);  // 140d35730
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" bool GFxASCharacter_IsUsedAsMask(char* self, char a2);  // 140d35f00
+extern "C" bool GFxASCharacter_IsUsedAsMask(char* self, char flag);  // 140d35f00
 extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
-extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
+extern "C" void GScreenToWorld_GetWorldPoint(void* self, float* ptOut);  // 140def570
 
 namespace {
 struct RectF {

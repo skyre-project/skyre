@@ -71,8 +71,8 @@ extern "C" int DAT_14369ac98;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void NiMatrix3_TransformVertices(const float* m, const float* t, unsigned long long n, const float* src, float* dst);  // 140eded80
 extern "C" char* NiPlane_ctor_f7470(char* a, char* b, float c);  // 140ef7470
-extern "C" void BSGraphics_GenerateTangentSpace(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6, u64* a7, u64* a8);  // 1410196f0
-extern "C" void* BSTriShape_Create(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, int* a12, long long a13, long long a14, long long a15);  // 141017bb0
+extern "C" void BSGraphics_GenerateTangentSpace(int triangleCount, const void* indices, unsigned vertexCount, long long a4, long long UV, long long a6, u64* a7, u64* a8);  // 1410196f0
+extern "C" void* BSTriShape_Create(int triangleCount, const void* indices, unsigned vertexCount, long long positions, long long firstTexCoords, long long secondTexCoords, long long normals, long long tangents, long long bitangents, long long colors, long long boneWeights, int* boneIndices, long long extra0, long long extra1, long long extra2);  // 141017bb0
 namespace {
 struct TagScope {
     unsigned prev;

@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1414c9aa0_src) == 0x8, "Struct_1414c9aa0_src layout"
 }
 namespace {
 }
-extern "C" void BSScript_Variable_FromObject_90830(void* self, void* param_2);
+extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* obj);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);
 // 1415a743c

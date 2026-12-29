@@ -16,7 +16,7 @@ struct Struct_140e60010_a1 {
 static_assert(sizeof(Struct_140e60010_a1) == 0x40, "Struct_140e60010_a1 layout");
 }
 
-extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
@@ -27,7 +27,7 @@ extern "C" void GStringBuffer_AppendChar(long long* p, unsigned int ch);  // 140
 extern "C" void GMsgFormat_ctor(void* a, void* b);  // 140d70350
 extern "C" void sub_140e57020(void* self, void* q);
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
-extern "C" long long sub_140e60010(GFxAmpMemItem* a1, GStringBuffer* a2, unsigned char a3);
+extern "C" long long sub_140e60010(GFxAmpMemItem* self, GStringBuffer* report, unsigned char indent);
 extern "C" char DAT_141a3fb00[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long DAT_1420da488;

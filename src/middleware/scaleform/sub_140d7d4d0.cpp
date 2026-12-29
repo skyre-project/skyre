@@ -8,12 +8,12 @@ extern "C" char DAT_141a28d18[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" GFxPlaceObjectUnpacked* sub_140d7d4d0(GFxPlaceObjectUnpacked* self, char a2) {
+extern "C" GFxPlaceObjectUnpacked* sub_140d7d4d0(GFxPlaceObjectUnpacked* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = DAT_141a2df90;
     GMemoryHeap* g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, self->Pos_Filters);
     *(void**)self = GASExecuteTag_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x68);
     return self;
 }

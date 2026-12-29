@@ -57,7 +57,7 @@ struct Struct_1408f66f0_dst {
 };
 static_assert(sizeof(Struct_1408f66f0_dst) == 0x78, "Struct_1408f66f0_dst layout");
 }
-extern "C" void Actor_SetLooking(long long param_1, float param_2, unsigned long long param_3, unsigned long long param_4);  // 140692eb0
+extern "C" void Actor_SetLooking(long long self, float pitch, unsigned long long param_3, unsigned long long param_4);  // 140692eb0
 extern "C" void PlayerCamera_SetAllowAutoVanityMode(char* a, char* b);  // 1408f9140
 extern "C" void PlayerCamera_GetCameraTarget(char* a);  // 1408fb240
 extern "C" float DAT_14196c9a0;

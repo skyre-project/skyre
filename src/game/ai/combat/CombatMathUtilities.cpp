@@ -8,7 +8,7 @@ __forceinline float fast_sqrt(float x) {
     return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
 }
 }
-extern "C" float GetSquaredDistancePointToRay(void* a1p, void* a2p);
+extern "C" float GetSquaredDistancePointToRay(void* self, void* pointp);
 
 // sub_140566400  name: CombatMathUtilities::CalculateAverageDistance  // src: LE_MAP (?CalculateAverageDistance@CombatMathUtilities@@YAMABVLineSegment@1@ABVNiPoint3@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.1, gap 5.0)
 // locals: src: GUESS (confidence: medium) (named from their use)

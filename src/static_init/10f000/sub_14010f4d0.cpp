@@ -25,12 +25,12 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned char sub_14010f4d0(Struct_14010f4d0_a1* object /* src: GUESS (low) */, unsigned a2) {
+extern "C" unsigned char sub_14010f4d0(Struct_14010f4d0_a1* object /* src: GUESS (low) */, unsigned auiNewAllocSize /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.arr = (void*)object;  // functor+8 = the array (retail: the first argument)
     try {
-        return BSTArrayBase_SetAllocSize((unsigned*)&object->unk10, (void***)&f, object->unk08, a2, 0x10);
+        return BSTArrayBase_SetAllocSize((unsigned*)&object->unk10, (void***)&f, object->unk08, auiNewAllocSize, 0x10);
     } catch (...) {
         throw;
     }

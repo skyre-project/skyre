@@ -27,7 +27,7 @@ struct Struct_140e2f6f0_self {
 static_assert(sizeof(Struct_140e2f6f0_self) == 0x108, "Struct_140e2f6f0_self layout");
 }
 extern "C" void GFxFontCacheManagerImpl_ReleaseBatchPackage(void* p, void* q);  // 140e70130
-extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(void* param_1, unsigned int param_2, unsigned int param_3);  // 140e33810: BSTPointerArray_RemoveRange
+extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(void* self, unsigned int start, unsigned int count);  // 140e33810: BSTPointerArray_RemoveRange
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxFillStyle_dtor(void* p);  // 140e03a50
 extern "C" GMemoryHeap* DAT_143275ae0;

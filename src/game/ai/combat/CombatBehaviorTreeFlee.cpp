@@ -6,7 +6,7 @@
 #include "global_names.h"
 
 struct Actor;
-extern "C" char CombatState_BoostConfidence(Actor* a1);  // 140856a80
+extern "C" char CombatState_BoostConfidence(Actor* self);  // 140856a80
 extern "C" void* CombatBehaviorSequence_Create();  // 140878770
 extern "C" void* CombatBehaviorRepeat_Create();  // 14087bf20
 extern "C" void* CombatBehaviorFallbackSelector_Create();  // 1408879b0

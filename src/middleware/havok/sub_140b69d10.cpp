@@ -12,8 +12,8 @@ struct Obj_sub_140b69d10 {
     unsigned char unk10;
 };
 }
-extern "C" void* sub_140b69d10(Obj_sub_140b69d10* self, Opaque_140b69d10_a2* a2, Opaque_140b69d10_a3* a3) {
-    hkpBoxMotion_ctor_69320(self, a2, a3);
+extern "C" void* sub_140b69d10(Obj_sub_140b69d10* self, Opaque_140b69d10_a2* position /* src: GUESS (low) */, Opaque_140b69d10_a3* rotation /* src: GUESS (low) */) {
+    hkpBoxMotion_ctor_69320(self, position, rotation);
     self->unk10 = 6;
     self->__vftable = vtbl_1419eb9d8;
     return self;

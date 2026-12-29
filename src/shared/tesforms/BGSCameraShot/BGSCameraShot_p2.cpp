@@ -155,7 +155,7 @@ struct Guard {
 };
 
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" BSDismemberSkinInstance* NiDynamicCast(void* base, char* o);  // 1402163f0
 extern "C" void SetPhase_249c0(char* p1, float v);  // 1402249c0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
@@ -226,8 +226,8 @@ struct Str {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" float* VATS_GetTargetPercentagePos(char* self, void* out, float arg2);  // 140808490
-extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(long long param_1, float* param_2, unsigned long long param_3, unsigned long long param_4);  // 1408f89b0
+extern "C" float* VATS_GetTargetPercentagePos(char* self, void* out, float factor);  // 140808490
+extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(long long self, float* focusPos, unsigned long long param_3, unsigned long long param_4);  // 1408f89b0
 extern "C" void PlayerCamera_Set1stPerson(char* self);  // 1408f8d80
 extern "C" void sub_1408f92f0(char* camera, const clib::NiPoint3* place);
 extern "C" void sub_1408f9310(char* camera, float x, float y, float z);

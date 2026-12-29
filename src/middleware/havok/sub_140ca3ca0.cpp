@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140ca3ca0_a2) == 0x80, "Struct_140ca3ca0_a2 layout")
 extern "C" bool hkxVertexDescription_equals(const void* a1, const void* a2);  // 140ca3710
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
-extern "C" char* hkxVertexBuffer_getVertexDataPtr_a3af0(void* a1, const void* a2);  // 140ca3af0
+extern "C" char* hkxVertexBuffer_getVertexDataPtr_a3af0(void* self, const void* a2);  // 140ca3af0
 extern "C" void hkxVertexBuffer_getVertexDataPtr_a3ae0();  // 140ca3ae0
 
 namespace {

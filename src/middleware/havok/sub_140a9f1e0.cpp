@@ -75,30 +75,30 @@ extern "C" __m128 DAT_1419ba520;
 extern "C" __m128 DAT_141864da0;
 extern "C" __m128 DAT_1418ea7a0;
 
-extern "C" void sub_140a9f1e0(Struct_140a9f1e0* a1) {
-    if (a1->unk39) return;
+extern "C" void sub_140a9f1e0(Struct_140a9f1e0* pose /* src: GUESS (low) */) {
+    if (pose->unk39) return;
     long long i = 0;
-    long long n = ((Struct_140a9f1e0_unk00*)a1->unk00)->unk30;
+    long long n = ((Struct_140a9f1e0_unk00*)pose->unk00)->unk30;
     if (n > 0) {
         long long off = 0;
         do {
-            char* flags = (char*)a1->unk28;
+            char* flags = (char*)pose->unk28;
             if (*(char*)&((Struct_140a9f1e0_unk28_el*)flags)[i].unk00 & 1) {
-                char* src = (char*)a1->unk18;
-                short parent = ((short*)(((Struct_140a9f1e0_unk00_b*)a1->unk00)->unk18))[i];
+                char* src = (char*)pose->unk18;
+                short parent = ((short*)(((Struct_140a9f1e0_unk00_b*)pose->unk00)->unk18))[i];
                 if (parent == (short)0xFFFF) {
-                    char* dst = (char*)a1->unk08;
+                    char* dst = (char*)pose->unk08;
                     *(__m128*)(off + dst) = *(__m128*)(off + src);
                     *(__m128*)&((Struct_140a9f1e0_dst*)((char*)dst + off))->unk10[0] = *(__m128*)&((Struct_140a9f1e0_src*)((char*)src + off))->unk10[0];
                     *(__m128*)&((Struct_140a9f1e0_dst*)((char*)dst + off))->unk20[0] = *(__m128*)&((Struct_140a9f1e0_src*)((char*)src + off))->unk20[0];
                 } else {
                     Struct_140a9f1e0_p* p;
                     if (*(char*)&((Struct_140a9f1e0_unk28_el*)flags)[parent].unk00 & 2)
-                        p = (Struct_140a9f1e0_p*)hkaPose_calculateBoneModelSpace(a1, parent);
+                        p = (Struct_140a9f1e0_p*)hkaPose_calculateBoneModelSpace(pose, parent);
                     else
                         p = (Struct_140a9f1e0_p*)&((Struct_hkpCdBody_motion_el*)src)[parent];
                     __m128 pr = *(__m128*)p->unk10;
-                    char* dst = (char*)a1->unk08;
+                    char* dst = (char*)pose->unk08;
                     __m128 pt = *(__m128*)p;
                     __m128 m = _mm_mul_ps(pt, pr);
                     __m128 nr = _mm_xor_ps(pr, kMask_SSS0);
@@ -150,11 +150,11 @@ extern "C" void sub_140a9f1e0(Struct_140a9f1e0* a1) {
                     *(__m128*)&((Struct_140a9f1e0_dst*)((char*)dst + off))->unk20[0] =
                         _mm_mul_ps(*(__m128*)&((Struct_140a9f1e0_src*)((char*)src + off))->unk20[0], _mm_and_ps(inv, kMask_FFF0));
                 }
-                ((unsigned*)a1->unk28)[i] &= ~1u;
+                ((unsigned*)pose->unk28)[i] &= ~1u;
             }
             ++i;
             off += 0x30;
         } while (i < n);
     }
-    a1->unk39 = 1;
+    pose->unk39 = 1;
 }

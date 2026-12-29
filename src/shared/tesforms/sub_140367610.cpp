@@ -38,7 +38,7 @@ extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRigidBo
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void CollectHavokRefObjectsRecursive_53330(void* a1, void* a2);  // 141053330
+extern "C" void CollectHavokRefObjectsRecursive_53330(void* self, void* a2);  // 141053330
 
 extern "C" float DAT_1417fde5c;
 extern "C" void* DAT_1420bce08;

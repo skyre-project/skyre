@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140b049b0: validates pose-matching bone indices (rootBone/otherBone/anotherBone/pelvis) and reports errors via sub_140aa77f0.
 #include "types/hkbPoseMatchingGenerator.h"
-extern "C" char hkbBlenderGenerator_isValid(void* a1, void* a2);  // 140b01cd0
+extern "C" char hkbBlenderGenerator_isValid(void* self, void* a2);  // 140b01cd0
 extern "C" void* hkbVariableBindingSet_findBindingByMemberPath(void* self, const char* name);  // 140affa70
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 

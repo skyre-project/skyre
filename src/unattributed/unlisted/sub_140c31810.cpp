@@ -14,7 +14,7 @@ struct Struct_140c31810_obj {
 };
 static_assert(sizeof(Struct_140c31810_obj) == 0x10, "Struct_140c31810_obj layout");
 }
-extern "C" void hkPredGskAgent3_createZombie(Opaque_140c2fa90_a1* a1, unsigned char* a2, unsigned short a3);
+extern "C" void hkPredGskAgent3_createZombie(Opaque_140c2fa90_a1* a1, unsigned char* header, unsigned short key);
 
 // Forwards only when flag bit 0x20 at offset 0xB is set; otherwise a no-op.
 extern "C" void sub_140c31810(Opaque_140c2fa90_a1* ctx /* src: GUESS (low) */, Struct_140c31810_obj* obj /* src: GUESS (low) */, unsigned short arg /* src: GUESS (low) */) {

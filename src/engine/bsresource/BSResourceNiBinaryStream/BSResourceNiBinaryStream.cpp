@@ -131,12 +131,12 @@ struct ScatterTable {
 
 }
 extern "C" char vtbl_141a4acd0[];
-extern "C" long long BSResourceNiBinaryStream_Read_01910(BSResourceNiBinaryStream* a1, void* a2, unsigned int a3);  // 140f01910
-extern "C" long long BSResourceNiBinaryStream_Write(BSResourceNiBinaryStream* a1, long long a2, unsigned int a3);  // 140f01980
+extern "C" long long BSResourceNiBinaryStream_Read_01910(BSResourceNiBinaryStream* self, void* a2, unsigned int a3);  // 140f01910
+extern "C" long long BSResourceNiBinaryStream_Write(BSResourceNiBinaryStream* self, long long a2, unsigned int a3);  // 140f01980
 extern "C" void NiBinaryStream_ctor(void* self);  // 140eae130
 extern "C" void NiBinaryStream_dtor_ae160(void* self);  // 140eae160
 extern "C" void ReleaseSmartPointer_270b0(void* handle);  // 1401270b0
-extern "C" int BSResource_OpenFileAtLocation(void* path, void** outStream, bool a3, void* a4);  // 140eceac0
+extern "C" int BSResource_OpenFileAtLocation(void* path, void** outStream, bool flag, void* context);  // 140eceac0
 namespace {
 struct Base {
     Base(void* s /* src: GUESS (medium) */) { NiBinaryStream_ctor(s); }
@@ -200,7 +200,7 @@ struct Struct_140f01980_unk00 {
 };
 static_assert(sizeof(Struct_140f01980_unk00) == 0x40, "Struct_140f01980_unk00 layout");
 }
-extern "C" unsigned int BSBufferedStream_Write(void* obj, void* a2, unsigned long long a3, unsigned long long, void* out);  // 140f02100
+extern "C" unsigned int BSBufferedStream_Write(void* obj, void* buf, unsigned long long reqSize, unsigned long long, void* out);  // 140f02100
 
 // sub_140541e60  name: `anonymous namespace'::ReadClipGeneratorData  // src: LE_MAP (?ReadClipGeneratorData@?A0xdf7d7778@@YA_NAAVBSResourceNiBinaryStream@@AAV?$BSTArray@VBSFixedString@@VBSTArrayHeapAllocator@@@@AAV?$BSTHashMap@VBSFixedString@@V?$BSTSmartPointer@VClipGeneratorData@@UBSTSmartPointerIntrusiveRefCount@@@@UBSTDefaultScatterTable@@@@AA_NH@Z, matched within its source file (tools: small pool), confidence: medium: score 14.6, gap 4.0)
 // locals: src: GUESS (confidence: low) (named from their use)

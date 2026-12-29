@@ -435,7 +435,7 @@ extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" bool BSPathManager_BuildPath(void** self, char** src, char** dst, bool immediate);  // 1411f30e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" bool BSPathingRequest_IsValid(void* p);  // 1411cc0a0
-extern "C" char* MovementPathManagerArbiter_ctor_d5690(char* a1);  // 1411d5690
+extern "C" char* MovementPathManagerArbiter_ctor_d5690(char* self);  // 1411d5690
 extern "C" volatile long** sub_1411d5920(volatile long** dst, volatile long* src);
 extern "C" void MovementPathManagerArbiter_SetStaticPathState(MovementPathManagerArbiter* self, unsigned char key);  // 1411d4e50
 extern "C" void MovementPathManagerArbiter_ClearPath(MovementPathManagerArbiter* self, char flag);  // 1411d50c0
@@ -469,7 +469,7 @@ struct LockRelease_1411d3c00 {
     }
 };
 }
-extern "C" void MovementPathManagerArbiter_SetCurrentPath(char* self, long long a2);  // 1411d4a80
+extern "C" void MovementPathManagerArbiter_SetCurrentPath(char* self, long long pathRef);  // 1411d4a80
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 namespace {
@@ -1110,7 +1110,7 @@ label20:
 
 // sub_1411d3da0  name: MovementPathManagerArbiter::SetPath  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementSetGoal; the LE vtable of the same class and base has the same number of slots (5) and this function there)
 // sub_1411d3da0: update two refcounted slots at this+0x48/+0x38 from args, dispatch vfuncs on this+0x60, then unlock this+0x50.
-long long MovementPathManagerArbiter::SetPath(long long arg2 /* src: GUESS (low) */, long long* outRef /* src: GUESS (medium) */) {
+long long MovementPathManagerArbiter::SetPath(long long pathRef /* src: GUESS (low) */, long long* outRef /* src: GUESS (medium) */) {
     SKD_FN(1411d3da0);
     MovementPathManagerArbiter* self /* src: GUESS (high) */ = this;
     clib::BSReadWriteLock* lockPtr = (clib::BSReadWriteLock*)&(*(unsigned char(*)[16])(&self->request));  // src: GUESS (medium) lock at +0x50, unlocked on exit
@@ -1150,11 +1150,11 @@ long long MovementPathManagerArbiter::SetPath(long long arg2 /* src: GUESS (low)
         if (oldVal && _InterlockedExchangeAdd((volatile long*)&oldVal->unk08, -1) == 1)
             ((PolymorphicObject*)oldVal)->DeletingDtor(1);  // retail mov edx,ebp (= xadd result 1); was -1
     }
-    MovementPathManagerArbiter_SetCurrentPath((char*)self - 0x18, arg2);
+    MovementPathManagerArbiter_SetCurrentPath((char*)self - 0x18, pathRef);
     char* dispatchObj = (char*)self->messageQueue;  // src: GUESS (medium) object whose vfuncs are dispatched
     ((IMovementPathManagerDataTracker*)dispatchObj)->TrackPathingRequest(outRef);
     dispatchObj = (char*)self->messageQueue;
-    ((IMovementPathManagerDataTracker*)dispatchObj)->TrackPathingRequestResult(outRef, (void*)arg2);
+    ((IMovementPathManagerDataTracker*)dispatchObj)->TrackPathingRequestResult(outRef, (void*)pathRef);
     long long retval = (long long)(*(void**)&self->agentsA.size);  // src: GUESS (medium) return value taken from slot +0x38
     Struct_1411d3da0_cur* cur = (Struct_1411d3da0_cur*)retval;  // src: GUESS (medium) current object from slot +0x38
     if (cur) {

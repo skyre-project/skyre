@@ -2,8 +2,8 @@
 // sub_140db4ad4: subtracts 0x20 from the object pointer and tail-calls sub_140db4c30 with the adjusted pointer.
 // The second argument is not touched here; it is forwarded in its register as retail does.
 
-extern "C" void* GASNumberProto_delete(void* a1, char a2);  // 140db4c30
+extern "C" void* GASNumberProto_delete(void* self, char flags);  // 140db4c30
 
-extern "C" void* sub_140db4ad4(void* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (medium) (passed through unchanged) */) {
-    return GASNumberProto_delete((char*)a1 - 0x20, a2);
+extern "C" void* sub_140db4ad4(void* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) (passed through unchanged) */) {
+    return GASNumberProto_delete((char*)self - 0x20, flags);
 }

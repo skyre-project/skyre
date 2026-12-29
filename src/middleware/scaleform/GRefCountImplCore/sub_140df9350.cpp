@@ -82,10 +82,10 @@ extern "C" void* vtbl_141a3c288[];
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
-extern "C" GFxImageResource* GFxImageResource_ctor(char* a1, char* a2, int a3);  // 140df33b0
-extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* a1, void** a2, unsigned int a3);  // 140e153d0
-extern "C" void GImageInfo_SetTextureUsage(char* a1, unsigned a2);  // 140e6cdf0
+extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
+extern "C" GFxImageResource* GFxImageResource_ctor(char* self, char* pimage, int use);  // 140df33b0
+extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* self, void** pdata, unsigned int index);  // 140e153d0
+extern "C" void GImageInfo_SetTextureUsage(char* self, unsigned usage);  // 140e6cdf0
 
 namespace {
 struct ResBindData {

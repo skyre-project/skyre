@@ -28,11 +28,11 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 
 // MenuControls::ProcessButtonEvent
 // HasActiveInputDevice
-extern "C" bool BSInputManager_IsGamepadConnected(void* a1);  // 140cf9840
+extern "C" bool BSInputManager_IsGamepadConnected(void* self);  // 140cf9840
 extern "C" void* AppendFixedEntry(void* self, int a, bool b);  // 141172bf0
 extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 // QueueUIMessage
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 
 namespace {
 struct TagScope {

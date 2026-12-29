@@ -35,6 +35,7 @@ struct FuncImplNoAlloc {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14132df90(Struct_14132df90_a1* a1, Struct_14132df90_a2* object /* src: GUESS (low) */) {
     char* unk00 = object->unk00;
     unsigned result = 2;
@@ -60,7 +61,7 @@ extern "C" unsigned sub_14132df90(Struct_14132df90_a1* a1, Struct_14132df90_a2* 
     f.a = (char*)object;
     f.r = &result;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage
-    unsigned long long v8 = (*(unsigned long long (**)(char*, void*))(*(char**)a1 + 0x68))((char*)a1, &f);
-    BSPlatform_BSAsyncRequestMap_Wait(v8);
+    unsigned long long key = (*(unsigned long long (**)(char*, void*))(*(char**)a1 + 0x68))((char*)a1, &f);
+    BSPlatform_BSAsyncRequestMap_Wait(key);
     return result;
 }

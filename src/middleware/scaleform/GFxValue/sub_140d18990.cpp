@@ -35,11 +35,11 @@ struct Val {
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" double GASNumberUtil_NaN();  // 140d0b210
-extern "C" Val* GASFnCall_Arg(char* a1, unsigned int idx);  // 140d0c7f0
+extern "C" Val* GASFnCall_Arg(char* self, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
+extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 extern "C" long crt_strtol(const char* str, char** endptr, int base);  // 1415a998a
 
 extern "C" void sub_140d18990(GASFnCall* a1) {

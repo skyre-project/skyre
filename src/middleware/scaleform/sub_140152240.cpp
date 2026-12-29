@@ -13,8 +13,8 @@ struct Struct_140152240_baseEffect {
 };
 static_assert(sizeof(Struct_140152240_baseEffect) == 0x6C, "Struct_140152240_baseEffect layout");
 }
-extern "C" float EffectItem_GetCost(char* param_1, char* param_2);  // 140148a60
-extern "C" int EffectItem_GetArea(Effect* param_1);  // 140148900
+extern "C" float EffectItem_GetCost(char* self, char* playerCharacter);  // 140148a60
+extern "C" int EffectItem_GetArea(Effect* self);  // 140148900
 
 extern "C" int sub_140152240(GetCostliestEffectFunctor* self, Effect* apItem /* name src: FO4_PDB */) {
     unsigned char areaOnly = self->areaOnly;

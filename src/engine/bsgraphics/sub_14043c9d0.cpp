@@ -55,10 +55,10 @@ struct Wrapper;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void* sub_14100ef50(void* a1, unsigned int a2, int a3);
-extern "C" long long BSRefCountedObject_DecRefAndFree(void* a1, void* a2);  // 14100f190
-extern "C" void* ImageSpaceShaderParam_dtor_2aeb0(ImageSpaceShaderParam* a1);  // 14152aeb0
-extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
+extern "C" void* sub_14100ef50(void* a1, unsigned int index, int kind);
+extern "C" long long BSRefCountedObject_DecRefAndFree(void* a1, void* obj);  // 14100f190
+extern "C" void* ImageSpaceShaderParam_dtor_2aeb0(ImageSpaceShaderParam* self);  // 14152aeb0
+extern "C" long long ReleaseRefCountedSlot_54ed0(void* refSlot);  // 141554ed0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" volatile unsigned long* BSGraphics_GetThreadRenderContext();  // 141555990

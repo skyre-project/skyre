@@ -1,7 +1,7 @@
 // name: GFxAmpViewStats::GetNativeFunctionName  // src: GUESS (confidence: medium) (the text of a native function by its number, such as GFxMovieRoot::Display)
 // sub_140dea0f0: returns Scaleform GFx function name string for a given ID
-extern "C" const char* sub_140dea0f0(int a1) {
-    switch (a1) {
+extern "C" const char* sub_140dea0f0(int idx /* src: GUESS (low) */) {
+    switch (idx) {
     case 0:
         return "GFxMovieRoot::Display";
     case 1:

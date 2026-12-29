@@ -35,7 +35,7 @@ struct EditBuf {  // rbp-0x28 (rect for sub_140e511a0, or the command payload fo
 };
 }
 
-extern "C" void* FindEntryByKeyTypeAndFlags(void* keyMap, int key, const uint8_t* mods, int a4);  // 140d91390
+extern "C" void* FindEntryByKeyTypeAndFlags(void* keyMap, int key, const uint8_t* mods, int type);  // 140d91390
 extern "C" int64_t StyledText_GetTextLength(char* text);  // 140e40800
 extern "C" void* GFxStyledText_Remove(char* text, unsigned long long start, unsigned long long count);  // 140e44000
 extern "C" uint64_t Scaleform_Render_Text_DocView_EditCommand(Struct_140e51400* doc, int cmd, void* payload);  // 140e49170
@@ -51,7 +51,7 @@ extern "C" bool GFxTextEditorKit_CalcCursorRectOnScreen(char* self, unsigned lon
                               bool a6, unsigned int* a7);
 extern "C" void GFxTextEditorKit_CopyToClipboard(Struct_140e52460* self, unsigned long long start, unsigned long long end, bool a4);  // 140e51400
 extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(Struct_140e52460* self, unsigned long long start, unsigned long long end, bool a4);  // 140e53160
-extern "C" char GFxTextEditorKit_SetCursorPos(char* self, unsigned long long pos, bool a3);  // 140e536d0
+extern "C" char GFxTextEditorKit_SetCursorPos(char* self, unsigned long long pos, bool notify);  // 140e536d0
 
 extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /* src: GUESS (medium) */,
                                       const uint8_t* mods /* src: GUESS (low) */) {

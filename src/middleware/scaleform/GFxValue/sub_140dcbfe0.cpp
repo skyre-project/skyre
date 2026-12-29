@@ -71,11 +71,11 @@ static_assert(sizeof(Struct_140dcbfe0_table) == 0x18, "Struct_140dcbfe0_table la
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void GArrayPagedBase_GRefCountBaseGC_323_Resize(uint64_t* a1, uint64_t a2);  // 140cf71c0
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d0fee0
+extern "C" void GArrayPagedBase_GRefCountBaseGC_323_Resize(uint64_t* self, uint64_t newSize);  // 140cf71c0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* prcc);  // 140d0fee0
 
-extern "C" void sub_140dcbfe0(uint64_t* a1, GRefCountCollector_323* a2) {
-    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, a2);
+extern "C" void sub_140dcbfe0(uint64_t* a1, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
+    GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)a1, prcc);
 
     Struct_140dcbfe0_table* table = (Struct_140dcbfe0_table*)a1[14];
     uint64_t* pTable = a1 + 14;
@@ -117,12 +117,12 @@ extern "C" void sub_140dcbfe0(uint64_t* a1, GRefCountCollector_323* a2) {
             uint32_t newRc = rc;
             if ((int32_t)rc < 0 && (rc & 0x8000000) == 0) {
                 uint32_t slot = node->unk18;
-                if ((uint64_t)(slot + 1) == a2->unk10) {
-                    GArrayPagedBase_GRefCountBaseGC_323_Resize(&a2->unk10, slot);
+                if ((uint64_t)(slot + 1) == prcc->unk10) {
+                    GArrayPagedBase_GRefCountBaseGC_323_Resize(&prcc->unk10, slot);
                 } else {
-                    uint64_t* page = ((uint64_t**)a2->unk28)[((uint64_t)slot >> 10)];
-                    page[slot & 0x3FF] = (a2->unk30 * 2) | 1;
-                    a2->unk30 = node->unk18;
+                    uint64_t* page = ((uint64_t**)prcc->unk28)[((uint64_t)slot >> 10)];
+                    page[slot & 0x3FF] = (prcc->unk30 * 2) | 1;
+                    prcc->unk30 = node->unk18;
                 }
                 newRc = node->unk10 & 0x7FFFFFFF;
                 if ((newRc & 0x8000000) == 0) {
@@ -132,16 +132,16 @@ extern "C" void sub_140dcbfe0(uint64_t* a1, GRefCountCollector_323* a2) {
             newRc |= 0x4000000;
             node->unk10 = newRc;
             if ((newRc & 0x8000000) == 0) {
-                GRefCountBaseGC_323* head = a2->pLastPtr;
+                GRefCountBaseGC_323* head = prcc->pLastPtr;
                 GRefCountBaseGC_323* prev = (GRefCountBaseGC_323*)(char*)head->pNext;
                 *(uint64_t*)&node->unk18 = (unsigned long long)prev->pPrev;
                 node->unk08 = (char*)prev;
-                head = a2->pLastPtr;
+                head = prcc->pLastPtr;
                 prev = (GRefCountBaseGC_323*)(char*)head->pNext;
                 *(char**)(unsigned long long*)&prev->pPrev = (char*)node;
-                head = a2->pLastPtr;
+                head = prcc->pLastPtr;
                 *(char**)&head->pNext = (char*)node;
-                a2->pLastPtr = (GRefCountBaseGC_323*)node;
+                prcc->pLastPtr = (GRefCountBaseGC_323*)node;
                 node->unk10 |= 0x8000000;
             }
         }

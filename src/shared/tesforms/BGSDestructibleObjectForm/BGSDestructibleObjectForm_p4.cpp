@@ -189,7 +189,7 @@ extern "C" void ExtraDataList_SetModelSwap(char* list, long long a, long long b)
 extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void ExtraDataList_SetObjectHealth(char* list, float v);  // 140170df0
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
 extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
 extern "C" int DAT_14219e55c;
@@ -239,7 +239,7 @@ extern "C" char vtbl_1417e2c48[];
 extern "C" char vtbl_1417e2ce8[];
 extern "C" char vtbl_1417e32f8[];
 extern "C" char vtbl_1417e3398[];
-extern "C" long long TES_GetLODMult(char* a1);  // 1401aa120
+extern "C" long long TES_GetLODMult(char* self);  // 1401aa120
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned prio, QueuedFile* arg);  // 140fc8380
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
@@ -324,7 +324,7 @@ inline void* Vcall380(char* self) {
 }
 }
 struct BGSDestructibleObjectForm;
-extern "C" void* BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* a1, unsigned char a2);  // 1401d2fc0
+extern "C" void* BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* self, unsigned char count);  // 1401d2fc0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct InnerArray {

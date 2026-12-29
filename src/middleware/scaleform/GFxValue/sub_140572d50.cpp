@@ -10,7 +10,7 @@ struct VObj;
 extern "C" long long DAT_1432049c0;
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
-extern "C" long long sub_1405f6550(long long a1, unsigned a2, unsigned char* a3, long long a4, long long a5);
+extern "C" long long sub_1405f6550(long long self, unsigned requestId, unsigned char* name, long long first, long long second);
 
 namespace {
 struct GFxValue {
@@ -32,7 +32,7 @@ struct GFxValue {
 };
 }  // namespace
 
-extern "C" bool sub_140572d50(void* unusedArg /* src: GUESS (low) */, Struct_140572d50* movieObject /* src: GUESS (medium) */, unsigned int a3, long long a4) {
+extern "C" bool sub_140572d50(void* unusedArg /* src: GUESS (low) */, Struct_140572d50* movieObject /* src: GUESS (medium) */, unsigned int requestId /* src: GUESS (medium) */, long long second /* src: GUESS (medium) */) {
     (void)unusedArg;
     GFxValue pval;
     GFxValue value;
@@ -43,7 +43,7 @@ extern "C" bool sub_140572d50(void* unusedArg /* src: GUESS (low) */, Struct_140
         if ((pval.Type & 0x8F) == 4 && (value.Type & 0x8F) == 4) {
             long long arg4 = ((value.Type >> 6) & 1) ? *value.pValue : value.mValue;
             unsigned char* arg3 = (unsigned char*)(((pval.Type >> 6) & 1) ? *pval.pValue : pval.mValue);
-            return sub_1405f6550(g_pRequester, a3, arg3, arg4, a4) != -1;
+            return sub_1405f6550(g_pRequester, requestId, arg3, arg4, second) != -1;
         }
     } else {
         GFxValue_ObjectInterface_GetMember((void**)movieObject->unk00, (VObj*)movieObject->unk10, "contentId", (char*)&pval, (movieObject->unk08 & 0x8F) == 8);

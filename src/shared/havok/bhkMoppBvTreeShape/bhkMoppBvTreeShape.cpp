@@ -184,12 +184,12 @@ struct Struct_1410b2f90_dst {
 };
 static_assert(sizeof(Struct_1410b2f90_dst) == 0x20, "Struct_1410b2f90_dst layout");
 }
-extern "C" long long hkpMoppCode_Load(NiStream* a2, void** out);  // 141094b10
+extern "C" long long hkpMoppCode_Load(NiStream* self, void** out);  // 141094b10
 struct hkpTriSampledHeightFieldBvTreeShape;
 extern "C" void bhkBvTreeShape_LinkObject(bhkBvTreeShape* shape /* src: GUESS (medium) */, BSStream* other /* src: GUESS (low) */);  // 141089f80
 extern "C" long long hkpMeshWeldingUtility_computeWeldingInfo(hkpTriSampledHeightFieldCollection* self, hkpTriSampledHeightFieldBvTreeShape* form, int flags, unsigned char flagA, unsigned char flagB);  // 140b37940
 extern "C" __int64 sub_1410a9c00(bhkMoppBvTreeShape* shape);
-extern "C" void sub_1410949f0(void* a1, void* a2);
+extern "C" void sub_1410949f0(void* self, void* src);
 extern "C" void* bhkBvTreeShape_dtor_8a0a0(bhkBvTreeShape* self, long long a2);  // 14108a0a0
 extern "C" char DAT_141a8d9c0[];
 extern "C" int DAT_143338908;
@@ -265,7 +265,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141820be0[];
 extern "C" char DAT_141a8d948[];
 extern "C" void hkpMoppCompilerInput_ctor(void* p);  // 1410ec5f0
-extern "C" void* hkpMoppUtility_buildCode(void* a1, char* a2, void* a3);  // 1410ec6c0
+extern "C" void* hkpMoppUtility_buildCode(void* container, char* input, void* reindexedTerminals);  // 1410ec6c0
 extern "C" void hkpMoppBvTreeShape_ctor_41320(void* self, void* a, void* b);  // 140b41320
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj) throw(...);  // 140aa2770
 namespace {

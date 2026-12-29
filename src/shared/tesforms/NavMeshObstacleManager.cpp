@@ -145,13 +145,13 @@ struct Struct_1404cb660_node {
 static_assert(sizeof(Struct_1404cb660_node) == 0x18, "Struct_1404cb660_node layout");
 }
 
-extern "C" void NavMeshObstacleManager_UpdateObstaclesForReference(NavMeshObstacleManager* a1, unsigned int a2, void** a3);  // 1404ce230
-extern "C" void NavMeshObstacleManager_ReallyAddObstaclesForReference(NavMeshObstacleManager* a1, char* a2);  // 1404cea00
+extern "C" void NavMeshObstacleManager_UpdateObstaclesForReference(NavMeshObstacleManager* self, unsigned int key, void** a3);  // 1404ce230
+extern "C" void NavMeshObstacleManager_ReallyAddObstaclesForReference(NavMeshObstacleManager* self, char* reference);  // 1404cea00
 extern "C" char NavMeshObstacleManager_FindFirstObstacleFor3D(BSFadeNode* self, void* out);  // 1404d08b0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" char* BSNavmeshObstacleData_ctor(char* a1);  // 1411f2630
-extern "C" void** BSNavmeshObstacleData_dtor_f26f0(char* a1);  // 1411f26f0
+extern "C" char* BSNavmeshObstacleData_ctor(char* self);  // 1411f2630
+extern "C" void** BSNavmeshObstacleData_dtor_f26f0(char* self);  // 1411f26f0
 namespace {
 struct RefObj8 {
     void** vtbl;
@@ -277,8 +277,8 @@ static_assert(sizeof(Struct_1404ceea0_item) == 0xB8, "Struct_1404ceea0_item layo
 namespace {
 struct HMap;
 }
-extern "C" ObstacleTaskData* NavMeshObstacleManager_GetTaskForNavMesh(NavMeshObstacleManager* a1, unsigned* a2);  // 1404ce6f0
-extern "C" bool BSTHashMap_Erase_d5080(HMap* a1, unsigned* a2);  // 1404d5080
+extern "C" ObstacleTaskData* NavMeshObstacleManager_GetTaskForNavMesh(NavMeshObstacleManager* self, unsigned* keyPtr);  // 1404ce6f0
+extern "C" bool BSTHashMap_Erase_d5080(HMap* map, unsigned* keyPtr);  // 1404d5080
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" __declspec(dllimport) int* _errno(void);
@@ -372,22 +372,22 @@ static __forceinline bool Contains(char* tblArg /* src: GUESS (medium) */, unsig
 extern "C" float DAT_143275608;
 extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" bool BSPathManager_QPaused(char* a);  // 1411f3b10
-extern "C" unsigned int sub_1404d4510(char* a1);
-extern "C" unsigned int NavMeshObstacleManager_GetBackgroundTaskCount(char* a1);  // 1404d3f50
-extern "C" long long NavMeshObstacleManager_ProcessClosedDoors(char* a1);  // 1404cd090
-extern "C" unsigned char NavMeshObstacleManager_SwapNavmeshes(char* a1);  // 1404cbc60
-extern "C" char NavMeshObstacleManager_DeleteCurrentTasks(void* a1);  // 1404cd150
-extern "C" void NavMeshObstacleManager_QueueTasks(char* a1);  // 1404cb8f0
-extern "C" bool BSPathManager_Resume(char** a1);  // 1411f3b30
-extern "C" void NavMeshObstacleManager_ProcessRemovedReferences(char* a1);  // 1404cb000
-extern "C" void NavMeshObstacleManager_ProcessNewReferences(char* a1);  // 1404cade0
-extern "C" void sub_1404cd200(char* a1);
-extern "C" void sub_1404cda60(char* a1);
-extern "C" void NavMeshObstacleManager_ProcessAllObstacles(char* a1);  // 1404cb4e0
-extern "C" unsigned long NavMeshObstacleManager_ProcessDeactivatedObstacles(char* a1);  // 1404cb340
-extern "C" void NavMeshObstacleManager_ProcessActivatedObstacles(char* a1);  // 1404cb130
-extern "C" void NavMeshObstacleManager_ProcessMovingReferences(NavMeshObstacleManager* a1);  // 1404cb660
-extern "C" void BSPathManager_RequestPause(__int64* a1);  // 1411f39b0
+extern "C" unsigned int sub_1404d4510(char* self);
+extern "C" unsigned int NavMeshObstacleManager_GetBackgroundTaskCount(char* self);  // 1404d3f50
+extern "C" long long NavMeshObstacleManager_ProcessClosedDoors(char* self);  // 1404cd090
+extern "C" unsigned char NavMeshObstacleManager_SwapNavmeshes(char* self);  // 1404cbc60
+extern "C" char NavMeshObstacleManager_DeleteCurrentTasks(void* self);  // 1404cd150
+extern "C" void NavMeshObstacleManager_QueueTasks(char* self);  // 1404cb8f0
+extern "C" bool BSPathManager_Resume(char** objHandle);  // 1411f3b30
+extern "C" void NavMeshObstacleManager_ProcessRemovedReferences(char* self);  // 1404cb000
+extern "C" void NavMeshObstacleManager_ProcessNewReferences(char* self);  // 1404cade0
+extern "C" void sub_1404cd200(char* self);
+extern "C" void sub_1404cda60(char* self);
+extern "C" void NavMeshObstacleManager_ProcessAllObstacles(char* self);  // 1404cb4e0
+extern "C" unsigned long NavMeshObstacleManager_ProcessDeactivatedObstacles(char* self);  // 1404cb340
+extern "C" void NavMeshObstacleManager_ProcessActivatedObstacles(char* self);  // 1404cb130
+extern "C" void NavMeshObstacleManager_ProcessMovingReferences(NavMeshObstacleManager* self);  // 1404cb660
+extern "C" void BSPathManager_RequestPause(__int64* self);  // 1411f39b0
 namespace {
 struct TagScope_1404c9e50 {
     unsigned old;
@@ -409,7 +409,7 @@ struct LockGuard_1404c9e50 {
     }
 };
 }
-extern "C" void BSPathManager_Pause(void* a1);  // 1411f3a00
+extern "C" void BSPathManager_Pause(void* objRef);  // 1411f3a00
 namespace {
 
 struct TagScope_1404ca020 {
@@ -1127,8 +1127,8 @@ static_assert(sizeof(Struct_1404ca3e0_a1) == 0x1F0, "Struct_1404ca3e0_a1 layout"
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(char* a);  // 1402bcd60
 extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);  // 1402d46a0
-extern "C" int sub_1404d1910(char* a1, char** a2);
-extern "C" long long ObstacleTaskData_PrintDebugText(void* a1, unsigned int a2, void* a3);  // 1404d6370
+extern "C" int sub_1404d1910(char* ref, char** logger);
+extern "C" long long ObstacleTaskData_PrintDebugText(void* self, unsigned int a2, void* printer);  // 1404d6370
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" char str_1418dbcf0[];

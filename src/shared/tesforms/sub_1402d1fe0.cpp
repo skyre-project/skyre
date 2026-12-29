@@ -33,9 +33,9 @@ extern "C" long long DAT_1431df250;
 extern "C" long long DAT_1431df240;
 extern "C" long long DAT_1431df258;
 extern "C" long long DAT_14219e5e8;
-extern "C" long long NiPointer_TESObjectREFR_dtor(void* param_1);  // 14017bca0
-extern "C" void TESObjectCELL_AttachReference3D(long long param_1, long long* param_2);  // 1402d77d0
-extern "C" void ModelLoader_QueueReference(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4);  // 140195c90
+extern "C" long long NiPointer_TESObjectREFR_dtor(void* slot);  // 14017bca0
+extern "C" void TESObjectCELL_AttachReference3D(long long self, long long* placedRef);  // 1402d77d0
+extern "C" void ModelLoader_QueueReference(void* self, TESObjectREFR* ref, unsigned int lodLevel, char param_4);  // 140195c90
 extern "C" bool TESObjectREFR_IsProceduralWater(TESObjectREFR* self);  // 1402e3f50
 
 extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct_14017bca0* formSlot /* src: GUESS (medium) */) {

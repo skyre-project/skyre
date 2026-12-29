@@ -8,7 +8,7 @@
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" char std_vector_Buy_73840(long long* a1, unsigned long long a2);  // 141273840
+extern "C" char std_vector_Buy_73840(long long* self, unsigned long long capacity);  // 141273840
 extern "C" __declspec(noreturn) void std_vector_Xlen_74320();
 
 namespace {

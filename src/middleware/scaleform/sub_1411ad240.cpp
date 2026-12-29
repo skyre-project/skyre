@@ -1,17 +1,17 @@
 // name: png_write_chunk_end  // src: GUESS (confidence: medium) (libpng: writes the CRC of a chunk, the highest byte first)
 // sub_1411ad240: null-guarded helper sequence; tail-hashes self+0x238 big-endian into sub_1411a1850.
 #include "types/Struct_141196a30.h"
-extern "C" void png_write_chunk_start(char* self, long long a2, unsigned int a3);  // 1411ad380
+extern "C" void png_write_chunk_start(char* self, long long data, unsigned int value);  // 1411ad380
 extern "C" void png_calculate_crc(char* self, const unsigned char*, unsigned);  // 141196a30
 extern "C" long long png_write_data_a1850(char* self, const unsigned char* buf, long long n);  // 1411a1850
 
-extern "C" long long sub_1411ad240(Struct_141196a30* a1, long long a2, long long a3, long long a4) {
+extern "C" long long sub_1411ad240(Struct_141196a30* a1, long long a2, long long a3, long long length /* src: GUESS (medium) */) {
     if (!a1)
         return 0;
-    png_write_chunk_start((char*)a1, a2, a4);
-    if (a3 && a4) {
-        ((void (*)(char*, long long, long long))png_calculate_crc)((char*)a1, a3, a4);
-        png_write_data_a1850((char*)a1, (const unsigned char*)a3, a4);
+    png_write_chunk_start((char*)a1, a2, length);
+    if (a3 && length) {
+        ((void (*)(char*, long long, long long))png_calculate_crc)((char*)a1, a3, length);
+        png_write_data_a1850((char*)a1, (const unsigned char*)a3, length);
     }
     unsigned int v = a1->unk238;
     unsigned char b[4];

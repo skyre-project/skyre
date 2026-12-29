@@ -38,7 +38,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char a2) {
+extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char flags /* src: GUESS (medium) */) {
     Struct_140d7d130_self* self = p;
     self->__vftable = GFxMovieDataDef_vftable;
     self->__vftable_GFxResourceReport = GFxMovieDataDef_vftable_GFxResourceReport;
@@ -54,8 +54,8 @@ extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char a2) {
         (*(void (**)(void*, void*))(*(char**)v + 0x10))(v, self->unk30);
     self->__vftable_GFxResourceReport = GFxResourceReport_vftable;
     self->__vftable = GFxResource_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
             return p;
         }

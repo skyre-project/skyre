@@ -17,7 +17,7 @@ extern "C" void* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 extern "C" void GFxValue_ctor_fcc30(void* self, void* arg);  // 140cfcc30
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
-extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
+extern "C" unsigned int* GFxTextFormat_Merge(long long self, unsigned int* param_2, long long addedFormat);  // 140dffb60
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240

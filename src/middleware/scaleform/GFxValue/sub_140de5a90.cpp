@@ -70,7 +70,7 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
-extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* a1, char* a2, char a3, int a4);  // 140ddd540
+extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(char* self, char* environment, char a3, int blurMode);  // 140ddd540
 
 extern "C" char vtbl_141a3af00[];
 extern "C" char vtbl_141a3af48[];

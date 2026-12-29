@@ -15,7 +15,7 @@ struct Struct_140c4bdb0_a1 {
 };
 static_assert(sizeof(Struct_140c4bdb0_a1) == 0x20, "Struct_140c4bdb0_a1 layout");
 }
-extern "C" __int64 hkaQuantizedAnimation_sampleFullPose_4bef0(void* a1, char* p1, char* p2, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, __int64 a8, __int64 a9, __int64 a10, __int64 a11, float t, char a13, int a14);  // 140c4bef0
+extern "C" __int64 hkaQuantizedAnimation_sampleFullPose_4bef0(void* header, char* frame0, char* frame1, __int64 poseOut, __int64 floatsOut, __int64 transformWeights, __int64 floatWeights, __int64 refPose, __int64 refFloats, __int64 poseA, __int64 poseB, __int64 floatsA, __int64 floatsB, float t, char normalize, int threshold);  // 140c4bef0
 
 extern "C" __int64 sub_140c4bdb0(Struct_140c4bdb0_a1* self /* src: GUESS (medium) */, char* bonesOut, __int64 floatsOut, __int64 boneWeightsOut, __int64 floatWeightsOut, __int64 referencePose, __int64 referenceFloats, __int64 bonesScratch0, __int64 bonesScratch1, __int64 floatsScratch0, __int64 floatsScratch1, float value /* src: GUESS (low) */, char useSlerp, int frameSteppingTolerance) {
     unsigned int curIv = self->unk06 - 2;

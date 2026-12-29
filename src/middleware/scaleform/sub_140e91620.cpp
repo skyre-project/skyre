@@ -183,7 +183,7 @@ struct Struct_140e91620_b {
 static_assert(sizeof(Struct_140e91620_b) == 0x10, "Struct_140e91620_b layout");
 }
 
-extern "C" void GArrayUnsafeBase_Reserve_8e020(void** a1, unsigned long long a2, unsigned long long a3);  // 140e8e020
+extern "C" void GArrayUnsafeBase_Reserve_8e020(void** self, unsigned long long capacity, unsigned long long extraTail);  // 140e8e020
 extern "C" long long GArrayPagedBase_allocatePage_8ee60(void* self, unsigned long long idx);  // 140e8ee60
 
 namespace {
@@ -209,10 +209,11 @@ inline void trackId(char* a1, unsigned id) {
 }
 }  // namespace
 
-extern "C" int sub_140e91620(Struct_140e91620_a1* a1, float a2, float a3, unsigned a4, int a5) {
-    int v5 = a5;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140e91620(Struct_140e91620_a1* a1, float a2, float a3, unsigned start /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
+    int v5 = count;
     long long v6 = 0;
-    unsigned v7 = (a5 != 0);
+    unsigned v7 = (count != 0);
     unsigned v8 = 0;
     a1->unk1A8 = 0x3FFFFFFFull;
     a1->unk148 = 0;
@@ -265,7 +266,7 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* a1, float a2, float a3, unsign
 
     // insert the new edges, ordered by (x top, x bottom)
     for (; v5; --v5) {
-        Struct_140e91620_ne* ne = (Struct_140e91620_ne*)((char**)a1->unkD8)[a4++];
+        Struct_140e91620_ne* ne = (Struct_140e91620_ne*)((char**)a1->unkD8)[start++];
         Struct_140e91620_seg* seg = (Struct_140e91620_seg*)ne->unk00;
         unsigned va = *(unsigned*)seg;
         unsigned vb = seg->unk04;
@@ -357,10 +358,10 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* a1, float a2, float a3, unsign
                     if (v69->unk10 >= v68->unk10) break;
                     if (!*v58) {
                         if ((char*)v66 != (char*)&a1->unk128) {
-                            unsigned long long v70 = a1->unk118;
-                            GArrayUnsafeBase_Reserve_8e020(&a1->unk128, v70, 0);
-                            a1->unk130 = v70;
-                            if (v70) memmove(a1->unk128, *(void**)v66, 8 * v70);
+                            unsigned long long capacity = a1->unk118;
+                            GArrayUnsafeBase_Reserve_8e020(&a1->unk128, capacity, 0);
+                            a1->unk130 = capacity;
+                            if (capacity) memmove(a1->unk128, *(void**)v66, 8 * capacity);
                             v65 = v99;
                         }
                         unsigned v71 = 0;
@@ -397,12 +398,12 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* a1, float a2, float a3, unsign
                     }
                     if (v76 > a3) rec.x = a3;
                     unsigned long long v77 = *v58;
-                    unsigned long long v78 = v77 >> 6;
-                    if (v78 >= a1->unk178) {
-                        GArrayPagedBase_allocatePage_8ee60(&a1->unk170, v78);
+                    unsigned long long idx = v77 >> 6;
+                    if (idx >= a1->unk178) {
+                        GArrayPagedBase_allocatePage_8ee60(&a1->unk170, idx);
                         v77 = *v58;
                     }
-                    char* recs = ((char**)a1->unk188)[v78];
+                    char* recs = ((char**)a1->unk188)[idx];
                     Struct_140e91620_dst* dst = &((Struct_140e91620_dst*)recs)[(v77 & 0x3F)];
                     dst->unk00 = rec.a;
                     dst->unk04 = rec.b;

@@ -14,32 +14,32 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int el
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void ConstructElem34Range(void* arr, unsigned first, unsigned count);  // 141251a00
 
-extern "C" unsigned char sub_141251cc0(Struct_141251cc0_a1* self /* src: GUESS (medium) */, unsigned a2) {
+extern "C" unsigned char sub_141251cc0(Struct_141251cc0_a1* self /* src: GUESS (medium) */, unsigned want /* src: GUESS (medium) */) {
     unsigned char r = 1;
     unsigned unk10, unk08;
-    if (a2 == 0)
+    if (want == 0)
         goto store;
     unk10 = self->unk10;
-    if (a2 == unk10)
+    if (want == unk10)
         goto store;
     unk08 = self->unk08;
-    if (a2 > unk08) {
+    if (want > unk08) {
         bool ok;
         if (unk08)
-            ok = BSTArrayHeapAllocator_Reallocate((void**)self, a2, unk10, 0, 0, 0x34);
+            ok = BSTArrayHeapAllocator_Reallocate((void**)self, want, unk10, 0, 0, 0x34);
         else
-            ok = BSTArrayHeapAllocator_Allocate((void**)self, a2, 0x34);
+            ok = BSTArrayHeapAllocator_Allocate((void**)self, want, 0x34);
         r = ok;
         if (!ok)
             return r;
         unk10 = self->unk10;
         goto grow;
     }
-    if (a2 < unk10)
+    if (want < unk10)
         goto store;
 grow:
-    ConstructElem34Range(self, unk10, a2 - unk10);
+    ConstructElem34Range(self, unk10, want - unk10);
 store:
-    self->unk10 = a2;
+    self->unk10 = want;
     return r;
 }

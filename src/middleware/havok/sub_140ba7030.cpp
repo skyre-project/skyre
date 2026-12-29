@@ -12,10 +12,10 @@ extern "C" void hkpFirstPersonGun_ctor_a6ad0(hkpFirstPersonGun* a, int b);  // 1
 extern "C" char* sub_140ba7550(char* a);
 extern "C" void hkQueue_hkpRigidBody_setCapacity(void* a, unsigned int b);  // 140ba7640
 
-extern "C" hkpBallGun* sub_140ba7030(hkpBallGun* a1, int a2) {
-    hkpFirstPersonGun_ctor_a6ad0(a1, a2);
+extern "C" hkpBallGun* sub_140ba7030(hkpBallGun* a1, int flag /* src: GUESS (low) */) {
+    hkpFirstPersonGun_ctor_a6ad0(a1, flag);
     *(void**)a1 = hkpBallGun_vftable;
-    if (a2) {
+    if (flag) {
         a1->type = 1;
         hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = v->heap;

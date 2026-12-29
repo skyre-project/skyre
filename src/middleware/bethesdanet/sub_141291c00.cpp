@@ -23,13 +23,13 @@ extern "C" __declspec(dllimport) int __stdio_common_vsprintf(
     unsigned __int64 options, char* buffer, size_t bufferCount,
     const char* format, void* locale, va_list argList);
 
-extern "C" int sub_141291c00(Struct_141291c00_a1* a1, const char* a2, ...) {
+extern "C" int sub_141291c00(Struct_141291c00_a1* a1, const char* format /* src: GUESS (low) */, ...) {
     char buffer[1064];
     va_list va;
-    va_start(va, a2);
+    va_start(va, format);
 
     uint64_t* opts = (uint64_t*)crt_local_stdio_printf_options();
-    int res = __stdio_common_vsprintf(*opts | 1ULL, buffer, -1, a2, nullptr, va);
+    int res = __stdio_common_vsprintf(*opts | 1ULL, buffer, -1, format, nullptr, va);
     if (res < 0) {
         res = -1;
     }

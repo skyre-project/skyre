@@ -99,7 +99,7 @@ struct CallbackFrame {
 };
 }
 
-extern "C" long long sub_1413062e0(Struct_1413062e0_a1* a1) {
+extern "C" long long sub_1413062e0(Struct_1413062e0_a1* session /* src: GUESS (medium) */) {
     Struct_1413062e0_base* base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
     Struct_1413062e0_v3* v3 = (Struct_1413062e0_v3*)base->unk1A70;
     if (!v3)
@@ -114,7 +114,7 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* a1) {
     long long ns_sec = (counter / freq) * 1000000000LL;
     long long ns_rem = ((counter % freq) * 1000000000LL) / freq;
     long long now = ns_sec + ns_rem;
-    if (a1->unk30 >= now)
+    if (session->unk30 >= now)
         return ns_rem;
 
     base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
@@ -154,7 +154,7 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* a1) {
 
     {
         SharedPtrPair res;
-        bnet_Telemetry_SendEventType4(&res, a1, 1, g_bnet_TelemetryPlayerTimeoutMs, &cb);
+        bnet_Telemetry_SendEventType4(&res, session, 1, g_bnet_TelemetryPlayerTimeoutMs, &cb);
     }
 
     if (cb.f_80) {
@@ -176,6 +176,6 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* a1) {
     long long sec2 = counter2 / freq2;
     long long rem2 = ((counter2 % freq2) * 1000000000LL) / freq2;
     long long next_time = (sec2 * 1000LL + delay) * 1000000LL + rem2;
-    a1->unk30 = next_time;
+    session->unk30 = next_time;
     return next_time;
 }

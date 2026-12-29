@@ -6,7 +6,7 @@
 
 extern "C" char DAT_1419eb208[];
 extern "C" float DAT_1420c2ec0;
-extern "C" void sub_140b42a50(void* self, float a4);
+extern "C" void sub_140b42a50(void* self, float baseValue);
 extern "C" void hkpCylinderShape_calcPerpendiculars(void* self);  // 140b43930
 
 extern "C" void* sub_140b42980(hkpCylinderShape* self, const void* vertexA, const void* vertexB, float cylinderRadius, float value1 /* src: GUESS (low) */) {

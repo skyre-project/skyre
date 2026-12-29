@@ -47,7 +47,7 @@ struct Struct_140e24b00_a1_2 {
 static_assert(sizeof(Struct_140e24b00_a1_2) == 0x60, "Struct_140e24b00_a1_2 layout");
 }
 
-extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* a1);  // 140e2a5f0
+extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* self);  // 140e2a5f0
 
 namespace {
 __forceinline unsigned nibble(char* a1) {

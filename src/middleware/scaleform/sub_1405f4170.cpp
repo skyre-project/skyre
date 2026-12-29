@@ -23,9 +23,9 @@ struct Struct_1405f4170_subObj {
 static_assert(sizeof(Struct_1405f4170_subObj) == 0x40, "Struct_1405f4170_subObj layout");
 }
 
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
-extern "C" char* BNETRequestList_AppendRequest(int a1, const char* a2, void* a3, char** a4);  // 1405fcf60
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
+extern "C" char* BNETRequestList_AppendRequest(int id, const char* name, void* a3, char** head);  // 1405fcf60
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
 extern "C" char vtbl_1418efac8[];
@@ -50,10 +50,10 @@ struct MethodPtr {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int a2, unsigned int a3, MethodPtr* a4, unsigned char* a5) {
+extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int requestCode /* src: GUESS (medium) */, unsigned int a3, MethodPtr* a4, unsigned char* srcName /* src: GUESS (medium) */) {
     char* mgr = static_cast<char*>(BSWin32SystemUtility_func());
     if (mgr[0x11f] == 0) {
-        BNETRequester_QueueRequestResponse(a1, a2, a5, 0x30);
+        BNETRequester_QueueRequestResponse(a1, requestCode, srcName, 0x30);
         return 0xFFFFFFFFFFFFFFFFULL;
     }
 
@@ -64,13 +64,13 @@ extern "C" unsigned long long sub_1405f4170(long long a1, unsigned int a2, unsig
 
     long long res = a4->fn(g_pBSPlatform_BSBethesdaPlatform + a4->adj, a3, fnObj);
     if (res == -1) {
-        BNETRequester_QueueRequestResponse(a1, a2, a5, 2);
+        BNETRequester_QueueRequestResponse(a1, requestCode, srcName, 2);
     } else {
         Struct_1405f4170_subObj* subObj = (Struct_1405f4170_subObj*)(a1 + 8);
         Struct_1405f4170_entry* entry;
         {
             CritSecLock lock(reinterpret_cast<CRITICAL_SECTION*>((char*)&subObj->unk10));
-            entry = (Struct_1405f4170_entry*)BNETRequestList_AppendRequest(a2, reinterpret_cast<const char*>(a5), reinterpret_cast<void*>(res), reinterpret_cast<char**>(subObj));
+            entry = (Struct_1405f4170_entry*)BNETRequestList_AppendRequest(requestCode, reinterpret_cast<const char*>(srcName), reinterpret_cast<void*>(res), reinterpret_cast<char**>(subObj));
             ++(*(unsigned int*)&subObj->unk38);
         }
         if (entry) {

@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1415ea1c0_tag) == 0x48, "Struct_1415ea1c0_tag layout
 }
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_1415e7590(uint64_t* a1, uint64_t a2);
+extern "C" void sub_1415e7590(uint64_t* self, uint64_t value);
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

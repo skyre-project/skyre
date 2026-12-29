@@ -17,6 +17,7 @@ extern "C" int DAT_1420d5024;
 
 typedef int (*vfmt_t)(char*, unsigned long long, const char*, void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_14128dce0(long long* object /* src: GUESS (low) */, const char* a2, void* a3) {
     int result = ((vfmt_t)&bnet_FormatText_Thunk)(nullptr, 0, a2, a3);
     if (result >= 0) {
@@ -26,8 +27,8 @@ extern "C" int sub_14128dce0(long long* object /* src: GUESS (low) */, const cha
         unsigned long long maxLength = (capacityEnd == object[0]) ? 0x7F : (unsigned long long)(capacityEnd - object[0] - 1);
         unsigned long long v12 = 0x80;
         if (savedResult > maxLength) {
-            unsigned long long v13 = savedResult + 1;
-            if (v13 > 0x80) {
+            unsigned long long capacity = savedResult + 1;
+            if (capacity > 0x80) {
                 if (!((unsigned char (*)(char*))&sub_141258690)((char*)3)) {
                     if (g_bnet_Logger_pCallback && g_bnet_LogCategoryLevels[g_bnet_LogCategory_BdkMemory] <= 3)
                         bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_FixedStringSizeExceededOriginalCapacity);
@@ -36,10 +37,10 @@ extern "C" int sub_14128dce0(long long* object /* src: GUESS (low) */, const cha
                 }
                 capacityEnd = object[2];
                 buffer = (char*)object[0];
-                if (v13 > (unsigned long long)(capacityEnd - object[0])) {
-                    if (v13 > 0x7FFFFFFFFFFFFFFFULL)
+                if (capacity > (unsigned long long)(capacityEnd - object[0])) {
+                    if (capacity > 0x7FFFFFFFFFFFFFFFULL)
                         std_vector_Xlen_74120();
-                    std_vector_Reallocate_8d7f0(object, v13);
+                    std_vector_Reallocate_8d7f0(object, capacity);
                     capacityEnd = object[2];
                     buffer = (char*)object[0];
                 }

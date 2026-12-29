@@ -12,7 +12,7 @@ extern "C" char str_1419bfe6c[];
 extern "C" char DAT_1419bf4d0[];
 
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, void* p, unsigned long long key);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkOstream_hkOstream_FromMemory(void* a, void* b, unsigned int n, bool c);  // 140aaed20
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* s);  // 140aaf000

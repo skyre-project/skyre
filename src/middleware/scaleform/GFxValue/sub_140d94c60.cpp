@@ -3,7 +3,7 @@
 #include "types/GFxEditTextCharacter.h"
 // Opaque_140d94c60_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d94c60_a2;
-extern "C" bool GFxASCharacter_IsFocusAllowed_35f30(void* a1, void* a2, unsigned int a3);  // 140d35f30
+extern "C" bool GFxASCharacter_IsFocusAllowed_35f30(void* self, void* proot, unsigned int controllerIdx);  // 140d35f30
 
 extern "C" bool sub_140d94c60(GFxEditTextCharacter* self, Opaque_140d94c60_a2* proot, unsigned int controllerIdx) {
     int v = self->unk1B0;

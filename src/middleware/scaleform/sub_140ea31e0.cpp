@@ -31,29 +31,30 @@ struct Struct_140ea31e0_rec {
 };
 static_assert(sizeof(Struct_140ea31e0_rec) == 0x10, "Struct_140ea31e0_rec layout");
 }
-extern "C" void* FindEntryById(void* a1, bool a2);  // 140ea47c0
-extern "C" long long libScePad_GetFeatureReport(int a1, void* a2, unsigned short a3);  // 140ea60f0
+extern "C" void* FindEntryById(void* id, bool requireActive);  // 140ea47c0
+extern "C" long long libScePad_GetFeatureReport(int handle, void* report, unsigned short size);  // 140ea60f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140ea31e0(void* a1, Struct_140ea31e0_out* out) {
-    unsigned long long v5[8];
+    unsigned long long report[8];
     unsigned char* b;
     Struct_140ea31e0_rec* rec = (Struct_140ea31e0_rec*)FindEntryById(a1, true);
     if (!rec)
         return 0x80920007u;
-    v5[0] = 0;
-    v5[1] = 0;
-    v5[2] = 0;
-    v5[3] = 0;
-    v5[4] = 0;
-    v5[5] = 0;
-    v5[6] = 0;
-    v5[7] = 0;
-    b = (unsigned char*)v5;
+    report[0] = 0;
+    report[1] = 0;
+    report[2] = 0;
+    report[3] = 0;
+    report[4] = 0;
+    report[5] = 0;
+    report[6] = 0;
+    report[7] = 0;
+    b = (unsigned char*)report;
     b[0] = 0x12;
-    if (libScePad_GetFeatureReport(rec->unk08, v5, 0x10))
+    if (libScePad_GetFeatureReport(rec->unk08, report, 0x10))
         return 0x809200FFu;
     out->unk00 = 0;
-    b = (unsigned char*)v5;
+    b = (unsigned char*)report;
     *((unsigned char*)((Struct_140ea31e0_out_2*)out)->unk00) = b[6];
     *((unsigned char*)((Struct_140ea31e0_out_2*)out)->unk01) = b[5];
     *((unsigned char*)((Struct_140ea31e0_out_2*)out)->unk02) = b[4];

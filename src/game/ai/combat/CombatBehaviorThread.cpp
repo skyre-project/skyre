@@ -101,9 +101,9 @@ extern "C" void* CombatBehaviorTreeManager_func(void);  // 140564db0
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned count);  // 140637e70
 extern "C" void CombatBehaviorController_QueueThread(char* self, long long item);  // 14086e1c0
-extern "C" void* CombatBehaviorController_RemoveThread(CombatBehaviorController* a1, CombatBehaviorThread* a2);  // 14086e2a0
-extern "C" __int64 CombatBehaviorTreeManager_FindRootNode(char* a1, unsigned long long* a2);  // 140874660
-extern "C" __int64 CombatBehaviorTreeNode_FindChild(void* a1, unsigned long long* a2);  // 1408754d0
+extern "C" void* CombatBehaviorController_RemoveThread(CombatBehaviorController* self, CombatBehaviorThread* target);  // 14086e2a0
+extern "C" __int64 CombatBehaviorTreeManager_FindRootNode(char* self, unsigned long long* key);  // 140874660
+extern "C" __int64 CombatBehaviorTreeNode_FindChild(void* self, unsigned long long* keyPtr);  // 1408754d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -157,7 +157,7 @@ static_assert(sizeof(Struct_140875d90_tls_6a0) == 0x160, "Struct_140875d90_tls_6
 // Opaque_140875d90_mgr3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140875d90_mgr3;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool TESRace_QCanUseWeapons(TESRace* a1);  // 1403e82e0
+extern "C" bool TESRace_QCanUseWeapons(TESRace* self);  // 1403e82e0
 extern "C" int Actor_GetActorConfidence(Actor* self);  // 14069d1c0
 extern "C" bool CombatUtilities_IsActorUsingUnarmed(Actor* a1);  // 140868da0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);  // 14086a730
@@ -305,11 +305,11 @@ struct Struct_14088cff0_cache {
 };
 static_assert(sizeof(Struct_14088cff0_cache) == 0x118, "Struct_14088cff0_cache layout");
 }
-extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, long long param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, long long actor, long long form, long long filterRef, unsigned param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" void ActorEquipManager_UnequipSlot(void* self, Actor* actor, BGSEquipSlot* x, bool flag);  // 1406dce50
-extern "C" bool CombatInventoryItemDataMap_GetCount_247e0(char* a1, void* a2);  // 1408247e0
-extern "C" void CombatBehaviorAccessors_Fail(char* a1, char* a2);  // 1408728f0
-extern "C" char CombatBehaviorEquipContext_EquipItem(char* a1);  // 14088ce20
+extern "C" bool CombatInventoryItemDataMap_GetCount_247e0(char* self, void* target);  // 1408247e0
+extern "C" void CombatBehaviorAccessors_Fail(char* unusedArg, char* a2);  // 1408728f0
+extern "C" char CombatBehaviorEquipContext_EquipItem(char* self);  // 14088ce20
 extern "C" void* DAT_1431a42f8;
 extern "C" TESObjectWEAP* DAT_1431df2c0;
 
@@ -492,7 +492,7 @@ static_assert(sizeof(Struct_14088d8b0_hash_table) == 0x38, "Struct_14088d8b0_has
 }
 extern "C" float DAT_141b5be6c;
 extern "C" char DAT_1420b9e90[];
-extern "C" bool CombatState_CheckTargetEngaged(void* a1);  // 140856750
+extern "C" bool CombatState_CheckTargetEngaged(void* self);  // 140856750
 namespace {
 struct HashNode {
     void* key;
@@ -586,7 +586,7 @@ struct Struct_1408b5a10_dialogueState {
 };
 static_assert(sizeof(Struct_1408b5a10_dialogueState) == 0xD8, "Struct_1408b5a10_dialogueState layout");
 }
-extern "C" char sub_1406cbc60(Actor* a1, int a2);
+extern "C" char sub_1406cbc60(Actor* self, int a2);
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" unsigned char CombatBehaviorThread_GetAscendingUpdate(char* a);  // 140873070
 extern "C" bool CombatBehaviorContextMagic_CheckDualCastSpells(char* a);  // 1408b4d00
@@ -624,14 +624,14 @@ extern "C" float DAT_1420a2a70;
 extern "C" float DAT_1420a2ff8;
 extern "C" float DAT_1420a3010;
 extern "C" float DAT_1420a3028;
-extern "C" float Actor_GetHeadTrackConeAngle(Actor* a1);  // 1406a4150
-extern "C" bool Actor_CanSpeakVoiceLine(char* a1);  // 1406cbbf0
+extern "C" float Actor_GetHeadTrackConeAngle(Actor* self);  // 1406a4150
+extern "C" bool Actor_CanSpeakVoiceLine(char* self);  // 1406cbbf0
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
-extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a1);  // 1408b4860
+extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* self);  // 1408b4860
 extern "C" unsigned char CombatBehaviorContextMagic_CheckRange(char* a);  // 1408b49e0
-extern "C" unsigned char CombatBehaviorContextMagic_CheckDetection(CombatBehaviorTreeNodeObjectBase* a1);  // 1408b4a00
-extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* a1, float x);  // 1408b4b00
-extern "C" bool CombatBehaviorContextShout_CastShout(CombatBehaviorTreeNodeObjectBase* a1);  // 1408d0c40
+extern "C" unsigned char CombatBehaviorContextMagic_CheckDetection(CombatBehaviorTreeNodeObjectBase* self);  // 1408b4a00
+extern "C" char CombatBehaviorContextMagic_CheckAim(CombatBehaviorTreeNode* self, float x);  // 1408b4b00
+extern "C" bool CombatBehaviorContextShout_CastShout(CombatBehaviorTreeNodeObjectBase* self);  // 1408d0c40
 namespace {
 
 struct HandleEntry {

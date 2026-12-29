@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1410b2870_a2) == 0x18, "Struct_1410b2870_a2 layout")
 }
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 extern "C" void* hkpMoppCompilerInput_ctor(void* a1);  // 1410ec5f0
-extern "C" void* hkpMoppUtility_buildCode(void* a1, char* a2, void* a3);  // 1410ec6c0
+extern "C" void* hkpMoppUtility_buildCode(void* container, char* input, void* reindexedTerminals);  // 1410ec6c0
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141865eb0[];
 extern "C" char vtbl_141a8d9c0[];

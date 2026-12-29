@@ -104,17 +104,17 @@ extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" unsigned long long GString_GetLength(Struct_140cfea00* p);  // 140cfeb40
-extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
+extern "C" void* GString_Substring(unsigned long long* str, void** out, unsigned long long start, unsigned long long end);  // 140cff530
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
 extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
 extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" long long GFxLogBase_GFxLog_LogScriptWarning(void* a1, void* a2, ...);  // 140d4c2b0
-extern "C" bool GFxMovieDefImpl_GetExportedResource(char* a1, void** a2, unsigned long long a3, void* a4);  // 140d7f870
+extern "C" long long GFxLogBase_GFxLog_LogScriptWarning(void* self, void* format, ...);  // 140d4c2b0
+extern "C" bool GFxMovieDefImpl_GetExportedResource(char* a1, void** pdata, unsigned long long a3, void* a4);  // 140d7f870
 extern "C" char* GFxShapeWithStyles_ctor_249e0(void* p, unsigned int flags);  // 140e249e0
 extern "C" void GFxResource_AddRef_26370(void* p);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
-extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
+extern "C" long long GFxShapeWithStyles_SetToImage(char* self, char* pimage, char bilinear);  // 140e2b960
 
 extern "C" void* DAT_143275ae0;
 extern "C" char vtbl_141a2b938[];

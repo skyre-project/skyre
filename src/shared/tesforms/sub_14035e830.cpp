@@ -24,13 +24,13 @@ static_assert(sizeof(Struct_14035e830_refBase) == 0x38, "Struct_14035e830_refBas
 }
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
+extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int flagMask, char setValue, char p4);  // 1401dd2c0
 extern "C" void TESActorBaseData_SetLevel(TESActorBaseData* a, void* b);  // 1401dd430
 extern "C" void sub_1401dd450(void* a, void* b);
 extern "C" void sub_1401dd470(void* a, void* b);
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" void sub_140237be0(InventoryChanges* param_1);
-extern "C" long long sub_14078e1a0(void* a1, int a2);
+extern "C" void sub_140237be0(InventoryChanges* self);
+extern "C" long long sub_14078e1a0(void* self, int newLevel);
 extern "C" void TESNPC_InitDefaultWorn(TESNPC* a, Actor* b, char c, char d, char e, char f);  // 1403c4440
 extern "C" char DAT_1420de278[];
 extern "C" char DAT_1420de3d0[];

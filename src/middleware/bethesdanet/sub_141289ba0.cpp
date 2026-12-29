@@ -2,7 +2,7 @@
 // Iterates [first,last) in 0x40-byte strides, calling sub_1412895e0 on each element.
 extern "C" void Record_dtor(void* p);  // 1412895e0
 
-extern "C" void sub_141289ba0(void* a1, char* first, char* last) {
+extern "C" void sub_141289ba0(void* allocator /* src: GUESS (low) */, char* first, char* last) {
     if (first != last) {
         char* p = first;
         do {

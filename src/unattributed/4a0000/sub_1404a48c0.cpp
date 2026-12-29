@@ -26,7 +26,7 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" void* BGSPackageDataList_GetByUID(void* a1, unsigned int a2);  // 14044bcd0
+extern "C" void* BGSPackageDataList_GetByUID(void* self, unsigned int key);  // 14044bcd0
 
 extern "C" const char* DAT_1420b2c90[];
 extern "C" unsigned int DAT_14219e55c;

@@ -8,7 +8,7 @@ struct Struct_141465850_self {
 };
 static_assert(sizeof(Struct_141465850_self) == 0x10, "Struct_141465850_self layout");
 }
-extern "C" unsigned long long* bnet_std_Functional_ctor_5d800(void* guard, void* src, void* a3, unsigned long long a4);  // 14145d800
+extern "C" unsigned long long* bnet_std_Functional_ctor_5d800(void* guard, void* src, void* buffer, unsigned long long room);  // 14145d800
 
 namespace {
 struct Guard2 {
@@ -21,10 +21,10 @@ struct Guard2 {
 }
 
 // move-out of a (ptr,ptr) pair via callee-filled guard, then run guard release
-extern "C" unsigned long long* sub_141465850(Struct_141465850_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141465850(Struct_141465850_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard2 g;
     void* v9 = self->unk08;
-    unsigned long long* v = bnet_std_Functional_ctor_5d800(&g, &v9, a3, a4);
+    unsigned long long* v = bnet_std_Functional_ctor_5d800(&g, &v9, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

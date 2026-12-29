@@ -3,9 +3,9 @@
 extern "C" void bnet_SessionSteps_dtor(void* p);  // 1414322e0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" void* sub_1413c92f0(void* a1, char a2) {
-    bnet_SessionSteps_dtor(a1);
-    if ((a2 & 1) != 0)
-        operator_delete_sized(a1, 0x1b8);
-    return a1;
+extern "C" void* sub_1413c92f0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    bnet_SessionSteps_dtor(self);
+    if ((flags & 1) != 0)
+        operator_delete_sized(self, 0x1b8);
+    return self;
 }

@@ -41,9 +41,9 @@ static_assert(sizeof(Struct_141243e70_scrapArray) == 0x20, "Struct_141243e70_scr
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" float DistancePointToLine(void* p, void* a, void* b);  // 1411f8630
-extern "C" char* BSPathingLocation_ctor_b6760(void* a1, void* a2);  // 1411b6760
+extern "C" char* BSPathingLocation_ctor_b6760(void* self, void* arLoc);  // 1411b6760
 extern "C" void* BSPathingLocation_ctor_b6600(void* out, const void* p);  // 1411b6600
-extern "C" void* BSPathBuilder_ctor_03cd0(void* a1, void* a2, const NiPoint3* a3);  // 141203cd0
+extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, const NiPoint3* arTangent);  // 141203cd0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];

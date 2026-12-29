@@ -92,7 +92,7 @@ extern "C" char TESRegionObjectList_IsInListTOL(TESRegionObjectList* list /* src
 extern "C" void* RTDynamicCast_a97da(void* obj, long edx, void* from, void* to, int flag);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420e2358[];
-extern "C" void* sub_140258f80(void* a1);
+extern "C" void* sub_140258f80(void* list);
 namespace {
 
 struct RegionObj {

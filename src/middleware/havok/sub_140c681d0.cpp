@@ -28,51 +28,51 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkPackfileData_ctor(void* o);  // 140cbf540
 extern "C" void Copier_deepCopyToNative(void* self, void** out, void* a2);  // 140c66710
-extern "C" void sub_140c66c20(void* self, void* a3);
+extern "C" void sub_140c66c20(void* self, void* registry);
 extern "C" void Copier_postFinishObjects(Struct_140c67780* self);
 extern "C" hkObjectResource* hkObjectResource_ctor(hkObjectResource* obj, void** out);  // 140cc0120
 struct hkClassNameRegistry;
-extern "C" void hkObjectResource_setClassNameRegistry(hkObjectResource* a1, hkClassNameRegistry* a2);  // 140cc0370
+extern "C" void hkObjectResource_setClassNameRegistry(hkObjectResource* self, hkClassNameRegistry* classReg);  // 140cc0370
 extern "C" void hkObjectResource_setTypeInfoRegistry(hkObjectResource* self, hkTypeInfoRegistry* a2);  // 140cc03b0
 
-extern "C" hkObjectResource* sub_140c681d0(Struct_140c67780* a1, hkDataObject* a2, hkTypeInfoRegistry* typeReg /* name src: FO4_PDB */) {
+extern "C" hkObjectResource* sub_140c681d0(Struct_140c67780* self /* src: GUESS (medium) */, hkDataObject* a2, hkTypeInfoRegistry* typeReg /* name src: FO4_PDB */) {
     void* v18[3];
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = tls->heap;
     hkObjectResource* obj = (hkObjectResource*)mgr->blockAlloc(0x98);
     obj->memSizeAndFlags = 0x98;
     void* v8 = hkPackfileData_ctor(obj);
-    void* v9 = a1->trackedData;
+    void* v9 = self->trackedData;
     if (v9 && v9 != v8)
         hkReferencedObject_RemoveReference((RefObj*)v9);
-    a1->trackedData = v8;
-    Copier_deepCopyToNative(a1, v18, a2);
+    self->trackedData = v8;
+    Copier_deepCopyToNative(self, v18, a2);
     if (v18[0]) {
-        sub_140c66c20(a1, typeReg);
-        Copier_postFinishObjects(a1);
+        sub_140c66c20(self, typeReg);
+        Copier_postFinishObjects(self);
         tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         mgr = tls->heap;
         obj = (hkObjectResource*)mgr->blockAlloc(0x30);
         obj->memSizeAndFlags = 0x30;
         hkObjectResource* v15 = hkObjectResource_ctor(obj, v18);
-        hkObjectResource_setClassNameRegistry(v15, (hkClassNameRegistry*)a1->unk68);
+        hkObjectResource_setClassNameRegistry(v15, (hkClassNameRegistry*)self->unk68);
         hkObjectResource_setTypeInfoRegistry(v15, typeReg);
-        Struct_140c681d0_p* p = (Struct_140c681d0_p*)a1->trackedData;
+        Struct_140c681d0_p* p = (Struct_140c681d0_p*)self->trackedData;
         p->unk50 = 0;
         p->unk60 = 0;
         p->unk70 = 0;
-        void* v17 = a1->trackedData;
+        void* v17 = self->trackedData;
         if (v17)
             hkReferencedObject_RemoveReference((RefObj*)v17);
-        a1->trackedData = 0;
+        self->trackedData = 0;
         return v15;
     } else {
-        Struct_140c681d0_p* p = (Struct_140c681d0_p*)a1->trackedData;
+        Struct_140c681d0_p* p = (Struct_140c681d0_p*)self->trackedData;
         p->unk50 = 0;
-        void* v11 = a1->trackedData;
+        void* v11 = self->trackedData;
         if (v11)
             hkReferencedObject_RemoveReference((RefObj*)v11);
-        a1->trackedData = 0;
+        self->trackedData = 0;
         return nullptr;
     }
 }

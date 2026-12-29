@@ -38,15 +38,15 @@ struct RcHold {
 };
 }
 
-extern "C" long long sub_1413071d0(void* unusedArg /* src: GUESS (low) */, Struct_1413071d0_a2* a2) {
+extern "C" long long sub_1413071d0(void* unusedArg /* src: GUESS (low) */, Struct_1413071d0_a2* node /* src: GUESS (low) */) {
     (void)unusedArg;
     {
-        RcHold h((RcObj*)a2->unk30);
+        RcHold h((RcObj*)node->unk30);
     }
     if (g_bnet_ModDetails_dtor_pItem) {
         void* fn = g_bnet_ModDetails_dtor_ptr;
         if (fn)
-            return ((long long (*)(void*))fn)(a2);
+            return ((long long (*)(void*))fn)(node);
     }
     return 0;
 }

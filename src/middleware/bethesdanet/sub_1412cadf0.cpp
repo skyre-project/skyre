@@ -44,10 +44,10 @@ struct CtxBuf {
 };
 }
 
-extern "C" unsigned long long sub_1412cadf0(unsigned long long unusedArg /* src: GUESS (low) */, unsigned long long a2) {
+extern "C" unsigned long long sub_1412cadf0(unsigned long long unusedArg /* src: GUESS (low) */, unsigned long long other /* src: GUESS (medium) */) {
     typedef unsigned long long (*Fn)(unsigned long long);
     char paramsStorage[1144];
-    Struct_1412cadf0_v2* callbackParams = (Struct_1412cadf0_v2*)bnet_CallbackParams_ctor_c8320(paramsStorage, a2);
+    Struct_1412cadf0_v2* callbackParams = (Struct_1412cadf0_v2*)bnet_CallbackParams_ctor_c8320(paramsStorage, other);
     unsigned long long unk00 = callbackParams->unk00;
     void* unk08 = (void*)callbackParams->unk08;
     unsigned long long unk18 = callbackParams->unk18;

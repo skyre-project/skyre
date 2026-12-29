@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1412a8280_v4) == 0x20, "Struct_1412a8280_v4 layout")
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ad83d0[];
 extern "C" char DAT_141ad83f0[];
-extern "C" long long* bnet_std_Functional_assign_acc60(long long* a1, long long* a2);  // 1412acc60
-extern "C" char* bnet_CallbackParams_ctor_ab970(char* a1, char* a2);  // 1412ab970
+extern "C" long long* bnet_std_Functional_assign_acc60(long long* target, long long* source);  // 1412acc60
+extern "C" char* bnet_CallbackParams_ctor_ab970(char* self, char* other);  // 1412ab970
 extern "C" void bnet_DeleteObject_a8fa0(void* p);  // 1412a8fa0
 
 namespace {

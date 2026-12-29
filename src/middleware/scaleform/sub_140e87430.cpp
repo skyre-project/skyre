@@ -4,13 +4,13 @@
 #include "types/GFxVertexDesc.h"
 #include "types/GFxVertexArray.h"
 
-extern "C" void* GFxVertexArray_GetFormatDescription(void* p, int a2);  // 140e86fc0
+extern "C" void* GFxVertexArray_GetFormatDescription(void* p, int format);  // 140e86fc0
 
-extern "C" char sub_140e87430(GFxVertexArray* self, int a2) {
+extern "C" char sub_140e87430(GFxVertexArray* self, int format /* src: GUESS (medium) */) {
     if (self->Size)
         return 0;
     unsigned totalBytes = self->AllocSize * ((GFxVertexDesc*)((void*)self->pVertexDesc))->VertexSize;
-    unsigned* formatDescription = (unsigned*)GFxVertexArray_GetFormatDescription(self, a2);
+    unsigned* formatDescription = (unsigned*)GFxVertexArray_GetFormatDescription(self, format);
     *(void**)&self->pVertexDesc = formatDescription;
     self->AllocSize = totalBytes / formatDescription[1];
     return 1;

@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_14085aad0_target) == 0x18, "Struct_14085aad0_target 
 }
 struct IAllocatorFunctor;
 struct ScrapArray;
-extern "C" void CombatTargetReservationUtilities_ClearReservation(char* a1, unsigned int a2);  // 14085f090
-extern "C" char BSTArray_CombatSector_Assign_5f470(__int64* a1, char* a2);  // 14085f470
+extern "C" void CombatTargetReservationUtilities_ClearReservation(char* self, unsigned int idx);  // 14085f090
+extern "C" char BSTArray_CombatSector_Assign_5f470(__int64* srcArr, char* dstArr);  // 14085f470
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -123,8 +123,8 @@ namespace {
 struct IAllocatorFunctor_14085b170;
 struct ScrapArray_14085b170;
 }
-extern "C" void CombatTargetReservation_ReserveArc(void* a1, void* a2, unsigned int a3);  // 14085b980
-extern "C" char BSTArray_CombatSector_Assign_5f630(char* a1, char* a2);  // 14085f630
+extern "C" void CombatTargetReservation_ReserveArc(void* self, void* entry, unsigned int index);  // 14085b980
+extern "C" char BSTArray_CombatSector_Assign_5f630(char* src, char* dst);  // 14085f630
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_1419546c8[];

@@ -7,7 +7,7 @@ struct Opaque_140db8f50_a2;
 struct Opaque_140db8f50_a1;
 // Null-checked call to sub_140db8f90 with a stack record {vtable, a4, a5}; returns 1 on success.
 extern "C" char DAT_141a34ad0[];
-extern "C" void GASAsBroadcaster_BroadcastMessageWithCallback(void* a1, void* a2, void* a3, void* rec);  // 140db8f90
+extern "C" void GASAsBroadcaster_BroadcastMessageWithCallback(void* environment, void* pthis, void* eventName, void* rec);  // 140db8f90
 
 extern "C" char sub_140db8f50(Opaque_140db8f50_a1* environment, Opaque_140db8f50_a2* pthis, Opaque_140db8f50_a3* eventName, int a4, int firstArgBottomIndex) {
     struct Rec {

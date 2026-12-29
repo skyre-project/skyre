@@ -40,7 +40,7 @@ extern "C" char* sub_141181d10(void* a);
 extern "C" DebugText* CreateTextField_815b0(void* self, void* a, void* b, void* c);  // 1411815b0
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
 extern "C" void BSFixedString_Set(void* self, const char* str);  // 140cfd440
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 namespace {

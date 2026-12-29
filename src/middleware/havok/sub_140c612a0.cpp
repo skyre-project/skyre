@@ -42,8 +42,8 @@ extern "C" char vtbl_141a17ef8[];
 extern "C" char vtbl_141a18028[];
 extern "C" char vtbl_141a184e8[];
 
-extern "C" char* PointerArrayImplementation_ctor(char* a1, char* a2, char* a3);  // 140c5d680
-extern "C" char* StructArrayImplementation_ctor(char* a1, char* a2, char* a3, int a4);  // 140c5d6c0
+extern "C" char* PointerArrayImplementation_ctor(char* self, char* a2, char* classDict);  // 140c5d680
+extern "C" char* StructArrayImplementation_ctor(char* self, char* source, char* owner, int flags);  // 140c5d6c0
 
 namespace {
 struct HkTlsAllocator {
@@ -58,9 +58,9 @@ __forceinline char* hkThreadAlloc(int size) {
 }
 }  // namespace
 
-extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields /* src: GUESS (medium) */) {
-    if ((a2 & 0x20) != 0) {
-        Struct_140c612a0_inner* inner = (Struct_140c612a0_inner*)sub_140c612a0(a1, a2 & ~0x20, a3, 0, 0);
+extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type /* src: GUESS (low) */, char* a3, int a4, int numFields /* src: GUESS (medium) */) {
+    if ((type & 0x20) != 0) {
+        Struct_140c612a0_inner* inner = (Struct_140c612a0_inner*)sub_140c612a0(source, type & ~0x20, a3, 0, 0);
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
         p->unk08 = 0xFFFF;
         *(void**)p = vtbl_141a17c98;
@@ -73,14 +73,14 @@ extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields
         return (char*)p;
     }
 
-    switch (a2 & 0xF) {
+    switch (type & 0xF) {
     case 1: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
         p->unk08 = 0xFFFF;
         p->unk10 = 0;
         p->unk18 = 0;
         p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = a1;
+        *(char**)&p->unk20 = source;
         *(void**)p = vtbl_141a17a38;
         return (char*)p;
     }
@@ -95,7 +95,7 @@ extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields
         *(uint64_t*)&p->unk28 = 0;
         p->unk30 = 0;
         p->unk34 = 0x80000000u;
-        p->unk38 = a1;
+        p->unk38 = source;
         p->unk40 = 0;
         return (char*)p;
     }
@@ -105,7 +105,7 @@ extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields
         p->unk10 = 0;
         p->unk18 = 0;
         p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = a1;
+        *(char**)&p->unk20 = source;
         *(void**)p = vtbl_141a17ef8;
         return (char*)p;
     }
@@ -116,7 +116,7 @@ extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields
         p->unk10 = 0;
         p->unk18 = 0;
         p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = a1;
+        *(char**)&p->unk20 = source;
         p->unk28 = 4;
         return (char*)p;
     }
@@ -127,7 +127,7 @@ extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields
         p->unk10 = 0;
         p->unk18 = 0;
         p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = a1;
+        *(char**)&p->unk20 = source;
         p->unk28 = 12;
         return (char*)p;
     }
@@ -138,19 +138,19 @@ extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields
         p->unk10 = 0;
         p->unk18 = 0;
         p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = a1;
+        *(char**)&p->unk20 = source;
         p->unk28 = 16;
         return (char*)p;
     }
     case 8: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x30);
         *(uint16_t*)&p->unk08 = 0x30;
-        return PointerArrayImplementation_ctor((char*)p, a1, a3);
+        return PointerArrayImplementation_ctor((char*)p, source, a3);
     }
     case 9: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x38);
         *(uint16_t*)&p->unk08 = 0x38;
-        return StructArrayImplementation_ctor((char*)p, a1, a3, numFields);
+        return StructArrayImplementation_ctor((char*)p, source, a3, numFields);
     }
     case 10: {
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
@@ -158,7 +158,7 @@ extern "C" char* sub_140c612a0(char* a1, int a2, char* a3, int a4, int numFields
         p->unk10 = 0;
         p->unk18 = 0;
         p->unk1C = 0x80000000u;
-        *(char**)&p->unk20 = a1;
+        *(char**)&p->unk20 = source;
         *(void**)p = vtbl_141a184e8;
         return (char*)p;
     }

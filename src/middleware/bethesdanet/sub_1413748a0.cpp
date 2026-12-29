@@ -21,14 +21,14 @@ struct Pair {
 };
 }  // namespace
 
-extern "C" void FixedString_2047_Append(long long* p1, long long p2, unsigned long long p3);  // 1412716a0
-extern "C" unsigned long long bnet_StringLength(long long a1);  // 14128eb90
+extern "C" void FixedString_2047_Append(long long* p1, long long from, unsigned long long size);  // 1412716a0
+extern "C" unsigned long long bnet_StringLength(long long str);  // 14128eb90
 extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
 extern "C" void* bnet_DeleteObject_74580(void* p);  // 141374580
-extern "C" unsigned short bnet_GetPortOfUrl(long long a1, unsigned short a2);  // 141384aa0
-extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* a1, int a2, void* a3, short a4, void* a5, void* a6, char a7);  // 1413dba50
-extern "C" char** GetPath_dbed0(char** a1, char** a2);  // 1413dbed0
-extern "C" Pair* bnet_Uri_GetPath(Pair* a1, Pair* a2);  // 1413dc330
+extern "C" unsigned short bnet_GetPortOfUrl(long long str, unsigned short a2);  // 141384aa0
+extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* self, int a2, void* a3, short a4, void* path, void* a6, char a7);  // 1413dba50
+extern "C" char** GetPath_dbed0(char** result, char** address);  // 1413dbed0
+extern "C" Pair* bnet_Uri_GetPath(Pair* self, Pair* a2);  // 1413dc330
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" void* (*DAT_143356368)(size_t);
@@ -72,12 +72,12 @@ struct StackStr {
 
 }  // namespace
 
-extern "C" void** sub_1413748a0(void** a1, long long a2, void* a3, void* a4) {
-    unsigned short port = bnet_GetPortOfUrl(a2, 0x1BB);
-    unsigned long long len = bnet_StringLength(a2);
+extern "C" void** sub_1413748a0(void** a1, long long str /* src: GUESS (medium) */, void* a3, void* callback /* src: GUESS (low) */) {
+    unsigned short port = bnet_GetPortOfUrl(str, 0x1BB);
+    unsigned long long len = bnet_StringLength(str);
 
     Pair src;
-    src.first = (void*)a2;
+    src.first = (void*)str;
     src.second = len;
 
     Pair pathSpan;
@@ -86,7 +86,7 @@ extern "C" void** sub_1413748a0(void** a1, long long a2, void* a3, void* a4) {
     StackStr pathStr;
     FixedString_2047_Append((long long*)&pathStr, (long long)pathSpan.first, pathSpan.second);
 
-    src.first = (void*)a2;
+    src.first = (void*)str;
     src.second = len;
 
     Pair hostSpan;
@@ -156,7 +156,7 @@ extern "C" void** sub_1413748a0(void** a1, long long a2, void* a3, void* a4) {
     src.first = obj;
     bnet_HttpTransportBase_ctor_dba50(obj, 0, finalHost, port, finalPath, a3, 1);
     obj->unk00 = vtbl_141afaba8;
-    (*(void (**)(void*, char*))(*(void***)a4 + 3))(a4, (char*)&obj->unk21FC0);
+    (*(void (**)(void*, char*))(*(void***)callback + 3))(callback, (char*)&obj->unk21FC0);
 
     a1[0] = obj;
     a1[1] = (void*)bnet_DeleteObject_74580;

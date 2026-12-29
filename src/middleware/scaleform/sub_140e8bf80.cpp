@@ -41,8 +41,8 @@ struct Ctx {
 };
 }  // namespace
 
-extern "C" void sub_140e8bf80(char* a1, unsigned long long a2, unsigned long long a3, char* a4) {
-    Ctx c = {a1, a4};
+extern "C" void sub_140e8bf80(char* arr /* src: GUESS (low) */, unsigned long long a2, unsigned long long a3, char* verts /* src: GUESS (low) */) {
+    Ctx c = {arr, verts};
     unsigned long long lo = a2;
     unsigned long long hi = a3;
     if (hi - lo < 2) return;

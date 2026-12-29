@@ -11,7 +11,7 @@ extern "C" void (*DAT_143356370)(void*, size_t);
 
 extern "C" void* bnet_Catalog_BundleItem_ctor(void* p);  // 141452b10
 extern "C" void* std_Uninitialized_copy_51e10(const void* first, const void* last, void* dest, void* vec);  // 141451e10
-extern "C" long long std_vector_0x900_Change_array(void* a1, void* a2, long long a3, long long a4);  // 1414556a0
+extern "C" long long std_vector_0x900_Change_array(void* a1, void* newBuffer, long long a3, long long a4);  // 1414556a0
 extern "C" __declspec(noreturn) void std_vector_Xlen_564a0();
 extern "C" void* SBOArray_GetBack(void* first, void* last);  // 141456610
 

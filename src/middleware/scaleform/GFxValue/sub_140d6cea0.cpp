@@ -126,12 +126,12 @@ extern "C" void GASArrayCtorFunction_GlobalCtor();  // 140d6c540
 extern "C" void GASCFunctionObject_ctor_16080(char* self, void* ctx, void* fn);  // 140d16080
 extern "C" void GASObject_ctor_10ff0(char* self, void* ctx);  // 140d10ff0
 extern "C" void GStringLH_ctor_fd1b0(char* p);  // 140cfd1b0
-extern "C" char* GASGlobalContext_GetPrototype(char* a2, int x);  // 140d27de0
+extern "C" char* GASGlobalContext_GetPrototype(char* self, int x);  // 140d27de0
 extern "C" long long GASStringManager_CreateConstStringNode(void* strMgr, const char* s, unsigned long long len, int flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* v);  // 140d0be30
-extern "C" void* GASValue_ctor_0baa0(void* tmp, GASFunctionRef* a1);  // 140d0baa0
-extern "C" void GASObject_SetConstMemberRaw(char* sub98, char* self, void* ctx, char* a1);  // 140d13210
+extern "C" void* GASValue_ctor_0baa0(void* tmp, GASFunctionRef* src);  // 140d0baa0
+extern "C" void GASObject_SetConstMemberRaw(char* sub98, char* self, void* ctx, char* src);  // 140d13210
 extern "C" void GASPrototypeBase_InitFunctionMembers(char* sub98, char* self, void* ctx, void* tbl, unsigned char* flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(char* tbl, char* tbl2, void* pair, unsigned long long hash);  // 140d1bc20
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80

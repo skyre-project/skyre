@@ -7,7 +7,7 @@ struct BSXFlags;
 struct NiNode;
 extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90: NiObjectNET::GetTypedExtraData
 typedef void (*VisitFn)(void);
-extern "C" void bhkWorld_DoObjectRec(NiNode* p1, long long p2, VisitFn cb);  // 14104d720: NiAVObject::VisitCollisionTree
+extern "C" void bhkWorld_DoObjectRec(NiNode* node, long long ctx, VisitFn cb);  // 14104d720: NiAVObject::VisitCollisionTree
 extern "C" VisitFn DAT_1420d1740;
 
 namespace {

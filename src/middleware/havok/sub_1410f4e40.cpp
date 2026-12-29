@@ -9,7 +9,7 @@ struct Struct_1410f4e40_a1 {
 };
 static_assert(sizeof(Struct_1410f4e40_a1) == 0x18, "Struct_1410f4e40_a1 layout");
 }
-extern "C" long long ClassifyVertexListAgainstPlane(void* self, void* a2, float a3, void* local, long long a4);  // 1410f7640: (self, vec*, float xmm2, out, ..)
+extern "C" long long ClassifyVertexListAgainstPlane(void* self, void* plane, float eps, void* local, long long minMaxOut);  // 1410f7640: (self, vec*, float xmm2, out, ..)
 
 // a2 is a pointer and a3 a float (xmm2), both forwarded untouched
 struct Opaque_1410f4e40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

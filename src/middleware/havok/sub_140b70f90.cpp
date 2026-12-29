@@ -2,7 +2,7 @@
 // sub_140b70f90: calls sub_140b71370(), then returns its first argument.
 extern "C" void sub_140b71370(long long, long long, long long);
 
-extern "C" long long sub_140b70f90(long long a1, long long a2, long long a3) {
-    sub_140b71370(a1, a2, a3);
+extern "C" long long sub_140b70f90(long long a1, long long buf /* src: GUESS (medium) */, long long byteSize /* src: GUESS (medium) */) {
+    sub_140b71370(a1, buf, byteSize);
     return a1;
 }

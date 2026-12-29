@@ -108,55 +108,55 @@ extern "C" int DAT_14369ac98;
 
 extern "C" bool TESDataHandler_IsFormIDCreated(void* a, unsigned key);  // 1401c3680
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void BGSConstructFormsInAllFilesMap_AddForm(char* a1, char* a2, int a3);  // 1401fb790
+extern "C" void BGSConstructFormsInAllFilesMap_AddForm(char* self, char* form, int a3);  // 1401fb790
 extern "C" unsigned* BGSChangeFlags_GetUnrevertibleChanges(unsigned* a1, unsigned a2, unsigned a3, int a4, bool a5);  // 140612e20
-extern "C" void* BGSSaveLoadChangesMap_ctor(void* a1);  // 140613000
+extern "C" void* BGSSaveLoadChangesMap_ctor(void* self);  // 140613000
 extern "C" unsigned* BGSSaveLoadChangesMap_GetChangeFlags(char* self, unsigned* out, unsigned key);  // 140613330
 extern "C" void BGSSaveLoadChangesMap_SetChangeFlags(char* self, unsigned key, unsigned a3);  // 1406136a0
 extern "C" void BGSSaveLoadChangesMap_SetChanges(char* self, int key, void* a3);  // 1406137b0
 extern "C" char BGSSaveLoadChangesMap_RemoveChanges(char* self, int key);  // 140613850
 extern "C" void SaveGameWarning(const char* fmt, ...);  // 140614100
-extern "C" int NiBinaryStream_Read(NiBinaryStream* a1, char* a2, long long a3);  // 140614170
+extern "C" int NiBinaryStream_Read(NiBinaryStream* self, char* a2, long long a3);  // 140614170
 extern "C" char* BGSSaveLoadFormIDMap_ctor(char* self);  // 140614ae0
-extern "C" long long BGSSaveLoadFormIDMap_dtor(char* a1);  // 140614b40
-extern "C" long long BGSSaveLoadFormIDMap_ClearMaps(char* a1, unsigned char a2);  // 140614ca0
-extern "C" long long BGSSaveLoadGame_LoadPluginList_14f40(char* a1, BSSaveDataSystemUtilityFile* a2);  // 140614f40
-extern "C" void BGSSaveLoadFormIDMap_Swap(char* a1, char* a2);  // 140615110
-extern "C" void BGSSaveLoadGame_RevertCurrentChanges(char* a1, char* a2, char* a3);  // 140615690
+extern "C" long long BGSSaveLoadFormIDMap_dtor(char* self);  // 140614b40
+extern "C" long long BGSSaveLoadFormIDMap_ClearMaps(char* self, unsigned char flag);  // 140614ca0
+extern "C" long long BGSSaveLoadGame_LoadPluginList_14f40(char* self, BSSaveDataSystemUtilityFile* a2);  // 140614f40
+extern "C" void BGSSaveLoadFormIDMap_Swap(char* lhs, char* rhs);  // 140615110
+extern "C" void BGSSaveLoadGame_RevertCurrentChanges(char* self, char* newMap, char* a3);  // 140615690
 extern "C" void BGSSaveLoadGame_InitForms(char* self, bool flag);  // 140615af0
-extern "C" void BGSSaveLoadGame_ClearForm(void* a1, char* a2);  // 140617df0
-extern "C" bool BGSSaveLoadGame_LoadPluginList_197d0(char* a1, char* a2, void* a3, bool a4, void* a5);  // 1406197d0
-extern "C" unsigned BGSSaveLoadGame_CheckInitialData(char* a1, char* a2, char* a3, char* a4);  // 140619cd0
-extern "C" bool BGSSaveLoadGame_HandleUnrevertibleChanges(long long a1, char** a2, unsigned a3, bool a4);  // 14061a250
-extern "C" void BGSSaveLoadGame_PerformQueuedInitPackageLocations(char* a1);  // 14061a590
+extern "C" void BGSSaveLoadGame_ClearForm(void* self, char* apForm);  // 140617df0
+extern "C" bool BGSSaveLoadGame_LoadPluginList_197d0(char* savedTables, char* a2, void* missingNormal, bool a4, void* a5);  // 1406197d0
+extern "C" unsigned BGSSaveLoadGame_CheckInitialData(char* self, char* a2, char* a3, char* a4);  // 140619cd0
+extern "C" bool BGSSaveLoadGame_HandleUnrevertibleChanges(long long a1, char** refHandle, unsigned changeFlags, bool allowReport);  // 14061a250
+extern "C" void BGSSaveLoadGame_PerformQueuedInitPackageLocations(char* self);  // 14061a590
 extern "C" void BGSSaveLoadGlobalData_LoadGlobalData_1c1a0(NiFile* a1, unsigned int a2);  // 14061c1a0
 extern "C" void BGSSaveLoadGlobalData_InitGlobalDataRange(unsigned int a1, unsigned int a2);  // 14061c830
-extern "C" void BGSSaveLoadGlobalData_FinishLoadGlobalData(unsigned int a1, unsigned int a2);  // 14061caa0
-extern "C" void BGSSaveLoadGlobalData_RevertGlobalData_1ce50(unsigned char a1);  // 14061ce50
-extern "C" char* BGSSaveLoadHistory_ctor(void* a1);  // 14061f740
-extern "C" long long BGSSaveLoadHistory_dtor(void* a1);  // 14061f7c0
-extern "C" void FreeArrayElements(void* a1, bool a2);  // 14061f8c0
-extern "C" int BGSSaveLoadHistory_AddNote(void* a1, const char* a2, ...);  // 14061f980
-extern "C" void BGSSaveLoadHistory_Load(void* a1, char* a2);  // 14061fc60
-extern "C" unsigned int BGSSaveLoadHistory_AddHistory(void* a1, void* a2);  // 14061fe80
-extern "C" void BGSSaveLoadHistory_Swap(void* a1, void* a2);  // 14061fef0
-extern "C" long long sub_140621060(char* a1, char* a2, unsigned a3);
-extern "C" int BGSSaveLoadManager_GetVersionInfo(long long a1, char* a2, unsigned int a3);  // 140623470
-extern "C" void BGSSaveLoadManager_StartLoadGame(long long a1, unsigned int a2);  // 140627680
-extern "C" long long BGSSaveLoadReferencesMap_Clear(char* a1);  // 140631870
+extern "C" void BGSSaveLoadGlobalData_FinishLoadGlobalData(unsigned int first, unsigned int last);  // 14061caa0
+extern "C" void BGSSaveLoadGlobalData_RevertGlobalData_1ce50(unsigned char flag);  // 14061ce50
+extern "C" char* BGSSaveLoadHistory_ctor(void* self);  // 14061f740
+extern "C" long long BGSSaveLoadHistory_dtor(void* self);  // 14061f7c0
+extern "C" void FreeArrayElements(void* arr, bool a2);  // 14061f8c0
+extern "C" int BGSSaveLoadHistory_AddNote(void* self, const char* fmt, ...);  // 14061f980
+extern "C" void BGSSaveLoadHistory_Load(void* self, char* src);  // 14061fc60
+extern "C" unsigned int BGSSaveLoadHistory_AddHistory(void* self, void* apHistory);  // 14061fe80
+extern "C" void BGSSaveLoadHistory_Swap(void* self, void* a2);  // 14061fef0
+extern "C" long long sub_140621060(char* self, char* a2, unsigned flags);
+extern "C" int BGSSaveLoadManager_GetVersionInfo(long long self, char* outBuf, unsigned int outSize);  // 140623470
+extern "C" void BGSSaveLoadManager_StartLoadGame(long long self, unsigned int request);  // 140627680
+extern "C" long long BGSSaveLoadReferencesMap_Clear(char* self);  // 140631870
 extern "C" unsigned int BGSSaveLoadFormInfo_GetFormType(char* a);  // 140632d80
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
-extern "C" unsigned int BGSLoadFormData_LoadHeader(char* a1, NiBinaryStream* a2);  // 1406373a0
-extern "C" void BGSLoadFormData_SkipData(const void* a1, NiFile* a2, unsigned a3);  // 140637460
+extern "C" unsigned int BGSLoadFormData_LoadHeader(char* self, NiBinaryStream* a2);  // 1406373a0
+extern "C" void BGSLoadFormData_SkipData(const void* self, NiFile* file, unsigned bytesRead);  // 140637460
 extern "C" char* BGSLoadFormData_GetForm(char* self);  // 140637490
-extern "C" void BGSLoadFormBuffer_LoadDataFromFile(char* a1, NiBinaryStream* a2);  // 140637590
+extern "C" void BGSLoadFormBuffer_LoadDataFromFile(char* self, NiBinaryStream* a2);  // 140637590
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void* self);  // 140637850
-extern "C" void BGSUnloadedFormBuffer_Load(void** a1, void* a2);  // 14063a8b0
-extern "C" long long TaskQueueInterface_RunQueuedTasks(long long* a1);  // 140667130
+extern "C" void BGSUnloadedFormBuffer_Load(void** self, void* a2);  // 14063a8b0
+extern "C" long long TaskQueueInterface_RunQueuedTasks(long long* self);  // 140667130
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" unsigned char TESDataHandler_CompareActivePluginsToSaved(void* a1, void* a2);  // 140a69c40
+extern "C" unsigned char TESDataHandler_CompareActivePluginsToSaved(void* a1, void* saved);  // 140a69c40
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void ScrapHeap_Deallocate(void* heap, unsigned long long p);  // 140cdfc60
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned elemSize);  // 140ce0a20
@@ -169,7 +169,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void IOManager_Pause(char* self);  // 140fc7090
 extern "C" void ShadowSceneNode_ProcessQueuedRemovals(char* self, void* light);  // 14150dbf0
-extern "C" int BGSSaveLoadManager_GetFullFileName(void* a1, const char* a2, char* a3);  // 14159aa60
+extern "C" int BGSSaveLoadManager_GetFullFileName(void* self, const char* apFileName, char* apFullFileName);  // 14159aa60
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 namespace {

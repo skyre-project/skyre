@@ -43,9 +43,9 @@ extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490: EnterCritica
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0: LeaveCriticalSection thunk
 extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(long long* vec, char* pos, unsigned long long* rec);  // 1412dbc10
 
-extern "C" void* sub_1412f11d0(void** a1, unsigned long long a2, void** a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(a1, (void*)a2);
-    *(unsigned long long*)((char*)a3[0] + 0x90) = a2;
+extern "C" void* sub_1412f11d0(void** a1, unsigned long long tag /* src: GUESS (low) */, void** a3) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(a1, (void*)tag);
+    *(unsigned long long*)((char*)a3[0] + 0x90) = tag;
     *(void**)((char*)a3[0] + 0x78) = a1[1];
     unsigned long long rec[2];
     rec[0] = (unsigned long long)a3[0];

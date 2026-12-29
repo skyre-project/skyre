@@ -2,7 +2,7 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_141338600(Struct_1412817b0* p, char a2) {
+extern "C" char* sub_141338600(Struct_1412817b0* p, char flags /* src: GUESS (medium) */) {
     void (*f1)(void*) = *(void (**)(void*))(&p->unk88);
     if (f1)
         f1(p->unk80);
@@ -11,7 +11,7 @@ extern "C" char* sub_141338600(Struct_1412817b0* p, char a2) {
     if (f2)
         f2(p->unk08);
     p->unk08 = 0;
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(void*, int))operator_delete_sized)(p, 0x4d0);
     return (char*)p;
 }

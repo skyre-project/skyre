@@ -9,7 +9,7 @@
 struct Opaque_140409000_callbackArg;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArray_PushBack8_08bf0(char* a1, unsigned long long* a2);  // 140408bf0
+extern "C" unsigned BSTArray_PushBack8_08bf0(char* arr, unsigned long long* value);  // 140408bf0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

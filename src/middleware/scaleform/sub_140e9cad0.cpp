@@ -4,8 +4,8 @@
 #include <math.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e9f630
-extern "C" void GArrayUnsafeBase_float_Reserve(void* a1, unsigned long long a2, unsigned long long a3);  // 140e9f6d0
+extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f630
+extern "C" void GArrayUnsafeBase_float_Reserve(void* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f6d0
 
 namespace {
 struct ImageData {
@@ -31,9 +31,9 @@ struct ByteBuf {
 };
 }  // namespace
 
-extern "C" void sub_140e9cad0(ImageView* a1, float a2, FloatBuf* a3, ByteBuf* a4) {
-    int32_t width = a1->width;
-    int32_t height = a1->height;
+extern "C" void sub_140e9cad0(ImageView* pack /* src: GUESS (low) */, float a2, FloatBuf* a3, ByteBuf* a4) {
+    int32_t width = pack->width;
+    int32_t height = pack->height;
 
     float s = (0.62f > a2) ? 0.62f : a2;
     int32_t pad = (int32_t)ceilf(s) + 3;
@@ -73,7 +73,7 @@ extern "C" void sub_140e9cad0(ImageView* a1, float a2, FloatBuf* a3, ByteBuf* a4
         }
 
         for (int32_t y = 0; y < height; ++y) {
-            uint8_t px = a1->img->pixels[(uint32_t)(a1->x0 + x) + (uint64_t)(uint32_t)((a1->y0 + y) * a1->img->pitch)];
+            uint8_t px = pack->img->pixels[(uint32_t)(pack->x0 + x) + (uint64_t)(uint32_t)((pack->y0 + y) * pack->img->pitch)];
             float val = (float)px * B + w1 * c1 + w2 * c2 + w3 * c3;
             w3 = w2;
             w2 = w1;
@@ -102,11 +102,11 @@ extern "C" void sub_140e9cad0(ImageView* a1, float a2, FloatBuf* a3, ByteBuf* a4
         }
 
         uint8_t* src = a4->data + pad64;
-        uint8_t* dst = a1->img->pixels + (uint32_t)(a1->y0 * a1->img->pitch) + (uint32_t)a1->x0 + (uint32_t)x;
+        uint8_t* dst = pack->img->pixels + (uint32_t)(pack->y0 * pack->img->pitch) + (uint32_t)pack->x0 + (uint32_t)x;
         for (int32_t y = height; y != 0; --y) {
             uint8_t v = *src++;
             *dst = v;
-            dst += a1->img->pitch;
+            dst += pack->img->pitch;
         }
     }
 }

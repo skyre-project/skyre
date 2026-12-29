@@ -12,7 +12,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void GFxLoaderTask_ctor(void* self, GFxLoadStates* a2, int flags);  // 140df3970
+extern "C" void GFxLoaderTask_ctor(void* self, GFxLoadStates* pls, int flags);  // 140df3970
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char DAT_141a2df78[];

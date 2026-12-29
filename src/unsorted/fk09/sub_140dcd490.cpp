@@ -23,7 +23,7 @@ struct Struct_140dcd490_p {
 static_assert(sizeof(Struct_140dcd490_p) == 0x10, "Struct_140dcd490_p layout");
 }
 
-extern "C" void* GHashSetBase_setRawCapacity_ced00(void* a1, long long a2, unsigned long long a3);  // 140dced00
+extern "C" void* GHashSetBase_setRawCapacity_ced00(void* a1, long long a2, unsigned long long newSize);  // 140dced00
 
 extern "C" void* sub_140dcd490(Struct_140dcd490_a1* table /* src: GUESS (medium) */, long long a2) {
     Struct_140dcd490_p* p = table->unk00;

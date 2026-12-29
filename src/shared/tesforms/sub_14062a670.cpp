@@ -2,7 +2,7 @@
 // sub_14062a670: copies a BSTArray of 16-byte string-pair elements into another BSTArray
 #include <stdint.h>
 
-extern "C" unsigned int sub_14062e350(void* a1, void* a2);
+extern "C" unsigned int sub_14062e350(void* a1, void* pair);
 extern "C" long long sub_14062e7f0(void* a1, unsigned int a2, unsigned int a3);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0

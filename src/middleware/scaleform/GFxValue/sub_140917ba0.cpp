@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140917ba0_unk00_el) == 0x30, "Struct_140917ba0_unk00
 struct VObj;
 
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
-extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 a2, unsigned int a3);  // 140cf72b0
-extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
+extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 pdata, unsigned int size);  // 140cf72b0
+extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890

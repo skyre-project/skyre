@@ -18,19 +18,19 @@ extern "C" void* bnet_Telemetry_GetSeverityName(long long a1);  // 1412f7770
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" long long JsonWriter_WriteRaw(void* self, void* p);  // 141300540
-extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
-extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
-extern "C" char JsonWriter_BeginObject_Named(char* self, const char* a2);  // 141300ff0
+extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
+extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40
+extern "C" char JsonWriter_BeginObject_Named(char* self, const char* text);  // 141300ff0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char JsonWriter_BeginObject_AsMember(char* self);  // 141301190
-extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* a2, int a3);  // 141327ae0
+extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int a3);  // 141327ae0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
-extern "C" void bnet_Request_AddAgentHeader_81ab0(void* a1);  // 141381ab0
+extern "C" void bnet_Request_AddAgentHeader_81ab0(void* self);  // 141381ab0
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
-extern "C" void* AddApiKeyHeader(void* a1);  // 1413d3de0
+extern "C" void* AddApiKeyHeader(void* request);  // 1413d3de0
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
 
 extern "C" void dtor_1413d4e30(void*);
 extern "C" void dtor_1412fff50(void*);

@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1403ff650_a1) == 0x230, "Struct_1403ff650_a1 layout"
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void** bhkRefObject_ctor(void** self);  // 141082510
-extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
+extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
 
 extern "C" float DAT_1417fde5c;
 extern "C" void* vtbl_141826ec8[];

@@ -24,7 +24,7 @@ struct Rec {
     char b[0x28];
 };
 
-extern "C" void hkpCollisionDispatcher_internalRegisterCollisionAgent(hkpCollisionDispatcher* self, long long buf, int count, unsigned p3, unsigned p4, unsigned p3b, unsigned p4b, long long tbl, int zero);  // 140b35ed0
+extern "C" void hkpCollisionDispatcher_internalRegisterCollisionAgent(hkpCollisionDispatcher* self, long long buf, int count, unsigned typeA, unsigned typeB, unsigned dbgA, unsigned dbgB, long long tbl, int zero);  // 140b35ed0
 
 extern "C" void sub_140b34770(hkpCollisionDispatcher* self, Rec* rec, unsigned p3, unsigned p4) {
     long long idx = self->numAgent2Types;

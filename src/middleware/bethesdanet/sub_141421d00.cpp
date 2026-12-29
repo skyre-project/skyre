@@ -71,7 +71,7 @@ extern "C" void bnet_AsyncOperation_ctor(void* self);  // 1413744b0
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
 
-extern "C" void* sub_141421d00(void* a1, void** a2, void** a3, void* a4) {
+extern "C" void* sub_141421d00(void* a1, void** session /* src: GUESS (low) */, void** runner /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
     Struct_141421d00_self* self = (Struct_141421d00_self*)a1;
     self->unk00 = bnet_Job_vftable;
     self->unk08 = 0;
@@ -89,17 +89,17 @@ extern "C" void* sub_141421d00(void* a1, void** a2, void** a3, void* a4) {
     self->unk18 = DAT_141b13430;
     self->unk40 = 0;
     self->unk48 = 0;
-    Struct_141421d00_v8* sessionBlock = (Struct_141421d00_v8*)a2[1];
+    Struct_141421d00_v8* sessionBlock = (Struct_141421d00_v8*)session[1];
     if (sessionBlock)
         _InterlockedIncrement((volatile long*)&sessionBlock->unk0C);
-    *(void**)&self->unk40 = a2[0];
-    *(void**)&self->unk48 = a2[1];
-    (*(void (**)(void*, void*))(*(char**)a4 + 0x18))(a4, &self->unk50);
+    *(void**)&self->unk40 = session[0];
+    *(void**)&self->unk48 = session[1];
+    (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk50);
     self->unk60 = 0;
     self->unk68 = 0;
     self->unk70 = 0;
     self->unk78 = 0;
-    self->unk2080 = *a3;
+    self->unk2080 = *runner;
     bnet_AsyncOperationProxy_AsyncOperationProxy_Empty((void**)&self->unk2088);
     self->unk50->unk78 = self->unk20;
     return a1;

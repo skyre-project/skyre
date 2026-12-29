@@ -9,7 +9,7 @@ struct Struct_1413f99c0_a {
 };
 static_assert(sizeof(Struct_1413f99c0_a) == 0x28, "Struct_1413f99c0_a layout");
 }
-extern "C" void FixedString_Append_71510(long long* a1, const char* a2, unsigned long long a3);  // 141271510
+extern "C" void FixedString_Append_71510(long long* self, const char* text, unsigned long long length);  // 141271510
 
 namespace {
 struct SrcFin {
@@ -22,8 +22,8 @@ struct SrcFin {
 };
 }
 
-extern "C" void* sub_1413f99c0(void* a1, unsigned long long* b) {
-    Struct_1413f99c0_a* a = (Struct_1413f99c0_a*)a1;
+extern "C" void* sub_1413f99c0(void* dst /* src: GUESS (medium) */, unsigned long long* b) {
+    Struct_1413f99c0_a* a = (Struct_1413f99c0_a*)dst;
     SrcFin fin = {b};
     ((unsigned long long*)a)[0] = 0;
     ((unsigned long long*)a)[1] = 0;
@@ -44,5 +44,5 @@ extern "C" void* sub_1413f99c0(void* a1, unsigned long long* b) {
         }
         ((unsigned long long*)a)[3] = b[3];
     }
-    return a1;
+    return dst;
 }

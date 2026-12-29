@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_1415c7350_self) == 0x198, "Struct_1415c7350_self lay
 
 extern "C" char DAT_141b58f90[];
 
-extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
-extern "C" void ImageScroller_SetCompact(void* a1, bool a2);  // 1415c4820
+extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* self);  // 1415f1da0
+extern "C" void ImageScroller_SetCompact(void* scroller, bool compact);  // 1415c4820
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 
 extern "C" void sub_1415c7350(Struct_1415c7350_self* self /* src: GUESS (high) */) {

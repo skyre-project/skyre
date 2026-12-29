@@ -518,7 +518,7 @@ struct Struct_14042a470_self {
 static_assert(sizeof(Struct_14042a470_self) == 0x28, "Struct_14042a470_self layout");
 }
 extern "C" void EmptyFunction_2edb0(void*, void*);  // 14042edb0
-extern "C" void BSResource_DeallocateTagged_2c600(void* a1);  // 14042c600
+extern "C" void BSResource_DeallocateTagged_2c600(void* block);  // 14042c600
 // sub_14042a500: clear 0x18-byte entry array at obj+0x20 (count at obj+4), then reset header fields.
 namespace {
 // Struct_14042a500_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -567,7 +567,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" const char DAT_1418bea10[];
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* LoadFaceGenNode(void* a1, const char* a2, void* a3);  // 1404292a0
+extern "C" void* LoadFaceGenNode(void* a1, const char* path, void* a3);  // 1404292a0
 extern "C" void FanFgFileDataS_dtor(void* self);  // 14042b240
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
@@ -1120,7 +1120,7 @@ static_assert(sizeof(Struct_140514060_node) == 0x28, "Struct_140514060_node layo
 }
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void sub_140513320(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, BGSTerrainChunk* a5);
-extern "C" long long BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1405144f0
+extern "C" long long BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(void* a1, void* owner, void* a3, void* loader, void* outSlot);  // 1405144f0
 // 140eb1100
 namespace {
 
@@ -1517,7 +1517,7 @@ struct Struct_140bc8780_subsystem {
 static_assert(sizeof(Struct_140bc8780_subsystem) == 0x34, "Struct_140bc8780_subsystem layout");
 }
 extern "C" char* DAT_1432045f0;
-extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 namespace {
 // Struct_140eb62b0_lastSlash: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb62b0_lastSlash {
@@ -1802,7 +1802,7 @@ struct TreeGuard {
     ~TreeGuard() { sub_140ec7ee0(this); }
 };
 }
-extern "C" unsigned long long* BSResource_GlobalPaths_MakeName(void*, void* a2, const char* a3);  // 140ed2570
+extern "C" unsigned long long* BSResource_GlobalPaths_MakeName(void*, void* dest, const char* path);  // 140ed2570
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 namespace {
 // Struct_140ed0f10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -1956,7 +1956,7 @@ struct Struct_140fca1f0_bucket {
 static_assert(sizeof(Struct_140fca1f0_bucket) == 0x18, "Struct_140fca1f0_bucket layout");
 }
 extern "C" unsigned long long BSResource_EntryDB_ReleaseEntry_0c050(void* self, void* obj);  // 14020c050
-extern "C" void MergeSortLinkedListByKey_ca080(void* p1, void* p2);  // 140fca080
+extern "C" void MergeSortLinkedListByKey_ca080(void* unusedPrimary, void* listHeadSlot);  // 140fca080
 extern "C" void BSResource_ScopedGlobalRef_ctor(void* holder);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void* holder);
 extern "C" char BSResource_BPlusTree_Cursor_RefreshEntry(void* scratch, Struct_140ec9c20* path, long long* out);  // 140ec8700
@@ -2426,12 +2426,12 @@ void BSResource::Destruct_14042a700(clib::BSTArray<void>* self) {
 // sub_14042c0e0  name: BSResource::AssignResourceRef  // src: GUESS (confidence: medium) (looks up a named resource and swaps a refcounted pointer in outSlot+0x28, releasing the old one)
 // sub_14042c0e0: looks up a FRFG0001 resource and assigns it to the output refcounted slot
 // static
-void BSResource::AssignResourceRef(void* a1 /* src: GUESS (low) unused */, void* resourceMgr__p, const char* resourceName /* src: GUESS (medium) lookup name */, void* a4 /* src: GUESS (low) unused */, void* outSlot__p) {
+void BSResource::AssignResourceRef(void* ref /* src: GUESS (low) unused */, void* resourceMgr__p, const char* resourceName /* src: GUESS (medium) lookup name */, void* holder /* src: GUESS (low) unused */, void* outSlot__p) {
     SKD_FN(14042c0e0);
     Opaque_14042c0e0_resourceMgr* resourceMgr /* src: GUESS (medium) passed to resource lookup */ = (Opaque_14042c0e0_resourceMgr*)resourceMgr__p;
     Struct_14042c0e0_outSlot* outSlot /* src: GUESS (medium) holds RefObj* at +0x28 */ = (Struct_14042c0e0_outSlot*)outSlot__p;
-    (void)a1;
-    (void)a4;
+    (void)ref;
+    (void)holder;
     TagScope_14042c0e0 tag(0x53);  // src: GUESS (medium) TLS tag held for the lookup
     StdString key(str_FRFG0001, 8);  // src: GUESS (medium) lookup key built from constant string
     RefObj* next = (RefObj*)LoadFaceGenNode(resourceMgr, resourceName, &key);  // src: GUESS (medium) newly looked-up resource

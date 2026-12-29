@@ -442,15 +442,15 @@ extern "C" float DAT_14331c460;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" char* TESIdleManager_GetIdleToPlay_b91d0(char* a1, char* a2, void* a3, BGSKeyword* a4);  // 1403b91d0
-extern "C" bool sub_1403b9a20(char* a1, void* a2, void* a3, unsigned int a4);
-extern "C" long long TESIdleManager_CollectActionIdles(char* a1, char* a2, char* a3, char* a4, long long a5);  // 1403b9c70
+extern "C" char* TESIdleManager_GetIdleToPlay_b91d0(char* self, char* ref, void* a3, BGSKeyword* recordIn);  // 1403b91d0
+extern "C" bool sub_1403b9a20(char* self, void* list, void* a3, unsigned int a4);
+extern "C" long long TESIdleManager_CollectActionIdles(char* self, char* obj, char* a3, char* a4, long long a5);  // 1403b9c70
 extern "C" void AnimationSystemUtils_UtilsClipData_dtor(void* p);  // 140547760
 extern "C" bool AnimationSystemUtils_GetEventTimeFromClipData(char* s, void* p2, float* out);  // 1405481b0
 extern "C" unsigned long long AnimationSystemUtils_GetAnimationEndpoint(void* p1, void* p2, float* p3, float* p4, float* p5, float* p6, float* p7, float* p8, float* p9);  // 140548ec0
 extern "C" unsigned int Actor_GetProcessLevel_af250(Actor* p);  // 1406af250
-extern "C" void sub_140702ee0(void* p1, void* p2);
-extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(long long a1, char* a2, int a3, int a4, long long a5, long long a6, char a7);  // 1407da170
+extern "C" void sub_140702ee0(void* self, void* src);
+extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet(long long a1, char* src, int a3, int a4, long long a5, long long a6, char a7);  // 1407da170
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 namespace {
 struct IAllocatorFunctor_140795350;
@@ -670,7 +670,7 @@ struct ScrapArr32 {
 }
 extern "C" void* IMovementSetSprinting_QClassType(void);  // 14079ad20
 extern "C" unsigned char Actor_DoesFly(char* owner /* src: GUESS (low) */);  // 140673b40
-extern "C" bool MovementControllerAI_LoadSet(MovementControllerNPC* self, int* a2);  // 141213890
+extern "C" bool MovementControllerAI_LoadSet(MovementControllerNPC* self, int* source);  // 141213890
 extern "C" void* DAT_1432423b8;
 extern "C" void* DAT_1432423c0;
 extern "C" long long DAT_1432423a8;
@@ -764,20 +764,20 @@ struct TagScope_140796b50 {
 };
 }
 extern "C" char DAT_143350f88[];
-extern "C" char MovementControllerNPC_DoSetMotionDrivenFlight(MovementControllerNPC* a1);  // 1407984d0
-extern "C" unsigned char MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(MovementControllerNPC* a1);  // 1407986b0
-extern "C" char MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(MovementControllerNPC* a1);  // 1407986e0
-extern "C" bool MovementControllerNPC_DoSetNodeFollowing(MovementControllerNPC* a1);  // 140798710
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenLandLow(MovementControllerNPC* a1);  // 140798820
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlightLow(MovementControllerNPC* a1);  // 140798850
-extern "C" void sub_140799760(void* a1, void* a2);
-extern "C" void MovementControllerNPC_LoadNamedObjects(void* a1, void* a2);  // 1407999d0
-extern "C" void BSPathingStreamRead_ReadOptWarpToMessages(void* a1, void* a2);  // 14079af60
-extern "C" char sub_14079b0c0(void* a1, void* a2);
+extern "C" char MovementControllerNPC_DoSetMotionDrivenFlight(MovementControllerNPC* self);  // 1407984d0
+extern "C" unsigned char MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(MovementControllerNPC* self);  // 1407986b0
+extern "C" char MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(MovementControllerNPC* self);  // 1407986e0
+extern "C" bool MovementControllerNPC_DoSetNodeFollowing(MovementControllerNPC* self);  // 140798710
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenLandLow(MovementControllerNPC* self);  // 140798820
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlightLow(MovementControllerNPC* self);  // 140798850
+extern "C" void sub_140799760(void* a1, void* stream);
+extern "C" void MovementControllerNPC_LoadNamedObjects(void* a1, void* stream);  // 1407999d0
+extern "C" void BSPathingStreamRead_ReadOptWarpToMessages(void* self, void* a2);  // 14079af60
+extern "C" char sub_14079b0c0(void* self, void* array);
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
-extern "C" unsigned int PathingStreamLoadGame_GetDynamicDataVersionNumber(void* a1);  // 1407abbb0
-extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dac80(BGSLoadGameBuffer* a1, int a2, void* a3, void* a4, void** a5, bool a6);  // 1407dac80
+extern "C" unsigned int PathingStreamLoadGame_GetDynamicDataVersionNumber(void* self);  // 1407abbb0
+extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dac80(BGSLoadGameBuffer* self, int a2, void* a3, void* a4, void** outSlot, bool a6);  // 1407dac80
 extern "C" void* MovementMessagePlayIdle_ctor_1a790(void* a1);  // 14121a790
 namespace {
 
@@ -896,7 +896,7 @@ struct RefGuard_140797ee0 {
 };
 }
 extern "C" void MovementHandlerAgentDirectControl_RampToMovementSpeed(void* obj, float a, float b);  // 1407a3260
-extern "C" void MovementHandlerAgentDirectControl_RampToRotationSpeed(void* a1, void* a2, float f);  // 1407a3300
+extern "C" void MovementHandlerAgentDirectControl_RampToRotationSpeed(void* self, void* multiplier, float f);  // 1407a3300
 namespace {
 struct Rel {
     void* p;
@@ -911,7 +911,7 @@ struct Rel {
 extern "C" float MovementHandlerAgentDirectControl_ClearForcedMovement(char* obj /* src: GUESS (low) */);  // 1407a33d0
 extern "C" __int64 MovementControllerNPC_ResetCurrentMovementType(MovementControllerNPC* self);  // 140798b40
 extern "C" void* MovementPlannerAgentDirectControl_GetAgentType_a78d0();  // 1407a78d0
-extern "C" long long MovementPlannerAgentDirectControl_SetTargetDirection(void* obj, long long a2);  // 1407a7b30
+extern "C" long long MovementPlannerAgentDirectControl_SetTargetDirection(void* obj, long long src);  // 1407a7b30
 namespace {
 struct RefGuard_140798180 {
     void* obj;  // src: GUESS (medium) refcounted object, count at +8
@@ -991,7 +991,7 @@ struct LockGuard_140798e20 {
     }
 };
 }
-extern "C" long long Actor_HandleMovementMessage(void* p1, char* p2);  // 1406a98a0
+extern "C" long long Actor_HandleMovementMessage(void* self, char* p2);  // 1406a98a0
 namespace {
 struct LockGuard_140798ef0 {
     void* p;
@@ -1058,13 +1058,13 @@ struct StreamWrapper {
 };
 
 }
-extern "C" char Actor_ShouldSaveAnimationData(TESObjectREFR* a1);  // 14067d8c0
-extern "C" char sub_140799c40(char* a1, int a2, char* a3);
+extern "C" char Actor_ShouldSaveAnimationData(TESObjectREFR* self);  // 14067d8c0
+extern "C" char sub_140799c40(char* a1, int ownerId, char* a3);
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
-extern "C" bool BGSAnimationSystemUtils_SaveAnimationSet(BGSSaveGameBuffer* a1, void* a2, char* a3, unsigned char a4);  // 1407dab90
+extern "C" bool BGSAnimationSystemUtils_SaveAnimationSet(BGSSaveGameBuffer* self, void* a2, char* a3, unsigned char a4);  // 1407dab90
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" void BSPathingLocation_Write(void* self, void* a2);  // 1411b8320
+extern "C" void BSPathingLocation_Write(void* self, void* aStream);  // 1411b8320
 namespace {
 
 __forceinline StreamWrapper::StreamWrapper(char* b) {
@@ -1432,7 +1432,7 @@ done_reset:
 }
 
 // sub_140795c60  name: MovementControllerNPC::PlayIdle  // src: LE_MAP (?PlayIdle@MovementControllerNPC@@UAEXABVBSFixedStringCI@@ABVMovementCorrection@@ABV?$BSTSmartPointer@VIMovementPlayIdleResult@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched by vtable slot 0x3 of MovementControllerNPC (+0x130))
-unsigned long MovementControllerNPC::GetInterface_3(void* arg2 /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
+unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low) */, void* arg3 /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(140795c60);
     MovementControllerNPC* self /* src: GUESS (medium) */ = this;
     Struct_140795c60_lockRecord* lockGuard;  // src: GUESS (medium)
@@ -1442,7 +1442,7 @@ unsigned long MovementControllerNPC::GetInterface_3(void* arg2 /* src: GUESS (lo
     MovementMessagePlayIdle* obj = (MovementMessagePlayIdle*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA8, 0, 0);  // src: GUESS (medium)
     MovementMessagePlayIdle* newValue;  // src: GUESS (medium)
     if (obj)
-        newValue = MovementMessagePlayIdle_ctor_1a870(obj, arg2, arg3, arg4);
+        newValue = MovementMessagePlayIdle_ctor_1a870(obj, src, arg3, target);
     else
         newValue = 0;
     void* oldValue = (void*)self->unk080;  // src: GUESS (medium)

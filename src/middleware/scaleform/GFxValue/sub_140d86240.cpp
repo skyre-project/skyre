@@ -40,9 +40,9 @@ extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_ctor_0bc90(char* a, char* b);  // 140d0bc90
-extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* ref, int one, int v7);  // 140db8f50
+extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* p, void* ref, int one, int firstArgBottomIndex);  // 140db8f50
 
-extern "C" char* sub_140d86240(GASMovieClipLoader* self, GASEnvironment* environment, char* a3) {
+extern "C" char* sub_140d86240(GASMovieClipLoader* self, GASEnvironment* environment, char* asCharacter /* src: GUESS (medium) */) {
     ScopeGuard g(((char*)environment));
     *(long long*)&environment->Stack += 0x20;
     char* stack = (char*)environment->Stack;
@@ -50,7 +50,7 @@ extern "C" char* sub_140d86240(GASMovieClipLoader* self, GASEnvironment* environ
         GASPagedStack_GASValue_32_PushPage((long long*)&environment->Stack);
         stack = (char*)environment->Stack;
     }
-    GASValue_ctor_0bc90(stack, a3);
+    GASValue_ctor_0bc90(stack, asCharacter);
     int firstArgBottomIndex = (int)(((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + (environment->Stack_Pages_Size << 5) - 0x20;
     Struct_140d86240_v12* constStringNode = (Struct_140d86240_v12*)GASStringManager_CreateConstStringNode(
         (char*)environment->StringContext_pContext->StringManager, "onLoadStart", 0xb, 0);

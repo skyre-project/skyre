@@ -80,7 +80,7 @@ extern "C" void TESObjectCELL_AddSkyActorRef(TESObjectCELL* self, TESObjectREFR*
 struct MemoryManager;
 struct TESObjectCELL;
 struct TESObjectREFR;
-extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* param_1);  // 140302bc0
+extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* self);  // 140302bc0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" long long DAT_1431df240;

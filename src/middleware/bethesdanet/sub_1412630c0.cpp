@@ -16,10 +16,11 @@ struct Struct_1412630c0_a1 {
 static_assert(sizeof(Struct_1412630c0_a1) == 0x28, "Struct_1412630c0_a1 layout");
 }
 
-extern "C" void FixedString_Append_70c10(void* a1, __int64 v);  // 141270c10
+extern "C" void FixedString_Append_70c10(void* self, __int64 v);  // 141270c10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412630c0(Struct_1412630c0_a1* self, __int64* textPtr /* src: GUESS (medium) */) {
-    __int64 v3 = *textPtr;
+    __int64 text = *textPtr;
     try {
         self->unk00 = 0;
         self->unk08 = 0;
@@ -28,7 +29,7 @@ extern "C" void* sub_1412630c0(Struct_1412630c0_a1* self, __int64* textPtr /* sr
         self->unk20 = 0;
         _ReadWriteBarrier();
         self->unk08 = self->unk00;
-        FixedString_Append_70c10(self, v3);
+        FixedString_Append_70c10(self, text);
     } catch (...) {
         throw;
     }

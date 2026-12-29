@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140ba4820_entry) == 0x20, "Struct_140ba4820_entry la
 
 // Opaque_140ba4350_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ba4350_owner;
-extern "C" void* hkpWorld_findWorldExtension(void* a1, unsigned int id);  // 140b597b0
+extern "C" void* hkpWorld_findWorldExtension(void* world, unsigned int id);  // 140b597b0
 extern "C" void* hkpWorld_removeWorldExtension(void* a1, void* obj);  // 140b59700
 
 // Decrement 16-bit refcount at +0x1C of sub_140b597b0(a1,0x3E9); if it hits zero, tail-call sub_140b59700.

@@ -28,6 +28,7 @@ extern "C" char DAT_141a39540[];
 extern "C" char DAT_141a39560[];
 
 // Reads a 2-byte big-endian length-prefixed record from stream a2 and appends the result to array a1.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* object /* src: GUESS (low) */, int tagType, unsigned actionLength) {
     if (actionLength) {
         unsigned v4 = actionLength;
@@ -56,17 +57,17 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
         GASActionBufferData_Read_2d260(actionBufferData, (char*)object, v4);
         unsigned long long unk10 = self->unk10;
         unsigned long long unk18 = self->unk18;
-        unsigned long long v16 = unk10 + 1;
-        if (v16 >= unk10) {
-            if (v16 >= unk18) {
-                unsigned long long paddedCapacity = v16 + (v16 >> 2);
+        unsigned long long newCapacity = unk10 + 1;
+        if (newCapacity >= unk10) {
+            if (newCapacity >= unk18) {
+                unsigned long long paddedCapacity = newCapacity + (newCapacity >> 2);
                 GArrayDataBase_Reserve_daf10((char*)&self->unk08, (char*)&self->unk08, paddedCapacity);
             }
-        } else if (v16 < (unk18 >> 1)) {
-            GArrayDataBase_Reserve_daf10((char*)&self->unk08, (char*)&self->unk08, v16);
+        } else if (newCapacity < (unk18 >> 1)) {
+            GArrayDataBase_Reserve_daf10((char*)&self->unk08, (char*)&self->unk08, newCapacity);
         }
         char* unk08 = (char*)self->unk08;
-        self->unk10 = v16;
-        *(void**)(unk08 + 8 * v16 - 8) = actionBufferData;
+        self->unk10 = newCapacity;
+        *(void**)(unk08 + 8 * newCapacity - 8) = actionBufferData;
     }
 }

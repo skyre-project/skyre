@@ -19,7 +19,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void** sub_1413792b0(void** a1, char a2) {
+extern "C" void** sub_1413792b0(void** a1, char flags /* src: GUESS (medium) */) {
     Struct_1413792b0_self* self = (Struct_1413792b0_self*)a1;
     void (*f1)(void*) = *(void (**)(void*))(&self->unk23048);
     if (f1)
@@ -32,7 +32,7 @@ extern "C" void** sub_1413792b0(void** a1, char a2) {
     self->unk23028 = nullptr;
     bnet_TextBuffers_Clear((void**)&self->unk21FB8);
     bnet_Request_dtor_283c0((char*)self);
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x23050);
     return a1;
 }

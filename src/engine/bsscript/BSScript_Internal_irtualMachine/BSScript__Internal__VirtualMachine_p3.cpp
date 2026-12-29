@@ -80,13 +80,13 @@ extern "C" void BSScript_Object_ReleaseHeld(void** pp) noexcept;  // 140383b70
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* BSScript_Object_GetHandle(char* self);  // 14148e250
-extern "C" void BSScript_Object_SetHandle(char* a1, void* a2);  // 14148fb60
+extern "C" void BSScript_Object_SetHandle(char* self, void* a2);  // 14148fb60
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
-extern "C" char BSScatterTable_Insert_c5c50(void* a1, unsigned long long* a2, void* a3);  // 1414c5c50
-extern "C" unsigned BSScript_PushBackObjectRef(char* a1, long long* a2);  // 1414c8d30
-extern "C" int BSTHashMap_GetAt_ca280(char* a1, unsigned long long* a2, int* a3);  // 1414ca280
-extern "C" bool BSTHashMap_Erase_ccd70(void* a1, unsigned long long* a2);  // 1414ccd70
-extern "C" void BSTSmallSharedArray_RemoveFast(unsigned int* a1, unsigned int a2);  // 1414cd380
+extern "C" char BSScatterTable_Insert_c5c50(void* a1, unsigned long long* key, void* value);  // 1414c5c50
+extern "C" unsigned BSScript_PushBackObjectRef(char* arr, long long* item);  // 1414c8d30
+extern "C" int BSTHashMap_GetAt_ca280(char* self, unsigned long long* key, int* slot);  // 1414ca280
+extern "C" bool BSTHashMap_Erase_ccd70(void* self, unsigned long long* key);  // 1414ccd70
+extern "C" void BSTSmallSharedArray_RemoveFast(unsigned int* handles, unsigned int index);  // 1414cd380
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 namespace {
 

@@ -15,7 +15,7 @@ struct Struct_14156e1c0_record {
 static_assert(sizeof(Struct_14156e1c0_record) == 0x18, "Struct_14156e1c0_record layout");
 }
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-extern "C" void NiString_Concatenate_6ca50(const char** a1, const char* a2);  // 14156ca50
+extern "C" void NiString_Concatenate_6ca50(const char** self, const char* src);  // 14156ca50
 
 extern "C" const char** sub_14156e1c0(const char** out /* src: GUESS (medium) */, char flag /* src: GUESS (low) */, const char** src /* src: GUESS (medium) */) {
     Struct_14156e1c0_record* record = (Struct_14156e1c0_record*)crt_NiMalloc(0x20);  // src: GUESS (medium)

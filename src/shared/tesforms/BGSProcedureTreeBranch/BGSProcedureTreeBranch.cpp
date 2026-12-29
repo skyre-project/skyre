@@ -106,7 +106,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" __declspec(thread) int boot_tls2a08;
-extern "C" void TESCondition_Copy(char** a1, char** a2, char* a3);  // 1404a6ab0
+extern "C" void TESCondition_Copy(char** self, char** srcList, char* a3);  // 1404a6ab0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -190,7 +190,7 @@ struct Str17 {
     __forceinline ~Str17() { BSFixedString_Release((clib::BSFixedString*)d); }
 };
 }
-extern "C" void TESCondition_InitItem(void* self, TESForm* a2);  // 1404a6940
+extern "C" void TESCondition_InitItem(void* self, TESForm* apOwner);  // 1404a6940
 
 // sub_140456a90  name: BGSProcedureTreeBranch::BGSProcedureTreeBranch  // src: GUESS (confidence: medium) (sets vtables and runs member ctors; called by the Random/Simultaneous/Stacked Create functions)
 // sub_140456a90: constructor for a BGSProcedureTreeBranch-derived object; sets vtables, runs member ctors, zeroes +0x28.

@@ -75,13 +75,13 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void MenuControls_RegisterHandler(MenuControls* self, MenuEventHandler* entry);  // 14095f4b0
 extern "C" void sub_14098e650(char** a1, char** a2);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
+extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
-extern "C" unsigned long sub_14116b270(void* a1);
-extern "C" void SendUIMessage_6eaa0(void* a1, unsigned int a2, void* a3);  // 14116eaa0
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
-extern "C" void* AppendFixedEntry(void* a1, unsigned int a2, unsigned int a3);  // 141172bf0
-extern "C" void* BSInputEventPool_AddMouseEvent(void* a1, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);  // 141172c40
+extern "C" unsigned long sub_14116b270(void* self);
+extern "C" void SendUIMessage_6eaa0(void* a1, unsigned int type, void* a3);  // 14116eaa0
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
+extern "C" void* AppendFixedEntry(void* self, unsigned int val, unsigned int flag);  // 141172bf0
+extern "C" void* BSInputEventPool_AddMouseEvent(void* self, unsigned int a2, unsigned int a3, float a4, float a5, float a6, unsigned int a7);  // 141172c40
 namespace {
 struct TagScope {
     unsigned old;

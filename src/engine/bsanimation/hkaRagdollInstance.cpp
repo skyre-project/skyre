@@ -7,7 +7,7 @@
 #include "types/hkaRagdollInstance.h"
 extern "C" void hkpWorld_addEntityBatch(hkpWorld* w, void* ents, int n, int mode);
 extern "C" hkpConstraintInstance* hkpWorld_addConstraint(hkpWorld* self, hkpConstraintInstance* item);
-extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, char* obj, int p3, int p4);
+extern "C" void hkpWorld_updateCollisionFilterOnEntity(hkpWorld* self, char* obj, int p3, int flag);
 
 // sub_140bf4c20  name: hkaRagdollInstance::InitRagdollInstance  // src: GUESS (confidence: medium) (early-outs if bodies are set up, then registers rigid bodies and constraints into the ragdoll contex)
 // sub_140bf4c20: early-out if first entry is populated; else run sub_140b54e20, loop sub_140b55940 over a1+0x20, and if a3 loop sub_140b56fd0 over a1+0x10.

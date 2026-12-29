@@ -8,7 +8,7 @@
 
 // Opaque_1409ff820_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409ff820_unused2;
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void TaskQueueInterface_QueueRemoveSpell(void* p, unsigned* v, SpellItem* a4);  // 140668fd0
 extern "C" unsigned DAT_14219e55c;
 extern "C" void* DAT_143242650;

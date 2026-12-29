@@ -19,13 +19,13 @@ static_assert(sizeof(Struct_14148bb00_sub) == 0x18, "Struct_14148bb00_sub layout
 struct Stream;
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" int Stream_WriteU16(void* self, unsigned short a2);  // 1409bb300
-extern "C" unsigned long long BSStorage_Write_unsigned_char(void* a1, char a2);  // 1409ebe00
+extern "C" int Stream_WriteU16(void* self, unsigned short value);  // 1409bb300
+extern "C" unsigned long long BSStorage_Write_unsigned_char(void* self, char ch);  // 1409ebe00
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void BSScript_BoundScript_SimpleValue_AsObjectHandle(void* a1, void* out);  // 141497640
-extern "C" void BSScript_BoundScript_SimpleValue_AsInt(void* a1, void* out);  // 141497660
-extern "C" void BSScript_BoundScript_SimpleValue_AsFloat(void* a1, void* out);  // 141497680
-extern "C" void* BSScript_BoundScript_SimpleValue_AsString(void* a1, void* a2);  // 1414976a0
+extern "C" void BSScript_BoundScript_SimpleValue_AsObjectHandle(void* self, void* out);  // 141497640
+extern "C" void BSScript_BoundScript_SimpleValue_AsInt(void* self, void* out);  // 141497660
+extern "C" void BSScript_BoundScript_SimpleValue_AsFloat(void* self, void* out);  // 141497680
+extern "C" void* BSScript_BoundScript_SimpleValue_AsString(void* self, void* a2);  // 1414976a0
 extern "C" void BSScript_BoundScript_SimpleValue_AsBool(void* a, void* b);  // 1414976e0
 
 namespace {

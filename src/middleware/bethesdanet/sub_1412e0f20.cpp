@@ -53,7 +53,7 @@ __forceinline void Enter(void* p) { ((void (*)(void*))bnet_CriticalSection_Lock)
 __forceinline void Leave(void* p) { ((void (*)(void*))bnet_CriticalSection_Unlock)(p); }
 }
 
-extern "C" void sub_1412e0f20(Struct_1412e0f20_a1* self /* src: GUESS (medium) */, __int64* a2) {
+extern "C" void sub_1412e0f20(Struct_1412e0f20_a1* self /* src: GUESS (medium) */, __int64* item /* src: GUESS (medium) */) {
     char* unk10 = (char*)((Struct_1412e0f20_a1_2*)self)->unk10;
     Enter(unk10);
     char* unk50 = (char*)((Struct_1412e0f20_a1_2*)self)->unk50;
@@ -63,12 +63,12 @@ extern "C" void sub_1412e0f20(Struct_1412e0f20_a1* self /* src: GUESS (medium) *
     Struct_1412e0f20_c* c = (Struct_1412e0f20_c*)((Struct_1412e0f20_a1_2*)self)->unk38;
     Struct_1412e0f20_v7* object = (Struct_1412e0f20_v7*)self->unk40;
     if (c->unk10 == (__int64)object) {
-        std_vector_Emplace_reallocate_dbc10(c, object, a2);
+        std_vector_Emplace_reallocate_dbc10(c, object, item);
     } else {
-        object->unk00 = a2[0];
-        object->unk08 = a2[1];
-        a2[0] = 0;
-        a2[1] = 0;
+        object->unk00 = item[0];
+        object->unk08 = item[1];
+        item[0] = 0;
+        item[1] = 0;
         c->unk08 += 0x10;
     }
     Leave(((Struct_1412e0f20_a1_2*)self)->unk10);

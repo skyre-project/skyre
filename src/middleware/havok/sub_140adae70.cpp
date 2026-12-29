@@ -66,7 +66,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c1140[];
 extern "C" char DAT_1419c09c0[];
 extern "C" void hkbRagdollDriver_preGenerate(char* self);  // 140ac6f60
-extern "C" void hkbBehaviorGraph_handleEvents(long long param_1, long long param_2, long long* param_3);  // 140acd4b0
+extern "C" void hkbBehaviorGraph_handleEvents(long long behaviorGraph, long long context, long long* eventQueue);  // 140acd4b0
 extern "C" void hkbWorld_notifyListenersOfEvents(void* a, void* b, void* c, bool d);  // 140adb300
 
 // TthkbWorld::updateCharacter profiling wrapper: TLS-buffered timing around update calls.

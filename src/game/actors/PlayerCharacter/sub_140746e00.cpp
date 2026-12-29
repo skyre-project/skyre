@@ -36,22 +36,22 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool a2);  // 1401e6230
+extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool isDynamic);  // 1401e6230
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" void* TESObjectCELL_GetOwner(char* self);  // 1402be530
 extern "C" bool TESObjectCELL_CheckNeedLootBag();  // 1402c51d0
-extern "C" void sub_1402e3b30(TESForm* self, bool a2);
+extern "C" void sub_1402e3b30(TESForm* self, bool set);
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" void TESObjectREFR_GetExtraOwnerForm_ExtraList(char* a);  // 140300730
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" char* BGSRemoveFromPlayerEvent_ctor(char* a1, TESObjectREFR* a2, TESObjectREFR* a3, long long a4, long long a5, int a6);  // 140530680
+extern "C" char* BGSRemoveFromPlayerEvent_ctor(char* self, TESObjectREFR* a2, TESObjectREFR* a3, long long a4, long long a5, int a6);  // 140530680
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void Actor_AdjustArrowsInQuiver(Actor* actor, char** root3D, char* quiver);  // 1406c8690
 extern "C" InventoryEntryData* AIProcess_GetBothHands(AIProcess* a);  // 1407206a0
-extern "C" void VATS_QuitVATSPlayback(char* a1, bool a2, bool a3, bool a4);  // 140806b40
+extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" char bhkWorld_Enable(NiAVObject* a1, unsigned char a2, char a3, char a4);  // 14104ccb0

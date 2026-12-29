@@ -79,7 +79,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void MarketplaceContent_UpdateBundles(MarketplaceContent* a1);  // 14058d370
+extern "C" void MarketplaceContent_UpdateBundles(MarketplaceContent* self);  // 14058d370
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void operator_delete_sized(void* p);  // 1415a743c
@@ -87,7 +87,7 @@ extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, 
 extern "C" bool MarketplaceContent_RefreshFromLookup(void* a1);  // 1415bd060
 extern "C" void MarketplaceContentEntry_SetSize(MarketplaceContentEntry* a, unsigned long long b);  // 1415bd7c0
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
-extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2);  // 1415bde20
+extern "C" void* MarketplaceContent_ctor_bde20(char* self, long long* pooled);  // 1415bde20
 
 namespace {
 struct BSStrGuard {

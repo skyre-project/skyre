@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1412a8a80_v4) == 0x4C8, "Struct_1412a8a80_v4 layout"
 }
 
 extern "C" void bnet_DeleteObject_a9060(void* p);  // 1412a9060
-extern "C" char* bnet_CallbackParams_ctor_abaf0(char* a1, char* a2);  // 1412abaf0
-extern "C" long long* bnet_OwnedPointer_assign_acdb0(long long* a1, long long* a2);  // 1412acdb0
+extern "C" char* bnet_CallbackParams_ctor_abaf0(char* self, char* other);  // 1412abaf0
+extern "C" long long* bnet_OwnedPointer_assign_acdb0(long long* self, long long* other);  // 1412acdb0
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad7f90[];

@@ -7,12 +7,12 @@
 
 struct Actor;
 struct TESObjectREFR;
-extern "C" bool CombatController_CheckCombatArea(Actor* a1, Actor* a2);  // 140562d30
+extern "C" bool CombatController_CheckCombatArea(Actor* self, Actor* a2);  // 140562d30
 extern "C" bool Actor_FightsInWater(Actor* self);  // 140673b60
 extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" bool Actor_IsOnWaterTriangle(TESObjectREFR* self);  // 1406a6a40
-extern "C" bool CombatState_CheckShouldFlee(char* a1);  // 140856ce0
-extern "C" bool CombatState_CheckShouldHide(char* a1);  // 140856df0
+extern "C" bool CombatState_CheckShouldFlee(char* self);  // 140856ce0
+extern "C" bool CombatState_CheckShouldHide(char* self);  // 140856df0
 extern "C" unsigned int sub_1408b0db0(char* a);
 extern "C" bool sub_1408b3de0(char* a);
 extern "C" bool sub_1408c3cc0(char* a);

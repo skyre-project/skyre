@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_1412d9b30_p) == 0xC, "Struct_1412d9b30_p layout");
 }
 
 extern "C" void* DAT_143356368;
-extern "C" char* bnet_Mods_StartUploadRequest_ctor(char* a1, void** a2, void* a3, void* a4, void* a5);  // 14136ae20
+extern "C" char* bnet_Mods_StartUploadRequest_ctor(char* self, void** a2, void* contentId, void* upload, void* a5);  // 14136ae20
 
-extern "C" char* sub_1412d9b30(void** a1, void** contentIdPtr /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" char* sub_1412d9b30(void** a1, void** contentIdPtr /* src: GUESS (medium) */, void* upload /* src: GUESS (medium) */, void* a4) {
     char* v8 = (char*)((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
     __m128i tmp = _mm_setzero_si128();
     void** t = (void**)&tmp;
@@ -28,5 +28,5 @@ extern "C" char* sub_1412d9b30(void** a1, void** contentIdPtr /* src: GUESS (med
     void* r8 = *contentIdPtr;
     t[0] = a1[0];
     t[1] = p;
-    return bnet_Mods_StartUploadRequest_ctor(v8, t, r8, a3, a4);
+    return bnet_Mods_StartUploadRequest_ctor(v8, t, r8, upload, a4);
 }

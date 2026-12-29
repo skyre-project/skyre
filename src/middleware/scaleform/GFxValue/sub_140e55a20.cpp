@@ -7,15 +7,15 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" char* DAT_143275ae0;
 
-extern "C" char* sub_140e55a20(char* a1, char a2) {
-    GFxTextStyleManager_dtor(a1 + 0x68);
-    GASObject_dtor(a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" char* sub_140e55a20(char* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    GFxTextStyleManager_dtor(self + 0x68);
+    GASObject_dtor(self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(char*, int))crt_global_delete)(a1, 0x88);
+        ((void (*)(char*, int))crt_global_delete)(self, 0x88);
     }
-    return a1;
+    return self;
 }

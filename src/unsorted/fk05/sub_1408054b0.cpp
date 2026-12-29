@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1408054b0_a1) == 0x51, "Struct_1408054b0_a1 layout")
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_PushValue8(void* a1, void* a2);  // 140804de0
+extern "C" unsigned int BSTArray_PushValue8(void* arr, void* value);  // 140804de0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

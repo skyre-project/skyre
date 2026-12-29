@@ -63,15 +63,15 @@ struct ScrapArray {
 }  // namespace
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" int Stream_WriteU16(void* self, unsigned short a2);  // 1409bb300
+extern "C" int Stream_WriteU16(void* self, unsigned short value);  // 1409bb300
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
-extern "C" void BSScript_SimpleValue_dtor(void* a1);  // 141497120
-extern "C" char BSScript_BoundScript_SimpleValue_AsArray(void* a1, ScriptVariableRange* a2);  // 141497700
-extern "C" void SerializeVMValue(void* a1, void* a2);  // 14148bb00
+extern "C" void BSScript_SimpleValue_dtor(void* self);  // 141497120
+extern "C" char BSScript_BoundScript_SimpleValue_AsArray(void* self, ScriptVariableRange* dstArray);  // 141497700
+extern "C" void SerializeVMValue(void* serializer, void* simpleValue);  // 14148bb00
 
 namespace {
 

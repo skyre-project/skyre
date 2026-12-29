@@ -23,19 +23,19 @@ static_assert(sizeof(Struct_140b65e30_a1) == 0x128, "Struct_140b65e30_a1 layout"
 extern "C" void hkpPhantom_updateBroadPhase(hkpWorldObject* self, void* arg);  // 140b6f9f0
 extern "C" float DAT_141b5be14;
 
-extern "C" void sub_140b65e30(hkpWorldObject* a1, float* a2) {
+extern "C" void sub_140b65e30(hkpWorldObject* a1, float* transform /* src: GUESS (low) */) {
     hkpWorldObject* const self_ = a1;
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unkF0, _mm_load_ps(a2));
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unk100, _mm_load_ps(a2 + 4));
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unk110, _mm_load_ps(a2 + 8));
-    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unk120, _mm_load_ps(a2 + 12));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unkF0, _mm_load_ps(transform));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unk100, _mm_load_ps(transform + 4));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unk110, _mm_load_ps(transform + 8));
+    _mm_store_ps((float*)((Struct_140b65e30_a1*)a1)->unk120, _mm_load_ps(transform + 12));
     if (self_->world) {
         char v4[0x20];
         hkpProcessCollisionInput* t = (hkpProcessCollisionInput*)*(char**)&self_->world->collisionInput;
         float f = t->tolerance;
         float s = f * kFloat_0p5_copy3;
         hkpShape* o = a1->collidable.shape;
-        o->getAabbImpl(a2, s, v4);
+        o->getAabbImpl(transform, s, v4);
         hkpPhantom_updateBroadPhase(self_, v4);
     }
 }

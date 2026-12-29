@@ -39,7 +39,7 @@ extern "C" char DAT_141b1e150[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141ae63e8[];
 
-extern "C" void* sub_141470730(Struct_141470730_self* self, char a2) {
+extern "C" void* sub_141470730(Struct_141470730_self* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = DAT_141b1e0f0;
     self->unk18 = DAT_141b1e140;
     self->unk120 = DAT_141b1e150;
@@ -54,7 +54,7 @@ extern "C" void* sub_141470730(Struct_141470730_self* self, char a2) {
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
     self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x1a8);
     return self;
 }

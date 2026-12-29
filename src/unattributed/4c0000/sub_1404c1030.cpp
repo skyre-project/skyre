@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "types/NiRefObject.h"
-extern "C" void ReleaseRefRange_c0860(void* a1, unsigned int a2, unsigned int a3);  // 1404c0860
+extern "C" void ReleaseRefRange_c0860(void* holder, unsigned int start, unsigned int count);  // 1404c0860
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 

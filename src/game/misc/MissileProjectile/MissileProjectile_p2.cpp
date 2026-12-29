@@ -192,7 +192,7 @@ struct Struct_1407f43a0_hitOwner {
 static_assert(sizeof(Struct_1407f43a0_hitOwner) == 0x168, "Struct_1407f43a0_hitOwner layout");
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" unsigned int ExtraDataList_AddAttachedArrow3D(char* a1, char** a2, long long a3);  // 140172460
+extern "C" unsigned int ExtraDataList_AddAttachedArrow3D(char* self, char** a2, long long a3);  // 140172460
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* TESHavokUtilities_FindCollidableObject(char* p);  // 1402236d0
@@ -202,18 +202,18 @@ extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059
 extern "C" void* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);  // 14038cff0
 extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(char* self);  // 140404ff0
-extern "C" char* NiAVObject_GetCollisionObject(char* p1);  // 140405a50
+extern "C" char* NiAVObject_GetCollisionObject(char* self);  // 140405a50
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, char* p1, char* p2, unsigned char b, unsigned char c);  // 140667a80
 extern "C" void bhkWorldObject_SetCollisionFilter(char* a, int v);  // 14066cea0
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
 extern "C" uint64_t MissileProjectile_AddCollisionObjectToWorld(TESObjectREFR* self, bhkRigidBodyT* collisionObj);  // 1407f4c80
-extern "C" long long NiTransform_Invert_f5510(float* a1, float* a2);  // 1407f5510
-extern "C" char Projectile_ImpactData_FindClosestBone(char* a1);  // 1407f70a0
+extern "C" long long NiTransform_Invert_f5510(float* src, float* dst);  // 1407f5510
+extern "C" char Projectile_ImpactData_FindClosestBone(char* self);  // 1407f70a0
 extern "C" void Projectile_Kill(char* self);  // 1407f9d70
-extern "C" void Projectile_TurnOffParticles(char* a1, char a2);  // 1407fc2c0
-extern "C" long long Projectile_Sync3DWithReference(char* a1, char a2, char a3, char* a4);  // 140801760
+extern "C" void Projectile_TurnOffParticles(char* self, char enable);  // 1407fc2c0
+extern "C" long long Projectile_Sync3DWithReference(char* self, char buildMatrix, char applyFixup, char* outRecord);  // 140801760
 extern "C" void VATS_SetLastProjectile(char* self, void* a);  // 140808140
-extern "C" void MissileProjectile_ProcessBounce(char* a1);  // 1407f2c00
+extern "C" void MissileProjectile_ProcessBounce(char* self);  // 1407f2c00
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
 extern "C" void NiAVObject_Update(char* self, void* arg);  // 140ee0930

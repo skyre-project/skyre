@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_1407999d0_lookupCtx) == 0x8, "Struct_1407999d0_looku
 }
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" void BSFixedString_Release(void* a1);  // 140eb1100
-extern "C" bool MovementControllerAI_GetMovementArbiter(void* a1, void* a2, void* a3);  // 1412154f0
-extern "C" unsigned char MovementArbiter_GetTypeFromSaveType(char a1, void* a2);  // 1412209b0
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
+extern "C" bool MovementControllerAI_GetMovementArbiter(void* self, void* a2, void* resultRef);  // 1412154f0
+extern "C" unsigned char MovementArbiter_GetTypeFromSaveType(char key, void* outValue);  // 1412209b0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c

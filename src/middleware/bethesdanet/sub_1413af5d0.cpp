@@ -31,9 +31,9 @@ struct SP {
 };
 }
 
-extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* a1, Holder* a2) {
+extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* thisAdj /* src: GUESS (medium) */, Holder* a2) {
     SP sp;
-    void* v4 = *(void**)bnet_unknown_GetShared((char*)&a1->unk140, &sp);
+    void* v4 = *(void**)bnet_unknown_GetShared((char*)&thisAdj->unk140, &sp);
     Ctrl* c = sp.c;
     if (c) {
         if (_InterlockedExchangeAdd(&c->strong, -1) == 1) {
@@ -47,7 +47,7 @@ extern "C" void* sub_1413af5d0(Struct_1413af5d0_a1* a1, Holder* a2) {
         Holder tmp = *a2;
         a2->obj = 0;
         a2->fn = 0;
-        bnet_TaskList_AddTask((char*)a1, &tmp);
+        bnet_TaskList_AddTask((char*)thisAdj, &tmp);
         result = (void*)a2->fn;
         if (result)
             result = a2->fn(a2->obj);

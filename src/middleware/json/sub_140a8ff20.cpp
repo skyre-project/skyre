@@ -11,11 +11,11 @@ using u64 = unsigned long long;
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
-extern "C" void** std_string_Reallocate_grow_by(void** Src, unsigned long long a2, long long a3, char a4);  // 140115710
-extern "C" const void** std_string_Reallocate_grow_by_append(const void** Src, unsigned long long a2, long long a3, const void* a4, size_t Size);  // 140115830
+extern "C" void** std_string_Reallocate_grow_by(void** Src, unsigned long long extraSize, long long a3, char character);  // 140115710
+extern "C" const void** std_string_Reallocate_grow_by_append(const void** Src, unsigned long long extraSize, long long a3, const void* text, size_t Size);  // 140115830
 extern "C" void std_basic_stringbuf_char_dtor(char* p);  // 14013ab60
 extern "C" void std_string_Reallocate(char* s, size_t n);  // 14013d230
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 extern "C" char* sub_140a86be0(char* a);
 extern "C" char* sub_140a8f8f0(char* a);
 extern "C" void* std_setw(void* out, long long width);  // 1415a6ed2

@@ -22,8 +22,8 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" size_t bnet_WideToUtf8(char* Dst, size_t SizeInBytes, wchar_t* a3, size_t Size);  // 14128f120
-extern "C" void FixedStringW_59_Append(void* a1, const unsigned short* a2, unsigned long long a3);  // 1414640a0
-extern "C" int crt_memcpy_s_6e6c0(void* a1, size_t a2, const void* a3, size_t a4);  // 14146e6c0
+extern "C" void FixedStringW_59_Append(void* self, const unsigned short* from, unsigned long long a3);  // 1414640a0
+extern "C" int crt_memcpy_s_6e6c0(void* to, size_t room, const void* from, size_t size);  // 14146e6c0
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" unsigned long long DAT_143356368;

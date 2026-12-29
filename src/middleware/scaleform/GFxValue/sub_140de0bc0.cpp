@@ -50,7 +50,7 @@ unsigned long long GASObject_GetMemberRaw(long long param_1, long long* param_2,
 unsigned char GASPrototypeBase_GetMemberRawConstructor(long long param_1, long long param_2, long long param_3, long long* param_4, void* param_5, char param_6);
 }
 
-extern "C" char sub_140de0bc0(long long a1, GASStringContext* stringContext, GASString* name, GASValue* value) {
+extern "C" char sub_140de0bc0(long long objectInterface /* src: GUESS (medium) */, GASStringContext* stringContext, GASString* name, GASValue* value) {
     Struct_140de0bc0_v12* context = (Struct_140de0bc0_v12*)stringContext->pContext;
     GASStringNode* node = name->pNode;
     unsigned char matchesConstructor;
@@ -79,7 +79,7 @@ extern "C" char sub_140de0bc0(long long a1, GASStringContext* stringContext, GAS
     }
     if (matchesProto)
         goto L_call;
-    return GASObject_GetMemberRaw(a1, (long long*)stringContext, (long long*)name, value);
+    return GASObject_GetMemberRaw(objectInterface, (long long*)stringContext, (long long*)name, value);
 L_call:
-    return GASPrototypeBase_GetMemberRawConstructor(a1 + 0xE8, a1 - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);
+    return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0xE8, objectInterface - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);
 }

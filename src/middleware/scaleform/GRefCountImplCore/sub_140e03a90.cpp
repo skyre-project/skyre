@@ -9,10 +9,11 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" char DAT_141a3c848[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e03a90(GFxGradientData* a) {
-    Opaque_140e03a90_v1* v1 = (Opaque_140e03a90_v1*)(a->pRecords);
+    Opaque_140e03a90_v1* records = (Opaque_140e03a90_v1*)(a->pRecords);
     *(void**)a = DAT_141a3c848;
-    if (v1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v1);
+    if (records)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, records);
     GRefCountImplCore_dtor_f3100((void**)a);
 }

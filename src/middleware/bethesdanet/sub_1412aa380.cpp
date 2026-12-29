@@ -20,7 +20,7 @@ struct Struct_1412aa380_v2 {
 static_assert(sizeof(Struct_1412aa380_v2) == 0x1E20, "Struct_1412aa380_v2 layout");
 }
 
-extern "C" void* bnet_CallbackParams_ctor(void* a1, void* a2, void* a3, void* a4);  // 1412ab870
+extern "C" void* bnet_CallbackParams_ctor(void* self, void* documentId, void* versionText, void* languageText);  // 1412ab870
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad8218[];

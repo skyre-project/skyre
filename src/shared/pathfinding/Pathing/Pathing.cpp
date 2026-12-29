@@ -171,7 +171,7 @@ struct Key {
 };
 }
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" bool CollectConnectedNavmeshesInBox(char* a1, void* a2, void* a3, void* a4);  // 1404dd310
+extern "C" bool CollectConnectedNavmeshesInBox(char* startNode, void* a2, void* a3, void* a4);  // 1404dd310
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1417ed6a8;
 extern "C" bool ForEachConnectedNavmeshWithinRadiusRecursive(char* a1, void* a2, void* a3, void* a4);  // 1404dd710
@@ -180,7 +180,7 @@ extern "C" int PathingCell_GetClassType();  // 1404dffe0
 extern "C" void TESWorldSpace_GetWaterHeight(TESForm* a, void* b, float* c);  // 14030ded0
 extern "C" void TESObjectCELL_GetWaterHeight(TESObjectCELL* a, void* b, float* c);  // 1402bee50
 extern "C" unsigned TESWorldSpace_GetKeyForWorldCoord(float* pos);  // 14030e860
-extern "C" bool Pathing_GetPathingCell_db240(long long param_1, int* param_2, long long* param_3);  // 1404db240
+extern "C" bool Pathing_GetPathingCell_db240(long long self, int* arCellInfo, long long* aspRetCell);  // 1404db240
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
@@ -275,7 +275,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" void BSTArray_dtor_de820(clib::BSTArray<void>* arr) throw(...);  // 1404de820
 extern "C" void Pathing_ClearEntries(void* self) throw(...);  // 1404de970
 extern "C" void MovementManager_dtor(void* self) throw(...);  // 1411fd7a0
-extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TlsTag {
@@ -286,10 +286,10 @@ struct TlsTag {
 };
 }
 extern "C" float NiPoint3_Normalize_c2d40(float* v);  // 1406c2d40
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
-extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
-extern "C" unsigned int BSPathing_CheckLineOfSight_bae60(Pathing* a1, float* a2, void* a3, void* a4, Opaque_1411bae60_ctxRef* a5);
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* point, long long param_3, long long param_4);  // 1411b6950
+extern "C" unsigned int BSPathing_CheckLineOfSight_bae60(Pathing* self, float* key, void* context, void* outItem, Opaque_1411bae60_ctxRef* a5);
 extern "C" __m128 sincosf_a8050(float x, float unused1, float xmm2_in);  // 1415a8050
 extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;

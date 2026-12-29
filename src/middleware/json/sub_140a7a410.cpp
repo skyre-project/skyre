@@ -22,8 +22,8 @@ struct Struct_140a7a410_new_node {
 static_assert(sizeof(Struct_140a7a410_new_node) == 0x38, "Struct_140a7a410_new_node layout");
 }
 
-extern "C" void** std_Tree_Json_Value_CZString_Json_Value_Insert_at(void* a1, void* a2, bool a3, void* a4, void* a5, void* a6);  // 140a79c70
-extern "C" bool std_less_Json_Value_CZString_call(void* a1, void* a2, void* a3);  // 140a7dfb0
+extern "C" void** std_Tree_Json_Value_CZString_Json_Value_Insert_at(void* self, void* out_iter, bool add_left, void* where_node, void* unused_val, void* new_node);  // 140a79c70
+extern "C" bool std_less_Json_Value_CZString_call(void* a1, void* key, void* other);  // 140a7dfb0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" __int64 std_Tree_Json_Value_CZString_Json_Value_Freenode(__int64 a1, char* a2);  // 140a7e730
 extern "C" void operator_delete_sized(void* p, size_t sz) noexcept;  // 1415a743c

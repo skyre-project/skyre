@@ -3,7 +3,7 @@
 #include "types/Struct_140ec9c20.h"
 extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
-extern "C" bool BSResource_GlobalTree_OpenRecordStream(void* a1, void* a2, void* a3);  // 140ec8d00
+extern "C" bool BSResource_GlobalTree_OpenRecordStream(void* cursor, void* a2, void* outStream);  // 140ec8d00
 
 namespace {
 // retail object 0xc0: ctor sub_140ec7ef0 memsets +0x8..0xb8 and writes +0xb8; its +0x8 part is the resolver state

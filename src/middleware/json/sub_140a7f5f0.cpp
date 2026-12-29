@@ -18,10 +18,10 @@ extern "C" void DestroyStringRange(long long* first, long long* last, long long*
 extern "C" void operator_delete_sized(long long p, unsigned long long size);  // 1415a743c
 extern "C" void __cdecl _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" void sub_140a7f5f0(Struct_140a7f5f0_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" void sub_140a7f5f0(Struct_140a7f5f0_a1* self /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (low) */) {
     try {
         long long usedBytes = self->unk08 - self->unk00;
-        unsigned long long array32Elements = AllocateArray32Elements((long long*)self, a2);
+        unsigned long long array32Elements = AllocateArray32Elements((long long*)self, capacity);
         std_Uninitialized_move_0fb50((long long*)self->unk00, (long long*)self->unk08, array32Elements, (long long*)self);
         if (self->unk00) {
             DestroyStringRange((long long*)self->unk00, (long long*)self->unk08, (long long*)self);
@@ -38,7 +38,7 @@ extern "C" void sub_140a7f5f0(Struct_140a7f5f0_a1* self /* src: GUESS (medium) *
         }
         self->unk00 = array32Elements;
         self->unk08 = array32Elements + ((unsigned long long)usedBytes & 0xFFFFFFFFFFFFFFE0ULL);
-        self->unk10 = array32Elements + (a2 << 5);
+        self->unk10 = array32Elements + (capacity << 5);
     } catch (...) {
         throw;
     }

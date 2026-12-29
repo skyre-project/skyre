@@ -93,8 +93,8 @@ static __forceinline bool BeforeOrEqual(char* x, char* p) {
 }
 }
 
-extern "C" unsigned int sub_140914130(char*** a1, long long a2, unsigned int lo, unsigned int hi) {
-    (void)a2;
+extern "C" unsigned int sub_140914130(char*** a1, long long compare /* src: GUESS (low) */, unsigned int lo, unsigned int hi) {
+    (void)compare;
     char** base = *a1;
     unsigned i = lo;
     if (lo < hi) {

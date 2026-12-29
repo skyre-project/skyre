@@ -1,7 +1,7 @@
 // name: GFxTextDocView::GetViewRect  // src: SCALEFORM_SDK (identical code 1.000; declared GRect<float> const & GFxTextDocView::GetViewRect(void))
 // sub_140e4df10: flush pending flags at +0x1c8 (if any), then return pointer to +0x158 sub-object.
 #include "types/GFxTextDocView.h"
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);
 
 // The offsets 0x1c8 and 0x158 are not in BSScaleformMovieLoadTask (its header ends at 0x7C), so the raw offsets stay.
 extern "C" long long sub_140e4df10(GFxTextDocView* self /* src: GUESS (medium) */) {

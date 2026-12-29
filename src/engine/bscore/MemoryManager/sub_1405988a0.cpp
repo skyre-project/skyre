@@ -46,7 +46,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, void* val);  // 14011a950
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
-extern "C" void ReportDownloadProgress(unsigned int a1, int a2);  // 140598760
+extern "C" void ReportDownloadProgress(unsigned int code, int value);  // 140598760
 extern "C" unsigned int BNETRequester_HasRequest(void* a1, long long a2);  // 1405f3e70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10

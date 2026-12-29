@@ -31,11 +31,11 @@ static_assert(sizeof(Struct_14098f910_arr2) == 0x18, "Struct_14098f910_arr2 layo
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
-extern "C" void* BGSSaveLoadManager_UpdateCurrentCharacter(char* a1, char* a2);  // 1406245d0
-extern "C" void BGSSaveLoadManager_QueueRequest(char* a1, void* a2);  // 1406259e0
-extern "C" void* BGSSaveLoadRequest_ctor(void* a1, int a2, int a3);  // 140632b30
-extern "C" long long UISaveLoadManager_PopulateEntryList(UISaveLoadManager* a1, void** a2);  // 14098fb90
-extern "C" void* bgs_saveload_BuildSaveListRequest_dtor(void* a1, char a2);  // 140991560
+extern "C" void* BGSSaveLoadManager_UpdateCurrentCharacter(char* self, char* a2);  // 1406245d0
+extern "C" void BGSSaveLoadManager_QueueRequest(char* self, void* a2);  // 1406259e0
+extern "C" void* BGSSaveLoadRequest_ctor(void* self, int flags, int id);  // 140632b30
+extern "C" long long UISaveLoadManager_PopulateEntryList(UISaveLoadManager* self, void** movieObject);  // 14098fb90
+extern "C" void* bgs_saveload_BuildSaveListRequest_dtor(void* self, char flags);  // 140991560
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSSaveDataSystemUtility_Entry_ctor(void* a);  // 14159acc0
 extern "C" unsigned int BSSaveDataSystemUtility_Entry_GetCharacterID(char* a);  // 14159aea0
@@ -127,18 +127,18 @@ struct SmartReq {
 
 }  // namespace
 
-extern "C" void sub_14098f910(UISaveLoadManager* a1, void** a2, bool a3) {
-    if (!*a2 || (a1->entryList.type & 0x8F) != 7 || a1->batchSize <= 0) {
-        UISaveLoadManager_PopulateEntryList(a1, a2);
+extern "C" void sub_14098f910(UISaveLoadManager* self /* src: GUESS (medium) */, void** movieObject /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
+    if (!*movieObject || (self->entryList.type & 0x8F) != 7 || self->batchSize <= 0) {
+        UISaveLoadManager_PopulateEntryList(self, movieObject);
         return;
     }
 
     BGSSaveLoadManager* mgr = (BGSSaveLoadManager*)pSaveLoadManager;
     unsigned int v3 = mgr->displayCharacterID;
     bool v4 = (*(unsigned char*)&mgr->displayCharacterModded & 1) != 0;
-    a1->nextSaveIndex = 0;
+    self->nextSaveIndex = 0;
 
-    if (a3) {
+    if (flag) {
         struct {
             unsigned int id;
             unsigned int flags;

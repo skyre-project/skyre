@@ -2,7 +2,7 @@
 #include <xmmintrin.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" void hkbFootIkDriver_calcCentroid(void* a1, const __m128* a2, int a3, __m128* a4);  // 140ad6ba0
+extern "C" void hkbFootIkDriver_calcCentroid(void* character, const __m128* samples, int sampleCount, __m128* average);  // 140ad6ba0
 extern "C" char DAT_141b5be28[];
 extern "C" char DAT_141b5c730[];
 extern "C" char DAT_141b5be60[];
@@ -19,12 +19,12 @@ inline float sum3(__m128 v) {
 
 // least-squares fit of points a2[0..a3) against axes a4 / a5 about a centroid; unit vector to a6
 struct Opaque_140ad68f0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140ad68f0(Opaque_140ad68f0_a1* a1, const __m128* a2, int a3, const __m128* a4, const __m128* a5, __m128* a6) {
+extern "C" char sub_140ad68f0(Opaque_140ad68f0_a1* character /* src: GUESS (medium) */, const __m128* a2, int sampleCount /* src: GUESS (medium) */, const __m128* a4, const __m128* a5, __m128* a6) {
     float sxx = 0.0f, sxy = 0.0f, sy = 0.0f, sx = 0.0f, sx2 = 0.0f;
-    s64 n = a3;
-    float fn = a3;
+    s64 n = sampleCount;
+    float fn = sampleCount;
     __m128 c;
-    hkbFootIkDriver_calcCentroid(a1, a2, a3, &c);
+    hkbFootIkDriver_calcCentroid(character, a2, sampleCount, &c);
     for (s64 i = n; i > 0; --i) {
         __m128 d = _mm_sub_ps(*a2++, c);
         __m128 t1 = _mm_mul_ps(*a4, d);

@@ -18,7 +18,7 @@ struct Struct_1410f1130_a1 {
 
 struct ArrData;
 
-extern "C" unsigned int hkgpConvexHull_build_f1100(void* a1, void* data, int count, void* a3);  // 1410f1100
+extern "C" unsigned int hkgpConvexHull_build_f1100(void* self, void* data, int count, void* config);  // 1410f1100
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 

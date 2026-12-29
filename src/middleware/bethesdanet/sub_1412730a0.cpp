@@ -28,9 +28,9 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 extern "C" void BSTArray_BSTSmartPointer_DestroyRange(void* a, unsigned b, unsigned c);  // 1412727d0
 extern "C" void sub_141272440(void* a, unsigned b, unsigned c);
 
-extern "C" bool sub_1412730a0(Struct_1412730a0_a1* a1, unsigned a2) {
+extern "C" bool sub_1412730a0(Struct_1412730a0_a1* a1, unsigned want /* src: GUESS (medium) */) {
     bool v4 = true;
-    if (a2 == 0) {
+    if (want == 0) {
         if (a1->unk00) {
             unsigned c = a1->unk10;
             if (c) {
@@ -54,26 +54,26 @@ extern "C" bool sub_1412730a0(Struct_1412730a0_a1* a1, unsigned a2) {
     }
     {
         unsigned cnt = a1->unk10;
-        if (a2 == cnt)
+        if (want == cnt)
             goto done;
         unsigned cap = a1->unk08;
-        if (a2 <= cap) {
-            if (a2 < cnt)
-                BSTArray_BSTSmartPointer_DestroyRange(a1, a2, cnt - a2);
+        if (want <= cap) {
+            if (want < cnt)
+                BSTArray_BSTSmartPointer_DestroyRange(a1, want, cnt - want);
             else
-                sub_141272440(a1, cnt, a2 - cnt);
+                sub_141272440(a1, cnt, want - cnt);
             goto done;
         }
         if (cap)
-            v4 = BSTArrayHeapAllocator_Reallocate((void**)a1, a2, cnt, 0, 0, 0x10);
+            v4 = BSTArrayHeapAllocator_Reallocate((void**)a1, want, cnt, 0, 0, 0x10);
         else
-            v4 = BSTArrayHeapAllocator_Allocate((void**)a1, a2, 0x10);
+            v4 = BSTArrayHeapAllocator_Allocate((void**)a1, want, 0x10);
         if (!v4)
             return v4;
         cnt = a1->unk10;
-        sub_141272440(a1, cnt, a2 - cnt);
+        sub_141272440(a1, cnt, want - cnt);
     }
 done:
-    a1->unk10 = a2;
+    a1->unk10 = want;
     return v4;
 }

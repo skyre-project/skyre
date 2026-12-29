@@ -3,7 +3,7 @@
 #include "types/MovementAgentPathFollowerFlight.h"
 struct Opaque_141229688_a1;
 
-extern "C" void** MovementAgentPathFollowerFlight_dtor_296e0(void** a1, char a2);  // 1412296e0
+extern "C" void** MovementAgentPathFollowerFlight_dtor_296e0(void** self, char flags);  // 1412296e0
 
 extern "C" MovementAgentPathFollowerFlight* sub_141229688(Opaque_141229688_a1* self, char flags) {
     return (MovementAgentPathFollowerFlight*)MovementAgentPathFollowerFlight_dtor_296e0(reinterpret_cast<void**>((char*)self - 0x28), flags);

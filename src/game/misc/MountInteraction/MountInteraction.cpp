@@ -246,10 +246,10 @@ extern "C" void ProcessLists_AddToSyncQueue(ProcessLists* self, char** refSlot);
 extern "C" void MountInteraction_BeginMountState(MountInteraction* self);  // 14073d930
 extern "C" bool RefrInteraction_GetTargetHas3D(MountInteraction* self);  // 14078d580
 extern "C" ProcessLists* DAT_14219e570;
-extern "C" void IAnimationGraphManagerHolder_SetGraphVariableBool(void* p1, void* p2, unsigned char p3);  // 140553560
-extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);  // 140553580
+extern "C" void IAnimationGraphManagerHolder_SetGraphVariableBool(void* self, void* variableName, unsigned char value);  // 140553560
+extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* self, void* p2, unsigned int value);  // 140553580
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
-extern "C" void Actor_SetLooking(long long param_1, float param_2, unsigned long long param_3, unsigned long long param_4);  // 140692eb0
+extern "C" void Actor_SetLooking(long long self, float pitch, unsigned long long param_3, unsigned long long param_4);  // 140692eb0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -302,10 +302,10 @@ struct RefRel {
 };
 }
 extern "C" TESForm* TESObjectREFR_GetOwner(char* self);  // 140300440
-extern "C" unsigned char TESObjectREFR_IsAnOwner(long long p1, long long* p2, char p3, unsigned char p4);  // 140300cf0
+extern "C" unsigned char TESObjectREFR_IsAnOwner(long long self, long long* candidate, char checkOwnership, unsigned char defaultResult);  // 140300cf0
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" void Actor_StealAlarm(void* a, TESObjectREFR* b, TESObjectWEAP* c, unsigned int d, unsigned int e, void* f, unsigned char g);  // 140681de0
-extern "C" void Actor_UpdateMountedState(void* p1, char** p2);  // 14075ddc0
+extern "C" void Actor_UpdateMountedState(void* self, char** targetRef);  // 14075ddc0
 extern "C" char* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {

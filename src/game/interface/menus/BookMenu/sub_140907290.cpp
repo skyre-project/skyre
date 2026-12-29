@@ -44,7 +44,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* hand
 struct TESObjectREFR;
 extern "C" unsigned char TESObjectBOOK_Read(char* a1, char* a2);  // 140280290
 extern "C" BSSysInfoSystemUtility* BSSysInfoSystemUtility_QInstance(void);  // 14159dfc0
-extern "C" long long Localization_ResolveLanguageId(BSSysInfoSystemUtility* a1);  // 14159e110
+extern "C" long long Localization_ResolveLanguageId(BSSysInfoSystemUtility* self);  // 14159e110
 
 extern "C" float DAT_14191f660;
 extern "C" float DAT_14196ffac;

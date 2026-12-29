@@ -48,7 +48,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(void* a1);  // 140fbf270
+extern "C" BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(void* self);  // 140fbf270
 namespace {
 struct TagScope {
     unsigned old;

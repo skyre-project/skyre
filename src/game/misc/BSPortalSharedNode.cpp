@@ -62,7 +62,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void NiNode_dtor_e19d0(Node* self);  // 140ee19d0
-extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int bucketIndex);  // 140ee0f30
 extern "C" void BSCompoundFrustum_PrethreadOpList(char* self);  // 140ff9360
 struct Node_140fea050;
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c

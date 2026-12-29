@@ -378,26 +378,26 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, uint64_t key, uint64_t defaultVal);  // 140aa6960
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int param_2, void* param_3, void* param_4, float param_5);  // 140ac9010
+extern "C" void hkbRagdollDriver_scalePose(unsigned char param_1, int count, void* param_3, void* arr, float param_5);  // 140ac9010
 extern "C" void hkbRagdollDriver_scaleTransf(unsigned char a1, void* a2, void* a3);  // 140ac9090
-extern "C" int sub_140ac90e0(char* a1, void* a2, void* a3, void* a4);
-extern "C" void* hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal(char* a1, void* a2, void* a3);  // 140ac9350
-extern "C" void hkbRagdollDriver_addRagdollToWorld(char* a1, long long a2, long long a3, float a4);  // 140aca320
+extern "C" int sub_140ac90e0(char* self, void* a2, void* a3, void* a4);
+extern "C" void* hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal(char* self, void* poseLocal, void* poseLocalOut);  // 140ac9350
+extern "C" void hkbRagdollDriver_addRagdollToWorld(char* self, long long a2, long long a3, float a4);  // 140aca320
 extern "C" void sub_140acb120(int64_t* a);  // empty in retail (nullsub); retail passes a3
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
-extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* a1, void* a2, void* a3);  // 140ad87b0
-extern "C" __int64 hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
+extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* output, void* skeleton, void* transforms);  // 140ad87b0
+extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
 extern "C" void* hkpWorld_addConstraint(char* self, char* item);  // 140b55940
-extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, char* obj, int p3, int p4);  // 140b56fd0
+extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* self, char* obj, int p3, int flag);  // 140b56fd0
 extern "C" __int64 hkpConstraintInstance_setEnabled(void* self, bool flag);  // 140b64290
 extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* p1, unsigned char* p2);  // 140b642c0
-extern "C" void hkpKeyFrameUtility_applyHardKeyFrame(void* a1, void* a2, float a3, void* a4);  // 140b9a9c0
-extern "C" void sub_140bf07e0(void* a1, void* a2);
-extern "C" void hkaRagdollRigidBodyController_driveToPose(void* a1, float a2, void* a3, void* a4, uint64_t a5);  // 140bf0fe0
+extern "C" void hkpKeyFrameUtility_applyHardKeyFrame(void* nextPos, void* nextOrient, float invDt, void* body);  // 140b9a9c0
+extern "C" void sub_140bf07e0(void* self, void* pose);
+extern "C" void hkaRagdollRigidBodyController_driveToPose(void* self, float a2, void* poseLocalSpace, void* worldFromModel, uint64_t stressOut);  // 140bf0fe0
 extern "C" void sub_140bf1210(char* a);
 extern "C" void sub_140bf1240(char* a, unsigned long long b);
-extern "C" void hkaSkeletonUtils_transformLocalPoseToWorldPose(int a1, void* a2, void* a3, void* a4, void* a5);  // 140bf17b0
-extern "C" void hkaSkeletonUtils_transformWorldPoseToLocalPose(int a1, void* a2, void* a3, void* a4, void* a5);  // 140bf1930
+extern "C" void hkaSkeletonUtils_transformLocalPoseToWorldPose(int numTransforms, void* parentIndices, void* worldFromModel, void* poseLocal, void* poseWorldOut);  // 140bf17b0
+extern "C" void hkaSkeletonUtils_transformWorldPoseToLocalPose(int numTransforms, void* parentIndices, void* worldFromModel, void* poseWorld, void* poseLocalOut);  // 140bf1930
 extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
 extern "C" int hkaRagdollInstance_removeFromWorld(long long param_1);  // 140bf4cf0
 
@@ -424,19 +424,19 @@ __forceinline void LifoFree(void* ptr, int32_t allocSize) {
 }
 }  // namespace
 
-extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struct_140ad84b0** a4) {
-    Struct_140ac6fb0_v7* v7 = (Struct_140ac6fb0_v7*)*(int64_t*)&a1->character->setup;
-    hkaRagdollInstance* ragdoll = a1->ragdoll;
-    if (!ragdoll || !(((Struct_140ac6fb0_a1_2*)a1)->unkC6)) {
+extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, float timestep /* src: GUESS (low) */, int64_t* a3, Struct_140ad84b0** a4) {
+    Struct_140ac6fb0_v7* v7 = (Struct_140ac6fb0_v7*)*(int64_t*)&driver->character->setup;
+    hkaRagdollInstance* ragdoll = driver->ragdoll;
+    if (!ragdoll || !(((Struct_140ac6fb0_a1_2*)driver)->unkC6)) {
         return;
     }
 
-    if (!(a2 > 0.0f)) {
+    if (!(timestep > 0.0f)) {
         Struct_140ac6fb0_p4* p4 = (Struct_140ac6fb0_p4*)(*a4);
-        (((Struct_140ac6fb0_a1_2*)a1)->unkC7) = (p4->unk04 > 6 && !(0.0f >= p4->unk78)) ? 1 : 0;
+        (((Struct_140ac6fb0_a1_2*)driver)->unkC7) = (p4->unk04 > 6 && !(0.0f >= p4->unk78)) ? 1 : 0;
         p4 = (Struct_140ac6fb0_p4*)(*a4);
-        *(unsigned char*)&a1->unkC8 = (p4->unk04 > 4 && !(0.0f >= p4->unk58)) ? 1 : 0;
-        hkbRagdollDriver_addRagdollToWorld((char*)a1, (long long)a3, (long long)a4, a2);
+        *(unsigned char*)&driver->unkC8 = (p4->unk04 > 4 && !(0.0f >= p4->unk58)) ? 1 : 0;
+        hkbRagdollDriver_addRagdollToWorld((char*)driver, (long long)a3, (long long)a4, timestep);
         return;
     }
 
@@ -481,7 +481,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
 
     Struct_140ac6fb0_p4* p4 = (Struct_140ac6fb0_p4*)(*a4);
     if (p4->unk04 > 6 && !(0.0f >= p4->unk78)) {
-        (((Struct_140ac6fb0_a1_2*)a1)->unkC7) = 1;
+        (((Struct_140ac6fb0_a1_2*)driver)->unkC7) = 1;
         int32_t cap = arr32.capAndFlags & 0x3FFFFFFF;
         p4 = (Struct_140ac6fb0_p4*)(*a4);
         int64_t off74 = p4->unk74;
@@ -532,7 +532,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
         flagBl = true;
     } else {
         if (!(0.0f >= p4->unk58)) {
-            *(unsigned char*)&a1->unkC8 = 1;
+            *(unsigned char*)&driver->unkC8 = 1;
             int32_t cap = arr48.capAndFlags & 0x3FFFFFFF;
             p4 = (Struct_140ac6fb0_p4*)(*a4);
             int64_t off54 = p4->unk54;
@@ -629,50 +629,50 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
 
     p4 = (Struct_140ac6fb0_p4*)(*a4);
     if (p4->unk04 > 7 && !(0.0f >= p4->unk88)) {
-        hkString_memCpy((char*)&a1->unk50, (char*)((int64_t)p4 + p4->unk84), (char*)8);
+        hkString_memCpy((char*)&driver->unk50, (char*)((int64_t)p4 + p4->unk84), (char*)8);
     } else {
-        a1->unk50 = *(int64_t*)((Struct_140ac6fb0_a1_2*)a1)->unk14;
+        driver->unk50 = *(int64_t*)((Struct_140ac6fb0_a1_2*)driver)->unk14;
     }
 
     Struct_140ac6fb0_skel20* skel20 = (Struct_140ac6fb0_skel20*)v7->unk20;
-    if (!*(unsigned char*)&a1->unkC8 && !(((Struct_140ac6fb0_a1_2*)a1)->unkC7)) {
-        a1->unkC0 += a2;
-        if ((((Struct_140ac6fb0_a1_2*)a1)->unk1C)) {
-            Struct_140ac6fb0_rd* rd = (Struct_140ac6fb0_rd*)a1->ragdoll;
+    if (!*(unsigned char*)&driver->unkC8 && !(((Struct_140ac6fb0_a1_2*)driver)->unkC7)) {
+        driver->unkC0 += timestep;
+        if ((((Struct_140ac6fb0_a1_2*)driver)->unk1C)) {
+            Struct_140ac6fb0_rd* rd = (Struct_140ac6fb0_rd*)driver->ragdoll;
             if (rd) {
                 Struct_140ac6fb0_b0* b0 = (Struct_140ac6fb0_b0*)*(int64_t*)rd->unk10;
                 if (b0 && b0->unk10) {
                     sub_140acb120(a3);
-                    hkaRagdollInstance_removeFromWorld((int64_t)a1->ragdoll);
+                    hkaRagdollInstance_removeFromWorld((int64_t)driver->ragdoll);
                     sub_140acb120(a3);
                 }
             }
         }
-        if (!a1->lastPoseLocal) {
+        if (!driver->lastPoseLocal) {
             int32_t nb = skel20->unk30;
-            *(int*)&a1->unkB0 = nb;
+            *(int*)&driver->unkB0 = nb;
             Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* ext = tls->extAlloc;
-            *(void**)&a1->lastPoseLocal = ((hkMemoryAllocator*)ext)->blockAlloc((uint32_t)(nb * 0x30));
+            *(void**)&driver->lastPoseLocal = ((hkMemoryAllocator*)ext)->blockAlloc((uint32_t)(nb * 0x30));
         }
-        uint32_t copyBytes = *(int*)&a1->unkB0 * 0x30;
+        uint32_t copyBytes = *(int*)&driver->unkB0 * 0x30;
         void* srcPose = hkbCharacter_accessPoseLocal((char*)*a3);
-        hkString_memCpy((char*)a1->lastPoseLocal, (char*)srcPose, (char*)(uintptr_t)copyBytes);
+        hkString_memCpy((char*)driver->lastPoseLocal, (char*)srcPose, (char*)(uintptr_t)copyBytes);
         __m128* m = *(__m128**)&((hkbCharacter*)(*a3))->worldFromModel;
-        *(__m128*)&a1->unk20 = m[0];
-        *(__m128*)&a1->unk30 = m[1];
-        *(__m128*)&a1->unk40 = m[2];
-        *(unsigned short*)&a1->unkC4 = 0x101;
+        *(__m128*)&driver->unk20 = m[0];
+        *(__m128*)&driver->unk30 = m[1];
+        *(__m128*)&driver->unk40 = m[2];
+        *(unsigned short*)&driver->unkC4 = 0x101;
     } else {
-        void* oldA0 = (void*)a1->ragdollPoseHiResLocal;
-        *(uint32_t*)&a1->unkC0 = 0;
+        void* oldA0 = (void*)driver->ragdollPoseHiResLocal;
+        *(uint32_t*)&driver->unkC0 = 0;
         if (oldA0) {
             Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator_SizedHeaderFree(tls->extAlloc, oldA0);
-            *(void**)&a1->ragdollPoseHiResLocal = nullptr;
+            *(void**)&driver->ragdollPoseHiResLocal = nullptr;
         }
-        hkbRagdollDriver_addRagdollToWorld((char*)a1, (long long)a3, (long long)a4, a2);
-        *(unsigned char*)&a1->unkC8 = 0;
+        hkbRagdollDriver_addRagdollToWorld((char*)driver, (long long)a3, (long long)a4, timestep);
+        *(unsigned char*)&driver->unkC8 = 0;
         for (int64_t i = 0; i < numBones64; ++i) {
             weights80[i] = 0.0f;
             weights78[i] = 0.0f;
@@ -683,7 +683,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                     }
                 } else {
                     weights78[i] = 1.0f;
-                    *(unsigned char*)&a1->unkC8 = 1;
+                    *(unsigned char*)&driver->unkC8 = 1;
                 }
             } else {
                 if (map70[i] == -1) {
@@ -693,24 +693,24 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                 } else {
                     weights80[i] = w78;
                     weights78[i] = w58;
-                    *(unsigned char*)&a1->unkC8 = 1;
+                    *(unsigned char*)&driver->unkC8 = 1;
                 }
             }
         }
-        if (!*(unsigned char*)&a1->unkC8) {
-            ((Struct_140ac6fb0_a1_2*)a1)->unkC5 = 1;
+        if (!*(unsigned char*)&driver->unkC8) {
+            ((Struct_140ac6fb0_a1_2*)driver)->unkC5 = 1;
         }
 
-        Struct_140ac6fb0_rd* rd = (Struct_140ac6fb0_rd*)a1->ragdoll;
+        Struct_140ac6fb0_rd* rd = (Struct_140ac6fb0_rd*)driver->ragdoll;
         for (int32_t i = 0; i < rd->unk18; ++i) {
-            Struct_140ac6fb0_rb* rb = (Struct_140ac6fb0_rb*)((char**)(*(int64_t*)&a1->ragdoll->rigidBodies.data))[(int64_t)i];
+            Struct_140ac6fb0_rb* rb = (Struct_140ac6fb0_rb*)((char**)(*(int64_t*)&driver->ragdoll->rigidBodies.data))[(int64_t)i];
             uint8_t mt = rb->unk160;
             sub_140acb120(a3);
-            if ((uint32_t)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&a1->unk70, (uint64_t)rb, 0) == 0) {
+            if ((uint32_t)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&driver->unk70, (uint64_t)rb, 0) == 0) {
                 if (buf48[i].flag0 != 0) {
                     if (mt != 4) {
                         hkpRigidBody_setMotionType((char*)rb, 4, 1, 0);
-                        uint32_t* bitArr = (uint32_t*)a1->reportingWhenKeyframed.data;
+                        uint32_t* bitArr = (uint32_t*)driver->reportingWhenKeyframed.data;
                         if ((bitArr[i >> 5] >> (i & 31)) & 1) {
                             char* world = rb->unk10;
                             rb->unk4A = 9;
@@ -726,14 +726,14 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                 }
             }
             sub_140acb120(a3);
-            rd = (Struct_140ac6fb0_rd*)a1->ragdoll;
+            rd = (Struct_140ac6fb0_rd*)driver->ragdoll;
         }
 
-        rd = (Struct_140ac6fb0_rd*)a1->ragdoll;
+        rd = (Struct_140ac6fb0_rd*)driver->ragdoll;
         Struct_140ac6fb0_b0* b0 = (Struct_140ac6fb0_b0*)*(int64_t*)rd->unk10;
         if (b0 && b0->unk10) {
             for (int32_t i = 0; i < rd->unk28; ++i) {
-                rd = (Struct_140ac6fb0_rd*)a1->ragdoll;
+                rd = (Struct_140ac6fb0_rd*)driver->ragdoll;
                 hkpConstraintInstance* c = (hkpConstraintInstance*)((char**)rd->unk20)[(int64_t)i];
                 if (!c->owner) {
                     Struct_140ac6fb0_firstRb* firstRb = (Struct_140ac6fb0_firstRb*)*(int64_t*)rd->unk10;
@@ -750,7 +750,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                     }
                 } else {
                     sub_140acb120(a3);
-                    hkaRagdollInstance* rd2 = a1->ragdoll;
+                    hkaRagdollInstance* rd2 = driver->ragdoll;
                     int32_t foundRbIdx = -1;
                     int32_t nRbs = rd2->rigidBodies.size;
                     char** rbs = (char**)rd2->rigidBodies.data;
@@ -773,7 +773,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                     }
                     uint8_t dummy58[4];
                     if (*(uint8_t*)hkpConstraintInstance_isEnabled(c, dummy58) == 0 && skelBoneIdx != -1) {
-                        Struct_140ac6fb0_skel40* skel40 = (Struct_140ac6fb0_skel40*)*(int64_t*)&a1->ragdoll->skeleton;
+                        Struct_140ac6fb0_skel40* skel40 = (Struct_140ac6fb0_skel40*)*(int64_t*)&driver->ragdoll->skeleton;
                         int64_t arr28 = skel40->unk28;
                         if (*(uint8_t*)&((Struct_140ac6fb0_arr28_el*)arr28)[skelBoneIdx].unk08 != 0) {
                             hkpConstraintInstance_setEnabled(c, true);
@@ -781,7 +781,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                     }
                 }
                 sub_140acb120(a3);
-                rd = (Struct_140ac6fb0_rd*)a1->ragdoll;
+                rd = (Struct_140ac6fb0_rd*)driver->ragdoll;
             }
 
             int32_t sizeAnim48 = (animBones * 0x30 + 0x7F) & ~0x7F;
@@ -798,16 +798,16 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                 posePtr = (Struct_140ac6fb0_posePtr_el*)bufAnim48;
             }
 
-            Struct_140ac6fb0_rdSkel* rdSkel = (Struct_140ac6fb0_rdSkel*)*(int64_t*)&a1->ragdoll->skeleton;
+            Struct_140ac6fb0_rdSkel* rdSkel = (Struct_140ac6fb0_rdSkel*)*(int64_t*)&driver->ragdoll->skeleton;
             int32_t rdBones = rdSkel->unk30;
             int32_t sizeRd48 = (rdBones * 0x30 + 0x7F) & ~0x7F;
             void* bufRd48 = LifoAlloc(sizeRd48);
 
-            hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal((char*)a1, posePtr, bufRd48);
+            hkbRagdollDriver_mapHighResPoseLocalToLowResPoseLocal((char*)driver, posePtr, bufRd48);
 
             void* bufModelSpace = LifoAlloc(size48);
 
-            hkbCharacter* p80 = a1->character;
+            hkbCharacter* p80 = driver->character;
             float scale20 = ((Struct_hkbCharacter_worldFromModel*)p80->worldFromModel)->unk20;
             hkbRagdollDriver_scalePose(1, rdSkel->unk30, bufRd48, bufModelSpace, scale20);
 
@@ -816,12 +816,12 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
             hkbRagdollDriver_scaleTransf(1, (void*)((int64_t)p4_3 + (int16_t)(short)p4_3->unk14), &rootTransform);
             rootTransform.r2 = kVec4_1;
 
-            if (*(unsigned char*)&a1->unkC8 && a2 > 0.0f) {
-                if (!(((Struct_140ac6fb0_a1_2*)a1)->unkC9)) {
-                    (((Struct_140ac6fb0_a1_2*)a1)->unkC9) = 1;
-                    *(uint32_t*)&a1->unkBC = 0;
+            if (*(unsigned char*)&driver->unkC8 && timestep > 0.0f) {
+                if (!(((Struct_140ac6fb0_a1_2*)driver)->unkC9)) {
+                    (((Struct_140ac6fb0_a1_2*)driver)->unkC9) = 1;
+                    *(uint32_t*)&driver->unkBC = 0;
                 }
-                ArrData* ctrl98 = (ArrData*)a1->ragdollPoweredController;
+                ArrData* ctrl98 = (ArrData*)driver->ragdollPoweredController;
                 ctrl98->size = 0;
                 int32_t req = ctrl98->size + arr48.size;
                 int32_t cap = ctrl98->capAndFlags & 0x3FFFFFFF;
@@ -851,10 +851,10 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                 }
                 ctrl98->size += arr48.size;
                 if (arr48.size > 0) {
-                    hkString_memCpy((char*)(((ArrData*)a1->ragdollPoweredController))->data, (char*)arr48.data, (char*)(uintptr_t)(arr48.size * 0x30));
+                    hkString_memCpy((char*)(((ArrData*)driver->ragdollPoweredController))->data, (char*)arr48.data, (char*)(uintptr_t)(arr48.size * 0x30));
                 }
 
-                ArrData* ctrl98_2 = (ArrData*)((char*)a1->ragdollPoweredController + 0x10);
+                ArrData* ctrl98_2 = (ArrData*)((char*)driver->ragdollPoweredController + 0x10);
                 int32_t nbRd = rdSkel->unk30;
                 int32_t cap2 = ctrl98_2->capAndFlags & 0x3FFFFFFF;
                 if (cap2 < nbRd) {
@@ -864,41 +864,41 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                 ctrl98_2->size = nbRd;
                 hkString_memCpy((char*)ctrl98_2->data, (char*)map70, (char*)(uintptr_t)(rdSkel->unk30 * 4));
 
-                if (!a1->ragdollPoseWS) {
-                    a1->unkBC = val68;
+                if (!driver->ragdollPoseWS) {
+                    driver->unkBC = val68;
                 }
-                float curTime = a1->unkBC;
+                float curTime = driver->unkBC;
                 if (curTime < val68) {
                     float t = curTime / val68;
                     void* tmpPose = LifoAlloc(size48);
                     Struct_140ad84b0* p4_4 = *a4;
                     void* ref14 = (void*)((int64_t)p4_4 + (int16_t)(short)p4_4->unk14);
-                    hkaRagdollInstance* cbRes = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll((char*)a1);
+                    hkaRagdollInstance* cbRes = (hkaRagdollInstance*)hkbRagdollDriver_getRagdoll((char*)driver);
                     void* arg2 = cbRes->skeleton->parentIndices.data;
-                    hkaSkeletonUtils_transformWorldPoseToLocalPose(numBones, arg2, ref14, (void*)a1->ragdollPoseWS, tmpPose);
+                    hkaSkeletonUtils_transformWorldPoseToLocalPose(numBones, arg2, ref14, (void*)driver->ragdollPoseWS, tmpPose);
                     hkaSkeletonUtils_blendPoses(numBones, (long long)tmpPose, (long long)bufRd48, t, (__m128*)bufRd48);
-                    float sc = ((Struct_140ac6fb0_x88*)(*(int64_t*)&a1->character->worldFromModel))->unk20;
+                    float sc = ((Struct_140ac6fb0_x88*)(*(int64_t*)&driver->character->worldFromModel))->unk20;
                     hkbRagdollDriver_scalePose(1, rdSkel->unk30, bufRd48, bufModelSpace, sc);
                     LifoFree(tmpPose, size48);
                 }
-                if (((Struct_140ac6fb0_a1_2*)a1)->unkC5) {
-                    sub_140bf1210((char*)a1->ragdollPoweredController);
-                    ((Struct_140ac6fb0_a1_2*)a1)->unkC5 = 0;
+                if (((Struct_140ac6fb0_a1_2*)driver)->unkC5) {
+                    sub_140bf1210((char*)driver->ragdollPoweredController);
+                    ((Struct_140ac6fb0_a1_2*)driver)->unkC5 = 0;
                 }
                 sub_140acb120(a3);
-                sub_140bf1240((char*)a1->ragdollPoweredController, (unsigned long long)weights78);
-                hkaRagdollRigidBodyController_driveToPose((void*)a1->ragdollPoweredController, a2, bufModelSpace, &rootTransform, 0);
-                sub_140bf1240((char*)a1->ragdollPoweredController, 0);
+                sub_140bf1240((char*)driver->ragdollPoweredController, (unsigned long long)weights78);
+                hkaRagdollRigidBodyController_driveToPose((void*)driver->ragdollPoweredController, timestep, bufModelSpace, &rootTransform, 0);
+                sub_140bf1240((char*)driver->ragdollPoweredController, 0);
                 sub_140acb120(a3);
-                a1->unkBC += a2;
+                driver->unkBC += timestep;
             } else {
-                (((Struct_140ac6fb0_a1_2*)a1)->unkC9) = 0;
+                (((Struct_140ac6fb0_a1_2*)driver)->unkC9) = 0;
             }
 
             sub_140acb120(a3);
-            int res90e0 = sub_140ac90e0((char*)a1, arr32.data, map78, weights80);
-            if (arr32.size > 0 && (((Struct_140ac6fb0_a1_2*)a1)->unkC7) && res90e0) {
-                sub_140bf07e0(a1->ragdoll, bufModelSpace);
+            int res90e0 = sub_140ac90e0((char*)driver, arr32.data, map78, weights80);
+            if (arr32.size > 0 && (((Struct_140ac6fb0_a1_2*)driver)->unkC7) && res90e0) {
+                sub_140bf07e0(driver->ragdoll, bufModelSpace);
             }
 
             void* bufWorldSpace = LifoAlloc(size48);
@@ -908,12 +908,12 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
             bool worldComputed = false;
 
             for (int64_t i = 0; i < numBones64; ++i) {
-                hkaRagdollInstance* rd3 = a1->ragdoll;
+                hkaRagdollInstance* rd3 = driver->ragdoll;
                 int32_t rbIdx = ((int32_t*)rd3->boneToRigidBodyMap.data)[i];
                 if (rbIdx >= 0) {
                     char* rb = ((char**)rd3->rigidBodies.data)[rbIdx];
                     if (rb && buf48[i].flag0 != 0) {
-                        if ((uint32_t)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&a1->unk70, (uint64_t)rb, 0) == 0) {
+                        if ((uint32_t)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&driver->unk70, (uint64_t)rb, 0) == 0) {
                             if (buf48[i].flag1 != 0) {
                                 targetTrans.r0 = buf48[i].t0;
                                 targetTrans.r1 = buf48[i].t1;
@@ -927,7 +927,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
                                 targetTrans.r1 = ws[i].t1;
                             }
                             sub_140acb120(a3);
-                            hkpKeyFrameUtility_applyHardKeyFrame(&targetTrans.r0, &targetTrans.r1, one / a2, rb);
+                            hkpKeyFrameUtility_applyHardKeyFrame(&targetTrans.r0, &targetTrans.r1, one / timestep, rb);
                             sub_140acb120(a3);
                             ++updatedCount;
                         }
@@ -936,7 +936,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* a1, float a2, int64_t* a3, Struc
             }
 
             if (updatedCount == numBones) {
-                (((Struct_140ac6fb0_a1_2*)a1)->unkCB) = 1;
+                (((Struct_140ac6fb0_a1_2*)driver)->unkCB) = 1;
             }
 
             LifoFree(bufWorldSpace, size48);

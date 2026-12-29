@@ -83,8 +83,8 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char str_141a1a908[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(__m128* a1, float* a2);  // 140c938a0
-extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* a1, __m128* a2, float* a3, __m128* a4, char* a5);  // 140c93a60
+extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(__m128* vertices, float* cache);  // 140c938a0
+extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* point, __m128* vertices, float* cache, __m128* result, char* featureOut);  // 140c93a60
 
 namespace {
 struct HitOut {

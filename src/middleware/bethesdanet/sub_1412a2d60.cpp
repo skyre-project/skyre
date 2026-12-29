@@ -26,9 +26,9 @@ extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void BSPlatform_BSAsyncRequestMap_Remove_Thunk(char* a, char* b);  // 141257f80
 extern "C" void BSPlatform_OnCategoriesListed(void* a, void* b, void* c, void* d);  // 14129fab0
 
-extern "C" void* sub_1412a2d60(Struct_1412a2d60_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_1412a2d60(Struct_1412a2d60_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1120];
-    Struct_1412a2d60_v3* callbackParams = (Struct_1412a2d60_v3*)bnet_CallbackParams_ctor_a10f0(paramsStorage, a2);
+    Struct_1412a2d60_v3* callbackParams = (Struct_1412a2d60_v3*)bnet_CallbackParams_ctor_a10f0(paramsStorage, other);
     ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(((void**)callbackParams)[0], ((void**)callbackParams)[3], &callbackParams->unk20);
     BSPlatform_BSAsyncRequestMap_Remove_Thunk(*(char**)self->unk08, (char*)((void**)callbackParams)[0]);
     BSPlatform_OnCategoriesListed(((void**)callbackParams)[0], &callbackParams->unk08, ((void**)callbackParams)[3], &self->unk10);

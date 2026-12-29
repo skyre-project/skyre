@@ -4,11 +4,11 @@
 extern "C" unsigned long long hkClass_getParent_b16d0(char* a);  // 140ab16d0
 extern "C" char* hkStatisticsCollectorUtil_isClassSimple_a90c0(char* out, unsigned long long a);  // 140aa90c0
 
-extern "C" char* sub_140aa9060(char* a1, unsigned long long a2) {
+extern "C" char* sub_140aa9060(char* a1, unsigned long long structClass /* src: GUESS (low) */) {
     char notSimple;
-    while (*hkStatisticsCollectorUtil_isClassSimple_a90c0(&notSimple, a2)) {
-        a2 = hkClass_getParent_b16d0((char*)a2);
-        if (!a2) {
+    while (*hkStatisticsCollectorUtil_isClassSimple_a90c0(&notSimple, structClass)) {
+        structClass = hkClass_getParent_b16d0((char*)structClass);
+        if (!structClass) {
             *a1 = 1;
             return a1;
         }

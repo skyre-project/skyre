@@ -75,21 +75,21 @@ static_assert(sizeof(Struct_141538fa0_c220_d) == 0xB0, "Struct_141538fa0_c220_d 
 typedef uint32_t u32;
 struct Proc;
 
-extern "C" BSCullingProcess* BSCullingProcess_ctor(void** p, int a2);  // 140fed6e0
+extern "C" BSCullingProcess* BSCullingProcess_ctor(void** p, int owner);  // 140fed6e0
 extern "C" void BSCullingProcess_dtor_ed8e0(Proc* self);  // 140fed8e0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, int a2, int a3, int a4, char a5);  // 141015670
-extern "C" long long BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget(long long a1, int a2, int a3, int a4, char a5);  // 1410156c0
+extern "C" long long BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget(long long self, int a2, int a3, int a4, char doUpdate);  // 1410156c0
 extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
 extern "C" void BSGraphics_State_SetViewDepthRange(long long a1, float a2, float a3);  // 14101d5d0
 extern "C" char* sub_14101d730(char* a, char* b);
 extern "C" void BSShaderManager_SetRenderMode(int a1);  // 1414ec290
-extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long a1, long long a2, unsigned int a3);  // 141515230
-extern "C" long long BSGraphics_Renderer_StartAccumulating(long long a1, BSShaderAccumulator* a2, unsigned a3);  // 1415152d0
-extern "C" unsigned int BSShaderAccumulator_AccumulateSceneGraph(BSShaderAccumulator* a1, void* a2, char a3);  // 14151e430
-extern "C" void NiBackToFrontAccumulator_ClearItemsList(NiBackToFrontAccumulator* a1);  // 141520990
-extern "C" void BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
-extern "C" void BSCullingProcess_Process_2b740(void* a1, int a2, int a3);  // 14152b740
+extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long camera, long long accumulator, unsigned int flags);  // 141515230
+extern "C" long long BSGraphics_Renderer_StartAccumulating(long long camera, BSShaderAccumulator* accumulator, unsigned flags);  // 1415152d0
+extern "C" unsigned int BSShaderAccumulator_AccumulateSceneGraph(BSShaderAccumulator* self, void* a2, char a3);  // 14151e430
+extern "C" void NiBackToFrontAccumulator_ClearItemsList(NiBackToFrontAccumulator* self);  // 141520990
+extern "C" void BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
+extern "C" void BSCullingProcess_Process_2b740(void* self, int mode, int a3);  // 14152b740
 
 extern "C" float DAT_141b436b0;
 extern "C" float DAT_141b436b4;

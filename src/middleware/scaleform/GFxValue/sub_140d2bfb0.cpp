@@ -14,14 +14,14 @@ struct Struct_140d2bfb0_sub {
 static_assert(sizeof(Struct_140d2bfb0_sub) == 0x98, "Struct_140d2bfb0_sub layout");
 }
 
-extern "C" bool sub_140d2bfb0(GASEnvironment* a1, int a2) {
-    if (a2 == 0 || a2 == 3) {
-        Struct_140d2bfb0_sub* sub = (Struct_140d2bfb0_sub*)a1->Target;
+extern "C" bool sub_140d2bfb0(GASEnvironment* environment /* src: GUESS (low) */, int executeType /* src: GUESS (low) */) {
+    if (executeType == 0 || executeType == 3) {
+        Struct_140d2bfb0_sub* sub = (Struct_140d2bfb0_sub*)environment->Target;
         if ((sub->unk96 & 0x100) != 0 || sub->unk24 < -1) {
             return true;
         }
     }
-    Struct_140d2bfb0_sub* sub = (Struct_140d2bfb0_sub*)a1->Target;
+    Struct_140d2bfb0_sub* sub = (Struct_140d2bfb0_sub*)environment->Target;
     if (((*(uint8_t*)&sub->unk96 >> 4) & 1) != 0) {
         return true;
     }

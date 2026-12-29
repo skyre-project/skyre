@@ -36,7 +36,7 @@ typedef char* P;
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" unsigned char sub_1402e3c40(TESObjectREFR* a);
-extern "C" void TESObjectREFR_SetMultiBoundRef(TESObjectREFR* ref, TESObjectREFR* arg2);  // 140301db0
+extern "C" void TESObjectREFR_SetMultiBoundRef(TESObjectREFR* ref, TESObjectREFR* other);  // 140301db0
 extern "C" char Actor_ShouldBeRagdolled(Actor* self);  // 140687c20
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* self, NiAVObject* p);  // 140fda4e0

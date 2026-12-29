@@ -47,9 +47,9 @@ struct Rec {
 };
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: name: BSString::Set
-extern "C" char* crt_Func_impl_no_alloc_ctor(void* a1, void* a2);  // 1405ac2f0: name: _Func_impl_no_alloc::_Func_impl_no_alloc
+extern "C" char* crt_Func_impl_no_alloc_ctor(void* self, void* a2);  // 1405ac2f0: name: _Func_impl_no_alloc::_Func_impl_no_alloc
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: name: MemoryManager::GetThreadScrapHeap
-extern "C" unsigned long long BSPlatform_BSBethesdaPlatform_RequestContentDetails(const void* a1, void* a2, void* a3);  // 141254ab0
+extern "C" unsigned long long BSPlatform_BSBethesdaPlatform_RequestContentDetails(const void* self, void* content, void* onResult);  // 141254ab0
 extern "C" void std_Xbad_function_call(void);  // 1415a6bb3
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;

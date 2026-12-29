@@ -19,14 +19,14 @@ struct Struct_141559ea0_vftable {
 };
 static_assert(sizeof(Struct_141559ea0_vftable) == 0x10, "Struct_141559ea0_vftable layout");
 }
-extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned int a3, char a4);  // 141009960
+extern "C" float BSGraphics_Renderer_UpdateViewPort(void* self, int width, unsigned int height, char a4);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, int a2, int a3, int a4, char a5);  // 141015670
-extern "C" long long BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget(long long a1, int a2, int a3, int a4, char a5);  // 1410156c0
+extern "C" long long BSGraphics_RenderTargetManager_SetCurrentCubeMapRenderTarget(long long self, int a2, int a3, int a4, char doUpdate);  // 1410156c0
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(NiCamera* camera, BSShaderAccumulator* accumulator, unsigned int flags);  // 141515230
-extern "C" void* BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
-extern "C" void BSCullingProcess_Process_2b740(void* a1, void* a2, void* a3);  // 14152b740
-extern "C" void BSCubeMapCamera_SetFace(NiAVObject* a1, unsigned int a2);  // 141559a80
+extern "C" void* BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
+extern "C" void BSCullingProcess_Process_2b740(void* self, void* mode, void* a3);  // 14152b740
+extern "C" void BSCubeMapCamera_SetFace(NiAVObject* self, unsigned int axisPermutation);  // 141559a80
 extern "C" char DAT_143335600[];
 extern "C" char DAT_143331f40[];
 extern "C" unsigned int DAT_1420cfc00;

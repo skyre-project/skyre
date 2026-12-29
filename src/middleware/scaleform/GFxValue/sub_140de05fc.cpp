@@ -6,7 +6,7 @@ struct Opaque_140de05fc_self;
 
 extern "C" void* GASGlowFilterProto_delete(Opaque_140de05fc_self* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140de0790
 
-extern "C" void* sub_140de05fc(Opaque_140de05fc_self* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
+extern "C" void* sub_140de05fc(Opaque_140de05fc_self* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
     // The second argument (rdx) is passed through untouched, as retail does.
-    return GASGlowFilterProto_delete((Opaque_140de05fc_self*)((char*)a1 - 0x108), a2);
+    return GASGlowFilterProto_delete((Opaque_140de05fc_self*)((char*)a1 - 0x108), flags);
 }

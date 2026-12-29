@@ -5,7 +5,7 @@
 #include <windows.h>
 
 extern "C" __int64 GTessellator_triangulateMonotonePilot(void* self, unsigned int);  // 140e95140
-extern "C" __int64 GTessellator_triangulateMonotone(GTessellator* self, unsigned int a2);  // 140e95f50
+extern "C" __int64 GTessellator_triangulateMonotone(GTessellator* self, unsigned int monotone);  // 140e95f50
 
 extern "C" __int64 sub_140e8e350(GTessellator* self, unsigned int index) {
     if (self->PilotTriangulation) {

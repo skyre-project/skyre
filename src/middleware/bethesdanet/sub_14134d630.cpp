@@ -9,7 +9,7 @@ namespace {
 }
 
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
-extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2);  // 1413003d0
+extern "C" void* JsonText_FromUInt64(void* self, unsigned long long a2);  // 1413003d0
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 
@@ -39,9 +39,9 @@ struct TempBuf {
 };
 }
 
-extern "C" void sub_14134d630(Buf* object /* src: GUESS (low) */, const void* a2, unsigned long long a3) {
+extern "C" void sub_14134d630(Buf* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, unsigned long long val /* src: GUESS (low) */) {
     JsonWriter_BeginMember((char*)object);
-    JsonWriter_WriteKey(object, a2);
-    TempBuf tmp(a3);
+    JsonWriter_WriteKey(object, mid);
+    TempBuf tmp(val);
     FixedString_Append_8b8d0(object, tmp.c_str());
 }

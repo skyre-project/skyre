@@ -17,7 +17,7 @@ struct PlayerCharacter;
 
 extern "C" char DAT_1418ecbc8[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void Actor_SetCommandState(Actor* param_1, char param_2);  // 140687cd0
+extern "C" void Actor_SetCommandState(Actor* self, char isActive);  // 140687cd0
 extern "C" void sub_140751a30(void* a);
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter* self);  // 14075adf0
 extern "C" void PlayerCharacter_GetAutoAimActor(PlayerCharacter* self, void* out);  // 140777b20

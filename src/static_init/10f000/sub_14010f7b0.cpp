@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_14010f7b0_a1) == 0x20, "Struct_14010f7b0_a1 layout")
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" char DAT_1417efb40[];
 
-extern "C" unsigned char sub_14010f7b0(Struct_14010f7b0_a1* object /* src: GUESS (low) */, unsigned a2) {
+extern "C" unsigned char sub_14010f7b0(Struct_14010f7b0_a1* object /* src: GUESS (low) */, unsigned auiNewAllocSize /* src: GUESS (medium) */) {
   void** v3[2];  // {vtable, array}
   try {
     v3[0] = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     v3[1] = (void**)object;  // functor+8 = the array (retail: the first argument)
-    return BSTArrayBase_SetAllocSize((unsigned*)&object->unk18, (void***)&v3, object->unk10, a2, 0x10);
+    return BSTArrayBase_SetAllocSize((unsigned*)&object->unk18, (void***)&v3, object->unk10, auiNewAllocSize, 0x10);
   } catch (...) {
     throw;
   }

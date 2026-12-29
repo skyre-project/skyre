@@ -3,7 +3,7 @@
 // sub_1411358d0: fills a 16-byte buffer via sub_141135590, returns its count, frees via vtbl+0x20 when cap >= 0.
 #include "types/hkMemoryAllocator.h"
 #include "global_names.h"  // global names
-extern "C" void hkAabbTree_collectNodesInternal(long long a1, int a2, int a3, void* out);  // 141135590
+extern "C" void hkAabbTree_collectNodesInternal(long long self, int rootIndex, int innerNodes, void* out);  // 141135590
 extern "C" char DAT_1420bce08[];
 
 namespace {

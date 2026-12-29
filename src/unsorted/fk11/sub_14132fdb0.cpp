@@ -89,7 +89,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" char* BSPlatform_BSUserContent_ctor_5cf90(char* a1, char* a2, __int64 aw3, __int64 aw4);  // 14125cf90
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
-extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* a1);  // 1412b4840
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* key);  // 1412b4840
 extern "C" void* bnet_Optional_Get_Checked(void* a1);  // 14133a0c0
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
 extern "C" void ListAuthoredContent(void* a1);  // 14133c730

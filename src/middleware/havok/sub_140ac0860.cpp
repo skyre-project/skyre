@@ -20,7 +20,7 @@ extern "C" char DAT_1419c0498[];
 extern "C" void* hkOstream_write_char_const(char* self, char* s);  // 140aaf000
 extern "C" void* hkTrackerScanSnapshot_hkMemoryTracker_FindRange_Allocations(char* a, void* b);  // 140ab8be0
 extern "C" Struct_140aaf000* hkOstream_write_void_const(void* a, void* b);  // 140aaef40
-extern "C" void* hkScanReportUtil_dumpCallStack(char* a1, char* a2, int idx, char* a4);  // 140ac09b0
+extern "C" void* hkScanReportUtil_dumpCallStack(char* tracer, char* snapshot, int idx, char* stream);  // 140ac09b0
 
 struct Opaque_140ac0860_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140ac0860(hkStackTracer* tracer, hkTrackerScanSnapshot* scanSnapshot, Opaque_140ac0860_a3* ptr, hkOstream* stream) {

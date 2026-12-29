@@ -5,8 +5,8 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" void* move_constructor_fb6b0(void* a1, void* a2);  // 1413fb6b0
-extern "C" void std_vector_Change_array_4c3d0(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 14144c3d0
+extern "C" void* move_constructor_fb6b0(void* self, void* other);  // 1413fb6b0
+extern "C" void std_vector_Change_array_4c3d0(void* self, void* records, unsigned long long size, unsigned long long capacity);  // 14144c3d0
 extern "C" __declspec(noreturn) void std_vector_Xlen_742a0();
 extern "C" char* (*DAT_143356368)(size_t);
 

@@ -44,7 +44,7 @@ extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
 extern "C" void* bnet_DeleteObject_8be10(void* p);  // 14138be10
 extern "C" void DestroyObject_98700(void*** a);  // 141398700
-extern "C" void* bnet_RetryRequestTask_ctor(void* a1, void* a2, unsigned long long a3, void* a4, void* a5);  // 141421260
+extern "C" void* bnet_RetryRequestTask_ctor(void* task, void* a2, unsigned long long a3, void* a4, void* callback);  // 141421260
 
 extern "C" void* vtbl_141ad4928[];
 extern "C" void* vtbl_141b00cf8[];

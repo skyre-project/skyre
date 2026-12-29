@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140c61700_v8) == 0x10, "Struct_140c61700_v8 layout")
 }
 struct Map;
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long p2, unsigned long long key);  // 140aa6960
-extern "C" long long hkSerializeMultiMap_getFreeIndex_60be0(char* a1);  // 140c60be0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" long long hkSerializeMultiMap_getFreeIndex_60be0(char* self);  // 140c60be0
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
 // Inserts *a3 into a1's table at index sub_140c60be0(a1), then tail-calls sub_140aa6a60.

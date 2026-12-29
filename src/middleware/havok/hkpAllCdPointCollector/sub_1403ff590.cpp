@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void** hkpAllCdPointCollector_dtor_ffbe0(char* a1);  // 1403ffbe0
+extern "C" void** hkpAllCdPointCollector_dtor_ffbe0(char* self);  // 1403ffbe0
 
 namespace {
 struct RefObj {

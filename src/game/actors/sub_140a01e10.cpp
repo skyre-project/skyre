@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct PlayerCharacter;
 extern "C" void Actor_AttackAlarm_82e70(Actor* self, void* p, unsigned char flag);  // 140682e70
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, long long p3, long long p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, long long target, long long p4);  // 1406f5520
 extern "C" PlayerCharacter* DAT_143230778;
 
 // sub_140a01e10: refresh a3 via sub_140682e70, then tail-call sub_1406f5520 if bit30 clear and [a3+0xf8] set.

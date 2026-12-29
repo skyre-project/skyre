@@ -4,7 +4,7 @@
 #include "types/Struct_140d125c0.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-extern "C" long long GASObject_Finalize_GC(Struct_140d125c0* a1);
+extern "C" long long GASObject_Finalize_GC(Struct_140d125c0* self);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140d5f3f0(Struct_140d125c0* a1) {

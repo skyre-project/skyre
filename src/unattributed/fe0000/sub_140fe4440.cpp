@@ -26,7 +26,7 @@ struct Opaque_140eceac0_p4;
 struct RCObj;
 
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
+extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* context);  // 140eceac0
 
 extern "C" volatile long** sub_140fe4440(volatile long** out /* src: GUESS (medium) */,
                                          const char* name /* src: GUESS (low) */,

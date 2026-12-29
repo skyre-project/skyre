@@ -292,7 +292,7 @@ namespace {
 struct Opaque_1406a6ea0_context;
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" char BSPathingSolution_ComputeDistanceFromPathAndGoal(MovementAgentPathFollowerStandard* obj, void* a2, void* a3);
+extern "C" char BSPathingSolution_ComputeDistanceFromPathAndGoal(MovementAgentPathFollowerStandard* obj, void* start, void* out);
 namespace {
 struct RefRel {
     volatile long* p;  // src: GUESS (medium) (refcounted object to release on scope exit)

@@ -59,8 +59,8 @@ extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331d7c0;
 extern "C" char vtbl_141a48890[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void* BSGeometry_CopyMembers(char* a1, char* a2, void* a3);  // 140efc040
-extern "C" BSGeometry* BSGeometry_ctor_fc4b0(char* a1);  // 140efc4b0
+extern "C" void* BSGeometry_CopyMembers(char* self, char* dst, void* ctx);  // 140efc040
+extern "C" BSGeometry* BSGeometry_ctor_fc4b0(char* self);  // 140efc4b0
 namespace {
 
 struct TagScope {

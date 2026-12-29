@@ -61,15 +61,15 @@ struct Client;
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" unsigned int bnet_User_GetLanguage_Locked(char* a1);  // 1413054e0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
-extern "C" char* FixedString_ctor_55310(char* a1, char* a2, ...);  // 141355310
+extern "C" char* FixedString_ctor_55310(char* self, char* format, ...);  // 141355310
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070(void* req);
-extern "C" char AddLanguageHeader(void* a1, long long* a2);  // 1413d40c0
+extern "C" char AddLanguageHeader(void* request, long long* session);  // 1413d40c0
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 extern "C" char* bnet_Url_ctor(char* self, const void* path);  // 1413e5980
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
-extern "C" void* bnet_Request_AddAgentHeader_423e0(char* a1);  // 1414423e0
+extern "C" void* bnet_Request_AddAgentHeader_423e0(char* self);  // 1414423e0
 
 extern "C" char str_141b18220[];
 extern "C" char vtbl_141b18628[];

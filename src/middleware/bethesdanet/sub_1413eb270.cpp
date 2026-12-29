@@ -30,16 +30,16 @@ struct Struct_1413eb270_cur {
 static_assert(sizeof(Struct_1413eb270_cur) == 0xC0, "Struct_1413eb270_cur layout");
 }
 
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" char* std_vector_0xE0_Reallocate(char** a1, long long a2);  // 141403730
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" char* std_vector_0xE0_Reallocate(char** allocator, long long a2);  // 141403730
 extern "C" __declspec(noreturn) void std_vector_Xlen_042a0();
-extern "C" void std_vector_Emplace_reallocate_f5c70(char** a1, char* a2);  // 1413f5c70
+extern "C" void std_vector_Emplace_reallocate_f5c70(char** self, char* place);  // 1413f5c70
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 
 extern "C" unsigned int DAT_1420d5040;
@@ -64,7 +64,7 @@ extern "C" bool sub_1413eb270(
     char** a1,
     char* a2,
     void (*a3)(void*, char*, char*, char*),
-    char** a4,
+    char** allocator /* src: GUESS (medium) */,
     bool a5,
     bool a6) {
     TempVec vec;
@@ -73,18 +73,18 @@ extern "C" bool sub_1413eb270(
     if (err == 0) {
         void** end = vec.end;
         int64_t count = end - vec.begin;
-        int64_t cap_bytes = a4[2] - a4[0];
+        int64_t cap_bytes = allocator[2] - allocator[0];
         if ((uint64_t)count > (uint64_t)(cap_bytes / 0xE0)) {
             if ((uint64_t)count > 0x124924924924924ULL) {
                 std_vector_Xlen_042a0();
             }
-            std_vector_0xE0_Reallocate(a4, count);
+            std_vector_0xE0_Reallocate(allocator, count);
             end = vec.end;
         }
         for (void** it = vec.begin; it != end; ++it) {
-            Struct_1413eb270_cur* cur = (Struct_1413eb270_cur*)a4[1];
-            if (a4[2] == (char*)cur) {
-                std_vector_Emplace_reallocate_f5c70(a4, (char*)cur);
+            Struct_1413eb270_cur* cur = (Struct_1413eb270_cur*)allocator[1];
+            if (allocator[2] == (char*)cur) {
+                std_vector_Emplace_reallocate_f5c70(allocator, (char*)cur);
             } else {
                 memset(&cur->unk21, 0, 0xBF);
                 cur->unk00 = 0;
@@ -106,9 +106,9 @@ extern "C" bool sub_1413eb270(
                 cur->unkB0 = 0;
                 cur->unkB8 = 0;
                 cur->unkA0 = cur->unk98;
-                a4[1] += 0xE0;
+                allocator[1] += 0xE0;
             }
-            a3(*it, a4[1] - 0xE0, a1[2], a1[3]);
+            a3(*it, allocator[1] - 0xE0, a1[2], a1[3]);
             if (*(uint64_t*)a1[2] != 0) {
                 return false;
             }

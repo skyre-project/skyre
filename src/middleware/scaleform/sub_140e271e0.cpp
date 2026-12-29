@@ -42,12 +42,12 @@ static_assert(sizeof(Struct_140e271e0_unk00) == 0xEC, "Struct_140e271e0_unk00 la
 
 // GFxMeshCache in sub_140e271e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* a1, float a2);  // 140d31ec0
+extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* self, float pixelScale);  // 140d31ec0
 extern "C" float sub_140d038a0(float* a1);
-extern "C" GFxMeshSet* GFxMeshCache_GetMeshSet(void* a1, GFxShapeBase* a2, void* a3, unsigned int a4, void* a5, unsigned int a6);
-extern "C" GFxMeshSet* GFxMeshSet_ctor(char* a1, float a2, float a3, char a4, char a5);  // 140e63af0
-extern "C" void* GFxMeshSet_SetMeshKey(char* a1, char a2, const void* a3, unsigned int a4, void* a5);  // 140e683c0
-extern "C" unsigned int sub_140df18e0(char* a1, GFxShapeBase* a2, char* a3);
+extern "C" GFxMeshSet* GFxMeshCache_GetMeshSet(void* self, GFxShapeBase* ownerShape, void* instance, unsigned int keyCat, void* keyData, unsigned int keyLen);
+extern "C" GFxMeshSet* GFxMeshSet_ctor(char* self, float screenPixelSize, float curveError, char edgeAADisabled, char optTriangles);  // 140e63af0
+extern "C" void* GFxMeshSet_SetMeshKey(char* self, char keyCat, const void* keyData, unsigned int length, void* inst);  // 140e683c0
+extern "C" unsigned int sub_140df18e0(char* self, GFxShapeBase* ownerShape, char* meshSet);
 extern "C" void GFxMeshSet_Display(void* node, GFxDisplayParams* rec, bool flag);
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
@@ -59,6 +59,7 @@ inline unsigned int bitsOf(float f) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool edgeAADisabled, GFxCharacter* inst) {
     GFxDisplayContext* parent = (GFxDisplayContext*)params->Context;
     Struct_140e654c0* unk68 = (Struct_140e654c0*)(void*)parent->pRenderConfig;
@@ -138,7 +139,7 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
                 keyLen = 3;
                 keyCat = 0;
             }
-            unsigned int v30 = keyLen;
+            unsigned int length = keyLen;
             unsigned int savedKeyCat = keyCat;
             GFxMeshSet* node = GFxMeshCache_GetMeshSet(unk28, self, inst, keyCat, keyData, keyLen);
             if (node) {
@@ -156,7 +157,7 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
                 }
                 meshSet->AllowCxformAddAlpha = allowCxformAddAlpha;
                 ((void (*)(void*, void*, float, void*, void*))((void**)(*(void**)self))[0x20 / 8])(self, meshSet, curveError, params->Context, scale9Grid);
-                GFxMeshSet_SetMeshKey((char*)meshSet, savedKeyCat, keyData, v30, inst);
+                GFxMeshSet_SetMeshKey((char*)meshSet, savedKeyCat, keyData, length, inst);
                 GFxMeshSet_Display(meshSet, params, scale9Grid != 0);
                 sub_140df18e0((char*)unk28, self, (char*)meshSet);
             }

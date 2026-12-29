@@ -16,12 +16,12 @@ struct Guard {
 };
 }
 
-extern "C" void** bnet_std_Functional_ctor_f8210(void** a1, void* a2, void** a3, size_t a4);  // 1412f8210
+extern "C" void** bnet_std_Functional_ctor_f8210(void** self, void* target, void** buffer, size_t room);  // 1412f8210
 
-extern "C" void** sub_1412fb630(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_1412fb630(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void** v9 = out;
     Guard g;
-    void** functional = bnet_std_Functional_ctor_f8210((void**)&g, &v9, (void**)a3, a4);
+    void** functional = bnet_std_Functional_ctor_f8210((void**)&g, &v9, (void**)buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

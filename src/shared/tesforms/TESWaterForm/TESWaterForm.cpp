@@ -99,8 +99,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 extern "C" void TESAttackDamageForm_SetAttackDamage(char* a, unsigned short b);  // 1401df190
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
-extern "C" unsigned int TESForm_GetDataSizeAdded(TESForm* a1);  // 1401e50c0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
+extern "C" unsigned int TESForm_GetDataSizeAdded(TESForm* self);  // 1401e50c0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0

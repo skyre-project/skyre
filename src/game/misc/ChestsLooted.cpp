@@ -24,7 +24,7 @@ extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void ChestsLooted_DestroyEventSource(void);
 extern "C" __int64 ChestsLooted_GetEventSource(__int64 a);
 extern "C" __int64 sub_140915800(BSTEventSource* a, __int64 b);
-extern "C" long long BSTEventSource_RemoveListener_15c20(long long a1, long long a2);
+extern "C" long long BSTEventSource_RemoveListener_15c20(long long self, long long entry);
 
 // sub_140915620  name: ChestsLooted::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140915620: thread-safe (magic static) lazy init getter; returns &DAT_1432561d0

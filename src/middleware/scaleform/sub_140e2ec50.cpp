@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_140e2ec50_v18) == 0x20, "Struct_140e2ec50_v18 layout
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxMovieDataDef_LoadTaskData_WaitForLoadFinish(void* p);  // 140d83600
 extern "C" int GString_CompareNoCase(const char* a, const char* b);  // 140cfe2f0: _stricmp
-extern "C" long long GFxLoadStates_ctor_f71d0(void* mem, long long p, long long a6, long long q);  // 140df71d0
+extern "C" long long GFxLoadStates_ctor_f71d0(void* mem, long long p, long long pstates, long long q);  // 140df71d0
 extern "C" long long GFxLoaderImpl_CreateMovie_LoadState_f5040(long long obj, long long fontEntry, unsigned flags, void*);  // 140df5040
 extern "C" long long GFxMovieDefBindStates_ctor_f7780(void* mem, long long a6);  // 140df7780
 extern "C" void GFxLoader_ctor_f24a0(void* out, long long* a, long long* b, long long* c);  // 140df24a0

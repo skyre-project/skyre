@@ -56,7 +56,7 @@ struct Struct_140ef7cf0_src {
 static_assert(sizeof(Struct_140ef7cf0_src) == 0x48, "Struct_140ef7cf0_src layout");
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" long long NiCloningProcess_AddCloneMapping(void* a1, void* a2, void* a3);  // 140edc750
+extern "C" long long NiCloningProcess_AddCloneMapping(void* self, void* value, void* owner);  // 140edc750
 
 // sub_140ef7cf0  name: NiTimeController::CopyMembers  // src: LE_MAP (?CopyMembers@NiTimeController@@IAEXPAV1@AAVNiCloningProcess@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 long long NiTimeController::CopyMembers(NiTimeController* dst /* src: GUESS (medium) */, clib::BSTScatterTable* table /* src: GUESS (medium) */) {

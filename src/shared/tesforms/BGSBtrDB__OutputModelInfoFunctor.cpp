@@ -68,7 +68,7 @@ namespace {
 }
 extern "C" void BSResource_EntryQueue_Push_14ca0(char* base, char* val, unsigned int param3);  // 140514ca0
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);  // 140eae250
+extern "C" unsigned int NiBinaryStream_PutS(void* self, char* pBuffer);  // 140eae250
 extern "C" char DAT_1420b3360[];
 extern "C" char* DAT_1431fd0e8;
 namespace {

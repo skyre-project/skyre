@@ -32,7 +32,7 @@ struct Struct_1410b5c90_v5 {
 };
 static_assert(sizeof(Struct_1410b5c90_v5) == 0x20, "Struct_1410b5c90_v5 layout");
 }
-extern "C" void hkConstraintCinfo_SaveBinary(void* a1, void* a2);  // 141091180
+extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 141091180
 
 extern "C" int sub_1410b5c90(hkBallAndSocketConstraintCinfo* self /* src: GUESS (medium) */, Struct_1410b5c90_a2* stream /* src: GUESS (medium) */) {
     hkConstraintCinfo_SaveBinary(self, stream);

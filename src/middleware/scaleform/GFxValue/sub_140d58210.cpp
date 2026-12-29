@@ -41,7 +41,7 @@ struct DragState {
 }  // namespace
 
 extern "C" Val* GASFnCall_Arg(char* self, unsigned int idx);  // 140d0c7f0
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void GFxMovieRoot_DragState_InitCenterDelta(char* self, bool flag);  // 140d4a890
 extern "C" void GFxASCharacter_ModifyOptimizedPlayList_599d0(long long self, char* stateOwner);  // 140d599d0

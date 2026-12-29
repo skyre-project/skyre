@@ -17,9 +17,9 @@ struct Struct_1413e5980_self {
 static_assert(sizeof(Struct_1413e5980_self) == 0xFC8, "Struct_1413e5980_self layout");
 }
 
-extern "C" char FixedString_Append_e5bf0(void* a1, void* a2);  // 1413e5bf0
+extern "C" char FixedString_Append_e5bf0(void* self, void* text);  // 1413e5bf0
 
-extern "C" char* sub_1413e5980(Struct_1413e5980_self* self, void* a2) {
+extern "C" char* sub_1413e5980(Struct_1413e5980_self* self, void* text /* src: GUESS (medium) */) {
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -28,7 +28,7 @@ extern "C" char* sub_1413e5980(Struct_1413e5980_self* self, void* a2) {
     _ReadWriteBarrier();
     self->unk08 = self->unk00;
     try {
-        FixedString_Append_e5bf0(self, a2);
+        FixedString_Append_e5bf0(self, text);
     } catch (...) { throw; }
     self->unkFC0 = 0x2600;
     return (char*)self;

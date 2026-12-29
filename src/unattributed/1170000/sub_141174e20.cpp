@@ -31,7 +31,7 @@ struct Struct_141174e20_self {
 static_assert(sizeof(Struct_141174e20_self) == 0x8, "Struct_141174e20_self layout");
 }
 extern "C" void EmptyFunction_77100();  // 141177100
-extern "C" void MemoryManager_DeallocateWithTLSMode(void* a1);  // 141175ef0
+extern "C" void MemoryManager_DeallocateWithTLSMode(void* block);  // 141175ef0
 
 extern "C" long long sub_141174e20(clib::BSTScatterTableBody* self /* src: GUESS (high) */) {
     s64 ret = 0;  // src: GUESS (low)

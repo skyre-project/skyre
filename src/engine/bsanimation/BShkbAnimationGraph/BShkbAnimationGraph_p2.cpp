@@ -62,7 +62,7 @@ extern "C" void hkString_memCpy(void* a, const char* b, void* c);  // 140aa5f70
 extern "C" char* hkbContext_ctor(void* a, void* b, void* c, void* d, unsigned long long e);  // 140acae30
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* a1, char* a2, unsigned long long a3, char* a4);  // 140bd72c0
+extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* a4);  // 140bd72c0
 extern "C" void* hkbRagdollDriver_driveToPose(char* self, float t, void* a, void* b);  // 140ac6fb0
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* obj, void* p);  // 140aa3a70
 namespace {

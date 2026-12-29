@@ -23,16 +23,16 @@ extern "C" char* hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" void Writer_writeInt(char* a, __int64);  // 140c6d4a0
 
 struct Opaque_140c6d670_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140c6d670(Struct_140c6cf30* object /* src: GUESS (low) */, Opaque_140c6d670_a2* a2) {
+extern "C" char* sub_140c6d670(Struct_140c6cf30* object /* src: GUESS (low) */, Opaque_140c6d670_a2* implPtr /* src: GUESS (medium) */) {
     char* v9;
     __m128i resolvedObject, v8;
     int objectIndex;
-    if (!object->unk88 || hkDataObject_isNull(a2) ||
-        (hkDataObject_getHandle(a2, (char*)&resolvedObject),
+    if (!object->unk88 || hkDataObject_isNull(implPtr) ||
+        (hkDataObject_getHandle(implPtr, (char*)&resolvedObject),
          v8 = resolvedObject,
          objectIndex = hkMapBase_getWithDefault_6bf10((char*)&object->unk90, (char*)&v8, -1),
          objectIndex == -1)) {
-        hkDataObject_ctor_5a910((char*)&v9, a2);
+        hkDataObject_ctor_5a910((char*)&v9, implPtr);
     } else {
         hkRefPtr_ctor((char*)&v9, *(char**)((char**)object->unkA0)[objectIndex]);
     }

@@ -137,7 +137,7 @@ struct BShkbAnimationGraph : public BSIRagdollDriver, public BSIntrusiveRefCount
     SKD_METHOD long long GetQuaternionWFirst(void* arVarName /* name src: FO4_PDB */, float* arVal /* name src: FO4_PDB */); // sub_140bd35f0
     SKD_METHOD char SetLazyVariableValue(unsigned long long* key /* src: GUESS (high) */, void* value /* src: GUESS (medium) */, long long reserved /* src: GUESS (low) */); // sub_140bd6860
     SKD_METHOD char SetAnimationForSlot(short slotIndex /* src: GUESS (medium) */, BSSynchronizedClipGenerator* clipGen /* src: GUESS (medium) */, long long* ownerRef /* src: GUESS (medium) */); // sub_140bca110
-    SKD_METHOD char SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS (medium) */, uint8_t a3); // sub_140bd0690
+    SKD_METHOD char SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS (medium) */, uint8_t includeTiming /* src: GUESS (medium) */); // sub_140bd0690
     SKD_METHOD char DeactivateImpl();                   // sub_140bd2f20
     SKD_METHOD void SetWorld_140bd3b40(unsigned long long b); // sub_140bd3b40
     SKD_METHOD void SetMotionType_140bd3fe0(int motionKind /* src: GUESS (medium) */);    // sub_140bd3fe0

@@ -9,7 +9,7 @@ struct MovementMessageWarpToLocation;
 struct Opaque_1412184c0_arr;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" MovementMessageWarpToLocation* BSTArray_ConstructDefaultItems_18440(void* a1, unsigned int a2, unsigned int a3);  // 141218440
+extern "C" MovementMessageWarpToLocation* BSTArray_ConstructDefaultItems_18440(void* recordTable, unsigned int index, unsigned int count);  // 141218440
 extern "C" long long DestructEntryRange(void* a1, unsigned int a2, unsigned int a3);  // 141218480
 
 extern "C" bool sub_1412184c0(Opaque_1412184c0_arr* arr /* src: GUESS (medium) */, unsigned want /* src: GUESS (high) */) {

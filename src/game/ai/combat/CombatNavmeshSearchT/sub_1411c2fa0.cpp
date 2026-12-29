@@ -91,12 +91,12 @@ struct Struct_1411c2fa0_startRef {
 static_assert(sizeof(Struct_1411c2fa0_startRef) == 0x28, "Struct_1411c2fa0_startRef layout");
 }
 
-extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
+extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long self, unsigned short param_2, int skipEdge, void* param_4, void* param_5, void* param_6, char* outFlag0, char* outFlag1);  // 1411e52c0
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(void* d, void* o);  // 1411e0100
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(long long self, unsigned short tri, unsigned c, void* out1, void* out2);  // 1411df7f0
 extern "C" unsigned char PathSmootherAddNodeForLargeZDeltaFunctor_call(long long a, void* b, void* c, int* d);  // 141241580
 extern "C" void BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(void* e0, void* e1, void* cur, void* tgt, float* t);  // 1411fb290
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 
 extern "C" char DAT_141824804[];
 extern "C" char DAT_141aca4a0[];
@@ -142,7 +142,7 @@ inline void nudge(float* p, long long nav, unsigned tri) {
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medium) */, long long a2, Struct_1411c2fa0_filter* filter /* src: GUESS (high) */, Struct_1411c2fa0_startRef* out /* src: GUESS (high) */) {
+extern "C" long long sub_1411c2fa0(Struct_1411c2fa0_ctx* ctx /* src: GUESS (medium) */, long long ptrIn /* src: GUESS (low) */, Struct_1411c2fa0_filter* filter /* src: GUESS (high) */, Struct_1411c2fa0_startRef* out /* src: GUESS (high) */) {
     Struct_1411c2fa0_startRef* startRef = ctx->unk00;  // src: GUESS (medium)
     long long startNav = startRef->unk00;  // src: GUESS (medium)
     unsigned char ok = startNav != 0;  // src: GUESS (medium)

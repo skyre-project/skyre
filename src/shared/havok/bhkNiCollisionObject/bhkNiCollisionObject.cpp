@@ -118,7 +118,7 @@ extern "C" long long DAT_143223e18;
 extern "C" TES* DAT_1432303b8;
 extern "C" void bhkRigidBody_SetActive(bhkRefObject* self, unsigned char flag);  // 141058cd0
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void hkpWorldObject_SetPropertyLocked(char* obj, unsigned id, long long* p3);  // 141047e00
+extern "C" void hkpWorldObject_SetPropertyLocked(char* obj, unsigned id, long long* valuePtr);  // 141047e00
 extern "C" void hkpWorldObject_RemoveProperty(char* p, int arg);  // 141047ee0
 extern "C" void NiCollisionObject_CopyMembers(char*, char*, char*);  // 14156ad60
 extern "C" void NiCollisionObject_LoadBinary(unsigned long long, NiStream*);  // 14156ad70

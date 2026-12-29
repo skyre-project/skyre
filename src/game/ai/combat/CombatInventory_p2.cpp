@@ -185,7 +185,7 @@ struct Struct_140824f60_p {
 };
 static_assert(sizeof(Struct_140824f60_p) == 0x8, "Struct_140824f60_p layout");
 }
-extern "C" bool CombatInventory_CheckSlot(void* a1, void* slot);  // 140825220
+extern "C" bool CombatInventory_CheckSlot(void* self, void* slot);  // 140825220
 extern "C" unsigned CombatInventory_GetSlot(Struct_140825340* owner, BGSEquipSlot* node);
 namespace {
 // Struct_140826ba0_form_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -234,12 +234,12 @@ extern "C" char DAT_14219dd57;
 extern "C" void* DAT_14219d258;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" void* BGSEquipType_GetEquipSlotForForm(char* form);  // 1401d7470
-extern "C" void* CombatInventory_CreateMagicInventoryItem(char* a1, int kind, char* form, MagicItem* data);  // 140828180
-extern "C" bool CombatInventory_AddItem_269a0(char* a1, void* item, void* slot);  // 1408269a0
+extern "C" void* CombatInventory_CreateMagicInventoryItem(char* self, int kind, char* form, MagicItem* data);  // 140828180
+extern "C" bool CombatInventory_AddItem_269a0(char* self, void* item, void* slot);  // 1408269a0
 extern "C" void CombatMagicItemSkillChecker_ctor(void* functor, char* actor, char* spell);  // 140833340
 extern "C" bool CombatMagicItemSkillChecker_CheckValid(void* functor);  // 1408333e0
-extern "C" bool CombatInventory_AddArmor(CombatInventory* a1, char* form);  // 1408279c0
-extern "C" bool CombatInventory_AddMeleeWeapon(CombatInventory* a1, char* form);  // 140827600
+extern "C" bool CombatInventory_AddArmor(CombatInventory* self, char* form);  // 1408279c0
+extern "C" bool CombatInventory_AddMeleeWeapon(CombatInventory* self, char* form);  // 140827600
 extern "C" float CombatInventoryItemTorch_CalculateScore_2e420(char* controller, char* form);  // 14082e420
 namespace {
 // Struct_140826ba0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -264,10 +264,10 @@ static_assert(sizeof(Struct_140826ba0_actor) == 0x200, "Struct_140826ba0_actor l
 }
 extern "C" float CombatUtilities_CalculateItemMaxRange(char* actor, char* form, void* a3);  // 14086afe0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" bool Actor_CanUseWeapon(char* actor, char* form, bool a3);  // 14068ac70
+extern "C" bool Actor_CanUseWeapon(char* actor, char* form, bool ignore);  // 14068ac70
 extern "C" void* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
 extern "C" void* BGSEquipSlot_GetEitherHandSlot(void);  // 14038fa50
-extern "C" void CombatInventory_AddRangedWeapon(char* a1, char* weapon, TESAmmo* ammo);  // 1408277f0
+extern "C" void CombatInventory_AddRangedWeapon(char* self, char* weapon, TESAmmo* ammo);  // 1408277f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 extern "C" int TESShout_GetHighestVariation(char* shout);  // 140387e20
 extern "C" void BGSDefaultObjectManager_ctor(void* p);  // 14031b830

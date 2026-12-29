@@ -24,7 +24,7 @@
 struct Opaque_1406d3bf0_source;
 #pragma pack(push, 1)
 #pragma pack(pop)
-extern "C" void* SoulsTrapped_GetEventSource(void* a1);  // 1406db5e0
+extern "C" void* SoulsTrapped_GetEventSource(void* self);  // 1406db5e0
 extern "C" long long BSTEventSource_SoulsTrapped_Event_UnregisterSink(void* p, void* a1);  // 1406dbb80
 extern "C" void* BSTEventSource_SoulsTrapped_Event_RegisterSink(BSTEventSource* a, void* b);  // 1406db7c0
 // sub_1406da250: if both args non-null, build {a1,a2} pair, call db5e0(a1,a2) and pass result + &pair to daea0.

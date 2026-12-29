@@ -9,7 +9,7 @@ extern "C" char bnet_Json_ReadArray_4dc80(void* a, const char* b, void* c, void*
 extern "C" void CatalogItem_ParseFromJson(void* a, void* b, void* c, void* d, int e);  // 141454ec0
 extern "C" void ConvertBundle(void* a, void* b, void* c, void* d, int e);  // 141453f00
 
-extern "C" char sub_141454bd0(void* object /* src: GUESS (low) */, long long* a2, void* out /* src: GUESS (medium) */, void* a4, int a5) {
+extern "C" char sub_141454bd0(void* object /* src: GUESS (low) */, long long* page /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, void* message /* src: GUESS (low) */, int option /* src: GUESS (low) */) {
     void* ctx[4];
     void* r12[4];
     void* r13[4];
@@ -19,24 +19,24 @@ extern "C" char sub_141454bd0(void* object /* src: GUESS (low) */, long long* a2
     r13[2] = out;
     *(unsigned long long*)out = 0;
     ctx[1] = object;
-    ctx[3] = a4;
+    ctx[3] = message;
     r12[1] = object;
-    r12[3] = a4;
+    r12[3] = message;
     r13[1] = object;
-    r13[3] = a4;
+    r13[3] = message;
     ctx[0] = "ConvertContents";
     r12[0] = "ConvertContents";
     r13[0] = "ConvertContents";
-    result = ReadJsonString_066f0(ctx, "catalog_external_id", a2, 0, false);
+    result = ReadJsonString_066f0(ctx, "catalog_external_id", page, 0, false);
     if (result) {
         ctx[0] = 0;
         ctx[1] = 0;
         if (!((unsigned (*)(void*, const char*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, "metadata", (unsigned long long*)ctx))
-            bnet_UnescapeJsonText_7f030(ctx, a2 + 0xE);
-        ReadJsonTime(r13, "lto_viewer_time", a2 + 0x11A, true, false);
-        result = bnet_Json_ReadArray_4e260(r12, "items", (void*)CatalogItem_ParseFromJson, a2 + 0x112, false, false, a5);
+            bnet_UnescapeJsonText_7f030(ctx, page + 0xE);
+        ReadJsonTime(r13, "lto_viewer_time", page + 0x11A, true, false);
+        result = bnet_Json_ReadArray_4e260(r12, "items", (void*)CatalogItem_ParseFromJson, page + 0x112, false, false, option);
         if (result)
-            return bnet_Json_ReadArray_4dc80(r12, "bundles", (void*)ConvertBundle, a2 + 0x115, false, false, a5);
+            return bnet_Json_ReadArray_4dc80(r12, "bundles", (void*)ConvertBundle, page + 0x115, false, false, option);
     }
     return result;
 }

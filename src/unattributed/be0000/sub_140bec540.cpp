@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_140bec540_entry) == 0x10, "Struct_140bec540_entry la
 extern "C" char DAT_1420c5d30;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" char BShkbAnimationGraph_GetGraphVariableBool(BShkbAnimationGraph* a1, void* a2, void* a3, long long a4);  // 140bd3350: known name: BShkbAnimationGraph::GetGraphVariableBool
+extern "C" char BShkbAnimationGraph_GetGraphVariableBool(BShkbAnimationGraph* self, void* a2, void* outValue, long long a4);  // 140bd3350: known name: BShkbAnimationGraph::GetGraphVariableBool
 extern "C" void* BShkbAnimationGraph_TryFindLazyVariableValue(unsigned long long* a1, long long obj, unsigned int idx);  // 140bec7e0
-extern "C" unsigned int BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add(char* a3, unsigned long long* a1, void* v14);  // 140bec1d0
+extern "C" unsigned int BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_Add(char* array, unsigned long long* src, void* value);  // 140bec1d0
 
 namespace {
 struct LockRel {

@@ -15,20 +15,20 @@ struct Ctx {
 
 extern "C" void UnescapeJsonText_bf730(const void* a1, void* a2, int aw3, int aw4);  // 1413bf730
 extern "C" int bnet_JsonNode_ReadStringView(const void* a, const void* b, void* out);  // 1413e71d0
-extern "C" bool ReadJsonString_ee900(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 1413ee900
-extern "C" void UnescapeJsonText_f07a0(const void* a1, void* a2, long long a3, long long a4);  // 1413f07a0
-extern "C" bool ReadJsonString_066f0(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 1414066f0
-extern "C" bool ReadJsonString_389a0(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 1414389a0
+extern "C" bool ReadJsonString_ee900(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1413ee900
+extern "C" void UnescapeJsonText_f07a0(const void* a1, void* textOut, long long a3, long long a4);  // 1413f07a0
+extern "C" bool ReadJsonString_066f0(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1414066f0
+extern "C" bool ReadJsonString_389a0(const void* context, const char* name, void* out, bool optional, bool nullable);  // 1414389a0
 extern "C" void UnescapeJsonText_39170(const void* a1, void* a2, int aw3, int aw4);  // 141439170
-extern "C" bool ReadJsonBool(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 141447b10
-extern "C" bool ReadJsonTime(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 141447fc0
-extern "C" bool ReadJsonUInt64(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 141448b90
-extern "C" long long bnet_Catalog_ConvertPriceArrayBase(const char* a1, void* a2, const char* a3, const char* a4);  // 14144bc30
-extern "C" bool bnet_Json_ReadArray_4d0e0(char** a1, char* a2, void (*a3)(uint64_t, uint64_t, char*, char*), int64_t* a4, bool a5, bool a6);  // 14144d0e0
-extern "C" bool ReadJsonObject_4e550(char** a1, char* a2, void (*a3)(long long, long long, char*, char*), long long a4);  // 14144e550
-extern "C" bool ReadJsonString_4ec20(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 14144ec20
-extern "C" char ConvertBundlePreviewBundleItem(const char* a1, char* a2, void* a3, const char* a4);  // 141454310
-extern "C" char ConvertBundlePreviewPrice(const char* a1, unsigned long long* a2, char* a3, const char* a4);  // 1414546b0
+extern "C" bool ReadJsonBool(const void* context, const char* name, void* out, bool optional, bool nullable);  // 141447b10
+extern "C" bool ReadJsonTime(const void* context, const char* name, void* out, bool optional, bool nullable);  // 141447fc0
+extern "C" bool ReadJsonUInt64(const void* context, const char* name, void* out, bool optional, bool nullable);  // 141448b90
+extern "C" long long bnet_Catalog_ConvertPriceArrayBase(const char* a1, void* priceList, const char* a3, const char* a4);  // 14144bc30
+extern "C" bool bnet_Json_ReadArray_4d0e0(char** a1, char* path, void (*a3)(uint64_t, uint64_t, char*, char*), int64_t* a4, bool a5, bool a6);  // 14144d0e0
+extern "C" bool ReadJsonObject_4e550(char** context, char* name, void (*convert)(long long, long long, char*, char*), long long out);  // 14144e550
+extern "C" bool ReadJsonString_4ec20(const void* context, const char* name, void* out, bool optional, bool nullable);  // 14144ec20
+extern "C" char ConvertBundlePreviewBundleItem(const char* json, char* out, void* error, const char* request);  // 141454310
+extern "C" char ConvertBundlePreviewPrice(const char* json, unsigned long long* price, char* error, const char* request);  // 1414546b0
 
 extern "C" char sub_141453fd0(const char* jsonObject /* src: GUESS (low) */, __int64 item /* src: GUESS (low) */, const char* errorOut /* src: GUESS (low) */, const char* extra /* src: GUESS (low) */) {
     Ctx c_79;

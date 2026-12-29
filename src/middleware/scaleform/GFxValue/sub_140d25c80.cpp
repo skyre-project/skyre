@@ -203,7 +203,7 @@ struct Struct_140d25c80_v62 {
 };
 static_assert(sizeof(Struct_140d25c80_v62) == 0x20, "Struct_140d25c80_v62 layout");
 }
-extern "C" GASAsFunctionObject* GASAsFunctionObject_ctor(void* mem, void* ctx, long long a2, int pc, int x, void* extra, int y);  // 140d15e20
+extern "C" GASAsFunctionObject* GASAsFunctionObject_ctor(void* mem, void* ctx, long long actionBuffer, int pc, int x, void* extra, int y);  // 140d15e20
 extern "C" long long GASStringManager_CreateStringNode_0a130(void* strMgr, const char* s, unsigned long long);  // 140d0a130
 extern "C" long long GASStringManager_CreateStringNode_09c80(void* strMgr, const char* s);  // 140d09c80
 extern "C" void GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(void* arr, void* arr2, unsigned long long n);  // 140d2d8c0
@@ -250,7 +250,7 @@ __forceinline static void relPlain(long long p) {
         GASStringNode_ReleaseNode((void*)p);
 }
 
-extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) */, long long a2) {
+extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) */, long long actionBuffer /* src: GUESS (medium) */) {
     SPair constructor;
     alignas(8) unsigned char v60_ff[0x20];  // frame_fix: retail frame object v61 (v60), class 20
     typedef Val v60_ff_t;
@@ -262,7 +262,7 @@ extern "C" void sub_140d25c80(Struct_140d25c80_a1* self /* src: GUESS (medium) *
     void* v5 = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0xd0, 0);
     Struct_140d25c80_v6* asFunctionObject;
     if (v5)
-        asFunctionObject = (Struct_140d25c80_v6*)GASAsFunctionObject_ctor(v5, self->unk00, a2, self->unk24, 0, self->unk38, 2);
+        asFunctionObject = (Struct_140d25c80_v6*)GASAsFunctionObject_ctor(v5, self->unk00, actionBuffer, self->unk24, 0, self->unk38, 2);
     else
         asFunctionObject = 0;
     int namePosition = self->unk28 + 3;

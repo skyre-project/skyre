@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141398b60_self) == 0x13C8, "Struct_141398b60_self la
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
-extern "C" void* sub_141395090(void** a1, void** a2, void** a3, void* a4);
+extern "C" void* sub_141395090(void** self, void** result, void** unk1, void* unk2);
 
 namespace {
 struct CSGuard {

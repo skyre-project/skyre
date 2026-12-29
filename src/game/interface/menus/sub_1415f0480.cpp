@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
-extern "C" void ReleaseEntryArray_0bf00(void* a1);  // 14010bf00
+extern "C" void ReleaseEntryArray_0bf00(void* array);  // 14010bf00
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();

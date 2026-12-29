@@ -27,8 +27,8 @@ extern "C" void* DAT_1431dfb70;
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" void* SkyrimVM_GetProfiler(SkyrimVM* a1);  // 1409e21c0
-extern "C" void SkyrimScript_Profiler_RegisterObjectForProfile(Struct_1409c33f0* a1, long long a2);  // 1409c3b60
+extern "C" void* SkyrimVM_GetProfiler(SkyrimVM* self);  // 1409e21c0
+extern "C" void SkyrimScript_Profiler_RegisterObjectForProfile(Struct_1409c33f0* self, long long handle);  // 1409c3b60
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 namespace {

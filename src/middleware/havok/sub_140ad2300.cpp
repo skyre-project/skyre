@@ -344,9 +344,9 @@ static_assert(sizeof(Struct_140ad2300_st) == 0x30, "Struct_140ad2300_st layout")
 
 extern "C" char* hkStringPtr_ctor_a76c0(void** a);  // 140aa76c0
 extern "C" void hkStringPtr_dtor(void** self, unsigned long long a2, int a3);  // 140aa77d0
-extern "C" char hkbFootIkDriverInfo_isValid(Struct_140ad2300* legSetup, void* skeleton, void** a3);  // 140af9710
+extern "C" char hkbFootIkDriverInfo_isValid(Struct_140ad2300* legSetup, void* skeleton, void** errorString);  // 140af9710
 extern "C" void hkbFootIkDriver_disableFootIk(char* self);  // 140ad42a0
-extern "C" void* hkbCharacter_getRaycastInterface(void* a1);  // 140ad7f70
+extern "C" void* hkbCharacter_getRaycastInterface(void* self);  // 140ad7f70
 extern "C" void hkString_memCpy(void* dst, const void* src, unsigned n);  // 140aa5f70
 extern "C" float ScaleGainForTimestep(float a1, float a2);  // 140af0820
 extern "C" void hkaSampleAndCombineUtils_scaleTranslations(float scale, char* arr, int count);  // 140bf06e0
@@ -355,25 +355,25 @@ extern "C" void hkbFootIkDriver_setup(Struct_140ad42b0* self, char** a2, void* s
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int n);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, char* ptr, int size);  // 140aa3430
 extern "C" char** hkaPose_accessUnsyncedPoseLocalSpace(void* pose);  // 140aa00d0
-extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(char** a1, Struct_140bb8930* skeleton, void* localPose);  // 140ad87b0
-extern "C" __m128* hkbContext_getWorldUpWS(char** a1);  // 140acaea0
+extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(char** output, Struct_140bb8930* skeleton, void* localPose);  // 140ad87b0
+extern "C" __m128* hkbContext_getWorldUpWS(char** self);  // 140acaea0
 extern "C" __m128* hkaPose_accessBoneLocalSpace(void* pose, long long idx);  // 140a9f6c0
 extern "C" void hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal(char* self, char** a2, __m128* up, char** a3, float* gains);  // 140ad4a90
 extern "C" __m128* hkaPose_calculateBoneModelSpace(void* pose, int idx);  // 140aa0650
-extern "C" void hkbFootIkDriver_adjustHipOrientation(char* self, char** a2, char** a3, void* pose, __m128* up, float* gains);  // 140ad4560
+extern "C" void hkbFootIkDriver_adjustHipOrientation(char* self, char** context, char** output, void* pose, __m128* up, float* gains);  // 140ad4560
 extern "C" char* hkaFootPlacementIkSolver_Input_ctor(void* in);  // 140a9dce0
 extern "C" void sub_140acb120(char** a2);
 extern "C" void hkaFootPlacementIkSolver_doFootPlacement(char* solver, void* in, void* out, void* pose);  // 140a9ddf0
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* out, __m128* xf, __m128* in);  // 140aa7390
-extern "C" void hkQuaternion_setSlerp(__m128* out, __m128* a2, __m128* a3, float a4);  // 140aa4ee0
+extern "C" void hkQuaternion_setSlerp(__m128* out, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
 extern "C" void hkQuaternion_setMul_a2410(__m128* out, __m128* a, __m128* b);  // 140aa2410
 extern "C" void hkQuaternion_setInverseMul(__m128* out, __m128* a, __m128* b);  // 140ad71f0
 extern "C" float Quaternion_GetRotationAngle(__m128* q);  // 140ad7100
 extern "C" int hkVector4_normalizeWithLength3_Safe(__m128* q, __m128* axis);  // 140ad7160
 extern "C" void hkQuaternion_setAxisAngle(__m128* out, __m128* axis, float angle);  // 140aa46d0
-extern "C" float hkbFootIkDriver_computeError(Struct_140ad42b0* self, float a2);  // 140ad6c00
+extern "C" float hkbFootIkDriver_computeError(Struct_140ad42b0* self, float errorUpDownBias);  // 140ad6c00
 extern "C" char** hkaPose_getSyncedPoseLocalSpace(void* pose);  // 140a9f0e0
-extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(char** a1);  // 140ad84b0
+extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(char** output);  // 140ad84b0
 extern "C" void hkaPose_dtor(void* pose);  // 140ad6f80
 
 extern "C" char DAT_14325a8e0[];  // hkMonitorStream TLS slot
@@ -598,16 +598,16 @@ __forceinline QsT* LocalBone(Pose* p, long long i) {
 
 }  // namespace
 
-extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHolder* a2, char** a3) {
+extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHolder* a2, char** output /* src: GUESS (medium) */) {
     Struct_140ad2300_setup* setup = (Struct_140ad2300_setup*)((Struct_140ad2300_unk00_b*)a2->character)->unk50;
     Struct_140ad2300* legs = (Struct_140ad2300*)(setup->unk40)->unk88;  // v7
     if (self->unk4A)
         return;
-    if (((Struct_140ad2300_a3*)(*a3))->unk04 <= 0xb || !legs)
+    if (((Struct_140ad2300_a3*)(*output))->unk04 <= 0xb || !legs)
         return;
 
     Profile("TtFootIkController");
-    int poseBones = ((Struct_140ad2300_a3*)(*a3))->unk04 <= 2 ? 0 : ((Struct_140ad2300_a3*)(*a3))->unk32;  // v332
+    int poseBones = ((Struct_140ad2300_a3*)(*output))->unk04 <= 2 ? 0 : ((Struct_140ad2300_a3*)(*output))->unk32;  // v332
     long long nLegs = legs->unk18;  // v11
     if (!nLegs || !poseBones)
         return;
@@ -615,7 +615,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
     void* holder;  // v343
     hkStringPtr_ctor_a76c0(&holder);
     if (hkbFootIkDriverInfo_isValid(legs, ((Struct_140ad2300_x50*)(((Struct_140ad2300_unk00_b*)a2->character)->unk50))->unk20, &holder)) {
-        if (((Struct_140ad2300_a3*)(*a3))->unk04 > 0xb && !(0.0f >= ((Struct_140ad2300_a3*)(*a3))->unkC8)) {
+        if (((Struct_140ad2300_a3*)(*output))->unk04 > 0xb && !(0.0f >= ((Struct_140ad2300_a3*)(*output))->unkC8)) {
             void* ray = 0;
             char* rc = *(char**)BSIFootIkRaycastInterfaceDB_pInstanceS;
             if (rc)
@@ -628,12 +628,12 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 }
             }
 
-            float weight = ((Struct_140ad2300_a3*)(*a3))->unkC8;
+            float weight = ((Struct_140ad2300_a3*)(*output))->unkC8;
             alignas(16) float g[12];
             *(__m128*)(g + 0) = L4(kGains0);
             *(__m128*)(g + 8) = L4(kGains2);
             *(__m128*)(g + 4) = L4(kGains1);
-            hkString_memCpy(g, *a3 + ((Struct_140ad2300_a3*)(*a3))->unkC4, 0x30);
+            hkString_memCpy(g, *output + ((Struct_140ad2300_a3*)(*output))->unkC4, 0x30);
             g[8] = ScaleGainForTimestep(g[8], self->unk4C);
             g[11] = ScaleGainForTimestep(g[11], self->unk4C);
             g[3] = ScaleGainForTimestep(g[3], self->unk4C);
@@ -651,7 +651,7 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                 onOffTrans = 1;
             self->unk44 = weight;
 
-            Struct_140ad4560* out = (Struct_140ad4560*)*a3;
+            Struct_140ad4560* out = (Struct_140ad4560*)*output;
             long long rootOff = (short)out->unk14;
             float rootScale = ((Struct_140ad2300_out*)((char*)out + rootOff))->unk20;  // v338 / v20
             float invScale;  // v333
@@ -660,12 +660,12 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             else
                 invScale = 1.0f / rootScale;
             *(__m128*)&((Struct_140ad2300_out*)((char*)out + rootOff))->unk20 = L4(kOne);
-            out = (Struct_140ad4560*)*a3;
+            out = (Struct_140ad4560*)*output;
             {
                 int cnt = out->unk04 <= 2 ? 0 : (short)out->unk32;
                 hkaSampleAndCombineUtils_scaleTranslations(rootScale, (char*)out + (short)out->unk34, cnt);
             }
-            out = (Struct_140ad4560*)*a3;
+            out = (Struct_140ad4560*)*output;
             if (out->unk04 > 2 && (short)out->unk32 > 0) {
                 __m128* s0 = (__m128*)((char*)out + (short)out->unk34 + 0x20);
                 *s0 = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(rootScale), _mm_set_ss(rootScale), 0), *s0);
@@ -719,21 +719,21 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             pose.floatsSize = skel->unk60;
             pose.floats = (char*)&((unsigned int*)pose.flags)[(long long)skel->unk30];
             pose.floatsCap = ((pose.floatsSize + 3) & 0x7ffffffc) | 0x80000000u;
-            hkbGeneratorOutputUtils_getPoseLocalSpace(a3, skel, *hkaPose_accessUnsyncedPoseLocalSpace(&pose));
+            hkbGeneratorOutputUtils_getPoseLocalSpace(output, skel, *hkaPose_accessUnsyncedPoseLocalSpace(&pose));
 
             __m128 up;  // xmm13 (v47)
             __m128 upMem;  // v334 (address taken)
             __m128 hScale;
             if (legs->unk41) {
                 __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->character)->unk50))->unk40))->unk30[0];
-                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*a3) + ((Struct_140ad2300_a3_c*)(*a3))->unk14))->unk10[0];
+                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
                 up = Rot(rq, axis);
             } else {
                 up = *hkbContext_getWorldUpWS((char**)a2);
             }
             upMem = up;
             {
-                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*a3) + ((Struct_140ad2300_a3_c*)(*a3))->unk14))->unk10[0];
+                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
                 __m128 v = InvRot(rq, up);
                 hScale = _mm_shuffle_ps(_mm_set_ss(legs->unk2C), _mm_set_ss(legs->unk2C), 0);
                 __m128* b0 = hkaPose_accessBoneLocalSpace(&pose, 0);
@@ -748,19 +748,19 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             }
 
             if (g[6] > 0.0f &&
-                (!((Struct_140ad2300_unk00*)a2->character)->unk38 || ((Struct_140ad2300_a3*)(*a3))->unk04 < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*a3))->unkD8)) {
+                (!((Struct_140ad2300_unk00*)a2->character)->unk38 || ((Struct_140ad2300_a3*)(*output))->unk04 < 0xd || 0.0f >= ((Struct_140ad2300_a3*)(*output))->unkD8)) {
                 __m128 off = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(self->unk40),
                                                        _mm_set_ss(self->unk40), 0),
                                         up);
                 *(__m128*)((Struct_140ad2300_self*)self)->unk20 = off;
-                __m128* rt = (__m128*)(*a3 + ((Struct_140ad2300_a3*)(*a3))->unk14);
+                __m128* rt = (__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->unk14);
                 *rt = _mm_add_ps(*rt, off);
             }
             if ((int)nLegs > 1 && self->unk49)
-                hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal((char*)self, (char**)a2, &upMem, a3, g);
+                hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal((char*)self, (char**)a2, &upMem, output, g);
             if (legs->unk41) {
                 __m128 axis = *(__m128*)&((Struct_140ad2300_x40*)(((Struct_140ad2300_x50_b*)(((Struct_140ad2300_unk00_c*)a2->character)->unk50))->unk40))->unk30[0];
-                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*a3) + ((Struct_140ad2300_a3_c*)(*a3))->unk14))->unk10[0];
+                __m128 rq = *(__m128*)&((Struct_140ad2300_a3_b*)((char*)(*output) + ((Struct_140ad2300_a3_c*)(*output))->unk14))->unk10[0];
                 up = Rot(rq, axis);
                 upMem = up;
             }
@@ -779,14 +779,14 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                     dst += 3;
                 }
             }
-            hkbFootIkDriver_adjustHipOrientation((char*)self, (char**)a2, a3, &pose, &upMem, g);
+            hkbFootIkDriver_adjustHipOrientation((char*)self, (char**)a2, output, &pose, &upMem, g);
 
             alignas(16) FootIn in;
             hkaFootPlacementIkSolver_Input_ctor(&in);
             float hOff = legs->unk2C;  // v90 (xmm12)
             in.raycast = ray;
             {
-                Struct_140ad2300_o* o = (Struct_140ad2300_o*)*a3;
+                Struct_140ad2300_o* o = (Struct_140ad2300_o*)*output;
                 long long ro = o->unk14;
                 in.world[0] = *(__m128*)((char*)o + ro);
                 in.world[1] = *(__m128*)&((Struct_140ad2300_o_b*)((char*)o + ro))->unk10[0];
@@ -830,11 +830,11 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
                     QsT* m = ModelBone(&pose, leg->unk50);
                     __m128* v = (__m128*)st;
                     *v = m->t;
-                    hkVector4_setTransformedPos_a7390(v, (__m128*)(*a3 + ((Struct_140ad2300_a3*)(*a3))->unk14), v);
+                    hkVector4_setTransformedPos_a7390(v, (__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->unk14), v);
                     __m128 p = *v;
                     p = _mm_sub_ps(p, _mm_mul_ps(Dot3Splat(_mm_mul_ps(up, *v)), up));
                     *v = p;
-                    __m128 rd = Dot3Splat(_mm_mul_ps(*(__m128*)(*a3 + ((Struct_140ad2300_a3*)(*a3))->unk14), up));
+                    __m128 rd = Dot3Splat(_mm_mul_ps(*(__m128*)(*output + ((Struct_140ad2300_a3*)(*output))->unk14), up));
                     float h = _mm_cvtss_f32(rd) + st->unk28;
                     *v = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(h), _mm_set_ss(h), 0), up), p);
                     self->unk49 = 1;
@@ -883,22 +883,22 @@ extern "C" void sub_140ad2300(Struct_140ad42b0* self, RagdollContactModifierHold
             self->unk40 = hkbFootIkDriver_computeError(self, g[7]) * g[6];
             {
                 char** lp = hkaPose_getSyncedPoseLocalSpace(&pose);
-                Struct_140ad2300_o* o = (Struct_140ad2300_o*)*a3;
+                Struct_140ad2300_o* o = (Struct_140ad2300_o*)*output;
                 hkString_memCpy((char*)o + o->unk34, *lp, 0x30 * poseBones);
             }
-            hkbGeneratorOutput_setAllPoseBonesValid(a3);
+            hkbGeneratorOutput_setAllPoseBonesValid(output);
             {
-                Struct_140ad2300_o* o = (Struct_140ad2300_o*)*a3;
+                Struct_140ad2300_o* o = (Struct_140ad2300_o*)*output;
                 int cnt = 0;
                 if (o->unk04 > 2)
                     cnt = o->unk32;
                 hkaSampleAndCombineUtils_scaleTranslations(invScale, (char*)o + o->unk34, cnt);
-                o = (Struct_140ad2300_o*)*a3;
+                o = (Struct_140ad2300_o*)*output;
                 if (o->unk04 > 2 && o->unk32 > 0) {
                     __m128* s0 = (__m128*)((char*)o + o->unk34 + 0x20);
                     *s0 = _mm_mul_ps(_mm_shuffle_ps(_mm_set_ss(invScale), _mm_set_ss(invScale), 0), *s0);
                 }
-                o = (Struct_140ad2300_o*)*a3;
+                o = (Struct_140ad2300_o*)*output;
                 *(__m128*)&((Struct_140ad2300_o_c*)((char*)o + o->unk14))->unk20[0] =
                     _mm_shuffle_ps(_mm_set_ss(rootScale), _mm_set_ss(rootScale), 0);
             }

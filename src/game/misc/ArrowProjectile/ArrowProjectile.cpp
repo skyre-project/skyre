@@ -180,7 +180,7 @@ extern "C" void* DAT_14219e588;
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
 extern "C" void BGSCreatedObjectManager_IncrementRef(void*, void*);  // 14063f540
 struct MissileProjectile;
-extern "C" void BGSCreatedObjectManager_DecrementRef(long long param_1, long long* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(long long owner, long long* form);  // 14063f650
 extern "C" void Projectile_TurnOffParticles(char* self, bool b);  // 1407fc2c0
 extern "C" void Projectile_AddImpactEntry(char* impactTable /* src: GUESS (low) */, char* self);  // 1407f8670
 extern "C" void CombatThreatMap_RemoveThreat(char* self, char* projectile /* src: GUESS (medium) */);  // 140864490
@@ -216,7 +216,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Actor* perkOwner, ...);  // 14038cff0
 extern "C" void MagicCaster_ProcessQuickRelease(void* caster, MagicItem* spell, TESObjectREFR* target, void* param_4, unsigned char param_5);  // 1405cab50
 extern "C" void Actor_ApplySpell(Actor* self, TESForm* spell, Actor* caster, TESObjectWEAP* weapon);  // 1406d6c50
-extern "C" char Projectile_ImpactData_FindClosestBone(char* a1);  // 1407f70a0
+extern "C" char Projectile_ImpactData_FindClosestBone(char* self);  // 1407f70a0
 extern "C" void Projectile_SetSpell(ArrowProjectile* self, MagicItem* spell);  // 1407fe1a0
 extern "C" void Projectile_CastSpell(ArrowProjectile* self, TESObjectREFR* target, const void* targetLocation, float a4, float a5);  // 1408010c0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400

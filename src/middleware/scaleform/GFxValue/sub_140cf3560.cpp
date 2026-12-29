@@ -5,9 +5,9 @@ struct Opaque_140cf3560_a1;
 extern "C" void GASFnCall_dtor(void*);  // 140cf3380
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140cf3560(Opaque_140cf3560_a1* a1, char a2) {
-    GASFnCall_dtor(a1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 0x40);
-    return a1;
+extern "C" void* sub_140cf3560(Opaque_140cf3560_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    GASFnCall_dtor(self);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x40);
+    return self;
 }

@@ -17,10 +17,10 @@ struct RefPair {
     void* b;
 };
 }
-extern "C" char* bnet_Account_AccountInfoRequest_ctor(char* a1, void** a2, void** a3);  // 1413addd0
+extern "C" char* bnet_Account_AccountInfoRequest_ctor(char* self, void** session, void** arguments);  // 1413addd0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" char* sub_14131e770(long long* a1, void** a2) {
+extern "C" char* sub_14131e770(long long* a1, void** arguments /* src: GUESS (medium) */) {
     void* r = g_bnet_ModDetails_dtor_pItem(0x23040);
     RefPair v = {0, 0};
     Struct_14131e770_b* b = (Struct_14131e770_b*)a1[1];
@@ -31,5 +31,5 @@ extern "C" char* sub_14131e770(long long* a1, void** a2) {
     void* a = (void*)*a1;
     v.b = b;
     v.a = a;
-    return bnet_Account_AccountInfoRequest_ctor((char*)r, (void**)&v, a2);
+    return bnet_Account_AccountInfoRequest_ctor((char*)r, (void**)&v, arguments);
 }

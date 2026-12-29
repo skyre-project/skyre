@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_1412dbfa0_v4) == 0x28, "Struct_1412dbfa0_v4 layout")
 extern "C" void FixedStringW_48_Append(int64_t* self, const uint16_t* src, uint64_t n);  // 1412ddcc0
 extern "C" void FixedStringW_Append(int64_t* self, const uint16_t* src, uint64_t n);  // 1412ddef0
 
-extern "C" void* sub_1412dbfa0(void* a1v, void* a2v) {
+extern "C" void* sub_1412dbfa0(void* a1v, void* other /* src: GUESS (medium) */) {
     try {
         Struct_1412dbfa0_a1* a1 = (Struct_1412dbfa0_a1*)a1v;
-        Struct_1412dbfa0_a2* a2 = (Struct_1412dbfa0_a2*)a2v;
+        Struct_1412dbfa0_a2* a2 = (Struct_1412dbfa0_a2*)other;
         Struct_1412dbfa0_v4* v4;
         char* v5;
 

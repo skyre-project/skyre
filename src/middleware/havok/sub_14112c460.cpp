@@ -43,9 +43,9 @@ extern "C" void EmptyFunction_2b210();  // 14112b210
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 
-extern "C" unsigned int sub_14112c460(hkpMoppDefaultAssembler* assembler /* src: GUESS (medium) */, Struct_14112c460_rec* a2) {
+extern "C" unsigned int sub_14112c460(hkpMoppDefaultAssembler* assembler /* src: GUESS (medium) */, Struct_14112c460_rec* node /* src: GUESS (low) */) {
     hkpMoppDefaultAssembler* self = assembler;
-    Struct_14112c460_rec* rec = a2;
+    Struct_14112c460_rec* rec = node;
     int unk14 = ((Struct_14112c460_unk20*)self->unk20)->unk14;
     hkpMoppDefaultAssembler_addJumpChunk(assembler, rec->unk44);
     int v5 = ((Struct_14112c460_unk20*)self->unk20)->unk14;

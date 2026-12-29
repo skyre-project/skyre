@@ -45,10 +45,10 @@ struct Struct_140de9ca0_p {
 };
 static_assert(sizeof(Struct_140de9ca0_p) == 0x18, "Struct_140de9ca0_p layout");
 }
-extern "C" unsigned long long* sub_140de9ca0(unsigned long long* a1, Struct_140de9ca0_a2* out /* src: GUESS (medium) */, unsigned char* a3) {
-    unsigned long long* foundMap = a1;
+extern "C" unsigned long long* sub_140de9ca0(unsigned long long* map /* src: GUESS (low) */, Struct_140de9ca0_a2* out /* src: GUESS (medium) */, unsigned char* a3) {
+    unsigned long long* foundMap = map;
     long long unk00 = -1;
-    Struct_140de9ca0_tbl* tbl = (Struct_140de9ca0_tbl*)a1[0];
+    Struct_140de9ca0_tbl* tbl = (Struct_140de9ca0_tbl*)map[0];
     if (tbl) {
         unsigned long long hash = ((unsigned long long)a3[0] + 0x5D02F409D62AEE81ULL * (unsigned long long)a3[6] + 0xD7C3E496A311B1BFULL * (unsigned long long)a3[7] + 0x9B302C28162C613FULL * (unsigned long long)a3[5] + 0xFC5D1543EC5F01ULL * (unsigned long long)a3[4] + 0x1003FULL * ((unsigned long long)a3[1] + 0x1003FULL * ((unsigned long long)a3[2] + 0x1003FULL * (unsigned long long)a3[3])) + 0xAEB265043C16CB05ULL) & tbl->unk08;
         unk00 = hash;

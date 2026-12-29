@@ -10,7 +10,7 @@ struct QueuedPromoteReferencesTask;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void QueuedPromoteReferencesTask_Finish(QueuedPromoteReferencesTask* a);  // 140204320
-extern "C" char BGSLocation_FinishLoadingLocation_9bd10(void* a1, void* a2);  // 14029bd10
+extern "C" char BGSLocation_FinishLoadingLocation_9bd10(void* self, void* dst);  // 14029bd10
 namespace {
 struct RefObj {
     void (**vtbl)(RefObj*, unsigned int);
@@ -28,7 +28,7 @@ struct TagScope {
     }
 };
 }
-extern "C" bool QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* a1);  // 140204160
+extern "C" bool QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* self);  // 140204160
 namespace {
 struct TagScope_14029dff0 {
     unsigned int old;

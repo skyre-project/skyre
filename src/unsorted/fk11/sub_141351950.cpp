@@ -52,13 +52,13 @@ struct Q;
 extern "C" void JsonWriter_WriteTextMember(void* self, const void* a, const void* b);  // 14128ab20
 extern "C" void* FixedString_Append_8b8d0(void* self, const char* s);  // 14128b8d0
 extern "C" void* bnet_GetLanguageTag_Thunk(int aw1);  // 14128f360
-extern "C" unsigned long long JsonText_FromString(void* a1, const char* a2);  // 141300150
+extern "C" unsigned long long JsonText_FromString(void* a1, const char* text);  // 141300150
 extern "C" void JsonWriter_BeginMember(void* self);  // 1413006c0
-extern "C" char JsonWriter_BeginArray_Named(void* self, const char* a2);  // 141300c80
-extern "C" void JsonWriter_EndArray(void* a1);  // 141300d40
+extern "C" char JsonWriter_BeginArray_Named(void* self, const char* text);  // 141300c80
+extern "C" void JsonWriter_EndArray(void* writer);  // 141300d40
 extern "C" void JsonWriter_BeginObject(void* self);  // 141301070
 extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
-extern "C" const char* GetPlatformName_d2850(unsigned long long a1);  // 1413d2850
+extern "C" const char* GetPlatformName_d2850(unsigned long long platform);  // 1413d2850
 
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

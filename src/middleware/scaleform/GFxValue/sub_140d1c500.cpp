@@ -42,16 +42,16 @@ extern "C" void RefCountImpl_AddRef(void*);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" char DAT_141a28cf8[];
 
-extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* a2, const char* a3) {
+extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src: GUESS (low) */, const char* suffix /* src: GUESS (low) */) {
     Struct_140d1c500_o* o = self;
     o->__vftable = DAT_141a28cf8;
-    Struct_140d1c500_v6* v6 = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)a2 + 0xa8))(a2);
+    Struct_140d1c500_v6* v6 = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)character + 0xa8))(character);
     o->VerboseAction = (v6->unk25E0 >> 2) & 1;
     unsigned f2 = v6->unk25E0 >> 6;
-    *(const char**)&o->LogSuffix = a3;
+    *(const char**)&o->LogSuffix = suffix;
     o->VerboseActionErrors = ~(unsigned char)f2 & 1;
     char r;
-    if (a3) {
+    if (suffix) {
         void* t = (*(void* (**)(void*))(v6->unk00)->unk08)(v6);
         const char* base = (const char*)o->LogSuffix;
         const unsigned char* p = (const unsigned char*)(*(void* (**)(void*))(*(char**)t + 0x60))(t);
@@ -83,7 +83,7 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* a2, const char* a
     o->pLog = v6->unk148;
     if (!z && !((v6->unk25E0 >> 5) & 1)) {
         long long n = -1;
-        do { ++n; } while (a3[n]);
+        do { ++n; } while (suffix[n]);
         if (n > 0) {
             const char* b = (const char*)o->LogSuffix;
             const char* p = b + n;

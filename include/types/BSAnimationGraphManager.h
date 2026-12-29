@@ -65,7 +65,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     SKD_METHOD unsigned char Load(AnimationStreamLoadGame* visitor /* src: GUESS (medium) */);                // sub_140bc1230
     SKD_METHOD BSEventNotifyControl ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */);              // sub_140bc15e0
     SKD_METHOD unsigned char SendEventToSubManagers(unsigned long long* visitCtx /* src: GUESS (low) */); // sub_140bc1600
-    SKD_METHOD bool AddSubGraphManager(char** handle /* src: GUESS (medium) */, bool lockOnAdd /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_140bc1d80
+    SKD_METHOD bool AddSubGraphManager(char** handle /* src: GUESS (medium) */, bool lockOnAdd /* src: GUESS (low) */, void* added /* src: GUESS (low) */); // sub_140bc1d80
     SKD_METHOD unsigned char ReconcileBoundChannels(char* ptrList__p /* src: GUESS (high) */, clib::BSTArray<void>* a3); // sub_140bc22d0
     SKD_METHOD unsigned char ReconcileBoundChannels_140bc2740(char* inArr__p /* src: GUESS (medium) */, clib::BSTArray<void>* outList /* src: GUESS (medium) */); // sub_140bc2740
     SKD_METHOD void UnregisterChannels(char* srcList__p /* src: GUESS (medium) */, char* outList__p /* src: GUESS (medium) */); // sub_140bc3190
@@ -75,7 +75,7 @@ struct BSAnimationGraphManager : public BSTEventSinkT<BSAnimationGraphEvent>, pu
     SKD_METHOD void Destruct();                         // sub_140bc0280
     SKD_METHOD unsigned char SetTargets(char* slotSource__p /* src: GUESS (low) */); // sub_140bc0560
     SKD_METHOD unsigned char QueryAnimations(float f /* src: GUESS (low) */, void* other /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */, int slot /* src: GUESS (low) */); // sub_140bc1770
-    SKD_METHOD bool RegisterSubGraph(volatile int** handleSlot /* src: GUESS (medium) */, unsigned char doNotify /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */); // sub_140bc1c10
+    SKD_METHOD bool RegisterSubGraph(volatile int** handleSlot /* src: GUESS (medium) */, unsigned char doNotify /* src: GUESS (low) */, void* added /* src: GUESS (low) */); // sub_140bc1c10
     SKD_METHOD BSAnimationGraphManager* Construct_140bc00b0(void* ctx /* src: GUESS (low) */, unsigned flags /* src: GUESS (low) */); // sub_140bc00b0
     SKD_METHOD void* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);             // sub_140bc3c30
     SKD_METHOD void ForEachGraph(void* visitor);        // sub_1405dac30

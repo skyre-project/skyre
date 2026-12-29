@@ -10,8 +10,8 @@ extern "C" char vtbl_141ad7d60[];
 extern "C" char vtbl_141ad7d80[];
 
 extern "C" void* bnet_DeleteObject_a8f60(void* p);  // 1412a8f60
-extern "C" void* bnet_DocumentStatus_ctor_abbe0(void* a1, void* a2);  // 1412abbe0
-extern "C" void* bnet_OwnedPointer_assign_acbf0(void* a1, void* a2);  // 1412acbf0
+extern "C" void* bnet_DocumentStatus_ctor_abbe0(void* self, void* other);  // 1412abbe0
+extern "C" void* bnet_OwnedPointer_assign_acbf0(void* self, void* other);  // 1412acbf0
 
 namespace {
 

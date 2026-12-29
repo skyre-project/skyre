@@ -14,7 +14,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GImage* sub_141186630(GImage* a1, long long a2) {
+extern "C" GImage* sub_141186630(GImage* str /* src: GUESS (medium) */, long long stream /* src: GUESS (medium) */) {
     struct Tmp {
         void* d[2];
         void* p;
@@ -22,14 +22,14 @@ extern "C" GImage* sub_141186630(GImage* a1, long long a2) {
     Tmp t;
     void* v7;
     char* v3;
-    GString_ctor_fc860(&v7, (char*)a1);
+    GString_ctor_fc860(&v7, (char*)str);
     GSysFile_ctor_9bd40(&t, &v7, 0x21u, 0x1B6u);
     if (_InterlockedExchangeAdd((volatile long*)((char*)((uintptr_t)v7 & ~(uintptr_t)3) + 8), -1) == 1) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         obj->vtbl->Free(obj, (void*)((uintptr_t)v7 & ~(uintptr_t)3));
     }
     if (GSysFile_IsValid(&t))
-        v3 = (char*)(GImage_ReadPng_863d0((long long*)&t, a2));
+        v3 = (char*)(GImage_ReadPng_863d0((long long*)&t, stream));
     else
         v3 = nullptr;
     if (t.p)

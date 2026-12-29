@@ -103,10 +103,10 @@ extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec960[];
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(TESObjectREFR* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* param_1, long long param_2, char param_3);  // 1402ff700
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, long long targetRef, char param_3);  // 1402ff700
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
-extern "C" unsigned char Actor_PutActorInChairBedQuick(char* a1, TESObjectREFR* a2, unsigned int a3);  // 140678b10
+extern "C" unsigned char Actor_PutActorInChairBedQuick(char* self, TESObjectREFR* target, unsigned int a3);  // 140678b10
 extern "C" void AIProcess_SetFurniture(char* a, char* b, char* c);  // 140726fe0
 extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned int* out);  // 140725300
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(char* self, char* actor, unsigned int flags, unsigned int* out, unsigned int arg5);  // 1407246a0

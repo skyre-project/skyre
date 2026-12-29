@@ -24,16 +24,16 @@ extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a9aed0[];
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 
-extern "C" void* sub_140120fb0(GMemoryFile* self, const char* a2, void* buffer, int buffSize) {
+extern "C" void* sub_140120fb0(GMemoryFile* self, const char* str /* src: GUESS (medium) */, void* buffer, int buffSize) {
     Struct_140120fb0_a1* file = (Struct_140120fb0_a1*)self;
     *(void* volatile*)file = (void*)vtbl_1418ef390;
     file->unk08 = 1;
     *(void* volatile*)file = (void*)vtbl_141a9aed0;
-    GString_ctor_fc860((void**)&file->unk10, a2);
+    GString_ctor_fc860((void**)&file->unk10, str);
     file->unk18 = buffer;
     file->unk20 = (unsigned)buffSize;
     file->unk24 = 0;
-    bool v = (a2 != 0) && (buffer != 0) && (buffSize > 0);
+    bool v = (str != 0) && (buffer != 0) && (buffSize > 0);
     file->unk28 = (unsigned char)v;
     return file;
 }

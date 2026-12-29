@@ -63,7 +63,7 @@ extern "C" void ContentMenu_SetDetailImageLoadState_Thunk(__int64 aw1, __int64 a
 extern "C" void sub_140576420(void* a);
 extern "C" char* ImageLoader_FindSlotByName(void* a1, const char* a2);  // 140576d30
 extern "C" void* sub_140576f50(void* a1, void* a2, const char* a3, const char* a4, unsigned int a5, void* a6, void* a7);
-extern "C" unsigned long long BNETRequester_StartRequest_f6070(void* a1, unsigned int a2, void* a3, void* a4, void* a5, void* a6, unsigned int a7);  // 1405f6070
+extern "C" unsigned long long BNETRequester_StartRequest_f6070(void* self, unsigned int requestCode, void* srcName, void* src, void* fileRequest, void* a6, unsigned int a7);  // 1405f6070
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350

@@ -7,7 +7,7 @@
 #include <string.h>
 #include <new>
 
-extern "C" long long NiTArray_ReleaseRange(void* a1, unsigned int a2, unsigned int a3);  // 14082bbe0
+extern "C" long long NiTArray_ReleaseRange(void* refArray, unsigned int startIndex, unsigned int count);  // 14082bbe0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 

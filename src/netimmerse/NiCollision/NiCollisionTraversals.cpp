@@ -179,7 +179,7 @@ struct Struct_140f20e00_collB {
 };
 static_assert(sizeof(Struct_140f20e00_collB) == 0x48, "Struct_140f20e00_collB layout");
 }
-extern "C" unsigned int NiCollision_ProcessCollisionPair(float a1, void* a2, void* a3, void* a4);  // 140f21120
+extern "C" unsigned int NiCollision_ProcessCollisionPair(float a1, void* contactA, void* contactB, void* hitFlag);  // 140f21120
 extern "C" int NiCollisionTraversals_TestCollisionDataAndCollisions(float a1, void* a2, void* a3, void* a4);  // 140f21b60
 extern "C" int NiCollisionTraversals_FindCollisions(float time, Side* first, Side* second);  // 140f21690
 extern "C" float DAT_14331c458;
@@ -400,12 +400,12 @@ struct Vec3 {
     float x, y, z;
 };
 }
-extern "C" long long NiCollisionData_FindCollisionProcessing(NiCollisionData* a1, NiCollisionContactRecord* a2, unsigned int a3, unsigned int a4);  // 140f23b90
-extern "C" long long NiCollisionData_FindOBBCollisions(NiCollisionData* a1, float a2, NiCollisionData* a3, NiAVObject* a4, NiAVObject* a5, NiAVObject* a6, NiAVObject* a7, int a8, int a9, void* a10);  // 140f240d0
+extern "C" long long NiCollisionData_FindCollisionProcessing(NiCollisionData* self, NiCollisionContactRecord* kIntr, unsigned int ePropagationMode1, unsigned int ePropagationMode2);  // 140f23b90
+extern "C" long long NiCollisionData_FindOBBCollisions(NiCollisionData* self, float deltaTime, NiCollisionData* pkTestData, NiAVObject* pThisRoot, NiAVObject* pOtherRoot, NiAVObject* pThisObj, NiAVObject* a7, int iMaxDepth, int iTestMaxDepth, void* bCollision);  // 140f240d0
 extern "C" unsigned int NiCollisionData_GetCollisionTestType(const NiCollisionTarget* a1, const NiCollisionTarget* a2);  // 140f241d0
-extern "C" char NiCollision_SweepTestObjects(float a1, void* a2, void* a3, void* a4, void* a5, char a6, void* a7, void* a8);  // 140f248b0
-extern "C" int sub_140f24be0(float a1, NiCollisionTarget* a2, NiCollisionTarget* a3, char a4, NiCollisionContactRecord* a5, void* a6);
-extern "C" long long sub_140f24f30(float a1, void* a2, void* a3, char a4, NiCollisionContactRecord* a5, void* a6);
+extern "C" char NiCollision_SweepTestObjects(float dt, void* objA, void* objB, void* outTime, void* outPoint, char calcNormalsFlag, void* outNormalA, void* outNormalB);  // 140f248b0
+extern "C" int sub_140f24be0(float a1, NiCollisionTarget* ownerA, NiCollisionTarget* ownerB, char a4, NiCollisionContactRecord* outSlots, void* outFound);
+extern "C" long long sub_140f24f30(float a1, void* objA, void* objB, char a4, NiCollisionContactRecord* contact, void* hitFlag);
 namespace {
 // Struct_140f22d50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f22d50_owner {

@@ -9,7 +9,7 @@
 extern "C" char* bnet_Messages_Message_Message_Move(void* a1, void* a2);  // 14137c780
 extern "C" void* bnet_Messages_Message_InitMembers(void* a1);  // 14137cbe0
 extern "C" void bnet_Messages_Message_dtor(void* a1) noexcept;  // 14137d220
-extern "C" void std_vector_Change_array_7e690(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 14137e690
+extern "C" void std_vector_Change_array_7e690(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 14137e690
 extern "C" __declspec(noreturn) void std_vector_Xlen_7e9a0();
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);

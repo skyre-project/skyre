@@ -4,7 +4,7 @@
 #include "types/BSTEventSink.h"
 struct Character;
 
-extern "C" void* Character_dtor(Character* a1, char a2);  // 14073abc0
+extern "C" void* Character_dtor(Character* self, char flags);  // 14073abc0
 
 extern "C" Actor* sub_14073aae4(BSTEventSink* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return (Actor*)Character_dtor((Character*)((char*)subobject - 0xD0), deleteFlags);

@@ -45,8 +45,8 @@ extern "C" void BSStream_dtor_9b3a0(void* self);  // 14019b3a0
 extern "C" long long BSResource_WaitForStreamReady(void* a1, char a2);  // 14050a490
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiStream* NiStream_ctor(void* p);  // 140ee3980
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 extern "C" unsigned char BSStream_Load(BSStream* self, const char* path, NiBinaryStream* obj);  // 140fd1530
 // 140fd1530
 namespace {

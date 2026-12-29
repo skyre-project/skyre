@@ -2,7 +2,7 @@
 // Uninitialized copy loop of 0x38-byte elements via sub_1412f4070
 #include <stdint.h>
 
-extern "C" bool sub_1412f4070(void* a1, char* a2, char* a3);
+extern "C" bool sub_1412f4070(void* self, char* a2, char* a3);
 
 namespace {
 struct Backout {

@@ -75,9 +75,9 @@ struct IAllocatorFunctor {
 };
 
 extern "C" void* BSTScatterTable_Insert_c5ad0(void* a1, unsigned* a2, void* a3, void* a4);  // 1401c5ad0
-extern "C" void ClearEntriesAndFree(char* a1);  // 1401c6630
+extern "C" void ClearEntriesAndFree(char* self);  // 1401c6630
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" uint64_t* TESQuest_FindStage(void* a1, uint16_t a2);  // 1403d1b00
+extern "C" uint64_t* TESQuest_FindStage(void* self, uint16_t searchId);  // 1403d1b00
 extern "C" void* BSTScatterTable_Insert_ca680(void* a1, unsigned* a2, void* a3, void* a4);  // 1409ca680
 extern "C" void ReleaseAllEntries(void** self);  // 1409cad00
 extern "C" bool BSTScrapHashMap_Find_cb430(char* self, unsigned* key, long long* out);  // 1409cb430

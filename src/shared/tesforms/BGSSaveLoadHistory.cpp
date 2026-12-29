@@ -28,7 +28,7 @@ struct BGSSaveGameBuffer;
 struct NiBinaryStream;
 extern "C" BGSSaveGameBuffer* BGSSaveGameBuffer_ctor(BGSSaveGameBuffer* a);  // 140639900
 extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);  // 140639920
-extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* a1, NiBinaryStream* a2);  // 140639990
+extern "C" long long BGSSaveGameBuffer_Save_39990(BGSSaveGameBuffer* self, NiBinaryStream* apFile);  // 140639990
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 // 140639f00

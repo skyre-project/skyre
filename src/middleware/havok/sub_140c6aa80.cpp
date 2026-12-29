@@ -73,15 +73,15 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
-extern "C" hkOArchive* hkOArchive_ctor(char* a1, void* a2, char a3);  // 140ab7730
-extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* a1, long long a2, void* a3, int a4);  // 140c6c060
+extern "C" hkOArchive* hkOArchive_ctor(char* self, void* streamWriter, char byteswap);  // 140ab7730
+extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* a1, long long allocator, void* key, int a4);  // 140c6c060
 
 extern "C" void** DAT_1420bce00;
 extern "C" void** DAT_1420bce08;
 
 struct Opaque_140c6aa80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* a2, void* a3, Struct_140c6aa80_a4* a4) {
-    hkOArchive_ctor((char*)a1, a2, 0);
+extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* streamWriter /* src: GUESS (medium) */, void* listener /* src: GUESS (low) */, Struct_140c6aa80_a4* options /* src: GUESS (low) */) {
+    hkOArchive_ctor((char*)a1, streamWriter, 0);
     hkCachedHashMap_ctor_b5560((void**)&a1->unk20);
     hkCachedHashMap_ctor_b5560((void**)&a1->unk38);
 
@@ -95,7 +95,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* a2,
     a1->unk78 = 0;
     a1->unk80 = 0;
     a1->unk84 = 0x80000000;
-    a1->unk88 = a3;
+    a1->unk88 = listener;
     a1->unk90 = 0;
     a1->unk98 = 0;
     a1->unk9C = 0xFFFFFFFF;
@@ -103,7 +103,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* a2,
     a1->unkA8 = 0;
     a1->unkAC = 0x80000000;
     a1->unkB0 = 0;
-    a1->unkB8 = a4->unk02;
+    a1->unkB8 = options->unk02;
 
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unk38, "", nullptr);
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unk20, "", nullptr);

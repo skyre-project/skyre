@@ -83,11 +83,11 @@ int BShkbHkxDB::Request(char* Source /* src: GUESS (medium) */, Struct_140bc6940
 // sub_140bc5230 -- dispatch through the global service (DAT_1432045f0+0xd0) via sub_140bc8cc0; no-op (returns 1) when the id is
 // empty; a result of 6 calls the global hook, and on any other failure the output handle is cleared and released.
 // static
-int BShkbHkxDB::Request_140bc5230(void* id__p, Struct_140bc6940** out /* src: GUESS (medium) */, unsigned char flag, unsigned arg4, long long arg5) {
+int BShkbHkxDB::Request_140bc5230(void* id__p, Struct_140bc6940** out /* src: GUESS (medium) */, unsigned char flag, unsigned prio /* src: GUESS (medium) */, long long arg5) {
     SKD_FN(140bc5230);
     Struct_140bc5230_id* id /* src: GUESS (medium) */ = (Struct_140bc5230_id*)id__p;
     if (id->unk00 == 0 && (int)id->unk08 == 0) return 1;
-    int status = sub_140bc8cc0((*(char**)&BSResource_EntryDB_BShkbHkxDB_pInstance) + 0xd0, 0, id, out, flag, arg4, (void*)arg5);  // src: GUESS (medium)
+    int status = sub_140bc8cc0((*(char**)&BSResource_EntryDB_BShkbHkxDB_pInstance) + 0xd0, 0, id, out, flag, prio, (void*)arg5);  // src: GUESS (medium)
     if (status == 6) BSResource_IEntryDB_QRequestQueuedCB_instance();
     if (status != 0 && status != 6) {
         Struct_140bc6940* handle = *out;  // src: GUESS (medium)

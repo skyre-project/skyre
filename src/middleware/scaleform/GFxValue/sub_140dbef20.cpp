@@ -8,6 +8,6 @@ struct GVClass_141a358b0;
 extern "C" GVClass_141a358b0* GASKeyCtorFunction_delete(GVClass_141a358b0* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140dbefe0
 
 extern "C" GVClass_141a358b0* sub_140dbef20(char* subobject /* src: GUESS (high) (this pointer of the 0x70-byte subobject) */,
-                                            char a2 /* src: GUESS (high) (passed through unchanged) */) {
-    return GASKeyCtorFunction_delete(reinterpret_cast<GVClass_141a358b0*>(subobject - 0x70), a2);
+                                            char flags /* src: GUESS (high) (passed through unchanged) */) {
+    return GASKeyCtorFunction_delete(reinterpret_cast<GVClass_141a358b0*>(subobject - 0x70), flags);
 }

@@ -42,7 +42,7 @@ struct Struct_140dc4360_v11 {
 static_assert(sizeof(Struct_140dc4360_v11) == 0x10, "Struct_140dc4360_v11 layout");
 }
 extern "C" void GASValue_DropRefs(GASValue* self);
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0

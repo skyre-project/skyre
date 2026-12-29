@@ -329,10 +329,10 @@ struct Mat {
     __m128 r[4];
 };
 extern "C" void BSGraphics_Renderer_SetClearColor(char* self, float r, float g, float b, float a);  // 14100a3f0
-extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int a2, int a3, int a4);  // 141015670
+extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int depthMode, int stencilOp, int stencilRef);  // 141015670
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" void BSGraphics_Renderer_ApplyState(char* a1, char a2);  // 14100a050
-extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long a1, long long a2, unsigned int a3);  // 141515230
+extern "C" void BSGraphics_Renderer_ApplyState(char* self, char a2);  // 14100a050
+extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long camera, long long accumulator, unsigned int flags);  // 141515230
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
 extern "C" void sub_14101c720(void* a1, const float* a2, const float* a3, const float* a4, const float* a5, void* a6,
                               const __m128* a7);

@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1409c8ed0_p) == 0x30, "Struct_1409c8ed0_p layout");
 }
 
 extern "C" char BSTScatterTable_Insert_c5ad0(void* self, void* key, void* val, void* out);  // 1401c5ad0
-extern "C" void ClearEntriesAndFree(void* a1);  // 1401c6630
+extern "C" void ClearEntriesAndFree(void* self);  // 1401c6630
 extern "C" bool BSTScatterTable_Insert_ca680(void* self, void* key, void* val, void* out);  // 1409ca680
 extern "C" void ReleaseAllEntries(void* self);  // 1409cad00
 extern "C" bool SkyrimScript_LoadKeyedPointerArray(BSMemStorage* stream, void* sub);  // 1409cf510

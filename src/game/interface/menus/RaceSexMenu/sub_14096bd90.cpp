@@ -15,7 +15,7 @@ struct PlayerCharacter;
 
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
-extern "C" void AIProcess_Update3DModel_Impl(AIProcess* param_1, void* param_2);  // 1406f6720
+extern "C" void AIProcess_Update3DModel_Impl(AIProcess* self, void* actor);  // 1406f6720
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600
 extern "C" int sub_140972150(char** a1);
 extern "C" long long BSAnimationGraphManager_ForEachAnimationGraph_723f0(long long a, void* b);  // 1409723f0

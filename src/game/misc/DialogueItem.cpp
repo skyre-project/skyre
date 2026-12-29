@@ -58,9 +58,9 @@ struct Struct_1405ec490_node {
 };
 static_assert(sizeof(Struct_1405ec490_node) == 0x10, "Struct_1405ec490_node layout");
 }
-extern "C" void TESTopicInfo_ClearResponseList(void* p1);  // 1403f1010
+extern "C" void TESTopicInfo_ClearResponseList(void* head);  // 1403f1010
 extern "C" void* TESTopicInfo_GetResponseList_Thunk(TESTopicInfo* a, void* out);  // 1403f2a60
-extern "C" char* DialogueResponse_ctor(void* self, TESTopic* a2, TESTopicInfo* a3, TESObjectREFR* a4, void* a5);  // 1405ed020
+extern "C" char* DialogueResponse_ctor(void* self, TESTopic* a2, TESTopicInfo* topicInfo, TESObjectREFR* refr, void* srcDesc);  // 1405ed020
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -83,7 +83,7 @@ struct Struct_1405eca60_self {
 };
 static_assert(sizeof(Struct_1405eca60_self) == 0x40, "Struct_1405eca60_self layout");
 }
-extern "C" long long DialogueResponse_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 1405ed180
+extern "C" long long DialogueResponse_SaveGame(void* self, BGSSaveGameBuffer* buf);  // 1405ed180
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned v, unsigned off, __int64 aw4);  // 140639de0
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned size, unsigned elemSize, unsigned flags);  // 140639f00, passes more arguments than SaveDataEndian declares
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, void* form, unsigned flags);  // 140639b00, WriteTag3 with its flags argument

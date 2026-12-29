@@ -4,7 +4,7 @@
 #include "types/NiBSplineColorInterpolator.h"
 #include "types/NiBSplineCompColorInterpolator.h"
 struct NiBSplineColorInterpolator;
-extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(NiBSplineColorInterpolator* a1, NiBSplineColorInterpolator* a2, void* a3);  // 140f77f10
+extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(NiBSplineColorInterpolator* self, NiBSplineColorInterpolator* dst, void* a3);  // 140f77f10
 
 // sub_140f78640  name: NiBSplineCompColorInterpolator::CopyMembers  // src: FO4_PDB (NiBSplineCompColorInterpolator::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 // Calls sub_140f77f10(a1,a2,a3), then copies dwords +0x48 and +0x4c from a1 to a2; returns the +0x4c value.

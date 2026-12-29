@@ -29,7 +29,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTls
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" char* BSBoneSwitchGeneratorBoneData_ctor_b3880(char* a1, char* a2);  // 140bb3880
+extern "C" char* BSBoneSwitchGeneratorBoneData_ctor_b3880(char* self, char* a2);  // 140bb3880
 extern "C" char vtbl_141a03348[];
 extern "C" void** DAT_1420bce08;
 extern "C" unsigned long DAT_14325a844;

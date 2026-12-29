@@ -40,7 +40,7 @@ extern "C" char* DAT_143220e70;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];
-extern "C" __int64 sub_140610950(char* a1);
+extern "C" __int64 sub_140610950(char* key);
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 #include <stdint.h>

@@ -57,16 +57,16 @@ struct SP {
 }
 extern "C" void* JsonWriter_ctor_ffec0(char* self);
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);
-extern "C" void* bnet_Request_AddAgentHeader_5e8a0(char* a1);
-extern "C" void* bnet_Url_Url_SubscribeSearch(void* a1, void* a2, char* a3);
+extern "C" void* bnet_Request_AddAgentHeader_5e8a0(char* self);
+extern "C" void* bnet_Url_Url_SubscribeSearch(void* self, void* path, char* query);
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);
 extern "C" void bnet_Request_AddStandardHeaders(void* req);
-extern "C" char AddLanguageHeader(void* a1, long long* a2);
+extern "C" char AddLanguageHeader(void* request, long long* session);
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);
-extern "C" void bnet_Url_AppendQuery(void* a1, char* a2, long long* a3);
-extern "C" long long ListWriter_EndList(char* a1);
+extern "C" void bnet_Url_AppendQuery(void* a1, char* text, long long* list);
+extern "C" long long ListWriter_EndList(char* self);
 extern "C" void bnet_QueryArray_Open(void* a1);
-extern "C" void bnet_Url_AppendListItem(void* a1, void* a2);
+extern "C" void bnet_Url_AppendListItem(void* target, void* text);
 extern "C" void* vtbl_141af5fe0[];
 extern "C" void* vtbl_141af6200[];
 extern "C" unsigned char DAT_141b0fde6;
@@ -151,21 +151,21 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
     SKD_FN(14135f330);
     BookmarkRequest* owner = this;
     SharedPtrGuard* clientPtr = (SharedPtrGuard*)a2__p;
-    Struct_14135f330_a3* a3 = (Struct_14135f330_a3*)a3__p;
+    Struct_14135f330_a3* query = (Struct_14135f330_a3*)a3__p;
     Struct_14135f330_a4* handler = (Struct_14135f330_a4*)a4__p;
     UrlBuilder url;
-    Struct_14135f330_v8* urlResult = (Struct_14135f330_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/bookmark", (char*)a3);
+    Struct_14135f330_v8* urlResult = (Struct_14135f330_v8*)bnet_Url_Url_SubscribeSearch(&url, "/ugcmods/v2/content/bookmark", (char*)query);
 
-    if (a3->unk378 != 0) {
+    if (query->unk378 != 0) {
         JsonWriter jw;
         bnet_QueryArray_Open(&jw);
-        char* cur = (char*)a3->unk360;
+        char* cur = (char*)query->unk360;
         char* end;
-        if (cur == (char*)a3->unk368) {
-            cur = (char*)&a3->unk380;
-            end = ((char*)&a3->unk380) + (a3->unk378 * 0x60);
+        if (cur == (char*)query->unk368) {
+            cur = (char*)&query->unk380;
+            end = ((char*)&query->unk380) + (query->unk378 * 0x60);
         } else {
-            end = cur + (a3->unk378 * 0x60);
+            end = cur + (query->unk378 * 0x60);
         }
         for (; cur != end; cur += 0x60) {
             ((void (*)(void*, void*, unsigned char))bnet_Url_AppendListItem)(&jw, cur + 0x10, kInt8_0_copy11);
@@ -207,7 +207,7 @@ void* BookmarkRequest::Construct_14135f330(void* a2__p, void* a3__p, void* a4__p
     sessionPtr.ctrl = sessionCtrl;
     bnet_Request_AddSessionToken((Client*)owner, sessionPtr, false);
 
-    if (a3->unk158 != 0) {
+    if (query->unk158 != 0) {
         long long langPtr[2] = {0, 0};
         CtrlBlock* langCtrl = clientPtr->ctrl;
         if (langCtrl) {

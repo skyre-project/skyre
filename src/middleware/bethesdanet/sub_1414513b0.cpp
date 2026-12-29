@@ -7,10 +7,10 @@
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* std_Destroy_range_0x70_42b90(void* a1, char* a2, char* a3);  // 141442b90
+extern "C" void* std_Destroy_range_0x70_42b90(void* a1, char* a2, char* last);  // 141442b90
 extern "C" void std_Destroy_range_0x70_50310(void** a1, void** a2);  // 141450310
 extern "C" void* std_Uninitialized_move_0x70(char* a1, char* a2, char* a3, void* a4);  // 141451da0
-extern "C" void* FixedString_ctor_52650(void* a1v, void* a2v);  // 141452650
+extern "C" void* FixedString_ctor_52650(void* self, void* other);  // 141452650
 extern "C" __declspec(noreturn) void std_vector_Xlen_56460();
 extern "C" void sub_141456760(char* a, char* b);
 
@@ -26,8 +26,8 @@ struct Vec70 {
 };
 }
 
-extern "C" Elem70* sub_1414513b0(Vec70* a1, Elem70* a2, void* a3) {
-    intptr_t idx = a2 - a1->first;
+extern "C" Elem70* sub_1414513b0(Vec70* a1, Elem70* place /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
+    intptr_t idx = place - a1->first;
     intptr_t old_size = a1->last - a1->first;
     if (old_size == 0x249249249249249LL)
         std_vector_Xlen_56460();
@@ -45,18 +45,18 @@ extern "C" Elem70* sub_1414513b0(Vec70* a1, Elem70* a2, void* a3) {
     Elem70* new_vec = (Elem70*)g_bnet_ModDetails_dtor_pItem(new_cap * sizeof(Elem70));
     Elem70* ins_ptr = new_vec + idx;
     Elem70* next_ptr = ins_ptr + 1;
-    FixedString_ctor_52650(ins_ptr, a3);
+    FixedString_ctor_52650(ins_ptr, other);
 
     Elem70* destroy_start = ins_ptr;
     try {
         Elem70* old_last = a1->last;
         Elem70* old_first = a1->first;
-        if (a2 == old_last) {
+        if (place == old_last) {
             std_Uninitialized_move_0x70((char*)old_first, (char*)old_last, (char*)new_vec, a1);
         } else {
-            std_Uninitialized_move_0x70((char*)old_first, (char*)a2, (char*)new_vec, a1);
+            std_Uninitialized_move_0x70((char*)old_first, (char*)place, (char*)new_vec, a1);
             destroy_start = new_vec;
-            std_Uninitialized_move_0x70((char*)a2, (char*)a1->last, (char*)next_ptr, a1);
+            std_Uninitialized_move_0x70((char*)place, (char*)a1->last, (char*)next_ptr, a1);
         }
     } catch (...) {
         std_Destroy_range_0x70_42b90(a1, (char*)destroy_start, (char*)next_ptr);

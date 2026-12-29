@@ -78,7 +78,7 @@ extern "C" unsigned int _tls_index;
 extern "C" const float DAT_141b5be28;
 extern "C" const float DAT_1420a15b8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool CombatTargetLocation_CheckAngle(char* a1, float* a2, float* a3, float a4);  // 140858be0
+extern "C" bool CombatTargetLocation_CheckAngle(char* self, float* from, float* to, float scale);  // 140858be0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);  // 14086a730
 extern "C" void CombatAIFormulas_CalcAdvanceRanges(Actor* a1, Actor* a2, float* a3, float* a4);  // 1408f1c90
 namespace {

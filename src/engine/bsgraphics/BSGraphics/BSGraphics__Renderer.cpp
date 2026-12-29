@@ -264,8 +264,8 @@ __forceinline void ResetStates() {
 
 }
 struct RendererContext;
-extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* a1, unsigned int a2);  // 141009360
-extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* a1, unsigned int a2);  // 1410097f0
+extern "C" void BSGraphics_Renderer_WindowSizeChanged(void* self, unsigned int windowIndex);  // 141009360
+extern "C" void BSGraphics_Renderer_ResetWindow(RendererContext* self, unsigned int index);  // 1410097f0
 namespace {
 }
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
@@ -688,10 +688,10 @@ struct Opaque_14100f980_dstCtx;
 struct Opaque_14100f980_srcCtx;
 namespace {
 }
-extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
-extern "C" unsigned int DirectX_CopyRectangle(const void* a1, const void* a2, const void* a3, unsigned int a4, unsigned long long a5, unsigned long long a6);  // 141028de0
-extern "C" unsigned int DirectX_CreateTexture(void* a1, const void* a2, unsigned long long a3, const void* a4, void* a5);  // 1410299f0
-extern "C" int DirectX_CaptureTexture(void* a1, void* a2, void* a3, void* a4);  // 141029fd0
+extern "C" void* DirectX_ScratchImage_GetImage(const void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
+extern "C" unsigned int DirectX_CopyRectangle(const void* srcImage, const void* srcRect, const void* dstImage, unsigned int filter, unsigned long long xOffset, unsigned long long yOffset);  // 141028de0
+extern "C" unsigned int DirectX_CreateTexture(void* d3dDevice, const void* images, unsigned long long nimages, const void* metadata, void* ppResource);  // 1410299f0
+extern "C" int DirectX_CaptureTexture(void* device, void* context, void* srcResource, void* outImage);  // 141029fd0
 namespace {
 
 struct ComObject {
@@ -1520,7 +1520,7 @@ unsigned long long* BSGraphics__Renderer::DrawInstancedTriShape(s64 handle /* sr
 // sub_14100c720  name: BSGraphics::Renderer::MapDynamicTriShapeDynamicData  // src: FO4_PDB (?MapDynamicTriShapeDynamicData@Renderer@BSGraphics@@QEAAPEAXPEAVBSDynamicTriShape@@PEAVDynamicTriShape@2@AEAVDynamicTriShapeDrawData@2@I@Z, best candidate within its source file (tools: small pool), confidence: medium: score 14.7, 2.1 above the next one)
 // locals: src: GUESS (confidence: low) (named from their use)
 // Updates cached state globals, issues vtable calls on the singleton, and returns the final vcall result.
-long long BSGraphics__Renderer::MapDynamicTriShapeDynamicData(Struct_14100c6d0* params /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
+long long BSGraphics__Renderer::MapDynamicTriShapeDynamicData(Struct_14100c6d0* params /* src: GUESS (medium) */, long long offset /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     SKD_FN(14100c720);
     unsigned long long stateKey = params->unk10;  // src: GUESS (medium)
     long long basePtr = params->unk00;  // src: GUESS (low)

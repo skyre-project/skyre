@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1408fcd50_vt) == 0x8, "Struct_1408fcd50_vt layout");
 
 extern "C" void TransitionState_CorrectQuaternion(void* a1, float* a2);  // 140559170
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
-extern "C" void NiQuaternion_Slerp(__m128* a1, float a2, float* a3, float* a4);  // 140ef8b30
+extern "C" void NiQuaternion_Slerp(__m128* self, float a2, float* qFrom, float* qTo);  // 140ef8b30
 
 extern "C" unsigned int DAT_143275610;
 

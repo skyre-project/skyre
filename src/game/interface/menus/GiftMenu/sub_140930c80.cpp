@@ -24,13 +24,13 @@ extern "C" void* TESForm_GetDescription(void* self);  // 1401d8a50
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" char ItemChange_IsQuestObject(char* p1);  // 140228e90
+extern "C" char ItemChange_IsQuestObject(char* self);  // 140228e90
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
-extern "C" void InventoryChanges_GetEntriesForObject(void** a1, long long a2, void* a3);  // 1402394c0
-extern "C" StandardItemData* Menu_AddListEntry(char* a1, void* a2, void* a3);  // 140904df0
-extern "C" char InventoryEntryData_IsPlayable(char* a1);  // 140940d00
-extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* a2);  // 140940e50
-extern "C" int sub_140942320(void* a1, void* a2);
+extern "C" void InventoryChanges_GetEntriesForObject(void** self, long long targetKey, void* matches);  // 1402394c0
+extern "C" StandardItemData* Menu_AddListEntry(char* owner, void* a2, void* a3);  // 140904df0
+extern "C" char InventoryEntryData_IsPlayable(char* inventoryEntryData);  // 140940d00
+extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* movieObject);  // 140940e50
+extern "C" int sub_140942320(void* self, void* other);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

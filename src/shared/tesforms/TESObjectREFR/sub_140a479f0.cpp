@@ -25,7 +25,7 @@ struct VObj;
 struct Variant;
 }
 
-extern "C" bool SkyrimScript_AnimCallbackMgr_AddLatent(void* a1, void* a2, BSScript__Internal__VirtualMachine* a3, unsigned int a4);  // 1409af230
+extern "C" bool SkyrimScript_AnimCallbackMgr_AddLatent(void* self, void* entries, BSScript__Internal__VirtualMachine* a3, unsigned int a4);  // 1409af230
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" unsigned int sub_140a56190(void* arr, const char* elem);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970

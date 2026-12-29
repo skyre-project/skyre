@@ -18,7 +18,7 @@ struct Struct_14089d8a0_tlsBlock {
 };
 }
 struct BGSLoadGameBuffer;
-extern "C" long long CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 14085d210
+extern "C" long long CombatPathingGoalPolicyFindTargetLocation_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 14085d210
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
 struct BSTArrayAllocatorFunctor;
 namespace {
@@ -30,7 +30,7 @@ struct Struct_14089c9f0_newPtr {
 };
 static_assert(sizeof(Struct_14089c9f0_newPtr) == 0xC, "Struct_14089c9f0_newPtr layout");
 }
-extern "C" char* sub_140860ba0(BSTArrayAllocatorFunctor* a1, void* a2);
+extern "C" char* sub_140860ba0(BSTArrayAllocatorFunctor* self, void* a2);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c

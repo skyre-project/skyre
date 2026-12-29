@@ -47,7 +47,7 @@ inline void moveRec(Rec* dst, Rec* src) {
 }
 }
 
-extern "C" long long bnet_JsonNode_ClearChildren(void* a1);  // 141343410
+extern "C" long long bnet_JsonNode_ClearChildren(void* transport);  // 141343410
 
 extern "C" Rec* sub_141473810(Rec* first, Rec* last) {
     if (first != last) {

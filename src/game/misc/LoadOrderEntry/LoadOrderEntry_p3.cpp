@@ -183,7 +183,7 @@ struct Rect {
 };
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
 extern "C" UIImageTextureSlot* RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
 extern "C" char vtbl_141b59880[];
 extern "C" __m128 DAT_141b5c3b0;

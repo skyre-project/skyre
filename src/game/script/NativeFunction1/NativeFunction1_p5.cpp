@@ -410,7 +410,7 @@ extern "C" void* BSScript_TypeTraits_TESIdleForm_GetFromStackFrame(void* self, u
 typedef unsigned char (*PredFn)(long long, unsigned, long long, long long);
 // BSScript::Variant::operator=
 typedef unsigned char (*FnT50)(unsigned long long, unsigned int, unsigned long long, unsigned long long, unsigned long long);
-extern "C" long long BSScript_TypeTraits_BGSLocAlias_ExtractFromVariable(int* a1);  // 140a17330
+extern "C" long long BSScript_TypeTraits_BGSLocAlias_ExtractFromVariable(int* variant);  // 140a17330
 namespace {
 struct VarGuard_140a17610 {
     unsigned long long d[2];
@@ -506,7 +506,7 @@ struct Variant_140a1ce20 {
     __forceinline ~Variant_140a1ce20();
 };
 }
-extern "C" long long BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(int* a1);  // 140a1cd20
+extern "C" long long BSScript_TypeTraits_BGSReferenceEffect_ExtractFromVariable(int* variant);  // 140a1cd20
 namespace {
 __forceinline Variant_140a1ce20::~Variant_140a1ce20() {
     BSScript_Variable_Cleanup((Variant*)this);
@@ -556,7 +556,7 @@ struct TempVar_140a1de20 {  // src: GUESS (medium)
     __forceinline ~TempVar_140a1de20() { BSScript_Variable_Cleanup((Variant*)&v); }
 };
 }
-extern "C" unsigned char sub_140a1e1f0(int* a1, void (*a2)(void*, unsigned, void*, float), float a3, void* a4, unsigned a5, unsigned long long* a6);
+extern "C" unsigned char sub_140a1e1f0(int* a1, void (*callback)(void*, unsigned, void*, float), float a3, void* a4, unsigned a5, unsigned long long* a6);
 struct Variant_140a21ac0 {
     unsigned long long d0;
     unsigned long long d1;

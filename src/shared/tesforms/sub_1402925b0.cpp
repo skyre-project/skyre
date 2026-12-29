@@ -77,8 +77,8 @@ extern "C" void ExtraDataList_AddLargeRefOwnerCell(char* list, TESObjectCELL* ce
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" unsigned BSTArray_Elem12_Append(char* a1, char* a2);  // 1402041d0
-extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(void* a1);  // 140204250
+extern "C" unsigned BSTArray_Elem12_Append(char* self, char* a2);  // 1402041d0
+extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(void* self);  // 140204250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 
 extern "C" void* QueuedPromoteLargeReferencesTask_ctor(void* mem, void* cell, unsigned int key);  // 1402939f0

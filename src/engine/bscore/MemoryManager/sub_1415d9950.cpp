@@ -4,7 +4,7 @@
 extern "C" char stbi_get_marker_dc230(void*);  // 1415dc230
 extern "C" void stbi_idct_block_dc300();  // 1415dc300
 extern "C" void stbi_YCbCr_to_RGB_row_d9f80();  // 1415d9f80
-extern "C" unsigned char* sub_1415da100(unsigned char* a1, unsigned char* a2, unsigned char* a3, int a4);
+extern "C" unsigned char* sub_1415da100(unsigned char* dst, unsigned char* srcA, unsigned char* srcB, int count);
 struct Ctx {
     void* p;
     char pad1[0x4728 - 8];

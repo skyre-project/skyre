@@ -158,19 +158,19 @@ extern "C" float hkpWorld_getCurrentPsiTime(char* a);  // 140b5b3b0
 extern "C" void sub_140b5b220(char* a, float dt);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void bhkThreadPool_InitForCurrentThread(void* a1, unsigned char a2);  // 1410a1c10
-extern "C" long long hkpWorld_stepMultithreaded(void* a1, void* a2, void* a3, float a4);  // 140b5b250
+extern "C" long long hkpWorld_stepMultithreaded(void* self, void* jobQueue, void* threadPool, float physicsDeltaTime);  // 140b5b250
 extern "C" void hkRefCountedArray_RemoveRange(char* self, unsigned int idx, unsigned int count);  // 141051760
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void bhkWorld_AddBatchedConstraints(char* self);  // 14104f0a0
-extern "C" unsigned long long hkpConstraintProjector_project(void* a1, void* a2, void* a3, float a4);  // 1410a2190
+extern "C" unsigned long long hkpConstraintProjector_project(void* self, void* constraints, void* root, float timestep);  // 1410a2190
 extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
-extern "C" unsigned int hkpWorld_advanceTime(char* a1);  // 140b5b1e0
+extern "C" unsigned int hkpWorld_advanceTime(char* self);  // 140b5b1e0
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" unsigned hkpWorld_stepDeltaTime(char* a, float f);  // 140b5b0b0
 extern "C" void hkpConstraintProjector_ctor(void* buf, int mode);  // 1410a20d0
-extern "C" unsigned long long hkpWorldCallbackUtil_fireConstraintViolated(void* a1, void* a2);  // 140b6ac60
+extern "C" unsigned long long hkpWorldCallbackUtil_fireConstraintViolated(void* world, void* constraint);  // 140b6ac60
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" unsigned char sub_140b5b230(char* a);
 extern "C" float DAT_1420d1748;
@@ -204,10 +204,10 @@ __forceinline bool nearZeroXYZ(const char* p) {
 }
 extern "C" void* NiObjectNET_GetTypedExtraData(void* p);  // 140fd2f90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
 extern "C" void hkVector4_setTransformedPos_a71c0(void* out, void* xf, void* vec);  // 140aa71c0
 typedef void (*VisitFn)(unsigned long long, long long);
-extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);  // 14104d720
+extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
 extern "C" char DAT_1433377f8[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;

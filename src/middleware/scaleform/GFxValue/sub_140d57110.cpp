@@ -58,12 +58,12 @@ static_assert(sizeof(Struct_140d57110_a1) == 0x40, "Struct_140d57110_a1 layout")
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" float* GMatrix2D_SetInverse(float* a, const float* b);  // 140d03ac0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" char* GASFnCall_Arg(char* a1, unsigned int a2);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(char* self, unsigned int depth);  // 140d0c7f0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
 extern "C" void** GASObject_ctor_10f50(void** self, GASEnvironment* ctx);  // 140d10f50
@@ -94,6 +94,7 @@ struct GASValueOrMatrix {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d57110(Struct_140d57110_a1* a1) {
     char* v2 = (char*)GFx_SpriteGetTarget((char*)a1);
     char* v3 = v2;
@@ -126,8 +127,8 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* a1) {
         }
         GFxMatrix2D_SetIdentity(u.mat);
         typedef float*(__fastcall * GetBoundsFn)(char*, float*, unsigned long long*);
-        float* v7 = (*(GetBoundsFn*)(*(char**)v3 + 0x80))(v3, tmpMat, u.mat);
-        GMatrix2D_EncloseTransform(mat, &bounds.left, v7);
+        float* rect = (*(GetBoundsFn*)(*(char**)v3 + 0x80))(v3, tmpMat, u.mat);
+        GMatrix2D_EncloseTransform(mat, &bounds.left, rect);
     }
 
     GASEnvironment* env = (GASEnvironment*)a1->Env;

@@ -97,7 +97,7 @@ struct T;
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool TESObjectDOOR_TestFlagsBit3(char* a);  // 140283170
@@ -114,7 +114,7 @@ extern "C" void PathingLockData_dtor(char** s);  // 1404e2550
 extern "C" Struct_1404e6a50* TeleportPath_ctor(char* self);
 extern "C" void TeleportPath_dtor(char* self);  // 1404e6b80
 extern "C" float PathingRoute_GetLength(void* self);  // 1404e6cb0
-extern "C" float Actor_GetCurrentSpeed(char* a1);  // 140685d70
+extern "C" float Actor_GetCurrentSpeed(char* self);  // 140685d70
 struct MemoryManager;
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void BSPathingLocation_ctor_b6600(void* self, void* rhs);  // 1411b6600
@@ -124,7 +124,7 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70
 extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
 extern "C" void BSNavmeshInfoSearch_ctor(void* a);  // 1411c7d90
 extern "C" void BSNavmeshInfoSearch_dtor(void** a);  // 1411c7ea0
-extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long p2, unsigned* p3, long long p4, unsigned* p5, long long p6, char* p7, unsigned p8, char p9);  // 1411c8700
+extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long lockData, unsigned* start, long long startMesh, unsigned* goal, long long goalMesh, char* path, unsigned doorLockDisposition, char isReversed);  // 1411c8700
 
 extern "C" Self* DAT_1431df208;
 extern "C" void* DAT_1431dfb70;

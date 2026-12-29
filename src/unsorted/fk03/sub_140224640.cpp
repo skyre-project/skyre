@@ -4,7 +4,7 @@
 #include "skd_ints.h"
 struct NiCamera;
 
-extern "C" char NiCamera_BoundInFrustum(void* a1, NiCamera* a2);  // 140224660
+extern "C" char NiCamera_BoundInFrustum(void* self, NiCamera* a2);  // 140224660
 
 extern "C" char sub_140224640(NiAVObject* object /* src: GUESS (medium) */, s64 camera /* src: GUESS (medium) */) {
     if (object)

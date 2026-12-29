@@ -77,8 +77,8 @@ struct GFxValue {
 };
 }  // namespace
 
-extern "C" void sub_140574b00(Struct_140570af0* object /* src: GUESS (low) */, EventArg a2, char* out /* src: GUESS (medium) */) {
-    Struct_140574b00_v6* data = (Struct_140574b00_v6*)a2.data;
+extern "C" void sub_140574b00(Struct_140570af0* object /* src: GUESS (low) */, EventArg event /* src: GUESS (low) */, char* out /* src: GUESS (medium) */) {
+    Struct_140574b00_v6* data = (Struct_140574b00_v6*)event.data;
     unsigned int code = data->unk18;
     if (code == 0) {
         g_bContentMenuHandleNextImageFailure = 1;

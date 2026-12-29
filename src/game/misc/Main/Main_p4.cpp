@@ -277,7 +277,7 @@ void BSShaderSDM_InitSDM();
 void sub_141174400();
 void BSResource_RegisterEntryDBs();
 void* sub_140432580(void*);
-extern "C" unsigned int sub_140665890(void* a1);
+extern "C" unsigned int sub_140665890(void* self);
 void* sub_140442ea0(void*);
 void TES_SystemInit();
 void TESTopic_InitSDM();
@@ -301,14 +301,14 @@ void BSTArrayBase_dtor_e0ca0(void*);
 void BSTArrayBase_InitialReserve(void*, void*, unsigned, unsigned);
 void BSTArrayHeapAllocator_Deallocate(void*);
 void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void BSFadeNode_AddMovingSoundCallback(void* a1);  // 1414e6be0
+extern "C" void BSFadeNode_AddMovingSoundCallback(void* self);  // 1414e6be0
 void BSStream_InitLoaders();
 void BSSearchPath_GetBSSearchPath();
 void* FOCollisionListener_ctor(void*);
 char* BSWin32SystemUtility_func();
 void sub_141599110(void*, void*, void*, void*, unsigned char, unsigned char, void*, void*);
 void EmptyFunction_08060(void*);
-extern "C" void SystemUtilityEventNotificationCallback(int a1);  // 14065f070
+extern "C" void SystemUtilityEventNotificationCallback(int code);  // 14065f070
 void sub_14065f240();  // 14065f070
 char* sub_14159daf0();
 void* SettingT_RegSettingCollection_InitCollection();
@@ -352,7 +352,7 @@ void BSTEventSource_MainStatus_StageEvent_Notify(void*, void*);
 void*** BSWin32AwardsSystemUtility_QInstance();
 void BSGraphics_Renderer_Lock(void*);
 void BSGraphics_Renderer_Unlock(void*);
-extern "C" float ShaderTimer(int a1, char a2);  // 14065f530
+extern "C" float ShaderTimer(int iDelta, char abMenuMode);  // 14065f530
 void Main_InitSceneGraph(void*);
 void* BSScaleformManager_ctor(void*);
 void sub_14116e2b0(void*);
@@ -582,7 +582,7 @@ extern "C" char* NiFrustum_ctor_f89d0(void* a, void* b);  // 140ef89d0
 extern "C" void sub_1410106b0(void* a, void* b);
 extern "C" void sub_1410106d0(void* a, void* b);
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
-extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long a1, long long a2, unsigned int a3);  // 141515230
+extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long camera, long long accumulator, unsigned int flags);  // 141515230
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, unsigned v, unsigned mode, char flush);  // 141015670
 extern "C" char* sub_141010670(void* a);
 extern "C" void NiCamera_SetViewFrustum(void* a, void* b);  // 140eefae0

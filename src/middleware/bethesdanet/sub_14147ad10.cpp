@@ -31,9 +31,9 @@ extern "C" __declspec(dllimport) int __stdcall send(uint64_t s, const char* buf,
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" uint64_t ErrorFromWinSock(int64_t a1);  // 1413e3200
+extern "C" uint64_t ErrorFromWinSock(int64_t error);  // 1413e3200
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" long long FixedString_assign_79d10(long long a1_, long long a2_);  // 141479d10
 
 extern "C" long long DAT_143356368;

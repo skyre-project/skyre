@@ -175,12 +175,12 @@ inline float neg(float f) {
 }  // namespace
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkAlgorithm_quickSortRecursive_f8ce0(char* a1, unsigned long long a2, unsigned long long a3, unsigned char a4);  // 1410f8ce0
+extern "C" void hkAlgorithm_quickSortRecursive_f8ce0(char* records, unsigned long long first, unsigned long long last, unsigned char compare);  // 1410f8ce0
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(long long* self, void** alloc, unsigned long long n);  // 140aa6d10
 extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" bool* hkVector4_isNormalized3(__m128* a1, bool* a2, float a3);  // 140aa7540
+extern "C" bool* hkVector4_isNormalized3(__m128* self, bool* result, float tolerance);  // 140aa7540
 extern "C" __m128* hkgpConvexHull_getCentroid(char* self);  // 1410f89e0
 extern "C" void hkArrayUtil_reduce(void** al, long long* arr, int es, void* buf, unsigned cap);  // 140aa3820
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(void* arr, void* alloc);  // 140aa66b0
@@ -215,11 +215,11 @@ inline void pushEdge(ArrData& st, unsigned long long link) {
 
 }  // namespace
 
-extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
-    if (a1->unk1C6)
+extern "C" void sub_1410f5ad0(Struct_1410f67e0* hull /* src: GUESS (low) */) {
+    if (hull->unk1C6)
         return;
 
-    int count = a1->unk48;
+    int count = hull->unk48;
     ArrData sorted = {nullptr, 0, (int)0x80000000};
     Map map = {nullptr, 0, -1};
     ArrData planes = {nullptr, 0, (int)0x80000000};
@@ -228,11 +228,11 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
     if (count) {
         if (count > 0)
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &sorted, count, 0x10);
-        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)a1->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
+        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
             SortEntry* e = (SortEntry*)sorted.data + sorted.size++;
             e->tri = (char*)t;
-            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk120;
-            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk100;
+            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
+            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
             __m128 p0 = vtxPos(t->unk10, sc, of);
             __m128 e1 = _mm_sub_ps(vtxPos(t->unk18, sc, of), p0);
             __m128 e2 = _mm_sub_ps(vtxPos(t->unk20, sc, of), p0);
@@ -242,8 +242,8 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
         if (sorted.size > 1)
             hkAlgorithm_quickSortRecursive_f8ce0((char*)sorted.data, 0, (unsigned)(sorted.size - 1), *(unsigned char*)&lastArea);
 
-        hkMapBase_unsigned_long_long_unsigned_long_long_reserve((long long*)&map, (void**)hkContainerHeapAllocator_s_alloc, (unsigned)a1->unk48);
-        int n = a1->unk48;
+        hkMapBase_unsigned_long_long_unsigned_long_long_reserve((long long*)&map, (void**)hkContainerHeapAllocator_s_alloc, (unsigned)hull->unk48);
+        int n = hull->unk48;
         int cap = planes.cap & 0x3FFFFFFF;
         if (cap < n) {
             int want = n;
@@ -255,10 +255,10 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
 
         int idx = 0;
         __m128* pl = (__m128*)planes.data;
-        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)a1->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
+        for (Struct_1410f5ad0_t* t = (Struct_1410f5ad0_t*)hull->unk40; t; t = (Struct_1410f5ad0_t*)*(char**)t) {
             hkMapBase_insert_a6a60(&map, hkContainerHeapAllocator_s_alloc, (unsigned long long)t, (unsigned long long)(long long)idx);
-            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk120;
-            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk100;
+            __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
+            __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
             __m128 p0 = vtxPos(t->unk10, sc, of);
             __m128 e5 = _mm_sub_ps(vtxPos(t->unk18, sc, of), p0);
             __m128 e6 = _mm_sub_ps(vtxPos(t->unk20, sc, of), p0);
@@ -272,11 +272,11 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
 
     {
         int j = 0;
-        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)a1->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v)
+        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v)
             v->unk34 = j++;
     }
-    int dim = a1->unk1B8;
-    a1->unk68 = 0;
+    int dim = hull->unk1B8;
+    hull->unk68 = 0;
 
     if (dim == 3) {
         ArrData st = {nullptr, 0, (int)0x80000000};
@@ -286,8 +286,8 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
                 continue;
             int pi = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, (unsigned long long)tri, ~0ull);
             __m128* ref = (__m128*)planes.data + pi;
-            tri->unk58 = a1->unk68;
-            pushPlane((char*)a1, *ref);
+            tri->unk58 = hull->unk68;
+            pushPlane((char*)hull, *ref);
             st.size = 0;
             pushEdge(st, tri->unk28);
             pushEdge(st, tri->unk30);
@@ -303,7 +303,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
                 bool tmp;
                 if (*hkVector4_isNormalized3(np, &tmp, 9.999999747378752e-05f)) {
                     float d = dot3(*np, *ref);
-                    if (!(d >= (((Struct_1410f5ad0_a1*)a1)->unk04)))
+                    if (!(d >= (((Struct_1410f5ad0_a1*)hull)->unk04)))
                         continue;
                 }
                 nb->unk58 = tri->unk58;
@@ -316,23 +316,23 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
         if (st.cap >= 0)
             heapFree(st.data, st.cap, 0x10);
     } else if (dim == 2) {
-        __m128 centre = *hkgpConvexHull_getCentroid((char*)a1);
-        char* cur = (char*)a1->unk28;
+        __m128 centre = *hkgpConvexHull_getCentroid((char*)hull);
+        char* cur = (char*)hull->unk28;
         char* prev = cur;
         if (cur) {
             for (char* n = *(char**)cur; n; n = *(char**)n)
                 prev = n;
             do {
-                __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk120;
-                __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk100;
+                __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
+                __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
                 __m128 pp = vtxPos(prev, sc, of);
                 __m128 d = _mm_sub_ps(vtxPos(cur, sc, of), pp);
-                ArrData* out = (ArrData*)&a1->unk60;
+                ArrData* out = (ArrData*)&hull->unk60;
                 if (out->size == (out->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, out, 0x10);
                 __m128* slot = (__m128*)out->data + out->size;
                 ++out->size;
-                __m128 ax = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unkF0;
+                __m128 ax = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unkF0;
                 __m128 nrm = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(ax, ax, 0xC9), _mm_shuffle_ps(d, d, 0xD2)),
                                         _mm_mul_ps(_mm_shuffle_ps(ax, ax, 0xD2), _mm_shuffle_ps(d, d, 0xC9)));
                 *slot = nrm;
@@ -349,9 +349,9 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
             } while (cur);
         }
     } else if (dim == 1) {
-        Struct_1410f5ad0* first = (Struct_1410f5ad0*)a1->unk28;
-        __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk120;
-        __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)a1)->unk100;
+        Struct_1410f5ad0* first = (Struct_1410f5ad0*)hull->unk28;
+        __m128 sc = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk120;
+        __m128 of = *(__m128*)((Struct_1410f5ad0_a1*)hull)->unk100;
         __m128 p0 = vtxPos((char*)first, sc, of);
         char* last = (char*)first;
         if (first && first->unk00) {
@@ -359,7 +359,7 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
                 last = n;
         }
         __m128 p1 = vtxPos(last, sc, of);
-        int capNow = (((Struct_1410f5ad0_a1*)a1)->unk6C) & 0x3FFFFFFF;
+        int capNow = (((Struct_1410f5ad0_a1*)hull)->unk6C) & 0x3FFFFFFF;
         __m128 d = _mm_sub_ps(p1, p0);
         __m128 l2 = len2b(d);
         __m128 r = _mm_rsqrt_ss(l2);
@@ -369,20 +369,20 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
         f = _mm_andnot_ps(zero, f);
         __m128 nrm = _mm_mul_ps(d, _mm_shuffle_ps(f, f, 0));
         __m128 plane = withW(nrm, neg(dot3(nrm, p1)));
-        ArrData* out = (ArrData*)&a1->unk60;
+        ArrData* out = (ArrData*)&hull->unk60;
         if (out->size == capNow)
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, out, 0x10);
         ((__m128*)out->data)[out->size] = plane;
         ++out->size;
         __m128 back = _mm_mul_ps(plane, _mm_set1_ps(-1.0f));
         back = withW(back, neg(dot3(back, p0)));
-        pushPlane((char*)a1, back);
+        pushPlane((char*)hull, back);
     }
 
-    if ((((Struct_1410f5ad0_a1*)a1)->unk0E)) {
-        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)a1->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v) {
-            for (int j = 0; j < a1->unk68; ++j) {
-                __m128* pp = (__m128*)a1->unk60 + j;
+    if ((((Struct_1410f5ad0_a1*)hull)->unk0E)) {
+        for (Struct_1410f5ad0_v* v = (Struct_1410f5ad0_v*)hull->unk28; v; v = (Struct_1410f5ad0_v*)*(char**)v) {
+            for (int j = 0; j < hull->unk68; ++j) {
+                __m128* pp = (__m128*)hull->unk60 + j;
                 __m128 p = *pp;
                 __m128 w = _mm_shuffle_ps(p, p, 0xFF);
                 float s = dot3(*(__m128*)v->unk10, p) + _mm_cvtss_f32(w);
@@ -393,11 +393,11 @@ extern "C" void sub_1410f5ad0(Struct_1410f67e0* a1) {
     }
 
     {
-        ArrData* out = (ArrData*)&a1->unk60;
+        ArrData* out = (ArrData*)&hull->unk60;
         if (out->size != 0 && out->size < (out->cap & 0x3FFFFFFF))
             hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, (long long*)out, 0x10, nullptr, out->size);
     }
-    a1->unk1C6 = 1;
+    hull->unk1C6 = 1;
     planes.size = 0;
     if (planes.cap >= 0)
         heapFree(planes.data, planes.cap, 0x10);

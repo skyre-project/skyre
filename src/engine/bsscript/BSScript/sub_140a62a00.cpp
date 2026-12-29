@@ -60,10 +60,10 @@ extern "C" char vtbl_1419b1580[];
 extern "C" char vtbl_1419b1640[];
 extern "C" char vtbl_1419a1058[];
 extern "C" char vtbl_1419b1700[];
-extern "C" unsigned int Papyrus_Sound_Play(BSScript__Internal__VirtualMachine* a1, unsigned int a2, TESSound* a3, TESObjectREFR* a4);  // 140a62690
+extern "C" unsigned int Papyrus_Sound_Play(BSScript__Internal__VirtualMachine* a1, unsigned int msgId, TESSound* form, TESObjectREFR* ref);  // 140a62690
 extern "C" void Papyrus_Sound_PlayAndWait();  // 140a627b0
-extern "C" void Papyrus_Sound_StopInstance(BSScript__Internal__VirtualMachine* a1, unsigned int a2, long long a3, int a4);  // 140a62930
-extern "C" void Papyrus_Sound_SetInstanceVolume(BSScript__Internal__VirtualMachine* a1, unsigned int a2, Opaque_140a62980_ctx* a3, int a4, float a5);
+extern "C" void Papyrus_Sound_StopInstance(BSScript__Internal__VirtualMachine* apVM, unsigned int auiStackID, long long a3, int handleId);  // 140a62930
+extern "C" void Papyrus_Sound_SetInstanceVolume(BSScript__Internal__VirtualMachine* self, unsigned int a2, Opaque_140a62980_ctx* a3, int instanceId, float volume);
 
 extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtable call at +0xC0 registers natives) */) {
     // Save the TLS tag and set our own for the duration of the registration.

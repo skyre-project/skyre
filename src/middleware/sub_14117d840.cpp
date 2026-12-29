@@ -12,7 +12,7 @@ struct Struct_14117d840_self {
 static_assert(sizeof(Struct_14117d840_self) == 0xD0, "Struct_14117d840_self layout");
 }
 
-extern "C" __int64 Scaleform_HeapPT_AllocEngine_GetUsedSpace(__int64 a1);  // 141194080
+extern "C" __int64 Scaleform_HeapPT_AllocEngine_GetUsedSpace(__int64 self);  // 141194080
 
 extern "C" __int64 sub_14117d840(Struct_14117d840_self* self) {
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->unk98;

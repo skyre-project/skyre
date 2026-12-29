@@ -74,8 +74,8 @@ struct Mat3 {
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" int hkMatrix3_invert(__m128* a1, float a2);  // 140aaab90
-extern "C" long long hkgpConvexHull_build_f1100(void* a1, void* a2, int a3, void* a4);  // 1410f1100
+extern "C" int hkMatrix3_invert(__m128* columns, float epsilon);  // 140aaab90
+extern "C" long long hkgpConvexHull_build_f1100(void* self, void* points, int numPoints, void* config);  // 1410f1100
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" void** DAT_1420bce08;
@@ -83,11 +83,11 @@ extern "C" char DAT_1419c09c0[];
 
 struct Opaque_1410f1410_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410f1410_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* a1, __m128* a2, int a3, Opaque_1410f1410_a4* a4) {
+extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* a1, __m128* points /* src: GUESS (low) */, int numPoints /* src: GUESS (low) */, Opaque_1410f1410_a4* config /* src: GUESS (medium) */) {
     ArrData arr;
     arr.data = nullptr;
     arr.size = 0;
-    int64_t count = a3;
+    int64_t count = numPoints;
     arr.capacityAndFlags = 0x80000000;
 
     Struct_1410f1410_tls* tls = (Struct_1410f1410_tls*)TlsGetValue(hkMonitorStream_m_instance);
@@ -111,7 +111,7 @@ extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* a1, __m128* a2, int a3, Op
     int64_t i = 0;
     if ((int)count > 0) {
         const float eps = 1.1920929e-7f;
-        float* pI = &a2->m128_f32[1];
+        float* pI = &points->m128_f32[1];
         int64_t nextI;
         do {
             __m128 rhs;
@@ -148,7 +148,7 @@ extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* a1, __m128* a2, int a3, Op
 
                             if (!hkMatrix3_invert(&m.col0, eps)) {
                                 int64_t mIdx = 0;
-                                __m128* pPlane = a2;
+                                __m128* pPlane = points;
                                 __m128 v = _mm_add_ps(
                                     _mm_add_ps(
                                         _mm_mul_ps(_mm_shuffle_ps(rhs, rhs, 0x55), m.col1),
@@ -202,7 +202,7 @@ extern "C" __int64 sub_1410f1410(Opaque_1410f1410_a1* a1, __m128* a2, int a3, Op
     if (arr.size <= 3)
         result = 0xFFFFFFFF;
     else
-        result = hkgpConvexHull_build_f1100(a1, arr.data, arr.size, a4);
+        result = hkgpConvexHull_build_f1100(a1, arr.data, arr.size, config);
 
     int finalCap = arr.capacityAndFlags;
     arr.size = 0;

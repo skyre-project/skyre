@@ -27,11 +27,11 @@ static_assert(sizeof(Struct_14066f750_self) == 0x110, "Struct_14066f750_self lay
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" long long ReleaseRefCountedEntries_bd730(void* a1, char a2);  // 1406bd730
-extern "C" unsigned int BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(void* self, void* a2);  // 1406c0470
+extern "C" long long ReleaseRefCountedEntries_bd730(void* rec, char doCleanup);  // 1406bd730
+extern "C" unsigned int BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(void* self, void* evt);  // 1406c0470
 extern "C" void bhkWorld_LockForWrite(void* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00
-extern "C" long long* hkpWorld_removeWorldPostSimulationListener(ahkpWorld* a1, void* a2);  // 140b591a0
+extern "C" long long* hkpWorld_removeWorldPostSimulationListener(ahkpWorld* self, void* listener);  // 140b591a0
 
 extern "C" float DAT_1417f423c;
 

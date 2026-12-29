@@ -41,7 +41,7 @@ extern "C" char DAT_141a2be88[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" bool sub_140d360f0(char* a);
-extern "C" GFxMovieRoot* GFxSprite_SetMask(GFxSprite* a1, char* a2);  // 140d66070
+extern "C" GFxMovieRoot* GFxSprite_SetMask(GFxSprite* self, char* ch);  // 140d66070
 extern "C" void GRefCountNTSImpl_Release(char* p);  // 140cf3270
 extern "C" void GFxDisplayList_Clear(char* self);  // 140d3a740
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0

@@ -32,9 +32,9 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" void DequeMapGrow(void* self, unsigned int n);  // 140a7f350
 extern "C" void Json_Reader_ErrorInfo_dtor(void* node);  // 140a7c700
 
-extern "C" void sub_140a8dd20(Struct_140a8dd20_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" void sub_140a8dd20(Struct_140a8dd20_a1* self /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (low) */) {
     unsigned long long i = self->unk20;
-    while (i < a2) {
+    while (i < size) {
         unsigned long long unk10 = self->unk10;
         if (unk10 <= i + 1) {
             DequeMapGrow(self, 1u);
@@ -60,7 +60,7 @@ extern "C" void sub_140a8dd20(Struct_140a8dd20_a1* self /* src: GUESS (medium) *
         i = self->unk20 + 1;
         self->unk20 = i;
     }
-    for (; a2 < i; i = self->unk20) {
+    for (; size < i; i = self->unk20) {
         Json_Reader_ErrorInfo_dtor(*(void**)(self->unk08 + 8 * ((self->unk10 - 1) & (self->unk18 - 1 + i))));
         if (self->unk20-- == 1)
             self->unk18 = 0;

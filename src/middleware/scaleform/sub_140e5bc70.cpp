@@ -75,7 +75,7 @@ extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void BSTArrayBase_Resize_5fbb0(void* dst, void* src, unsigned long long n);  // 140e5fbb0
-extern "C" char sub_140e5bc70(GFxAmpMemItem* a1, GFxAmpMemItem* a2);
+extern "C" char sub_140e5bc70(GFxAmpMemItem* self, GFxAmpMemItem* other);
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fa38[];

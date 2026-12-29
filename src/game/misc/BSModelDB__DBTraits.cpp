@@ -51,12 +51,12 @@ struct Node;
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" long long BSFixedString_length(char* const* self);
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* p4);
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);
 extern "C" void** NiStream_ctor(void** p);
-extern "C" void NiStream_dtor_e3be0(void** param_1);
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* param_1);
+extern "C" void NiStream_dtor_e3be0(void** self);
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);
 extern "C" void BSResourceEntryArray_Clear_ca440(char* self);
 extern "C" void BSStream_FreeAllObjects(char* self);
 extern "C" unsigned char BSStream_Load(char* self, const char* path, void** obj);

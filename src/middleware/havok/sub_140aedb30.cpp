@@ -19,8 +19,8 @@ struct Header {
 };
 }  // namespace
 
-extern "C" int sub_140aedb30(Header** a1) {
-    Header* h = *a1;
+extern "C" int sub_140aedb30(Header** pose /* src: GUESS (low) */) {
+    Header* h = *pose;
     int sum = 0;
     int count = h->count;
     if (count > 0) {

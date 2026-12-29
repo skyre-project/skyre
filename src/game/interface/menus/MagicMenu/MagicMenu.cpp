@@ -191,7 +191,7 @@ struct MagicMenuObj : BaseMenu {
     }
 };
 }
-extern "C" void ModelLoader_ClearUnusedModels(long long param_1, char param_2, void* param_3, void* param_4);  // 140197870
+extern "C" void ModelLoader_ClearUnusedModels(long long param_1, char drain, void* param_3, void* userData);  // 140197870
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" void UIBlurManager_DecrementBlurCount(char* a);  // 14098caa0
 extern "C" char DAT_14197a7f8[];
@@ -209,24 +209,24 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
-extern "C" int TESShout_GetHighestKnownVariation(char* a1);  // 140387da0
+extern "C" int TESShout_GetHighestKnownVariation(char* self);  // 140387da0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void Inventory3DManager_SetModelScreenPosition(char* a1, void* a2, float a3);  // 14093e4f0
-extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
-extern "C" void SortedFormSet_AddSpellOrScroll_51050(void* a1, long long a2);  // 140951050
-extern "C" void MagicFavorites_RemoveFavorite(void* a1, long long a2);  // 140951150
-extern "C" bool MagicFavorites_IsFavorite(void* a1, long long a2);  // 140951230
-extern "C" void MagicMenu_RestoreIndices(IMenu* a1);  // 1409547b0
-extern "C" void* SpendSoulCallback_delete(void* a1, char a2);  // 140956770
-extern "C" void MagicItemList_Clear(void* a1);  // 140956980
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void Inventory3DManager_SetModelScreenPosition(char* self, void* triple, float scalar);  // 14093e4f0
+extern "C" void* ItemCard_ctor(char* outRec, void** srcRef);  // 140947110
+extern "C" void SortedFormSet_AddSpellOrScroll_51050(void* self, long long form);  // 140951050
+extern "C" void MagicFavorites_RemoveFavorite(void* self, long long val);  // 140951150
+extern "C" bool MagicFavorites_IsFavorite(void* self, long long a2);  // 140951230
+extern "C" void MagicMenu_RestoreIndices(IMenu* self);  // 1409547b0
+extern "C" void* SpendSoulCallback_delete(void* self, char deleteFlags);  // 140956770
+extern "C" void MagicItemList_Clear(void* self);  // 140956980
 extern "C" long long MagicItemList_GetSelectedItem(char* a1);  // 140956c10
 extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* a1);  // 140956d10
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
-extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* a1, void** a2);  // 140966cc0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
+extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* self, void** a2);  // 140966cc0
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -329,15 +329,15 @@ struct FxResp1 {
 
 }
 extern "C" void PlayMenuAcceptSound(void*);  // 140991e00
-extern "C" void MagicMenu_UpdateItem3D(char* a1);  // 140953010
+extern "C" void MagicMenu_UpdateItem3D(char* self);  // 140953010
 extern "C" void MagicMenu_RequestItemCardInfo(void*);  // 140953070
 extern "C" void UIMessageQueue_AddMessage_On_533b0();  // 1409533b0
 extern "C" void UIMessageQueue_AddMessage_On_533e0();  // 1409533e0
 extern "C" void MagicMenu_CloseTweenMenu();  // 140953410
-extern "C" long long MagicMenu_ItemSelect(void* a1);  // 140953450
-extern "C" long long MagicMenu_SaveIndices(char* a1);  // 1409534e0
+extern "C" long long MagicMenu_ItemSelect(void* self);  // 140953450
+extern "C" long long MagicMenu_SaveIndices(char* self);  // 1409534e0
 extern "C" void MagicMenu_DisabledItemSelect(void* a1);  // 140953660
-extern "C" void MagicMenu_ShowShoutFail(char* a1);  // 1409536f0
+extern "C" void MagicMenu_ShowShoutFail(char* self);  // 1409536f0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" char str_14184ce08[];
 extern "C" char str_14196f488[];
@@ -373,7 +373,7 @@ __forceinline void Register(void* proc, const GStr& name, void* fn) {
 }
 
 }
-extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);  // 140905220
+extern "C" long long ReleaseGFxValueArray(char* entries, long long count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" void* vtbl_14196f3b0[];

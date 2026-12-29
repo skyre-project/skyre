@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_14059e7e0_vtbl) == 0x18, "Struct_14059e7e0_vtbl layo
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* a1);  // 14059e280
+extern "C" void* SynchronizedQueue_GetThreadInterface_9e280(void* self);  // 14059e280
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;

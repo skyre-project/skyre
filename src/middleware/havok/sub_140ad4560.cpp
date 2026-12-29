@@ -93,10 +93,10 @@ struct Struct_140ad4560_a6 {
 };
 static_assert(sizeof(Struct_140ad4560_a6) == 0x28, "Struct_140ad4560_a6 layout");
 }
-extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* a1, __m128* a2, const __m128* a3);  // 1403fa250
+extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* result, __m128* from, const __m128* to);  // 1403fa250
 extern "C" char* hkaPose_calculateBoneModelSpace(Struct_140aa0a10* self, int idx);  // 140aa0650
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
-extern "C" char* hkaPose_accessBoneLocalSpace(void* a1, int a2);  // 140a9f6c0
+extern "C" char* hkaPose_accessBoneLocalSpace(void* self, int bone);  // 140a9f6c0
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: acosf
 extern "C" char DAT_1419ba520[];
 extern "C" char DAT_1417f3db0[];

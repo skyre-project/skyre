@@ -19,8 +19,8 @@ extern "C" char DAT_142096120[];
 extern "C" char DAT_1417f74c0[];
 extern "C" char DAT_14207e470[];
 extern "C" char DAT_14207e458[];
-extern "C" unsigned CExpression_GetNextToken(char* a1, char** a2, char* a3, int* a4, char a5, long long* a6);
-extern "C" void DebugLog_Printf(const char* a1, ...);
+extern "C" unsigned CExpression_GetNextToken(char* self, char** a2, char* outBuf, int* outCount, char countEnabled, long long* counter);
+extern "C" void DebugLog_Printf(const char* fmt, ...);
 namespace {
 // Struct_14032e580_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14032e580_src {

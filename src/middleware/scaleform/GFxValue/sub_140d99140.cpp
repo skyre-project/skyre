@@ -6,9 +6,9 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140d99140(Struct_140d99140* self /* src: GUESS (medium) */, Struct_140d99140* unusedArg /* src: GUESS (low) */, unsigned long long a3) {
+extern "C" void sub_140d99140(Struct_140d99140* self /* src: GUESS (medium) */, Struct_140d99140* unusedArg /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
     long long unk00 = self->unk00;
-    if (a3 == 0) {
+    if (capacity == 0) {
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(unk00));
             self->unk00 = 0;
@@ -18,7 +18,7 @@ extern "C" void sub_140d99140(Struct_140d99140* self /* src: GUESS (medium) */, 
         self->unk10 = 0;
         return;
     }
-    unsigned long long n = (a3 + 3) & ~3ULL;
+    unsigned long long n = (capacity + 3) & ~3ULL;
     if (unk00) {
         self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, n << 5);
         self->unk10 = n;

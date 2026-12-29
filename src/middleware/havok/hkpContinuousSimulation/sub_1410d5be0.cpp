@@ -117,15 +117,16 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 extern "C" void* DAT_14325a898;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410d5be0(Struct_1410d5be0_a1* a1, Struct_1410d5be0_a2* a2, hkpAgentNnEntry* a3) {
     if (a1->unk48 == (int)(a1->unk4C & 0x3fffffffu)) {
         void* v12[4];
-        char v13[0x200];
-        hkErrStream_ctor(v12, v13, 0x200);
+        char buf[0x200];
+        hkErrStream_ctor(v12, buf, 0x200);
         hkOstream_write_char_const(
             (char*)v12,
             "TOI event queue full, consider using HK_COLLIDABLE_QUALITY_DEBRIS for some objects or increase hkpWorldCinfo::m_sizeOfToiEventQueue");
-        ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xF0323454u, v13, "World\\Simulation\\Continuous\\hkpContinuousSimulation.cpp", 0x456);
+        ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0xF0323454u, buf, "World\\Simulation\\Continuous\\hkpContinuousSimulation.cpp", 0x456);
         hkOstream_dtor_aeed0(v12);
         return;
     } else {

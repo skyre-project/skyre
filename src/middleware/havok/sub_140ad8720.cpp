@@ -11,13 +11,14 @@ struct Struct_hkbBehaviorGraph_rootGenerator_el_2 {
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void fillMissingTransforms(unsigned int a, char* b, char* c, char* d);  // 140aecd20
 
-extern "C" void sub_140ad8720(const void* a1, int a2, hkaSkeleton* skeleton, char* a4, char* a5) {
-    long long v6 = a2;
-    hkString_memCpy(a5, (char*)a1, (char*)(unsigned long long)(unsigned)(0x30 * a2));
-    if (a4)
-        fillMissingTransforms(v6, a5, a4, (char*)skeleton->referencePose.data);
-    int n = skeleton->bones.size - (int)v6;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ad8720(const void* a1, int idx /* src: GUESS (low) */, hkaSkeleton* skeleton, char* filled /* src: GUESS (medium) */, char* transforms /* src: GUESS (medium) */) {
+    long long count = idx;
+    hkString_memCpy(transforms, (char*)a1, (char*)(unsigned long long)(unsigned)(0x30 * idx));
+    if (filled)
+        fillMissingTransforms(count, transforms, filled, (char*)skeleton->referencePose.data);
+    int n = skeleton->bones.size - (int)count;
     if (n > 0)
-        hkString_memCpy((char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)a5)[v6], (char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)skeleton->referencePose.data)[v6],
+        hkString_memCpy((char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)transforms)[count], (char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)skeleton->referencePose.data)[count],
                         (char*)(unsigned long long)(unsigned)(0x30 * n));
 }

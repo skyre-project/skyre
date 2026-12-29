@@ -10,11 +10,11 @@ struct Struct_14129eec0_a1 {
 };
 static_assert(sizeof(Struct_14129eec0_a1) == 0x10, "Struct_14129eec0_a1 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_9dfd0(void* buf, void* a2);  // 14129dfd0
+extern "C" void* bnet_CallbackParams_ctor_9dfd0(void* buf, void* other);  // 14129dfd0
 extern "C" void* BSPlatform_CategoryList_OnCuratedList(void* self, void* v);  // 14129cc20
 
-extern "C" void* sub_14129eec0(Struct_14129eec0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_14129eec0(Struct_14129eec0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char buf[0x450];
-    void* callbackParams = bnet_CallbackParams_ctor_9dfd0(buf, a2);
+    void* callbackParams = bnet_CallbackParams_ctor_9dfd0(buf, other);
     return BSPlatform_CategoryList_OnCuratedList(&self->unk08, callbackParams);
 }

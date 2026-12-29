@@ -23,7 +23,7 @@ extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 
 extern "C" unsigned int sub_1405b40a0(Struct_140571400* movieObject /* src: GUESS (medium) */) {
     if (MemoryManager_Instance_uiinitFence != 2)

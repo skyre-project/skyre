@@ -235,8 +235,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArray_RemoveRange_41590(void* arr, unsigned int idx, int n);  // 140441590
 extern "C" void sub_140441230(void* p, int n);
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" void BSTreeManager_UpdateTreeVisibility(Struct_14043e460* a1, char* a2);  // 14043f2b0
-extern "C" void BSTreeManager_UpdateTreeAnimations(Struct_14043e460* a1, float f);  // 14043f640
+extern "C" void BSTreeManager_UpdateTreeVisibility(Struct_14043e460* self, char* cullProc);  // 14043f2b0
+extern "C" void BSTreeManager_UpdateTreeAnimations(Struct_14043e460* self, float f);  // 14043f640
 extern "C" float DAT_143275608;
 extern "C" float DAT_141b5bea0;
 extern "C" float DAT_141b5bffc;
@@ -308,7 +308,7 @@ extern "C" unsigned char DAT_1420d663c;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
 extern "C" void NiCullingProcess_SetFrustum(char* self, void* src);  // 140f04850
-extern "C" BSCullingProcess* BSCullingProcess_ctor(void** p, unsigned int arg2);  // 140fed6e0
+extern "C" BSCullingProcess* BSCullingProcess_ctor(void** p, unsigned int owner);  // 140fed6e0
 extern "C" void BSCullingProcess_dtor_ed8e0(Proc* self);  // 140fed8e0
 extern "C" BSMultiBoundNode* BSTreeNode_GetMultiBoundNode(void* node);  // 1414e9650
 extern "C" void QuickSortObjectsByFloatKey(void* arr, void* cmp, unsigned int left, unsigned int right);  // 140440c80
@@ -417,7 +417,7 @@ extern "C" void NiCullingProcess_dtor_04720(void** a);  // 140f04720
 extern "C" long long* NiCullingProcess_ctor_04740(long long* s, long long owner);  // 140f04740
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" float GetWindNoise(float x, unsigned int n);  // 14043fdb0
-extern "C" void UpdateBranchAnimations_Impl(void* node, void* p1, void* p2, void* p3, float f);  // 140440330
+extern "C" void UpdateBranchAnimations_Impl(void* node, void* params, void* particles, void* matrixTable, float f);  // 140440330
 extern "C" char vtbl_1418c1440[];
 extern "C" char* DAT_14219e5d8;
 extern "C" float DAT_1431e7728;

@@ -17,11 +17,12 @@ extern "C" unsigned int GASValue_ToUInt32(void* v, unsigned long long k);  // 14
 extern "C" GFxSprite* GFxMovieRoot_GetModalClip(void* a, unsigned int b);  // 140d486c0
 extern "C" void GASValue_SetAsCharacter(void* a, void* b);  // 140d0d5c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc5740(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 0;
-    Opaque_140dc5740_v3* v3 = (Opaque_140dc5740_v3*)(GASEnvironment_GetMovieRoot((char*)fnCall->Env));
+    Opaque_140dc5740_v3* movieRoot = (Opaque_140dc5740_v3*)(GASEnvironment_GetMovieRoot((char*)fnCall->Env));
     unsigned int controllerIdx;
     if (fnCall->NArgs < 1) {
         controllerIdx = 0;
@@ -29,6 +30,6 @@ extern "C" void sub_140dc5740(GASFnCall* fnCall) {
         Opaque_140dc5740_v4* v4 = (Opaque_140dc5740_v4*)(GASFnCall_Arg(fnCall, 0));
         controllerIdx = GASValue_ToUInt32(v4, (unsigned long long)fnCall->Env);
     }
-    Opaque_140dc5740_v6* modalClip = (Opaque_140dc5740_v6*)(GFxMovieRoot_GetModalClip(v3, controllerIdx));
+    Opaque_140dc5740_v6* modalClip = (Opaque_140dc5740_v6*)(GFxMovieRoot_GetModalClip(movieRoot, controllerIdx));
     GASValue_SetAsCharacter(fnCall->Result, modalClip);
 }

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1412da090_v10) == 0xC, "Struct_1412da090_v10 layout"
 extern "C" char DAT_143356368[];
 extern "C" long long UGCContentReleaseNotesRequest_ctor(void*, void*, long long, long long, long long, long long);  // 14136f7b0
 
-extern "C" long long sub_1412da090(void** a1, long long* contentIdPtr /* src: GUESS (medium) */, long long* a3, long long a4, long long a5) {
+extern "C" long long sub_1412da090(void** a1, long long* contentIdPtr /* src: GUESS (medium) */, long long* a3, long long notes /* src: GUESS (medium) */, long long payload /* src: GUESS (medium) */) {
     void* mgr = (*(void* (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
     Struct_1412da090_v10* controlBlock = (Struct_1412da090_v10*)a1[1];
     struct {
@@ -32,5 +32,5 @@ extern "C" long long sub_1412da090(void** a1, long long* contentIdPtr /* src: GU
     long long contentId = *contentIdPtr;
     copy.lo = a1[0];
     copy.hi = controlBlock;
-    return UGCContentReleaseNotesRequest_ctor(mgr, &copy, contentId, version, a4, a5);
+    return UGCContentReleaseNotesRequest_ctor(mgr, &copy, contentId, version, notes, payload);
 }

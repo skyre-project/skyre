@@ -295,11 +295,11 @@ struct Struct_1404eebc0_v27 {
 };
 static_assert(sizeof(Struct_1404eebc0_v27) == 0x60, "Struct_1404eebc0_v27 layout");
 }
-extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(clib::BSTScatterTableBody* param_1, long long* param_2, long long* param_3);  // 1404e8cf0
-extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* a1, void* a2);  // 1404e97f0
+extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(clib::BSTScatterTableBody* table, long long* keyPtr, long long* valuePtr);  // 1404e8cf0
+extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* table, void* node);  // 1404e97f0
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(long long* self);  // 1404ea080
 extern "C" NavSearchNodePage* PagePool_Allocate(char* self);  // 1404ea810
-extern "C" void AStarSearch_GetPathToNode(void*, char* a2, char* a3, char* a4);  // 1404efcf0
+extern "C" void AStarSearch_GetPathToNode(void*, char* node, char* out20, char* out18);  // 1404efcf0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
@@ -307,8 +307,8 @@ extern "C" void BSPathingLocation_ctor_b6600(char* self, void* arg);  // 1411b66
 extern "C" void BSPathingLocation_dtor_b6ab0(char* self);  // 1411b6ab0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* a1, void** a2);  // 141200650
-extern "C" char* BSPathingLOSMap_ctor(char* a1, unsigned int* a2, float a3);  // 141202bd0
+extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* self, void** losMapOut);  // 141200650
+extern "C" char* BSPathingLOSMap_ctor(char* self, unsigned int* a2, float value);  // 141202bd0
 extern "C" float DAT_141824804;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

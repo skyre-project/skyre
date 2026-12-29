@@ -30,6 +30,7 @@ extern "C" void LoadFilesOfDownload(void* h);  // 140647dd0
 extern "C" void ModManager_GetDownloadPath(void* self, void* ctx, long long* out);  // 1406476e0
 extern "C" void* DAT_1420b4760;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1405b32e0(Struct_140571400* object /* src: GUESS (low) */) {
     Rec pval;
     pval.p = 0;
@@ -43,10 +44,10 @@ extern "C" __int64 sub_1405b32e0(Struct_140571400* object /* src: GUESS (low) */
         if ((v7.f & 0x40) != 0)
             GFxValue_ObjectInterface_ObjectRelease((void*)v7.p, (char*)&v7, (int*)v7.q);
     }
-    long long v13 = 0;
-    ModManager_GetDownloadPath(object, g_pszMods, &v13);
-    LoadFilesOfDownload((void*)v13);
-    BSResource_DeleteFile((const char*)v13);
+    long long listPath = 0;
+    ModManager_GetDownloadPath(object, g_pszMods, &listPath);
+    LoadFilesOfDownload((void*)listPath);
+    BSResource_DeleteFile((const char*)listPath);
     ModManager_SaveLoadOrder(true);
     Rec versionValue;
     versionValue.p = 0;
@@ -58,7 +59,7 @@ extern "C" __int64 sub_1405b32e0(Struct_140571400* object /* src: GUESS (low) */
         GFxValue_ObjectInterface_ObjectRelease((void*)versionValue.p, (char*)&versionValue, (int*)versionValue.q);
         versionValue.p = 0;
     }
-    ((void (*)(void*))BSFixedString_Release)(&v13);
+    ((void (*)(void*))BSFixedString_Release)(&listPath);
     long long result = pval.f >> 6;
     if ((pval.f & 0x40) != 0) {
         GFxValue_ObjectInterface_ObjectRelease((void*)pval.p, (char*)&pval, (int*)pval.q);

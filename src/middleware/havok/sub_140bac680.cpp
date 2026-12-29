@@ -6,6 +6,6 @@ extern "C" long long hkArray_Splice(void*, void*, int, int, long long, int);  //
 
 // fwdwidth fix: retail forwards rcx/rdx untouched (no 32-bit op) into sub_140bac770 (mov r14,rcx; mov r10,rdx; [rcx+8]/[rcx+0xc] array size/cap), which uses it as a 64-bit pointer -- widened from int.
 struct Opaque_140bac680_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140bac680(Opaque_140bac680_a1* self, hkMemoryAllocator* alloc, int a3, hkpBallSocketChainData__ConstraintInfo* dataConstraintInfo, int numElems) {
-    return hkArray_Splice(self, alloc, a3, 0, (long long)dataConstraintInfo, numElems);
+extern "C" long long sub_140bac680(Opaque_140bac680_a1* self, hkMemoryAllocator* alloc, int index /* src: GUESS (medium) */, hkpBallSocketChainData__ConstraintInfo* dataConstraintInfo, int numElems) {
+    return hkArray_Splice(self, alloc, index, 0, (long long)dataConstraintInfo, numElems);
 }

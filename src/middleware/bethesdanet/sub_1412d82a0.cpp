@@ -10,7 +10,7 @@ struct PairRef {
 };
 }
 // Allocates 0x23040-byte object, packs (a1[0], a1[1] addref'd) and dispatches to sub_14134a090.
-extern "C" long long sub_1412d82a0(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d82a0(long long* a1, long long upload /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     PairRef v = {0, 0};
     long long p = a1[1];
@@ -20,5 +20,5 @@ extern "C" long long sub_1412d82a0(long long* a1, long long a2, long long a3) {
     }
     v.b = p;
     v.a = *a1;
-    return sub_14134a090(obj, &v, a2, a3);
+    return sub_14134a090(obj, &v, upload, callback);
 }

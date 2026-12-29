@@ -101,7 +101,7 @@ inline float fsqrt_ss(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))
 }
 // Opaque_1411fcae0_probe: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411fcae0_probe;
-extern "C" unsigned char sub_1411fd3e0(void* a2, float* out);
+extern "C" unsigned char sub_1411fd3e0(void* self, float* out);
 namespace {
 struct TanOut {
     float pad0[2];

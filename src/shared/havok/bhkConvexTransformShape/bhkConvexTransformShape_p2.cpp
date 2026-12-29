@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1410ad080_shapeData) == 0x28, "Struct_1410ad080_shap
 struct RefObj;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
-extern "C" hkpConvexTransformShape* hkpConvexTransformShape_ctor(void* a1, void* a2, void* a3, int a4);  // 140b41880
+extern "C" hkpConvexTransformShape* hkpConvexTransformShape_ctor(void* self, void* convexShape, void* transform, int flag);  // 140b41880
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 namespace {
 struct TagScope {

@@ -5,8 +5,8 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" int hkLineSegmentUtil_closestLineSegLineSeg(const void* a1, const void* a2, const void* a3, const void* a4, void* a5);  // 140c01870
-extern "C" int hkpGsk_checkTriangleBoundaries(void* a1, const void* a2, void* a3, int a4);  // 140c981e0
+extern "C" int hkLineSegmentUtil_closestLineSegLineSeg(const void* startA, const void* directionA, const void* startB, const void* directionB, void* result);  // 140c01870
+extern "C" int hkpGsk_checkTriangleBoundaries(void* self, const void* point, void* triangle, int supportType);  // 140c981e0
 
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" __m128 DAT_14183dd50;

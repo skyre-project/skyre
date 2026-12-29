@@ -50,12 +50,12 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
-extern "C" long long FixedString_Assign_OrWarn_70450(void* a1, const char* a2);  // 141270450
-extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* a2);  // 141270690
-extern "C" long long FixedString_Append_70c10(void* a1, void* a2);  // 141270c10
+extern "C" long long FixedString_Assign_OrWarn_70450(void* self, const char* text);  // 141270450
+extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
+extern "C" long long FixedString_Append_70c10(void* self, void* text);  // 141270c10
 extern "C" void* bnet_Optional_Get_Checked4(void* a1);  // 14127a8a0
-extern "C" void FixedVector_push_back_7ad30(void* a1, void* a2);  // 14127ad30
-extern "C" long long bnet_FixedVector_push_back_7af60(long long* a1, long long* a2);  // 14127af60
+extern "C" void FixedVector_push_back_7ad30(void* vector, void* item);  // 14127ad30
+extern "C" long long bnet_FixedVector_push_back_7af60(long long* self, long long* item);  // 14127af60
 extern "C" const char* BSPlatform_GetAccountText_8fc90(void* a1);  // 14128fc90
 extern "C" long long BSPlatform_GetPlatformTags(int a1, long long a2);  // 1412b4590
 extern "C" unsigned long long sub_1412b4b20();
@@ -137,11 +137,12 @@ __forceinline void ResetField(char* base) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) */, Struct_141277a60_a2* object /* src: GUESS (low) */) {
-    unsigned long long v4 = sub_1412b4b20();
+    unsigned long long text = sub_1412b4b20();
     object->unk08 = 0;
     object->unk10 = 0;
-    FixedString_Assign_OrWarn_70690((char*)object, (char*)v4);
+    FixedString_Assign_OrWarn_70690((char*)object, (char*)text);
 
     BSString str;
     void* data = nullptr;

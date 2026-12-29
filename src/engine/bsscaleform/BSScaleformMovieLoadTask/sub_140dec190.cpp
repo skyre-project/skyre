@@ -39,7 +39,7 @@ __forceinline uint64_t HashKey8(const void* p) {
 }  // namespace
 
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" long long BSScaleform_HashTable_Insert(void* a1, long long a2, void* a3, unsigned long long a4);  // 140de63a0
+extern "C" long long BSScaleform_HashTable_Insert(void* table, long long a2, void* entry, unsigned long long hash);  // 140de63a0
 extern "C" void* DAT_143275ae0;
 
 // Table** tablePtr: owner slot for the hash table; requested: element count (0 = destroy table)

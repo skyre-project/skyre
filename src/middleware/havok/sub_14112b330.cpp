@@ -35,7 +35,7 @@ extern "C" __m128 DAT_141a98c80;
 extern "C" float DAT_141b5be60;
 extern "C" float DAT_141b5be14;
 
-extern "C" void sub_14112b6c0(void* a1, void* a2);
+extern "C" void sub_14112b6c0(void* owner, void* state);
 
 namespace {
 struct DirEntry {
@@ -67,7 +67,7 @@ struct Assembler {
 }  // namespace
 
 struct Opaque_14112b330_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* a2, hkpMoppCodeGenerator* a3 /* src: LE_MAP */, hkpMoppMediator* a4 /* src: LE_MAP */) {
+extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* state /* src: GUESS (medium) */, hkpMoppCodeGenerator* a3 /* src: LE_MAP */, hkpMoppMediator* a4 /* src: LE_MAP */) {
     self->memSizeAndFlags = 0x1FFFF;
     self->vftable = vtbl_141a98bc8;
     self->dirs = nullptr;
@@ -145,7 +145,7 @@ extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* a2, hkpMopp
         offset += 0x20;
     } while (idx < 13);
 
-    sub_14112b6c0(self, a2);
+    sub_14112b6c0(self, state);
     self->field20 = a3;
     self->field10 = a4;
     self->field18 = nullptr;

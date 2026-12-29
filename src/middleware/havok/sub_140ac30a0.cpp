@@ -63,8 +63,8 @@ extern "C" void* vtbl_1419c0528[];
 extern "C" void* DAT_1420bce08[];
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkTrackerLayoutCalculator_calcMembers(void* a1, void* a2, uint16_t a3, void* a4, int a5, int a6);  // 140ac2dd0
-extern "C" long long hkTrackerLayoutCalculator_calcMemberNames_c3020(void* a1, void* a2, void* a3, void* a4);  // 140ac3020
+extern "C" void hkTrackerLayoutCalculator_calcMembers(void* self, void* type, uint16_t size, void* members, int offset, int flags);  // 140ac2dd0
+extern "C" long long hkTrackerLayoutCalculator_calcMemberNames_c3020(void* a1, void* type, void* a3, void* namesOffset);  // 140ac3020
 
 extern "C" void sub_140ac30a0(LayoutMap* self) {
     int64_t hashMod = self->hashMod;

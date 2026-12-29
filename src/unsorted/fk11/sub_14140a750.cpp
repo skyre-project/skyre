@@ -14,15 +14,15 @@ struct Opaque_14140a750_a5;
 
 typedef uint64_t u64;
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" void FindJsonMemberDefault(const char* a, const char* b, const char* c);  // 1413e6bd0
-extern "C" void bnet_CustomDataConverter_ReadValue(void* a1, const void* a2, void* a3, void* a4, void* a5);  // 14140b010
+extern "C" void bnet_CustomDataConverter_ReadValue(void* a1, const void* str, void* converter, void* out, void* request);  // 14140b010
 
 extern "C" int DAT_1420d5040;
 

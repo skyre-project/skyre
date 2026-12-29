@@ -45,7 +45,7 @@ extern "C" void ExtraDataList_SetReferenceHandle(char* list, const RefHandle* ha
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned* out);  // 140164c80
 extern "C" void* ExtraDataList_GetLeveledItemBase(void* self);  // 140166f90
 extern "C" void ExtraDataList_LoadGame(char* list, BGSLoadGameBuffer* buf);  // 140175910
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

@@ -13,10 +13,10 @@
 struct BSMasterParticleSystem;
 struct NiPSysEmitterCtlr;
 struct NiPSysVolumeEmitter;
-extern "C" int NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* a1, NiPSysEmitterCtlr* a2, void* a3);  // 140f9a3f0
+extern "C" int NiPSysEmitterCtlr_CopyMembers(NiPSysEmitterCtlr* self, NiPSysEmitterCtlr* ctlr, void* a3);  // 140f9a3f0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" unsigned long long BSMasterParticleSystem_EmitParticles(BSMasterParticleSystem* a1, NiPSysVolumeEmitter* a2, float a3, unsigned long long a4, void* a5, unsigned int a6);  // 140ffba30
+extern "C" unsigned long long BSMasterParticleSystem_EmitParticles(BSMasterParticleSystem* self, NiPSysVolumeEmitter* a2, float a3, unsigned long long a4, void* a5, unsigned int nodeCount);  // 140ffba30
 extern "C" unsigned short DAT_1420cfa68;
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);

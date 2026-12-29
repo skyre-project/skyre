@@ -97,7 +97,7 @@ extern "C" char DAT_1420b80b8[];
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSTArray_ConstructDefaultItems_1fc10(Struct_14121fc10* arr, unsigned front, unsigned count);
-extern "C" long long MovementAvoidancePriority_Read(char* a1, PathingStreamLoadGame* a2);  // 14121ffe0
+extern "C" long long MovementAvoidancePriority_Read(char* self, PathingStreamLoadGame* arStream);  // 14121ffe0
 
 // sub_14079adb0  name: BSPathingStream::Trait<BSTSmartPointer<MovementMessage,BSTSmartPointerIntrusiveRefCount>>::Read  // src: LE_MAP (matched by reading the code, confidence: high: reads type id, creates that MovementMessage through its factory, lets it read itself; LE map)
 // Lazy-init TLS-guarded hash lookup with refcounted result swap (sub_14079adb0).

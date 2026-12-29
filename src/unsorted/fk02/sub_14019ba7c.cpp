@@ -3,7 +3,7 @@
 #include "types/QueuedModel.h"
 struct QueuedModel;
 struct Opaque_14019ba7c_a1;
-extern "C" QueuedModel* QueuedModel_dtor_9c220(void* a1, char a2);  // 14019c220
+extern "C" QueuedModel* QueuedModel_dtor_9c220(void* self, char freeFlag);  // 14019c220
 
 extern "C" QueuedModel* sub_14019ba7c(Opaque_14019ba7c_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return QueuedModel_dtor_9c220((char*)subobject - 0x38, deleteFlags);

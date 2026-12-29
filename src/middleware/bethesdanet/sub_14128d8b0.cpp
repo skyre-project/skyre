@@ -4,9 +4,9 @@
 #include <stdint.h>
 struct FStr;
 extern "C" int FixedString_VFormat_8db40(FStr* s, const char* fmt, va_list ap);  // 14128db40
-extern "C" __int64 sub_14128d8b0(__int64 a1, const char* a2, ...) {
+extern "C" __int64 sub_14128d8b0(__int64 a1, const char* fmt /* src: GUESS (medium) */, ...) {
     va_list va;
-    va_start(va, a2);
-    FixedString_VFormat_8db40((FStr*)a1, a2, va);
+    va_start(va, fmt);
+    FixedString_VFormat_8db40((FStr*)a1, fmt, va);
     return a1;
 }

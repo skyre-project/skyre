@@ -219,7 +219,7 @@ struct RArgs {
 }
 extern "C" bool sub_14060e990(int);
 extern "C" unsigned char GetUserEventIndex(void*);  // 14092cef0
-extern "C" void FavoritesMenu_AssignHotkey(void* a1, unsigned char a2);  // 14092e110
+extern "C" void FavoritesMenu_AssignHotkey(void* self, unsigned char a2);  // 14092e110
 extern "C" char DAT_1420bac00[];
 extern "C" void Menu_SendUserEvent(void* p, bool b);  // 14098e7b0
 extern "C" char DAT_1418f02e0[];
@@ -272,8 +272,8 @@ extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" void ActorEquipManager_EquipSpell(void* a, void* b, void* c, long long d);  // 1406dc4f0
 extern "C" void ActorEquipManager_EquipShout(void* a, void* b, void* c);  // 1406dc5d0
-extern "C" void ActorEquipManager_ToggleEquipItem(char* a1, long long a2, long long* a3, long long a4, bool a5);  // 1406dd100
-extern "C" void sub_1407416b0(char* a1);
+extern "C" void ActorEquipManager_ToggleEquipItem(char* self, long long a2, long long* ev, long long a4, bool a5);  // 1406dd100
+extern "C" void sub_1407416b0(char* self);
 extern "C" unsigned long long sub_1409512c0(char* a, char* b);
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c

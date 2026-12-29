@@ -68,7 +68,7 @@ struct Struct_140d18dc0_v9 {
 };
 static_assert(sizeof(Struct_140d18dc0_v9) == 0x80, "Struct_140d18dc0_v9 layout");
 }
-extern "C" char* GASFnCall_Arg(char* a1, int idx);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" char* GASValue_ToObjectInterface(char* v, char* ctx);  // 140d0e5f0
 extern "C" void GASValue_ToStringImpl(char* v, long long* out, char* ctx, unsigned n, unsigned char flag);  // 140d0ead0
 extern "C" long long* GASStringProto_StringSplit_Impl(long long* out, char* ctx, long long* str, const char* delim, unsigned maxn);  // 140db3d00

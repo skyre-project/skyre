@@ -62,9 +62,9 @@ extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 extern "C" void hkDataClass_dtor(void* a);  // 140c5b3e0
 extern "C" bool hkDataClass_isNull(void* a);  // 140c5b3f0
 extern "C" const char* hkDataClass_getName(char* a);  // 140c5b400
-extern "C" char* hkDataClass_getParent(char** a1, char* a2);  // 140c5b420
+extern "C" char* hkDataClass_getParent(char** self, char* parentOut);  // 140c5b420
 extern "C" int sub_140c5b490(char* a);
-extern "C" long long hkDataClass_getAllDeclaredMemberInfo(void** a1, void** a2);  // 140c5b4c0
+extern "C" long long hkDataClass_getAllDeclaredMemberInfo(void** self, void** minfos);  // 140c5b4c0
 
 namespace {
 

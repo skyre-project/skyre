@@ -155,7 +155,7 @@ static_assert(sizeof(Struct_1403e7490_list) == 0x220, "Struct_1403e7490_list lay
 struct Opaque_1403e7490_arr;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
-extern "C" void TESModel_QueueChildData(TESModel* obj, long long a2, unsigned int tlsVal);  // 1401eb580
+extern "C" void TESModel_QueueChildData(TESModel* obj, long long ref, unsigned int tlsVal);  // 1401eb580
 struct IAllocatorFunctor_1403e7490;
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" char vtbl_1417e1408[];

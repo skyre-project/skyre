@@ -74,10 +74,10 @@ struct Held {
 }
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void DialogueMenu_ShowTopicList(DialogueMenu* a1, unsigned char a2);  // 14092b0d0
-extern "C" void DialogueMenu_ShowMenu(IMenu* a1, BSUIMessageData* a2);  // 14092b7f0
-extern "C" void sub_14092bd10(unsigned int a1, uint16_t* a2, uint16_t* a3);
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void DialogueMenu_ShowTopicList(DialogueMenu* self, unsigned char a2);  // 14092b0d0
+extern "C" void DialogueMenu_ShowMenu(IMenu* self, BSUIMessageData* a2);  // 14092b7f0
+extern "C" void sub_14092bd10(unsigned int index, uint16_t* a2, uint16_t* a3);
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" unsigned BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
@@ -170,8 +170,8 @@ struct TempGFxString {
 extern "C" void DialogueMenu_SkipText();  // 14092ab30
 extern "C" void DialogueMenu_TopicClicked(char* a1);  // 14092ab70
 extern "C" void DialogueMenu_FadeDone();  // 14092ac00
-extern "C" void DialogueMenu_CloseMenu(char* a1);  // 14092ac70
-extern "C" void PlayMenuAcceptSound(char* a1);  // 140991e00
+extern "C" void DialogueMenu_CloseMenu(char* self);  // 14092ac70
+extern "C" void PlayMenuAcceptSound(char* self);  // 140991e00
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void* DAT_143275ae0;
 namespace {

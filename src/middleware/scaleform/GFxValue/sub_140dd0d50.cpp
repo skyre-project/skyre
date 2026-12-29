@@ -90,13 +90,13 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
-extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
-extern "C" void* GFxStaticTextSnapshotData_ctor(void* a1);  // 140e07fb0
+extern "C" void* GFxStaticTextSnapshotData_ctor(void* self);  // 140e07fb0
 
 extern "C" long long DAT_141a37bf0[];
 extern "C" char vtbl_141a37d30[];
@@ -110,7 +110,7 @@ extern "C" char vtbl_141a38008[];
 extern "C" char vtbl_141a38010[];
 extern "C" char vtbl_141a38098[];
 
-extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* a1, long long* object /* src: GUESS (low) */) {
+extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* src /* src: GUESS (medium) */, long long* object /* src: GUESS (low) */) {
     Ctx16 stringContext;
     unsigned char buffer[32];
     int propertyFlags;
@@ -130,9 +130,9 @@ extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* a1, long long* object /
         copy = nullptr;
     }
 
-    *(unsigned char*)&a1->unk10 = 0;
-    ((long long*)a1)[0] = (long long)copy;
-    ((long long*)a1)[1] = 0;
+    *(unsigned char*)&src->unk10 = 0;
+    ((long long*)src)[0] = (long long)copy;
+    ((long long*)src)[1] = 0;
 
     void* alloc2 = (void*)object[0xA4];
     Struct_140dd0d50_v7* pthis = (Struct_140dd0d50_v7*)(*(void* (**)(void*, size_t, int))(*(char**)alloc2 + 0x50))(alloc2, 0xD0, 0);
@@ -174,7 +174,7 @@ extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* a1, long long* object /
         pthis->__vftable = vtbl_141a37e20;
         pthis->objectInterfaceVtable = vtbl_141a37e68;
         vbx->unk00 = vtbl_141a37f10;
-        GASObject_SetConstMemberRaw((char*)vbx, (char*)pthis, (long long**)&stringContext, a1);
+        GASObject_SetConstMemberRaw((char*)vbx, (char*)pthis, (long long**)&stringContext, src);
 
         *(unsigned char*)&flags = 6;
         pthis->__vftable = vtbl_141a37f18;
@@ -210,7 +210,7 @@ extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* a1, long long* object /
     GASCFunctionObject* cFunctionObject = (GASCFunctionObject*)object[0xAA];
     *(unsigned char*)&propertyFlags = 0;
     Struct_140d17a90* objectVtable = (Struct_140d17a90*)cFunctionObject->objectInterfaceVtable;
-    unsigned char* value = GASValue_ctor_0baa0(buffer, (long long*)a1);
+    unsigned char* value = GASValue_ctor_0baa0(buffer, (long long*)src);
     (((void (*)(char*, Ctx16*, long long*, unsigned char*, int*))objectVtable->unk50))(
         (char*)&cFunctionObject->objectInterfaceVtable, &stringContext, object + 0x2D, value, &propertyFlags);
     GASValue_dtor((char*)buffer);
@@ -223,5 +223,5 @@ extern "C" long long* sub_140dd0d50(Struct_140dd0d50_a1* a1, long long* object /
         }
     }
 
-    return (long long*)a1;
+    return (long long*)src;
 }

@@ -61,8 +61,8 @@ struct Struct_140d10dc0_n {
 };
 static_assert(sizeof(Struct_140d10dc0_n) == 0x10, "Struct_140d10dc0_n layout");
 }
-extern "C" long long sub_140d10dc0(long long* a1, long long* a2) {
-    Struct_140d10dc0_t* t = (Struct_140d10dc0_t*)*a1;
+extern "C" long long sub_140d10dc0(long long* members /* src: GUESS (medium) */, long long* a2) {
+    Struct_140d10dc0_t* t = (Struct_140d10dc0_t*)*members;
     if (!t) return -1;
     unsigned long long mask = t->unk08;
     Struct_140d10dc0_key* key = (Struct_140d10dc0_key*)*a2;

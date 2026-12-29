@@ -202,7 +202,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void bhkRigidBody_RemoveActCon(char* self, long long value);  // 141059170
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" void bhkCapsuleShape_CreateHavokShape(char* a1, void* a2, void* a3, float a4);  // 141088c00
+extern "C" void bhkCapsuleShape_CreateHavokShape(char* self, void* a2, void* a3, float a4);  // 141088c00
 extern "C" void ScaleConstraintPivots(float f, void* p);  // 14108f800
 extern "C" void sub_141090200(float f, void* p);
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
@@ -210,7 +210,7 @@ extern "C" void bhkConstraint_Init(void** self, char* p);  // 141092200
 extern "C" void hkHingeConstraintCinfo_ApplyScale(float f, void* p);  // 14109fe20
 extern "C" void hkBallAndSocketConstraintCinfo_ApplyScale(float f, void* p);  // 1410b5ab0
 extern "C" void hkRagdollConstraintCinfo_ApplyScale(float f, void* p);  // 1410b9670
-extern "C" long long bhkConstraintManager_Clone(char* a1, char* a2);  // 1410cf530
+extern "C" long long bhkConstraintManager_Clone(char* newChild, char* a2);  // 1410cf530
 
 namespace {
 struct TagScope {

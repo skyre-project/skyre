@@ -15,7 +15,7 @@
 // Opaque_1406d8eb0_timeoutCaster: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406d8eb0_timeoutCaster;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" void MagicCaster_FinishCast(long long* param_1);  // 1405cd6b0
+extern "C" void MagicCaster_FinishCast(long long* self);  // 1405cd6b0
 extern "C" void MagicCaster_PrepareCastingSounds(ActorMagicCaster* self, void* arg);  // 1405cd900
 extern "C" void AIProcess_FinishCurrentShout(char* self, char flag);  // 1406fff70
 extern "C" int AIProcess_GetCurrentVoiceState(AIProcess* a);  // 140700020

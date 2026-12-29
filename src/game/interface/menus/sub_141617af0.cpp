@@ -48,8 +48,8 @@ extern "C" char DAT_141b59938[];
 extern "C" char DAT_141b5c690[];
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_141617af0(char* a1, void* anchor /* src: GUESS (low) */, Struct_141617af0_holderA* holderB /* src: GUESS (low) */, Struct_141617af0_holderA* holderA /* src: GUESS (low) */) {
-    (void)a1;
+extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* anchor /* src: GUESS (low) */, Struct_141617af0_holderA* holderB /* src: GUESS (low) */, Struct_141617af0_holderA* holderA /* src: GUESS (low) */) {
+    (void)archive;
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

@@ -12,7 +12,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release(void* str);
-extern "C" void ReadConsoleFiles(const char* a1);
+extern "C" void ReadConsoleFiles(const char* apUserName);
 extern "C" void BSTEventSource_RegisterSink_44f40(void* rcx, void* rdx);
 extern "C" unsigned int BSInputDeviceManager_GetKeyFromName(void* g, int d, void* r);
 extern "C" void* DAT_143256090;

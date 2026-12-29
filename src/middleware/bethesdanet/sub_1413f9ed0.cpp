@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1413f9ed0_a2) == 0x20, "Struct_1413f9ed0_a2 layout")
 extern "C" void* bnet_FixedVector_0xA0_Destroy_Inline(char* a1);  // 1413fc720
 extern "C" void std_Destroy_range_64f50(void* b, void* e, void* self);  // 141264f50
 extern "C" void FixedString_FixedString_Move_f99c0(void* dst, void* src);  // 1413f99c0
-extern "C" long long std_vector_dtor_73be0(char* a1);  // 141273be0
+extern "C" long long std_vector_dtor_73be0(char* self);  // 141273be0
 
 extern "C" char* sub_1413f9ed0(Struct_1413f9ed0_a1* self /* src: GUESS (medium) */, Struct_1413f9ed0_a2* object /* src: GUESS (low) */) {
     self->unk00 = 0;

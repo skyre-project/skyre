@@ -191,12 +191,12 @@ extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" void NiObjectNET_SetName(void* a, void* b);  // 140eeac80
 extern "C" NiObjectNET* NiObjectNET_ctor(NiObjectNET* self);  // 140eeb940
 extern "C" BSGraphicsBufferPairRecord* BSGraphics_CreateVertexIndexBuffers(char* a1, const void* a2, unsigned int a3, __int64 a4, const void* a5, unsigned int a6);  // 14100b770
-extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* a1);  // 1415560a0
-extern "C" void BSEffectShaderMaterial_dtor_56130(void** a1);  // 141556130
+extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* self);  // 1415560a0
+extern "C" void BSEffectShaderMaterial_dtor_56130(void** self);  // 141556130
 extern "C" uint16_t ConvertFloatToHalfFloat(float v);  // 140fde800
 extern "C" float Float16ToFloat32(uint16_t h);  // 140fde8b0
-extern "C" void BSTempEffectGeometryDecal_SkinVertices(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, uint32_t a7, bool a8);  // 1404ad5d0
-extern "C" bool BSTempEffectGeometryDecal_TriangleIntersectsDecal(__m128* a1, __m128* a2, __m128* a3);  // 1404adca0
+extern "C" void BSTempEffectGeometryDecal_SkinVertices(void* positions, void* normals, void* weights, void* boneIndices, void* boneMatrices, void* translation, uint32_t vertexCount, bool hasNormals);  // 1404ad5d0
+extern "C" bool BSTempEffectGeometryDecal_TriangleIntersectsDecal(__m128* vert0, __m128* vert1, __m128* vert2);  // 1404adca0
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" __m128 DAT_1417ed6c0;

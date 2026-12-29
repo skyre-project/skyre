@@ -50,13 +50,13 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*ctor)(void*), void (*dtor)(void*));  // 1415a7fc4
 extern "C" char* sub_141068be0(void* a);
-extern "C" long long SmartPointerRelease(char** a1);  // 141054e00
+extern "C" long long SmartPointerRelease(char** objSlot);  // 141054e00
 extern "C" long long hkpCharacterStateManager_ctor(hkpCharacterStateManager* a1);  // 140b98450
 extern "C" char* bhkCharacterStateOnGround_ctor(char* a);  // 1410c82a0
 extern "C" char* bhkCharacterStateSwimming_ctor(char* a);  // 1410c8880
 extern "C" char* bhkCharacterStateJumping_ctor(char* a);  // 1410c8000
 extern "C" char* bhkCharacterStateInAir_ctor(char* a);  // 1410c7c80
-extern "C" void hkpCharacterStateManager_registerState(void* a1, void* a2, int a3);  // 140b98500
+extern "C" void hkpCharacterStateManager_registerState(void* self, void* state, int type);  // 140b98500
 extern "C" void hkReferencedObject_AddReference(hkReferencedObject* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 extern "C" char vtbl_141a7f768[];
@@ -150,15 +150,15 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1433376f0[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" void BSVisit_TraverseScenegraphNPCollision(char* a1, void* a2);  // 141068b20
-extern "C" char* sub_141069be0(bhkRefObject* a1, char* a2, float* a3);
-extern "C" float* BSBound_Find(BSFadeNode* a1);  // 140ff19f0
+extern "C" void BSVisit_TraverseScenegraphNPCollision(char* self, void* a2);  // 141068b20
+extern "C" char* sub_141069be0(bhkRefObject* self, char* source, float* offset);
+extern "C" float* BSBound_Find(BSFadeNode* apObject);  // 140ff19f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
-extern "C" long long ClearAndFreeArrayPair(void* a1);  // 141069160
-extern "C" char* CharacterController_BuildCapsuleHullVertices(float* a1, float* a2, float a3, float a4, char a5);  // 14106a370
-extern "C" void** NiPointer_assign(void* a1, char* a2);  // 141069360
-extern "C" void hkRefCountedArray_ReleaseEntries(void* a1);  // 141068dc0
+extern "C" long long ClearAndFreeArrayPair(void* self);  // 141069160
+extern "C" char* CharacterController_BuildCapsuleHullVertices(float* topPos, float* basePos, float radiusArg, float heightOffset, char shiftFlag);  // 14106a370
+extern "C" void** NiPointer_assign(void* slot, char* obj);  // 141069360
+extern "C" void hkRefCountedArray_ReleaseEntries(void* self);  // 141068dc0
 // 141068dc0
 namespace {
 

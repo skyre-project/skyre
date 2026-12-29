@@ -31,7 +31,7 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" char* CompactingStore_Accessor_ctor_e4800(void* a);  // 140ce4800
 extern "C" void* CompactingStore_Accessor_dtor(void* slot);  // 140ce48c0
 extern "C" NiExtraData* NiObjectNET_GetExtraData(NiObjectNET* self, void* keyPtr);  // 140eeae90
-extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* self);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape* s, void* p2, char flag);  // 140efd7c0
 extern "C" void BSGraphics_CopyVec4ArrayToVec3Array(void* src, void* dst, int flag);  // 141018b60

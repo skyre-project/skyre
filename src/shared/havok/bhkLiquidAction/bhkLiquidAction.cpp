@@ -178,7 +178,7 @@ static_assert(sizeof(Struct_1410bdfe0_data) == 0x48, "Struct_1410bdfe0_data layo
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void bhkSerializable_Kill(void** self);  // 141082b90
-extern "C" long long bhkUnaryAction_dtor_90bb0(void** a1, long long a2);  // 141090bb0
+extern "C" long long bhkUnaryAction_dtor_90bb0(void** self, long long a2);  // 141090bb0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
@@ -356,7 +356,7 @@ extern "C" unsigned char DAT_143338a88;
 extern "C" float DAT_1420d2540, DAT_1420d2544, DAT_1420d2548, DAT_1420d254c;
 extern "C" char DAT_1420d2510[];
 extern "C" float DAT_1420ced68[3];
-extern "C" char* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
+extern "C" char* bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" void* bhkLiquidAction_SetTargetObject(bhkLiquidAction* self, void* entity);  // 1410bddf0
 extern "C" int hkpEntity_getNumConstraints(char* entity);  // 140b4b270
 extern "C" char* GetIndexedEntryValue(char* entity, int i);  // 140b4b290

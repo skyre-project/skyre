@@ -140,22 +140,22 @@ extern "C" char vtbl_141ad1920[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* a2);  // 141270690
-extern "C" long long bnet_FixedVector_push_back_74a60(long long* a1, long long* a2);  // 141274a60
+extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
+extern "C" long long bnet_FixedVector_push_back_74a60(long long* self, long long* item);  // 141274a60
 extern "C" void std_vector_unsigned_int64_assign(Vec64* self, const uint64_t* r_first, const uint64_t* r_last);  // 1412807c0
 extern "C" void std_vector_uint64_t_Emplace_reallocate_80980(void* self, void* pos, void* val);  // 141280980
 extern "C" void std_vector_Emplace_reallocate_80ce0(void* self, void* pos, void* val);  // 141280ce0
-extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
-extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
+extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
+extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
 extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void DestroyObject_84e70(void*** a);  // 141284e70
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" __int64 std_vector_Reallocate_85830(__int64* a1, __int64 a2);  // 141285830
+extern "C" __int64 std_vector_Reallocate_85830(__int64* self, __int64 capacity);  // 141285830
 extern "C" __declspec(noreturn) void std_vector_Xlen_85a40();
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void** a2);  // 1412b1fc0
@@ -163,7 +163,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" unsigned long long sub_1412b4b20();
 extern "C" void sub_1412b71c0();
 extern "C" unsigned int sub_1412e28b0();
-extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long key, long long filter, char** a4);  // 1412e6950
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a97ec
 
 namespace {

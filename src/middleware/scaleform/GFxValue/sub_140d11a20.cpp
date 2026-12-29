@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140d11a20_a2) == 0x10, "Struct_140d11a20_a2 layout")
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 
 extern "C" void sub_140d11a20(Struct_140d11a20_a1* savedRcx, Struct_140d11a20_a2* rdx) {
     Struct_140d11a20_a2* savedRdx = rdx;

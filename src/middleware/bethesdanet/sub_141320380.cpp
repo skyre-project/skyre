@@ -3,9 +3,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Task_dtor_b3a60(void*);  // 1413b3a60
 
-extern "C" void* sub_141320380(void* a1, char a2) {
-    bnet_Task_dtor_b3a60(a1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 0x168);
-    return a1;
+extern "C" void* sub_141320380(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    bnet_Task_dtor_b3a60(self);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x168);
+    return self;
 }

@@ -32,8 +32,8 @@ extern "C" char DAT_1432450c0[];
 extern "C" long long DAT_1432450b8;
 extern "C" int DAT_1432450c8;
 extern "C" unsigned int DAT_14369a278;
-extern "C" BSTEventSource* ShoutAttack_GetEventSource(void* a1);
-extern "C" void* BSTEventSource_RemoveEventSink_741f0(void* a1, void* a2);
+extern "C" BSTEventSource* ShoutAttack_GetEventSource(void* self);
+extern "C" void* BSTEventSource_RemoveEventSink_741f0(void* self, void* listener);
 // Opaque_140762490_object: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140762490_object;
 extern "C" long long BSTEventSource_Event_SendEvent_6cd50(void* a, void** b);

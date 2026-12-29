@@ -9,11 +9,11 @@ struct Struct_140ac5820_a1 {
 };
 static_assert(sizeof(Struct_140ac5820_a1) == 0x10, "Struct_140ac5820_a1 layout");
 }
-extern "C" long long hkMultiMap_int_findPair(void* a1, long long, long long);  // 140ac4ce0
-extern "C" void hkMapBase_remove_c58a0(void* a1, long long v);  // 140ac58a0
+extern "C" long long hkMultiMap_int_findPair(void* self, long long, long long);  // 140ac4ce0
+extern "C" void hkMapBase_remove_c58a0(void* self, long long v);  // 140ac58a0
 
-extern "C" int sub_140ac5820(Struct_140ac5820_a1* self /* src: GUESS (medium) */, long long a2, long long value /* src: GUESS (low) */) {
-    long long v = hkMultiMap_int_findPair(self, a2, value);
+extern "C" int sub_140ac5820(Struct_140ac5820_a1* self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */, long long value /* src: GUESS (low) */) {
+    long long v = hkMultiMap_int_findPair(self, key, value);
     if ((int)v > self->unk0C)
         return 1;
     hkMapBase_remove_c58a0(self, v);

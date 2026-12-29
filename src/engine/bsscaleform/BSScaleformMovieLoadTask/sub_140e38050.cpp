@@ -70,17 +70,17 @@ extern "C" char vtbl_141a2f228[];
 extern "C" char vtbl_141a3ed10[];  // image descriptor
 extern "C" char vtbl_141a2ac58[];  // paragraph
 
-extern "C" unsigned long long* GFxValue_ctor_fcc30(unsigned long long* a1, unsigned long long a2);  // 140cfcc30
+extern "C" unsigned long long* GFxValue_ctor_fcc30(unsigned long long* pair, unsigned long long value);  // 140cfcc30
 extern "C" unsigned long long GStringDH_CopyConstructHelper(unsigned long long* out, unsigned long long* in, void* heap);  // 140cfe3d0
 extern "C" unsigned int G_towlower(unsigned short c);  // 140cfc3e0
-extern "C" unsigned long long* GStringLH_ctor_fd1b0(unsigned long long* a1);  // 140cfd1b0
+extern "C" unsigned long long* GStringLH_ctor_fd1b0(unsigned long long* self);  // 140cfd1b0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" void GString_AppendString_fde30(unsigned long long* a1, void* a2, unsigned long long a3);  // 140cfde30
+extern "C" void GString_AppendString_fde30(unsigned long long* tagged, void* src, unsigned long long srcLen);  // 140cfde30
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" char* GFxTextFormat_assign(char* a1, void* a2);  // 140d8e400
+extern "C" char* GFxTextFormat_assign(char* self, void* src);  // 140d8e400
 extern "C" bool GFxTextFormat_IsUrlSet(char* t);  // 140d94ef0
 extern "C" Struct_140dfd750* GFxTextParagraphFormat_assign(char* dst, char* src);
 extern "C" int* GFxTextParagraphFormat_AllocTabStops(char* self, int a2);  // 140dfe070
@@ -90,44 +90,44 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
 extern "C" char* GFxTextFormat_Merge(char* self, char* out, long long cls);  // 140dffb60
 extern "C" char* GFxTextParagraphFormat_Merge(char* self, char* out, char* other);  // 140e00070
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240
-extern "C" char* sub_140e004d0(char* a1, unsigned short* a2, unsigned long long a3);
+extern "C" char* sub_140e004d0(char* a1, unsigned short* name, unsigned long long nameLen);
 extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
-extern "C" void GFxTextFormat_SetKerning(char* a1, bool a2);  // 140e007d0
+extern "C" void GFxTextFormat_SetKerning(char* self, bool enable);  // 140e007d0
 extern "C" void sub_140e00950(char* self, unsigned long long idx, unsigned int v);
 extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140e00970
 extern "C" long long GFxTextFormat_SetUrl_009a0(char* self, char* url);  // 140e009a0
-extern "C" int GFxTextFormat_SetUrl_009d0(char* a1, const char* a2, unsigned long long a3);  // 140e009d0
-extern "C" long long GFxTextFormat_SetUrl_00a40(char* a1, void* a2, unsigned long long a3);  // 140e00a40
-extern "C" long long GFxTextStyleManager_GetStyle_35360(char* a1, int a2, const char* a3, unsigned long long a4);  // 140e35360
-extern "C" long long GFxTextStyleManager_GetStyle_353f0(char* a1, int a2, void* a3, unsigned long long a4);  // 140e353f0
-extern "C" char GFxSGMLParser_wchar_t_ParseHexInt(int* a1, unsigned short* a2, size_t a3);  // 140e36f70
-extern "C" int GFxSGMLCharIter_wchar_t_StrCompare(unsigned short* a1, char* a2, size_t a3);  // 140e37a40
-extern "C" long long sub_140e3b630(long long* a1);
+extern "C" int GFxTextFormat_SetUrl_009d0(char* self, const char* str, unsigned long long maxLen);  // 140e009d0
+extern "C" long long GFxTextFormat_SetUrl_00a40(char* self, void* movieName, unsigned long long nameLength);  // 140e00a40
+extern "C" long long GFxTextStyleManager_GetStyle_35360(char* a1, int a2, const char* name, unsigned long long length);  // 140e35360
+extern "C" long long GFxTextStyleManager_GetStyle_353f0(char* a1, int a2, void* text, unsigned long long maxLen);  // 140e353f0
+extern "C" char GFxSGMLParser_wchar_t_ParseHexInt(int* out_value, unsigned short* hex_chars, size_t digit_count);  // 140e36f70
+extern "C" int GFxSGMLCharIter_wchar_t_StrCompare(unsigned short* wideStr, char* narrowStr, size_t maxCount);  // 140e37a40
+extern "C" long long sub_140e3b630(long long* recordArray);
 extern "C" long long GFxStyledText_HTMLImageTagInfo_dtor(char* a1);  // 140e3b730
 extern "C" char* Scaleform_Render_Text_StyledText_AppendNewParagraph(char* self, void* p);  // 140e3c150
 extern "C" long long GFxStyledText_AppendString(char* self, const char* str, long long len, int keepCRLF, char* fmt, void* pfmt);  // 140e3c400
-extern "C" long long Scaleform_Render_Text_StyledText_AppendString(char* a1, unsigned short* a2, unsigned long long a3, int a4, char* a5, char* a6);  // 140e3c730
-extern "C" void sub_140e3d690(char* a1, char* a2);
+extern "C" long long Scaleform_Render_Text_StyledText_AppendString(char* self, unsigned short* text, unsigned long long textLen, int a4, char* format, char* paraFormat);  // 140e3c730
+extern "C" void sub_140e3d690(char* dst, char* src);
 extern "C" unsigned ParseXMLCharacterReference(void* c);  // 140e3e040
-extern "C" unsigned long long* GFxStyledText_EnsureTermNull(char* a1);  // 140e3e600
-extern "C" void* GFxStyledText_GetAllocator(char* p1);  // 140e3e8f0
-extern "C" char* GFxStyledText_GetLastParagraph(char* a1);  // 140e407a0
+extern "C" unsigned long long* GFxStyledText_EnsureTermNull(char* self);  // 140e3e600
+extern "C" void* GFxStyledText_GetAllocator(char* self);  // 140e3e8f0
+extern "C" char* GFxStyledText_GetLastParagraph(char* self);  // 140e407a0
 extern "C" unsigned long long StyledText_GetTextLength(char* a1);  // 140e40800
 extern "C" size_t GetWideStringLength_40870(char* self);  // 140e40870
-extern "C" int XMLLexer_GetNextToken(char* a1);  // 140e409d0
-extern "C" char GFxSGMLParser_wchar_t_GetNextAttribute(char* a1, void* a2, void* a3);  // 140e40e40
-extern "C" char GFxSGMLParser_wchar_t_GetNextAttributeValue(char* a1, void* a2, void* a3);  // 140e40fe0
+extern "C" int XMLLexer_GetNextToken(char* parser);  // 140e409d0
+extern "C" char GFxSGMLParser_wchar_t_GetNextAttribute(char* lexer, void* a2, void* a3);  // 140e40e40
+extern "C" char GFxSGMLParser_wchar_t_GetNextAttributeValue(char* self, void* outValue, void* outLen);  // 140e40fe0
 extern "C" bool sub_140e43710(unsigned short c);
-extern "C" bool sub_140e43810(char* a1, void* a2, void* a3);
-extern "C" char Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt(int* a1, unsigned short* a2, unsigned long long a3);  // 140e43bf0
-extern "C" unsigned long long GFxSGMLParser_wchar_t_ParseName(char* a1, void* a2, void* a3);  // 140e43c90
+extern "C" bool sub_140e43810(char* scanner, void* textOut, void* charCount);
+extern "C" char Scaleform_Render_Text_SGMLParser_wchar_t_ParseInt(int* pdestVal, unsigned short* pstr, unsigned long long len);  // 140e43bf0
+extern "C" unsigned long long GFxSGMLParser_wchar_t_ParseName(char* a1, void* outStart, void* outLen);  // 140e43c90
 extern "C" void* sub_140e43f10(void* a1);
-extern "C" unsigned long long* GFxStyledText_Remove(char* a1, unsigned long long a2, unsigned long long a3);  // 140e44000
-extern "C" void sub_140e44c20(Struct_140e44c20* a1, long long a2, unsigned long long a3);
-extern "C" void BSTArray_SetSize_44e00(long long* a1, long long a2, unsigned long long a3);  // 140e44e00
+extern "C" unsigned long long* GFxStyledText_Remove(char* self, unsigned long long start, unsigned long long length);  // 140e44000
+extern "C" void sub_140e44c20(Struct_140e44c20* blockArray, long long allocator, unsigned long long count);
+extern "C" void BSTArray_SetSize_44e00(long long* array, long long a2, unsigned long long newCount);  // 140e44e00
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(char* self, void* src);  // 140e45180
 extern "C" void GFxTextParagraph_SetFormat_45450(char* self, void* a, void* b);  // 140e45450
-extern "C" void TextContainer_SetFormatForRange(char* a1, char* a2, char* a3, unsigned long long a4, unsigned long long a5);  // 140e46150
+extern "C" void TextContainer_SetFormatForRange(char* paragraph, char* allocator, char* format, unsigned long long start, unsigned long long end);  // 140e46150
 extern "C" unsigned long long GFxSGMLParser_wchar_t_SkipSpaces(char* s);  // 140e46b90
 extern "C" int isdigit_a991e(int c);  // 1415a991e: isdigit
 

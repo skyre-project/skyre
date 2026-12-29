@@ -29,7 +29,7 @@ extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void TESQuest_GetQuestLog(void*, TESQuest*, bool, bool, bool);  // 1403d0f00
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void* a1);  // 140383770
+extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void* owner);  // 140383770
 extern "C" __declspec(dllimport) int strncpy_s(char*, size_t, const char*, size_t);
 extern "C" void* DAT_1431dfb70;
 extern "C" char str_141841458[];

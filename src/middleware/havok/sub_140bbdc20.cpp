@@ -139,18 +139,18 @@ struct BitField {
 };
 }  // namespace
 
-extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* a1);  // 140a9f0e0
-extern "C" char* hkaPose_accessBoneLocalSpace(Pose* a1, int a2);  // 140a9f6c0
+extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* pose);  // 140a9f0e0
+extern "C" char* hkaPose_accessBoneLocalSpace(Pose* self, int bone);  // 140a9f6c0
 extern "C" void* hkaPose_accessUnsyncedPoseLocalSpace(char* rec);  // 140aa00d0
 extern "C" Xf* hkaPose_calculateBoneModelSpace(void** self, int idx);  // 140aa0650
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void hkVector4_setTransformedPos_a7390(__m128* a1, __m128* a2, __m128* a3);  // 140aa7390
-extern "C" long long hkaPose_dtor(char* a1);  // 140ad6f80
-extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* a1, void* a2, void* a3);  // 140ad87b0
-extern "C" float AngleBetweenHeadings(char* a1, char* a2);  // 140bbe920
+extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, __m128* transform, __m128* point);  // 140aa7390
+extern "C" long long hkaPose_dtor(char* self);  // 140ad6f80
+extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* output, void* skeleton, void* transforms);  // 140ad87b0
+extern "C" float AngleBetweenHeadings(char* from, char* to);  // 140bbe920
 extern "C" float BSDirectAtModifierUtils_computePitch(char* a1, char* a2);  // 140bbe990
 extern "C" __int64 hkArray_void_dtor_bea20(char* a1);  // 140bbea20
 extern "C" float BSLimbIKModifier_ComputeClampedWeight(float gain, float dt);  // 140bbea80
@@ -171,9 +171,9 @@ extern "C" float DAT_141b5be60;
 extern "C" __m128 DAT_141b5c730;
 extern "C" uint32_t DAT_14325a844;
 
-extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a3, __m128* a4, long long* a5) {
+extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a3, __m128* a4, long long* output /* src: GUESS (medium) */) {
     __m128 upVec = kVec4_0_1_0_0;
-    Struct_140bbdc20_dstHdr2* outHdr = (Struct_140bbdc20_dstHdr2*)*a5;
+    Struct_140bbdc20_dstHdr2* outHdr = (Struct_140bbdc20_dstHdr2*)*output;
     int32_t maxBones = (outHdr->unk04 > 2) ? (int32_t)(int16_t)outHdr->unk32 : 0;
 
     if (!a2)
@@ -222,7 +222,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
     pose.floatCap = ((uint32_t)(nf + 3) & 0xFFFFFFFCu) | 0x80000000u;
 
     void** localRef = (void**)hkaPose_accessUnsyncedPoseLocalSpace((char*)&pose);
-    hkbGeneratorOutputUtils_getPoseLocalSpace(a5, a2, *localRef);
+    hkbGeneratorOutputUtils_getPoseLocalSpace(output, a2, *localRef);
 
     __m128 refPos;
     int16_t neckBone = a1->sourceBoneIndex;
@@ -236,7 +236,7 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
         } else {
             boneXf = (__m128*)&((Struct_140bbdc20_modelPose_el*)pose.modelPose)[idx];
         }
-        Struct_140bbdc20_h* h = (Struct_140bbdc20_h*)*a5;
+        Struct_140bbdc20_h* h = (Struct_140bbdc20_h*)*output;
         hkVector4_setTransformedPos_a7390(&refPos, (__m128*)((char*)h + (int16_t)h->unk14), boneXf);
     }
 
@@ -542,10 +542,10 @@ extern "C" void sub_140bbdc20(BSDirectAtModifier* a1, hkaSkeleton* a2, __m128* a
             }
 
             void** syncedPose = (void**)hkaPose_getSyncedPoseLocalSpace(&pose);
-            Struct_140bbdc20_dstHdr* dstHdr = (Struct_140bbdc20_dstHdr*)*a5;
+            Struct_140bbdc20_dstHdr* dstHdr = (Struct_140bbdc20_dstHdr*)*output;
             hkString_memCpy((char*)dstHdr + (int16_t)dstHdr->unk34, (char*)*syncedPose, (char*)(uintptr_t)(maxBones * 0x30));
 
-            Struct_140bbdc20_dstHdr2* dstHdr2 = (Struct_140bbdc20_dstHdr2*)*a5;
+            Struct_140bbdc20_dstHdr2* dstHdr2 = (Struct_140bbdc20_dstHdr2*)*output;
             int32_t nb2 = (dstHdr2->unk04 > 2) ? (int32_t)(int16_t)dstHdr2->unk32 : 0;
             int32_t nBits = nb2 + 1;
             uint32_t* maskPtr = (uint32_t*)((char*)dstHdr2 + (int16_t)dstHdr2->unk34 + (int64_t)nb2 * 0x30);

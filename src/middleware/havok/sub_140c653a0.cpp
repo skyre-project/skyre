@@ -38,6 +38,7 @@ extern "C" int GetDataObjectType(unsigned int a, unsigned int b, unsigned long l
 extern "C" char DAT_1419be4a8[];
 extern "C" void* DAT_1420c8b58;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, hkClassMember* classMember, Struct_140c653a0_a3* out /* src: GUESS (medium) */) {
     out->unk00 = (unsigned long long)classMember->name;
     out->unk08 = self;
@@ -45,9 +46,9 @@ extern "C" int sub_140c653a0(hkDataClassNative* self /* src: GUESS (medium) */, 
         ((Struct_140c653a0_a1_unk18*)self->unk18)->unk48) {
         unsigned int type = classMember->type;
         unsigned int subtype = classMember->subtype;
-        int v9 = hkClassMember_getCstyleArraySize((char*)classMember);
-        unsigned long long v10 = hkClassMember_getClass((char*)classMember);
-        out->unk10 = GetDataObjectType(type, subtype, v10, v9);
+        int tupleSize = hkClassMember_getCstyleArraySize((char*)classMember);
+        unsigned long long itemClass = hkClassMember_getClass((char*)classMember);
+        out->unk10 = GetDataObjectType(type, subtype, itemClass, tupleSize);
         unsigned long long unk18 = hkClassMember_getClass((char*)classMember);
         if (unk18) {
             char* defaultAttribute = hkClassMember_getAttribute((char*)classMember, DAT_1420c8b58);

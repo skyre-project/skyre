@@ -19,11 +19,11 @@ struct Holder {
 };
 }
 
-extern "C" void* bnet_std_Functional_ctor_b0320(void* local, void* src, void* a3, unsigned long long a4);  // 1413b0320
+extern "C" void* bnet_std_Functional_ctor_b0320(void* local, void* src, void* buffer, unsigned long long room);  // 1413b0320
 
-extern "C" long long* sub_1413b0c00(Struct_1413b0c00_self* self, long long* out, void* a3, unsigned long long a4) {
+extern "C" long long* sub_1413b0c00(Struct_1413b0c00_self* self, long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder h;
-    long long* functional = (long long*)bnet_std_Functional_ctor_b0320(&h, &self->unk08, a3, a4);
+    long long* functional = (long long*)bnet_std_Functional_ctor_b0320(&h, &self->unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

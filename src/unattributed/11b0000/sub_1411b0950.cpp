@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1411b0950_block) == 0x50, "Struct_1411b0950_block la
 extern "C" char* GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq(void* self, unsigned long long);  // 1411b0d60
 extern "C" void GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove(void* self, void* blk, void* a3, void* a4);  // 1411b1470
 extern "C" void GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove(void* self, void* blk);  // 1411b1340
-extern "C" void GHeapAllocLite_splitNode(Struct_1411b0950* self, char* a2, char* a3, unsigned long long a4);  // 1411b18a0
+extern "C" void GHeapAllocLite_splitNode(Struct_1411b0950* self, char* node, char* boundary, unsigned long long length);  // 1411b18a0
 
 extern "C" char* sub_1411b0950(Struct_1411b0950* allocator /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */, u64 align /* src: GUESS (medium) */, u64* outHeader /* src: GUESS (high) */) {
     unsigned __int64 minSize = allocator->unk08;  // src: GUESS (medium)

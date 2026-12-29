@@ -25,9 +25,9 @@ struct Struct_140b2b8c0_obj60 {
 static_assert(sizeof(Struct_140b2b8c0_obj60) == 0xC0, "Struct_140b2b8c0_obj60 layout");
 }
 
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
-extern "C" void hkbUtils_collectNodesLeafFirst(long long a1, long long a2, int a3, long long a4, long long a5);  // 140aef720
-extern "C" void hkbBehaviorLinkingUtils_addAnnotationTriggers(hkbClipGenerator* a1, void* a2, char* a3);  // 140b2b690
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" void hkbUtils_collectNodesLeafFirst(long long node, long long graph, int flags, long long nodeInfos, long long context);  // 140aef720
+extern "C" void hkbBehaviorLinkingUtils_addAnnotationTriggers(hkbClipGenerator* clip, void* eventOfText, char* idMap);  // 140b2b690
 
 extern "C" void* DAT_143260f70;
 extern "C" char DAT_14325cf30[];

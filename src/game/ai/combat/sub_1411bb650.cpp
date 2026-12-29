@@ -77,10 +77,10 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* a1, void** a2);  // 141200650
-extern "C" void BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap(char* a1, void** a2);  // 141200960
-extern "C" char* BSPathingLOSMap_ctor(char* a1, unsigned int* a2, float a3);  // 141202bd0
-extern "C" long long BSPathingLOSMap_dtor(char* a1);  // 141202c70
+extern "C" char BSPathingLOSGridMap_SetLOSMapFromSeenTriangles(char* self, void** losMapOut);  // 141200650
+extern "C" void BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap(char* self, void** losMapHolder);  // 141200960
+extern "C" char* BSPathingLOSMap_ctor(char* self, unsigned int* a2, float value);  // 141202bd0
+extern "C" long long BSPathingLOSMap_dtor(char* self);  // 141202c70
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
 namespace {

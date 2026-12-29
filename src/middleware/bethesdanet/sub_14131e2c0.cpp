@@ -19,7 +19,7 @@ union Pair16 {
 };
 }
 
-extern "C" __int64 sub_14131e2c0(__int64* a1, __int64* a2, __int64 a3, __int64* a4, void* a5, void* a6) {
+extern "C" __int64 sub_14131e2c0(__int64* a1, __int64* a2, __int64 account /* src: GUESS (medium) */, __int64* a4, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1B8);
     unsigned __int64 t = *a4;
     void* ownerBase = t ? (void*)(t + 8) : (void*)0;
@@ -41,5 +41,5 @@ extern "C" __int64 sub_14131e2c0(__int64* a1, __int64* a2, __int64 a3, __int64* 
     copy.p.lo = a1[0];
     copy.p.hi = a1[1];
 
-    return bnet_GameAccountExternalLinkOperation_ctor(obj, &copy, &pair, a3, ownerBase, a5, a6);
+    return bnet_GameAccountExternalLinkOperation_ctor(obj, &copy, &pair, account, ownerBase, list, callback);
 }

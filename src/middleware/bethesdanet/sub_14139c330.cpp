@@ -25,11 +25,11 @@ extern "C" unsigned int DAT_1420d5024;
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" unsigned long long std_vector_0x20_Emplace_reallocate_8e210(Vec* a1, char* a2, Elem* a3);  // 14138e210
+extern "C" unsigned long long std_vector_0x20_Emplace_reallocate_8e210(Vec* self, char* a2, Elem* a3);  // 14138e210
 extern "C" void bnet_SmallVector_DestroyInline30_93d70(char* a1);  // 141393d70
 extern "C" char* std_vector_0x20_Reallocate(char** a1, unsigned long long a2);  // 14139b550
 extern "C" __declspec(noreturn) void std_vector_Xlen_9b870(void);

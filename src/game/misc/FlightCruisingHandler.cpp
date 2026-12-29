@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 struct Actor;
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
-extern "C" long long Actor_SetFlyState(Actor* param_1, unsigned int param_2, long long param_3, long long param_4);  // 1406ae9c0
+extern "C" long long Actor_SetFlyState(Actor* self, unsigned int newState, long long param_3, long long param_4);  // 1406ae9c0
 extern "C" void TaskQueueInterface_QueueActorSetFlyState(void* a, Actor* b, int c);  // 1406691b0
 extern "C" void* DAT_143242650;
 extern "C" char DAT_141937e30[];

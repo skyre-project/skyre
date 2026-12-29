@@ -4,7 +4,7 @@
 #include "types/Struct_140d7e930.h"
 #include <stdint.h>
 
-extern "C" long long HashSetBase_Resize(long long* a1, long long a2, unsigned long long a3);  // 140d83840
+extern "C" long long HashSetBase_Resize(long long* table_ref, long long a2, unsigned long long min_count);  // 140d83840
 
 extern "C" long long sub_140d7e930(Struct_140d83840* object /* src: GUESS (low) */, long long a2) {
     Struct_140d7e930* unk00 = object->unk00;

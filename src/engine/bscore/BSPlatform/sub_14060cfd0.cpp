@@ -14,14 +14,14 @@ struct InstalledContent;
 struct Opaque_14060cfd0_keyCopy;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" bool BSGameDataSystemUtility_IsDLCMasterFile(void* String2);  // 14159a1f0
 extern "C" unsigned char BSGameDataSystemUtility_IsCCFile(const char* String1);  // 14159a0a0
-extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
+extern "C" void* GetCreationClubContentId(void* self, const char* path);  // 1406041b0
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void* BSPlatform_AddNameValueEntry_08580(InstalledContent* a1, const char* a2, const char* a3);  // 140608580
-extern "C" void sub_140608470(InstalledContent* a1, const char* a2, const char* a3, void* a4);
+extern "C" void* BSPlatform_AddNameValueEntry_08580(InstalledContent* self, const char* a2, const char* a3);  // 140608580
+extern "C" void sub_140608470(InstalledContent* self, const char* name, const char* name2, void* src);
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];

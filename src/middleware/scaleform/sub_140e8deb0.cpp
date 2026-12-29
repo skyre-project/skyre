@@ -11,9 +11,9 @@ struct Struct_140e8deb0_a1 {
 };
 static_assert(sizeof(Struct_140e8deb0_a1) == 0x20, "Struct_140e8deb0_a1 layout");
 }
-extern "C" void GArrayPagedBase_allocatePage_8eb40(long long* a1, unsigned long long page);  // 140e8eb40
+extern "C" void GArrayPagedBase_allocatePage_8eb40(long long* vec, unsigned long long page);  // 140e8eb40
 
-extern "C" unsigned int sub_140e8deb0(Struct_140e8deb0_a1* a1, unsigned int* a2) {
+extern "C" unsigned int sub_140e8deb0(Struct_140e8deb0_a1* a1, unsigned int* vertex /* src: GUESS (medium) */) {
     unsigned long long cur = a1->unk00;
     unsigned long long p = cur >> 8;
     if (p >= a1->unk08) {
@@ -21,7 +21,7 @@ extern "C" unsigned int sub_140e8deb0(Struct_140e8deb0_a1* a1, unsigned int* a2)
         cur = a1->unk00;
     }
     unsigned long long lo = (unsigned char)cur;
-    unsigned int r = *a2;
+    unsigned int r = *vertex;
     char** table = (char**)a1->unk18;
     ((unsigned int*)table[p])[lo] = r;
     a1->unk00++;

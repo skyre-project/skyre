@@ -19,24 +19,24 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 
-// Resets a 16-byte-element array header; frees or re-allocates via the TLS/allocator path per a2 flags.
-extern "C" void* sub_141151160(Struct_141151160_a1* a1, char a2) {
-    int n = a1->capacityAndFlags;
-    a1->size = 0;
+// Resets a 16-byte-element array header; frees or re-allocates via the TLS/allocator path per flags flags.
+extern "C" void* sub_141151160(Struct_141151160_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    int n = self->capacityAndFlags;
+    self->size = 0;
     if (n >= 0) {
         unsigned int cnt = ((unsigned int)n & 0x3fffffff) << 4;
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->data, cnt);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->data, cnt);
     }
-    a1->data = 0;
-    a1->capacityAndFlags = 0x80000000;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    self->data = 0;
+    self->capacityAndFlags = 0x80000000;
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* o = v->heap;
-            o->blockFree(a1, 0x10);
-            return a1;
+            o->blockFree(self, 0x10);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x10);
     }
-    return a1;
+    return self;
 }

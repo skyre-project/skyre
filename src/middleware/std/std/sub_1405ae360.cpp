@@ -9,11 +9,11 @@ struct Struct_1405ae360_a1 {
 };
 static_assert(sizeof(Struct_1405ae360_a1) == 0x10, "Struct_1405ae360_a1 layout");
 }
-extern "C" void BSPlatform_ProcessUserContentRecords(void* self, int v, __int64 q, __int64 a4);  // 1405ad6a0
+extern "C" void BSPlatform_ProcessUserContentRecords(void* self, int v, __int64 q, __int64 container);  // 1405ad6a0
 
-extern "C" void sub_1405ae360(Struct_1405ae360_a1* self /* src: GUESS (medium) */, int* a2, __int64* records /* src: GUESS (medium) */, __int64 a4) {
+extern "C" void sub_1405ae360(Struct_1405ae360_a1* self /* src: GUESS (medium) */, int* a2, __int64* records /* src: GUESS (medium) */, __int64 container /* src: GUESS (medium) */) {
     try {
-        BSPlatform_ProcessUserContentRecords(&self->unk08, *a2, *records, a4);
+        BSPlatform_ProcessUserContentRecords(&self->unk08, *a2, *records, container);
     } catch (...) {
         throw;
     }

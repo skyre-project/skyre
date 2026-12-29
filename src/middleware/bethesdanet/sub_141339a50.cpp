@@ -11,12 +11,12 @@ struct TmpGuard {
     }
 };
 }
-extern "C" void* bnet_std_Functional_ctor_32be0(void* out, void* pp, void* a3, void* a4);  // 141332be0
+extern "C" void* bnet_std_Functional_ctor_32be0(void* out, void* pp, void* buffer, void* room);  // 141332be0
 
-extern "C" void** sub_141339a50(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_141339a50(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     TmpGuard g;
     void** savedOut = out;
-    void** functional = (void**)bnet_std_Functional_ctor_32be0(&g, &savedOut, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_32be0(&g, &savedOut, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

@@ -80,29 +80,29 @@ struct ScrapArray {
 }
 extern "C" char* NavMeshSearchFlee_ctor(char* self);  // 1404ecdf0
 extern "C" void* NavMeshSearchFlee_dtor(void* self);  // 1404ecef0
-extern "C" bool NavMeshSearchFlee_BuildNodePath(void* self, void* a2, void* a3, void* a4, void* a5);  // 1404ecf40
+extern "C" bool NavMeshSearchFlee_BuildNodePath(void* self, void* goalRef, void* a3, void* a4, void* a5);  // 1404ecf40
 extern "C" bool PathBuilderFlee_BuildFleePathNoNavMesh(void** a1, void* a2);  // 1404faa30
-extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* pos, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
-extern "C" char* BSPathingLocation_ctor_b68b0(char* self, unsigned* a2, char* a3);  // 1411b68b0
+extern "C" char* BSPathingLocation_ctor_b68b0(char* self, unsigned* srcData, char* a3);  // 1411b68b0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
-extern "C" bool BSPathing_FindClosestOpenEdge(void* self, void* a2, float a3, void* a4);  // 1411b9af0
-extern "C" void BSPathing_ComputeInitialTangentForActor(void* self, void* outPos, float a3, void* a4, void* a5, float a6);  // 1411bd0e0
-extern "C" bool BSPathing_RunWaterAndLedgeSplitPath(void* self, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8);  // 1411bee50
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" bool BSPathing_FindClosestOpenEdge(void* self, void* position, float searchRange, void* a4);  // 1411b9af0
+extern "C" void BSPathing_ComputeInitialTangentForActor(void* self, void* outPos, float heading, void* startPos, void* otherPos, float clearance);  // 1411bd0e0
+extern "C" bool BSPathing_RunWaterAndLedgeSplitPath(void* self, void* request, void* a3, void* smoother, void* a5, void* a6, void* a7, void* a8);  // 1411bee50
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void* p1);  // 1411c1290
 extern "C" unsigned BSPathingRequest_GetSmoothingParameters(char* self, char* out);  // 1411cbfd0
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, unsigned int b, unsigned int c);  // 1411d7bc0
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath_ctor(void* self, void* a2, void* a3);  // 14120ac40
-extern "C" void* PathSmootherRayCastUseTrianglePath_dtor(void** a1);  // 14120adc0
+extern "C" PathSmootherRayCastUseTrianglePath* PathSmootherRayCastUseTrianglePath_ctor(void* self, void* source, void* seed);  // 14120ac40
+extern "C" void* PathSmootherRayCastUseTrianglePath_dtor(void** self);  // 14120adc0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 extern "C" const float DAT_141824804;
@@ -233,8 +233,8 @@ static_assert(sizeof(Struct_1404faa30_arr) == 0x18, "Struct_1404faa30_arr layout
 }
 struct TESWorldSpace;
 extern "C" TESWorldSpace* PathingCell_GetWorldSpace(PathingCell* s);  // 1404e0270
-extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* a1, void* a2);  // 1404f3a10
-extern "C" unsigned int BSTArray_Add_f9830(void* a1, void* a2, void* a3);  // 1404f9830
+extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* self, void* src);  // 1404f3a10
+extern "C" unsigned int BSTArray_Add_f9830(void* self, void* a2, void* vec3);  // 1404f9830
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810

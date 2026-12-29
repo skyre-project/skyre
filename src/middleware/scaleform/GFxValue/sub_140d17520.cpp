@@ -13,7 +13,7 @@ struct Struct_140d17520_a1 {
 static_assert(sizeof(Struct_140d17520_a1) == 0x18, "Struct_140d17520_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140d17520(Struct_140d17520_a1* a1, void* a2, unsigned long long a3);
+extern "C" void sub_140d17520(Struct_140d17520_a1* self, void* pheapAddr, unsigned long long newCapacity);
 
 // Reallocates a 0x20-byte-per-entry array held in a1[0] (count in a1[2]) via the global allocator.
 extern "C" void sub_140d17520(Struct_140d17520_a1* self, void* pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {

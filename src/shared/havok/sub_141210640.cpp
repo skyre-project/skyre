@@ -37,8 +37,8 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
-extern "C" void bhkBoxShape_Init(void* a1, void* a2);  // 1410895f0
+extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
+extern "C" void bhkBoxShape_Init(void* self, void* desc);  // 1410895f0
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

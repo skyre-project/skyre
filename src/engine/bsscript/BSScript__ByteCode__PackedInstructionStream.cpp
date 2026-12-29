@@ -8,7 +8,7 @@
 #include "skd_ints.h"
 #include <windows.h>
 #include "placeholder_slots.h"
-extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(BSScript__ByteCode__PackedInstructionStream* a1);  // 1414a39c0
+extern "C" void BSScript_ByteCode_PackedInstructionStream_RemoveInstructions(BSScript__ByteCode__PackedInstructionStream* self);  // 1414a39c0
 struct BSScript__ByteCode__PackedInstructionStream;
 namespace {
 // Struct_1414a3170_srcBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)

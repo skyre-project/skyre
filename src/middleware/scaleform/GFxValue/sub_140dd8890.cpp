@@ -46,13 +46,13 @@ struct Struct_140dd8890_v13 {
 static_assert(sizeof(Struct_140dd8890_v13) == 0x60, "Struct_140dd8890_v13 layout");
 }
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
-extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
-extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
-extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool a2);  // 140d35f00
-extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
+extern "C" long long GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
+extern "C" long long GFxCharacter_GetView3D(char* self, char checkAncestors);  // 140d35730
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
+extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool flag);  // 140d35f00
+extern "C" void GScreenToWorld_GetWorldPoint(void* self, float* ptOut);  // 140def570
 
 namespace {
 struct Matrix2D {
@@ -65,7 +65,7 @@ struct Point2F {
 };
 }  // namespace
 
-extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* a2, GFxCharacter__TopMostParams* characterTopMostParams) {
+extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* point /* src: GUESS (medium) */, GFxCharacter__TopMostParams* characterTopMostParams) {
     typedef bool (*VFunc20)(void*);
     typedef char* (*VFuncA8)(void*);
     typedef bool (*VFunc88)(void*, float*, bool);
@@ -104,7 +104,7 @@ extern "C" GFxButtonCharacter* sub_140dd8890(GFxButtonCharacter* self, float* a2
         char* r2 = (*(VFuncA8*)(*(char**)self + 0xA8))(self);
         GScreenToWorld_GetWorldPoint(r2 + 0x110, &pt0.x);
     } else {
-        GMatrix2D_TransformByInverse(mat0.m, &pt0.x, a2);
+        GMatrix2D_TransformByInverse(mat0.m, &pt0.x, point);
     }
 
     Struct_140dd66e0* unk110 = (Struct_140dd66e0*)self->unk110;

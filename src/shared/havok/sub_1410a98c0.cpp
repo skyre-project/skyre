@@ -61,8 +61,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void* bhkCompressedMeshShapeData_ctor(void* p);  // 1410a7c20
-extern "C" void hkpCompressedMeshShape_SetFromData(void* a1, void* a2);  // 1410a8230
-extern "C" unsigned int VisitNodeTree_aaf10(void* a1, void* a2);  // 1410aaf10
+extern "C" void hkpCompressedMeshShape_SetFromData(void* self, void* data);  // 1410a8230
+extern "C" unsigned int VisitNodeTree_aaf10(void* node, void* visitor);  // 1410aaf10
 extern "C" void* sub_1410ac0e0(void* a1, void* a2);
 
 namespace {

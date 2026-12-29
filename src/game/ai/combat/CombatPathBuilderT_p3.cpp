@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1408c6500_self) == 0x230, "Struct_1408c6500_self lay
 extern "C" char DAT_14369ac98[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141964648[];
-extern "C" CombatNavmeshSearch* CombatNavmeshSearch_ctor(CombatNavmeshSearch* p1, void* p2, void* p3);  // 1408e1d60
+extern "C" CombatNavmeshSearch* CombatNavmeshSearch_ctor(CombatNavmeshSearch* self, void* actor, void* navmeshRef);  // 1408e1d60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPathingRequestGeneric* CombatPathingGoalPolicySearchWander_Setup(void* p, CombatNavmeshSearchT* q);  // 1408c9eb0
 extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* p, void* q);  // 1408e4420

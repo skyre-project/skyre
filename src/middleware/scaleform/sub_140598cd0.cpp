@@ -13,7 +13,7 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void BSPlatform_DispatchListenerEvent(unsigned code, void* arg2, unsigned arg3);  // 1415bb460
-extern "C" __int64 NotifyContentInstallResult(void* self, int a1);  // 1405971f0
+extern "C" __int64 NotifyContentInstallResult(void* self, int flag);  // 1405971f0
 
 extern "C" int DAT_143210f88;
 extern "C" int DAT_143210f8c;
@@ -21,7 +21,7 @@ extern "C" char* DAT_143210f90;
 extern "C" char* DAT_143210fa0;
 extern "C" char DAT_141b58020[];
 
-extern "C" __int64 sub_140598cd0(int a1) {
+extern "C" __int64 sub_140598cd0(int flag /* src: GUESS (medium) */) {
     void* blk[3] = {0, 0, 0};
     BSPlatform_DispatchListenerEvent(0x18, &blk[0], 0);
     // retail: ONE record at rsp+0x40 {u32 a, u32 b, BSString +8, BSString +0x18}; sub_1405971f0 reads 0x20 through v8
@@ -45,7 +45,7 @@ extern "C" __int64 sub_140598cd0(int a1) {
     s2.pad = 0;
     const char* src2 = g_InitializeGlobalState_data_3 ? g_InitializeGlobalState_data_3 : str_Empty_19;
     BSString_Set_0d710(&s2, src2, 0);
-    __int64 result = NotifyContentInstallResult(v8, a1);
+    __int64 result = NotifyContentInstallResult(v8, flag);
     char* v5 = (char*)blk[0];
     if (v5) {
         if ((((unsigned long long)blk[2] - (unsigned long long)blk[0]) & ~7ULL) >= 0x1000) {

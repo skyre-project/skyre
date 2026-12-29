@@ -153,7 +153,7 @@ struct Struct_1415f6e90_entry {
 };
 static_assert(sizeof(Struct_1415f6e90_entry) == 0xB0, "Struct_1415f6e90_entry layout");
 }
-extern "C" void ReportContentAction(unsigned code, void* a2, void* a3);  // 1415c1500
+extern "C" void ReportContentAction(unsigned code, void* content, void* argument);  // 1415c1500
 struct Str;
 struct Vec32;
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0

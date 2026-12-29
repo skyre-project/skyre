@@ -2,7 +2,7 @@
 // sub_140a7d4f0: unpack std::string (begin, end) and forward to sub_140a8e340
 #include <stdint.h>
 
-extern "C" void* Json_Value_resolveReference_8e340(void** a1, const char* a2, const char* a3);  // 140a8e340
+extern "C" void* Json_Value_resolveReference_8e340(void** dst, const char* a2, const char* end);  // 140a8e340
 
 namespace {
 struct SsoString {

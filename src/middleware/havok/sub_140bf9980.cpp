@@ -105,7 +105,7 @@ extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void* self, void* out);
 extern "C" int hkJobQueue_getQueueIndexForJob(void* self, void* out);  // 140bf9f00
 extern "C" void hkQueue_hkJobQueue_JobQueueEntry_enqueue(void* blk, void* src);  // 140bfa3f0
 extern "C" void hkQueue_hkJobQueue_JobQueueEntry_setCapacity(void* blk, unsigned int cap);  // 140bfa940
-extern "C" int hkJobQueue_findJobInternal(void* self, int idx, void* list, int a4, void* a3);  // 140bfa570
+extern "C" int hkJobQueue_findJobInternal(void* self, int idx, void* list, int waitStatus, void* jobOut);  // 140bfa570
 
 extern "C" unsigned int sub_140bf9980(hkJobQueue* lpCriticalSection, unsigned char* oldJob /* name src: FO4_PDB */, Struct_1410db0c0* jobOut /* name src: FO4_PDB */, int waitStatus /* name src: FO4_PDB */) {
     int v26[4];

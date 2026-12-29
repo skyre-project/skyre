@@ -1,6 +1,6 @@
 // name: bnet::Mods::DeleteGetCuratedListResponse_141358cc0  // src: GUESS (confidence: medium) (runs the destructor bnet::Mods::GetCuratedListResponse::~GetCuratedListResponse and frees the object)
 #include "global_names.h"  // global names
-extern "C" void* bnet_Mods_GetCuratedListResponse_dtor(void* a1);  // 141359ff0
+extern "C" void* bnet_Mods_GetCuratedListResponse_dtor(void* self);  // 141359ff0
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 

@@ -152,7 +152,7 @@ static_assert(sizeof(Struct_1403b5750_nextNode) == 0x10, "Struct_1403b5750_nextN
 }
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void* BSSimpleList_RANK_DATA_RemoveAll(void* a1, void* (*a2)(void*, long long), long long a3);  // 1403b66a0
+extern "C" void* BSSimpleList_RANK_DATA_RemoveAll(void* list, void* (*a2)(void*, long long), long long a3);  // 1403b66a0
 extern "C" void sub_1403b6330(SimpleListNode* node, void** pp, void*, unsigned long long);
 namespace {
 // Struct_1403b5b70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -261,7 +261,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float Calendar_GetDaysPassedExact(void*);  // 140646020
 extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(void*, bool);  // 14069cf00
 extern "C" void TESReactionForm_SetReaction(void* a, long long b, int c);  // 1401efe90
-extern "C" void TESReactionForm_ModReaction(void* p, long long a2, int a3);  // 1401f0130
+extern "C" void TESReactionForm_ModReaction(void* p, long long modTarget, int modDelta);  // 1401f0130
 extern "C" int FactionReactionsFunctor(void*);  // 1403b5b70
 extern "C" TESDataHandler* DAT_14219ded8;
 namespace {

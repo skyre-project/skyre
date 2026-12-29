@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1406f49f0_v4) == 0x248, "Struct_1406f49f0_v4 layout"
 struct Opaque_1406f45c0_ctx;
 
 extern "C" bool Actor_IsTalking(Actor* self);  // 1406754b0
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* p1, Actor* p2, unsigned int p3, unsigned int p4, TESForm* p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned int p3, unsigned int p4, TESForm* form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 

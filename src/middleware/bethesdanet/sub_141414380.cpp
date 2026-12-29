@@ -40,14 +40,14 @@ extern "C" void sub_1413d4070();
 extern "C" void AddSessionTokenHeader(void* self, void* pair, int flag);  // 1413d49e0
 extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* name);  // 1413d45f0
 
-extern "C" char* sub_141414380(Struct_14134dc00* self, void** a2, void** a3) {
+extern "C" char* sub_141414380(Struct_14134dc00* self, void** session /* src: GUESS (medium) */, void** arguments /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x10, str_getLoginToken, 0, 0, 1);
     self->unk00 = bnet_SessionResumeTokenRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a3[0];
-    self->unk23030 = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    self->unk23028 = arguments[0];
+    self->unk23030 = arguments[1];
+    arguments[0] = 0;
+    arguments[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_14630(self);
     const wchar_t* v10 = L"application/json";
@@ -58,16 +58,16 @@ extern "C" char* sub_141414380(Struct_14134dc00* self, void** a2, void** a3) {
     void* copy[2];
     copy[0] = 0;
     copy[1] = 0;
-    Struct_141414380_v6* sessionBlock = (Struct_141414380_v6*)a2[1];
+    Struct_141414380_v6* sessionBlock = (Struct_141414380_v6*)session[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
-        sessionBlock = (Struct_141414380_v6*)a2[1];
+        sessionBlock = (Struct_141414380_v6*)session[1];
     }
-    copy[0] = a2[0];
+    copy[0] = session[0];
     copy[1] = sessionBlock;
     AddSessionTokenHeader(self, copy, 0);
     bnet_Request_AddMaskedResponseField(self, str_response);
-    Struct_141414380_v7* releasedBlock = (Struct_141414380_v7*)a2[1];
+    Struct_141414380_v7* releasedBlock = (Struct_141414380_v7*)session[1];
     if (releasedBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {
             (*(void (**)(void*))(releasedBlock->unk00))(releasedBlock);

@@ -38,7 +38,7 @@ extern "C" char* BSGraphics_GetVolumetricLightingDefaults(void);  // 141530c50
 extern "C" void sub_14158b1b0(BSImagespaceShaderISCompositeLensFlare* a, void* b);
 extern "C" void sub_14158b280(BSImagespaceShaderISCompositeLensFlareVolumetricLighting* a, void* b);
 extern "C" void sub_14158b0e0(BSImagespaceShader* a, void* b);
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 
 extern "C" long long sub_141540ae0(Struct_141540ae0_targets* targets /* src: GUESS (medium) */, long long a2 /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */) {
     __m128i constVec;  // src: GUESS (medium)

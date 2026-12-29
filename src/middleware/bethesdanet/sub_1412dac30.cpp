@@ -17,15 +17,15 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_1412dac30(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* a3) {
+extern "C" long long sub_1412dac30(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* callback /* src: GUESS (low) */) {
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
-    *(long long*)(*a3 + 0x90) = a2;
-    *(long long*)(*a3 + 0x78) = self->operation;
+    *(long long*)(*callback + 0x90) = a2;
+    *(long long*)(*callback + 0x78) = self->operation;
     Rec r;
-    r.obj = *a3;
-    r.fn = (void (*)(long long))a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    r.obj = *callback;
+    r.fn = (void (*)(long long))callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     char tmp[8];
     void* v = bnet_GetCallbackQueue(tmp);
     bnet_JobQueueSet_Push_dd9e0(v, &r);

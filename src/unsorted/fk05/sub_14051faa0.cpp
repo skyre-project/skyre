@@ -80,9 +80,9 @@ struct RefPtr {
 };
 }  // namespace
 
-extern "C" void ReadBitArrayFromStream(void* a1, unsigned long long a2, unsigned long long a3, void* a4);  // 14051d2a0
-extern "C" unsigned int BSResource_AcquireCachedResource(void* a1, void* a2, void* a3, void* a4, void* a5);  // 14051f660
-extern "C" char CompareAndSwapSmartPointer(void* a1, void* a2, void* a3);  // 140520ba0
+extern "C" void ReadBitArrayFromStream(void* streamPtr, unsigned long long unusedArg2, unsigned long long unusedArg3, void* outHolder);  // 14051d2a0
+extern "C" unsigned int BSResource_AcquireCachedResource(void* unused, void* cacheSlot, void* a3, void* factory, void* outRef);  // 14051f660
+extern "C" char CompareAndSwapSmartPointer(void* owner, void* newPtr, void* outPtr);  // 140520ba0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 namespace {

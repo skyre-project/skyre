@@ -320,8 +320,8 @@ extern "C" long DAT_14333874c;
 extern "C" unsigned DAT_143338748;
 extern "C" int DAT_1420d2430;
 extern "C" long long DAT_1420d2438;
-extern "C" void bhkCharacterController_ctor(void* self, bhkCharacterControllerCinfo* a2);  // 141063880
-extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* a1, char* a2);  // 1410dd3d0
+extern "C" void bhkCharacterController_ctor(void* self, bhkCharacterControllerCinfo* cinfo);  // 141063880
+extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* self, char* a2);  // 1410dd3d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg) throw(...);  // 140ce0a20
 namespace {
 struct LockExit {
@@ -347,12 +347,12 @@ extern "C" unsigned long long hkpCharacterProxy_getShapePhantom(char* a);  // 14
 extern "C" unsigned long long hkpWorldObject_GetProperty_668a0(int key, hkpWorldObject* obj);  // 1410668a0
 extern "C" unsigned long long bhkCharacterController_HandleBumpedCharacter(void* self, unsigned long long obj, void* p);  // 141066f50
 extern "C" void* DAT_14324f0a0;
-extern "C" void bhkCharacterController_Init(char* a1, const char* a2);  // 141067390
+extern "C" void bhkCharacterController_Init(char* self, const char* a2);  // 141067390
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
-extern "C" void* hkArrayBase_hkpConstraintChainInstance_pushBack(ahkpCharacterProxy* a1, bhkCharProxyController* a2);  // 140b9e410
-extern "C" char bhkCharacterController_SetBSReference(char* a1, unsigned a2, long long a3);  // 141064b30
+extern "C" void* hkArrayBase_hkpConstraintChainInstance_pushBack(ahkpCharacterProxy* self, bhkCharProxyController* alloc);  // 140b9e410
+extern "C" char bhkCharacterController_SetBSReference(char* self, unsigned a2, long long a3);  // 141064b30
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bce08[];
@@ -384,7 +384,7 @@ __forceinline void releaseRef(char* p) {
 extern "C" char* hkpCharacterProxy_GetManifoldAddress(char* a);  // 140b9dd70
 extern "C" void ahkpCharacterProxy_RemoveEntityListeners(char* a);  // 1410deb70
 extern "C" void sub_140b9dda0(char* a, char* b);
-extern "C" void hkVector4_setRotatedDir(__m128* a1, const __m128* a2, const __m128* a3);  // 140aa7180
+extern "C" void hkVector4_setRotatedDir(__m128* result, const __m128* columns, const __m128* direction);  // 140aa7180
 extern "C" char DAT_1419ba670[];
 extern "C" char* sub_140b9dd80(char* a);
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0

@@ -2,11 +2,11 @@
 // sub_140b4cda0: hkpRigidBody ctor wrapper -- base init, set vptr, return this.
 #include "types/hkpRigidBody.h"
 #include "global_names.h"
-extern "C" void hkpEntity_ctor_4b930(void* self, int a2);  // 140b4b930
+extern "C" void hkpEntity_ctor_4b930(void* self, int flag);  // 140b4b930
 extern "C" char DAT_1419ebbe8[];
 
-extern "C" void* sub_140b4cda0(hkpRigidBody* a1, int a2) {
-    hkpEntity_ctor_4b930(a1, a2);
+extern "C" void* sub_140b4cda0(hkpRigidBody* a1, int flag /* src: GUESS (medium) */) {
+    hkpEntity_ctor_4b930(a1, flag);
     *(void**)a1 = hkpRigidBody_vftable;
     return a1;
 }

@@ -241,7 +241,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void* Projectile_dtor_f8e30(Projectile* self);  // 1407f8e30
 extern "C" char DAT_14331c4c8[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" char Actor_GetLOSPosition(unsigned* a1, char* a2, float* a3);  // 1407f6b00
+extern "C" char Actor_GetLOSPosition(unsigned* handle, char* target, float* outPos);  // 1407f6b00
 extern "C" float DAT_1420a74d8;
 extern "C" float DAT_1417fde5c;
 namespace {
@@ -292,7 +292,7 @@ struct Pair {
 };
 }
 extern "C" bool Projectile_IsValidImpact(TESObjectREFR* a, char* eff, Projectile* p3, void* p4);  // 1408002d0
-extern "C" __int64 Projectile_AddImpact(Projectile* a1, TESObjectREFR* a2, int* a3, int* a4, char* a5, int a6, bool a7);  // 140800410
+extern "C" __int64 Projectile_AddImpact(Projectile* self, TESObjectREFR* touched, int* location, int* normal, char* collidableData, int shapeKey, bool isSpellCast);  // 140800410
 extern "C" float DAT_1417f423c;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
@@ -311,9 +311,9 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" bool IsDynamicMotionType(int* a1);  // 14105a590
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, char* a2, bool a3);  // 1404047c0
-extern "C" void bhkRigidBody_SetLinearImpulse(char* a1, char* a2);  // 141058f10
+extern "C" void bhkRigidBody_SetLinearImpulse(char* self, char* a2);  // 141058f10
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
-extern "C" void bhkRigidBody_SetAngularImpulse(char* a1, char* a2);  // 141058fb0
+extern "C" void bhkRigidBody_SetAngularImpulse(char* self, char* a2);  // 141058fb0
 extern "C" void* Projectile_GetMaterialAtImpact(char* a, void* b, char* c, int d);  // 1407ff170
 namespace {
 struct Functor {  // rbp-0x70: {vtable, array}; the vtable is reset to the base after the call
@@ -622,12 +622,12 @@ bhkShape* ConeProjectile::GetCollisionShape() {
 
 // sub_1407e1fd0  name: ConeProjectile::AddImpact  // src: COMMONLIB (vtable slot 0xbd: void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override)
 // sub_1407e1fd0: gate on sub_1408002d0, forward to sub_140800410, clear this+0x1E0 under flag conditions.
-__int64 ConeProjectile::AddImpact(TESObjectREFR* ref, void* targetLoc /* src: GUESS (medium) (COMMONLIB a_targetLoc) */, void* velocity /* src: GUESS (medium) (COMMONLIB a_velocity) */, char* collidable /* src: GUESS (low) (COMMONLIB a_collidable) */, int arg6 /* src: GUESS (medium) (COMMONLIB a_arg6) */, bool arg7 /* src: GUESS (low) (COMMONLIB a_arg7) */) {
+__int64 ConeProjectile::AddImpact(TESObjectREFR* ref, void* targetLoc /* src: GUESS (medium) (COMMONLIB a_targetLoc) */, void* velocity /* src: GUESS (medium) (COMMONLIB a_velocity) */, char* collidable /* src: GUESS (low) (COMMONLIB a_collidable) */, int shapeKey /* src: GUESS (medium) (COMMONLIB a_arg6) */, bool isSpellCast /* src: GUESS (low) (COMMONLIB a_arg7) */) {
     SKD_FN(1407e1fd0);
     // Gate: the helper must accept this impact before the base AddImpact runs.
     if (!Projectile_IsValidImpact(ref, collidable, this, this->data.objectReference))
         return 0;
-    __int64 handled /* src: GUESS (medium) (holds base AddImpact result) */ = Projectile_AddImpact(this, ref, (int*)targetLoc, (int*)velocity, collidable, arg6, arg7);
+    __int64 handled /* src: GUESS (medium) (holds base AddImpact result) */ = Projectile_AddImpact(this, ref, (int*)targetLoc, (int*)velocity, collidable, shapeKey, isSpellCast);
     // Clear the cone timer only when an impact was recorded and the flag gates pass.
     if (handled && (this->impacts.next || this->impacts.item) && (*(unsigned char*)&this->flags & 1) != 0 && (this->flags & 2) == 0) {
         this->impactResult = 0;

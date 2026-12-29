@@ -3,7 +3,7 @@
 // bit 4 of +0x96 is set) calls sub_140d599d0(self, +0x118).
 // retail runs it before the main menu. From the bytes.
 #include "types/GFxSprite.h"
-extern "C" char GFxASCharacter_ModifyOptimizedPlayList_599d0(char* a1, void* a2);  // 140d599d0
+extern "C" char GFxASCharacter_ModifyOptimizedPlayList_599d0(char* self, void* movieRoot);  // 140d599d0
 
 extern "C" void sub_140d66930(GFxSprite* self, int a2) {
     unsigned short w = self->Flags;

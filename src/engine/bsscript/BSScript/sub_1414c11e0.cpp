@@ -77,12 +77,12 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" void BSScript_Object_UnlockForRunning(void* a1, void* a2);  // 14148f380
+extern "C" void BSScript_Object_UnlockForRunning(void* self, void* node);  // 14148f380
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350: BSScript::Stack::Dtor
-extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* a1);  // 14149e420
-extern "C" bool BSScript_Stack_LoadStack(void* stack, BSMemStorage* stream, char* a3, char* a4, void* a5, bool* outOk);  // 14149f7c0
-extern "C" unsigned long long* sub_1414cd090(char* a1, unsigned long long* a2, unsigned long long* a3);
+extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* self);  // 14149e420
+extern "C" bool BSScript_Stack_LoadStack(void* stack, BSMemStorage* stream, char* a3, char* log, void* a5, bool* outOk);  // 14149f7c0
+extern "C" unsigned long long* sub_1414cd090(char* map, unsigned long long* outIter, unsigned long long* iter);
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
 
 namespace {

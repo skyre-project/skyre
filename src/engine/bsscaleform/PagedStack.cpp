@@ -2,7 +2,7 @@
 // Layout: types/PagedStack.h
 #include "types/PagedStack.h"
 #include <stdint.h>
-extern "C" void GArrayDataBase_Reserve(void* a1, void* a2, unsigned long long a3);  // 140d173e0
+extern "C" void GArrayDataBase_Reserve(void* self, void* a2, unsigned long long newCapacity);  // 140d173e0
 namespace {
 
 struct PagedStack_140d17220 {

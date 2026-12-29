@@ -34,16 +34,16 @@ struct Struct_141398430_target {
 static_assert(sizeof(Struct_141398430_target) == 0x88, "Struct_141398430_target layout");
 }
 
-extern "C" void* bnet_Buffer_Close_90cc0(void** a1);  // 141390cc0
-extern "C" unsigned long long bnet_NotificationUser_Reconnect(char* a1);  // 141395680
-extern "C" void bnet_NotificationUser_NotifyError(char* a1, const char* a2, unsigned short a3, unsigned long long a4, const char* a5);  // 1413972d0
-extern "C" void FixedVector_clear_9b8d0(long long* a1);  // 14139b8d0
+extern "C" void* bnet_Buffer_Close_90cc0(void** self);  // 141390cc0
+extern "C" unsigned long long bnet_NotificationUser_Reconnect(char* self);  // 141395680
+extern "C" void bnet_NotificationUser_NotifyError(char* a1, const char* str, unsigned short messageId, unsigned long long error, const char* message);  // 1413972d0
+extern "C" void FixedVector_clear_9b8d0(long long* self);  // 14139b8d0
 extern "C" void crt_Lock_shared_ptr_spin_lock();  // 1415a6ef6
 extern "C" void crt_Unlock_shared_ptr_spin_lock();  // 1415a6efc
 extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260
 extern "C" void bnet_Connection_StartSend(void* a1, void* a2);  // 141421990
-extern "C" void* sub_141391bc0(void* a1, void* a2);
+extern "C" void* sub_141391bc0(void* self, void* result);
 
 extern "C" const char* DAT_141b134a0;
 extern "C" unsigned long long DAT_143356368;
@@ -86,19 +86,19 @@ struct TempArray {
 };
 }  // namespace
 
-extern "C" void sub_141398430(Struct_141398430_a1* a1) {
+extern "C" void sub_141398430(Struct_141398430_a1* self /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock();
-    Struct_141398430_ctrl* ctrl = (Struct_141398430_ctrl*)*(char**)&a1->unk28;
+    Struct_141398430_ctrl* ctrl = (Struct_141398430_ctrl*)*(char**)&self->unk28;
     if (ctrl) {
         _InterlockedIncrement(reinterpret_cast<volatile long*>((char*)&ctrl->unk08));
-        ctrl = (Struct_141398430_ctrl*)*(char**)&a1->unk28;
+        ctrl = (Struct_141398430_ctrl*)*(char**)&self->unk28;
     }
-    char* ptr = *(char**)&a1->unk20;
+    char* ptr = *(char**)&self->unk20;
     SharedPtrGuard sp{ptr, (char*)ctrl};
     crt_Unlock_shared_ptr_spin_lock();
 
     if (ptr) {
-        char* self_slot = (char*)a1;
+        char* self_slot = (char*)self;
         TempArray arr;
         sub_141391bc0(&self_slot, &arr);
 
@@ -110,7 +110,7 @@ extern "C" void sub_141398430(Struct_141398430_a1* a1) {
         view.m128i_u64[0] = reinterpret_cast<uint64_t>(data_ptr);
         view.m128i_u64[1] = arr.count;
 
-        Struct_141398430_target* target = (Struct_141398430_target*)*(char**)&a1->unk20;
+        Struct_141398430_target* target = (Struct_141398430_target*)*(char**)&self->unk20;
         {
             SRWSharedGuard lockGuard((char*)&target->unk80);
             void* cb = *(void**)&target->unk78;
@@ -120,7 +120,7 @@ extern "C" void sub_141398430(Struct_141398430_a1* a1) {
             }
         }
 
-        bnet_NotificationUser_NotifyError((char*)a1, kInternalNotificationSystem, 0xFFFF, 0x7000000000002ULL, "Notification Resumed");
+        bnet_NotificationUser_NotifyError((char*)self, kInternalNotificationSystem, 0xFFFF, 0x7000000000002ULL, "Notification Resumed");
         FixedVector_clear_9b8d0(reinterpret_cast<long long*>(&arr));
 
         char* cur = arr.begin;
@@ -141,6 +141,6 @@ extern "C" void sub_141398430(Struct_141398430_a1* a1) {
             }
         }
     } else {
-        bnet_NotificationUser_Reconnect((char*)a1);
+        bnet_NotificationUser_Reconnect((char*)self);
     }
 }

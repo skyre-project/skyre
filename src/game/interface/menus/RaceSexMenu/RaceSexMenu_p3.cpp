@@ -387,7 +387,7 @@ static_assert(sizeof(Struct_14096d6d0_lst) == 0x18, "Struct_14096d6d0_lst layout
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
 struct BSStringPool__Entry;
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" long long ReleaseGFxValueArray(char* entries, ptrdiff_t count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -689,19 +689,19 @@ extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BGSHeadPart_TestFlags(char* a);  // 1403909e0
-extern "C" bool BGSHeadPart_GetIsValidForRace(char* a1, TESForm* a2);  // 140390a20
-extern "C" void QuickSortByStringKey(char* a1, void* a2, unsigned lo, unsigned hi);  // 140972170
+extern "C" bool BGSHeadPart_GetIsValidForRace(char* self, TESForm* a2);  // 140390a20
+extern "C" void QuickSortByStringKey(char* arr, void* a2, unsigned lo, unsigned hi);  // 140972170
 extern "C" unsigned BSTArray_AppendRecord(void* list, const void* rec);  // 140973210
-extern "C" void RaceSexMenu_FindTintIndex(void* a1, void* a2, unsigned int a3, float* a4, float* a5);  // 1409713a0
-extern "C" unsigned int PlayerCharacter_GetNumTints(PlayerCharacter* a1, int a2);  // 14075d060
-extern "C" long long RaceSexMenu_ApplyHeadPartSelection(char* a1, unsigned int a2, unsigned int a3, unsigned long long* a4, long long* a5);  // 14096c230
-extern "C" long long sub_14096c340(char* a1, unsigned a2, unsigned a3);
-extern "C" void RaceSexMenu_SetSliderValue_6c470(char* a1, float a2, unsigned int a3);  // 14096c470
-extern "C" void* sub_14096ca90(char* a1, unsigned int a2, unsigned int a3);
+extern "C" void RaceSexMenu_FindTintIndex(void* self, void* targetNpc, unsigned int tintType, float* outPresetIndex, float* outWeightIndex);  // 1409713a0
+extern "C" unsigned int PlayerCharacter_GetNumTints(PlayerCharacter* self, int tintType);  // 14075d060
+extern "C" long long RaceSexMenu_ApplyHeadPartSelection(char* self, unsigned int index, unsigned int entryIndex, unsigned long long* a4, long long* a5);  // 14096c230
+extern "C" long long sub_14096c340(char* self, unsigned a2, unsigned a3);
+extern "C" void RaceSexMenu_SetSliderValue_6c470(char* self, float value, unsigned int slotIndex);  // 14096c470
+extern "C" void* sub_14096ca90(char* self, unsigned int slot, unsigned int index);
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC* a, void* b, char*, int d, bool e);  // 1403bfe40
-extern "C" long long BSFaceGenUtils_UpdateBodyTintOnActor(TESForm* a1, long long a2);  // 14043d430
+extern "C" long long BSFaceGenUtils_UpdateBodyTintOnActor(TESForm* self, long long a2);  // 14043d430
 extern "C" void RaceSexMenu_OnTintingDataChanged(void* self);  // 14096be70
-extern "C" long long sub_1409044c0(void** a1);
+extern "C" long long sub_1409044c0(void** self);
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];

@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void EffectItem_GetDescription(void* rcx, void* out, void* r8, void* r9);  // 140148b40
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];

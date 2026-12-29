@@ -100,15 +100,15 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, long long b);  // 140d09c80
-extern "C" unsigned char GASEnvironment_GetVariable(GASEnvironment* self, long long* out, char* p, void*, long long a5, long long a6, int a7);  // 140d27e80
+extern "C" unsigned char GASEnvironment_GetVariable(GASEnvironment* self, long long* out, char* p, void*, long long ppnewTarget, long long powner, int excludeFlags);  // 140d27e80
 extern "C" void GArrayDataBase_GASString_Resize(void* p, unsigned int n);  // 140d007c0
 
-extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medium) */, long long a2) {
+extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medium) */, long long str /* src: GUESS (medium) */) {
     char* unk58 = (char*)self->unk58;
     if (!unk58)
         return 0;
     GASEnvironment* v6 = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
-    Struct_140cffee0_v7* stringNode = (Struct_140cffee0_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)v6->StringContext_pContext))->StringManager, a2);
+    Struct_140cffee0_v7* stringNode = (Struct_140cffee0_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)v6->StringContext_pContext))->StringManager, str);
     long long result = 0;
     Struct_140cffee0_v22* varname = (Struct_140cffee0_v22*)stringNode;
     ++stringNode->unk10;

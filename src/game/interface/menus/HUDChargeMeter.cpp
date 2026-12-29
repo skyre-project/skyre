@@ -22,16 +22,16 @@ namespace {
 struct RefObj;
 }
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void GFxValue_SetNull(char* a1, char a2);  // 1405b8130
-extern "C" long long GFxValue_SetNumber(char* a1, double a2);  // 140909030
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void GFxValue_SetNull(char* self, char a2);  // 1405b8130
+extern "C" long long GFxValue_SetNumber(char* self, double value);  // 140909030
 namespace {
 struct RefObj_140938200;
 }
 extern "C" void RefCountImpl_Release(RefObj_140938200* p);  // 140cf3250
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" unsigned long UI_GetTopMenu(char* a1, __int64* a2, int a3);  // 141169b40
+extern "C" unsigned long UI_GetTopMenu(char* self, __int64* a2, int a3);  // 141169b40
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_1420bac28;
 extern "C" float DAT_1420bac2c;

@@ -60,7 +60,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void BSResource_EntryQueue_Push(void* base, void* val, unsigned int count);  // 140509820
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" unsigned int sub_140509420(void* a1, void* a2, void* a3, BSResourceCacheSlot* a4, int a5);
+extern "C" unsigned int sub_140509420(void* self, void* holder, void* a3, BSResourceCacheSlot* out, int mode);
 extern "C" long long BSResource_ClaimCacheSlot(void* pool, BSResourceCacheSlot* node);  // 140507c50
 
 // Releases one reference on a queue entry whose state word (+0xc) packs the refcount (low 27 bits), a pending bit

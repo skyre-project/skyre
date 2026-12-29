@@ -125,12 +125,12 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" long long MakeContentImageName(char* a1, unsigned char c, Str* out);  // 14058a840
-extern "C" char sub_140604670(char* a1, char* a2);
-extern "C" unsigned char InstalledContent_HasEntry(char* a1, char* a2);  // 1406081b0
-extern "C" int* GetInstalledContentVersion(char* a1, int* a2, Rec* a3);  // 140a68d70
-extern "C" void* sub_140a68f30(char* a1, Rec* a2);
-extern "C" __int64 IsContentEnabled(char* a1, char* a2);  // 140a69070
+extern "C" long long MakeContentImageName(char* exc, unsigned char c, Str* out);  // 14058a840
+extern "C" char sub_140604670(char* query, char* filter);
+extern "C" unsigned char InstalledContent_HasEntry(char* self, char* a2);  // 1406081b0
+extern "C" int* GetInstalledContentVersion(char* a1, int* out, Rec* rec);  // 140a68d70
+extern "C" void* sub_140a68f30(char* self, Rec* rec);
+extern "C" __int64 IsContentEnabled(char* self, char* rec);  // 140a69070
 extern "C" long long sub_140a691e0(char* a1, char* a2);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -144,17 +144,17 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_14125d8d0(char* a1, void* a2);
 extern "C" void CopyPlatformEntries_AtOffset_0x240(char* a1, void* a2);  // 14125df30
 extern "C" void operator_delete_sized(void* p, uint64_t sz);  // 1415a743c
-extern "C" void sub_1415bcd00(char* a1);
-extern "C" void sub_1415bcd20(char* a1, char* a2);
-extern "C" long long sub_1415bd4e0(MarketplaceContentEntry* self, void* a2);
-extern "C" void* sub_1415bd560(MarketplaceContentEntry* a1, void* a2);
+extern "C" void sub_1415bcd00(char* self);
+extern "C" void sub_1415bcd20(char* self, char* entries);
+extern "C" long long sub_1415bd4e0(MarketplaceContentEntry* self, void* src);
+extern "C" void* sub_1415bd560(MarketplaceContentEntry* self, void* a2);
 extern "C" void* sub_1415bd590(MarketplaceContentEntry* self, void* a2);
-extern "C" char AddUniqueStringToVector(MarketplaceContentEntry* self, const char* a2);  // 1415bd630
+extern "C" char AddUniqueStringToVector(MarketplaceContentEntry* self, const char* name);  // 1415bd630
 extern "C" void sub_1415bd790(char* a, unsigned char b);
 extern "C" void sub_1415bd7a0(char* a, unsigned long long b);
 extern "C" void sub_1415bd7b0(char* a, unsigned long long b);
 extern "C" void MarketplaceContentEntry_SetSize(char* a, unsigned long long b);  // 1415bd7c0
-extern "C" void sub_1415bd7d0(MarketplaceContentEntry* a1, char a2);
+extern "C" void sub_1415bd7d0(MarketplaceContentEntry* self, char enable);
 extern "C" void sub_1415bd840(char* a, unsigned char b);
 extern "C" void sub_1415bd860(char* a, unsigned char b);
 extern "C" void sub_1415bd870(char* a, unsigned char b);
@@ -168,7 +168,7 @@ extern "C" void sub_1415bd900(char* a, unsigned char b);
 extern "C" void sub_1415bd910(char* a, unsigned long long b);
 extern "C" void sub_1415bd940(char* a, float b);
 extern "C" void sub_1415bd950(char* a, unsigned int b);
-extern "C" void MarketplaceContent_SetFileRecord(char* a1, char* a2);  // 1415bd960
+extern "C" void MarketplaceContent_SetFileRecord(char* self, char* a2);  // 1415bd960
 extern "C" void sub_1415bd9c0(char* a, unsigned int b);
 extern "C" void sub_1415bd9d0(char* a, unsigned char b);
 extern "C" void sub_1415bd9e0(char* a, unsigned char b);

@@ -75,15 +75,15 @@ struct Struct_140e9fc80_v9 {
 };
 static_assert(sizeof(Struct_140e9fc80_v9) == 0x30, "Struct_140e9fc80_v9 layout");
 }
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* a1, unsigned short* a2, short a3, short a4);  // 140ea0510
-extern "C" long long GFxGlyphSlotQueue_packGlyph_a0f60(GFxGlyphSlotQueue* a1, unsigned a2, unsigned a3, Struct_140ea0ae0* a4);  // 140ea0f60
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, unsigned short* band, short a3, short a4);  // 140ea0510
+extern "C" long long GFxGlyphSlotQueue_packGlyph_a0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth, unsigned glyphHeight, Struct_140ea0ae0* glyphSlot);  // 140ea0f60
 
-extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int a2, unsigned int slot /* src: GUESS (medium) */) {
+extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int glyphWidth /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (medium) */) {
     GFxGlyphSlotQueue* p = self;
     unsigned int unkF0 = p->NumUsedBands;
     unsigned int numSlots = unkF0;
     Struct_140e9fc80_v9* unk00;
-    if (!unkF0 || ((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)(unkF0 - 1)].unk06 < a2) {
+    if (!unkF0 || ((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)(unkF0 - 1)].unk06 < glyphWidth) {
         numSlots = unkF0;
         if ((unsigned long long)unkF0 < p->Bands_Size) {
             unsigned int slotInTexture = unkF0 % p->NumBandsInTexture;
@@ -105,10 +105,10 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int a2,
     }
     Struct_140e9fc80_v12* band = (Struct_140e9fc80_v12*)((char*)((Struct_140e9fc80_unkD0_el*)p->Bands)[(unsigned long long)(numSlots - 1)].unk00);
     unsigned int unk06 = band->unk06;
-    if (a2 > unk06)
+    if (glyphWidth > unk06)
         return nullptr;
-    unsigned int slotWidth = a2;
-    if (unk06 - a2 < a2)
+    unsigned int slotWidth = glyphWidth;
+    if (unk06 - glyphWidth < glyphWidth)
         slotWidth = band->unk06;
     Struct_140ea0ae0* unk0C = (Struct_140ea0ae0*)GFxGlyphSlotQueue_initNewSlot((char*)p, (unsigned short*)band, (short)(p->TextureWidth - unk06), (short)slotWidth);
     band->unk06 -= unk0C->unk44;
@@ -126,5 +126,5 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int a2,
     *(char**)&unk0C->unk30 = unk90;
     ((Struct_140e9fc80_unk90*)p->unk90)->unk28 = (char*)unk0C;
     p->unk90 = unk0C;
-    return (GFxGlyphNode*)GFxGlyphSlotQueue_packGlyph_a0f60(p, a2, slot, unk0C);
+    return (GFxGlyphNode*)GFxGlyphSlotQueue_packGlyph_a0f60(p, glyphWidth, slot, unk0C);
 }

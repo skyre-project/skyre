@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140a91490_rdi) == 0x20, "Struct_140a91490_rdi layout
 }
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char DAT_141b58020[];
-extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* self, long long a2);  // 140a92fa0
+extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* self, long long valueParam);  // 140a92fa0
 extern "C" void* std_write_78a60(void* p, unsigned char c);  // 140a78a60
 extern "C" void std_Insert_string(void* dst, const void* src, unsigned long long n);  // 140a7a870
 extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(Json__BuiltStyledStreamWriter* self, long long a2);  // 140a93840

@@ -95,7 +95,7 @@ extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 extern "C" char DAT_1420ced98[];  // NiMatrix3 identity (9 floats)
 
-extern "C" void IMovementState_GetTransform(char* a1, float* a2);  // 1411d66f0
+extern "C" void IMovementState_GetTransform(char* self, float* a2);  // 1411d66f0
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float p1, float p2, float p3, float* out);  // 14120e350

@@ -46,7 +46,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned long long GASValue_ToUInt32(char* v, long long ctx);  // 140d0eff0
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
-extern "C" long long GFxLogBase_GFxCharacter_LogScriptError(char* a1, long long a2, ...);  // 140d36170
+extern "C" long long GFxLogBase_GFxCharacter_LogScriptError(char* logBase, long long format, ...);  // 140d36170
 extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" char DAT_141a2b280[];

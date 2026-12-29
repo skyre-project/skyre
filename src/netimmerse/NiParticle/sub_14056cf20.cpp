@@ -21,8 +21,8 @@ struct ScrapArray {
 }  // namespace
 
 extern "C" float* CombatUtilities_GetCapsuleSupportPoint(void* out, void* a2, void* dir);  // 1405691d0
-extern "C" char GJKDoSimplex(void* a1, void* a2);  // 1405695b0
-extern "C" float* GetMinkowskiSupportDifference(void* out, void* a1, void* a2, void* dir);  // 14056aa80
+extern "C" char GJKDoSimplex(void* simplex, void* direction);  // 1405695b0
+extern "C" float* GetMinkowskiSupportDifference(void* out, void* shape, void* sphere, void* dir);  // 14056aa80
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0

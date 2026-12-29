@@ -35,14 +35,14 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce00[];
 
 }  // namespace
-extern "C" __int64 sub_140cbdac0(Struct_140cbdac0_a1* self /* src: GUESS (medium) */, __int64 a2, int a3) {
+extern "C" __int64 sub_140cbdac0(Struct_140cbdac0_a1* self /* src: GUESS (medium) */, __int64 allocation /* src: GUESS (low) */, int size /* src: GUESS (low) */) {
     ArrData* unk10 = (ArrData*)&self->unk10;
     if (unk10->count == (self->unk1C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, unk10, 0x10);
     Struct_140cbdac0_v6* allocationEntry = &unk10->data[(__int64)unk10->count];
     unsigned int result = unk10->count + 1;
     unk10->count = result;
-    allocationEntry->unk00 = a2;
-    allocationEntry->unk08 = a3;
+    allocationEntry->unk00 = allocation;
+    allocationEntry->unk08 = size;
     return result;
 }

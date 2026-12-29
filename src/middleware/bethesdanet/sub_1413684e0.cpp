@@ -58,9 +58,9 @@ extern "C" char off_141AF8360[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1413684e0(void* self, long long* a2, Struct_1413684e0_a3* a3, const wchar_t* a4) {
+extern "C" void* sub_1413684e0(void* self, long long* pair /* src: GUESS (low) */, Struct_1413684e0_a3* query /* src: GUESS (medium) */, const wchar_t* a4) {
     long long buf[506];
-    Struct_1413684e0_v8* searchCollectionUrl = (Struct_1413684e0_v8*)bnet_Mods_BuildSearchCollectionUrl(buf, a3);
+    Struct_1413684e0_v8* searchCollectionUrl = (Struct_1413684e0_v8*)bnet_Mods_BuildSearchCollectionUrl(buf, query);
     void* unk20 = (void*)((long long*)searchCollectionUrl)[0];
     if (((long long*)searchCollectionUrl)[2] == ((long long*)searchCollectionUrl)[0])
         unk20 = &searchCollectionUrl->unk20;
@@ -75,28 +75,28 @@ extern "C" void* sub_1413684e0(void* self, long long* a2, Struct_1413684e0_a3* a
     SP v16;
     v16.p = 0;
     v16.c = 0;
-    Struct_1413684e0_c* c = (Struct_1413684e0_c*)a2[1];
+    Struct_1413684e0_c* c = (Struct_1413684e0_c*)pair[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_1413684e0_c*)a2[1];
+        c = (Struct_1413684e0_c*)pair[1];
     }
-    v16.p = (void*)a2[0];
+    v16.p = (void*)pair[0];
     v16.c = (volatile long*)c;
     bnet_Request_AddSessionToken((Client*)self, v16, true);
-    if (*(char*)&a3->unk158) {
+    if (*(char*)&query->unk158) {
         SP copy;
         copy.p = 0;
         copy.c = 0;
-        Struct_1413684e0_c2* c2 = (Struct_1413684e0_c2*)a2[1];
+        Struct_1413684e0_c2* c2 = (Struct_1413684e0_c2*)pair[1];
         if (c2) {
             _InterlockedIncrement((volatile long*)&c2->unk08);
-            c2 = (Struct_1413684e0_c2*)a2[1];
+            c2 = (Struct_1413684e0_c2*)pair[1];
         }
-        copy.p = (void*)a2[0];
+        copy.p = (void*)pair[0];
         copy.c = (volatile long*)c2;
         AddLanguageHeader(self, copy);
     }
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)pair[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             void** vt = *(void***)controlBlock;

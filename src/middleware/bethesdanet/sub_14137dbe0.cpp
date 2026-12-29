@@ -31,15 +31,15 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" void bnet_Messages_DeleteMessageNode_7b9c0(void* p);  // 14137b9c0
 extern "C" void* bnet_Messages_NewListResponse();  // 14137bab0
-extern "C" void* bnet_Callback_SetAnswer_7bd10(char* a1, void** a2);  // 14137bd10
+extern "C" void* bnet_Callback_SetAnswer_7bd10(char* self, void** answer);  // 14137bd10
 extern "C" void bnet_Messages_ListRequest_StoreErrorMessage(void* a1, void* a2);  // 14137e3a0
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char ConvertMultiMessage(const char* a1, char* a2, char* a3, const char* a4);  // 141411800
+extern "C" char ConvertMultiMessage(const char* json, char* message, char* error, const char* request);  // 141411800
 
 extern "C" unsigned int DAT_1420d5040;
 

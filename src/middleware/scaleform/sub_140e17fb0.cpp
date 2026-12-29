@@ -22,14 +22,14 @@ extern "C" void RefCountImpl_AddRef(void* a);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* a);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 
-extern "C" char* sub_140e17fb0(GFxFontResource* self, GFxFontData* pfont, void* a3) {
+extern "C" char* sub_140e17fb0(GFxFontResource* self, GFxFontData* pfont, void* binding /* src: GUESS (low) */) {
     (*(void**)self) = GFxResource_vftable;
     self->RefCount = 1;
     (*(void**)self) = GFxFontResource_vftable;
     self->pLib = 0;
     self->pFont = 0;
     self->pTGData = 0;
-    self->pBinding = a3;
+    self->pBinding = binding;
     GFxResourceKey_ctor_06980((char*)&self->unk30);
     if (pfont)
         RefCountImpl_AddRef(pfont);

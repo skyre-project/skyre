@@ -4,7 +4,7 @@
 #include "types/TESNPC.h"
 struct TESNPC;
 
-extern "C" TESNPC* TESNPC_dtor_cbca0(TESNPC* self, char a2);  // 1403cbca0
+extern "C" TESNPC* TESNPC_dtor_cbca0(TESNPC* self, char deleteFlags);  // 1403cbca0
 
 extern "C" TESNPC* sub_1403cbaa8(BSTEventSink* self, char deleteFlags /* src: GUESS (medium) */) {
     return TESNPC_dtor_cbca0(reinterpret_cast<TESNPC*>((char*)self - 0x188), deleteFlags);

@@ -22,7 +22,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GFxASCharacter_dtor(void* self);  // 140d30720
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140dd6d20(void* self, char a2) {
+extern "C" void* sub_140dd6d20(void* self, char flags /* src: GUESS (medium) */) {
     GFxButtonCharacter* p = (GFxButtonCharacter*)self;
     *(char**)p = DAT_141a39110;
     void* rd = p->unk118;
@@ -57,8 +57,8 @@ extern "C" void* sub_140dd6d20(void* self, char a2) {
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, data);
     }
     GFxASCharacter_dtor(self);
-    if (a2 & 1) {
-        if (a2 & 4) {
+    if (flags & 1) {
+        if (flags & 4) {
             ((void (*)(void*, int))crt_global_delete)(self, 0x150);
         } else {
             void* mm = GMemory_pGlobalHeap;

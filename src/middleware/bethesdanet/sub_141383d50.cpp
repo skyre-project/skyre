@@ -4,9 +4,9 @@
 #include <stddef.h>
 #include <new>
 
-extern "C" void bnet_ServerAddress_ctor(void* a1);  // 141384130
+extern "C" void bnet_ServerAddress_ctor(void* self);  // 141384130
 extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
-extern "C" long long* bnet_FixedString_assign_84270(long long* a1, long long* a2);  // 141384270
+extern "C" long long* bnet_FixedString_assign_84270(long long* self, long long* other);  // 141384270
 
 namespace {
 struct Elem448 {

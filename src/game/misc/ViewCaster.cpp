@@ -321,19 +321,19 @@ extern "C" void bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter* sel
 extern "C" void bhkRefObject_SetPosition(char* self, void* arg);
 extern "C" void bhkWorld_LockForRead(char* a);
 extern "C" void bhkWorld_UnlockForRead(char* a);
-extern "C" void hkpWorld_LinearCast(hkpWorld* param_1, void* param_2, void* param_3, void* param_4, void* param_5);
+extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* param_2, void* param_3, void* param_4, void* param_5);
 extern "C" void QuickSortRecords_96300(void* collector);
 extern "C" char* TESHavokUtilities_FindCollidableObject(char* p);
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, void* obj, ...);
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);
-extern "C" unsigned char sub_140fcd130(char* p1, void* p2, void* p3, float p4, void* p5, char p6);
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);
+extern "C" unsigned char sub_140fcd130(char* self, void* p2, void* p3, float tolerance, void* target, char resetRoot);
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);
 extern "C" char* Actor_GetCharController(char* a);
 extern "C" void hkpAllRayHitTempCollector_Reset(void* self);
-extern "C" bool ViewCaster_IsActivatable(char* a1, char* a2);
-extern "C" bool TESContainer_ContainerCanHoldForm(char* a1);
-extern "C" bool MagicUtilities_IsValidTelekinesisRef(void* a1);
+extern "C" bool ViewCaster_IsActivatable(char* self, char* ref);
+extern "C" bool TESContainer_ContainerCanHoldForm(char* form);
+extern "C" bool MagicUtilities_IsValidTelekinesisRef(void* self);
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);
@@ -512,7 +512,7 @@ struct Struct_14040b1e0_refPtr {
 static_assert(sizeof(Struct_14040b1e0_refPtr) == 0x48, "Struct_14040b1e0_refPtr layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);
-extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* p1, void* p2);
+extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* self, void* out);
 // 140725300
 namespace {
 __forceinline void release_ref(Struct_14040b1e0_release_ref_obj* obj) {

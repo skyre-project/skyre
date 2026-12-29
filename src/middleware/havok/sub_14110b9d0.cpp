@@ -42,7 +42,7 @@ extern "C" long long hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int)
 
 // TLS-logged wrapper: records two timestamped entries around sub_14110b970, then tail-calls sub_140bf9980(a2, a3, a3, 0).
 struct Opaque_14110b9d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_14110b9d0(long long a1, Opaque_14110b9d0_a2* a2, Struct_1410db0c0* a3) {
+extern "C" long long sub_14110b9d0(long long a1, Opaque_14110b9d0_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* a3) {
     Struct_14110b9d0_tls* tls = (Struct_14110b9d0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b9d0_cur* cur = (Struct_14110b9d0_cur*)tls->unk08;
     if ((unsigned long long)cur < tls->unk18) {
@@ -63,5 +63,5 @@ extern "C" long long sub_14110b9d0(long long a1, Opaque_14110b9d0_a2* a2, Struct
         cur->unk08 = t;
         tls->unk08 = (unsigned long long)&cur->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(a2, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
 }

@@ -11,8 +11,8 @@
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
 extern "C" __declspec(noreturn) void std_vector_Xlen_073c0();
-extern "C" long long std_Destroy_range_02db0(char* a1, char* a2);  // 141302db0
-extern "C" unsigned long long* std_Uninitialized_move_07350(void* a1, char* a2, char* a3, unsigned long long* a4);  // 141307350
+extern "C" long long std_Destroy_range_02db0(char* first, char* last);  // 141302db0
+extern "C" unsigned long long* std_Uninitialized_move_07350(void* allocator, char* first, char* last, unsigned long long* to);  // 141307350
 
 namespace {
 struct SpElem {

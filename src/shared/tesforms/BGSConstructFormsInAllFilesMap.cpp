@@ -244,8 +244,8 @@ static_assert(sizeof(Struct_1401fc100_lockedRefSub) == 0x80, "Struct_1401fc100_l
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* AIProcess_ctor(void* self);  // 1406e66a0
-extern "C" void AIProcess_dtor(AIProcess* param_1);  // 1406f00a0
-extern "C" unsigned int ProcessLists_AddActorToTempChangeList(ProcessLists* param_1, Actor* param_2);  // 1407812e0
+extern "C" void AIProcess_dtor(AIProcess* self);  // 1406f00a0
+extern "C" unsigned int ProcessLists_AddActorToTempChangeList(ProcessLists* listOwner, Actor* actor);  // 1407812e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" int Actor_GetCurrentProcessType(Actor* self);  // 140675520
 extern "C" ProcessLists* DAT_14219e570;
@@ -376,7 +376,7 @@ void BGSConstructFormsInAllFilesMap::AddReference(TESObjectCELL* form /* src: GU
 
 // sub_1401fba60  name: BGSConstructFormsInAllFilesMap::AddReference  // src: LE_MAP (?AddReference@BGSConstructFormsInAllFilesMap@@QAEXPAVTESWorldSpace@@HHII@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1401fba60 (SkyrimSE.exe 1.7.104.0): as sub_1401fb910 but forwards to fa670 with 7 args (p3,p4,0,p5,p6)
-void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* src: GUESS (low) */, unsigned int arg3 /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */, unsigned int formKey /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */) {
+void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* src: GUESS (low) */, unsigned int keyLo /* src: GUESS (low) */, unsigned int keyHi /* src: GUESS (low) */, unsigned int formKey /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */) {
     SKD_FN(1401fba60);
     if (target != 0) {
         TESFile* entry = ((TESFile * (*)(void*, unsigned long long)) BGSConstructFormsInAllFilesMap_GetFileForFormID)(((Struct_1401fb790*)this), formKey);  // src: GUESS (medium)
@@ -422,7 +422,7 @@ void BGSConstructFormsInAllFilesMap::AddReference_1401fba60(TESForm* target /* s
                 void* resultOut = result;  // src: GUESS (low)
                 BSScatterTable_InsertOrAssign(&((Struct_1401fb790*)this)->unk08[0], &keyPtr, &resultOut, &hash);
             }
-            BGSConstructFormsInFileMap_AddCellForm_fa670(result, target, arg3, arg4, 0, formKey, arg6);
+            BGSConstructFormsInFileMap_AddCellForm_fa670(result, target, keyLo, keyHi, 0, formKey, arg6);
             // counter at +0x78 bumped on every successful forward
             ((Struct_1401fb790*)this)->unk78 = ((Struct_1401fb790*)this)->unk78 + 1;
         }

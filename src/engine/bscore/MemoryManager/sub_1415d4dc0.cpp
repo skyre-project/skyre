@@ -58,11 +58,11 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" long long* BSScaleformImageLoader_CreateImageFromPixels(long long a1, long long* a2, long long a3, int a4, int a5);  // 141173510
+extern "C" long long* BSScaleformImageLoader_CreateImageFromPixels(long long self, long long* outPtr, long long a3, int a4, int a5);  // 141173510
 extern "C" long long GImage_ReadPng_863d0(long long* a1, long long a2);  // 1411863d0
-extern "C" long long sub_1415d5110(const char* a1, long long* a2, float a3, float a4);
-extern "C" long long* sub_1415d5c60(long long* a1, const char* a2, unsigned* a3);
-extern "C" long long stbi_load_main(long long a1, int* a2, int* a3, int* a4);  // 1415de580
+extern "C" long long sub_1415d5110(const char* name, long long* ownerSlot, float a3, float a4);
+extern "C" long long* sub_1415d5c60(long long* out, const char* name, unsigned* params);
+extern "C" long long stbi_load_main(long long ctx, int* outW, int* outH, int* outComp);  // 1415de580
 
 extern "C" void* vtbl_1418ef390;
 extern "C" void* vtbl_141a9aed0;

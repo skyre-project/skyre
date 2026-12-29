@@ -22,7 +22,7 @@ struct StrView {
 extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" void DestroyObject_6b6b0(void*** a);  // 14146b6b0
-extern "C" void* bnet_WebSocketJobFull_StartWriting(char* a1, void* a2, StrView* a3, unsigned char a4, void* a5, long long* a6);  // 14146d930
+extern "C" void* bnet_WebSocketJobFull_StartWriting(char* a1, void* a2, StrView* a3, unsigned char opcode, void* a5, long long* a6);  // 14146d930
 
 extern "C" char off_141AE7B00[];
 extern "C" char off_141B1D960[];

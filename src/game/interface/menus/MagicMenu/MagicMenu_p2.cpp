@@ -114,14 +114,14 @@ struct BSStr {
 struct MemoryManager;
 struct VObj;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void ItemCard_SetForm(void* a1, void* a2);  // 140948740
+extern "C" void ItemCard_SetForm(void* self, void* a2);  // 140948740
 extern "C" void ItemCard_ExpandSurvivalTags(void* a1);  // 140949980
 extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
-extern "C" void GFxMovieView_CreateString(GFxMovieView* a1, void* a2, const char* a3);  // 14116f100
-extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);  // 14117a8a0
+extern "C" void GFxMovieView_CreateString(GFxMovieView* view, void* value, const char* text);  // 14116f100
+extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* self, void* fxResponseArgs);  // 14117a8a0
 extern "C" void* vtbl_14196f5d8[];
 extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
@@ -343,7 +343,7 @@ struct Struct_1409536f0_ownerRecord {
 static_assert(sizeof(Struct_1409536f0_ownerRecord) == 0x1B, "Struct_1409536f0_ownerRecord layout");
 }
 extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" char* DAT_1420af008;
 extern "C" char* DAT_1420af020;
 extern "C" char* DAT_1420abc78;

@@ -5,9 +5,9 @@ struct Opaque_140dccf50_a1;
 extern "C" void GASSharedObject_Flush_DataWriter_dtor(void*);  // 140dccbc0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140dccf50(Opaque_140dccf50_a1* a1, unsigned char a2) {
-    GASSharedObject_Flush_DataWriter_dtor(a1);
-    if (a2 & 1)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x20);
-    return a1;
+extern "C" void* sub_140dccf50(Opaque_140dccf50_a1* self /* src: GUESS (medium) */, unsigned char flags /* src: GUESS (medium) */) {
+    GASSharedObject_Flush_DataWriter_dtor(self);
+    if (flags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x20);
+    return self;
 }

@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1413c95c0_c3) == 0xC, "Struct_1413c95c0_c3 layout");
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Session_GameAccountExternalLinkRequest_ctor(void*, void*, void*, void*, void*, void*);  // 141437c80
-extern "C" void DeleteRequest_c9790(void** a1);  // 1413c9790
+extern "C" void DeleteRequest_c9790(void** self);  // 1413c9790
 
 namespace {
 struct Pair {
@@ -37,7 +37,7 @@ struct V18 {
 };
 }
 
-extern "C" void** sub_1413c95c0(void** a1, void** a2, void** a3, void* token /* src: GUESS (medium) */, unsigned int* providerPtr /* src: GUESS (medium) */, void* a6) {
+extern "C" void** sub_1413c95c0(void** a1, void** a2, void** a3, void* token /* src: GUESS (medium) */, unsigned int* providerPtr /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* h = g_bnet_ModDetails_dtor_pItem(0x23048);
     Pair pair;
     V18 providerCopy;
@@ -63,7 +63,7 @@ extern "C" void** sub_1413c95c0(void** a1, void** a2, void** a3, void* token /* 
     }
     copy.x = a2[0];
     copy.y = c2;
-    a1[0] = bnet_Session_GameAccountExternalLinkRequest_ctor(h, &copy, &pair, token, &providerCopy, a6);
+    a1[0] = bnet_Session_GameAccountExternalLinkRequest_ctor(h, &copy, &pair, token, &providerCopy, callback);
     a1[1] = (void*)DeleteRequest_c9790;
     return a1;
 }

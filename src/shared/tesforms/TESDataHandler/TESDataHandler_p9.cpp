@@ -308,12 +308,12 @@ struct Struct_1401bb980_dataHandler {
 };
 static_assert(sizeof(Struct_1401bb980_dataHandler) == 0x6D0, "Struct_1401bb980_dataHandler layout");
 }
-extern "C" bool TESObjectCELL_GetPersistentCell(TESObjectCELL* a0);  // 1402bb140
+extern "C" bool TESObjectCELL_GetPersistentCell(TESObjectCELL* self);  // 1402bb140
 extern "C" unsigned long long TESObjectCELL_GetDataXandY(Q a0, Q a1, Q a2);  // 1402bc660
-extern "C" unsigned long long TESForm_LookupFormByID(Q a0, Q a1, Q a2);  // 1401b4b50
-extern "C" TESObjectCELL* TESWorldSpace_GetPersistentCell(TESWorldSpace* a0);  // 140310820
+extern "C" unsigned long long TESForm_LookupFormByID(Q self, Q hi, Q lo);  // 1401b4b50
+extern "C" TESObjectCELL* TESWorldSpace_GetPersistentCell(TESWorldSpace* self);  // 140310820
 extern "C" void BSReadWriteLock_LockForRead(void* l);  // 140ce3250
-extern "C" unsigned long long BSCRC32_CRC_4Bytes(Q a0, Q a1);  // 140ce2570
+extern "C" unsigned long long BSCRC32_CRC_4Bytes(Q out, Q key);  // 140ce2570
 extern "C" void BSReadWriteLock_UnlockForRead(void* l);  // 140ce3510
 extern "C" long long DAT_1421a3668;
 extern "C" char DAT_1431df4d0[];
@@ -378,7 +378,7 @@ static_assert(sizeof(Struct_1401bfa00_subObj) == 0x20, "Struct_1401bfa00_subObj 
 // Opaque_1401bfa00_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401bfa00_outPtr;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" int sub_1401c55b0(void* self, void* p2);
+extern "C" int sub_1401c55b0(void* self, void* flagPtr);
 namespace {
 // Struct_1401bfa80_self_2: the part of an object this function uses; src: SHAPE (a view, used as TESDataHandler by the code it comes from or goes to, field names from there)
 struct Struct_1401bfa80_self_2 {

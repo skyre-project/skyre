@@ -96,7 +96,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a70f88[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long BSTriShape_CopyMembers(char* a1, char* a2, void* a3);  // 140ef1ba0
+extern "C" long long BSTriShape_CopyMembers(char* self, char* pkDest, void* kCloning);  // 140ef1ba0
 extern "C" BSTriShape* BSTriShape_ctor_f2250(BSTriShape* self);  // 140ef2250
 namespace {
 struct TagScope {
@@ -159,8 +159,8 @@ struct BSSubIndexTriShape_140ff5d10 {
 }
 typedef int (*StreamFn)(void*, void*, unsigned int, void*, unsigned int);
 extern "C" char DAT_141a70f88[];
-extern "C" void BSTriShape_ctor_f2200(char* self, void* a2, void* a3, short a4, int a5);  // 140ef2200
-extern "C" void* BSGeometry_OnVisible(char* a1, NiCullingProcess* a2, int32_t a3) throw(...);  // 140efc980
+extern "C" void BSTriShape_ctor_f2200(char* self, void* a2, void* a3, short vertexCount, int triangleCount);  // 140ef2200
+extern "C" void* BSGeometry_OnVisible(char* self, NiCullingProcess* process, int32_t a3) throw(...);  // 140efc980
 namespace {
 struct TagScope_140ff6990 {
     unsigned old;

@@ -72,12 +72,12 @@ struct SrcElem {
 extern "C" void** DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(char* a1, void* a2, void* a3, int a4, void* a5, ArrData* a6, char a7);  // 141133940
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(char* self, void* boxes, void* userData, int count, void* node, ArrData* leaves, char usesOldLeaves);  // 141133940
 extern "C" void hkAabbTree_collectNodePointers(char* a1, char* a2, int a3);  // 141134a70
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_collectNodes(char* a1, int a2, ArrData* a3, ArrData* a4);  // 1411351a0
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(char* a1, void* a2, int a3, unsigned int a4);  // 141135aa0
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_collectNodes(char* self, int firstNode, ArrData* a3, ArrData* a4);  // 1411351a0
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(char* self, void* node, int index, unsigned int next);  // 141135aa0
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode_Aabb16_35e50(char* a, char* b);  // 141135e50
-extern "C" __int64 hkAabbTreeNodeManager_releaseNode_372a0(char* a1, int a2);  // 1411372a0
+extern "C" __int64 hkAabbTreeNodeManager_releaseNode_372a0(char* self, int a2);  // 1411372a0
 
 extern "C" void sub_141136780(Struct_141136780_a1* a1) {
     ArrData arr4;

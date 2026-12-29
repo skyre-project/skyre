@@ -9,8 +9,8 @@
 struct MemoryManager;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" bhkConvexVerticesShape* bhkConvexVerticesShape_ctor_af440(bhkConvexVerticesShape* self, void* a2);  // 1410af440
-extern "C" long long hkpConvexVerticesShape_BuildGeometry_Scaled(long long a1, unsigned int a2, void* a3, void* a4, char a5);  // 1410ec380
+extern "C" bhkConvexVerticesShape* bhkConvexVerticesShape_ctor_af440(bhkConvexVerticesShape* self, void* shapeInfo);  // 1410af440
+extern "C" long long hkpConvexVerticesShape_BuildGeometry_Scaled(long long verts, unsigned int numVerts, void* planes, void* outArr, char scaleVerts);  // 1410ec380
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_1420bce08;

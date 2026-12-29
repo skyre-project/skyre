@@ -60,7 +60,7 @@ extern "C" char DAT_14331dde8[];
 extern "C" float DAT_141a53380;
 extern "C" float DAT_1417f4248;
 extern "C" __m128 DAT_1417ed6c0;
-extern "C" void SetRotateFromQuaternion(void* a1, const void* a2);
+extern "C" void SetRotateFromQuaternion(void* self, const void* a2);
 // 140221bd0
 namespace {
 struct TransformData {

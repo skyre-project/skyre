@@ -42,7 +42,7 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" BSPlatformNamedEntry* FindEntryByName_76ee0(const char* name, void* tbl);  // 140a76ee0
-extern "C" void BSTArray_BSFixedString_Assign(void* self, void* a5);  // 140a77480
+extern "C" void BSTArray_BSFixedString_Assign(void* self, void* srcArr);  // 140a77480
 extern "C" char DAT_1417f74c0[];
 extern "C" char DAT_141b58020[];
 

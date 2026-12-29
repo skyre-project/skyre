@@ -501,7 +501,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" unsigned char ExtraDataList_GetCanNotWear(char* s);  // 1401647c0
 extern "C" bool BGSBipedObjectForm_FillsBipedSlot(void* self, unsigned int slot);  // 1401d2170
 extern "C" int InventoryEntryData_GetValue(void** p);  // 1402289c0
-extern "C" long long* InventoryChanges_GetWornItem(long long* param_1, int param_2, char param_3, char param_4, char param_5);  // 140236bb0
+extern "C" long long* InventoryChanges_GetWornItem(long long* self, int selector, char param_3, char param_4, char param_5);  // 140236bb0
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* from, void* to, int is_ref);  // 1415a97da
 // 1415a97da
 namespace {

@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct BShkFloatController;
-extern "C" float BShkFloatController_GetRawValue(BShkFloatController* a1, void* a2);  // 140bdd230
+extern "C" float BShkFloatController_GetRawValue(BShkFloatController* self, void* a2);  // 140bdd230
 extern "C" char DAT_1418bc758[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 

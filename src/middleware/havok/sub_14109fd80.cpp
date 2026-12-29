@@ -46,10 +46,10 @@ struct HkObjE0 {
 };
 }
 
-extern "C" long long sub_14109fd80(HavokConstraintCinfoRecord* a1) {
+extern "C" long long sub_14109fd80(HavokConstraintCinfoRecord* cinfo /* src: GUESS (low) */) {
     TagScope scope(0x32);
-    if (!a1->constraintData) {
-        a1->constraintData = new HkObjE0();
+    if (!cinfo->constraintData) {
+        cinfo->constraintData = new HkObjE0();
     }
     return 0xE0;
 }

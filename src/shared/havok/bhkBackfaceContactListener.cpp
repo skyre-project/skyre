@@ -74,7 +74,7 @@ struct Struct_141094350_base {
 static_assert(sizeof(Struct_141094350_base) == 0x140, "Struct_141094350_base layout");
 }
 extern "C" hkpTriangleShape* bhkUtilFunctions_GetChildShape(void* a1, void* a2, unsigned int a3, void* a4, unsigned int a5);  // 141051b70
-extern "C" void* GetCdBodyShapeCollection(void* a1);  // 141051cc0
+extern "C" void* GetCdBodyShapeCollection(void* self);  // 141051cc0
 extern "C" __m128 sub_1410941a0(void* a1, void* a2, __m128* a3);
 
 // sub_1403fc870  name: bhkBackfaceContactListener::`scalar deleting destructor'  // src: LE_MAP (??_GbhkBackfaceContactListener@@UAEPAXI@Z, matched by vtable slot 0x3 of bhkBackfaceContactListener)

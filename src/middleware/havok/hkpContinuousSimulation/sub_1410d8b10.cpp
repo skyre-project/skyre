@@ -143,15 +143,16 @@ extern "C" void** DAT_1420bce08;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" void hkSweptTransformUtil_lerp2(__m128* a1, float a2, __m128* a3);  // 140c023c0
-extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* a1, void** a2, int a3, char* a4, void* a5, int a6);  // 1410d7820
-extern "C" void hkLs_collectAgentEntriesToProcess(void* a1, int a2, float a3, void* a4, void* a5);  // 1410d95f0
+extern "C" void hkSweptTransformUtil_lerp2(__m128* swept, float time, __m128* transform);  // 140c023c0
+extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* self, void** entries, int numEntries, char* collisionInput, void* island, int collisionQualityOverride);  // 1410d7820
+extern "C" void hkLs_collectAgentEntriesToProcess(void* a1, int a2, float time, void* a4, void* a5);  // 1410d95f0
 extern "C" char* sub_1410d9780(char* a, char* b, char* c);
 extern "C" char* sub_1410d97a0(char* a, char* b, char* c);
-extern "C" void hkAlgorithm_quickSortRecursive_d9990(void* a1, int a2, unsigned int a3, void* a4);  // 1410d9990
-extern "C" void hkAlgorithm_quickSortRecursive_d9b50(void* a1, int a2, unsigned int a3, void* a4);  // 1410d9b50
+extern "C" void hkAlgorithm_quickSortRecursive_d9990(void* arr, int lo, unsigned int hi, void* cmp);  // 1410d9990
+extern "C" void hkAlgorithm_quickSortRecursive_d9b50(void* arr, int lo, unsigned int hi, void* cmp);  // 1410d9b50
 
-extern "C" void sub_1410d8b10(hkpProcessCollisionInput* a1, int a2, float a3, ArrData* a4, void** a5, ArrData* a6, ArrData* a7) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410d8b10(hkpProcessCollisionInput* collisionInput /* src: GUESS (medium) */, int a2, float time /* src: GUESS (medium) */, ArrData* a4, void** a5, ArrData* a6, ArrData* a7) {
     LocalArray localArr;
     localArr.m_data = nullptr;
     localArr.m_size = 0;
@@ -182,35 +183,35 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* a1, int a2, float a3, Ar
             uint8_t* flags = (uint8_t*)*a5;
             if (flags[idx] == 0) {
                 flags[idx] = 1;
-                hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)body)->unk1B0, a3, (__m128*)((Struct_1410d8b10_body_2*)body)->unk170);
+                hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)body)->unk1B0, time, (__m128*)((Struct_1410d8b10_body_2*)body)->unk170);
             }
             (((uint8_t*)*a5))[body->unkFC] = 8;
-            hkLs_collectAgentEntriesToProcess(body, a2, a3, a5, &localArr);
+            hkLs_collectAgentEntriesToProcess(body, a2, time, a5, &localArr);
             ++i;
             off += 8;
         } while (i < a4->m_size);
         mem = localArr.m_data;
     }
 
-    __m128 saved60 = *(__m128*)&a1->stepInfo.startTime;
-    float diff = a3 - a1->stepInfo.startTime;
+    __m128 saved60 = *(__m128*)&collisionInput->stepInfo.startTime;
+    float diff = time - collisionInput->stepInfo.startTime;
     float invDiff = 0.0f;
-    a1->stepInfo.endTime = a3;
-    a1->stepInfo.deltaTime = diff;
+    collisionInput->stepInfo.endTime = time;
+    collisionInput->stepInfo.deltaTime = diff;
     if (diff > 0.0f) {
         invDiff = 1.0f / diff;
     }
-    a1->stepInfo.invDeltaTime = invDiff;
+    collisionInput->stepInfo.invDeltaTime = invDiff;
 
     Struct_1410d8b10_firstBody* firstBody = (Struct_1410d8b10_firstBody*)a4->m_data[0];
     void* arg1 = firstBody->unk10->unk10;
-    void* arg5 = firstBody->unk130;
-    hkpContinuousSimulation_processAgentNnEntries(arg1, (void**)mem, localArr.m_size, (char*)a1, arg5, 2);
+    void* island = firstBody->unk130;
+    hkpContinuousSimulation_processAgentNnEntries(arg1, (void**)mem, localArr.m_size, (char*)collisionInput, island, 2);
 
     int sz = localArr.m_size;
     void* localMem = localArr.m_localMemory;
     bool sameMem = (localMem == localArr.m_data);
-    *(__m128*)&a1->stepInfo.startTime = saved60;
+    *(__m128*)&collisionInput->stepInfo.startTime = saved60;
     if (sameMem) {
         sz = 0;
     }
@@ -268,7 +269,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* a1, int a2, float a3, Ar
                                 uint8_t* flags = (uint8_t*)*a5;
                                 if (flags[otherIdx] == 0) {
                                     flags[otherIdx] = 1;
-                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->unk1B0, a3, (__m128*)((Struct_1410d8b10_body_2*)other)->unk170);
+                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->unk1B0, time, (__m128*)((Struct_1410d8b10_body_2*)other)->unk170);
                                 }
                                 (((uint8_t*)*a5))[other->unkFC] = 2;
                             }
@@ -310,7 +311,7 @@ extern "C" void sub_1410d8b10(hkpProcessCollisionInput* a1, int a2, float a3, Ar
                                 uint8_t* flags = (uint8_t*)*a5;
                                 if (flags[otherIdx] == 0) {
                                     flags[otherIdx] = 1;
-                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->unk1B0, a3, (__m128*)((Struct_1410d8b10_body_2*)other)->unk170);
+                                    hkSweptTransformUtil_lerp2((__m128*)((Struct_1410d8b10_body_2*)other)->unk1B0, time, (__m128*)((Struct_1410d8b10_body_2*)other)->unk170);
                                 }
                                 (((uint8_t*)*a5))[other->unkFC] = 2;
                             }

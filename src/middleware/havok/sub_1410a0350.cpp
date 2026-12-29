@@ -14,7 +14,7 @@ struct Struct_1410a0350_self {
 static_assert(sizeof(Struct_1410a0350_self) == 0x70, "Struct_1410a0350_self layout");
 }
 
-extern "C" void* hkpConstraintInstance_addConstraintListener(hkpConstraintInstance* a1, void* a2);  // 140b63b30
+extern "C" void* hkpConstraintInstance_addConstraintListener(hkpConstraintInstance* self, void* listener);  // 140b63b30
 
 extern "C" char vtbl_141a8aaa8[];
 extern "C" char vtbl_141a8aaf0[];

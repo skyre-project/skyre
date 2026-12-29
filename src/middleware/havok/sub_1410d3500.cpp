@@ -12,10 +12,10 @@ extern "C" DWORD DAT_14325a844;
 extern "C" hkpHeightFieldAgent* hkpHeightFieldAgent_ctor(void*, void*, long long, long long, long long);  // 1410d3390
 
 struct Opaque_1410d3500_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_1410d3500(Opaque_1410d3500_a1* a1, long long bodyB /* src: GUESS (medium) */, long long input, long long mgr) {
+extern "C" long long sub_1410d3500(Opaque_1410d3500_a1* bodyA /* src: GUESS (medium) */, long long bodyB /* src: GUESS (medium) */, long long input, long long mgr) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     hkpHeightFieldAgent* v9 = (hkpHeightFieldAgent*)obj->blockAlloc(0x28);
     v9->memSizeAndFlags = 0x28;
-    return (long long)hkpHeightFieldAgent_ctor(v9, a1, bodyB, input, mgr);
+    return (long long)hkpHeightFieldAgent_ctor(v9, bodyA, bodyB, input, mgr);
 }

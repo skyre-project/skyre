@@ -151,9 +151,9 @@ extern "C" char DAT_1420bce08[];
 extern "C" int DAT_1420c6f28[];
 
 extern "C" void hkRadixSort_sort16(void* keys, int count, void* scratch);  // 140c53cd0
-extern "C" long long hkp3AxisSweep_collide1Axis_10610(long long a1, char* a2, int a3, void* a4);  // 140c10610
-extern "C" long long hkp3AxisSweep_collide1Axis_102c0(hkp3AxisSweep* a1, char* a2, int a3, char* a4, int a5, int a6, void* a7);  // 140c102c0
-extern "C" long long sub_140c10f90(hkp3AxisSweep* a1, unsigned int a2);
+extern "C" long long hkp3AxisSweep_collide1Axis_10610(long long self, char* nodes, int numNodes, void* pairs);  // 140c10610
+extern "C" long long hkp3AxisSweep_collide1Axis_102c0(hkp3AxisSweep* self, char* a2, int a3, char* a4, int a5, int a6, void* a7);  // 140c102c0
+extern "C" long long sub_140c10f90(hkp3AxisSweep* self, unsigned int a2);
 extern "C" void hkArrayUtil_reserve(void***, ArrData*, int, int);  // 140aa36f0
 
 namespace {
@@ -189,7 +189,7 @@ inline void growTo(char* arr, int want, int elem) {
 }  // namespace
 
 struct Opaque_140c097c0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097c0_a3* a3) {
+extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097c0_a3* pairs /* src: GUESS (medium) */) {
     long long n = a2->size;
     int oldCount = a1->nodes.size;
     int sentinel = 0;
@@ -353,8 +353,8 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
     if (cap68 >= 0)
         freeN(scratch2, (int)(4 * (unsigned)cap68));
 
-    hkp3AxisSweep_collide1Axis_10610((long long)((char*)a1), tmpNodes, (int)n, a3);
-    hkp3AxisSweep_collide1Axis_102c0(a1, tmpNodes, (int)n, candNodes, candidates, 1, a3);
+    hkp3AxisSweep_collide1Axis_10610((long long)((char*)a1), tmpNodes, (int)n, pairs);
+    hkp3AxisSweep_collide1Axis_102c0(a1, tmpNodes, (int)n, candNodes, candidates, 1, pairs);
 
     // renumber the three endpoint arrays
     for (int axis = 0; axis < 3; ++axis) {

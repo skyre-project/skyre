@@ -9,10 +9,10 @@ struct Struct_140e9ef80_a1 {
 };
 static_assert(sizeof(Struct_140e9ef80_a1) == 0xF0, "Struct_140e9ef80_a1 layout");
 }
-extern "C" long long GFxGlyphRasterCache_GlyphTable_Get(char* a1, long long a2);  // 140e9efb0
+extern "C" long long GFxGlyphRasterCache_GlyphTable_Get(char* self, long long glyph);  // 140e9efb0
 
-extern "C" long long sub_140e9ef80(Struct_140e9ef80_a1* self /* src: GUESS (medium) */, long long a2) {
-    long long result = GFxGlyphRasterCache_GlyphTable_Get((char*)&self->unkE8, a2);
+extern "C" long long sub_140e9ef80(Struct_140e9ef80_a1* self /* src: GUESS (medium) */, long long glyph /* src: GUESS (medium) */) {
+    long long result = GFxGlyphRasterCache_GlyphTable_Get((char*)&self->unkE8, glyph);
     if (result)
         return *(long long*)result;
     return result;

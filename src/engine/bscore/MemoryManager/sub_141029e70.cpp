@@ -24,7 +24,7 @@ struct RefGuard {
 };
 }
 
-extern "C" unsigned int DirectX_CreateTexture(void* a1, const void* a2, unsigned long long a3, const void* a4, void* out);  // 1410299f0
+extern "C" unsigned int DirectX_CreateTexture(void* d3dDevice, const void* images, unsigned long long nimages, const void* metadata, void* out);  // 1410299f0
 
 extern "C" int sub_141029e70(void* target /* src: GUESS (low) */, Opaque_141029e70_ctx* ctx /* src: GUESS (low) */, u64 flags /* src: GUESS (low) */, Struct_1410299f0* rec /* src: GUESS (medium) */, Opaque_141029e70_outPtr* outPtr /* src: GUESS (medium) */) {
     RefGuard guard;  // src: GUESS (medium) -- releases the ref obtained below

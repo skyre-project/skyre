@@ -15,14 +15,14 @@ static_assert(sizeof(Struct_140d36420_a1) == 0x98, "Struct_140d36420_a1 layout")
 
 extern "C" char GFxMovieRoot_RemoveTopmostLevelCharacter(void* a, void* b);  // 140d4ffc0
 
-extern "C" char sub_140d36420(GFxCharacter* a1) {
-    unsigned short v = a1->Flags | 0x100;
+extern "C" char sub_140d36420(GFxCharacter* character /* src: GUESS (medium) */) {
+    unsigned short v = character->Flags | 0x100;
     char result = (unsigned char)v >> 1;
-    a1->Flags = v;
+    character->Flags = v;
     if (v & 2) {
-        void* r = ((void* (*)(GFxCharacter*))a1->vtbl->Unk_15)(a1);
-        result = GFxMovieRoot_RemoveTopmostLevelCharacter(r, a1);
-        v = a1->Flags;
+        void* r = ((void* (*)(GFxCharacter*))character->vtbl->Unk_15)(character);
+        result = GFxMovieRoot_RemoveTopmostLevelCharacter(r, character);
+        v = character->Flags;
     }
     if ((v & 0x10) == 0) {
         struct {
@@ -33,8 +33,8 @@ extern "C" char sub_140d36420(GFxCharacter* a1) {
         tmp.q = 4;
         tmp.d = 0xFF000000u;
         tmp.w = 0;
-        result = (char)((char* (*)(GFxCharacter*, void*))a1->vtbl->Unk_20)(a1, &tmp);
-        a1->Flags |= 0x10;
+        result = (char)((char* (*)(GFxCharacter*, void*))character->vtbl->Unk_20)(character, &tmp);
+        character->Flags |= 0x10;
     }
     return result;
 }

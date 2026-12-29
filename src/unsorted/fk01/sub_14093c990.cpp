@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArrayBase_PushBackPtr(void* a1, void* a2);  // 14093c300
+extern "C" unsigned int BSTArrayBase_PushBackPtr(void* array, void* item);  // 14093c300
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

@@ -22,9 +22,9 @@ extern "C" void* UserContentItem_ctor(void* dst, void* src);
 extern "C" void* insertion_sort_elems(void* first, void* last, unsigned char pred);  // 140a70840
 extern "C" void* std_Partition_by_median_guess_unchecked_71610(void* out, void* first, void* last, unsigned char pred);  // 140a71610
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" long long std_Adjust_heap_73490(void* a1, long long a2, long long a3, void* a4, unsigned char a5);  // 140a73490
+extern "C" long long std_Adjust_heap_73490(void* recs, long long first, long long count, void* a4, unsigned char a5);  // 140a73490
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" Rec* Rec_ctor_74320(Rec* a1, const Rec* a2);  // 140a74320
+extern "C" Rec* Rec_ctor_74320(Rec* self, const Rec* other);  // 140a74320
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 

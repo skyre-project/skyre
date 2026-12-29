@@ -18,31 +18,31 @@ __forceinline void rel(int* rc) {
 }
 }
 
-extern "C" bool sub_140d52920(GFxMouseState* a1, GFxASCharacter* a2) {
-    if (a1->TopmostEntity)
-        ++*(int*)a1->TopmostEntity;
-    int* r = (int*)a1->PrevTopmostEntity;
+extern "C" bool sub_140d52920(GFxMouseState* state /* src: GUESS (low) */, GFxASCharacter* topmostCharacter /* src: GUESS (low) */) {
+    if (state->TopmostEntity)
+        ++*(int*)state->TopmostEntity;
+    int* r = (int*)state->PrevTopmostEntity;
     if (r)
         rel(r);
-    a1->PrevTopmostEntity = a1->TopmostEntity;
-    unsigned char t = a1->unk2C;
+    state->PrevTopmostEntity = state->TopmostEntity;
+    unsigned char t = state->unk2C;
     unsigned char c = (unsigned char)((((unsigned char)(t + t)) ^ t) & 2) ^ t;
-    a1->unk2C = c;
+    state->unk2C = c;
     void* v8;
-    if (a2) {
-        v8 = GRefCountWeakSupportImpl_CreateWeakProxy(a2);
-        int* o = (int*)a1->TopmostEntity;
+    if (topmostCharacter) {
+        v8 = GRefCountWeakSupportImpl_CreateWeakProxy(topmostCharacter);
+        int* o = (int*)state->TopmostEntity;
         if (o)
             rel(o);
     } else {
-        int* o = (int*)a1->TopmostEntity;
+        int* o = (int*)state->TopmostEntity;
         if (o)
             rel(o);
         v8 = 0;
     }
-    a1->TopmostEntity = v8;
-    a1->unk2C &= 0xfe;
-    bool z = (a2 == 0);
-    a1->unk2C |= (unsigned char)z;
+    state->TopmostEntity = v8;
+    state->unk2C &= 0xfe;
+    bool z = (topmostCharacter == 0);
+    state->unk2C |= (unsigned char)z;
     return z;
 }

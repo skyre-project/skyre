@@ -3,7 +3,7 @@
 #include "types/hkGeometry.h"
 #include "global_names.h"  // global names
 extern "C" void hkgpMesh_ctor(void* obj);  // 14113fef0
-extern "C" void hkgpMesh_appendFromGeometry_Transform(void* obj, void* a1, void* p3, int a4, bool a5, bool a6);  // 1411442a0
+extern "C" void hkgpMesh_appendFromGeometry_Transform(void* obj, void* geometry, void* transform, int material, bool unk5, bool unk6);  // 1411442a0
 extern "C" void hkgpMesh_appendToGeometry(void* obj, hkGeometry* a1, int a3);  // 1411440d0
 extern "C" long long hkgpMesh_dtor_3ffc0(void* obj);  // 14113ffc0
 extern "C" char DAT_14325a850[];

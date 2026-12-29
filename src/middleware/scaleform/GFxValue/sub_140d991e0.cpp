@@ -15,13 +15,13 @@ struct Struct_140d991e0_r {
 static_assert(sizeof(Struct_140d991e0_r) == 0x25E8, "Struct_140d991e0_r layout");
 }
 
-extern "C" void sub_140e534d0(void* a, int64_t a2, int64_t a3);
+extern "C" void sub_140e534d0(void* a, int64_t enable, int64_t setBit4);
 
-extern "C" void sub_140d991e0(GFxEditTextCharacter* self, int64_t a2, int64_t a3) {
+extern "C" void sub_140d991e0(GFxEditTextCharacter* self, int64_t enable /* src: GUESS (medium) */, int64_t a3) {
     Struct_140d8f0a0* p = (Struct_140d8f0a0*)self->unk118;
     Struct_140d8f7e0* c = p->unk180;
     if (c) {
-        sub_140e534d0(c, a2, a3);
+        sub_140e534d0(c, enable, a3);
         Struct_140d991e0_r* r = (Struct_140d991e0_r*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
         if (r)
             r->unk25E0 |= 0x400u;

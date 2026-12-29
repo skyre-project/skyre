@@ -3,7 +3,7 @@
 
 // Opaque_1402564e0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402564e0_ctx;
-extern "C" float TESRegionNoiseFunction_GetValue(void* a1, float x, float y, unsigned char b, char c);  // 140256520
+extern "C" float TESRegionNoiseFunction_GetValue(void* params, float x, float y, unsigned char b, char c);  // 140256520
 
 // fwdwidth fix: retail forwards rcx untouched (no 32-bit op) into sub_140256520 (movzx eax,word [rcx+0xa]), which uses it as a 64-bit pointer -- widened from int.
 extern "C" float sub_1402564e0(Opaque_1402564e0_ctx* ctx /* src: GUESS (low) */, float* pair /* src: GUESS (medium) */, int byteFlag /* src: GUESS (medium) */, char tag /* src: GUESS (low) */) {

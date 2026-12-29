@@ -36,16 +36,16 @@ struct Struct_140dafaa0_v4 {
 static_assert(sizeof(Struct_140dafaa0_v4) == 0x28, "Struct_140dafaa0_v4 layout");
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 struct Val;
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" void* GASFnCall_Arg(GASFnCall* self, long long z);
-extern "C" void GASPointObject_SetProperties_af960(char* a1, char* a2, double* a3);  // 140daf960
+extern "C" void GASPointObject_SetProperties_af960(char* a1, char* env, double* a3);  // 140daf960
 extern "C" char DAT_1420cce50[];
 
 extern "C" void sub_140dafaa0(GASFnCall* object /* src: GUESS (low) */) {

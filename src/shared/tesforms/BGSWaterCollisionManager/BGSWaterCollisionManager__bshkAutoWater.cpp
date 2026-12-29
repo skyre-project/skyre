@@ -108,7 +108,7 @@ extern "C" char BSTArrayBase_InitialReserve(void* unused, void* functor, unsigne
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
-extern "C" void BGSWaterCollisionManager_ProcessWaterCollisions(BGSWaterCollisionManager__BGSWaterUpdateI* self, float p6);  // 140525280
+extern "C" void BGSWaterCollisionManager_ProcessWaterCollisions(BGSWaterCollisionManager__BGSWaterUpdateI* self, float deltaTime);  // 140525280
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* hdr);  // 140ce0ca0
 namespace {
@@ -125,13 +125,13 @@ struct Functor {
     void* arr;
 };
 }
-extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(char* a1);  // 140524ee0
-extern "C" __int64 hkpAabbPhantom_dtor_4e440(hkpAabbPhantom* a1);  // 140b4e440
+extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(char* self);  // 140524ee0
+extern "C" __int64 hkpAabbPhantom_dtor_4e440(hkpAabbPhantom* self);  // 140b4e440
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 struct BGSWaterCollisionManager__bshkAutoWater;
 struct Opaque_140527a68_a1;
-extern "C" BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager_bshkAutoWater_delete(void* a1, unsigned int a2);
+extern "C" BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager_bshkAutoWater_delete(void* self, unsigned int flags);
 
 // sub_1405272e0  name: bshkAutoWater::bshkAutoWater  // src: GUESS (confidence: high) (Constructs self and embedded BGSWaterUpdateI at +0x130, sets vtables, links the global update list)
 // Constructs BGSWaterCollisionManager::bshkAutoWater and registers its BGSWaterUpdateI subobject.

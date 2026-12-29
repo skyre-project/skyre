@@ -37,7 +37,7 @@ struct Struct_140b62c00_pivotElem {
 static_assert(sizeof(Struct_140b62c00_pivotElem) == 0x28, "Struct_140b62c00_pivotElem layout");
 }
 
-extern "C" void sub_140b62c00(char** a1, int a2, int a3, uint8_t a4) {
+extern "C" void sub_140b62c00(char** details /* src: GUESS (low) */, int a2, int a3, uint8_t comparator /* src: GUESS (low) */) {
     int low = a2;
     int64_t i64 = a2;
     int64_t high64 = a3;
@@ -45,28 +45,28 @@ extern "C" void sub_140b62c00(char** a1, int a2, int a3, uint8_t a4) {
         int64_t j64 = high64;
         int j = high64;
         int i = low;
-        Struct_140b62c00_pivotElem* pivotElem = (Struct_140b62c00_pivotElem*)a1[(low + (int)high64) >> 1];
+        Struct_140b62c00_pivotElem* pivotElem = (Struct_140b62c00_pivotElem*)details[(low + (int)high64) >> 1];
         do {
             uint32_t pivot = pivotElem->unk24;
-            if (*(uint32_t*)&((Struct_140b62c00_i64*)a1[i64])->unk24 < pivot) {
+            if (*(uint32_t*)&((Struct_140b62c00_i64*)details[i64])->unk24 < pivot) {
                 Struct_140b62c00_nextElem* nextElem;
                 do {
-                    nextElem = (Struct_140b62c00_nextElem*)a1[i64 + 1];
+                    nextElem = (Struct_140b62c00_nextElem*)details[i64 + 1];
                     ++i64;
                     ++i;
                 } while (nextElem->unk24 < pivot);
             }
-            for (Struct_140b62c00_curJ* curJ = (Struct_140b62c00_curJ*)a1[j64]; pivot < curJ->unk24; --j) {
-                curJ = (Struct_140b62c00_curJ*)a1[j64 - 1];
+            for (Struct_140b62c00_curJ* curJ = (Struct_140b62c00_curJ*)details[j64]; pivot < curJ->unk24; --j) {
+                curJ = (Struct_140b62c00_curJ*)details[j64 - 1];
                 --j64;
             }
             if (j64 < i64)
                 break;
             if (j64 != i64) {
-                char* tmpI = a1[i64];
-                char* tmpJ = a1[j64];
-                a1[j64] = tmpI;
-                a1[i64] = tmpJ;
+                char* tmpI = details[i64];
+                char* tmpJ = details[j64];
+                details[j64] = tmpI;
+                details[i64] = tmpJ;
             }
             --j;
             --j64;
@@ -75,7 +75,7 @@ extern "C" void sub_140b62c00(char** a1, int a2, int a3, uint8_t a4) {
         } while (i64 <= j64);
 
         if (low < j) {
-            sub_140b62c00(a1, low, j, a4);
+            sub_140b62c00(details, low, j, comparator);
         }
         if (i >= (int)high64)
             break;

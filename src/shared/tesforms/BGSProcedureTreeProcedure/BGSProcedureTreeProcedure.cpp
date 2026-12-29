@@ -72,7 +72,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* arr);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void* TESCondition_InitItem(void* self, TESForm* a2);  // 1404a6940
+extern "C" void* TESCondition_InitItem(void* self, TESForm* apOwner);  // 1404a6940
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // sub_14048a3f0  name: BGSProcedureTreeProcedure::BGSProcedureTreeProcedure  // src: FO4_PDB (BGSProcedureTreeProcedure::BGSProcedureTreeProcedure, vtref sim 0.77)

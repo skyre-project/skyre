@@ -8,12 +8,12 @@ extern "C" char DAT_141acd260[];
 extern "C" char DAT_141acd2d8[];
 extern "C" char DAT_141acd2e8[];
 
-extern "C" void* sub_1412841e0(char* a1) {
-    if (!a1[1] && (unsigned char)bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x164)) {
+extern "C" void* sub_1412841e0(char* optionalBool /* src: GUESS (low) */) {
+    if (!optionalBool[1] && (unsigned char)bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x164)) {
         __debugbreak();
     }
-    if (!a1[1] && (unsigned char)bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x16A)) {
+    if (!optionalBool[1] && (unsigned char)bnet_ReportAssert(str_HasData, str_OptionalDidNotHaveValidDataFixThe, str_EBuildagentWorkF683c548f9575350Scripts_copy3, 0x16A)) {
         __debugbreak();
     }
-    return a1;
+    return optionalBool;
 }

@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void hkbBehaviorGraph_dtor_cb5a0(hkbBehaviorGraph* a1);  // 140acb5a0
+extern "C" void hkbBehaviorGraph_dtor_cb5a0(hkbBehaviorGraph* self);  // 140acb5a0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;

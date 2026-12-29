@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_1412ecfe0_p) == 0x18, "Struct_1412ecfe0_p layout");
 extern "C" void* FindByName_ed340(void*);  // 1412ed340
 extern "C" char DAT_141b58020[];
 
-extern "C" const char* sub_1412ecfe0(void* a1) {
-    Struct_1412ecfe0_p* p = (Struct_1412ecfe0_p*)FindByName_ed340(a1);
+extern "C" const char* sub_1412ecfe0(void* key /* src: GUESS (low) */) {
+    Struct_1412ecfe0_p* p = (Struct_1412ecfe0_p*)FindByName_ed340(key);
     if (!p)
-        return (const char*)a1;
+        return (const char*)key;
     const char* v = p->unk10;
     return v ? v : str_Empty_19;
 }

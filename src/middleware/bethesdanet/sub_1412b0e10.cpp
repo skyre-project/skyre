@@ -23,9 +23,9 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_1412b0e10(Struct_1412b0e10_self* self, unsigned long long* out, void** a3, size_t a4) {
+extern "C" void* sub_1412b0e10(Struct_1412b0e10_self* self, unsigned long long* out, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
     Guard g;
-    unsigned long long* r = (unsigned long long*)bnet_std_Functional_Functional_Allocate(&g, &self->unk08, a3, a4);
+    unsigned long long* r = (unsigned long long*)bnet_std_Functional_Functional_Allocate(&g, &self->unk08, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

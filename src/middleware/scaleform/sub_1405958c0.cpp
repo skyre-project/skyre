@@ -28,25 +28,26 @@ extern "C" void BSFixedString_Release(void* a);  // 140eb1100
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned ecx, void* rdx, unsigned r8d, bool r9b);  // 140587640
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_1405958c0_a2* a2) {
-    void* v11 = 0;
+    void* what = 0;
     void** unk08 = (void**)a2->unk08;
     char* requestName = (char*)*unk08;
     char* v5 = requestName ? requestName : str_Empty_19;
-    if (sub_141256710(g_pBSPlatform_BSBethesdaPlatform, v5, &v11)) {
-        BNETRequester_RequestCuratedList(g_pRequester, 0x13, v11, ((unsigned int*)a2)[0]);
+    if (sub_141256710(g_pBSPlatform_BSBethesdaPlatform, v5, &what)) {
+        BNETRequester_RequestCuratedList(g_pRequester, 0x13, what, ((unsigned int*)a2)[0]);
     } else {
         // one BSTArray (retail rsp+0x28): {data, cap} with the size at +0x10
         struct {
             void* h[2];
             unsigned n[4];
         } arrObj;
-        void*(&v9)[2] = arrObj.h;
+        void*(&contents)[2] = arrObj.h;
         unsigned(&contentArray)[4] = arrObj.n;
-        BSTArrayHeapAllocator_ctor((char*)v9);
+        BSTArrayHeapAllocator_ctor((char*)contents);
         BSTArrayBase_ctor((char*)contentArray);
-        BSPlatform_NotifyUserContentEvent(0x33, v9, ((unsigned int*)a2)[0], true);
-        char* p = (char*)v9[0];
+        BSPlatform_NotifyUserContentEvent(0x33, contents, ((unsigned int*)a2)[0], true);
+        char* p = (char*)contents[0];
         if (p) {
             if (contentArray[0]) {
                 unsigned n = contentArray[0];
@@ -56,12 +57,12 @@ extern "C" void sub_1405958c0(void* unusedArg /* src: GUESS (low) */, Struct_140
                     --n;
                 } while (n);
             }
-            BSTArrayHeapAllocator_Deallocate(v9);
+            BSTArrayHeapAllocator_Deallocate(contents);
             contentArray[0] = 0;
         }
         BSTArrayBase_dtor_e0ca0(contentArray);
-        BSTArrayHeapAllocator_dtor(v9);
+        BSTArrayHeapAllocator_dtor(contents);
     }
-    BSFixedString_Release(&v11);
+    BSFixedString_Release(&what);
     FreeBlockAndNull(unk08);
 }

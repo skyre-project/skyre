@@ -79,7 +79,7 @@ extern "C" unsigned long long DAT_1420cfd90;
 extern "C" unsigned long long DAT_1420cfd98;
 extern "C" void EmptyFunction_79240();  // 141579240
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" unsigned* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* a1, int a2, int a3, char a4);  // 141015730
+extern "C" unsigned* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* self, int a2, int a3, char flush);  // 141015730
 extern "C" unsigned int ReturnArgument_8d0b0(unsigned int a);  // 14158d0b0
 extern "C" unsigned int ReturnArgument_8d0c0(unsigned int a);  // 14158d0c0
 extern "C" float DAT_1420cff5c;

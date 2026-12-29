@@ -59,13 +59,13 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" Struct_1403ec8a0* TESResponse_ctor(void* self);
-extern "C" unsigned long long TESTopicInfo_ResponseData_assign(char* a1, char* a2);  // 1403ec920
-extern "C" void TESResponse_Load(char* a1, TESFile* a2);  // 1403ec980
+extern "C" unsigned long long TESTopicInfo_ResponseData_assign(char* self, char* other);  // 1403ec920
+extern "C" void TESResponse_Load(char* self, TESFile* rec);  // 1403ec980
 extern "C" void TESTopicInfo_TESResponse_LoadResponseText_TESTopicInfo_ResponseData_PopulateResponseText(char* a, char* b);  // 1403ecb00
-extern "C" long long TESResponse_InitItem(int* a1, long long a2);  // 1403ecb10
-extern "C" void TESTopicInfo_ClearResponseList(void** p1);  // 1403f1010
-extern "C" void TESTopicInfo_ClearResponseNodes(char* a1);  // 1403f3710
-extern "C" void AppendToLinkedList(void** a1, char* a2);  // 1403f4700
+extern "C" long long TESResponse_InitItem(int* self, long long a2);  // 1403ecb10
+extern "C" void TESTopicInfo_ClearResponseList(void** head);  // 1403f1010
+extern "C" void TESTopicInfo_ClearResponseNodes(char* self);  // 1403f3710
+extern "C" void AppendToLinkedList(void** head, char* node);  // 1403f4700
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 

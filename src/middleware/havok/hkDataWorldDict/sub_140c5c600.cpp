@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140c5c600_rcx) == 0x10, "Struct_140c5c600_rcx layout
 }
 extern "C" long long hkDataWorldDict_ObjectTracker_retrackDerivedClass(void* a, void* b, void* c);  // 140c62720
 
-extern "C" long long sub_140c5c600(hkDataWorldDict* a1, void** klass /* name src: FO4_PDB */, char** parent /* name src: FO4_PDB */) {
+extern "C" long long sub_140c5c600(hkDataWorldDict* dict /* src: GUESS (low) */, void** klass /* name src: FO4_PDB */, char** parent /* name src: FO4_PDB */) {
     void* r14 = (*(void* (**)(void*))(*(char**)*klass + 0x20))(*klass);
     Struct_140c5c600_rbx* rbx = (Struct_140c5c600_rbx*)*parent;
     Struct_140c5c600_rdi* rdi = (Struct_140c5c600_rdi*)*klass;
@@ -43,5 +43,5 @@ extern "C" long long sub_140c5c600(hkDataWorldDict* a1, void** klass /* name src
             (*(void (**)(void*, int))(rcx->unk00))(rcx, 1);
     }
     rdi->unk28 = (char*)rbx;
-    return hkDataWorldDict_ObjectTracker_retrackDerivedClass(a1->tracker, r14, *klass);
+    return hkDataWorldDict_ObjectTracker_retrackDerivedClass(dict->tracker, r14, *klass);
 }

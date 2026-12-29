@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct Actor;
 struct BaseExtraList;
-extern "C" void ExtraDataList_RemovePlayerCrimeListExtra(BaseExtraList* self, Actor* param_2, Actor* param_3, long long param_4);  // 14016eaf0
+extern "C" void ExtraDataList_RemovePlayerCrimeListExtra(BaseExtraList* self, Actor* actor, Actor* param_3, long long param_4);  // 14016eaf0
 extern "C" void Actor_SetAngryAtPlayer(Actor* self, unsigned char on);  // 1406864b0
 extern "C" char* DAT_1431df300;
 

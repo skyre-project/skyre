@@ -23,10 +23,10 @@ struct Opaque_14079beb0_ifaceC;
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" void* MovementAgentPathFollowerFlight_GetName(void);
 extern "C" void* MovementAgentPathFollowerVirtual_GetPathFollowerName(void);
-extern "C" unsigned int BSTSmallArray_BSFixedString_32_Add(void* a1, void* a2);
+extern "C" unsigned int BSTSmallArray_BSFixedString_32_Add(void* arr, void* src);
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);
 extern "C" void* MovementPlannerArbiter_GetSingleton(void);
-extern "C" unsigned int BSTSmallArray_BSFixedString_8_Add(void* a1, void* a2);
+extern "C" unsigned int BSTSmallArray_BSFixedString_8_Add(void* array, void* item);
 extern "C" void* DAT_1432423a8;
 
 // sub_14079bf70  name: MovementAgentPathFollower::MovementAgentPathFollower  // src: GUESS (confidence: medium) (constructor-style init of two sub-objects, registers with MovementPlannerArbiter singleton, names of)

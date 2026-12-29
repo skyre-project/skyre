@@ -3,7 +3,7 @@
 #include "types/BGSPackageDataPointerTemplate.h"
 #include "types/IPackageData.h"
 struct BGSPackageDataPointerTemplate;
-extern "C" BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_delete_539a0(void* a1, char a2);  // 1404539a0
+extern "C" BGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_delete_539a0(void* self, char flags);  // 1404539a0
 
 extern "C" BGSPackageDataPointerTemplate* sub_1404537b4(IPackageData* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return BGSPackageDataPointerTemplate_delete_539a0((char*)subobject - 8, deleteFlags);

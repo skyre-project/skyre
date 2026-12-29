@@ -17,7 +17,7 @@ struct Struct_1412560d0_a1 {
 };
 static_assert(sizeof(Struct_1412560d0_a1) == 0xC8, "Struct_1412560d0_a1 layout");
 }
-extern "C" unsigned int sub_1412cc3a0(void* a1, void* a2);
+extern "C" unsigned int sub_1412cc3a0(void* self, void* a2);
 
 extern "C" unsigned sub_1412560d0(Struct_1412560d0_a1* object /* src: GUESS (low) */, Opaque_1412560d0_a2* a2) {
     if (object->unk09 != 0) {

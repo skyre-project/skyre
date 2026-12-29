@@ -25,10 +25,10 @@ struct Struct_140e73250_base {
 
 extern "C" void* GHashSetBase_Clear_6e8c0(void* a1);  // 140e6e8c0
 extern "C" float crt_logf(float x);  // 1415a993c
-extern "C" void GHashSetBase_add_24_cached(void** slot, void* a2, void* keyp, unsigned long long hash);  // 140e6d390
+extern "C" void GHashSetBase_add_24_cached(void** slot, void* heapAddr, void* keyp, unsigned long long hash);  // 140e6d390
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e73250(void** a1, void* a2, unsigned long long a3) {
+extern "C" void* sub_140e73250(void** a1, void* heapAddr /* src: GUESS (medium) */, unsigned long long a3) {
     if (!a3)
         return GHashSetBase_Clear_6e8c0(a1);
     unsigned long long v6;
@@ -43,7 +43,7 @@ extern "C" void* sub_140e73250(void** a1, void* a2, unsigned long long a3) {
     }
     int tag = 0xC4;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
-    void* v13 = mm->vtbl->AllocAutoHeap_E(mm, a2, 0x18 * v6 + 0x10, &tag);
+    void* v13 = mm->vtbl->AllocAutoHeap_E(mm, heapAddr, 0x18 * v6 + 0x10, &tag);
     Struct_140e6e8c0* T = (Struct_140e6e8c0*)v13;
     T->unk00 = 0;
     T->unk08 = v6 - 1;
@@ -62,7 +62,7 @@ extern "C" void* sub_140e73250(void** a1, void* a2, unsigned long long a3) {
             char* base = (char*)*a1;
             if (((Struct_140e73250_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                 unsigned long long key = ((Struct_140e73250_base*)((char*)base + off))->unk20;
-                GHashSetBase_add_24_cached(&v13, a2, base + off + 0x20, key ^ (key >> 6));
+                GHashSetBase_add_24_cached(&v13, heapAddr, base + off + 0x20, key ^ (key >> 6));
                 ((Struct_140e73250_base*)((char*)base + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
             }
             off += 0x18;

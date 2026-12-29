@@ -61,11 +61,11 @@ static_assert(sizeof(Struct_141421a10_msg) == 0x830, "Struct_141421a10_msg layou
 }
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(void* self, void* rec);  // 1412dd9e0
-extern "C" void FixedString_512_Append(void* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(void* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" void bnet_Response_dtor(void* self);  // 141390aa0
-extern "C" void FixedString_Append_93440(void* a1, const char* a2, unsigned long long a3);  // 141393440
-extern "C" void bnet_MessageHandler_FailWithText(void* a1, long long a2, long long a3);  // 141422350
-extern "C" void sub_1414224b0(void* a1);
+extern "C" void FixedString_Append_93440(void* self, const char* text, unsigned long long length);  // 141393440
+extern "C" void bnet_MessageHandler_FailWithText(void* a1, long long error, long long a3);  // 141422350
+extern "C" void sub_1414224b0(void* self);
 
 namespace {
 

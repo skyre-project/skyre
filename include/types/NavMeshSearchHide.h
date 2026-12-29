@@ -50,7 +50,7 @@ struct NavMeshSearchHide : public BSNavmeshSearch {
     SKD_METHOD NavMeshSearchHide* Construct_1404ede20(void* owner /* src: GUESS (low) */, void* solutionRef /* src: GUESS (low) */, void* badNodeList /* src: GUESS (low) */);                // sub_1404ede20
     SKD_METHOD bool IsGoalNode(char* apNode /* name src: FO4_PDB */);          // sub_1404ee290
     SKD_METHOD NavMeshSearchHide* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_1404ee790
-    SKD_METHOD bool BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathResult* outRes /* src: GUESS (medium) */, Struct_1404f01e0* a4); // sub_1404eded0
+    SKD_METHOD bool BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathResult* outRes /* src: GUESS (medium) */, Struct_1404f01e0* contactArray /* src: GUESS (medium) */); // sub_1404eded0
 };
 
 static_assert(sizeof(NavMeshSearchHide) == 0x208, "NavMeshSearchHide layout");

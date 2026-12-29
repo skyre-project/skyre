@@ -10,14 +10,14 @@
 
 // Opaque_14053d3b0_quest: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14053d3b0_quest;
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char DAT_1420de310[];
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" char DAT_1420df628[];
 struct IAllocatorFunctor;
 namespace {

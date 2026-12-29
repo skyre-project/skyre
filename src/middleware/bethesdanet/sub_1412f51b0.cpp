@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1412f51b0_src) == 0x6D1, "Struct_1412f51b0_src layou
 
 extern "C" char DAT_141addbd8[];
 extern "C" char DAT_141addbf8[];
-extern "C" long long* bnet_std_Functional_assign_8b7f0(long long* a1, long long* a2);  // 14128b7f0
+extern "C" long long* bnet_std_Functional_assign_8b7f0(long long* target, long long* source);  // 14128b7f0
 extern "C" char* bnet_CallbackParams_CallbackParams_Copy(char* self, char* other);  // 1412bbd10
 
 namespace {

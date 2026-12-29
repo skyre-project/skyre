@@ -41,13 +41,13 @@ static_assert(sizeof(Struct_140e26380_v6) == 0x70, "Struct_140e26380_v6 layout")
 extern "C" void GFxMatrix2D_SetIdentity(void* out);  // 140d03aa0
 extern "C" unsigned char sub_140e05000(char* a, void* out, void* a4, float f, void* z);
 extern "C" void GMatrix2D_Transform(void* a, void* b, void* c);  // 140d03e90
-extern "C" void GCompoundShape_PerceiveBounds(char* a1, float* a2, float* a3, float* a4, float* a5);  // 140e62fa0
-extern "C" void Scale9Grid_BuildCells(void* out, Struct_140dee560* a5, float* rect, float f, int idx);
+extern "C" void GCompoundShape_PerceiveBounds(char* a1, float* minX, float* minY, float* maxX, float* maxY);  // 140e62fa0
+extern "C" void Scale9Grid_BuildCells(void* out, Struct_140dee560* src, float* rect, float f, int idx);
 extern "C" long long sub_140e64fe0(GFxMeshSet* a2, void* rec);
-extern "C" void GFxScale9GridInfo_ComputeImgAdjustRects(Struct_140dee560* a1, GCompoundShape* a2, char* a3, unsigned long long a4);  // 140deeb40
-extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(char* a5, float* x, float* y);  // 140deefe0
+extern "C" void GFxScale9GridInfo_ComputeImgAdjustRects(Struct_140dee560* self, GCompoundShape* shape, char* pfillStyles, unsigned long long fillStylesNum);  // 140deeb40
+extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(char* self, float* x, float* y);  // 140deefe0
 extern "C" void GCompoundShape_PerceiveCoherence(GCompoundShape* a3, float f);  // 140e632a0
-extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* a2, char* a3, unsigned long long a4, char* a5, char* a6);  // 140e646c0
+extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* shape, char* styles, unsigned long long numStyles, char* a5, char* a6);  // 140e646c0
 
 namespace {
 struct __declspec(align(16)) ClipRec {  // one stack object (&v34 goes to sub_140dee560 and sub_140e64fe0), zeroed
@@ -55,7 +55,8 @@ struct __declspec(align(16)) ClipRec {  // one stack object (&v34 goes to sub_14
 };
 }  // namespace
 
-extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet, GCompoundShape* object /* src: GUESS (low) */, GFxDisplayContext* context, Struct_140dee560* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet, GCompoundShape* object /* src: GUESS (low) */, GFxDisplayContext* context, Struct_140dee560* src /* src: GUESS (medium) */) {
     GFxDisplayContext* displayContext = context;
     // One stack record (retail rsp+0x78 .. +0xa0): texture pointer +0 (Hex-Rays v30), matrix +8 (v31, built here),
     // wrap / sample modes +0x20 / +0x24; sub_140e05000 fills it through its `out` argument.
@@ -68,7 +69,7 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
     GFxMatrix2D_SetIdentity(textureMatrix);
     ClipRec clipRec;
     memset(&clipRec, 0, sizeof(clipRec));
-    float v24[4] = {0, 0, 0, 0};
+    float bounds[4] = {0, 0, 0, 0};
     unsigned int fillStylesNum = 0;
     char* pfillStyles = 0;
     unsigned char unk38 = (unsigned char)(char)self->unk38;
@@ -77,8 +78,8 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
         pfillStyles = ((char* (*)(void*, void*))(*(void***)self)[0x48 / 8])(self, &fillStylesNum);
         unk38 = (unsigned char)(char)self->unk38;
     }
-    if ((unk38 & 0xc0) != 0 && a5) {
-        if (a5->unk64 && (unk38 & 0x40) && (int)object->Paths == 1) {
+    if ((unk38 & 0xc0) != 0 && src) {
+        if (src->unk64 && (unk38 & 0x40) && (int)object->Paths == 1) {
             int* pathRecord = *(int**)object->Paths_Pages;
             int rightStyle = pathRecord[5];
             int innerIndex = pathRecord[4];
@@ -101,8 +102,8 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
                     float direction[2];
                     GMatrix2D_Transform(directionMatrix, direction, &unitVector);
                     if (!(fabs(direction[0]) > 9.999999974752427e-07) || !(fabs(direction[1]) > 9.999999974752427e-07)) {
-                        GCompoundShape_PerceiveBounds((char*)object, &v24[0], &v24[1], &v24[2], &v24[3]);
-                        Scale9Grid_BuildCells(&clipRec, a5, v24, meshSet->ScaleMultiplier, innerIndex);
+                        GCompoundShape_PerceiveBounds((char*)object, &bounds[0], &bounds[1], &bounds[2], &bounds[3]);
+                        Scale9Grid_BuildCells(&clipRec, src, bounds, meshSet->ScaleMultiplier, innerIndex);
                         return sub_140e64fe0(meshSet, &clipRec);
                     }
                 }
@@ -110,13 +111,13 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
             displayContext = context;
         }
     }
-    if ((unk38 & 0xc0) == 0 || a5) {
-        if (a5) {
-            GFxScale9GridInfo_ComputeImgAdjustRects(a5, object, pfillStyles, fillStylesNum);
+    if ((unk38 & 0xc0) == 0 || src) {
+        if (src) {
+            GFxScale9GridInfo_ComputeImgAdjustRects(src, object, pfillStyles, fillStylesNum);
             if (*(uint32_t*)&object->Vertices) {
                 do {
                     float* p = (float*)&((Struct_140e26380_unk20_el*)(*ARRAY_ELEMENT(char*, object->Vertices_Pages, (index >> 8))))[(unsigned char)index];
-                    GFxScale9GridInfo_Scale9Grid_TransformPoint((char*)a5, p, p + 1);
+                    GFxScale9GridInfo_Scale9Grid_TransformPoint((char*)src, p, p + 1);
                     ++index;
                 } while (index < *(uint32_t*)&object->Vertices);
             }

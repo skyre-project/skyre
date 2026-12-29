@@ -3,7 +3,7 @@
 #include "types/hkStackTracer__CallTree.h"
 #include <stdint.h>
 #include "skd_ints.h"
-extern "C" int hkStackTracer_CallTree_getFreeNode(void* a1);
+extern "C" int hkStackTracer_CallTree_getFreeNode(void* self);
 // 140ab2cc0
 namespace {
 struct Node {

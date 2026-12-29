@@ -40,6 +40,7 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void GFxMovieRoot_GFxValue2ASValue(char* a, unsigned long long b, char* c);  // 140cf4ee0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140cf8960(GFxValue__ObjectInterface* self, GString* pstr, GFxValue* thisVal) {
     char pdestVal[40];
     Struct_140cf8960_v12* textValue;
@@ -47,8 +48,8 @@ extern "C" unsigned long long sub_140cf8960(GFxValue__ObjectInterface* self, GSt
     GFxSprite* p = (GFxSprite*)(((char*)self->pMovieRoot->pLevel0Movie));
     long long v5 = ((long long (*)(GFxSprite*))p->vtbl->vf1C)(p);
     pdestVal[0] = 0;
-    char* v7 = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)v5);
-    GFxMovieRoot_GFxValue2ASValue(v7, (unsigned long long)thisVal, pdestVal);
+    char* root = ((char* (*)(char*)) & GASEnvironment_GetMovieRoot)((char*)v5);
+    GFxMovieRoot_GFxValue2ASValue(root, (unsigned long long)thisVal, pdestVal);
     GASValue_ToStringImpl(pdestVal, (long long*)&textValue, v5, -1, 0);
     GString_ctor_fc860((void**)&v13, (const char*)textValue->unk00);
     GString_assign_fd1f0((unsigned long long*)pstr, &v13);

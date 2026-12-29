@@ -11,6 +11,7 @@ extern "C" int GFxStream_ReadUInt1(Struct_140d271d0* self);  // 140d79970
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" float DAT_1419f6890;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140d78d90(Struct_140d271d0* self, GMatrix2D* matrix2D) {
     self->unk29 = 0;
     GFxMatrix2D_SetIdentity(matrix2D);
@@ -41,15 +42,15 @@ extern "C" int sub_140d78d90(Struct_140d271d0* self, GMatrix2D* matrix2D) {
         matrix2D->M_[0][1] = (float)skewY * kFloat_1p525879em5;
     }
     int result = GFxStream_ReadUInt(self, 5);
-    int v15 = result;
+    int numBits = result;
     if (result > 0) {
-        int uInt = GFxStream_ReadUInt(self, v15);
-        unsigned translateSignBit = 1u << (v15 - 1);
-        unsigned translateSignMask = 0xFFFFFFFFu << v15;
+        int uInt = GFxStream_ReadUInt(self, numBits);
+        unsigned translateSignBit = 1u << (numBits - 1);
+        unsigned translateSignMask = 0xFFFFFFFFu << numBits;
         if (translateSignBit & (unsigned)uInt)
             uInt |= (int)translateSignMask;
         matrix2D->M_[0][2] = uInt;
-        result = GFxStream_ReadUInt(self, v15);
+        result = GFxStream_ReadUInt(self, numBits);
         if (translateSignBit & (unsigned)result)
             result = translateSignMask | (unsigned)result;
         matrix2D->M_[1][2] = result;

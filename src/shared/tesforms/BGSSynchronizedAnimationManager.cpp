@@ -48,14 +48,14 @@ struct TmpStr {
 }
 // Opaque_14054fac0_v23: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14054fac0_v23;
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(char* s, int* key);  // 1405503f0
 extern "C" void BGSSynchronizedAnimationManager_CreateInstance(char* self, long long* out, unsigned a3);  // 14054f7d0
-extern "C" char BGSSynchronizedAnimationInstance_AddCharacter(char* a1, unsigned* a2, long long a3);  // 14054d0f0
+extern "C" char BGSSynchronizedAnimationInstance_AddCharacter(char* self, unsigned* handle, long long animEvent);  // 14054d0f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void PrepareActorForSyncAnim(char* self);  // 140551e40
 extern "C" void BGSSynchronizedAnimationInstance_SetSceneGeneratorManager(char* self);  // 14054d400
-extern "C" void* ActionInput_ctor(void* self, int a2, char* a3, void* a4, char* a5);  // 1401f3a20
+extern "C" void* ActionInput_ctor(void* self, int a2, char* refA, void* a4, char* refB);  // 1401f3a20
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" char TESActionData_Process(char* a);  // 14078db80
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
@@ -304,8 +304,8 @@ struct FixedStr {
 struct BGSSaveGameBuffer;
 // Opaque_140550b60_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140550b60_elem;
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int a5);  // 140639f00
-extern "C" void BGSSynchronizedAnimationInstance_SaveGame(char* obj, BGSSaveGameBuffer* a2);  // 14054dd10
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int elementSize, int a5);  // 140639f00
+extern "C" void BGSSynchronizedAnimationInstance_SaveGame(char* obj, BGSSaveGameBuffer* stream);  // 14054dd10
 // 14054dd10
 namespace {
 struct LockGuard_140550b60 {

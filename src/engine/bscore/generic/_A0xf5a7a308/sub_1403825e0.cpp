@@ -8,9 +8,9 @@
 #include "global_names.h"  // global names
 struct SkyrimVM;
 
-extern "C" int BSString_Format_85520(void* a1, const char* a2, ...);  // 140385520
+extern "C" int BSString_Format_85520(void* self, const char* fmt, ...);  // 140385520
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* a1, long long a2, void* a3);  // 1409e1f40
+extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* self, long long key, void* outScale);  // 1409e1f40
 extern "C" bool SkyrimVM_GetUpdateGameTimeInterval(SkyrimVM* a, void* b, void* c);  // 1409e2080
 extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* a);  // 141496d90
 extern "C" void* DAT_1431dfb70;

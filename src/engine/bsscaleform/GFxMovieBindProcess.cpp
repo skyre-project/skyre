@@ -1,7 +1,7 @@
 // GFxMovieBindProcess: the methods of the class, one per function of the original (docs/code-layout.md).
 // Layout: types/GFxMovieBindProcess.h
 #include "types/GFxMovieBindProcess.h"
-extern "C" __int64 GFxMovieBindProcess_BindNextFrame(GFxMovieBindProcess* a1);
+extern "C" __int64 GFxMovieBindProcess_BindNextFrame(GFxMovieBindProcess* self);
 namespace {
 // Struct_140d7f5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7f5b0_self {

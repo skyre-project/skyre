@@ -13,9 +13,9 @@ struct Struct_140e678f0_a1 {
 static_assert(sizeof(Struct_140e678f0_a1) == 0x18, "Struct_140e678f0_a1 layout");
 }
 
-extern "C" char* GFxFillStyle_ctor_03710(char* a1, char* a2);  // 140e03710
-extern "C" void GFxFillStyle_dtor(void* a1);  // 140e03a50
-extern "C" void GArrayDataBase_GFxFillStyle_Reserve_2b370(void** a1, void* a2, unsigned long long a3);  // 140e2b370
+extern "C" char* GFxFillStyle_ctor_03710(char* self, char* a2);  // 140e03710
+extern "C" void GFxFillStyle_dtor(void* self);  // 140e03a50
+extern "C" void GArrayDataBase_GFxFillStyle_Reserve_2b370(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e2b370
 
 extern "C" char* sub_140e678f0(Struct_140e678f0_a1* a1, char* a2) {
     uint64_t oldSize = (uint64_t)a1->unk08;

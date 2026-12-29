@@ -21,9 +21,9 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char DAT_143331f40[];
 
-extern "C" u64* BSGraphics_Renderer_CreatePixelShaderFromStream(char* a1, char* a2);  // 14100ffe0
+extern "C" u64* BSGraphics_Renderer_CreatePixelShaderFromStream(char* self, char* a2);  // 14100ffe0
 extern "C" unsigned long long ReturnZero_104d0();  // 1410104d0
-extern "C" bool BSTScatterTable_InsertUnique_KeyAtValue(void* a1, int* a2, u64** a3);  // 141563360
+extern "C" bool BSTScatterTable_InsertUnique_KeyAtValue(void* table, int* key, u64** value);  // 141563360
 
 namespace {
 struct TagScope {

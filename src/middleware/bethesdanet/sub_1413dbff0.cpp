@@ -4,9 +4,9 @@
 extern "C" void* SkipScheme_dbbc0(void* p);  // 1413dbbc0
 extern "C" void* crt_memchr(const void* p, int c, size_t n);  // 1415a9828
 
-extern "C" unsigned long long* sub_1413dbff0(unsigned long long* a1, const unsigned long long* a2) {
-    char* start = (char*)a2[0];
-    char* length = (char*)a2[1];
+extern "C" unsigned long long* sub_1413dbff0(unsigned long long* a1, const unsigned long long* address /* src: GUESS (low) */) {
+    char* start = (char*)address[0];
+    char* length = (char*)address[1];
     char* addressPart[3];
     addressPart[0] = start;
     addressPart[1] = length;

@@ -18,7 +18,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void BSTArray_dtor_12bf0(void* p);  // 141212bf0
-extern "C" void sub_141212de0(void* self, unsigned int a2, unsigned int a3);
+extern "C" void sub_141212de0(void* self, unsigned int a2, unsigned int count);
 
 extern "C" void sub_141212e60(Struct_141212de0* self, unsigned firstIndex /* src: GUESS (low) */, unsigned count /* src: GUESS (low) */) {
     unsigned size = self->unk10;  // src: GUESS (medium) element count at +0x10

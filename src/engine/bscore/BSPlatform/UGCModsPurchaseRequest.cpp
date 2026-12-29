@@ -55,13 +55,13 @@ extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(void* self);  // 1413006c0
 extern "C" void JsonWriter_BeginObject(void* self);  // 141301070
 extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
-extern "C" unsigned long long* FixedString_assign_Move_28600(void* a1, void* a2);  // 141328600
+extern "C" unsigned long long* FixedString_assign_Move_28600(void* dst, void* other);  // 141328600
 extern "C" void bnet_Request_AddHeader_49740(void* self, const void* /*unused*/, void* src);  // 141349740
 extern "C" void* bnet_Request_AddAgentHeader_73540(void* a1);  // 141373540
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
 extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
-extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* a2);  // 1413d3f00
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* session);  // 1413d3f00
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, const void* b);  // 1413d4050
 extern "C" void sub_1413d4070(void* a1);

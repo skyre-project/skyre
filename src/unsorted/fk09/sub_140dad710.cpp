@@ -39,14 +39,14 @@ struct Val {
 extern "C" char DAT_143276690[];
 extern "C" char DAT_1432766b0[];
 
-extern "C" void* GASValue_ctor_0b700(void* p1, void* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" char* GASFnCall_Arg(void* self, int depth);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(void* a, const void* b, int aw3, int aw4);  // 140d0dd80
 extern "C" double GASValue_ToNumber(void* v, GASEnvironment* env);  // 140d0e090
-extern "C" void GASPointObject_GetProperties_af2a0(void* a1, GASEnvironment* a2, void* a3);  // 140daf2a0
-extern "C" void GASPointObject_SetProperties_af960(void* a1, void* a2, void* a3);  // 140daf960
+extern "C" void GASPointObject_GetProperties_af2a0(void* self, GASEnvironment* environment, void* out);  // 140daf2a0
+extern "C" void GASPointObject_SetProperties_af960(void* a1, void* env, void* a3);  // 140daf960
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {

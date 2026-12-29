@@ -67,33 +67,34 @@ struct Alloc140aa66b0;
 
 extern "C" unsigned int hkMapBase_getSizeInBytesFor(int n);  // 140aa6930
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(unsigned long long* arr, void* p, unsigned int n);  // 140aa69f0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkbSharedEventQueue_transferEvents(void* a, unsigned long long* arr);  // 140afdf70
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140adb4d0(Struct_140ad9980* world) {
     if (((Struct_140adb4d0_unk150*)world->unk150)->unk08 > 0) {
-        unsigned int v15 = hkMapBase_getSizeInBytesFor(((Struct_140adb4d0_unk140*)world->unk140)->unk20);
+        unsigned int byteSize = hkMapBase_getSizeInBytesFor(((Struct_140adb4d0_unk140*)world->unk140)->unk20);
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v3 = (v15 + 0x7F) & 0xFFFFFF80;
+        int v3 = (byteSize + 0x7F) & 0xFFFFFF80;
         unsigned long long current = (unsigned long long)Value->stack.cur;
         unsigned long long newCurrent = current + (long long)v3;
         if (v3 > Value->stack.slabSize || newCurrent > (unsigned long long)Value->stack.end)
             current = (unsigned long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)Value, v3);
         else
             *(unsigned long long*)&Value->stack.cur = newCurrent;
-        unsigned long long v13[2];
+        unsigned long long arr[2];
         unsigned long long copy = current;
-        hkMapBase_unsigned_long_long_unsigned_long_long_init(v13, (void*)current, v15);
+        hkMapBase_unsigned_long_long_unsigned_long_long_init(arr, (void*)current, byteSize);
         Struct_140ada580* unk140 = (Struct_140ada580*)world->unk140;
         int buffer = 0;
         if (unk140->unk20 > 0) {
             long long v8 = 0;
             do {
-                hkMapBase_insert_a6a60((Map*)v13, hkContainerHeapAllocator_s_alloc,
+                hkMapBase_insert_a6a60((Map*)arr, hkContainerHeapAllocator_s_alloc,
                                        *(unsigned long long*)(v8 + (unsigned long long)unk140->unk00),
                                        ((Struct_140adb4d0_unk00*)(*(unsigned long long*)(v8 + (unsigned long long)unk140->unk00)))->unk80);
                 unk140 = (Struct_140ada580*)world->unk140;
@@ -101,16 +102,16 @@ extern "C" void sub_140adb4d0(Struct_140ad9980* world) {
                 ++buffer;
             } while (buffer < unk140->unk20);
         }
-        hkbSharedEventQueue_transferEvents(world->unk150, v13);
-        hkMapBase_clearAndDeallocate_a66b0(v13, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
+        hkbSharedEventQueue_transferEvents(world->unk150, arr);
+        hkMapBase_clearAndDeallocate_a66b0(arr, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
         unsigned long long v9 = copy;
-        int alignedSize = (v15 + 0x7F) & 0xFFFFFF80;
+        int alignedSize = (byteSize + 0x7F) & 0xFFFFFF80;
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v12 = (alignedSize + 0xF) & 0xFFFFFFF0;
-        if (alignedSize > memoryRouter->stack.slabSize || v9 + (long long)v12 != (unsigned long long)memoryRouter->stack.cur || (unsigned long long)memoryRouter->stack.firstNonLifoEnd == v9)
-            hkLifoAllocator_slowBlockFree(memoryRouter, (void*)v9, v12);
+        int size = (alignedSize + 0xF) & 0xFFFFFFF0;
+        if (alignedSize > memoryRouter->stack.slabSize || v9 + (long long)size != (unsigned long long)memoryRouter->stack.cur || (unsigned long long)memoryRouter->stack.firstNonLifoEnd == v9)
+            hkLifoAllocator_slowBlockFree(memoryRouter, (void*)v9, size);
         else
             *(unsigned long long*)&memoryRouter->stack.cur = v9;
-        hkMapBase_clearAndDeallocate_a66b0(v13, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
+        hkMapBase_clearAndDeallocate_a66b0(arr, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
     }
 }

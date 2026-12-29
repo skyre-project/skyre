@@ -8,14 +8,14 @@ struct Opaque_140de7e00_a1;
 extern "C" void GFxAmpViewStats_dtor_e7590(void*);  // 140de7590
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void* sub_140de7e00(Opaque_140de7e00_a1* a1, char a2) {
-    GFxAmpViewStats_dtor_e7590(a1);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" void* sub_140de7e00(Opaque_140de7e00_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    GFxAmpViewStats_dtor_e7590(self);
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x100);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x100);
     }
-    return a1;
+    return self;
 }

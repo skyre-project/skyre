@@ -96,29 +96,29 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char* EffectItem_GetEffectName(char* a);  // 140148a10
 extern "C" float MagicItem_CalculateTotalGoldValue(void** self, void* p);  // 140151780
-extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
-extern "C" void TESDescription_GetDescriptionFormatted(void* a1, void* a2, void* a3, void* a4, void* a5, int a6);  // 1401e1530
+extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
+extern "C" void TESDescription_GetDescriptionFormatted(void* self, void* a2, void* a3, void* a4, void* a5, int a6);  // 1401e1530
 extern "C" TESForm* TESEnchantableForm_GetFormEnchanting(TESBoundObject* form, BaseExtraList* fallback);  // 1401e1fd0
 extern "C" unsigned TESEnchantableForm_GetFormBaseCharge(TESObjectWEAP* form, BaseExtraList* b);  // 1401e2040
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
-extern "C" float ItemChange_GetItemCurrentCharge(long long* a1);  // 140228860
+extern "C" float ItemChange_GetItemCurrentCharge(long long* self);  // 140228860
 extern "C" int InventoryEntryData_GetValue(void** p);  // 1402289c0
-extern "C" unsigned int ItemChange_GetSoulLevel(void** a1);  // 140228b40
+extern "C" unsigned int ItemChange_GetSoulLevel(void** self);  // 140228b40
 extern "C" long long InventoryEntryData_GetPoison(char* self);  // 140228cb0
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" void* InventoryEntryData_GetWornExtra(char* s, char flag);  // 140228e10
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
-extern "C" bool sub_1402297b0(char* a1, char* a2, bool a3);
-extern "C" char* sub_14027ff40(void* a1);
+extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
+extern "C" bool sub_1402297b0(char* self, char* owner, bool defaultResult);
+extern "C" char* sub_14027ff40(void* self);
 extern "C" char* TESSoulGem_GetSoulLevelName(unsigned int a1);  // 14028ef00
-extern "C" float TESBoundObject_GetWarmthRating(void* a1);  // 14041dda0
-extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
+extern "C" float TESBoundObject_GetWarmthRating(void* self);  // 14041dda0
+extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);  // 140442fd0
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* o, int flag);  // 1405d51c0
 extern "C" long long InventoryListUtils_ItemChangeComparator_dtor(char* self);  // 1409149e0
 extern "C" void InventoryListUtils_ItemChangeComparator_ctor(char* self);  // 1409413c0
 extern "C" void ItemCard_GetEquipValueAndWeightChange(char* a1, void* a2, float* a3, void* a4, bool a5, bool a6);  // 140941680
-extern "C" void sub_140941a60(char* a1, char** a2, float* a3, char a4);
+extern "C" void sub_140941a60(char* worn, char** entry, float* difference, char ignoreWorn);
 extern "C" void ItemCardUpdater_BuildEffectsString(void* a1, void* a2, void* a3);  // 1409492e0
 extern "C" void ItemCard_ExpandSurvivalTags(void* a1);  // 140949980
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0

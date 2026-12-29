@@ -119,9 +119,9 @@ extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" long long GFxASCharacter_GetAbsolutePath(long long a1, long long a2);  // 140d33400
-extern "C" char* GFxMovieRoot_GetLevelMovie(void* a1, unsigned int a2);  // 140d48630
-extern "C" void GFxSprite_SetIMECandidateListFont(char* a1, char* a2);  // 140d65b60
+extern "C" long long GFxASCharacter_GetAbsolutePath(long long self, long long ppath);  // 140d33400
+extern "C" char* GFxMovieRoot_GetLevelMovie(void* self, unsigned int key);  // 140d48630
+extern "C" void GFxSprite_SetIMECandidateListFont(char* self, char* pfont);  // 140d65b60
 extern "C" long long GFxIMEManager_DoFinalize(void* p);  // 140dd48b0
 
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -137,22 +137,23 @@ struct GFxValueLocal {
 };
 }  // namespace
 
-extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* a1, GFxMovieView* a2, GFxASCharacter* a3, GFxASCharacter* a4, GFxASCharacter* a5) {
-    (void)(int64_t)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* imeManager /* src: GUESS (low) */, GFxMovieView* root /* src: GUESS (low) */, GFxASCharacter* oldFocus /* src: GUESS (low) */, GFxASCharacter* newFocus /* src: GUESS (low) */, GFxASCharacter* a5) {
+    (void)(int64_t)root;
     unsigned int flags = 0;
     uint64_t pathBuf = 0;
     *(uint32_t*)&pathBuf = 0;
 
-    if (!((uint8_t (*)(GFxIMEManager*))a1->vtbl->IsMovieActive)(a1))
-        return a4;
+    if (!((uint8_t (*)(GFxIMEManager*))imeManager->vtbl->IsMovieActive)(imeManager))
+        return newFocus;
 
-    if (a4 && ((uint32_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a4)->vf2C)(a4) == 4) {
-        char* v9 = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a4)->vf70)(a4);
+    if (newFocus && ((uint32_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)newFocus)->vf2C)(newFocus) == 4) {
+        char* pfont = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)newFocus)->vf70)(newFocus);
         GFxValueLocal val;
         val.obj = nullptr;
         val.type = 0;
-        if (v9) {
-            void* movie = (void*)*(int64_t*)a1->pImpl;
+        if (pfont) {
+            void* movie = (void*)*(int64_t*)imeManager->pImpl;
             if (!(*(uint8_t(__fastcall**)(void*, GFxValueLocal*, const char*))(*(char**)movie + 0x88))(
                     movie, &val, "_global.gfx_ime_candidate_list_state")) {
                 if ((val.type & 0x40) != 0) {
@@ -162,37 +163,37 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* a1, GFxMovieView* a2, GF
                 val.type = 3;
                 val.num = 0.0;
             }
-            char* v11 = GFxMovieRoot_GetLevelMovie((void*)*(int64_t*)a1->pImpl, 0x270F);
-            if (v11 && val.num == 2.0)
-                GFxSprite_SetIMECandidateListFont(v11, v9);
+            char* levelMovie = GFxMovieRoot_GetLevelMovie((void*)*(int64_t*)imeManager->pImpl, 0x270F);
+            if (levelMovie && val.num == 2.0)
+                GFxSprite_SetIMECandidateListFont(levelMovie, pfont);
         }
         if ((val.type & 0x40) != 0)
             GFxValue_ObjectInterface_ObjectRelease(val.obj, (char*)&val, val.ptr);
     }
 
     char expectedState = 0;
-    if (!a3 || ((uint32_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a3)->vf2C)(a3) != 4) {
+    if (!oldFocus || ((uint32_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)oldFocus)->vf2C)(oldFocus) != 4) {
     check_a4_state:
-        if (a4 &&
-            ((uint32_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a4)->vf2C)(a4) == 4 &&
-            ((uint8_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a4)->vf65)(a4)) {
+        if (newFocus &&
+            ((uint32_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)newFocus)->vf2C)(newFocus) == 4 &&
+            ((uint8_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)newFocus)->vf65)(newFocus)) {
             expectedState = 1;
         } else {
             expectedState = 0;
         }
-    } else if (a4) {
-        ((void (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a4)->vf2C)(a4);
-        GFxIMEManager_DoFinalize(a1);
+    } else if (newFocus) {
+        ((void (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)newFocus)->vf2C)(newFocus);
+        GFxIMEManager_DoFinalize(imeManager);
         goto check_a4_state;
     } else {
         Struct_140dd4cc0_cur* cur = (Struct_140dd4cc0_cur*)a5;
         if (!a5) {
-            GFxIMEManager_DoFinalize(a1);
+            GFxIMEManager_DoFinalize(imeManager);
             expectedState = 0;
         } else {
             GString_ctor_fc9d0(&pathBuf);
             GFxASCharacter_GetAbsolutePath((long long)cur, (long long)&pathBuf);
-            if (!((uint8_t (*)(GFxIMEManager*, uint64_t))a1->vtbl->IsCandidateList)(a1, (pathBuf & ~3ULL) + 0xC)) {
+            if (!((uint8_t (*)(GFxIMEManager*, uint64_t))imeManager->vtbl->IsCandidateList)(imeManager, (pathBuf & ~3ULL) + 0xC)) {
                 char v31[40];
                 v31[0] = 0;
                 do {
@@ -234,8 +235,8 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* a1, GFxMovieView* a2, GF
                     cur = cur->unk30;
                 } while (cur);
 
-                if (((uint8_t (*)(GFxIMEManager*, uint64_t))a1->vtbl->IsStatusWindow)(a1, (pathBuf & ~3ULL) + 0xC) ||
-                    ((uint8_t (*)(GFxIMEManager*, uint64_t))a1->vtbl->IsLangBar)(a1, (pathBuf & ~3ULL) + 0xC)) {
+                if (((uint8_t (*)(GFxIMEManager*, uint64_t))imeManager->vtbl->IsStatusWindow)(imeManager, (pathBuf & ~3ULL) + 0xC) ||
+                    ((uint8_t (*)(GFxIMEManager*, uint64_t))imeManager->vtbl->IsLangBar)(imeManager, (pathBuf & ~3ULL) + 0xC)) {
                     GASValue_dtor(v31);
                     goto return_a3;
                 }
@@ -246,7 +247,7 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* a1, GFxMovieView* a2, GF
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)base);
                     }
                 }
-                GFxIMEManager_DoFinalize(a1);
+                GFxIMEManager_DoFinalize(imeManager);
                 expectedState = 0;
             } else {
             return_a3:
@@ -254,16 +255,16 @@ extern "C" GFxASCharacter* sub_140dd4cc0(GFxIMEManager* a1, GFxMovieView* a2, GF
                 if (_InterlockedExchangeAdd(&((GString__DataDesc*)base)->RefCount, -1) == 1) {
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)base);
                 }
-                return a3;
+                return oldFocus;
             }
         }
     }
 
-    char* stateObj = (char*)a1->pImpl;
+    char* stateObj = (char*)imeManager->pImpl;
     char curState = stateObj[0x28];
     if (curState == expectedState) {
         stateObj[0x28] = (curState == 0);
-        ((void (*)(GFxIMEManager*))a1->vtbl->OnEnableIME)(a1);
+        ((void (*)(GFxIMEManager*))imeManager->vtbl->OnEnableIME)(imeManager);
     }
-    return a4;
+    return newFocus;
 }

@@ -96,8 +96,8 @@ struct ArrData {
 
 extern "C" void* DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" int hkSolveGetToiViolatingConstraintVelocity(uint64_t a1, uint64_t a2, uint64_t a3, int a4, void* a5);  // 141106e90
-extern "C" int sub_1410d8a10(float a1, void* a2, void* a3, int a4, void* a5);
+extern "C" int hkSolveGetToiViolatingConstraintVelocity(uint64_t a1, uint64_t constraint, uint64_t bodies, int maxVelocities, void* velocities);  // 141106e90
+extern "C" int sub_1410d8a10(float scale, void* a2, void* a3, int count, void* a5);
 
 }  // namespace
 extern "C" char* sub_1410d9310(char* a1, Struct_140b89660* a2, Struct_1410d9310_a3* a3, hkpProcessCollisionInput* a4, ArrData* a5) {

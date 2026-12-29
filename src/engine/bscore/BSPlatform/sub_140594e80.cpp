@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140594e80_args) == 0x10, "Struct_140594e80_args layo
 struct Opaque_140594e80_ctx;
 
 extern "C" void* DAT_1432049c0;
-extern "C" long long BSPlatform_BSBethesdaPlatform_RequestFollowed_557e0(char* a1, char* a2);  // 1412557e0
+extern "C" long long BSPlatform_BSBethesdaPlatform_RequestFollowed_557e0(char* self, char* a2);  // 1412557e0
 extern "C" unsigned long long BNETRequester_StartRequest_f50c0(void* svc, unsigned int id, const void* rec, int val);  // 1405f50c0
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 

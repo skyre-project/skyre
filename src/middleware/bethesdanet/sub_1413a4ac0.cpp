@@ -11,10 +11,10 @@ struct Holder {
 extern "C" void* bnet_DeleteObject_a8ea0(void* p);  // 1412a8ea0
 extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
-extern "C" void* bnet_DeleteObject_a41f0(void* a1);  // 1413a41f0
+extern "C" void* bnet_DeleteObject_a41f0(void* request);  // 1413a41f0
 extern "C" void* bnet_StepsOperation_ctor(void* a1);  // 1413a4710
 extern "C" void** bnet_MakeHttpTask(void** out, char** target, void* arg);  // 1413e55a0
-extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_24430(void** a1, unsigned int a2, int a3, char* a4, const wchar_t* a5);  // 141424430
+extern "C" void* bnet_Legal_ListDocumentsRequest_ctor_24430(void** self, unsigned int a2, int country, char* a4, const wchar_t* a5);  // 141424430
 
 extern "C" void bnet_std_detail_FunctionImpl_DestroyInBuffer_a5c10(void* self);  // 1413a5c10
 extern "C" void bnet_StepsOperation_dtor(void* self);  // 14130a2e0

@@ -67,9 +67,9 @@ static_assert(sizeof(Struct_140894920_flank) == 0x270, "Struct_140894920_flank l
 }
 extern "C" char DAT_14195ca00[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" CombatNavmeshSearch* CombatNavmeshSearch_ctor(CombatNavmeshSearch* p1, void* p2, void* p3);  // 1408e1d60
-extern "C" char CombatPathingGoalPolicyFindTargetLocation_Setup(void* p1, void* p2);  // 14085cce0
-extern "C" CombatFlankingSearchData* CombatPathingSearchPolicyFlank_Setup(CombatNavmeshSearchState* p1, void* p2);  // 14089b040
+extern "C" CombatNavmeshSearch* CombatNavmeshSearch_ctor(CombatNavmeshSearch* self, void* actor, void* navmeshRef);  // 1408e1d60
+extern "C" char CombatPathingGoalPolicyFindTargetLocation_Setup(void* self, void* search);  // 14085cce0
+extern "C" CombatFlankingSearchData* CombatPathingSearchPolicyFlank_Setup(CombatNavmeshSearchState* self, void* navSearch);  // 14089b040
 namespace {
 struct Hold {
     void* p;

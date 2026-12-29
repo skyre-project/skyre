@@ -22,11 +22,11 @@ extern "C" void FixedString_WarnUnless_04bd0(long long* self, bool cond, const c
 extern "C" void FixedString_resize_68070(long long* self, unsigned long long n, long long* self2);  // 141268070
 extern "C" void crt_memcpy_s_07420(void* dst, unsigned long long dn, const void* src, unsigned long long sn);  // 141307420
 
-extern "C" void sub_1413049c0(Struct_1413049c0_p1* p1, long long p2, unsigned long long p3) {
+extern "C" void sub_1413049c0(Struct_1413049c0_p1* str /* src: GUESS (medium) */, long long from /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (medium) */) {
     static const char kFmt[] = "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.";
     void* g = *(void**)g_bnet_LogCategory_BdkMemory;
-    if (p2 == 0) {
-        if (p3 != 0 && bnet_Logger_IsMuted(g, 3) == 0) {
+    if (from == 0) {
+        if (size != 0 && bnet_Logger_IsMuted(g, 3) == 0) {
             if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g) < 4)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(3, kFmt, "Appending FixedString with nullptr");
             if (bnet_Logger_GoesToReport(3, g) != 0) {
@@ -34,25 +34,25 @@ extern "C" void sub_1413049c0(Struct_1413049c0_p1* p1, long long p2, unsigned lo
                 return;
             }
         }
-    } else if (p3 != 0) {
-        long long lVar5 = ((long long*)p1)[2];
-        long long lVar1 = ((long long*)p1)[3];
-        unsigned long long uVar6 = (unsigned long long)lVar1 + p3;
-        long long lVar2 = *(long long*)p1;
+    } else if (size != 0) {
+        long long lVar5 = ((long long*)str)[2];
+        long long lVar1 = ((long long*)str)[3];
+        unsigned long long uVar6 = (unsigned long long)lVar1 + size;
+        long long lVar2 = *(long long*)str;
         if (lVar5 == lVar2 && uVar6 < 0x200) {
-            FixedString_WarnUnless_04bd0((long long*)p1, uVar6 < 0x200, "Source is bigger than available space on buffer");
-            if (((long long*)p1)[2] - *(long long*)p1 == 0)
+            FixedString_WarnUnless_04bd0((long long*)str, uVar6 < 0x200, "Source is bigger than available space on buffer");
+            if (((long long*)str)[2] - *(long long*)str == 0)
                 lVar5 = 0x200 - 1;
             else
-                lVar5 = (((long long*)p1)[2] - *(long long*)p1) - 1;
-            uVar6 = lVar5 - ((long long*)p1)[3];
-            if (p3 < (unsigned long long)(lVar5 - ((long long*)p1)[3]))
-                uVar6 = p3;
-            crt_memcpy_s_07420((char*)p1 + ((long long*)p1)[3] + 0x20, uVar6, (const void*)p2, uVar6);
-            ((long long*)p1)[3] = ((long long*)p1)[3] + (long long)uVar6;
-            *(unsigned char*)((char*)p1 + ((long long*)p1)[3] + 0x20) = 0;
+                lVar5 = (((long long*)str)[2] - *(long long*)str) - 1;
+            uVar6 = lVar5 - ((long long*)str)[3];
+            if (size < (unsigned long long)(lVar5 - ((long long*)str)[3]))
+                uVar6 = size;
+            crt_memcpy_s_07420((char*)str + ((long long*)str)[3] + 0x20, uVar6, (const void*)from, uVar6);
+            ((long long*)str)[3] = ((long long*)str)[3] + (long long)uVar6;
+            *(unsigned char*)((char*)str + ((long long*)str)[3] + 0x20) = 0;
         } else {
-            FixedString_resize_68070((long long*)p1, uVar6 + 1, (long long*)p1);
+            FixedString_resize_68070((long long*)str, uVar6 + 1, (long long*)str);
             if (lVar5 == lVar2) {
                 if (bnet_Logger_IsMuted(g, 3) == 0) {
                     if (bnet_Logger_IsStarted() != 0 && bnet_Logger_GetCategoryLevel(g) < 4)
@@ -60,12 +60,12 @@ extern "C" void sub_1413049c0(Struct_1413049c0_p1* p1, long long p2, unsigned lo
                     if (bnet_Logger_GoesToReport(3, g) != 0)
                         bnet_ReportLog_bdk_memory(3, kFmt, "FixedString size exceeded original capacity, memory will be allocated");
                 }
-                crt_memcpy_s_07420((void*)*(long long*)p1, ((long long*)p1)[2] - *(long long*)p1, &p1->unk20, lVar1);
-                p1->unk20 = 0;
+                crt_memcpy_s_07420((void*)*(long long*)str, ((long long*)str)[2] - *(long long*)str, &str->unk20, lVar1);
+                str->unk20 = 0;
             }
-            crt_memcpy_s_07420((char*)*(long long*)p1 + lVar1, (((long long*)p1)[2] - *(long long*)p1) - lVar1, (const void*)p2, p3);
-            *(unsigned char*)(uVar6 + *(long long*)p1) = 0;
-            ((long long*)p1)[3] = uVar6;
+            crt_memcpy_s_07420((char*)*(long long*)str + lVar1, (((long long*)str)[2] - *(long long*)str) - lVar1, (const void*)from, size);
+            *(unsigned char*)(uVar6 + *(long long*)str) = 0;
+            ((long long*)str)[3] = uVar6;
         }
     }
 }

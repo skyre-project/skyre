@@ -173,9 +173,9 @@ extern "C" void hkbRagdollDriver_preGenerate(char* self);  // 140ac6f60
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" void hkbFootIkDriver_setTimestep(char* a, float b);  // 140ad4280
 extern "C" bool BShkbAnimationGraph_IsRagdollInWorld(char* self);  // 140bcae00
-extern "C" unsigned short BShkbAnimationGraph_CalculateBoneCount(char* a1, float* a2, bool a3, bool* a4, unsigned short a5);  // 140bcc2c0
-extern "C" void BShkbAnimationGraph_UseContextEventQueue(char* a1, long long* a2, void* a3);  // 140bccea0
-extern "C" void GraphPhysicsStepListener_AddGraphToUpdate(void* a1, char* a2);  // 140bd9ad0
+extern "C" unsigned short BShkbAnimationGraph_CalculateBoneCount(char* self, float* viewPosition, bool useDetailLevels, bool* levelFlag, unsigned short maxBones);  // 140bcc2c0
+extern "C" void BShkbAnimationGraph_UseContextEventQueue(char* self, long long* context, void* eventQueue);  // 140bccea0
+extern "C" void GraphPhysicsStepListener_AddGraphToUpdate(void* a1, char* graph);  // 140bd9ad0
 extern "C" float sub_140be03d0(char* self);
 extern "C" void bhkWorld_AddPhysicsStepListener(char* self, char* p);  // 14104fa60
 

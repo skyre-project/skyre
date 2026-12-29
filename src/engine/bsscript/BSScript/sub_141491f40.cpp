@@ -10,7 +10,7 @@ struct Struct_141491f40_target {
 static_assert(sizeof(Struct_141491f40_target) == 0x8, "Struct_141491f40_target layout");
 }
 
-extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* a1, const char* a2);  // 1414968b0
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* self, const char* name);  // 1414968b0
 extern "C" bool sub_141491f40(Struct_141492010* node /* src: GUESS (low) */, Struct_141491f40_target* target /* src: GUESS (low) */, bool strict /* src: GUESS (low) */);
 
 extern "C" bool sub_141491f40(Struct_141492010* node /* src: GUESS (low) */, Struct_141491f40_target* target /* src: GUESS (low) */, bool strict /* src: GUESS (low) */) {

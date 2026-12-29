@@ -187,16 +187,16 @@ extern "C" float DAT_1418121c8;
 extern "C" __m128 DAT_1419ba520;
 extern "C" __m128 DAT_14183dd50;
 
-extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* a1);  // 140a9f0e0
-extern "C" __m128* hkaPose_accessBoneModelSpace(long long* a1, int a2, int a3);  // 140a9fc60
-extern "C" void* hkaPose_accessUnsyncedPoseLocalSpace(void* a1);  // 140aa00d0
+extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* pose);  // 140a9f0e0
+extern "C" __m128* hkaPose_accessBoneModelSpace(long long* self, int boneIdx, int propagateOrNot);  // 140a9fc60
+extern "C" void* hkaPose_accessUnsyncedPoseLocalSpace(void* self);  // 140aa00d0
 extern "C" Xf* hkaPose_calculateBoneModelSpace(void** self, int idx);  // 140aa0650
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void hkQuaternion_RotatePointAboutAxis(V4* o, V4* p2, V4* p3);  // 140aa7430
-extern "C" long long hkaPose_dtor(char* a1);  // 140ad6f80
-extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(char** a1);  // 140ad84b0
-extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* a1, void* a2, void* a3);  // 140ad87b0
+extern "C" void hkQuaternion_RotatePointAboutAxis(V4* o, V4* rec, V4* point);  // 140aa7430
+extern "C" long long hkaPose_dtor(char* self);  // 140ad6f80
+extern "C" void hkbGeneratorOutput_setAllPoseBonesValid(char** output);  // 140ad84b0
+extern "C" void* hkbGeneratorOutputUtils_getPoseLocalSpace(long long* output, void* skeleton, void* transforms);  // 140ad87b0
 extern "C" unsigned char* hkaLookAtIkSolver_solve(void* outFlag, void* setup, void* targetWS, float weight, void* boneXf, void* limits);  // 140bfd980
 
 extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {

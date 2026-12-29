@@ -169,14 +169,14 @@ extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
 extern "C" long GFxResource_AddRef_077d0(char* obj);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" __int64 GFxTextureGlyphData_AddTexture_194a0(char* a1, __int64 a2, void* a3);  // 140e194a0
-extern "C" void ArrayData_SetElement(void* a1, unsigned int a2, void* a3);  // 140e19500
-extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
+extern "C" __int64 GFxTextureGlyphData_AddTexture_194a0(char* self, __int64 id, void* texture);  // 140e194a0
+extern "C" void ArrayData_SetElement(void* a1, unsigned int index, void* source);  // 140e19500
+extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
 extern "C" GImage* GImage_ctor(GImage* self, int fmt, unsigned w, unsigned h);  // 140e696f0
-extern "C" __int64 GRasterizer_AddShape(void* a1, void* a2, float a3, unsigned a4);  // 140e85450
+extern "C" __int64 GRasterizer_AddShape(void* self, void* shape, float ratio, unsigned activeStyle);  // 140e85450
 extern "C" unsigned int sub_140e857b0(char* a);
-extern "C" char GRasterizer_SortCells(char* a1);  // 140e85c20
-extern "C" void GRasterizer_SweepScanline(char* a1, unsigned int a2, char* a3, unsigned int a4);  // 140e85ed0
+extern "C" char GRasterizer_SortCells(char* self);  // 140e85c20
+extern "C" void GRasterizer_SweepScanline(char* self, unsigned int line, char* raster, unsigned int numChannels);  // 140e85ed0
 
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a2b938[];

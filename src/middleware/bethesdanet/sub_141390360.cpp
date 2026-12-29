@@ -33,8 +33,8 @@ struct HdrGuard {
 };
 }
 
-extern "C" char* sub_141390360(Struct_141390360_a1* a1, Struct_141390360_a2* a2) {
-    uint64_t* o = (uint64_t*)a1;
+extern "C" char* sub_141390360(Struct_141390360_a1* dst /* src: GUESS (medium) */, Struct_141390360_a2* a2) {
+    uint64_t* o = (uint64_t*)dst;
     try {
         o[0] = 0;
         o[1] = 0;
@@ -48,9 +48,9 @@ extern "C" char* sub_141390360(Struct_141390360_a1* a1, Struct_141390360_a2* a2)
             uint64_t i = 0;
             uint64_t n = a2->unk18;
             if (n) {
-                unsigned short* d = &a1->unk20;
+                unsigned short* d = &dst->unk20;
                 do {
-                    *d = *(unsigned short*)((char*)d + ((char*)a2 - (char*)a1));
+                    *d = *(unsigned short*)((char*)d + ((char*)a2 - (char*)dst));
                     ++i;
                     ++d;
                     n = a2->unk18;
@@ -61,7 +61,7 @@ extern "C" char* sub_141390360(Struct_141390360_a1* a1, Struct_141390360_a2* a2)
                 a2->unk08 = a2->unk00;
             a2->unk18 = 0;
         } else {
-            if ((char*)a1 != (char*)a2) {
+            if ((char*)dst != (char*)a2) {
                 o[0] = a2->unk00;
                 o[1] = a2->unk08;
                 o[2] = a2->unk10;
@@ -73,5 +73,5 @@ extern "C" char* sub_141390360(Struct_141390360_a1* a1, Struct_141390360_a2* a2)
             a2->unk18 = 0;
         }
     } catch (...) { throw; }
-    return (char*)a1;
+    return (char*)dst;
 }

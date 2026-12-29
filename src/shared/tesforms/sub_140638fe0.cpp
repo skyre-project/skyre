@@ -28,7 +28,7 @@ extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" char* BGSLoadFormData_ctor(void* a);  // 140637370
 extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self);  // 140637850
-extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* param_1, void* param_2, TESForm* param_3);  // 140638680
+extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* self, void* recordPtr, TESForm* refr);  // 140638680
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
 extern "C" void AIProcess_LoadCharController(void* self, BGSLoadGameBuffer* strm);  // 140728ae0
 

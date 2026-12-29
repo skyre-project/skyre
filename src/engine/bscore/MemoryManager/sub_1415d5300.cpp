@@ -26,7 +26,7 @@ extern "C" char* DAT_14369add8;
 struct MemoryManager;
 extern "C" char* vector_void_ptr_EmplaceReallocate(void*, void* where, void* val);  // 140121b60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long* sub_1415d5c60(void* a1, const char* a2, void* a3);
+extern "C" long long* sub_1415d5c60(void* out, const char* name, void* params);
 
 extern "C" void* sub_1415d5300(const char* name /* src: GUESS (low) */, unsigned* flags /* src: GUESS (low) */) {
     try {

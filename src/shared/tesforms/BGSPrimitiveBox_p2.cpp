@@ -16,8 +16,8 @@ struct M3 {
     char pad[0x1c];
 };
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float a2, float a3, float a4);  // 140ede280
-extern "C" BSOcclusionBox* BSOcclusionBox_ctor_e5e90(void* a1, void* a2, void* a3, void* a4);  // 140fe5e90
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
+extern "C" BSOcclusionBox* BSOcclusionBox_ctor_e5e90(void* self, void* a2, void* a3, void* a4);  // 140fe5e90
 extern "C" int DAT_14331c458[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

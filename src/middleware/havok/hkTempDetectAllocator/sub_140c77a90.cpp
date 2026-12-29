@@ -5,7 +5,7 @@
 extern "C" void BSScatterTable_InitBuffer(void* p, long long, long long);  // 140c783b0
 
 struct Opaque_140c77a90_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c77a90(Opaque_140c77a90_a1* self, long long a2, long long a3) {
-    BSScatterTable_InitBuffer(self, a2, a3);
+extern "C" void* sub_140c77a90(Opaque_140c77a90_a1* self, long long buf /* src: GUESS (medium) */, long long byteSize /* src: GUESS (medium) */) {
+    BSScatterTable_InitBuffer(self, buf, byteSize);
     return self;
 }

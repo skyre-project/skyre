@@ -11,11 +11,11 @@ struct Struct_1412b3b40_r {
 };
 static_assert(sizeof(Struct_1412b3b40_r) == 0x20, "Struct_1412b3b40_r layout");
 }
-extern "C" void* std_Allocate(void* a1, unsigned long long a2);  // 1412b4140
+extern "C" void* std_Allocate(void* allocator, unsigned long long count);  // 1412b4140
 
-extern "C" void* sub_1412b3b40(void* a1) {
+extern "C" void* sub_1412b3b40(void* allocator /* src: GUESS (medium) */) {
     try {
-        Struct_1412b3b40_r* r = (Struct_1412b3b40_r*)std_Allocate(a1, 1);
+        Struct_1412b3b40_r* r = (Struct_1412b3b40_r*)std_Allocate(allocator, 1);
         r->unk00 = r;
         *((void**)r + 1) = r;
         *((void**)r + 2) = r;

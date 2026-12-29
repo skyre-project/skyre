@@ -6,6 +6,6 @@ extern "C" __int64 hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(void*, voi
 
 // fwdwidth fix: retail forwards rcx/rdx untouched (no 32-bit op) into sub_140ab32c0 (mov r14,rcx; mov r10,rdx; [rcx+8]/[rcx+0xc] array size/cap), which uses it as a 64-bit pointer -- widened from int.
 struct Opaque_140ab32a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_140ab32a0(Opaque_140ab32a0_a1* self, hkMemoryAllocator* alloc, int a3, hkStackTracer__CallTree__Node* callTreeNode, int numElems) {
-    return hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(self, alloc, a3, 0, (__int64)callTreeNode, numElems);
+extern "C" __int64 sub_140ab32a0(Opaque_140ab32a0_a1* self, hkMemoryAllocator* alloc, int idx /* src: GUESS (medium) */, hkStackTracer__CallTree__Node* callTreeNode, int numElems) {
+    return hkArrayBase_hkStackTracer_CallTree_Node_spliceInto(self, alloc, idx, 0, (__int64)callTreeNode, numElems);
 }

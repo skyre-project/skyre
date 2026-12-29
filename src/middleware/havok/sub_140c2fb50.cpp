@@ -22,10 +22,10 @@ struct Struct_140c2fb50_a1 {
 static_assert(sizeof(Struct_140c2fb50_a1) == 0x78, "Struct_140c2fb50_a1 layout");
 }
 
-extern "C" long long hkPredGskAgent3_create(long long** a1, char* a2, char* a3);  // 140c2f390
-extern "C" uint8_t* hkPredGskAgent3_process(float* a1, uint8_t* a2, uint8_t* a3, float* a4, uint64_t* a5);  // 140c2f410
-extern "C" float** hkPredGskAgent3_sepNormal(float*** a1, int64_t a2, unsigned char* a3, __m128* a4);  // 140c2f850
-extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
+extern "C" long long hkPredGskAgent3_create(long long** a1, char* out, char* a3);  // 140c2f390
+extern "C" uint8_t* hkPredGskAgent3_process(float* a1, uint8_t* entry, uint8_t* cache, float* separatingNormal, uint64_t* output);  // 140c2f410
+extern "C" float** hkPredGskAgent3_sepNormal(float*** self, int64_t a2, unsigned char* cache, __m128* a4);  // 140c2f850
+extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* simpleConstraintContactMgr, void* simulationIsland);  // 140c2f990
 extern "C" void hkpGskManifold_findPointByKey();  // 140c2fa00
 extern "C" void hkPredGskAgent3_commitPotential();  // 140c2fa40
 extern "C" void hkPredGskAgent3_createZombie();  // 140c2fa90

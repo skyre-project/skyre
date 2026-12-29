@@ -21,7 +21,7 @@ struct RbNode {
 };
 }
 
-extern "C" long long std_Tree_clear_13b70(void* a1);  // 140113b70
+extern "C" long long std_Tree_clear_13b70(void* root);  // 140113b70
 extern "C" RbNode* std_Tree_Extract_14d70(RbTree* tree, RbNode* z);  // 140114d70
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();

@@ -36,9 +36,9 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* collidable);  // 140404740
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" u32 sub_1407f7180(void* a1);
+extern "C" u32 sub_1407f7180(void* self);
 namespace {
 struct Entry {
     unsigned int id;

@@ -136,7 +136,7 @@ extern "C" void Projectile_RequestArt(Projectile*);  // 140803a10
 extern "C" char DAT_14192afdc[];
 extern "C" char DAT_14192afd0[];
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
-extern "C" long long* TESObjectLIGH_GenDynamic(long long* param_1, long long* param_2, long long* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390
+extern "C" long long* TESObjectLIGH_GenDynamic(long long* self, long long* ref, long long* parentNode, unsigned char param_4, char param_5, char param_6);  // 140274390
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" char DAT_1419ba670[];
@@ -159,7 +159,7 @@ extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESOb
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, void** out);  // 14017ed00
 extern "C" unsigned* Actor_GetCommandingActor(char* self, unsigned* out);  // 14069c120
 extern "C" unsigned Actor_GetFactionFightReaction(char* self, char* other);  // 14069ca50
-extern "C" int Actor_GetFactionRank(char* self, TESFaction* p2, bool p3);  // 14069d3c0
+extern "C" int Actor_GetFactionRank(char* self, TESFaction* faction, bool p3);  // 14069d3c0
 extern "C" int DAT_1420a6578;
 extern "C" unsigned DAT_14219e55c;
 namespace {
@@ -438,7 +438,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
-extern "C" long long Projectile_Manager_Update_f7de0(void* a1, void* a2);  // 1407f7de0
+extern "C" long long Projectile_Manager_Update_f7de0(void* state, void* seconds);  // 1407f7de0
 namespace {
 // Struct_1407f85d0_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f85d0_lockState {
@@ -510,7 +510,7 @@ struct M3 {
 };
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
 extern "C" bool TESObjectREFR_HasAddonFlags(NiObjectNET* a);  // 1402e63b0
-extern "C" void NiTimeController_StartAnimations(char* p1);  // 140ef84e0
+extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
 // Opaque_1407fa440_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407fa440_result;
 namespace {
@@ -525,7 +525,7 @@ static_assert(sizeof(Struct_1407fadf0_DAT_143254a78) == 0x30, "Struct_1407fadf0_
 struct Opaque_1406f45c0_ctx;
 extern "C" float DAT_1420a6560;
 extern "C" char* DAT_143254a78;
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* p1, Actor* p2, unsigned p3, unsigned p4, long long p5, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned p3, unsigned p4, long long form, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
 extern "C" void AIProcess_SetPlantedExplosive(char* a, char* b);  // 1406f6360
 extern "C" void CombatThreatMap_AddThreat_64600(char* self, Projectile* obj);  // 140864600
 namespace {
@@ -573,7 +573,7 @@ struct Ctx;
 }
 extern "C" char vtbl_1417f63b0[];
 extern "C" float DAT_1420a6548;
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" Ctx* ActorCause_ctor(Ctx* self, char* ref);  // 140441cb0
 extern "C" char* GrenadeProjectile_ctor_eb640(GrenadeProjectile* self, void* launchData);  // 1407eb640
 // 140cde250

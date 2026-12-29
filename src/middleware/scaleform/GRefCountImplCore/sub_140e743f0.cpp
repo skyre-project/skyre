@@ -5,14 +5,14 @@
 // which the callee never reads). The caller sub_140e73df0 ignores the return value (void).
 #include "types/Struct_140e73fa0.h"
 
-extern "C" void HashMap_SetCapacity(char** a1, long long a2, unsigned long long a3);  // 140e74a50
+extern "C" void HashMap_SetCapacity(char** tablePtr, long long heap, unsigned long long newCount);  // 140e74a50
 
-extern "C" void sub_140e743f0(char** object /* src: GUESS (low) */, long long a2) {
+extern "C" void sub_140e743f0(char** object /* src: GUESS (low) */, long long heap /* src: GUESS (medium) */) {
     Struct_140e73fa0* t = (Struct_140e73fa0*)*object;
     if (!t) {
-        HashMap_SetCapacity(object, a2, 8);
+        HashMap_SetCapacity(object, heap, 8);
         return;
     }
     if (t->unk00 * 5 > (t->unk08 + 1) * 4)
-        HashMap_SetCapacity(object, a2, (t->unk08 + 1) * 2);
+        HashMap_SetCapacity(object, heap, (t->unk08 + 1) * 2);
 }

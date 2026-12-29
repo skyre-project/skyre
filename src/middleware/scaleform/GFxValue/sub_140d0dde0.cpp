@@ -23,12 +23,12 @@ extern "C" char StringToNumber(double*, void*);  // 140d0dc20
 extern "C" char Scaleform_GFx_NumberUtil_IsNaN(double);  // 140d0d400
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char*, long long);  // 140d0dda0
 
-extern "C" bool sub_140d0dde0(GASValue* p1, GASEnvironment* p2) {
+extern "C" bool sub_140d0dde0(GASValue* p1, GASEnvironment* environment /* src: GUESS (medium) */) {
     char c = *(char*)p1;
     if (c == 5) {
         Struct_140d0dde0_arr* arr = (Struct_140d0dde0_arr*)p1->unk08;
         if (arr->unk18 != 0) {
-            if ((unsigned char)p2->StringContext_SWFVersion > 6)
+            if ((unsigned char)environment->StringContext_SWFVersion > 6)
                 return true;
             double loc;
             if (StringToNumber(&loc, arr->unk00) != 0) {
@@ -53,7 +53,7 @@ extern "C" bool sub_140d0dde0(GASValue* p1, GASEnvironment* p2) {
             return ((char*)p1)[8];
         if (c != 6) {
             if (c == 7) {
-                return GASValue_ToASCharacter((char*)p1, (long long)p2) != 0;
+                return GASValue_ToASCharacter((char*)p1, (long long)environment) != 0;
             }
             if (c != 8) {
                 if (c != 0xb)

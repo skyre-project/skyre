@@ -24,17 +24,17 @@ struct ShadowSceneNode;
 
 extern "C" void Sun_UpdateOcclusionQueries(char* a);  // 14041ca50
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" char* sub_14150c780(void* a1, const void* a2);
+extern "C" char* sub_14150c780(void* self, const void* src);
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(NiCamera* camera, BSShaderAccumulator* accumulator, unsigned int flags);  // 141515230
-extern "C" long long BSGraphics_Renderer_StartAccumulating(long long a1, BSShaderAccumulator* a2, unsigned a3);  // 1415152d0
+extern "C" long long BSGraphics_Renderer_StartAccumulating(long long camera, BSShaderAccumulator* accumulator, unsigned flags);  // 1415152d0
 extern "C" void BSGraphics_Renderer_FinishAccumulatingPostResolveDepth(char* a, char* b, char* c);  // 141515360
-extern "C" void NiBackToFrontAccumulator_ClearItemsList(NiBackToFrontAccumulator* a1);  // 141520990
-extern "C" void BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
-extern "C" void BSCullingProcess_Process_2b740(void* a1, void* a2, void* a3);  // 14152b740
-extern "C" void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(void* a1);  // 14152e220
+extern "C" void NiBackToFrontAccumulator_ClearItemsList(NiBackToFrontAccumulator* self);  // 141520990
+extern "C" void BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
+extern "C" void BSCullingProcess_Process_2b740(void* self, void* mode, void* a3);  // 14152b740
+extern "C" void BSBloodSplatterShader_ComputeScreenSpaceLightLoc(void* self);  // 14152e220
 extern "C" void sub_141540ef0(char* a, char* b, char* c, char* d);
-extern "C" void sub_141540f70(void* a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7);
-extern "C" int BSImagespaceShader_RenderSnowSSS(long long* a1, int a2, unsigned a3);  // 141544ab0
+extern "C" void sub_141540f70(void* self, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7);
+extern "C" int BSImagespaceShader_RenderSnowSSS(long long* self, int a2, unsigned a3);  // 141544ab0
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

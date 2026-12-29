@@ -13,8 +13,9 @@ struct Struct_141263010_self {
 };
 static_assert(sizeof(Struct_141263010_self) == 0x28, "Struct_141263010_self layout");
 }
-extern "C" void FixedString_Append_70a00(long long* p1, long long p2, unsigned long long p3);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141263010(Struct_141263010_self* self, long long* a2) {
     self->unk00 = 0;
     self->unk08 = 0;
@@ -22,12 +23,12 @@ extern "C" void* sub_141263010(Struct_141263010_self* self, long long* a2) {
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk08 = self->unk00;
-    long long v4 = a2[3];
+    long long size = a2[3];
     long long* v5 = (long long*)a2[0];
     if ((long long*)a2[2] == v5)
         v5 = a2 + 4;
     try {
-        FixedString_Append_70a00((long long*)self, (long long)v5, v4);
+        FixedString_Append_70a00((long long*)self, (long long)v5, size);
     } catch (...) {
         throw;
     }

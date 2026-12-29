@@ -25,7 +25,7 @@ struct Struct_1415fad00_v3 {
 static_assert(sizeof(Struct_1415fad00_v3) == 0x68, "Struct_1415fad00_v3 layout");
 }
 
-extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
+extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* self);  // 1415f1da0
 extern "C" void SideBar_OpenSelectedCategory(SideBar* self);  // 1415fb8b0
 
 extern "C" void sub_1415fad00(SideBar* sideBar, Struct_1415fad00_a2* hit /* src: GUESS (medium) */) {

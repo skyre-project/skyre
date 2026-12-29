@@ -7,7 +7,7 @@
 struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
-extern "C" void hkxAttributeHolder_findAttributeVariantByName(void* a1, void** out, void* a3);  // 140ca2170
+extern "C" void hkxAttributeHolder_findAttributeVariantByName(void* self, void** out, void* name);  // 140ca2170
 extern "C" void* hkaInterleavedUncompressedAnimation_dtor_fab20(void* p);  // 140bfab20
 extern "C" int hkString_strCasecmp(void* a, void* b);  // 140aa5930
 

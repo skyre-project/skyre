@@ -132,10 +132,10 @@ struct Struct_140d63740_entry {
 };
 static_assert(sizeof(Struct_140d63740_entry) == 0x10, "Struct_140d63740_entry layout");
 }
-extern "C" char GFxSprite_GotoLabeledFrame(GFxSprite* a1, const char* a2, int a3);  // 140d62c30
-extern "C" bool GFxASCharacter_HasEventHandler(char* a1, unsigned int* a2);  // 140d359f0
-extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
+extern "C" char GFxSprite_GotoLabeledFrame(GFxSprite* self, const char* label, int offset);  // 140d62c30
+extern "C" bool GFxASCharacter_HasEventHandler(char* self, unsigned int* event);  // 140d359f0
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -148,12 +148,12 @@ struct Event16 {
 };
 }  // namespace
 
-extern "C" char sub_140d63740(GFxSprite* a1, Struct_140d63740_a2* a2) {
-    Struct_140d63740_st* st = (Struct_140d63740_st*)((a1->unk348 & 0x40) ? (char*)a1->pDef : (char*)0);
+extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_140d63740_a2* event /* src: GUESS (medium) */) {
+    Struct_140d63740_st* st = (Struct_140d63740_st*)((self->unk348 & 0x40) ? (char*)self->pDef : (char*)0);
     if (st) {
         unsigned char caps = st->unk58;
         if ((caps & 7) != 0) {
-            unsigned int ev = *(unsigned int*)a2;
+            unsigned int ev = *(unsigned int*)event;
             const char* label = 0;
             if (ev > 0x2000) {
                 if (ev == 0x4000) {
@@ -170,30 +170,30 @@ extern "C" char sub_140d63740(GFxSprite* a1, Struct_140d63740_a2* a2) {
             } else if (ev == 0x1000) {
                 if (caps & 1) label = "_up";
             }
-            if (label) GFxSprite_GotoLabeledFrame(a1, label, 0);
+            if (label) GFxSprite_GotoLabeledFrame(self, label, 0);
         }
     }
 
-    if (!GFxASCharacter_HasEventHandler((char*)a1, (unsigned int*)a2)) {
+    if (!GFxASCharacter_HasEventHandler((char*)self, (unsigned int*)event)) {
         Struct_140d63740_v30* v30;
-        Struct_140d63740_root0* root0 = (Struct_140d63740_root0*)((char* (*)(char*))a1->vtbl->vf1C)((char*)a1);
-        GASValueProperty_delete_27890(a2, (unsigned long long*)&v30, (char**)&root0->unkF0);
+        Struct_140d63740_root0* root0 = (Struct_140d63740_root0*)((char* (*)(char*))self->vtbl->vf1C)((char*)self);
+        GASValueProperty_delete_27890(event, (unsigned long long*)&v30, (char**)&root0->unkF0);
         if (v30->unk18 != 0) {
             unsigned char v29[0x20];
             unsigned char handled = 0;
-            Struct_140d63740_owner* owner = (Struct_140d63740_owner*)a1->ASMovieClipObj;
+            Struct_140d63740_owner* owner = (Struct_140d63740_owner*)self->ASMovieClipObj;
             v29[0] = 0;
-            if (owner || (owner = (Struct_140d63740_owner*)a1->pProto) != 0) {
+            if (owner || (owner = (Struct_140d63740_owner*)self->pProto) != 0) {
                 char r = (*(char (**)(char*, char*, unsigned long long*, unsigned char*))(owner->unk20 + 0x58))(
-                    (char*)&owner->unk20, (char*)&a1->ASEnvironment_StringContext_pContext, (unsigned long long*)&v30, v29);
+                    (char*)&owner->unk20, (char*)&self->ASEnvironment_StringContext_pContext, (unsigned long long*)&v30, v29);
                 if (r) handled = 1;
             }
-            if (((*(unsigned int*)a2 - 0x40) & 0xffffffbf) == 0) {
-                if (a1->ASEnvironment_StringContext_SWFVersion < 6) {
+            if (((*(unsigned int*)event - 0x40) & 0xffffffbf) == 0) {
+                if (self->ASEnvironment_StringContext_SWFVersion < 6) {
                     handled = 0;
                 } else {
-                    unsigned int idx = (unsigned int)(int)a2->unk0B;
-                    char* r2 = ((char* (*)(char*))a1->vtbl->vf15)((char*)a1);
+                    unsigned int idx = (unsigned int)(int)event->unk0B;
+                    char* r2 = ((char* (*)(char*))self->vtbl->vf15)((char*)self);
                     unsigned long long slot = (unsigned long long)((Struct_140d63740_r2*)((char*)r2 + idx))->unk2B4C + 0x7b;
                     GFxSprite* focus = 0;
                     Struct_140d63740_entry* entry = (Struct_140d63740_entry*)((Struct_140d63740_r2_el*)r2)[slot].unk00;
@@ -214,7 +214,7 @@ extern "C" char sub_140d63740(GFxSprite* a1, Struct_140d63740_a2* a2) {
                             *(void**)&((Struct_140d63740_r2_el*)r2)[slot].unk00 = 0;
                         }
                     }
-                    bool ok = (char*)focus == (char*)a1 &&
+                    bool ok = (char*)focus == (char*)self &&
                               ((Struct_140d63740_r2_el_b*)((Struct_140d63740_r2_h*)r2)->unk2694)[(unsigned long long)((Struct_140d63740_r2_b*)((char*)r2 + idx))->unk2B4C].unk00 != 0;
                     handled &= (unsigned char)ok;
                 }
@@ -234,14 +234,14 @@ extern "C" char sub_140d63740(GFxSprite* a1, Struct_140d63740_a2* a2) {
     }
 
 queue:
-    Struct_140d63740_root* root = (Struct_140d63740_root*)((char* (*)(char*))a1->vtbl->vf15)((char*)a1);
+    Struct_140d63740_root* root = (Struct_140d63740_root*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
     Struct_140d5df40* n = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&root->unk2510, 4);
     if (n) {
-        Event16 ev = *(Event16*)a2;
+        Event16 ev = *(Event16*)event;
         n->unk08 = 2;
-        ++a1->RefCount;
+        ++self->RefCount;
         if (n->unk10) GRefCountNTSImpl_Release(n->unk10);
-        n->unk10 = a1;
+        n->unk10 = self;
         if (n->unk18) GRefCountNTSImpl_Release(n->unk18);
         n->unk18 = 0;
         *(Event16*)((Struct_140d63740_n*)n)->unk20 = ev;

@@ -44,7 +44,7 @@ typedef void (*NodeCallback)(void*, void*);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" void BSSimpleList_GROUP_REACTION_ptr64_RemoveAll(void* a1, NodeCallback a2, Opaque_1401f0920_ctx* a3);
+extern "C" void BSSimpleList_GROUP_REACTION_ptr64_RemoveAll(void* head, NodeCallback callback, Opaque_1401f0920_ctx* a3);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct TagScope {

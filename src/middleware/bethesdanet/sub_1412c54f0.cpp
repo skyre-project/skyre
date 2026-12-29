@@ -19,7 +19,7 @@ struct ObjA4;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
-extern "C" void BSPlatform_BNet_FillContentUpdate(char* a1, char* a2);  // 141260240
+extern "C" void BSPlatform_BNet_FillContentUpdate(char* content, char* update);  // 141260240
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -27,7 +27,7 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" long long* sub_1412b71c0();
 extern "C" void bnet_Mods_UpdateContentParameters_dtor(char* a1);  // 1412c8d60
 extern "C" void DestroyObject_cbb40(void*** a);  // 1412cbb40
-extern "C" void* bnet_Mods_StartUpdateContentRequest(void* a1, unsigned long long a2, const char** a3, ObjA4* a4);  // 1412e85b0
+extern "C" void* bnet_Mods_StartUpdateContentRequest(void* a1, unsigned long long a2, const char** change, ObjA4* a4);  // 1412e85b0
 
 extern "C" void* vtbl_141adfcd8[];
 extern "C" void* vtbl_141ae0390[];
@@ -118,11 +118,11 @@ struct ReqResult {
 };
 }  // namespace
 
-extern "C" long long sub_1412c54f0(Struct_1412c54f0_a1* a1, char* a2, char* a3) {
-    FuncArgGuard g3{a3};
+extern "C" long long sub_1412c54f0(Struct_1412c54f0_a1* a1, char* update /* src: GUESS (low) */, char* src /* src: GUESS (medium) */) {
+    FuncArgGuard g3{src};
     long long res = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
-        ContentData content(a2);
+        ContentData content(update);
         ReqResult req;
         {
             ObjA4 cb;
@@ -137,7 +137,7 @@ extern "C" long long sub_1412c54f0(Struct_1412c54f0_a1* a1, char* a2, char* a3) 
             void* mem = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void** node = nullptr;
             if (mem)
-                node = BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &req, (void**)a3);
+                node = BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &req, (void**)src);
             BSPlatform_BSAsyncRequestMap_Add(res, (unsigned long long)node);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)res, "bnet::Mods::UpdateContent", 0, 0);
         }

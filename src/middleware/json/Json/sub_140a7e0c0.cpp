@@ -4,9 +4,9 @@
 extern "C" void Json_BuiltStyledStreamWriter_dtor(void* p);  // 140a7c450
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140a7e0c0(Json__BuiltStyledStreamWriter* self, char a2) {
+extern "C" void* sub_140a7e0c0(Json__BuiltStyledStreamWriter* self, char flags /* src: GUESS (medium) */) {
     Json_BuiltStyledStreamWriter_dtor(self);
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0xe0);
     return self;
 }

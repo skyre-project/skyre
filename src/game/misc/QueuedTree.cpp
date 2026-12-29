@@ -47,14 +47,14 @@ extern "C" void TESModel_QueueChildData(long long, QueuedReference*, unsigned); 
 extern "C" unsigned TES_GetLODMult(long long);  // 1401aa120
 extern "C" char TESObjectREFR_GetVisibleDistant(long long);  // 1402e49c0
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(TESModelDB__TESQueuedHandles*, long long, void*);  // 1401d1790
-extern "C" unsigned long long QueuedReference_BackgroundClone(long long param_1, void* param_2, void* param_3, void* param_4);  // 140193770
+extern "C" unsigned long long QueuedReference_BackgroundClone(long long self, void* param_2, void* param_3, void* param_4);  // 140193770
 extern "C" void QueuedTree_InitializeSkinnedTree(void* a, void* b);  // 14043e4f0
 extern "C" char DAT_1433d3cd8[];
 extern "C" void* DAT_14219e5d8;
 extern "C" char DAT_1433d3cc8[];
-extern "C" void sub_14043eb50(char* a1, char* a2);
-extern "C" void BSTreeManager_AddSkinnedTree(char* a1, char* a2);  // 14043e630
-extern "C" void QueuedReference_DoAttach_93d60(long long param_1);  // 140193d60
+extern "C" void sub_14043eb50(char* self, char* target);
+extern "C" void BSTreeManager_AddSkinnedTree(char* self, char* a2);  // 14043e630
+extern "C" void QueuedReference_DoAttach_93d60(long long self);  // 140193d60
 namespace {
 struct RelRef {
     char* refObj;  // src: GUESS (medium)

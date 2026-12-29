@@ -60,18 +60,18 @@ struct Struct_141544da0_p {
 static_assert(sizeof(Struct_141544da0_p) == 0x18, "Struct_141544da0_p layout");
 }
 
-extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
-extern "C" void sub_141545360(void* a1);
+extern "C" void sub_141545360(void* self);
 extern "C" RenderViewState* BSGraphics_ComputeJitterConstants(void* a1, void* a2, int a3, float a4, float a5);  // 1415455c0
-extern "C" void SetupTemporalAAConstants(void* a1, void* a2, int a3, float a4, float a5);  // 141545ab0
-extern "C" void sub_141545fa0(void* a1, void* a2, int a3, float a4, float a5);
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" void sub_14158c620(BSImagespaceShader* a1, void* a2);
-extern "C" void sub_14158c720(BSImagespaceShaderISTemporalAA_UI* a1, void* a2);
-extern "C" void sub_14158c820(void* a1, void* a2);
+extern "C" void SetupTemporalAAConstants(void* owner, void* out, int rtIndex, float jitterX, float jitterY);  // 141545ab0
+extern "C" void sub_141545fa0(void* a1, void* out, int rtIndex, float jitterX, float jitterY);
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
+extern "C" void sub_14158c620(BSImagespaceShader* self, void* src);
+extern "C" void sub_14158c720(BSImagespaceShaderISTemporalAA_UI* self, void* record);
+extern "C" void sub_14158c820(void* self, void* record);
 
 extern "C" uint32_t DAT_1420cfc00;
 extern "C" uint32_t DAT_1420cfc04;

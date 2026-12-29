@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_140b06130_r) == 0xA, "Struct_140b06130_r layout");
 }
 
 extern "C" unsigned long DAT_14325a844;
-extern "C" __int64 hkbCharacterControllerModifier_ctor_05ff0(void* obj, __int64 a1);  // 140b05ff0
+extern "C" __int64 hkbCharacterControllerModifier_ctor_05ff0(void* obj, __int64 mod);  // 140b05ff0
 
-extern "C" __int64 sub_140b06130(__int64 a1) {
+extern "C" __int64 sub_140b06130(__int64 mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     Struct_140b06130_r* r = (Struct_140b06130_r*)obj->blockAlloc(0xB0);
     r->unk08 = 0xB0;
-    return hkbCharacterControllerModifier_ctor_05ff0(r, a1);
+    return hkbCharacterControllerModifier_ctor_05ff0(r, mod);
 }

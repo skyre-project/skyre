@@ -128,7 +128,7 @@ struct Struct_140d4aa40_v7 {
 static_assert(sizeof(Struct_140d4aa40_v7) == 0x50, "Struct_140d4aa40_v7 layout");
 }
 extern "C" void GFxMovieRoot_FocusGroupDescr_ResetTabableArray(void* p);  // 140d50b60
-extern "C" void* GFxCharacterHandle_ResolveCharacter(__int64 obj, __int64 a1);  // 140d37030
+extern "C" void* GFxCharacterHandle_ResolveCharacter(__int64 obj, __int64 poot);  // 140d37030
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void G_QuickSort_GArray_FillTabableArray_TabIndex(void* p, long long zero, __int64 v, unsigned char flag);  // 140d3ca80
 extern "C" void G_QuickSort_GArray_GPtr_GFxASCharacter_FillTabableArray_XY(void* p, long long zero, __int64 v, unsigned char flag);  // 140d3bec0

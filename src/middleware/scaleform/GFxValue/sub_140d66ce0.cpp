@@ -90,59 +90,60 @@ struct Struct_140d66ce0_v8 {
 };
 static_assert(sizeof(Struct_140d66ce0_v8) == 0xF8, "Struct_140d66ce0_v8 layout");
 }
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
-extern "C" unsigned char GASObject_InvokeWatchpoint(char* a1, char* a2, void* a3, void* a4, void* a5);  // 140d135f0
+extern "C" unsigned char GASObject_InvokeWatchpoint(char* self, char* environment, void* prop, void* newVal, void* resultVal);  // 140d135f0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_assign(void* dst, void* src);  // 140d0be80
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" unsigned char GFxASCharacter_SetStandardMember(char* self, int id, void* v, unsigned a4);  // 140d388f0
-extern "C" bool GASValue_ToBool(void* p1, char* p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(void* p1, char* environment);  // 140d0dde0
 extern "C" long long GASValue_ToObject(void* node, char* ctx);  // 140d0e3b0
-extern "C" void GASRectangleObject_GetProperties_a8cf0(char* a1, char* a2, double* a3);  // 140da8cf0
+extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(void* v, char* x);  // 140d0dda0
-extern "C" void GFxSprite_SetHitArea(GFxSprite* a1, void* a2);  // 140d659a0
+extern "C" void GFxSprite_SetHitArea(GFxSprite* self, void* phitArea);  // 140d659a0
 
 extern "C" char DAT_1420cd0b0[];  // { const char* name; int id; int pad; } [16 bytes each]
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, unsigned char a4) {
-    alignas(8) unsigned char v43[32];
-    GASValue_ctor_0b700((char*)v43, (char*)val);
+    alignas(8) unsigned char newVal[32];
+    GASValue_ctor_0b700((char*)newVal, (char*)val);
     typedef char* (*GetRoot)(char*);
     GetRoot getRoot = (GetRoot)(*(void***)self)[0xe0 / 8];
-    Struct_140d66ce0_v8* v8 = (Struct_140d66ce0_v8*)getRoot((char*)self);
-    if (id > 0x15 && v8) {
+    Struct_140d66ce0_v8* environment = (Struct_140d66ce0_v8*)getRoot((char*)self);
+    if (id > 0x15 && environment) {
         Struct_140d66ce0_h* h = (Struct_140d66ce0_h*)self->ASMovieClipObj;
         if (h && h->unk58) {
-            alignas(8) unsigned char v44[32];
-            v44[0] = 0;
+            alignas(8) unsigned char resultVal[32];
+            resultVal[0] = 0;
             const char* name = ((Struct_DAT_1420cd0b0_el*)GFxASCharacter_MemberTable)[(long long)id].unk00;
             unsigned long long len = -1;
             do
                 ++len;
             while (name[len]);
-            Struct_140d66ce0_node* node = (Struct_140d66ce0_node*)GASStringManager_CreateConstStringNode(v8->unkF0->unk4F8, name, len, 0);
+            Struct_140d66ce0_node* node = (Struct_140d66ce0_node*)GASStringManager_CreateConstStringNode(environment->unkF0->unk4F8, name, len, 0);
             ++node->unk10;
-            unsigned char ok = GASObject_InvokeWatchpoint((char*)self->ASMovieClipObj, (char*)v8, &node, v43, v44);
+            unsigned char ok = GASObject_InvokeWatchpoint((char*)self->ASMovieClipObj, (char*)environment, &node, newVal, resultVal);
             if (--node->unk10 == 0)
                 GASStringNode_ReleaseNode(node);
             if (ok)
-                GASValue_assign(v43, v44);
-            GASValue_dtor(v44);
+                GASValue_assign(newVal, resultVal);
+            GASValue_dtor(resultVal);
         }
     }
     unsigned char res = 1;
-    if (!GFxASCharacter_SetStandardMember((char*)self, id, v43, a4)) {
+    if (!GFxASCharacter_SetStandardMember((char*)self, id, newVal, a4)) {
         switch (id) {
         case 4:
         case 5:
         case 0xc:
             break;
         case 0x1c: {
-            bool r = GASValue_ToBool(v43, getRoot((char*)self));
+            bool r = GASValue_ToBool(newVal, getRoot((char*)self));
             unsigned char b = self->unk348;
             if (r)
                 b |= 0x20;
@@ -152,18 +153,18 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             break;
         }
         case 0x21:
-            if (!v43[0] || v43[0] == 0xa) {
+            if (!newVal[0] || newVal[0] == 0xa) {
                 self->FocusEnabled = 0;
             } else {
-                bool r = GASValue_ToBool(v43, getRoot((char*)self));
+                bool r = GASValue_ToBool(newVal, getRoot((char*)self));
                 self->FocusEnabled = (r == 0) + 1;
             }
             break;
         case 0x22:
-            if (!v43[0] || v43[0] == 0xa) {
+            if (!newVal[0] || newVal[0] == 0xa) {
                 self->TabChildren = 0;
             } else {
-                bool r = GASValue_ToBool(v43, getRoot((char*)self));
+                bool r = GASValue_ToBool(newVal, getRoot((char*)self));
                 self->TabChildren = (unsigned char)((r == 0) + 1);
             }
             break;
@@ -173,7 +174,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
                 break;
             }
             char* v31 = getRoot((char*)self);
-            GASRectangleObject* v33 = (GASRectangleObject*)GASValue_ToObject(v43, v31);
+            GASRectangleObject* v33 = (GASRectangleObject*)GASValue_ToObject(newVal, v31);
             typedef int (*ClassIdFn)(void*);
             if (v33 && ((ClassIdFn)((void**)v33->unk20)[0x10 / 8])(&v33->unk20) == 0x11) {
                 double rect[4];
@@ -211,7 +212,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             break;
         }
         case 0x25: {
-            GFxASCharacter* obj = GASValue_ToASCharacter(v43, getRoot((char*)self));
+            GFxASCharacter* obj = GASValue_ToASCharacter(newVal, getRoot((char*)self));
             typedef int (*ClassIdFn2)(void*);
             if (obj && ((ClassIdFn2)((void**)obj->unk98)[0x10 / 8])(&obj->unk98) == 2) {
                 GFxSprite_SetHitArea(self, obj);
@@ -226,7 +227,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
                 res = 0;
                 break;
             }
-            bool r = GASValue_ToBool(v43, getRoot((char*)self));
+            bool r = GASValue_ToBool(newVal, getRoot((char*)self));
             unsigned v = self->unkE8 & 0xfffff7ffu;
             if (r)
                 v = self->unkE8 | 0x800u;
@@ -238,6 +239,6 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
             break;
         }
     }
-    GASValue_dtor(v43);
+    GASValue_dtor(newVal);
     return (unsigned int)(unsigned char)(res);
 }

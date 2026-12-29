@@ -35,7 +35,7 @@ struct Struct_140cfd780_srcHeader {
 static_assert(sizeof(Struct_140cfd780_srcHeader) == 0x10, "Struct_140cfd780_srcHeader layout");
 }
 typedef unsigned long long u64;
-extern "C" unsigned long long* GString_ctor_fc640(GString* dst, void* p1);
+extern "C" unsigned long long* GString_ctor_fc640(GString* dst, void* src);
 extern "C" u64 GString_AllocDataCopy2(u64* dst, void* alloc, u64 total, u64 flag, void* dstData, u64 dstLen, void* srcData, u64 srcLen);
 extern "C" void** DAT_143275ae0;
 extern "C" void GString_AppendString_fdd30(void* dst, const char* s, u64 n);

@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140d69aa0_v) == 0x20, "Struct_140d69aa0_v layout");
 
 extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
 extern "C" void GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(void* p, long long p2);  // 140d0b670
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* p, long long p2);  // 140d15c20
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* p, long long ctx);  // 140d15c20
 
 extern "C" void sub_140d69aa0(long long a1, long long a2) {
     Struct_140d69770* p = (Struct_140d69770*)a1;

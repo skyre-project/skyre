@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14155c850_slice) == 0x50, "Struct_14155c850_slice la
 struct BSLight;
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
-extern "C" void* BSShadowLight_ShadowMapData_ctor(char* a1);  // 14155c6a0
+extern "C" void* BSShadowLight_ShadowMapData_ctor(char* self);  // 14155c6a0
 extern "C" void BSShadowLight_ReleaseRefs(void* p);  // 14155d830
 extern "C" BSLight* BSLight_ctor(BSLight* self);  // 141575930
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4

@@ -114,7 +114,7 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void* std_vector_Emplace_reallocate_43870(Vec3* v, char* where, void** val);  // 140143870
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, UI_element* arg2, Str text, void*, const Rect* rect);  // 1415e8bd0
 namespace {
@@ -363,7 +363,7 @@ extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 extern "C" void UIFrame_InitLayout(char* self, u32 mode);  // 1415ec240
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
-extern "C" void UI_element_SetRect(void* self, unsigned int a2);  // 1415e7b50
+extern "C" void UI_element_SetRect(void* self, unsigned int src);  // 1415e7b50
 extern "C" void* DAT_14369aea8;
 extern "C" char DAT_1420db890[];
 extern "C" float DAT_1420db8b0[];

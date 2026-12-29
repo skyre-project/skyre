@@ -340,10 +340,10 @@ struct Struct_1406ae5c0_refObj {
 static_assert(sizeof(Struct_1406ae5c0_refObj) == 0xB8, "Struct_1406ae5c0_refObj layout");
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" BGSMovementType* BGSMovementType_FindByKey(unsigned long long* a1);  // 1403937d0
-extern "C" void AnimationSystemUtils_GetMotionStateFunctor_call(char* a1, void** a2);  // 140549320
-extern "C" bool sub_1406ae3e0(Actor* a1, BGSMovementType* a2, unsigned* a3);
-extern "C" void BSFixedString_Release(unsigned long long* a1);  // 140eb1100
+extern "C" BGSMovementType* BGSMovementType_FindByKey(unsigned long long* key);  // 1403937d0
+extern "C" void AnimationSystemUtils_GetMotionStateFunctor_call(char* self, void** a2);  // 140549320
+extern "C" bool sub_1406ae3e0(Actor* self, BGSMovementType* a2, unsigned* outStruct);
+extern "C" void BSFixedString_Release(unsigned long long* str);  // 140eb1100
 namespace {
 
 struct HandleGuard {
@@ -409,7 +409,7 @@ struct LookupCtx {
 extern "C" void* DAT_1431df300;
 struct PlayerCharacter;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" void PlayerCharacter_SetTelekinesis(PlayerCharacter* a1, float a2);  // 140751810
+extern "C" void PlayerCharacter_SetTelekinesis(PlayerCharacter* self, float distance);  // 140751810
 namespace {
 // Struct_140741370_scriptHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140741370_scriptHolder {
@@ -553,23 +553,23 @@ extern "C" unsigned int DAT_1420b3a80;
 extern "C" char* DAT_1431a5720;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
-extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool a2);  // 1401e6230
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
+extern "C" void TESForm_SetFireOff(TESObjectREFR* self, bool isDynamic);  // 1401e6230
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
 extern "C" void* TESObjectCELL_GetOwner(char* self);  // 1402be530
-extern "C" long long TESObjectCELL_GetLootBag(TESObjectCELL* a1);  // 1402c4f50
-extern "C" void* TESObjectCELL_CreateLootBagAtRef(TESObjectCELL* a1, TESObjectREFR* a2);  // 1402c4fe0
+extern "C" long long TESObjectCELL_GetLootBag(TESObjectCELL* self);  // 1402c4f50
+extern "C" void* TESObjectCELL_CreateLootBagAtRef(TESObjectCELL* self, TESObjectREFR* ref);  // 1402c4fe0
 extern "C" bool TESObjectCELL_CheckNeedLootBag();  // 1402c51d0
-extern "C" void sub_1402e3b30(TESForm* self, bool a2);
+extern "C" void sub_1402e3b30(TESForm* self, bool set);
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" void TESObjectREFR_GetExtraOwnerForm_ExtraList(char* a);  // 140300730
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" char* BGSRemoveFromPlayerEvent_ctor(char* a1, TESObjectREFR* a2, TESObjectREFR* a3, long long a4, long long a5, int a6);  // 140530680
+extern "C" char* BGSRemoveFromPlayerEvent_ctor(char* self, TESObjectREFR* a2, TESObjectREFR* a3, long long a4, long long a5, int a6);  // 140530680
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void Actor_AdjustArrowsInQuiver(Actor* actor, char** root3D, char* quiver);  // 1406c8690
 extern "C" InventoryEntryData* AIProcess_GetBothHands(AIProcess* a);  // 1407206a0
-extern "C" void VATS_QuitVATSPlayback(char* a1, bool a2, bool a3, bool a4);  // 140806b40
+extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" char bhkWorld_Enable(NiAVObject* a1, unsigned char a2, char a3, char a4);  // 14104ccb0
@@ -928,31 +928,31 @@ extern "C" Holder* DAT_1431e0b70;
 extern "C" void* DAT_143244ca8;
 extern "C" int DAT_143244cb8;
 extern "C" void ExtraRoomRefDataBlock_BSSimpleList_ClearNodes(char* self);  // 14017b8e0
-extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void** a1);  // 140383770
-extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
-extern "C" void Holder_dtor(Holder* a1);  // 140409f20
+extern "C" void* BSSimpleList_TESQuestStageItem_dtor(void** owner);  // 140383770
+extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
+extern "C" void Holder_dtor(Holder* self);  // 140409f20
 extern "C" void TeleportPath_dtor(char* self);  // 1404e6b80
-extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* a1, void* a2);  // 1405ebbd0
-extern "C" void AIProcess_dtor(long long* param_1);  // 1406f00a0
+extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* self, void* item);  // 1405ebbd0
+extern "C" void AIProcess_dtor(long long* self);  // 1406f00a0
 extern "C" void ActorHandleHolder_dtor(long long a1);  // 14073b040
-extern "C" void* PlayerCharacter_Set3D(char* a1, NiAVObject* a2, bool a4);  // 140747b90
-extern "C" void PlayerCharacter_RemovePlayerMapMarker(PlayerCharacter* a1);  // 14074cd90
-extern "C" void* BSSimpleList_dtor_67230(void** a1);  // 140767230
-extern "C" void PlayerCharacter_ThreeArrays_dtor(void* a1);  // 140768000
+extern "C" void* PlayerCharacter_Set3D(char* self, NiAVObject* object, bool queue3DTasks);  // 140747b90
+extern "C" void PlayerCharacter_RemovePlayerMapMarker(PlayerCharacter* self);  // 14074cd90
+extern "C" void* BSSimpleList_dtor_67230(void** list);  // 140767230
+extern "C" void PlayerCharacter_ThreeArrays_dtor(void* self);  // 140768000
 extern "C" long long sub_1407680c0(char* a1);
-extern "C" void sub_140768180(char* a1);
+extern "C" void sub_140768180(char* self);
 extern "C" __int64 sub_140768290(char* self);
-extern "C" void sub_140768350(char* a1);
-extern "C" void sub_140768410(char* a1);
+extern "C" void sub_140768350(char* self);
+extern "C" void sub_140768410(char* self);
 extern "C" void ClearTableAndFree(char* self);  // 1407684d0
-extern "C" long long BSTArrayBase_Destroy_68590(char* a1);  // 140768590
-extern "C" __int64 BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(int* a1, char a2);  // 14076a620
-extern "C" void* sub_14076f700(TESObjectREFR* a1);
+extern "C" long long BSTArrayBase_Destroy_68590(char* self);  // 140768590
+extern "C" __int64 BSTSmallArray_NiPointer_bhkMouseSpringAction_4_Clear(int* arr, char freeStorage);  // 14076a620
+extern "C" void* sub_14076f700(TESObjectREFR* self);
 extern "C" long long NiTMapBase_DFALL_unsigned_int_unsigned_char_RemoveAll(void* p);  // 1407721d0
-extern "C" void sub_1407749c0(char* a1, unsigned long long a2);
+extern "C" void sub_1407749c0(char* self, unsigned long long key);
 extern "C" void MenuEventSource_RemoveListener(char* self, void* p);  // 140774b50
-extern "C" void sub_140778b30(PlayerCharacter* a1);
-extern "C" void sub_140778b70(PlayerCharacter* a1);
+extern "C" void sub_140778b30(PlayerCharacter* self);
+extern "C" void sub_140778b70(PlayerCharacter* self);
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
 extern "C" bool BSSoundHandle_NonForwardingRelease(int* self);  // 140cc9dd0
@@ -1214,36 +1214,36 @@ static_assert(sizeof(Struct_14074e600_newNode) == 0x10, "Struct_14074e600_newNod
 }
 struct BGSLoadGameBuffer;
 struct TESObjectREFR;
-extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* a1, TESObjectREFR* a2);  // 14017e4b0
-extern "C" char TESDataHandler_CheckModsLoaded(void* a1, char a2);  // 1401bfa00
+extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
+extern "C" char TESDataHandler_CheckModsLoaded(void* self, char checkFlag);  // 1401bfa00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" TESObjectREFR* TESObjectREFR_ctor(void* param_1, Struct_1407e16e0* param_2, Struct_1402cdb80* param_3, void* param_4);  // 1402dd7d0
+extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, Struct_1407e16e0* param_2, Struct_1402cdb80* param_3, void* param_4);  // 1402dd7d0
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void BGSInstancedQuestObjective_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140391ce0
 extern "C" bool sub_140391da0(char* a);
 extern "C" void TESNPC_ClearHead(void* key);  // 1403c14a0
-extern "C" void* TESQuest_FindStage(TESQuest* a1, uint16_t a2);  // 1403d1b00
-extern "C" BGSQuestObjective* TESQuestStage_GetStageItem(void* a1, uint8_t a2);  // 1403e1610
+extern "C" void* TESQuest_FindStage(TESQuest* self, uint16_t searchId);  // 1403d1b00
+extern "C" BGSQuestObjective* TESQuestStage_GetStageItem(void* self, uint8_t key);  // 1403e1610
 extern "C" void sub_140558c50(float a, float b);
-extern "C" unsigned int sub_1405c16f0(BGSLoadGameBuffer* a1);
+extern "C" unsigned int sub_1405c16f0(BGSLoadGameBuffer* self);
 extern "C" void AIProcess_Set3DUpdateFlag(char* a, char* b);  // 140724600
-extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
+extern "C" void AITimeStamp_LoadGame(float* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140736ff0
 extern "C" void Character_LoadGame(__int64 aw1, __int64 aw2);  // 14073a880
 extern "C" void BGSFaceGen_LoadTintData(void* a1, BGSLoadGameBuffer* a2, TESObjectREFR* a3);  // 14073ead0
-extern "C" void PlayerCharacter_LoadTimerRecords(void* a1, BGSLoadGameBuffer* a2);  // 140762190
-extern "C" char HashMap_InsertOrAssign_66180(char* a1, unsigned* a2, long long* a3);  // 140766180
-extern "C" char BSScatterTable_Insert_664b0(char* a1, unsigned long long* a2, unsigned* a3);  // 1407664b0
+extern "C" void PlayerCharacter_LoadTimerRecords(void* arr, BGSLoadGameBuffer* loadBuf);  // 140762190
+extern "C" char HashMap_InsertOrAssign_66180(char* map, unsigned* key, long long* value);  // 140766180
+extern "C" char BSScatterTable_Insert_664b0(char* map, unsigned long long* key, unsigned* value);  // 1407664b0
 extern "C" char BSTScatterTable_u64_u16_4_insert(char* a1, void* a2, void* a3, void* a4);  // 140766670
-extern "C" void PlayerRegionState_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140779a10
-extern "C" Struct_14074cec0* ProcessLists_GetCrimeByIndex(void* a1, int a2, uint16_t a3);  // 1407828c0
-extern "C" void* PlayerCharacter_LoadSkillData(Struct_14073b010* a1, BGSLoadGameBuffer* a2);  // 14078e780
-extern "C" void* FindEntryByKey_541f0(void* a1, unsigned a2);  // 1408541f0
+extern "C" void PlayerRegionState_LoadGame(char* self, BGSLoadGameBuffer* buffer);  // 140779a10
+extern "C" Struct_14074cec0* ProcessLists_GetCrimeByIndex(void* self, int bucket, uint16_t index);  // 1407828c0
+extern "C" void* PlayerCharacter_LoadSkillData(Struct_14073b010* dataPtr, BGSLoadGameBuffer* self);  // 14078e780
+extern "C" void* FindEntryByKey_541f0(void* self, unsigned key);  // 1408541f0
 extern "C" void PlayerCamera_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 1408fbbf0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool sub_140ce0d50(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);
 extern "C" void sub_140cefba0(char* a, char* b, char* c);
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba60[];
 extern "C" char desc_1420dba80[];

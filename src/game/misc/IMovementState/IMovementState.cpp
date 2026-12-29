@@ -63,7 +63,7 @@ extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" float sub_14120f6f0(float, void*);
 extern "C" float sub_14120f780(float a, char* b);
 extern "C" float sub_14120f7a0(float a, char* b);
-extern "C" float IMovementState_DenormalizeAcceleration(char* a1, float a2);  // 1411d6c80
+extern "C" float IMovementState_DenormalizeAcceleration(char* self, float a2);  // 1411d6c80
 extern "C" unsigned char MovementUtils_CanStrafe(char* a);  // 14120eb60
 extern "C" bool BSPathingFaceTarget_HasFaceTarget(char* a);  // 1412442c0
 extern "C" float IMovementState_DenormalizeRotationSpeed(void* self /* src: GUESS (low) */, float speed /* src: GUESS (low) */);  // 1411d6ba0

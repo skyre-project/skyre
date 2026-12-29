@@ -15,7 +15,7 @@ struct PathingStreamLoadGame;  // classhdr: method type
 struct BSPathingSolution {
     SKD_METHOD float ComputeDistanceBetweenParameters(float lo /* src: GUESS (medium) */, float hi /* src: GUESS (medium) */); // sub_1411d8460
     SKD_METHOD float ComputeDistanceToParameter(float t /* src: GUESS (low) */); // sub_1411d8990
-    SKD_METHOD long long FindPointOnPathOnCylinder(float* pos /* src: GUESS (medium) */, float a3, float halfHeight /* src: GUESS (medium) */, float a5, char a6, void* a7__p, void* a8__p, float a9); // sub_1411d8ce0
+    SKD_METHOD long long FindPointOnPathOnCylinder(float* pos /* src: GUESS (medium) */, float a3, float halfHeight /* src: GUESS (medium) */, float a5, char forward /* src: GUESS (medium) */, void* a7__p, void* a8__p, float a9); // sub_1411d8ce0
     SKD_METHOD bool FindTangentOnPath(float param /* src: GUESS (medium) */, Struct_1411d8d80* outTriple__p); // sub_1411d8d80
     SKD_METHOD char FindTangentAndAccelerationOnPath(float progress /* src: GUESS (medium) */, float* outA /* src: GUESS (low) */, float* outB /* src: GUESS (low) */); // sub_1411d8ef0
     SKD_METHOD long long FindClosestPointOnPath(void* ctx__p, float speed /* src: GUESS (low) */, void* out0__p, void* out1__p); // sub_1411d9020
@@ -41,7 +41,7 @@ struct BSPathingSolution {
     SKD_METHOD void Read(PathingStreamLoadGame* stream /* src: GUESS (medium) */);    // sub_1411d7440
     SKD_METHOD bool IsValid();                          // sub_1411d7a50
     SKD_METHOD bool ComputeLocationFromParameter(float afCurrentSplineParameter /* name src: FO4_PDB */, void* out__p); // sub_1411d8b00
-    SKD_METHOD int FindPointOnPath(float sampleParam /* src: GUESS (medium) */, float f3 /* src: GUESS (low) */, bool b /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, long long a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */); // sub_1411d8c20
+    SKD_METHOD int FindPointOnPath(float sampleParam /* src: GUESS (medium) */, float f3 /* src: GUESS (low) */, bool b /* src: GUESS (low) */, long long outParam /* src: GUESS (low) */, long long outPos /* src: GUESS (low) */, float one /* src: GUESS (low) */); // sub_1411d8c20
     SKD_METHOD bool FindPointOnVirtualPath(float segPos /* src: GUESS (medium) */, float budget /* src: GUESS (medium) */, unsigned char forward /* src: GUESS (medium) */, float* outParam /* src: GUESS (medium) */, void* outPoint__p); // sub_1411d9b70
     __declspec(noinline) long long CopyTo(void* dst__p);          // sub_1411d9f40
 

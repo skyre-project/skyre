@@ -289,8 +289,8 @@ extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" char** BSFixedString_ctor_4c4c0(char** a1, const char* a2);  // 14034c4c0
-extern "C" Struct_140be0b90* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
+extern "C" char** BSFixedString_ctor_4c4c0(char** self, const char* str);  // 14034c4c0
+extern "C" Struct_140be0b90* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
 extern "C" u64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, u64 key, u64 defaultVal);  // 140aa6960
 extern "C" u64* hkStringPtr_ctor_a76e0(u64* self, u64 v);  // 140aa76e0
 extern "C" void hkStringPtr_dtor(u64* self, u64 a2, int a3);  // 140aa77d0
@@ -301,7 +301,7 @@ extern "C" void* GetGlobal_de3f0(void);  // 140ade3f0
 extern "C" void* GetHkbStateMachineClass(void);  // 140adf8b0
 extern "C" void* GetGlobal_dfb20(void);  // 140adfb20
 extern "C" float hkbClipGenerator_getLocalLocalTime(char* a);  // 140ae9b50
-extern "C" u64 hkbStateMachine_getStateIndex(char* a1, int a2, u64 a3);  // 140af4a30
+extern "C" u64 hkbStateMachine_getStateIndex(char* self, int index, u64 a3);  // 140af4a30
 extern "C" void* GetGlobal_afd20(void);  // 140bafd20
 extern "C" void* GetGlobal_afd50(void);  // 140bafd50
 extern "C" void* GetGlobal_aff60(void);  // 140baff60
@@ -311,8 +311,8 @@ extern "C" void* GetGlobal_b00b0(void);  // 140bb00b0
 extern "C" void* GetGlobal_b00e0(void);  // 140bb00e0
 extern "C" long long* BSScrapArray_Record0x10_ctor(long long* s, char* o);  // 140bd7050
 extern "C" void TwoScrapArrays0x40_dtor(char* self);  // 140bd91d0
-extern "C" unsigned BSScrapArray_append(char* a1, char* a2);  // 140c40820
-extern "C" unsigned sub_140c408b0(void* a1, void* a2);
+extern "C" unsigned BSScrapArray_append(char* scrapArray, char* srcElem);  // 140c40820
+extern "C" unsigned sub_140c408b0(void* owner, void* elem);
 extern "C" char* BShkbUtils_BuildNodePath(char* a1, uintptr_t* a2, char* a3);  // 140c40b40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20

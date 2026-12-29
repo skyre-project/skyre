@@ -360,8 +360,8 @@ struct Mat34 {
     float m[9];
 };
 }
-extern "C" bool InventoryChanges_RemoveReference(long long** self, char* obj, long long arg3, char flag);  // 140230cc0
-extern "C" unsigned Actor_WarpTo(long long* param_1, long long param_2, float param_3, float param_4, long long param_5, long long param_6, char param_7);  // 140677370
+extern "C" bool InventoryChanges_RemoveReference(long long** self, char* obj, long long forceMode, char flag);  // 140230cc0
+extern "C" unsigned Actor_WarpTo(long long* self, long long pos, float heading, float param_4, long long destCell, long long destWorldspace, char param_7);  // 140677370
 extern "C" unsigned int PlayerCharacter_RequestPositionPlayer(char* a, char* b);  // 140743e50
 
 // sub_140330320  name: Script::GetWithinDistanceConditionFunction  // src: EXE (script command table entry 14208b240 "GetWithinDistance": its condition function)

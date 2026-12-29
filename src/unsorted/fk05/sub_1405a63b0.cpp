@@ -12,8 +12,8 @@ struct Opaque_1405a63b0_rcoeff;
 
 struct MemoryManager;
 
-extern "C" unsigned int ReadBigEndianUInt16(MemoryManager* a1);  // 1405a3060
-extern "C" long long stbi_refill_buffer_a7260(void* a1);  // 1405a7260
+extern "C" unsigned int ReadBigEndianUInt16(MemoryManager* self);  // 1405a3060
+extern "C" long long stbi_refill_buffer_a7260(void* self);  // 1405a7260
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" const char* DAT_143211020;

@@ -6,7 +6,7 @@ struct GVClass_141a37858;
 
 extern "C" GVClass_141a37858* GASPrototype_GASSharedObject_GASEnvironment_delete(GVClass_141a37858* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */);  // 140dcce30
 
-extern "C" GVClass_141a37858* sub_140dccde0(GVClass_141a37858* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */) {
+extern "C" GVClass_141a37858* sub_140dccde0(GVClass_141a37858* self /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
     // Retail tail-jumps, so the second argument register reaches sub_140dcce30 unchanged.
-    return GASPrototype_GASSharedObject_GASEnvironment_delete((GVClass_141a37858*)((char*)a1 - 0x20), a2);
+    return GASPrototype_GASSharedObject_GASEnvironment_delete((GVClass_141a37858*)((char*)self - 0x20), flags);
 }

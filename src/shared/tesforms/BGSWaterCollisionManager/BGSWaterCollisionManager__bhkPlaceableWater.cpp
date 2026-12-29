@@ -116,7 +116,7 @@ static_assert(sizeof(Struct_140525e50_hitList) == 0x18, "Struct_140525e50_hitLis
 }
 extern "C" void* vtbl_141820b98[];
 extern "C" uint32_t DAT_14325a844;
-extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(char* a1);  // 140524ee0
+extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(char* self);  // 140524ee0
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 namespace {
 struct BaseGuard {
@@ -213,7 +213,7 @@ extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_CheckCollidablePenetrat
 extern "C" void BGSWaterCollisionManager_ProcessWaterCollisions(void* self, float timeStep /* src: GUESS (medium) */);  // 140525280
 struct BGSWaterCollisionManager__bhkPlaceableWater;
 struct Opaque_1402f8c0c_a1;
-extern "C" BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager_bhkPlaceableWater_delete_f9440(void* a1, unsigned int a2);
+extern "C" BGSWaterCollisionManager__bhkPlaceableWater* BGSWaterCollisionManager_bhkPlaceableWater_delete_f9440(void* self, unsigned int flags);
 
 // sub_1402f9440  name: BGSWaterCollisionManager::bhkPlaceableWater::`scalar deleting destructor'  // src: LE_MAP (??_GbhkPlaceableWater@BGSWaterCollisionManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSWaterCollisionManager::bhkPlaceableWater)
 // sub_1402f9440: Havok-derived scalar deleting destructor

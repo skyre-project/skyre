@@ -55,14 +55,14 @@ struct V2 {
 };
 }  // namespace
 
-extern "C" void sub_140e9b460(Struct_140e9b460_self* a1, float a2, float a3, unsigned int a4, unsigned int a5, float* a6, float* a7) {
+extern "C" void sub_140e9b460(Struct_140e9b460_self* a1, float width /* src: GUESS (low) */, float maxLength /* src: GUESS (low) */, unsigned int firstEdge /* src: GUESS (low) */, unsigned int lastEdge /* src: GUESS (low) */, float* a6, float* a7) {
     Struct_140e9b460_self* self = a1;
     unsigned long long* pagesV = (unsigned long long*)self->unk58;
     unsigned long long* pagesE = (unsigned long long*)self->unk90;
     unsigned long long* pagesP = (unsigned long long*)self->unk18;
     const unsigned int* tbl = (const unsigned int*)DAT_141a40750;
 
-    unsigned int e0 = ((unsigned int*)pagesE[a4 >> 6])[a4 & 0x3f];
+    unsigned int e0 = ((unsigned int*)pagesE[firstEdge >> 6])[firstEdge & 0x3f];
     unsigned long long row0 = 0xFull * (unsigned char)(e0 >> 2);
     unsigned int* page0 = (unsigned int*)pagesV[e0 >> 10];
     unsigned int i0 = page0[row0 + tbl[e0 & 3]];
@@ -70,7 +70,7 @@ extern "C" void sub_140e9b460(Struct_140e9b460_self* a1, float a2, float a3, uns
     unsigned int i1 = page0[row0 + tbl[(e0 & 3) + 1]];
     V2 B = *(V2*)&((Struct_140e9b460_i1_el*)(pagesP[i1 >> 8]))[(unsigned char)i1].unk00[0];
 
-    unsigned int e1 = ((unsigned int*)pagesE[a5 >> 6])[a5 & 0x3f];
+    unsigned int e1 = ((unsigned int*)pagesE[lastEdge >> 6])[lastEdge & 0x3f];
     unsigned long long row1 = 0xFull * (unsigned char)(e1 >> 2);
     unsigned int* page1 = (unsigned int*)pagesV[e1 >> 10];
     unsigned int i2 = page1[row1 + tbl[e1 & 3]];
@@ -81,10 +81,10 @@ extern "C" void sub_140e9b460(Struct_140e9b460_self* a1, float a2, float a3, uns
     float L1 = crt_sqrt((B.y - A.y) * (B.y - A.y) + (B.x - A.x) * (B.x - A.x));
     float L2 = crt_sqrt((D.y - C.y) * (D.y - C.y) + (D.x - C.x) * (D.x - C.x));
 
-    float t27 = ((B.y - A.y) * a2) / L1;
-    float t51 = ((D.y - C.y) * a2) / L2;
-    float t28 = ((C.x - D.x) * a2) / L2;
-    float t31 = ((A.x - B.x) * a2) / L1;
+    float t27 = ((B.y - A.y) * width) / L1;
+    float t51 = ((D.y - C.y) * width) / L2;
+    float t28 = ((C.x - D.x) * width) / L2;
+    float t31 = ((A.x - B.x) * width) / L1;
 
     float Apx = A.x + t27;
     float Apy = t31 + A.y;
@@ -119,7 +119,7 @@ extern "C" void sub_140e9b460(Struct_140e9b460_self* a1, float a2, float a3, uns
         float px = *a6;
         float d = crt_sqrt((B.y - outY) * (B.y - outY) + (B.x - px) * (B.x - px));
         float m = L2 > L1 ? L2 : L1;
-        m = m < a3 ? m : a3;
+        m = m < maxLength ? m : maxLength;
         if (d > m) {
             float s = m / d;
             *a6 = ((px - B.x) * s) + B.x;

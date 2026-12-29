@@ -3,7 +3,7 @@
 #include "types/hkpSimulation.h"
 #include "types/hkpProcessCollisionInput.h"
 extern "C" long long hkpSimulation_processAgentsOfEntities(char*, void*, int, char*, void*, int);  // 140b6e8f0
-extern "C" long long hkpSimulation_processAgentCollideDiscrete(void* a1, char* a2, char* a3, char* a4);  // 140b6f210
+extern "C" long long hkpSimulation_processAgentCollideDiscrete(void* a1, char* entry, char* input, char* output);  // 140b6f210
 
 // fwdwidth fix: retail forwards rcx/rdx/r8/r9 untouched (no 32-bit op) into sub_140b6e8f0 (mov r14,rcx; mov r9,rdx -> mov r13,[r9+rcx*8]; mov rbx,r9), which uses it as a 64-bit pointer -- widened from int.
 struct Opaque_140b6da30_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

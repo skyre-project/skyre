@@ -55,9 +55,9 @@ extern "C" void (*DAT_143356370)(void*);
 extern "C" Struct_141389f30_result* sub_141389f30(Struct_141389f30_result* out /* src: GUESS (high) */,
                                                   void* target /* src: GUESS (medium) */,
                                                   Struct_141389f30_range* range /* src: GUESS (medium) */,
-                                                  long long arg4 /* src: GUESS (low) */,
-                                                  void* arg5 /* src: GUESS (low) */,
-                                                  long long arg6 /* src: GUESS (low) */) {
+                                                  long long sessionId /* src: GUESS (low) */,
+                                                  void* payload /* src: GUESS (low) */,
+                                                  long long payloadSize /* src: GUESS (low) */) {
     Struct_141389f30_range entries = *range;
     Struct_141389f30_writer writer;
     Struct_141389f30_buffer* buffer = sub_141389c40(&writer, &entries);
@@ -65,7 +65,7 @@ extern "C" Struct_141389f30_result* sub_141389f30(Struct_141389f30_result* out /
     Struct_141389f30_text text;
     text.data = buffer->unk10 == buffer->unk00 ? buffer->unk20 : buffer->unk00;
     text.size = buffer->unk18;
-    bnet_Connection_SendFrame(target, out, 0, 1, arg4, &text, arg5, arg6);
+    bnet_Connection_SendFrame(target, out, 0, 1, sessionId, &text, payload, payloadSize);
 
     bnet_Buffer_dtor_89b60(writer.unk1020);
     if (writer.unk00 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

@@ -39,8 +39,8 @@ extern "C" void GCompoundShape_SetCurveTolerance(char* a, float f);  // 140e636a
 extern "C" void ComputeQuantizationScale(char* a, float* p, float f);  // 140e68470
 extern "C" void GFxScale9GridInfo_Compute(char* a);  // 140dedb80
 extern "C" float* GFxScale9GridInfo_AdjustBounds(char* a, float* out, float* b);  // 140deda30
-extern "C" void GFxShapeBase_AddShapeToMesh(char* self, char* a2, char* v9, char* a4, char* a5);  // 140e26380
-extern "C" void GFxMorphCharacterDef_Path_AddForTessellation(char* elem, char* v9);  // 140e784b0
+extern "C" void GFxShapeBase_AddShapeToMesh(char* self, char* meshSet, char* v9, char* context, char* src);  // 140e26380
+extern "C" void GFxMorphCharacterDef_Path_AddForTessellation(char* elem, char* shape);  // 140e784b0
 extern "C" void GFxScale9GridInfo_ComputeImgAdjustMatrices(char* a);  // 140deea00
 extern "C" void GFxMeshSet_SetImgAdjustMatrices(char* a, char* p);  // 140e68270
 

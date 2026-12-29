@@ -46,12 +46,12 @@ inline __m128 qmul(__m128 q, __m128 p) {
 }
 }  // namespace
 
-extern "C" __m128** sub_140c07230(__m128** a1, Struct_140c07230_a2* a2, __m128* a3, long long a4, char* a5) {
-    (void)a4;
-    __m128* v5 = *a1;
-    __m128** v6 = a1;
+extern "C" __m128** sub_140c07230(__m128** body /* src: GUESS (medium) */, Struct_140c07230_a2* bodies /* src: GUESS (medium) */, __m128* motions /* src: GUESS (medium) */, long long maxBodies /* src: GUESS (medium) */, char* flag /* src: GUESS (medium) */) {
+    (void)maxBodies;
+    __m128* v5 = *body;
+    __m128** v6 = body;
     if (((int*)&v5[1])[2] == 0xF) {
-        __m128* o = a3;
+        __m128* o = motions;
         do {
             __m128* v8 = v6[2];
             __m128 r0 = v8[0], r1 = v8[1], r2 = v8[2];
@@ -75,18 +75,18 @@ extern "C" __m128** sub_140c07230(__m128** a1, Struct_140c07230_a2* a2, __m128* 
             }
             o[9] = v8[9];
             ((int*)&o[10])[0] = ((int*)&v8[10])[0];
-            if (a2) {
-                a2->unk18 = v6;
-                a2->unk10 = o;
+            if (bodies) {
+                bodies->unk18 = v6;
+                bodies->unk10 = o;
             }
             __m128* nxt = (__m128*)((Struct_140c07230_v5*)v5)->unk28;
-            v6 = (__m128**)a2;
-            *(__m128**)a2 = nxt;
+            v6 = (__m128**)bodies;
+            *(__m128**)bodies = nxt;
             o += 11;
-            a2->unk08 = 0;
-            ++a2;
+            bodies->unk08 = 0;
+            ++bodies;
             v5 = *v6;
-            *a5 = 8;
+            *flag = 8;
         } while (((int*)&v5[1])[2] == 0xF);
     }
     return v6;

@@ -2,7 +2,7 @@
 // Layout: types/ShapePacker.h
 #include "types/ShapePacker.h"
 #include <stdint.h>
-extern "C" void* GArrayPagedBase_allocatePage_813c0(unsigned long long* a1, unsigned long long a2);
+extern "C" void* GArrayPagedBase_allocatePage_813c0(unsigned long long* self, unsigned long long a2);
 // 140e813c0
 namespace {
 

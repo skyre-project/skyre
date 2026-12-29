@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140a848d0_a1) == 0x50, "Struct_140a848d0_a1 layout")
 typedef unsigned long long u64;
 
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
-extern "C" long long* Json_OurReader_getLocationLineAndColumn_85a70(char* a1, long long* a2, u64 a3);  // 140a85a70
+extern "C" long long* Json_OurReader_getLocationLineAndColumn_85a70(char* self, long long* out, u64 location);  // 140a85a70
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
 extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
 
@@ -69,20 +69,20 @@ struct JStr {
 };
 }
 
-extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* a1, u64* a2) {
+extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* self /* src: GUESS (medium) */, u64* a2) {
     a2[2] = 0;
     a2[3] = 0xF;
     *(char*)a2 = 0;
-    u64 idx = a1->unk40;
-    u64** proxy = (u64**)a1->unk28;
+    u64 idx = self->unk40;
+    u64** proxy = (u64**)self->unk28;
     for (;;) {
-        if (idx == (u64)a1->unk40 + (u64)a1->unk48) break;
+        if (idx == (u64)self->unk40 + (u64)self->unk48) break;
         Struct_140a848d0_cont* cont = 0;
         if (proxy) cont = (Struct_140a848d0_cont*)*proxy;
         u64* err = *(u64**)((u64)cont->unk08 + 8 * (idx & ((u64)cont->unk10 - 1)));
         {
             JStr loc;
-            Json_OurReader_getLocationLineAndColumn_85a70((char*)a1, (long long*)&loc, err[1]);
+            Json_OurReader_getLocationLineAndColumn_85a70((char*)self, (long long*)&loc, err[1]);
             std_string_append_14530(a2, "* ", 2);
             std_string_append_14530(a2, loc.data(), loc.size);
             std_string_append_14530(a2, "\n", 1);
@@ -96,7 +96,7 @@ extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* a1, u64* a2) {
         }
         if (err[7]) {
             JStr loc;
-            Json_OurReader_getLocationLineAndColumn_85a70((char*)a1, (long long*)&loc, err[7]);
+            Json_OurReader_getLocationLineAndColumn_85a70((char*)self, (long long*)&loc, err[7]);
             std_string_append_14530(a2, "See ", 4);
             std_string_append_14530(a2, loc.data(), loc.size);
             std_string_append_14530(a2, " for detail.\n", 0xD);

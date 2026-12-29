@@ -7,21 +7,22 @@ extern "C" void std_vector_Xlength_40f00();  // 140140f00
 extern "C" void std_vector_Change_array_40f20(void* self, void* newbeg, unsigned long long newsize, unsigned long long newcap);  // 140140f20
 extern "C" void* crt_memmove(void* d, const void* s, unsigned long long n);  // 1415a97f2
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140140d70(char** object /* src: GUESS (low) */, char* a2, unsigned long long* a3) {
     long long insertIndex = (a2 - object[0]) >> 3;
     long long oldSize = (object[1] - object[0]) >> 3;
     if (oldSize == 0x1FFFFFFFFFFFFFFFLL)
         std_vector_Xlength_40f00();
     long long oldCapacity = (object[2] - object[0]) >> 3;
-    unsigned long long v9 = (unsigned long long)oldSize + 1;
+    unsigned long long size = (unsigned long long)oldSize + 1;
     unsigned long long halfCapacity = (unsigned long long)oldCapacity >> 1;
     unsigned long long v11;
     if ((unsigned long long)oldCapacity <= 0x1FFFFFFFFFFFFFFFULL - halfCapacity) {
         v11 = halfCapacity + (unsigned long long)oldCapacity;
-        if (v11 < v9)
-            v11 = v9;
+        if (v11 < size)
+            v11 = size;
     } else {
-        v11 = v9;
+        v11 = size;
     }
     unsigned long long v12 = 8 * v11;
     if (v11 > 0x1FFFFFFFFFFFFFFFULL)
@@ -41,6 +42,6 @@ extern "C" char* sub_140140d70(char** object /* src: GUESS (low) */, char* a2, u
         source = a2;
     }
     memmove(tailDst, source, (size_t)moveSize);
-    std_vector_Change_array_40f20(object, newBuffer, v9, v11);
+    std_vector_Change_array_40f20(object, newBuffer, size, v11);
     return object[0] + 8 * insertIndex;
 }

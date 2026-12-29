@@ -13,7 +13,7 @@ extern "C" void BSPlatform_BSBNETFile_download_Clear(void*** p);  // 141292e50
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" unsigned char sub_141292cb0(__int64 a1) {
+extern "C" unsigned char sub_141292cb0(__int64 rec /* src: GUESS (low) */) {
     struct Frame {
         void** vt;
         __int64 v4;
@@ -29,7 +29,7 @@ extern "C" unsigned char sub_141292cb0(__int64 a1) {
     try {
         Frame f;
         BSPlatform_BSBNETFile_marketplaceDownload_ctor(&f);
-        sub_141294f80((void***)&f, a1);
+        sub_141294f80((void***)&f, rec);
         bool bl = f.v10 != 0;
         f.vt = (void**)BSPlatform_BSBNETFile_marketplaceDownload_vftable;
         FreeBlockAndNull(f.v12);

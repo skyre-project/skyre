@@ -3,7 +3,7 @@
 #include "types/GFxTextDocView.h"
 #include <stdint.h>
 
-extern "C" void Scaleform_Render_Text_DocView_Format(long long param_1);  // 140e4b740
+extern "C" void Scaleform_Render_Text_DocView_Format(long long self);  // 140e4b740
 extern "C" int GFxTextLineBuffer_GetVScrollOffsetInTwips(void* p);  // 140e332c0
 extern "C" char Scaleform_Render_Text_LineBuffer_IsLineVisible(void* p, unsigned int idx, float v);  // 140e33470
 

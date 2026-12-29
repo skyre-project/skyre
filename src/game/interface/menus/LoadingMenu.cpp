@@ -120,8 +120,8 @@ extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_1418f51e0[];
 extern "C" char DAT_1418f51d0[];
-extern "C" long long MistMenu_Show(char a1);  // 140965710
-extern "C" void UI3DSceneManager_PushLightScheme(char* a1, int a2);  // 14098ad10
+extern "C" long long MistMenu_Show(char resetMenu);  // 140965710
+extern "C" void UI3DSceneManager_PushLightScheme(char* self, int idx);  // 14098ad10
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530

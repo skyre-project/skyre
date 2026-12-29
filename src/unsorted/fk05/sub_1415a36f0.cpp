@@ -9,10 +9,10 @@
 struct Opaque_1415a36f0_base;
 
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 14010ec50
-extern "C" long long ReleaseContainerBuffer(void* a1);  // 14042b070
+extern "C" long long ReleaseContainerBuffer(void* container);  // 14042b070
 extern "C" void* FaceGenMatrix_ctor(void* dst, const void* src);  // 1415a3b50
-extern "C" char* sub_1415a3e30(void* a1, void* a2, unsigned long long a3);
-extern "C" void sub_1415a3f60(void* a1, void* a2, void* a3);
+extern "C" char* sub_1415a3e30(void* a1, void* record, unsigned long long count);
+extern "C" void sub_1415a3f60(void* a1, void* begin, void* end);
 extern "C" __declspec(noreturn) void crt_Xlength_error_a4000(void);
 extern "C" void operator_delete_sized(void* aw1, unsigned long long sz);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);

@@ -95,15 +95,15 @@ extern "C" void* ScriptEventSourceHolder_ctor(void* self);  // 1401acfc0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void TESQuest_ClearPartialQuestData();  // 1403d2ec0
-extern "C" unsigned char TESQuest_FillAliases(char* a1, int a2, long long* a3, bool* a4);  // 1403d3d10
-extern "C" int BSTEventSource_TESQuestStartStopEvent_Notify(char* a1, void* a2);  // 1403dfc60
-extern "C" long long BGSStoryEvent_ctor_32790(long long a1, int* a2);  // 140532790
+extern "C" unsigned char TESQuest_FillAliases(char* self, int a2, long long* a3, bool* a4);  // 1403d3d10
+extern "C" int BSTEventSource_TESQuestStartStopEvent_Notify(char* self, void* a2);  // 1403dfc60
+extern "C" long long BGSStoryEvent_ctor_32790(long long self, int* src);  // 140532790
 extern "C" char* BGSStoryEvent_QForm(char* a, char* b);  // 140532a10
 extern "C" char* BGSStoryEventManager_GetEventData(char* a, char* b);  // 1405331e0
-extern "C" void BGSStoryManager_GetQuestsForEvent(char* a1, void* a2, long long* a3, bool* a4, char* a5, char* a6, void* a7);  // 140534150
+extern "C" void BGSStoryManager_GetQuestsForEvent(char* self, void* event, long long* eventTimer, bool* a4, char* a5, char* a6, void* foundQuestList);  // 140534150
 extern "C" long long BGSStoryManager_Revert(char* self);  // 140534690
-extern "C" unsigned int BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(char* a1, void* a2);  // 14053d230
-extern "C" void sub_14053d510(void* a1, void* a2);
+extern "C" unsigned int BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(char* array, void* a2);  // 14053d230
+extern "C" void sub_14053d510(void* self, void* a2);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -224,15 +224,15 @@ extern "C" char* DAT_1431df408;
 extern "C" void TESQuest_RunShutDownStage(TESForm* self);  // 1403d0bb0
 extern "C" void TESQuest_ProcessPendingStages(void* p);  // 1403d0b20
 extern "C" void TESQuest_StartEnabledScenes(char* self);  // 1403d1480
-extern "C" void sub_1403d1540(char* a1);
+extern "C" void sub_1403d1540(char* self);
 extern "C" void sub_1403d1610(char* a, char* b);
-extern "C" bool sub_1403da770(char* a1);
-extern "C" char TESQuest_IsSafeToFreeInfos(char* a1, unsigned long long a2);  // 1403da5f0
+extern "C" bool sub_1403da770(char* self);
+extern "C" char TESQuest_IsSafeToFreeInfos(char* self, unsigned long long a2);  // 1403da5f0
 extern "C" short TESQuest_Disable(char* self);  // 1403d3b20
-extern "C" unsigned BSTEventSource_SendEvent_3d760(char* a1, void* a2);  // 14053d760
+extern "C" unsigned BSTEventSource_SendEvent_3d760(char* self, void* a2);  // 14053d760
 extern "C" void SiftDownHeap(char* arr, unsigned idx, unsigned count, void* cmp);  // 14053c7c0
 extern "C" void sub_14053c730();
-extern "C" unsigned long MenuTopicManager_Shutdown(char* a1);  // 1405f0fa0
+extern "C" unsigned long MenuTopicManager_Shutdown(char* self);  // 1405f0fa0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void AtExit_EventSourceHolder(void);  // 14173f650
 namespace {
@@ -265,10 +265,10 @@ struct Arr;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void TESQuest_LoadAllChildDataForAllQuests();  // 1403d9f50
-extern "C" void BGSStoryEvent_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140532c50
+extern "C" void BGSStoryEvent_LoadGame(char* self, BGSLoadGameBuffer* loadBuf);  // 140532c50
 extern "C" bool BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_SetSize(Arr* a, unsigned n);  // 140533c30
-extern "C" int BSScatterTable_Insert_3cbd0(char* a1, unsigned* a2, unsigned long long* a3);  // 14053cbd0
-extern "C" void LoadQuestArrayHelper_3d3b0(BGSLoadGameBuffer* a1, char* a2);  // 14053d3b0
+extern "C" int BSScatterTable_Insert_3cbd0(char* self, unsigned* keyPtr, unsigned long long* valPtr);  // 14053cbd0
+extern "C" void LoadQuestArrayHelper_3d3b0(BGSLoadGameBuffer* self, char* formArray);  // 14053d3b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -333,9 +333,9 @@ extern "C" BGSStoryTeller* DAT_1421a36e8;
 struct BGSStoryTeller;
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void ClearSlotArray(char* a1, bool a2);  // 14053c880
+extern "C" void ClearSlotArray(char* self, bool resetSlots);  // 14053c880
 extern "C" void sub_14053cea0(char* self) noexcept;
-extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* a1, __int64 a2);  // 14053dfa0
+extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* self, __int64 key);  // 14053dfa0
 extern "C" char vtbl_1418e8928[];
 extern "C" char vtbl_1418e8940[];
 namespace {
@@ -556,7 +556,7 @@ struct IAllocatorFunctor_14053c0c0;
 struct MemoryManager;
 // Opaque_14053c370_dataBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14053c370_dataBase;
-extern "C" void* sub_14053d070(void* a1, char a2);
+extern "C" void* sub_14053d070(void* self, char freeFlag);
 extern "C" __declspec(dllimport) int* _errno();
 namespace {
 struct Pair {
@@ -580,7 +580,7 @@ struct Entry_14053c370 {
 }
 // Opaque_14053bfc0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14053bfc0_context;
-extern "C" long long MenuTopicManager_AddDialogueBranchesOfQuest(void* a1, void* a2);  // 14053c990
+extern "C" long long MenuTopicManager_AddDialogueBranchesOfQuest(void* container, void* key);  // 14053c990
 namespace {
 struct TagScope_14053bfc0 {
     unsigned old;

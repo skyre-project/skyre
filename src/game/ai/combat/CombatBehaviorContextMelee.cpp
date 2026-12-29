@@ -250,9 +250,9 @@ extern "C" char* DAT_1431df300;
 // 1402676c0
 struct Struct_1408c78c0;
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
-extern "C" bool sub_140869540(char* a1, float* a2, float* a3, float a4, float a5);
+extern "C" bool sub_140869540(char* self, float* segStart, float* segEnd, float a4, float maxDist);
 extern "C" float CombatUtilities_CalculateMeleeDistanceSquared(void** a1, float* a2, void** a3, float* a4);  // 14086a7b0
-extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* a1, float* a2);  // 14086a870
+extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* self, float* target);  // 14086a870
 extern "C" float MapRangeClamped(float a1, float a2, float a3, float a4, float a5);  // 1408f1b90
 // 1408f1b90
 namespace {
@@ -482,7 +482,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* arr);  // 140ce0ca0
 extern "C" unsigned BSTArrayBase_AddUninitialized(void* sizeField, void* alloc, unsigned cap, unsigned elem);  // 140ce0a20
 extern "C" void BSTArrayBase_SetAllocSize(void* sizeField, void* alloc, unsigned cap, unsigned count, unsigned elem);  // 140ce0c10
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* arr);  // 140ce2900
-extern "C" void CombatBehaviorContextMelee_CalculateAnimationData(char* a1);  // 1408b9200
+extern "C" void CombatBehaviorContextMelee_CalculateAnimationData(char* self);  // 1408b9200
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417f8c68[];
 extern "C" char DAT_1417e1408[];
@@ -566,8 +566,8 @@ static_assert(sizeof(Struct_1408b9200_slot) == 0x28, "Struct_1408b9200_slot layo
 }
 extern "C" void BGSAttackData_GetAttackClipData(void* a1, void* a2, float* a3, void* a4, void* a5);  // 140449f20
 extern "C" void Actor_GetSex(char* a);  // 140675bc0
-extern "C" int sub_1406ca290(char* a1);
-extern "C" __int64 sub_1406ca2f0(char* a1, int a2);
+extern "C" int sub_1406ca290(char* self);
+extern "C" __int64 sub_1406ca2f0(char* self, int key);
 extern "C" __declspec(thread) void* tls_slot_6a0;
 extern "C" float DAT_1417e2820;
 namespace {

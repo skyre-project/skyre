@@ -3,7 +3,7 @@
 #include "types/PlayerControls.h"
 #include "types/BSTEventSink.h"
 struct PlayerControls;
-extern "C" PlayerControls* PlayerControls_dtor_b1c40(void* a1, char a2);  // 1407b1c40
+extern "C" PlayerControls* PlayerControls_dtor_b1c40(void* self, char deleteFlags);  // 1407b1c40
 
 extern "C" PlayerControls* sub_1407b1944(BSTEventSink* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return PlayerControls_dtor_b1c40((char*)subobject - 0x10, deleteFlags);

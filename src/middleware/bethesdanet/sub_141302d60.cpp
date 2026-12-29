@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_141302d60_r) == 0x38, "Struct_141302d60_r layout");
 }
 extern "C" void* std_Tree_Buynode_0x38(void*);  // 141306fa0
 
-extern "C" void* sub_141302d60(void* object /* src: GUESS (low) */, void* unusedArg1 /* src: GUESS (low) */, unsigned long long** a3, void* unusedArg3 /* src: GUESS (low) */) {
+extern "C" void* sub_141302d60(void* object /* src: GUESS (low) */, void* unusedArg1 /* src: GUESS (low) */, unsigned long long** key /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
     try {
         Struct_141302d60_r* r = (Struct_141302d60_r*)std_Tree_Buynode_0x38(object);
         r->unk18 = 0;
-        r->unk20 = **a3;
+        r->unk20 = **key;
         r->unk28 = 0;
         r->unk30 = 0;
         return r;

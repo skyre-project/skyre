@@ -134,7 +134,7 @@ struct BaseGuard {
 }
 extern "C" void ActorMagicCaster_FailCast(ActorMagicCaster* self, int failReason);  // 1405c0760
 extern "C" long long Actor_SetWantCasting(Actor* p, unsigned int v, bool b);  // 1406aeca0
-extern "C" char SourceActionMap_DoAction(Actor* p, int a2);  // 1405c2bf0
+extern "C" char SourceActionMap_DoAction(Actor* p, int actionIndex);  // 1405c2bf0
 extern "C" char DAT_1420b4850[];
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" char DAT_1420b4854[];
@@ -170,7 +170,7 @@ extern "C" void MemoryManager_FreeAndNull_c2b90(void** pp);  // 1405c2b90
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
-extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void** param_1, long long param_2, void* param_3);  // 140638680
+extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void** self, long long recordPtr, void* refr);  // 140638680
 extern "C" void IAnimationStreamRead_dtor(void** a);  // 1407d92c0
 extern "C" char DAT_1417f63c0[];
 extern "C" char DAT_141829910[];
@@ -216,20 +216,20 @@ extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void ImageSpaceModifierInstanceForm_Trigger_a3af0(void* self);  // 1402a3af0
 extern "C" void sub_1402a3f20(void* self);
 extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(SimpleAnimationGraphManagerHolder* self);  // 140556500
-extern "C" unsigned long long IOManager_TryCancelTask(long long* param_1, long long* param_2, void* param_3);  // 140fc2f60
-extern "C" void BGSArtObjectCloneTask_Create(char** a1, long long a2);  // 14025d220
+extern "C" unsigned long long IOManager_TryCancelTask(long long* self, long long* param_2, void* param_3);  // 140fc2f60
+extern "C" void BGSArtObjectCloneTask_Create(char** self, long long apArtObject);  // 14025d220
 extern "C" unsigned char BGSArtObjectCloneTask_PollAvailableState(char* a);  // 14025d200
 extern "C" bool SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask(char* a);  // 1405564d0
 extern "C" unsigned char SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(char* a);  // 1405564e0
-extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(SimpleAnimationGraphManagerHolder* a1, NiNode* a2);  // 140553cb0
+extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(SimpleAnimationGraphManagerHolder* self, NiNode* value);  // 140553cb0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void NiObjectNET_SetName(char* a, char** other);  // 140eeac80
-extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(SimpleAnimationGraphManagerHolder* a1, void* a2, BSFadeNode* a3, unsigned int a4);  // 140556360
+extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(SimpleAnimationGraphManagerHolder* self, void* a2, BSFadeNode* a3, unsigned int a4);  // 140556360
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BSAttachTechniques_AttachTechniqueInput_SetRoot(char* self, NiNode* p);  // 1405c3130
 extern "C" unsigned char BGSAttachTechniques_AttachItem(char* self);  // 1401f6170
 extern "C" int Actor_GetCurrentProcessType(Actor* actor);  // 140675520
-extern "C" long long* TESObjectLIGH_GenDynamic(long long* param_1, long long* param_2, long long* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390
+extern "C" long long* TESObjectLIGH_GenDynamic(long long* self, long long* ref, long long* parentNode, unsigned char param_4, char param_5, char param_6);  // 140274390
 extern "C" long long ShadowSceneNode_GetQueuedLight(char* self, long long key);  // 14150f7b0
 extern "C" bool bhkWorld_EnableCollision(void* target, unsigned char val, unsigned char flag, char force);  // 14104d120
 extern "C" long long ActorMagicCaster_InterruptCastingAnimation(ActorMagicCaster* self);  // 1405c1830
@@ -263,7 +263,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void ActorMagicTargetList_RemoveHandle(char* p, unsigned v);  // 1405c3020
 extern "C" void BSAttachTechniques_AttachTechniqueInput_dtor(char* self);  // 140fe0170
 extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(char* self);  // 140556240
-extern "C" long long BGSTerrainChunk_AttachWater(char a1, ShadowSceneNode* a2);  // 1405115e0
+extern "C" long long BGSTerrainChunk_AttachWater(char self, ShadowSceneNode* a2);  // 1405115e0
 extern "C" NiNode* DAT_143203540;
 extern "C" NiNode* DAT_143203538;
 extern "C" NiNode* DAT_143203520;
@@ -278,8 +278,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbd30[];
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-extern "C" unsigned long long BGSLoadGameSubBuffer_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1406385f0
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" unsigned long long BGSLoadGameSubBuffer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 1406385f0
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 // 1415a97da
 namespace {
 struct TagScope {

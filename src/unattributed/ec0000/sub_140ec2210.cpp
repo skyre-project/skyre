@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140ec2210_self) == 0x18, "Struct_140ec2210_self layo
 
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 struct Struct_140ec01e0;
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
 

@@ -50,7 +50,7 @@ struct Struct_1410932b0_v5 {
 static_assert(sizeof(Struct_1410932b0_v5) == 0x438, "Struct_1410932b0_v5 layout");
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" bool bhkWorld_RemoveEntity(bhkWorld* a1, void* a2);
+extern "C" bool bhkWorld_RemoveEntity(bhkWorld* self, void* entity);
 // 14104a860
 namespace {
 struct TagScope_1410932b0 {

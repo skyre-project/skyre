@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1408eb280_self) == 0x70, "Struct_1408eb280_self layo
 struct Opaque_1408eb160_subResult;
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* DAT_143254a80;
 extern "C" bool CombatPathManager_QueueRequest(void* g, char* self, void** out);  // 1408dc9d0

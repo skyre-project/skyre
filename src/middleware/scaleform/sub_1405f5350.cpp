@@ -44,7 +44,7 @@ struct Rec30 {
 }
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
@@ -52,13 +52,13 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void BSPlatform_ContentId_SetFromPath(void* self, void* b);  // 14125ad40
-extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_ReportContent(void* mgr, void* s, unsigned id, void* a5, void* fn);  // 141255450
-extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
+extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_ReportContent(void* mgr, void* s, unsigned id, void* reportReason, void* fn);  // 141255450
+extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418efac8[];
 extern "C" void* DAT_1431e0138;
 
-extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigned p2, unsigned char* p3, unsigned p4, void* p5) {
+extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, unsigned kind /* src: GUESS (medium) */, void* reportReason /* src: GUESS (medium) */) {
     if (((char*)BSWin32SystemUtility_func())[0x11f]) {
         Guard21 g;
         Rec30 r;
@@ -79,16 +79,16 @@ extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigne
         fv[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         fv[1] = (void*)BNETRequester_OnRequestDone;
         fv[7] = fv;
-        void* b = BSPlatform_ContentId_ContentId_FromPath(&r, p3);
-        long long h = BSPlatform_BSBethesdaPlatform_Mods_ReportContent(g_pBSPlatform_BSBethesdaPlatform, b, p4, p5, fv);
+        void* b = BSPlatform_ContentId_ContentId_FromPath(&r, srcName);
+        long long h = BSPlatform_BSBethesdaPlatform_Mods_ReportContent(g_pBSPlatform_BSBethesdaPlatform, b, kind, reportReason, fv);
         unsigned long long v14 = h;
         if (h == -1)
-            BNETRequester_QueueRequestResponse((long long)self, p2, p3, 2);
+            BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         else
-            BNETRequestList_Add((char*)&self->unk08, p2, p3, (void*)h);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)h);
         return v14;
     } else {
-        BNETRequester_QueueRequestResponse((long long)self, p2, p3, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
         return 0xFFFFFFFFFFFFFFFFull;
     }
 }

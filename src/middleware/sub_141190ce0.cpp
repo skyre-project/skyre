@@ -12,14 +12,14 @@ struct Ent {
 };
 }
 
-extern "C" void sub_141190ce0(uint64_t* a1, unsigned long long a2, Struct_1411a5db0* a3) {
+extern "C" void sub_141190ce0(uint64_t* tbl /* src: GUESS (low) */, unsigned long long a2, Struct_1411a5db0* a3) {
     unsigned long long end = a2 + (unsigned long long)a3;
     unsigned long long last = end - 1;
     unsigned long long i0 = a2 >> 0x34;
     unsigned long long i0e = last >> 0x34;
     if (i0 > i0e)
         return;
-    Ent* e0 = (Ent*)((long long*)a1 + 1) + i0;
+    Ent* e0 = (Ent*)((long long*)tbl + 1) + i0;
     unsigned long long i = i0;
     do {
         unsigned long long lo1 = 0, hi1 = 0xFFF;
@@ -50,7 +50,7 @@ extern "C" void sub_141190ce0(uint64_t* a1, unsigned long long a2, Struct_1411a5
                             unsigned long long n = hi3 - lo3 + 1;
                             do {
                                 if (--t3->cnt == 0) {
-                                    GHeapGranulator_Free_Thunk(*a1, t3->ptr, 0x800, 0x800);
+                                    GHeapGranulator_Free_Thunk(*tbl, t3->ptr, 0x800, 0x800);
                                     t3->ptr = 0;
                                 }
                                 ++t3;
@@ -58,21 +58,21 @@ extern "C" void sub_141190ce0(uint64_t* a1, unsigned long long a2, Struct_1411a5
                             } while (n);
                         }
                         if (--t2->cnt == 0) {
-                            GHeapGranulator_Free_Thunk(*a1, t2->ptr, 0x1000, 0x800);
+                            GHeapGranulator_Free_Thunk(*tbl, t2->ptr, 0x1000, 0x800);
                             t2->ptr = 0;
                         }
                         ++k;
                     } while (k <= hi2);
                 }
                 if (--t1->cnt == 0) {
-                    GHeapGranulator_Free_Thunk(*a1, t1->ptr, 0x10000, 0x8000);
+                    GHeapGranulator_Free_Thunk(*tbl, t1->ptr, 0x10000, 0x8000);
                     t1->ptr = 0;
                 }
                 ++j;
             } while (j <= hi1);
         }
         if (--e0->cnt == 0) {
-            GHeapGranulator_Free_Thunk(*a1, e0->ptr, 0x10000, 0x8000);
+            GHeapGranulator_Free_Thunk(*tbl, e0->ptr, 0x10000, 0x8000);
             e0->ptr = 0;
         }
         ++i;

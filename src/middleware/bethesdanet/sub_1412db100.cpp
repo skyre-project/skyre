@@ -15,22 +15,22 @@ extern "C" void* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(void* self,
 extern "C" void bnet_JobQueueSet_Push_dd9e0(void* reg, long long* rec);  // 1412dd9e0
 extern "C" void* bnet_GetCallbackQueue(void* out);  // 14133f250
 
-extern "C" long long sub_1412db100(long long a1, long long a2, long long* a3) {
+extern "C" long long sub_1412db100(long long a1, long long error /* src: GUESS (low) */, long long* callback /* src: GUESS (low) */) {
     struct Base {
         Base(long long s, long long a) { bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((void*)s, (void*)a); }
         ~Base() {}
-    } base(a1, a2);
-    *(long long*)((char*)(*a3) + 0x90) = a2;
-    *(long long*)((char*)(*a3) + 0x78) = ((Struct_1412db100_a1*)a1)->unk08;
+    } base(a1, error);
+    *(long long*)((char*)(*callback) + 0x90) = error;
+    *(long long*)((char*)(*callback) + 0x78) = ((Struct_1412db100_a1*)a1)->unk08;
     struct Held {
         long long obj;
         void (*del)(long long);
         ~Held() {}
     } held;
-    held.obj = *a3;
-    held.del = (void (*)(long long))a3[1];
-    *a3 = 0;
-    a3[1] = 0;
+    held.obj = *callback;
+    held.del = (void (*)(long long))callback[1];
+    *callback = 0;
+    callback[1] = 0;
     long long tmp;
     bnet_JobQueueSet_Push_dd9e0(bnet_GetCallbackQueue(&tmp), &held.obj);
     if (held.del)

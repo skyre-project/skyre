@@ -62,7 +62,7 @@ extern "C" char DAT_1417e16e8[];
 struct IAllocatorFunctor;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void* BSMultiStreamInstanceTriShape_InstanceGroup_ctor_e3fc0(BSMultiBoundAABB* a1, void* a2, void* a3, bool a4, int a5, int a6, void* a7, int a8);  // 140fe3fc0
+extern "C" void* BSMultiStreamInstanceTriShape_InstanceGroup_ctor_e3fc0(BSMultiBoundAABB* self, void* a2, void* a3, bool flag, int a5, int instanceCount, void* a7, int scale);  // 140fe3fc0
 namespace {
 struct Arr {
     void** data;

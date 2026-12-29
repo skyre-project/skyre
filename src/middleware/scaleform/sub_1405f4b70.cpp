@@ -23,16 +23,16 @@ static_assert(sizeof(Struct_1405f4b70_a1) == 0x10, "Struct_1405f4b70_a1 layout")
 }
 
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void sub_1405fa500(int a1, void* a2, void* a3);
-extern "C" __int64 BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments(char* a1, unsigned char a2, char* a3);  // 141253c40
+extern "C" __int64 BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments(char* self, unsigned char a2, char* a3);  // 141253c40
 extern "C" char DAT_1418efa90[];
 extern "C" void* DAT_1431e0138;
 
-extern "C" long long sub_1405f4b70(Struct_1405f4b70_a1* self /* src: GUESS (medium) */, unsigned a2) {
+extern "C" long long sub_1405f4b70(Struct_1405f4b70_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */) {
     if (!((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
-        BNETRequester_QueueRequestResponse((long long)self, a2, 0, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 0x30);
         return -1;
     }
     void* callbackStorage[9];
@@ -41,9 +41,9 @@ extern "C" long long sub_1405f4b70(Struct_1405f4b70_a1* self /* src: GUESS (medi
     callbackStorage[7] = callbackStorage;
     long long result = BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments((char*)g_pBSPlatform_BSBethesdaPlatform, 1, (char*)callbackStorage);
     if (result == -1) {
-        BNETRequester_QueueRequestResponse((long long)self, a2, 0, 2);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 2);
         return -1;
     }
-    BNETRequestList_Add((char*)&self->unk08, a2, 0, (void*)result);
+    BNETRequestList_Add((char*)&self->unk08, requestCode, 0, (void*)result);
     return result;
 }

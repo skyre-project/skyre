@@ -16,7 +16,7 @@ extern "C" float DAT_141b5bdd0;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 }  // namespace
-extern "C" void sub_141119190(float a1, ArrData* a2, int* a3) {
+extern "C" void sub_141119190(float weldTolerance /* src: GUESS (medium) */, ArrData* a2, int* a3) {
     int rem = a2->size - 1;
     __m128* readPtr = a2->data;
     __m128* writePtr = readPtr;
@@ -37,7 +37,7 @@ extern "C" void sub_141119190(float a1, ArrData* a2, int* a3) {
                     sq = _mm_shuffle_ps(sq, sq, 0xAA);
                     sq = _mm_add_ss(sq, y);
                     distTmp = _mm_cvtss_f32(sq);
-                    if (distTmp < a1) {
+                    if (distTmp < weldTolerance) {
                         int k = rem - 1;
                         if (k >= 0) {
                             __m128 refPt = *scan;
@@ -49,7 +49,7 @@ extern "C" void sub_141119190(float a1, ArrData* a2, int* a3) {
                                 d2 = _mm_shuffle_ps(d2, d2, 0xAA);
                                 d2 = _mm_add_ss(d2, y2);
                                 distTmp = _mm_cvtss_f32(d2);
-                                if (distTmp >= a1)
+                                if (distTmp >= weldTolerance)
                                     break;
                                 ++readPtr;
                                 --rem;

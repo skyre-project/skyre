@@ -5,9 +5,9 @@
 #include "global_names.h"  // global names
 
 extern "C" float DAT_1420c2d38;
-extern "C" char* hkpTriangleUtil_isDegenerate(char* a1, __m128* a2, __m128* a3, __m128* a4, float a5);  // 140b3e920
+extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* a3, __m128* a4, float tolerance);  // 140b3e920
 
-extern "C" bool sub_141051980(const float* a1, const float* a2, const float* a3, float a4) {
+extern "C" bool sub_141051980(const float* a1, const float* a2, const float* a3, float tolerance /* src: GUESS (low) */) {
     float x1 = a1[0];
     float x2 = a2[0];
     float y1 = a1[1];
@@ -22,8 +22,8 @@ extern "C" bool sub_141051980(const float* a1, const float* a2, const float* a3,
     float dz1 = z1 - z2;
     float dz2 = z2 - z1;
 
-    if ((dy1 * dy1 + dx1 * dx1 + dz1 * dz1) < a4 ||
-        (dy2 * dy2 + dx2 * dx2 + dz2 * dz2) < a4) {
+    if ((dy1 * dy1 + dx1 * dx1 + dz1 * dz1) < tolerance ||
+        (dy2 * dy2 + dx2 * dx2 + dz2 * dz2) < tolerance) {
         return true;
     }
 

@@ -103,9 +103,9 @@ struct NiCamera;
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" int GetDepthStencilTarget_MAIN(void* self);  // 141015790
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" char* BSGraphics_State_FindCameraDataCache(void* a1, NiCamera* a2, char a3);  // 14101ccb0
-extern "C" void BSImagespaceShader_SetShaderConstants(void* a1, void* a2);  // 14158b7a0
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
+extern "C" char* BSGraphics_State_FindCameraDataCache(void* self, NiCamera* key, char flag);  // 14101ccb0
+extern "C" void BSImagespaceShader_SetShaderConstants(void* self, void* source);  // 14158b7a0
 extern "C" __m128 DAT_141865ba0;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420d8710;

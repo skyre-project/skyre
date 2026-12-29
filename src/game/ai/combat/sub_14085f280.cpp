@@ -11,7 +11,7 @@ struct Opaque_14085f280_nextObj;
 // Opaque_14085f280_prevObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14085f280_prevObj;
 
-extern "C" long long BSTArrayBase_RemoveRange_61910(void* a1, int a2, int a3);  // 140861910
+extern "C" long long BSTArrayBase_RemoveRange_61910(void* array, int index, int removeCount);  // 140861910
 
 namespace {
 

@@ -65,20 +65,20 @@ static_assert(sizeof(Struct_140d64200_child) == 0x98, "Struct_140d64200_child la
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" void GMatrix2D_SetInverse(void* a1, const void* a2);  // 140d03ac0
-extern "C" void GMatrix2D_Transform(float* a1, float* a2, float* a3);  // 140d03e90
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
-extern "C" long long GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
-extern "C" long long GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" void GMatrix2D_SetInverse(void* dst, const void* src);  // 140d03ac0
+extern "C" void GMatrix2D_Transform(float* a1, float* out, float* in);  // 140d03e90
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
+extern "C" long long GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
+extern "C" long long GFxCharacter_GetView3D(char* self, char checkAncestors);  // 140d35730
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool a2);  // 140d35f00
-extern "C" void GFxSprite_CalculatePTTestMask(GFxSprite* a1, void* a2, float* a3);  // 140d5d2c0
-extern "C" void GScreenToWorld_GetWorldPoint(void* a1, float* a2);  // 140def570
-extern "C" long long GFxDrawingContext_DefPointTestLocal(void* a1, long long a2, unsigned char a3, long long a4);  // 140e06ec0
+extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool flag);  // 140d35f00
+extern "C" void GFxSprite_CalculatePTTestMask(GFxSprite* self, void* hitTestMask, float* point);  // 140d5d2c0
+extern "C" void GScreenToWorld_GetWorldPoint(void* self, float* ptOut);  // 140def570
+extern "C" long long GFxDrawingContext_DefPointTestLocal(void* self, long long point, unsigned char testShape, long long pinst);  // 140e06ec0
 
 namespace {
 struct MaskHitArray {
@@ -88,37 +88,37 @@ struct MaskHitArray {
 };
 }  // namespace
 
-extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
-    if ((a1->unkE8 >> 11) & 1) {
+extern "C" bool sub_140d64200(GFxSprite* self /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */, uint8_t a3) {
+    if ((self->unkE8 >> 11) & 1) {
         return false;
     }
 
     float tmpMat[6];
     float rectBuf[4];
 
-    if ((*(uint8_t*)&a1->Flags & 1) == 0 &&
-        !((bool (*)(char*))a1->vtbl->vf2)((char*)a1)) {
+    if ((*(uint8_t*)&self->Flags & 1) == 0 &&
+        !((bool (*)(char*))self->vtbl->vf2)((char*)self)) {
         GFxMatrix2D_SetIdentity((unsigned long long*)tmpMat);
-        float* bounds = ((float* (*)(char*, float*, float*))a1->vtbl->vfD)((char*)a1, rectBuf, tmpMat);
-        float x = a2[0];
+        float* bounds = ((float* (*)(char*, float*, float*))self->vtbl->vfD)((char*)self, rectBuf, tmpMat);
+        float x = point[0];
         if (bounds[2] < x || x < bounds[0]) {
             return false;
         }
-        float y = a2[1];
+        float y = point[1];
         if (bounds[3] < y || y < bounds[1]) {
             return false;
         }
     }
 
     uint8_t testShape = a3 & 2;
-    if (testShape != 0 && !((bool (*)(char*))a1->vtbl->vf4)((char*)a1)) {
+    if (testShape != 0 && !((bool (*)(char*))self->vtbl->vf4)((char*)self)) {
         return false;
     }
 
-    int64_t count = a1->DisplayList_DisplayObjectArray_Size;
-    if (a1->pMaskCharacter != nullptr &&
-        !((bool (*)(char*))a1->vtbl->vf2D)((char*)a1)) {
-        GFxSprite* mask = a1->pMaskCharacter;
+    int64_t count = self->DisplayList_DisplayObjectArray_Size;
+    if (self->pMaskCharacter != nullptr &&
+        !((bool (*)(char*))self->vtbl->vf2D)((char*)self)) {
+        GFxSprite* mask = self->pMaskCharacter;
         if (mask != nullptr &&
             ((bool (*)(char*))mask->vtbl->vf2D)((char*)mask) &&
             ((*(uint8_t*)&mask->Flags >> 4) & 1) == 0) {
@@ -128,9 +128,9 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
             GFxCharacter_GetWorldMatrix_35960((char*)mask, (unsigned*)tmpMat);
             GMatrix2D_SetInverse(maskMat, tmpMat);
             GFxMatrix2D_SetIdentity((unsigned long long*)tmpMat);
-            GFxCharacter_GetWorldMatrix_35960((char*)a1, (unsigned*)tmpMat);
+            GFxCharacter_GetWorldMatrix_35960((char*)self, (unsigned*)tmpMat);
             GMatrix2D_Prepend(maskMat, tmpMat);
-            GMatrix2D_Transform(maskMat, rectBuf, a2);
+            GMatrix2D_Transform(maskMat, rectBuf, point);
             if (!((bool (*)(char*, float*, unsigned int))mask->vtbl->vf11)((char*)mask, rectBuf, a3)) {
                 return false;
             }
@@ -142,20 +142,20 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
     hitArr.size = 0;
     hitArr.capacity = 0;
     uint8_t testBit0 = a3 & 1;
-    GFxSprite_CalculatePTTestMask(a1, &hitArr, a2);
+    GFxSprite_CalculatePTTestMask(self, &hitArr, point);
 
     float childMat[6];
     GFxMatrix2D_SetIdentity((unsigned long long*)childMat);
 
     int64_t idx = count - 1;
     float pt[2];
-    pt[0] = a2[0];
-    pt[1] = a2[1];
+    pt[0] = point[0];
+    pt[1] = point[1];
 
     bool result = false;
     if (idx >= 0) {
         for (; idx >= 0; --idx) {
-            Struct_140d64200_child* child = (Struct_140d64200_child*)((char**)(a1->DisplayList_DisplayObjectArray))[idx];
+            Struct_140d64200_child* child = (Struct_140d64200_child*)((char**)(self->DisplayList_DisplayObjectArray))[idx];
             if (testShape != 0 && !(*(bool(__fastcall**)(char*))(child->__vftable)->unk20)((char*)child)) {
                 continue;
             }
@@ -166,11 +166,11 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
                 long long m3d = GFxCharacter_GetPerspective3D((char*)child, 0);
                 long long persp = GFxCharacter_GetView3D((char*)child, 0);
                 if (m3d != 0) {
-                    Struct_140d64200_state* state = (Struct_140d64200_state*)((char* (*)(char*))a1->vtbl->vf15)((char*)a1);
+                    Struct_140d64200_state* state = (Struct_140d64200_state*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
                     state->unk120 = m3d;
                 }
                 if (persp != 0) {
-                    Struct_140d64200_state* state = (Struct_140d64200_state*)((char* (*)(char*))a1->vtbl->vf15)((char*)a1);
+                    Struct_140d64200_state* state = (Struct_140d64200_state*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
                     state->unk128 = persp;
                 }
                 union {
@@ -179,9 +179,9 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
                 };  // stackobj: retail rsp0-0x88 next 0x50 room 0x50; sub_140d02350 touches 0x40 through it
                 NiMatrix4_SetIdentity(cxform);
                 GFxCharacter_GetWorldMatrix3D(child, cxform);
-                Struct_140d64200_state1* state1 = (Struct_140d64200_state1*)((char* (*)(char*))a1->vtbl->vf15)((char*)a1);
+                Struct_140d64200_state1* state1 = (Struct_140d64200_state1*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
                 state1->unk130 = cxform;
-                Struct_140d64200_state2* state2 = (Struct_140d64200_state2*)((char* (*)(char*))a1->vtbl->vf15)((char*)a1);
+                Struct_140d64200_state2* state2 = (Struct_140d64200_state2*)((char* (*)(char*))self->vtbl->vf15)((char*)self);
                 GScreenToWorld_GetWorldPoint(&state2->unk110, pt);
             } else {
                 childMat[0] = child->unk58;
@@ -190,7 +190,7 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
                 childMat[3] = child->unk64;
                 childMat[4] = child->unk68;
                 childMat[5] = child->unk6C;
-                GMatrix2D_TransformByInverse(childMat, rectBuf, a2);
+                GMatrix2D_TransformByInverse(childMat, rectBuf, point);
                 pt[0] = rectBuf[0];
                 pt[1] = rectBuf[1];
             }
@@ -202,8 +202,8 @@ extern "C" bool sub_140d64200(GFxSprite* a1, float* a2, uint8_t a3) {
     }
 
     if (!result) {
-        void* drawGrid = a1->pDrawingAPI;
-        if (drawGrid != nullptr && (uint8_t)GFxDrawingContext_DefPointTestLocal(drawGrid, (long long)a2, testBit0, (long long)a1) != 0) {
+        void* drawGrid = self->pDrawingAPI;
+        if (drawGrid != nullptr && (uint8_t)GFxDrawingContext_DefPointTestLocal(drawGrid, (long long)point, testBit0, (long long)self) != 0) {
             result = true;
         }
     }

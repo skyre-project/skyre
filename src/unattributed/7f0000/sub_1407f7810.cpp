@@ -25,7 +25,7 @@ extern "C" char DAT_143252990[];
 extern "C" char DAT_143252988[];
 extern "C" char DAT_1421a36d0[];
 
-extern "C" long long ReleaseHandleRef_03ec0(unsigned* a1);  // 140803ec0
+extern "C" long long ReleaseHandleRef_03ec0(unsigned* entryKey);  // 140803ec0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* holder);  // 140ce0f30

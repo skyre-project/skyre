@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140a34130_stopNative) == 0x58, "Struct_140a34130_sto
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 1409fece0
-extern "C" void Papyrus_EffectShader_Play(BSScript__Internal__VirtualMachine* a1, unsigned a2, TESEffectShader* a3, TESObjectREFR* a4, float dur);  // 140a33fa0
+extern "C" void Papyrus_EffectShader_Play(BSScript__Internal__VirtualMachine* a1, unsigned a2, TESEffectShader* a3, TESObjectREFR* ref, float dur);  // 140a33fa0
 extern "C" void Papyrus_EffectShader_Stop();  // 140a340d0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

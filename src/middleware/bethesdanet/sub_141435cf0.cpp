@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_141435cf0_a1) == 0x68, "Struct_141435cf0_a1 layout")
 }
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
-extern "C" bool sub_1413966d0(char* a1);
+extern "C" bool sub_1413966d0(char* self);
 
 namespace {
 struct ScopedRecord {

@@ -214,7 +214,7 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 namespace {
 struct Node;
 }
-extern "C" unsigned char HashMap_Erase(void* a1, unsigned long long* a2);  // 1403a42d0
+extern "C" unsigned char HashMap_Erase(void* map, unsigned long long* keyPtr);  // 1403a42d0
 extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -710,13 +710,13 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
-extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
+extern "C" bool ContainerItemExtra_Load(char* self, TESFile* file);  // 140155d30
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, void* out);  // 140146260
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" unsigned sub_1403a3000(BGSRefAlias* a1);
+extern "C" unsigned sub_1403a3000(BGSRefAlias* self);
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
-extern "C" void TESCondition_Load(char* a1, TESFile* a2);  // 1404a6870
-extern "C" char* TESContainer_AddObject(char* a1, unsigned long long* a2);  // 1401e0610
+extern "C" void TESCondition_Load(char* self, TESFile* apFile);  // 1404a6870
+extern "C" char* TESContainer_AddObject(char* self, unsigned long long* record);  // 1401e0610
 extern "C" void* memset(void* p, int c, unsigned long long n);
 namespace {
 struct AllocFn {
@@ -795,7 +795,7 @@ extern "C" char* DAT_14209a4c0;
 extern "C" unsigned DAT_14209a4a4;
 extern "C" char* DAT_14209a4b0;
 extern "C" void BGSKeywordForm_InitComponent(void* a, void* b);  // 1401d89d0
-extern "C" long long BGSOverridePackCollection_InitItem(unsigned* a1, void* a2);  // 1401dacd0
+extern "C" long long BGSOverridePackCollection_InitItem(unsigned* self, void* a2);  // 1401dacd0
 extern "C" void BGSOverridePackCollection_ValidateDataForQuest(char* self, void* p2);  // 1401dafd0
 extern "C" void TESContainer_InitItem(void* a, void* b);  // 1401e01d0
 extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
@@ -904,7 +904,7 @@ struct Struct_1403a0210_listA {
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void Actor_SetFactionRank(char* self, void* item, unsigned int flag);  // 14069d450
-extern "C" void Actor_EvaluatePackage(long long* param_1, char param_2, char param_3);  // 14067f7b0
+extern "C" void Actor_EvaluatePackage(long long* self, char immediate, char resetAI);  // 14067f7b0
 extern "C" void ExtraDataList_ClearMatchingTextData(void* a, void* b, unsigned long long c);  // 140163110
 extern "C" void Actor_RemoveSpell(void* a, void* b);  // 1406d3f70
 extern "C" unsigned int DAT_14369a278;

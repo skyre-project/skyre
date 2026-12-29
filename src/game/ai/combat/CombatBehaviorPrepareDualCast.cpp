@@ -52,7 +52,7 @@ struct Struct_1408b5a10_dialogueState {
     void* unkD0;  // D0
 };
 }
-extern "C" char sub_1406cbc60(Actor* a1, int a2);
+extern "C" char sub_1406cbc60(Actor* self, int a2);
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" unsigned char CombatBehaviorThread_GetAscendingUpdate(char* a);  // 140873070
 extern "C" bool CombatBehaviorContextMagic_CheckDualCastSpells(char* a);  // 1408b4d00

@@ -94,12 +94,12 @@ static_assert(sizeof(Struct_1407dbe30_self) == 0xB8, "Struct_1407dbe30_self layo
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
-extern "C" NiNode* Actor_GetClosestBone(void* a1, float* a2, float* a3);  // 140697030
+extern "C" NiNode* Actor_GetClosestBone(void* self, float* startPos, float* dirIn);  // 140697030
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
-extern "C" unsigned long long sub_1407dc760(char* a1);
+extern "C" unsigned long long sub_1407dc760(char* self);
 
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned DAT_143275610;

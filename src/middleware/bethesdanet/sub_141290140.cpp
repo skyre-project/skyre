@@ -22,11 +22,11 @@ struct Hold {
 };
 }
 
-extern "C" const char* sub_141290140(unsigned long long a1) {
+extern "C" const char* sub_141290140(unsigned long long key /* src: GUESS (medium) */) {
     const char* text;
     Hold h;
     try {
-        bnet_UserRegistry_Find((Out*)&h, a1);
+        bnet_UserRegistry_Find((Out*)&h, key);
         if (h.p)
             text = bnet_User_GetText_Locked_05590(h.p);
         else

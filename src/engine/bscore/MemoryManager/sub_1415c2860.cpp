@@ -18,7 +18,7 @@ extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
 extern "C" void ReleaseRecordBlockRange(void* first, void* last);  // 140117ce0
 extern "C" void* MarketplaceEvent_make_EventHandlerEnabler_RefCountBlock_MakeEventHandlerEnabler(void* cb, void* key, void* src, void* prio);  // 14012af60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" __int64 sub_1415c2640(__int64 a1, __int64*** a2);
+extern "C" __int64 sub_1415c2640(__int64 a1, __int64*** srcVecRef);
 extern "C" char DAT_141b58078[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

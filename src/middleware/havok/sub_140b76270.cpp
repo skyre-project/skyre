@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140b76270_v6) == 0x34, "Struct_140b76270_v6 layout")
 
 extern "C" void sub_140b76250(char* a, char* b, void* c);
 extern "C" unsigned char* hkpWorld_removeConstraint(char* self, unsigned char* out, char* ent);  // 140b55a60
-extern "C" void hkSimpleContactConstraintDataBuildJacobian(void* a1, void* a2, bool a3, void* a4);  // 140c243c0
-extern "C" void hkpConstraintAtoms_BuildJacobian(void* a1, unsigned int a2, void* a3, void* a4);  // 140c1f070
+extern "C" void hkSimpleContactConstraintDataBuildJacobian(void* atom, void* query, bool withBodies, void* elements);  // 140c243c0
+extern "C" void hkpConstraintAtoms_BuildJacobian(void* atoms, unsigned int size, void* ctxIn, void* out);  // 140c1f070
 
 namespace {
 struct VCallOut {
@@ -43,7 +43,7 @@ struct VCallOut {
 }
 
 struct Opaque_140b76270_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140b76270(hkpBreakableConstraintData* a1, hkpConstraintQueryIn* a2, Opaque_140b76270_a3* a3) {
+extern "C" void sub_140b76270(hkpBreakableConstraintData* a1, hkpConstraintQueryIn* a2, Opaque_140b76270_a3* elements /* src: GUESS (medium) */) {
     Struct_140b76270_v6* v6 = (Struct_140b76270_v6*)((char*)a2->constraintRuntime + a1->childRuntimeSize);
     if (*(char*)v6 == 0) {
         uint32_t* v7 = (uint32_t*)a2->bodyA;
@@ -66,12 +66,12 @@ extern "C" void sub_140b76270(hkpBreakableConstraintData* a1, hkpConstraintQuery
         obj->getConstraintInfo(&out);
 
         if (*out.ptr == 0x19) {
-            hkSimpleContactConstraintDataBuildJacobian(out.ptr, a2, true, a3);
+            hkSimpleContactConstraintDataBuildJacobian(out.ptr, a2, true, elements);
         } else {
-            hkpConstraintAtoms_BuildJacobian(out.ptr, out.val, a2, a3);
+            hkpConstraintAtoms_BuildJacobian(out.ptr, out.val, a2, elements);
         }
     } else {
-        sub_140b76250((char*)a1, (char*)a2, a3);
+        sub_140b76250((char*)a1, (char*)a2, elements);
         if ((unsigned char)a1->removeWhenBroken != 0) {
             hkpConstraintInstance* ent = a2->constraintInstance;
             unsigned char outByte;

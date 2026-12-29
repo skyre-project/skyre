@@ -3,7 +3,7 @@
 // Returns *(long long*)((char*)a1 + 8) if non-null, else tail-calls sub_140d47dd0(a2, (char*)a1 + 0x18).
 
 
-extern "C" long long GFxMovieRoot_FindTarget(void* a1, void* a2);  // 140d47dd0
+extern "C" long long GFxMovieRoot_FindTarget(void* self, void* path);  // 140d47dd0
 
 extern "C" long long sub_140d37030(GFxCharacterHandle* self, void* poot) {
     long long result = (long long)self->pCharacter;

@@ -10,6 +10,6 @@ namespace {
 
 extern "C" void* GASPrototype_GASStageObject_GASEnvironment_delete(Opaque_140db02f4_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140db0340
 
-extern "C" void* sub_140db02f4(Opaque_140db02f4_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASPrototype_GASStageObject_GASEnvironment_delete((Opaque_140db02f4_self*)((char*)self - 0x20), a2);
+extern "C" void* sub_140db02f4(Opaque_140db02f4_self* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASPrototype_GASStageObject_GASEnvironment_delete((Opaque_140db02f4_self*)((char*)self - 0x20), flags);
 }

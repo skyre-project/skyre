@@ -53,7 +53,7 @@ struct RefRelease {
 };
 }
 extern "C" void PathingRequest_Read(char*, long long*);  // 1404e3390
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" int DAT_14219e55c;
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290

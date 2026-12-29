@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_141255380_a3) == 0x40, "Struct_141255380_a3 layout")
 struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" long long BSPlatform_Mods_UpdateContentPreference_c4a90(char* a1, char* a2, char* a3);  // 1412c4a90
+extern "C" long long BSPlatform_Mods_UpdateContentPreference_c4a90(char* self, char* a2, char* src);  // 1412c4a90
 
 extern "C" __int64 sub_141255380(Struct_141255380_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_141255380_a3* a3) {
     __int64 result = -1;

@@ -142,13 +142,13 @@ extern "C" char str_141a199c8[];
 extern "C" char DAT_1419c09c0[];
 extern "C" float DAT_141b5be14;
 
-extern "C" void hkSweptTransformUtil_lerp2(__m128* a1, float a2, __m128* a3);  // 140c023c0
+extern "C" void hkSweptTransformUtil_lerp2(__m128* swept, float time, __m128* transform);  // 140c023c0
 extern "C" long long hkpGsk_exitAndExportCacheImpl(int* a1, char* a2);  // 140c980d0
-extern "C" void hkGskManifold_cleanup(unsigned char* a1, void** a2, long long a3);  // 140c9a310
-extern "C" __m128* sub_140cc2fe0(long long* a1, long long* a2, float a3, void* a4, __m128* a5);
-extern "C" __int64 hkpGskfAgent_processCollisionNoTim(__m128* a1, __int64 a2, __int64 a3, __int64 a4, int a5, __int64 a6);  // 140cc3750
-extern "C" void havok_processToi(void* a1, float a2, float a3, float a4, void* a5, void* a6, void* a7);  // 140c9b230
-extern "C" int hkGskManifold_verifyAndGetPoints(void* a1, void* a2, int a3, void* a4, long long a5);  // 140c99320
+extern "C" void hkGskManifold_cleanup(unsigned char* a1, void** contactMgr, long long a3);  // 140c9a310
+extern "C" __m128* sub_140cc2fe0(long long* bodyA, long long* bodyB, float input, void* cache, __m128* plane);
+extern "C" __int64 hkpGskfAgent_processCollisionNoTim(__m128* self, __int64 bodyA, __int64 bodyB, __int64 input, int explicitlyAllowNewPoint, __int64 result);  // 140cc3750
+extern "C" void havok_processToi(void* agent, float allowedPenetration, float minSeparation, float toiSeparation, void* cache, void* separatingNormal, void* output);  // 140c9b230
+extern "C" int hkGskManifold_verifyAndGetPoints(void* manifold, void* work, int firstPoint, void* output, long long contactMgr);  // 140c99320
 
 namespace {
 struct alignas(16) Buf32 {
@@ -175,7 +175,8 @@ struct alignas(16) BigBuf {
 };
 }  // namespace
 
-extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProcessCollisionInput* a4, hkpProcessCollisionOutput* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     Struct_140c794c0_tls1* tls1 = (Struct_140c794c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c794c0_p1* p1 = (Struct_140c794c0_p1*)tls1->unk08;
     if ((uint64_t)p1 < tls1->unk18) {
@@ -188,34 +189,34 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
     Buf32 b60;
     BigBuf big;
     __m128 v78[4];
-    __m128 v79[4];
+    __m128 transform[4];
 
-    float time = a4->stepInfo.startTime;
+    float time = input->stepInfo.startTime;
     int v14 = 0;
 
     if (time != a1[2].m128_f32[1]) {
-        if (*(uint32_t*)&a4->collisionQualityInfo->useContinuousPhysics == 0) {
-            a1[2].m128_i32[1] = *(int*)&a4->stepInfo.endTime;
-            hkpGskfAgent_processCollisionNoTim(a1, (__int64)a2, (__int64)a3, (__int64)a4, v14, (__int64)a5);
+        if (*(uint32_t*)&input->collisionQualityInfo->useContinuousPhysics == 0) {
+            a1[2].m128_i32[1] = *(int*)&input->stepInfo.endTime;
+            hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
             goto epilogue;
         }
 
         b60.f10 = v78;
-        b60.f0 = (uint64_t)a2->shape;
-        b60.f8 = a2->shapeKey;
-        b40.f10 = v79;
-        b40.f0 = (uint64_t)a3->shape;
-        b40.f8 = a3->shapeKey;
-        b60.f18 = (__int64)a2;
-        b40.f18 = (__int64)a3;
+        b60.f0 = (uint64_t)bodyA->shape;
+        b60.f8 = bodyA->shapeKey;
+        b40.f10 = transform;
+        b40.f0 = (uint64_t)bodyB->shape;
+        b40.f8 = bodyB->shapeKey;
+        b60.f18 = (__int64)bodyA;
+        b40.f18 = (__int64)bodyB;
 
-        hkSweptTransformUtil_lerp2((__m128*)((uint64_t)a2->motion + 0x40), time, v78);
-        hkSweptTransformUtil_lerp2((__m128*)((uint64_t)a3->motion + 0x40), a4->stepInfo.startTime, v79);
+        hkSweptTransformUtil_lerp2((__m128*)((uint64_t)bodyA->motion + 0x40), time, v78);
+        hkSweptTransformUtil_lerp2((__m128*)((uint64_t)bodyB->motion + 0x40), input->stepInfo.startTime, transform);
 
         uint32_t v16 = a1[2].m128_u8[2];
-        hkpShape* v17 = a2->shape;
+        hkpShape* v17 = bodyA->shape;
         uint32_t v18 = a1[2].m128_u8[0];
-        hkpShape* v19 = a3->shape;
+        hkpShape* v19 = bodyB->shape;
 
         big.i32[1] = a1[2].m128_u8[1];
         big.i32[3] = v16 >> 4;
@@ -229,7 +230,7 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
         (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)v19 + 0x78))(
             v19, (char*)&((Struct_140c794c0_unk18_el*)(((Struct_140c794c0_a1*)a1)->unk18))[(int64_t)big.i32[0]], big.i32[1], &big.bytes[0xE0]);
 
-        float tol = *(float*)a4->collisionQualityInfo;
+        float tol = *(float*)input->collisionQualityInfo;
         sub_140cc2fe0((long long*)&b60, (long long*)&b40, tol, &big, &a1[3]);
 
         if (big.i32[5] != 0) {
@@ -238,10 +239,10 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
     }
 
     {
-        a1[2].m128_i32[1] = *(int*)&a4->stepInfo.endTime;
-        __m128* v22 = (__m128*)a2->motion;
-        __m128* v23 = (__m128*)a3->motion;
-        float f68 = a4->stepInfo.deltaTime;
+        a1[2].m128_i32[1] = *(int*)&input->stepInfo.endTime;
+        __m128* v22 = (__m128*)bodyA->motion;
+        __m128* v23 = (__m128*)bodyB->motion;
+        float f68 = input->stepInfo.deltaTime;
         float v25 = a1[3].m128_f32[3];
 
         float s1 = f68 * v22[5].m128_f32[3];
@@ -251,7 +252,7 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
         float w1 = (s1 * v22[9].m128_f32[3]) * v22[10].m128_f32[0];
 
         __m128 d2 = _mm_sub_ps(v23[5], v23[4]);
-        hkpCollisionQualityInfo* v29 = a4->collisionQualityInfo;
+        hkpCollisionQualityInfo* v29 = input->collisionQualityInfo;
 
         __m128 v_s1 = _mm_set_ss(s1);
         v_s1 = _mm_shuffle_ps(v_s1, v_s1, 0);
@@ -279,39 +280,39 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
 
         if (v32 <= v29->keepContact || v32 <= a1[2].m128_f32[2] * kFloat_0p5_copy3) {
             if ((unsigned int)v29->useContinuousPhysics != 0) {
-                float v33 = a1[2].m128_f32[2];
+                float allowedPenetration = a1[2].m128_f32[2];
                 uint64_t v34 = a1[1].m128_u64[0];
                 big.m[8] = v30;
                 big.f32[28] = v32;
                 big.i64[2] = 0;
-                big.i64[0] = (__int64)a2;
-                big.i64[1] = (__int64)a3;
-                big.i64[3] = (__int64)a4;
+                big.i64[0] = (__int64)bodyA;
+                big.i64[1] = (__int64)bodyB;
+                big.i64[3] = (__int64)input;
                 big.i64[4] = v34;
 
                 float lim1 = _mm_cvtss_f32(_mm_min_ss(
-                    _mm_set_ss(v33 * v29->minExtraSeparation + v25),
-                    _mm_set_ss(v33 * v29->minSeparation)));
+                    _mm_set_ss(allowedPenetration * v29->minExtraSeparation + v25),
+                    _mm_set_ss(allowedPenetration * v29->minSeparation)));
 
                 if (v32 < lim1) {
                     float lim2 = _mm_cvtss_f32(_mm_min_ss(
-                        _mm_set_ss(v33 * v29->toiExtraSeparation + v25),
-                        _mm_set_ss(v33 * v29->toiSeparation)));
-                    havok_processToi(&big, v33, lim1, lim2, ((Struct_140c794c0_a1*)a1)->unk18, &a1[3], a5);
-                    hkpGskfAgent_processCollisionNoTim(a1, (__int64)a2, (__int64)a3, (__int64)a4, v14, (__int64)a5);
+                        _mm_set_ss(allowedPenetration * v29->toiExtraSeparation + v25),
+                        _mm_set_ss(allowedPenetration * v29->toiSeparation)));
+                    havok_processToi(&big, allowedPenetration, lim1, lim2, ((Struct_140c794c0_a1*)a1)->unk18, &a1[3], output);
+                    hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
                     goto epilogue;
                 }
             }
 
             if (v32 <= v29->manifoldTimDistance) {
-                hkpGskfAgent_processCollisionNoTim(a1, (__int64)a2, (__int64)a3, (__int64)a4, v14, (__int64)a5);
+                hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
                 goto epilogue;
             }
 
             a1[3].m128_f32[3] = v32;
-            Struct_140c794c0_v35* v35 = (Struct_140c794c0_v35*)a3->shape;
-            Struct_140c794c0_v36* v36 = (Struct_140c794c0_v36*)a2->shape;
-            float v76 = a4->tolerance;
+            Struct_140c794c0_v35* v35 = (Struct_140c794c0_v35*)bodyB->shape;
+            Struct_140c794c0_v36* v36 = (Struct_140c794c0_v36*)bodyA->shape;
+            float v76 = input->tolerance;
             float v74 = v36->unk20;
             float v37 = v35->unk20;
             uint8_t v38 = a1[4].m128_u8[2];
@@ -328,7 +329,7 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
                 (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)v36 + 0x78))(
                     v36, v81, a1[4].m128_u8[0], &big);
 
-                __m128* v39 = (__m128*)a2->motion;
+                __m128* v39 = (__m128*)bodyA->motion;
                 uint32_t v40 = a1[4].m128_u8[0];
                 __m128 m0 = v39[0];
                 __m128 m1 = v39[1];
@@ -353,7 +354,7 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
                 (*(void(__fastcall**)(void*, void*, uint32_t, void*))(*(uint64_t*)v35 + 0x78))(
                     v35, (char*)ARRAY_ELEMENT(Struct_140c794c0_v81_el, v81, v40), a1[4].m128_u8[1], v47);
 
-                __m128* v48 = (__m128*)a3->motion;
+                __m128* v48 = (__m128*)bodyB->motion;
                 __m128 n0 = v48[0];
                 __m128 n1 = v48[1];
                 __m128 n2 = v48[2];
@@ -374,15 +375,15 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
                 } while (v53 >= 0);
             }
 
-            v14 = hkGskManifold_verifyAndGetPoints(((Struct_140c794c0_a1*)a1)->unk40, &big, 0, a5, a1[1].m128_i64[0]);
+            v14 = hkGskManifold_verifyAndGetPoints(((Struct_140c794c0_a1*)a1)->unk40, &big, 0, output, a1[1].m128_i64[0]);
             if (v14 != 0 && a1[2].m128_i8[3] < 0) {
-                *(uint64_t*)&a5->firstFreeContactPoint += (uint64_t)((int64_t)a1[4].m128_u8[2] * -0x30);
-                hkpGskfAgent_processCollisionNoTim(a1, (__int64)a2, (__int64)a3, (__int64)a4, v14, (__int64)a5);
+                *(uint64_t*)&output->firstFreeContactPoint += (uint64_t)((int64_t)a1[4].m128_u8[2] * -0x30);
+                hkpGskfAgent_processCollisionNoTim(a1, (__int64)bodyA, (__int64)bodyB, (__int64)input, v14, (__int64)output);
             }
         } else {
             a1[3].m128_f32[3] = v32;
             if (a1[4].m128_u8[2] != 0) {
-                hkGskManifold_cleanup((unsigned char*)&a1[4], (void**)a1[1].m128_u64[0], (uint64_t)a5->constraintOwner);
+                hkGskManifold_cleanup((unsigned char*)&a1[4], (void**)a1[1].m128_u64[0], (uint64_t)output->constraintOwner);
             }
         }
     }

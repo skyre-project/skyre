@@ -62,9 +62,9 @@ struct Struct_140e17770_v18 {
 static_assert(sizeof(Struct_140e17770_v18) == 0x10, "Struct_140e17770_v18 layout");
 }
 
-extern "C" void GHashSetBase_UInt16Pair_SetRawCapacity(void* map, void* a2, long long newcap);  // 140e1fa70
+extern "C" void GHashSetBase_UInt16Pair_SetRawCapacity(void* map, void* heapOwner, long long newcap);  // 140e1fa70
 
-extern "C" uint16_t* sub_140e17770(long long* object /* src: GUESS (low) */, long long a2, uint16_t** keyValuePair /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
+extern "C" uint16_t* sub_140e17770(long long* object /* src: GUESS (low) */, long long heapOwner /* src: GUESS (medium) */, uint16_t** keyValuePair /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
     Struct_140e1fa70* tableData = (Struct_140e1fa70*)*object;
     long long v8;
     if (*object) {
@@ -75,7 +75,7 @@ extern "C" uint16_t* sub_140e17770(long long* object /* src: GUESS (low) */, lon
     } else {
         v8 = 8;
     }
-    GHashSetBase_UInt16Pair_SetRawCapacity(object, (void*)a2, v8);
+    GHashSetBase_UInt16Pair_SetRawCapacity(object, (void*)heapOwner, v8);
 L6:;
     {
         Struct_140e1fa70* base = (Struct_140e1fa70*)*object;

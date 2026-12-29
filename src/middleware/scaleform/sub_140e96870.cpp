@@ -83,9 +83,9 @@ struct Struct_140e96870_vtxDesc {
 static_assert(sizeof(Struct_140e96870_vtxDesc) == 0x10, "Struct_140e96870_vtxDesc layout");
 }
 
-extern "C" void GArrayDataBase_unsigned_short_Reserve(void** a1, void* a2, unsigned long long a3);  // 140e67a50
-extern "C" long long GFxVertexArray_Resize(unsigned int* a1, unsigned int a2);  // 140e87340
-extern "C" void GMatrix2D_Transform(float* a1, float* a2, float* a3);  // 140d03e90
+extern "C" void GArrayDataBase_unsigned_short_Reserve(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e67a50
+extern "C" long long GFxVertexArray_Resize(unsigned int* a1, unsigned int count);  // 140e87340
+extern "C" void GMatrix2D_Transform(float* a1, float* out, float* in);  // 140d03e90
 
 namespace {
 

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" char ReadJsonString_eda80(const char** a1, char* a2, long long a3, char a4, char a5);  // 1413eda80
+extern "C" char ReadJsonString_eda80(const char** context, char* name, long long out, char optional, char nullable);  // 1413eda80
 extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
 extern "C" char DAT_141b58020[];
 extern "C" long long DAT_143356368;

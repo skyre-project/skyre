@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" __m128 DAT_141864da0;
-extern "C" long long GetSupportingVertex_c6280(void* a1, __m128* a2, __m128* a3);  // 140cc6280
+extern "C" long long GetSupportingVertex_c6280(void* pair, __m128* direction, __m128* result);  // 140cc6280
 
 namespace {
 struct alignas(16) SupportOut {
@@ -15,15 +15,15 @@ struct alignas(16) SupportOut {
 }
 
 struct Opaque_140cc6370_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140cc6370(Opaque_140cc6370_a1* a1, __m128* a2, __m128* a3, __m128* a4, float* a5) {
-    __m128 negDir = _mm_xor_ps(*a2, kMask_AllS);
+extern "C" void sub_140cc6370(Opaque_140cc6370_a1* pair /* src: GUESS (medium) */, __m128* direction /* src: GUESS (medium) */, __m128* point /* src: GUESS (low) */, __m128* a4, float* distance /* src: GUESS (low) */) {
+    __m128 negDir = _mm_xor_ps(*direction, kMask_AllS);
     SupportOut posOut;
 
-    GetSupportingVertex_c6280(a1, a2, posOut.v);
-    GetSupportingVertex_c6280(a1, &negDir, a4);
+    GetSupportingVertex_c6280(pair, direction, posOut.v);
+    GetSupportingVertex_c6280(pair, &negDir, a4);
 
-    __m128 dPos = _mm_mul_ps(_mm_sub_ps(posOut.v[0], *a3), *a2);
-    __m128 dNeg = _mm_mul_ps(_mm_sub_ps(*a4, *a3), negDir);
+    __m128 dPos = _mm_mul_ps(_mm_sub_ps(posOut.v[0], *point), *direction);
+    __m128 dNeg = _mm_mul_ps(_mm_sub_ps(*a4, *point), negDir);
 
     __m128 sumPos = _mm_add_ss(_mm_shuffle_ps(dPos, dPos, 0xAA), _mm_add_ss(_mm_shuffle_ps(dPos, dPos, 0x55), dPos));
     __m128 sumNeg = _mm_add_ss(_mm_shuffle_ps(dNeg, dNeg, 0xAA), _mm_add_ss(_mm_shuffle_ps(dNeg, dNeg, 0x55), dNeg));
@@ -42,5 +42,5 @@ extern "C" void sub_140cc6370(Opaque_140cc6370_a1* a1, __m128* a2, __m128* a3, _
     } else {
         outVal = _mm_cvtss_f32(bNeg);
     }
-    *a5 = outVal;
+    *distance = outVal;
 }

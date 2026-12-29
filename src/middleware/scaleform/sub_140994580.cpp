@@ -37,8 +37,9 @@ extern "C" char DAT_1420cce50[];
 extern "C" char DAT_1420cce60[];
 extern "C" char DAT_1420cce64[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140994580(FxDelegateArgs* self) {
-    Struct_140994580_v1* v1 = (Struct_140994580_v1*)self->_handler;
+    Struct_140994580_v1* handler = (Struct_140994580_v1*)self->_handler;
     float v10[6];
     _mm_storeu_ps(v10, *(const __m128*)g_MapMenu_GetVisibleRect_vector);
     v10[4] = *(const float*)g_MapMenu_GetVisibleRect_float;
@@ -46,19 +47,19 @@ extern "C" long long sub_140994580(FxDelegateArgs* self) {
     float inp[2];
     int o1[2];
     int o2[2];
-    char* obj = v1->unk30448;
+    char* obj = handler->unk30448;
     Struct_140994580_src* src = (Struct_140994580_src*)self->_args;
     inp[0] = *(const double*)&src->unk10;
     inp[1] = *(const double*)&src->unk28;
     (*(long long (**)(void*, int*, float*, float*))(*(char**)obj + 0x200))(obj, o1, inp, v10);
     src = (Struct_140994580_src*)self->_args;
-    obj = v1->unk30448;
+    obj = handler->unk30448;
     inp[0] = *(const double*)&src->unk40;
     inp[1] = *(const double*)&src->unk58;
     long long r = (*(long long (**)(void*, int*, float*, float*))(*(char**)obj + 0x200))(obj, o2, inp, v10);
-    v1->unk90 = o1[0];
-    v1->unk94 = o1[1];
-    v1->unk98 = o2[0];
-    v1->unk9C = o2[1];
+    handler->unk90 = o1[0];
+    handler->unk94 = o1[1];
+    handler->unk98 = o2[0];
+    handler->unk9C = o2[1];
     return r;
 }

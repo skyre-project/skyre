@@ -23,9 +23,9 @@ struct ScopeGuard {
 };
 }
 
-extern "C" void* sub_1413b6bb0(Struct_1413b6bb0_self* self, long long* dst, void** a3, unsigned long long a4) {
+extern "C" void* sub_1413b6bb0(Struct_1413b6bb0_self* self, long long* dst, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     ScopeGuard g;
-    long long* functional = (long long*)bnet_std_Functional_ctor_b6220(&g, &self->unk08, a3, a4);
+    long long* functional = (long long*)bnet_std_Functional_ctor_b6220(&g, &self->unk08, buffer, room);
     dst[0] = functional[0];
     dst[1] = functional[1];
     functional[0] = 0;

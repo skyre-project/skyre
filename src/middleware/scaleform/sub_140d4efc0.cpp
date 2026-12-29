@@ -173,14 +173,14 @@ struct Struct_140d4efc0_v5 {
 };
 static_assert(sizeof(Struct_140d4efc0_v5) == 0x18, "Struct_140d4efc0_v5 layout");
 }
-extern "C" long long GFxMovieRoot_GetTopMostEntity(char* a1, float* a2, int a3, bool a4, long long a5);  // 140d48ea0
+extern "C" long long GFxMovieRoot_GetTopMostEntity(char* self, float* mouse, int controller, bool testsAll, long long ignored);  // 140d48ea0
 extern "C" bool GFxMouseState_SetTopmostEntity(char* a1, void* a2);  // 140d52920
-extern "C" long long GFxIMEManager_OnMouseDown(char* a1, long long a2, long long a3, long long a4);  // 140dd5b10
+extern "C" long long GFxIMEManager_OnMouseDown(char* self, long long pmovie, long long buttonsState, long long pitemUnderMousePtr);  // 140dd5b10
 extern "C" void EmptyFunction_d5b70(char* a1, char* a2, unsigned a3, long long a4);  // 140dd5b70
 extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void GFxMovieRoot_CheckMouseCursorType(void* a1p, unsigned int a2, void* a3);  // 140d451a0
-extern "C" void GFxMovieRoot_QueueSetFocusTo(char* a1, long long a2, long long a3, unsigned a4, unsigned a5);  // 140d4f710
+extern "C" void GFxMovieRoot_CheckMouseCursorType(void* self, unsigned int mouseIndex, void* topmostCharacter);  // 140d451a0
+extern "C" void GFxMovieRoot_QueueSetFocusTo(char* a1, long long a2, long long a3, unsigned controllerIdx, unsigned fmt);  // 140d4f710
 extern "C" long long GFx_GenerateMouseButtonEvents(unsigned a1, void* a2, unsigned a3);  // 140dd75b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 

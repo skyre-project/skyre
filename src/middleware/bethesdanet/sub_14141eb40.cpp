@@ -7,7 +7,7 @@
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void FixedString_2047_Append(long long* p1, long long p2, unsigned long long p3);  // 1412716a0
+extern "C" void FixedString_2047_Append(long long* p1, long long from, unsigned long long size);  // 1412716a0
 extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int cat);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int cat, int level);  // 14128c360
@@ -77,16 +77,16 @@ extern "C" void sub_14141eb40(
     uint16_t a2,
     uint16_t a3,
     uint64_t a4,
-    const PayloadView* a5) {
+    const PayloadView* body /* src: GUESS (low) */) {
     (void)a1;
-    const char* payloadPtr = a5->data;
+    const char* payloadPtr = body->data;
     FixedString2048 tempStr;
 
     if (bnet_Logger_IsStarted() && get_log_level(g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0) {
-        const char* origData = a5->data;
+        const char* origData = body->data;
         char* found = call_strstr(origData, "buid");
         if (found) {
-            FixedString_2047_Append((long long*)&tempStr, (long long)a5->data, a5->len);
+            FixedString_2047_Append((long long*)&tempStr, (long long)body->data, body->len);
             size_t offset = found - origData;
             char* base = tempStr.c_str_mut();
             char* searchStart = base + offset + 8;
@@ -132,7 +132,7 @@ extern "C" void sub_14141eb40(
                     "Notification WebSocket - Sending notification to system %u message %u with payload %.*s",
                     (unsigned int)a2,
                     (unsigned int)a3,
-                    (unsigned int)a5->len,
+                    (unsigned int)body->len,
                     payloadPtr);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
@@ -141,7 +141,7 @@ extern "C" void sub_14141eb40(
                     "Notification WebSocket - Sending notification to system %u message %u with payload %.*s",
                     (unsigned int)a2,
                     (unsigned int)a3,
-                    (unsigned int)a5->len,
+                    (unsigned int)body->len,
                     payloadPtr);
             }
         }
@@ -154,7 +154,7 @@ extern "C" void sub_14141eb40(
                     (unsigned int)a2,
                     (unsigned int)a3,
                     (unsigned int)a4,
-                    (unsigned int)a5->len,
+                    (unsigned int)body->len,
                     payloadPtr);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
@@ -164,7 +164,7 @@ extern "C" void sub_14141eb40(
                     (unsigned int)a2,
                     (unsigned int)a3,
                     (unsigned int)a4,
-                    (unsigned int)a5->len,
+                    (unsigned int)body->len,
                     payloadPtr);
             }
         }
@@ -177,7 +177,7 @@ extern "C" void sub_14141eb40(
                     (unsigned int)a2,
                     (unsigned int)a3,
                     (unsigned int)a4,
-                    (unsigned int)a5->len,
+                    (unsigned int)body->len,
                     payloadPtr);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
@@ -187,7 +187,7 @@ extern "C" void sub_14141eb40(
                     (unsigned int)a2,
                     (unsigned int)a3,
                     (unsigned int)a4,
-                    (unsigned int)a5->len,
+                    (unsigned int)body->len,
                     payloadPtr);
             }
         }

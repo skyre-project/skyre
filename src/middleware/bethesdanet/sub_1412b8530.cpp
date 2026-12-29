@@ -23,16 +23,16 @@ extern "C" char vtbl_141ad18c8[];
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
-extern "C" long long bnet_FixedVector_push_back_b9310(long long* a1, long long* a2);  // 1412b9310
+extern "C" long long bnet_FixedVector_push_back_b9310(long long* self, long long* item);  // 1412b9310
 extern "C" void DestroyObject_b9100(void* p);  // 1412b9100
-extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* a2, void* a3);  // 1412e5dd0
+extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* a3);  // 1412e5dd0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void* bnet_Buffer_dtor_81dd0(void** a1);  // 141281dd0
-extern "C" void* bnet_Buffer_Close_6ded0(void** a1);  // 14126ded0
-extern "C" void* bnet_Buffer_Close_81e30(void** a1);  // 141281e30
-extern "C" void* bnet_Buffer_Close_81c30(void** a1);  // 141281c30
-extern "C" void bnet_SearchParams_Clear(char* a1);  // 141281fb0
+extern "C" void* bnet_Buffer_Close_6ded0(void** self);  // 14126ded0
+extern "C" void* bnet_Buffer_Close_81e30(void** self);  // 141281e30
+extern "C" void* bnet_Buffer_Close_81c30(void** self);  // 141281c30
+extern "C" void bnet_SearchParams_Clear(char* self);  // 141281fb0
 
 namespace {
 struct Z16 {

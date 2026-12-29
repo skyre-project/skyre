@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_14141c280_v4) == 0x340, "Struct_14141c280_v4 layout"
 }
 
 extern "C" void* bnet_DeleteObject_1c400(void* a1);  // 14141c400
-extern "C" void* bnet_CallbackParams_CallbackParams_MessageMove(void* a1v, void* a2v);  // 14141ce60
-extern "C" long long* bnet_std_Functional_assign_1d8f0(long long* a1, long long* a2);  // 14141d8f0
+extern "C" void* bnet_CallbackParams_CallbackParams_MessageMove(void* self, void* sourceMessage);  // 14141ce60
+extern "C" long long* bnet_std_Functional_assign_1d8f0(long long* target, long long* source);  // 14141d8f0
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char off_141B12E48[];
 extern "C" char off_141B12E60[];

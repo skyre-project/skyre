@@ -22,7 +22,7 @@ extern "C" void* RTDynamicCast_a97da(void* p, long zero, void* from, void* to, i
 struct MemoryManager;
 struct TESForm;
 struct TESObjectREFR;
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* sub_140441930(void* p);
 

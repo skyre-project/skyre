@@ -2,7 +2,7 @@
 // Inserts or updates a 64-bit key and 16-bit value in a BSTScatterTable.
 #include <stdint.h>
 
-extern "C" void BSTScatterTable_Resize_03570(char* a1);  // 140403570
+extern "C" void BSTScatterTable_Resize_03570(char* table);  // 140403570
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 
 namespace {
@@ -25,8 +25,8 @@ struct Table {
 };
 }
 
-extern "C" int sub_140402cd0(char* a1, const uint64_t* a2, const uint16_t* a3) {
-    Table* tbl = reinterpret_cast<Table*>(a1);
+extern "C" int sub_140402cd0(char* table /* src: GUESS (medium) */, const uint64_t* a2, const uint16_t* a3) {
+    Table* tbl = reinterpret_cast<Table*>(table);
     unsigned h = 0;
     BSCRC32_CRC_8Bytes(&h, *a2);
     unsigned hash = h;
@@ -94,6 +94,6 @@ extern "C" int sub_140402cd0(char* a1, const uint64_t* a2, const uint16_t* a3) {
                 }
             }
         }
-        BSTScatterTable_Resize_03570(a1);
+        BSTScatterTable_Resize_03570(table);
     }
 }

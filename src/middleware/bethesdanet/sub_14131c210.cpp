@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14131c210_p5) == 0x10, "Struct_14131c210_p5 layout")
 }
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* bnet_GameAccountLinkResolveOperation_ctor(void* mem, void* sp2, void* sp3, void* sp4, void* a5_adj, void* a6, void* a7);  // 1413c6ca0
+extern "C" void* bnet_GameAccountLinkResolveOperation_ctor(void* mem, void* sp2, void* sp3, void* sp4, void* a5_adj, void* list, void* callback);  // 1413c6ca0
 extern "C" void* bnet_DeleteObject_1d670(void* p);  // 14131d670
 
 namespace {
@@ -25,7 +25,7 @@ struct Pair {
 };
 }
 
-extern "C" void** sub_14131c210(void** a1, uint64_t* a2, uint64_t* a3, uint64_t* a4, char** a5, void* a6, void* a7) {
+extern "C" void** sub_14131c210(void** a1, uint64_t* a2, uint64_t* a3, uint64_t* a4, char** a5, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x1b8);
     uint64_t ref4 = a4[1];
     Pair pair = {0, 0};
@@ -58,7 +58,7 @@ extern "C" void** sub_14131c210(void** a1, uint64_t* a2, uint64_t* a3, uint64_t*
     copy.a = a2[0];
     copy.b = ref2;
 
-    a1[0] = bnet_GameAccountLinkResolveOperation_ctor(mem, &copy, &gameSession, &pair, adj, a6, a7);
+    a1[0] = bnet_GameAccountLinkResolveOperation_ctor(mem, &copy, &gameSession, &pair, adj, list, callback);
     a1[1] = (void*)bnet_DeleteObject_1d670;
     return a1;
 }

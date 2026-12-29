@@ -26,7 +26,7 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" MarketplaceContent* FindMarketplaceContent(char* obj);  // 1405869a0
 extern "C" char ContentIdVector_GetAt(Struct_140588f30* self, unsigned int idx, void* obj);  // 140588f70
 extern "C" long long MissingContent_DownloadNext();  // 140598e00
-extern "C" long long BNETRequester_SearchContentList(long long a1, unsigned a2, long long a3, long long a4);  // 1405f5190
+extern "C" long long BNETRequester_SearchContentList(long long self, unsigned requestId, long long what, long long context);  // 1405f5190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

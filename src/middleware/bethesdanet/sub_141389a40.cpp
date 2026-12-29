@@ -11,7 +11,7 @@ extern "C" void (*DAT_143356370)(void*);
 
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" void* FixedString_FixedString_Format_fff60(void* a1, int a2, __int64 aw3, __int64 aw4);  // 1412fff60
-extern "C" unsigned long long* FixedString_assign_Move_28600(unsigned long long* a1, unsigned long long* a2);  // 141328600
+extern "C" unsigned long long* FixedString_assign_Move_28600(unsigned long long* dst, unsigned long long* other);  // 141328600
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
 
 namespace {

@@ -155,9 +155,9 @@ struct BSStringPool__Entry;
 extern "C" volatile long DAT_14331c620;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char NiControllerManager_StopTransSourceSequence(NiControllerManager* self, float step);  // 140f52940
-extern "C" long long NiPointerReleaseRef(volatile long** a1);  // 140f5afa0
-extern "C" long long NiControllerSequence_IDTag_dtor(char* a1);  // 140f5b0e0
-extern "C" void NiControllerSequence_ReleaseMembers(void** a1);  // 140f5b120
+extern "C" long long NiPointerReleaseRef(volatile long** objPtr);  // 140f5afa0
+extern "C" long long NiControllerSequence_IDTag_dtor(char* self);  // 140f5b0e0
+extern "C" void NiControllerSequence_ReleaseMembers(void** members);  // 140f5b120
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
 namespace {
@@ -191,7 +191,7 @@ struct Arr {
 };
 }
 extern "C" bool BSFixedString_IsEmpty(char* a);  // 140eb1270
-extern "C" char NiTextKeyMatch_IsKeyMatch(char* a1, char** a2);  // 140f5b6b0
+extern "C" char NiTextKeyMatch_IsKeyMatch(char* self, char** key);  // 140f5b6b0
 extern "C" float DAT_1417f4248;
 namespace {
 struct Fn {
@@ -224,10 +224,10 @@ extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const c
 extern "C" char DAT_141817920[];
 extern "C" char DAT_141a52918[];
 extern "C" char NiControllerSequence_ReallocateArrays(char*);  // 140f5a200
-extern "C" void NiObjectNET_RemoveController(void* a1v, void* a2v);  // 140eeb3a0
-extern "C" void NiPointer_NiTimeController_assign(NiTimeController* a1, void* a2);  // 140eebee0
+extern "C" void NiObjectNET_RemoveController(void* self, void* ctrlArg);  // 140eeb3a0
+extern "C" void NiPointer_NiTimeController_assign(NiTimeController* self, void* newValue);  // 140eebee0
 extern "C" bool NiControllerSequence_ResolveTransformInterpolators(NiControllerSequence* a1, NiNode* a2, NiDefaultAVObjectPalette* a3, void* a4);  // 140f5a540
-extern "C" volatile long** NiPointer_NiInterpolator_assign(volatile long** a1, volatile long* a2);  // 140f5b1d0
+extern "C" volatile long** NiPointer_NiInterpolator_assign(volatile long** slot, volatile long* newObj);  // 140f5b1d0
 extern "C" uint16_t DAT_141a5318c;
 extern "C" char DAT_14331dda8[];
 namespace {
@@ -341,7 +341,7 @@ struct TagScope {
 }
 struct NiStream;
 extern "C" NiStream* NiStream_ctor(void* p);
-extern "C" void NiStream_dtor_e3be0(void* param_1);
+extern "C" void NiStream_dtor_e3be0(void* self);
 extern "C" unsigned char NiStream_Load_e4030(char* self, const char* path);
 extern "C" long long NiControllerSequence_CreateSequenceFromFile_55750(const NiStream* p, unsigned int a2, void* out);
 // 140f55750
@@ -408,8 +408,8 @@ static_assert(sizeof(Struct_140f55b20_vtbl_2) == 0x10, "Struct_140f55b20_vtbl_2 
 }
 // Opaque_140f55b20_interpData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f55b20_interpData;
-extern "C" NiControllerSequence* NiControllerSequence_ctor_55200(void* a1, void* a2, int a3, int a4);
-extern "C" void NiControllerSequence_ConvertOldNameControllerPair(void* a1, void* a2, void* a3);
+extern "C" NiControllerSequence* NiControllerSequence_ctor_55200(void* self, void* src, int initSize, int initGrowBy);
+extern "C" void NiControllerSequence_ConvertOldNameControllerPair(void* self, void* text, void* a3);
 extern "C" char DAT_14331ddd8[];
 namespace {
 
@@ -585,7 +585,7 @@ struct SlotGuard {
 }
 extern "C" bool BSFixedString_EqualsNoCase(const char** a, const char* b);
 extern "C" char* NiControllerSequence_InterpArrayItem_ctor(char* a);
-extern "C" char** NiControllerSequence_IDTag_ctor(char** a1);
+extern "C" char** NiControllerSequence_IDTag_ctor(char** self);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 namespace {
 
@@ -739,7 +739,7 @@ struct Struct_140f58370_seq {
 };
 static_assert(sizeof(Struct_140f58370_seq) == 0x88, "Struct_140f58370_seq layout");
 }
-extern "C" bool NiControllerSequence_VerifyDependencies(NiControllerSequence* a1, NiControllerSequence* a2);
+extern "C" bool NiControllerSequence_VerifyDependencies(NiControllerSequence* self, NiControllerSequence* otherSequence);
 extern "C" char DAT_14331ddb8[];
 namespace {
 struct RefRelease {

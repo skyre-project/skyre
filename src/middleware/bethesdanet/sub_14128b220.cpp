@@ -10,7 +10,7 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(unsigned int a, const char* f
 extern "C" void bnet_ReportLog_bdk_memory(unsigned int a, const char* fmt, ...);  // 1412586e0
 extern "C" void FixedString_resize_68070(void* p, unsigned long long n, void* alloc);  // 141268070
 extern "C" void FixedString_WarnUnless_8c000(void* a1, bool a2, const char* a3);  // 14128c000
-extern "C" int crt_memcpy_s_8e660(void* a1, size_t a2, const void* a3, size_t a4);  // 14128e660
+extern "C" int crt_memcpy_s_8e660(void* to, size_t room, const void* from, size_t size);  // 14128e660
 extern "C" void dtor_14128b220(void*);
 
 extern "C" unsigned long long DAT_143351380;

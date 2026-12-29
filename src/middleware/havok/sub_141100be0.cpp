@@ -41,7 +41,7 @@ extern "C" __m128 DAT_1419ba670;
 
 #define CP(off, sym) do { *(__m128*)(a1 + (off)) = (sym); _ReadWriteBarrier(); } while (0)
 
-extern "C" void* sub_141100be0(char* a1, char a2) {
+extern "C" void* sub_141100be0(char* a1, char flag /* src: GUESS (medium) */) {
     (*(void (**)(void*))(((Struct_141100be0_a1*)a1)->unk10 + 0x18))((char*)&((Struct_141100be0_a1*)a1)->unk10);
     ((Struct_141100be0_a1*)a1)->unk68 = 0;
     ((Struct_141100be0_a1*)a1)->unk58 = 0;
@@ -70,7 +70,7 @@ extern "C" void* sub_141100be0(char* a1, char a2) {
     CP(0x110, kVec4_Zero_copy2);
     CP(0x120, kVec4_Zero_copy2);
     CP(0x100, kVec4_Zero_copy2);
-    if (!a2)
+    if (!flag)
         CP(0xf0, kVec4_Zero_copy2);
     return r;
 }

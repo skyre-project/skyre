@@ -44,7 +44,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, void*, unsigned int, int);  // 140637e70
-extern "C" void* CombatBehaviorThread_ctor(void* param_1, CombatBehaviorNode* param_2, void* param_3);  // 140872ae0
+extern "C" void* CombatBehaviorThread_ctor(void* self, CombatBehaviorNode* owner, void* ctx);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0

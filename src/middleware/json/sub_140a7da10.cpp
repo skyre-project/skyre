@@ -52,7 +52,7 @@ struct Struct_140a7da10_v6 {
 static_assert(sizeof(Struct_140a7da10_v6) == 0x30, "Struct_140a7da10_v6 layout");
 }
 
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 extern "C" char DAT_1419b3e98[];
 extern "C" char DAT_1419b3e90[];
@@ -67,7 +67,7 @@ extern "C" char DAT_1417c8ee8[];
 extern "C" char DAT_1417c8ee0[];
 extern "C" long long DAT_14325a7f0;
 
-extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int a2) {
+extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int idx /* src: GUESS (medium) */) {
     unsigned char v3 = a1->unk08;
     if (!v3)
         return Json_Value_nullRef;
@@ -98,7 +98,7 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int a2) {
         do {
             const void* key = (const void*)v6->unk20;
             if (!key) {
-                if (v6->unk28 < a2) {
+                if (v6->unk28 < idx) {
                     v6 = (Struct_140a7da10_v6*)v6->unk10;
                 } else {
                     v5 = (Struct_140a7da10_v5*)v6;
@@ -106,11 +106,11 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int a2) {
                 }
             } else {
                 unsigned v10 = v6->unk28 >> 2;
-                size_t n = a2 >> 2;
-                if ((a2 >> 2) >= v10)
+                size_t n = idx >> 2;
+                if ((idx >> 2) >= v10)
                     n = v10;
                 int c = crt_memcmp(key, nullptr, n);
-                if (c < 0 || (c == 0 && v10 < (a2 >> 2))) {
+                if (c < 0 || (c == 0 && v10 < (idx >> 2))) {
                     v6 = (Struct_140a7da10_v6*)v6->unk10;
                 } else {
                     v5 = (Struct_140a7da10_v5*)v6;
@@ -120,7 +120,7 @@ extern "C" long long sub_140a7da10(Struct_140a7da10_a1* a1, unsigned int a2) {
         } while (!v6->unk19);
     }
 
-    if ((long long*)v5 == v7 || a2 < v5->unk28)
+    if ((long long*)v5 == v7 || idx < v5->unk28)
         v5 = (Struct_140a7da10_v5*)v7;
     if ((long long*)v5 == *v4)
         return Json_Value_nullRef;

@@ -5,10 +5,10 @@
 extern "C" char DAT_141b1c918[];
 extern "C" long long DAT_143356640;
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_141463040(void* a1, char a2) {
-    *(char**)a1 = bnet_SecureSocket_CounterBase_vftable;
+extern "C" void* sub_141463040(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(char**)self = bnet_SecureSocket_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_SecureSocketCount, -1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 8);
-    return a1;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 8);
+    return self;
 }

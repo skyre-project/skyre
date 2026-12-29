@@ -10,7 +10,7 @@ extern "C" void sub_140bc8920(void* a1) throw(...);  // BSResource::RebuildHashT
 extern "C" long long HashTable_FindSlot(void* t, void* key, void* sentinel) throw(...);  // 140bc93d0: HashTable::FindSlot
 extern "C" char* BSResource_ScopedTableAccess_ctor(void* self) throw(...);  // 140ec7e70: BSResource::ScopedTableAccess::ScopedTableAccess
 extern "C" void sub_140ec7ee0(void*);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
+extern "C" void BSResource_Table_FindOrCreateRecord(void* self, void* key, void* a3) throw(...);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
 extern "C" char DAT_1420c5a50[];
 
 namespace {

@@ -2,7 +2,7 @@
 // sub_14053e3f0: nibble-header bitstream decoder; emits units via sub_14053e9b0 when flag is clear
 #include "types/Struct_14053e300.h"
 extern "C" unsigned char TestBitfieldBit(void* p, unsigned int z);  // 14053e9e0
-extern "C" __int64 SetBit_3e9b0(__int64 a3, unsigned int k, bool f);  // 14053e9b0
+extern "C" __int64 SetBit_3e9b0(__int64 bits, unsigned int k, bool f);  // 14053e9b0
 
 extern "C" __int64 sub_14053e3f0(Struct_14053e300* stream /* src: GUESS (low) */, unsigned int offset /* src: GUESS (low) */, __int64 ctx /* src: GUESS (low) */, int base_index /* src: GUESS (low) */, unsigned int count /* src: GUESS (medium) */) {
     unsigned char* hdr = (unsigned char*)((unsigned long long)stream->unk10 + offset);  // src: GUESS (medium)

@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_14063d520_a1) == 0x110, "Struct_14063d520_a1 layout"
 }
 
 extern "C" bool BSTScatterTable_Insert_3c320(void* a1, const void* a2, void* a3, void* a4);  // 14063c320
-extern "C" void* BSTSmartPointer_assign_3cb50(void* a1, void* a2);  // 14063cb50
-extern "C" char* AppResourceCaching_Manager_UpcasePath(void* a1, void* a2, void* a3);  // 14063e370
+extern "C" void* BSTSmartPointer_assign_3cb50(void* slot, void* newObj);  // 14063cb50
+extern "C" char* AppResourceCaching_Manager_UpcasePath(void* a1, void* dest, void* src);  // 14063e370
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSCRC32_GenerateCRC_e2510(void* out, const char* data, unsigned int len);  // 140ce2510
 extern "C" void BSResource_CacheArchiveOp_Create(void* a1, void* a2, const char* a3);  // 140ec63e0

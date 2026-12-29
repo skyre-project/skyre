@@ -37,11 +37,11 @@ struct VObj;
 }
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" BGSLocation* TESObjectCELL_GetLocation(long long param_1);  // 1402bb180
+extern "C" BGSLocation* TESObjectCELL_GetLocation(long long self);  // 1402bb180
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" __int64 GFxValue_SetString(char* a1, char* a2);  // 14093cf80
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" __int64 GFxValue_SetString(char* self, char* a2);  // 14093cf80
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160

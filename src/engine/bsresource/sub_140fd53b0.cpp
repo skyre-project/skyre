@@ -88,7 +88,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSResource_EntryQueue_SortEntries(void* lockHead, void* list);  // 140fd4180
 extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(void* self, void* node);  // 140fd4e50
-extern "C" unsigned int BSResource_EntryDB_BSTextureDB_DBTraits_ClaimEntry(BSResourceLoaderContext* a1, void* a2, void* a3);  // 140fd5730
+extern "C" unsigned int BSResource_EntryDB_BSTextureDB_DBTraits_ClaimEntry(BSResourceLoaderContext* a1, void* task, void* outTookOwnership);  // 140fd5730
 
 namespace {
 struct StrTmp {

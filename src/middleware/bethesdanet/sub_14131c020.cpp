@@ -33,7 +33,7 @@ struct Pair {
 };
 }
 
-extern "C" void** sub_14131c020(void** a1, long long* a2, long long* a3, long long a4, long long* a5, void* a6, void* a7) {
+extern "C" void** sub_14131c020(void** a1, long long* a2, long long* a3, long long account /* src: GUESS (medium) */, long long* a5, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1b8);
     long long r11 = *a5;
     void* ownerBase = (void*)(r11 ? r11 + 8 : 0);
@@ -53,7 +53,7 @@ extern "C" void** sub_14131c020(void** a1, long long* a2, long long* a3, long lo
     }
     copy.lo = a2[0];
     copy.hi = (long long)d;
-    *a1 = bnet_GameAccountExternalLinkOperation_ctor(obj, &copy, &pair, a4, ownerBase, a6, a7);
+    *a1 = bnet_GameAccountExternalLinkOperation_ctor(obj, &copy, &pair, account, ownerBase, list, callback);
     a1[1] = (void*)bnet_DeleteObject_1d5f0;
     return a1;
 }

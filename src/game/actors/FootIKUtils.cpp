@@ -270,7 +270,7 @@ struct TESRefGuard {
 };
 }
 extern "C" unsigned char BGSFootIkRaycastInterfaceDB_GetCastResults(char* self, Actor* src, char* out);
-extern "C" void sub_1407dd8c0(char* a1, SyncInfo** a2);
+extern "C" void sub_1407dd8c0(char* self, SyncInfo** a2);
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);
 extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);

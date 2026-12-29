@@ -115,8 +115,8 @@ extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, vo
 extern "C" char DAT_141b58fa0[];
 extern "C" char DAT_141b59b80[];
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
-extern "C" void* FilterSideBar_ApplySelectedSort(FilterSideBar* a1);  // 14161d150
-extern "C" long long sub_14161d510(FilterSideBar* a1);
+extern "C" void* FilterSideBar_ApplySelectedSort(FilterSideBar* self);  // 14161d150
+extern "C" long long sub_14161d510(FilterSideBar* self);
 extern "C" char vtbl_141b59b80[];
 namespace {
 
@@ -158,7 +158,7 @@ __forceinline void SetScrollTarget(FilterSideBar* self, float target /* src: GUE
 extern "C" long long GFxDrawTextManager_EndDisplay(char* a1);  // 141181bb0
 extern "C" unsigned long long PushMenuViewport(char* a1);  // 1415d3280
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
-extern "C" long long I_bottomBar_UpdateLayout(char* a1);  // 1415e4ea0
+extern "C" long long I_bottomBar_UpdateLayout(char* self);  // 1415e4ea0
 extern "C" char vtbl_141b59790[];
 extern "C" char vtbl_141b599b8[];
 extern "C" char vtbl_141b59cc8[];
@@ -166,7 +166,7 @@ extern "C" int DAT_14369acb0;
 extern "C" int DAT_14369acb4;
 extern "C" char* DAT_14369ade0;
 extern "C" void* DAT_14369ae18;
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char vtbl_141b59880[];
 namespace {

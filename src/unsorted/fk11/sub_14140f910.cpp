@@ -7,9 +7,9 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" long long bnet_Messages_MessagePart_MessagePart_MoveMembers(void* a1, void* a2);  // 14137ce20
-extern "C" void* bnet_Messages_MessagePart_ctor(void* a1);  // 141410540
-extern "C" void std_vector_Change_array_11bd0(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 141411bd0
+extern "C" long long bnet_Messages_MessagePart_MessagePart_MoveMembers(void* dst, void* src);  // 14137ce20
+extern "C" void* bnet_Messages_MessagePart_ctor(void* self);  // 141410540
+extern "C" void std_vector_Change_array_11bd0(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 141411bd0
 extern "C" __declspec(noreturn) void std_vector_Xlen_121e0();
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);

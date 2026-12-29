@@ -6,7 +6,7 @@
 #include "global_names.h"
 
 struct Actor;
-extern "C" bool CombatState_CheckShouldFlee(char* a1);  // 140856ce0
+extern "C" bool CombatState_CheckShouldFlee(char* self);  // 140856ce0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);  // 14086a730
 extern "C" bool sub_1408b3de0(char* a);
 extern "C" unsigned int sub_1408b3ea0(char* a);

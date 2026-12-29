@@ -221,7 +221,7 @@ struct PathingTaskData_1411f4070 : Base_1411f4070 {
 };
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void PathingRequestClosestGoal_dtor(void** a1);  // 1404f3660
+extern "C" void PathingRequestClosestGoal_dtor(void** self);  // 1404f3660
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSWin32TaskletData_dtor_c3e00(char* self);  // 140ec3e00
@@ -538,7 +538,7 @@ struct Search {
 };
 }
 extern "C" char vtbl_1417e16e8[];
-extern "C" long long BSPathingLocation_IsCloseTo(void* a1, void* a2, float a3);  // 1411b81a0
+extern "C" long long BSPathingLocation_IsCloseTo(void* self, void* aOtherLoc, float afTolerance);  // 1411b81a0
 namespace {
 // Struct_1411f4b40_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4b40_record {
@@ -592,8 +592,8 @@ struct Struct_1411f4b40_oldOwner {
 };
 static_assert(sizeof(Struct_1411f4b40_oldOwner) == 0x10, "Struct_1411f4b40_oldOwner layout");
 }
-extern "C" char BSTArray_CopyTo_f6c20(char* a1, Struct_1411f6c20* a2);
-extern "C" char* PathingCacheEntry_ctor(Struct_1411f7420* a1);
+extern "C" char BSTArray_CopyTo_f6c20(char* src, Struct_1411f6c20* dst);
+extern "C" char* PathingCacheEntry_ctor(Struct_1411f7420* self);
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 // 140ce0a20
@@ -716,7 +716,7 @@ __forceinline void releaseGate(char* self /* src: GUESS (medium) */) {
 struct BSTasklet;
 struct BSTaskletManager;
 extern "C" char DAT_141866280[];
-extern "C" void* PathingTaskData_ComputeRayCasts(char* a1);  // 1411f49c0
+extern "C" void* PathingTaskData_ComputeRayCasts(char* self);  // 1411f49c0
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d) throw(...);  // 140ec3a50
 extern "C" void BSTasklet_dtor(void* a);  // 140ec3ce0

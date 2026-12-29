@@ -4,7 +4,7 @@
 struct Opaque_140ec0370_owner;
 
 struct Struct_140ec01e0;
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6) throw(...);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6) throw(...);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" unsigned int BSTranslateFileError(int code) throw(...);  // 140ec4de0
 

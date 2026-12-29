@@ -63,7 +63,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void** BSAsyncRequestBase_ctor(void** self, void* req);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void** sub_1412b71c0();
-extern "C" void sub_1412c8980(char* a1);
+extern "C" void sub_1412c8980(char* self);
 extern "C" void DestroyObject_cbb20(void*** a);  // 1412cbb20
 extern "C" void* bnet_Mods_CreateContent(void* outReq, void* modsClient, void* contentData, void* callback);  // 1412dfe80
 

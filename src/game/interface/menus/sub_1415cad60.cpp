@@ -368,18 +368,18 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
 extern "C" void operator_delete_sized(void* p);  // 1415a743c
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 extern "C" void BSStringUtil_ToUpperUTF8(unsigned long long* src, unsigned long long* dst);  // 1415c09f0
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void SendMarketplaceItemEvent(unsigned id, char* ev);  // 1415c1930
-extern "C" void MenuItem_UpdateSaleDisplay(void* self, float a2, float a3, uint8_t a4);  // 1415c2c50
+extern "C" void MenuItem_UpdateSaleDisplay(void* self, float baseValue, float salePrice, uint8_t showSale);  // 1415c2c50
 extern "C" void UIImageListMenu_UpdateImageLayout(void* self, float a2, void* a3);  // 1415c41f0
 extern "C" void sub_1415c4ed0(void* self, void* child);
-extern "C" long long I_detailsPage_SetFocused(void* a1, bool a2);  // 1415c5000
-extern "C" char I_detailsPage_SetFocusedSlot(char* a1, unsigned a2);  // 1415c51c0
-extern "C" void** I_detailsPage_HideOnSale(char* a1);  // 1415c67d0
+extern "C" long long I_detailsPage_SetFocused(void* a1, bool focused);  // 1415c5000
+extern "C" char I_detailsPage_SetFocusedSlot(char* self, unsigned newSlot);  // 1415c51c0
+extern "C" void** I_detailsPage_HideOnSale(char* self);  // 1415c67d0
 extern "C" long long IDetailsPage_UpdateActionButtons(char* self);  // 1415ca000
 extern "C" void CreationClubMenu_PopulateItemDetails(char* self);  // 1415ca830
 extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30

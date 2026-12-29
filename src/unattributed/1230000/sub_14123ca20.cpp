@@ -7,8 +7,8 @@ struct Opaque_14123ca20_a1;
 // Opaque_14123ca20_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14123ca20_a2;
 
-extern "C" bool sub_14123df60(void* a1, void* a2);
-extern "C" bool IsPseudoAngleAfter(void* a1, void* a2);  // 14123dfd0
+extern "C" bool sub_14123df60(void* dirA, void* dirB);
+extern "C" bool IsPseudoAngleAfter(void* dir1, void* dir2);  // 14123dfd0
 
 extern "C" int sub_14123ca20(Opaque_14123ca20_a1* firstAngle /* src: GUESS (low) */, Opaque_14123ca20_a2* secondAngle /* src: GUESS (low) */) {
     int res = 0;

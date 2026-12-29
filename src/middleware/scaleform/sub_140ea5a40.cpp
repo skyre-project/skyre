@@ -7,18 +7,18 @@ extern "C" void* (*DAT_143280d98)(size_t);
 extern "C" __declspec(dllimport) void* malloc(size_t);
 extern "C" void MemFree_a7e90(void*, void*, int);  // 140ea7e90
 
-extern "C" unsigned long long* sub_140ea5a40(unsigned long long* a1) {
+extern "C" unsigned long long* sub_140ea5a40(unsigned long long* tree /* src: GUESS (low) */) {
     unsigned long long* result;
     if (g_scePad_Shutdown_ptr)
         result = (unsigned long long*)g_scePad_Shutdown_ptr(0x40);
     else
         result = (unsigned long long*)malloc(0x40);
     try {
-        *result = *a1;
-        result[1] = *a1;
-        result[2] = *a1;
+        *result = *tree;
+        result[1] = *tree;
+        result[2] = *tree;
     } catch (...) {
-        MemFree_a7e90(a1, result, 1);
+        MemFree_a7e90(tree, result, 1);
         throw;
     }
     return result;

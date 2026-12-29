@@ -140,21 +140,21 @@ struct Struct_140cf7330_v43 {
 static_assert(sizeof(Struct_140cf7330_v43) == 0x58, "Struct_140cf7330_v43 layout");
 }
 
-extern "C" char* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
-extern "C" void GFxASCharacter_EnsureGeomDataCreated(void* a1);  // 140d32580
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" void GMatrix3D_RotateX(char* a1, float a2);  // 140d021a0
-extern "C" void GMatrix3D_RotateY(void* a1, float a2);  // 140d02230
-extern "C" void MultiplyMatrix4x4(void* a1, const void* a2, const void* a3);  // 140d015b0
+extern "C" char* GFxCharacterHandle_ResolveCharacter(void* self, void* poot);  // 140d37030
+extern "C" void GFxASCharacter_EnsureGeomDataCreated(void* self);  // 140d32580
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" void GMatrix3D_RotateX(char* self, float angleRad);  // 140d021a0
+extern "C" void GMatrix3D_RotateY(void* a1, float angle);  // 140d02230
+extern "C" void MultiplyMatrix4x4(void* product, const void* a2, const void* a3);  // 140d015b0
 extern "C" bool IsMatrix4x4Valid(const void* a1);  // 140d012c0
-extern "C" void GFxCharacter_CreateMatrix3D(char* a1, void** a2);  // 140d31e50
-extern "C" float GFxCharacter_GetPerspectiveFOV(char* self, bool a2);  // 140d34010
+extern "C" void GFxCharacter_CreateMatrix3D(char* self, void** pmat);  // 140d31e50
+extern "C" float GFxCharacter_GetPerspectiveFOV(char* self, bool checkAncestors);  // 140d34010
 extern "C" void GFxCharacter_SetPerspectiveFOV(void* a1, float a2);  // 140d383a0
 extern "C" double GMatrix2D_GetRotation(const void* a1);  // 140d038e0
 extern "C" double GMatrix2D_GetXScale(const void* a1);  // 140d03910
 extern "C" double GMatrix2D_GetYScale(const void* a1);  // 140d03940
 extern "C" double GASNumberUtil_NaN();  // 140d0b210
-extern "C" void GFxASCharacter_MatrixScaleAndRotate2x2(float* a1, float a2, float a3, float a4);  // 140d33270
+extern "C" void GFxASCharacter_MatrixScaleAndRotate2x2(float* matrix, float scaleX, float scaleY, float a4);  // 140d33270
 extern "C" bool GMatrix2D_IsValid(const void* a1);  // 140d03970
 
 extern "C" const double DAT_141971be0;
@@ -198,6 +198,7 @@ __forceinline bool is_inf_bits(double d) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* info) {
     Struct_140cf7330_v5* character = (Struct_140cf7330_v5*)GFxCharacterHandle_ResolveCharacter(pdata, *self);
     if (!character)
@@ -461,10 +462,10 @@ extern "C" bool sub_140cf7330(void** self, void* pdata, Struct_140cf7330_a3* inf
                 currentScaleY = newScaleY;
             }
 
-            float arg2 = currentScaleX / curSX;
-            float arg3 = currentScaleY / curSY;
+            float scaleX = currentScaleX / curSX;
+            float scaleY = currentScaleY / curSY;
             float arg4 = v50_rad - curRot;
-            GFxASCharacter_MatrixScaleAndRotate2x2(m67_2d.m, arg2, arg3, arg4);
+            GFxASCharacter_MatrixScaleAndRotate2x2(m67_2d.m, scaleX, scaleY, arg4);
 
             m65.m[0] = m67_2d.m[0];
             m65.m[1] = m67_2d.m[1];

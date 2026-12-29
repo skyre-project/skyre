@@ -98,15 +98,15 @@ static_assert(sizeof(Struct_140d82150_v25) == 0x20, "Struct_140d82150_v25 layout
 struct Obj;
 
 extern "C" void GString_CompareNoCase();  // 140cfe2f0
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
 extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
-extern "C" bool GFxMovieDefImpl_GetExportedResource(GFxMovieDefImpl* a1, void** a2, unsigned long long a3, void* a4);  // 140d7f870
-extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
-extern "C" long long GArray_GPtr_GFxMovieDefImpl_PushBack(long long* a1, long long* a2);  // 140d81970
-extern "C" void sub_140d81ef0(Struct_140d81ef0* a1, void* a2, unsigned long long a3);
-extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* a1, void** a2, unsigned int a3);  // 140e153d0
+extern "C" bool GFxMovieDefImpl_GetExportedResource(GFxMovieDefImpl* a1, void** pdata, unsigned long long a3, void* a4);  // 140d7f870
+extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
+extern "C" long long GArray_GPtr_GFxMovieDefImpl_PushBack(long long* self, long long* movie);  // 140d81970
+extern "C" void sub_140d81ef0(Struct_140d81ef0* self, void* pheapAddr, unsigned long long newCapacity);
+extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* self, void** pdata, unsigned int index);  // 140e153d0
 extern "C" void GFxResourceBinding_SetBindData(Obj* self, unsigned a2, void** a3);  // 140e154d0
 extern "C" const char* crt_strstr_a97e6(const char* str, const char* substr);  // 1415a97e6
 
@@ -127,6 +127,7 @@ struct HandleOut {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82580* pimport, GFxMovieDefImpl* pdefImpl, GFxLoadStates* pls, char recursive) {
     bool foundAny = false;
     unsigned int symbolIndex = 0;
@@ -204,10 +205,10 @@ AFTER_LOCK:
             GFxResource_AddRef_077d0(pdefImpl);
         Struct_140d81ef0* substituteFontMovieDefs = (Struct_140d81ef0*)&pls->SubstituteFontMovieDefs;
         uint64_t unk08 = substituteFontMovieDefs->unk08;
-        uint64_t v18 = unk08 + 1;
-        if (v18 < unk08) {
+        uint64_t newCapacity = unk08 + 1;
+        if (newCapacity < unk08) {
             void*** releasedSlot = &((void***)substituteFontMovieDefs->unk00)[(unk08 - 1)];
-            uint64_t remaining = unk08 - v18;
+            uint64_t remaining = unk08 - newCapacity;
             if (remaining != 0) {
                 do {
                     if (*releasedSlot)
@@ -216,16 +217,16 @@ AFTER_LOCK:
                     --remaining;
                 } while (remaining != 0);
             }
-            if (v18 < ((uint64_t)substituteFontMovieDefs->unk10 >> 1))
-                sub_140d81ef0(substituteFontMovieDefs, substituteFontMovieDefs, v18);
+            if (newCapacity < ((uint64_t)substituteFontMovieDefs->unk10 >> 1))
+                sub_140d81ef0(substituteFontMovieDefs, substituteFontMovieDefs, newCapacity);
             wasInList = (recursive != 0);
         } else {
-            if (v18 >= (uint64_t)substituteFontMovieDefs->unk10)
-                sub_140d81ef0(substituteFontMovieDefs, substituteFontMovieDefs, v18 + (v18 >> 2));
+            if (newCapacity >= (uint64_t)substituteFontMovieDefs->unk10)
+                sub_140d81ef0(substituteFontMovieDefs, substituteFontMovieDefs, newCapacity + (newCapacity >> 2));
         }
         uint64_t unk00 = (uint64_t)substituteFontMovieDefs->unk00;
-        substituteFontMovieDefs->unk08 = v18;
-        char** newArrayEnd = &((char**)unk00)[v18];
+        substituteFontMovieDefs->unk08 = newCapacity;
+        char** newArrayEnd = &((char**)unk00)[newCapacity];
         if (pdefImpl)
             GFxResource_AddRef_077d0(pdefImpl);
         newArrayEnd[-1] = (char*)pdefImpl;

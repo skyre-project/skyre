@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_BaseFileDownloader_delete(void* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */);  // 14137aa20
 
-extern "C" void* sub_14137a968(char* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */) {
-    return bnet_BaseFileDownloader_delete(a1 - 0x120, a2);
+extern "C" void* sub_14137a968(char* a1 /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
+    return bnet_BaseFileDownloader_delete(a1 - 0x120, flags);
 }

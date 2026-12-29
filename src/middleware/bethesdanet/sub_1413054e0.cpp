@@ -23,8 +23,8 @@ struct ShGuard {
     }
 };
 }
-extern "C" unsigned int sub_1413054e0(Struct_1413054e0_a1* a1) {
-    ShGuard g((char*)&a1->unk08);
-    unsigned int v = a1->unk14C;
+extern "C" unsigned int sub_1413054e0(Struct_1413054e0_a1* session /* src: GUESS (low) */) {
+    ShGuard g((char*)&session->unk08);
+    unsigned int v = session->unk14C;
     return v;
 }

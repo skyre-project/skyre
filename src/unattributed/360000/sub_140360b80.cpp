@@ -7,7 +7,7 @@
 #include "types/TESObjectREFR.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char IsLimbGone_Condition(TESObjectREFR* a1, int a2, int a3, unsigned long long* a4);  // 140338b80
+extern "C" char IsLimbGone_Condition(TESObjectREFR* actor, int a2, int a3, unsigned long long* result);  // 140338b80
 
 extern "C" char sub_140360b80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     unsigned value[6];  // out-param filled by sub_140344ca0 (src: GUESS (low))

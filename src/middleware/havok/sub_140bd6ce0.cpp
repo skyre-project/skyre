@@ -4,8 +4,8 @@
 #include "types/NiNode.h"
 #include "types/NiObject.h"
 
-extern "C" long long BShkbUtils_RemoveControllersFunctor_call(void* a1, char* a2);  // 140bdfee0
-extern "C" unsigned int sub_140bd6ce0(NiObject* a1, void* a2);
+extern "C" long long BShkbUtils_RemoveControllersFunctor_call(void* a1, char* pkNode);  // 140bdfee0
+extern "C" unsigned int sub_140bd6ce0(NiObject* self, void* a2);
 
 extern "C" unsigned int sub_140bd6ce0(NiObject* self, void* object /* src: GUESS (low) */) {
     unsigned int index = 0;

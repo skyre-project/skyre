@@ -12,16 +12,16 @@
 extern "C" DWORD DAT_14325a844;
 extern "C" long long hkbHandIkControlsModifier_ctor(char* a, char* b);  // 140b10890
 
-extern "C" long long sub_140b111f0(hkbHandIkControlsModifier* a1) {
-    if (a1->variableBindingSet) {
+extern "C" long long sub_140b111f0(hkbHandIkControlsModifier* other /* src: GUESS (medium) */) {
+    if (other->variableBindingSet) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         hkbHandIkControlsModifier* v4 = (hkbHandIkControlsModifier*)(char*)obj->blockAlloc(0x60);
         v4->memSizeAndFlags = 0x60;
-        return hkbHandIkControlsModifier_ctor((char*)v4, (char*)a1);
+        return hkbHandIkControlsModifier_ctor((char*)v4, (char*)other);
     } else {
-        a1->cloneState = 3;
-        a1->AddReference();
-        return (long long)a1;
+        other->cloneState = 3;
+        other->AddReference();
+        return (long long)other;
     }
 }

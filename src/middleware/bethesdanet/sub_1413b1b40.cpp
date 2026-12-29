@@ -56,11 +56,11 @@ extern "C" char vtbl_141b04c28[];
 extern "C" char vtbl_141ae91c0[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* StepsOperation_ctor(void* a1, void* a2, long long a3, long long a4, long long a5, unsigned char a6);  // 141431f40
-extern "C" unsigned bnet_User_GetBaseLanguage_Locked(char* a1);  // 141305850
+extern "C" void* StepsOperation_ctor(void* self, void* session, long long unk, long long unk1A8, long long callback, unsigned char hasExtraStep);  // 141431f40
+extern "C" unsigned bnet_User_GetBaseLanguage_Locked(char* session);  // 141305850
 extern "C" void DestroyObject_b2110(void*** a);  // 1413b2110
-extern "C" void* bnet_DeleteObject_0b720(void* a1);  // 14130b720
-extern "C" void* bnet_Session_ExternalAuthRequest_ctor(void* a1, void* a2, void* a3, void* a4);  // 141435330
+extern "C" void* bnet_DeleteObject_0b720(void* callback);  // 14130b720
+extern "C" void* bnet_Session_ExternalAuthRequest_ctor(void* self, void* a2, void* a3, void* callback);  // 141435330
 extern "C" void bnet_DeleteSessionTokenRequest_b1960(char* a1);  // 1413b1960
 extern "C" void** bnet_MakeHttpTask(void** out, void** target, void* arg);  // 1413e55a0
 extern "C" long long* bnet_unknown_GetShared(void* self, void* out);  // 141305a60
@@ -91,20 +91,20 @@ __forceinline void Release(volatile long* c) {
 }
 }
 
-extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** a2, void* a3, long long a4, long long a5, long long a6) {
+extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** session /* src: GUESS (low) */, void* a3, long long function /* src: GUESS (low) */, long long a5, long long callback /* src: GUESS (medium) */) {
     Shared shared = {0, 0};
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)session[1];
     if (controlBlock) {
         _InterlockedIncrement(controlBlock + 2);
-        controlBlock = (volatile long*)a2[1];
+        controlBlock = (volatile long*)session[1];
     }
-    shared.p = a2[0];
+    shared.p = session[0];
     shared.c = controlBlock;
-    StepsOperation_ctor(self, &shared, a4, a5, a6, 0);
+    StepsOperation_ctor(self, &shared, function, a5, callback, 0);
     self->unk00 = vtbl_141b04b80;
     self->unk18 = vtbl_141b04bd0;
     self->unk120 = vtbl_141b04be0;
-    unsigned baseLanguage = bnet_User_GetBaseLanguage_Locked((char*)a2[0]);
+    unsigned baseLanguage = bnet_User_GetBaseLanguage_Locked((char*)session[0]);
     Struct_1413b1b40_v10* object = (Struct_1413b1b40_v10*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     object->unk20 = (char*)self;
     object->unk18 = vtbl_141b04c28;
@@ -168,6 +168,6 @@ extern "C" char* sub_1413b1b40(Struct_1413b1b40_a1* self, void** a2, void* a3, l
     v21.obj = 0;
     if (pair.fn)
         pair.fn(pair.obj);
-    Release((volatile long*)a2[1]);
+    Release((volatile long*)session[1]);
     return (char*)self;
 }

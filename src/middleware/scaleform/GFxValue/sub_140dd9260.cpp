@@ -66,15 +66,16 @@ struct EventObj {
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
-extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
-extern "C" bool GFxMovieRoot_IsKeyboardFocused(char* a1, void* a2, unsigned int a3);  // 140d63150
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
+extern "C" bool GFxMovieRoot_IsKeyboardFocused(char* movieRoot, void* buttonCharacter, unsigned int controllerIndex);  // 140d63150
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* object /* src: GUESS (low) */, uint32_t* a3) {
     Struct_140dd9260_v6* v6 = (Struct_140dd9260_v6*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
     Struct_140dd9260_v39* v39;
     GASValueProperty_delete_27890(object, (unsigned long long*)&v39, (char**)&v6->unkF0);
-    Struct_140dd9260_v7* v7 = (Struct_140dd9260_v7*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
+    Struct_140dd9260_v7* movieRoot = (Struct_140dd9260_v7*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
 
     if (v39->unk18 > 0) {
         uint32_t keyType = object->unk00 - 0x40;
@@ -85,8 +86,8 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
             if ((*(bool (**)(char*, char*, unsigned long long*, char*))(*(uint64_t*)subObj + 0x58))(
                     subObj, (char*)&v6->unkF0, (unsigned long long*)&v39, buffer)) {
                 if (v6->unkF8 >= 6u &&
-                    GFxMovieRoot_IsKeyboardFocused((char*)v7, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
-                    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&v7->unk2510, 4);
+                    GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
+                    Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
                     if (actionEntry) {
                         __m128i v11 = _mm_loadu_si128((const __m128i*)object);
                         actionEntry->unk08 = 2;
@@ -118,12 +119,12 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
             if (((bool (*)(char*, EventObj*))((const GFxButtonCharacter_vtbl*)self->__vftable)->OnButtonEvent)((char*)self, &ev1))
                 *a3 |= 0x10000u;
         }
-        if (GFxMovieRoot_IsKeyboardFocused((char*)v7, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
+        if (GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
             uint16_t unk08 = object->unk08;
             if (unk08 == 0xD || unk08 == 0x20) {
                 bool proceed = ((bool (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->IsFocusRectEnabled)((char*)self);
                 if (!proceed) {
-                    uint32_t maskedBits = (v7->unk25E0 >> 0x1A) & 3;
+                    uint32_t maskedBits = (movieRoot->unk25E0 >> 0x1A) & 3;
                     if (maskedBits == 3)
                         maskedBits = 0xFFFFFFFF;
                     if (maskedBits == 1)
@@ -139,7 +140,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
                     ((void (*)(char*, EventObj*))((const GFxButtonCharacter_vtbl*)self->__vftable)->OnButtonEvent)((char*)self, &ev2);
 
                     self->RefCount += 1;
-                    (*(void (**)(char*, float, uint32_t))(*(uint64_t*)v7 + 0x128))((char*)v7, 0.0f, 0);
+                    (*(void (**)(char*, float, uint32_t))(*(uint64_t*)movieRoot + 0x128))((char*)movieRoot, 0.0f, 0);
 
                     EventObj ev3;
                     ev3.controllerIdx = object->unk0B;

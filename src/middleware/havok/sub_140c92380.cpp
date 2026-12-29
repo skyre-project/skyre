@@ -22,7 +22,7 @@ struct Struct_140c92380_a2 {
 static_assert(sizeof(Struct_140c92380_a2) == 0x22, "Struct_140c92380_a2 layout");
 }
 
-extern "C" void hkpBoxBoxCollisionDetection_isValidEdgeEdge(__m128* a1, uint8_t* outFlag, __m128* a4);  // 140c92f10
+extern "C" void hkpBoxBoxCollisionDetection_isValidEdgeEdge(__m128* self, uint8_t* outFlag, __m128* point);  // 140c92f10
 
 extern "C" char DAT_1417f3db0[];
 extern "C" char DAT_141864da0[];
@@ -30,7 +30,7 @@ extern "C" char DAT_1419e6b60[];
 extern "C" char DAT_141a1b180[];
 // DAT_141a1b1b0: retail .rdata constant 0xb727c5ac x4, not in initdata -> literal
 extern "C" char DAT_141b5c730[];
-extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a3, __m128* a4) {
+extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* manifold /* src: GUESS (low) */, uint8_t* feature /* src: GUESS (low) */, __m128* a4) {
     int retries = 8;
     volatile float stackFloat;
     __m128 vecA;
@@ -103,7 +103,7 @@ extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a
         }
 
         if ((unsigned int)bestIdx <= 2) {
-            *a3 = bestIdx;
+            *feature = bestIdx;
             a4[3].m128_i32[2] = bestIdx;
 
             __m128 col0 = _mm_load_ss(&a1[4].m128_f32[bestIdx]);
@@ -145,14 +145,14 @@ extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a
             *a4 = _mm_add_ps(_mm_add_ps(p1, p0), _mm_add_ps(p2, a1[7]));
 
             uint8_t mask = (uint8_t)((_mm_movemask_ps(_mm_cmplt_ps(a4[1], _mm_setzero_ps())) & 7) << 4) | flagLow;
-            a3[1] = mask;
+            feature[1] = mask;
 
-            int count = a2->unk21 - 1;
+            int count = manifold->unk21 - 1;
             if (count >= 0) {
-                uint8_t b0 = *a3;
+                uint8_t b0 = *feature;
                 int64_t i = count;
                 do {
-                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)a2)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)a2)[i].unk01 == mask)
+                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk01 == mask)
                         return 1;
                     --i;
                 } while (i >= 0);
@@ -167,7 +167,7 @@ extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a
         }
 
         if ((unsigned int)bestIdx <= 6) {
-            *a3 = bestIdx;
+            *feature = bestIdx;
             int64_t subIdx = bestIdx - 4;
             a4[3].m128_i32[2] = (int)subIdx + 4;
             __m128 axis = a1[subIdx + 4];
@@ -217,14 +217,14 @@ extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a
 
             uint8_t mask = (uint8_t)((_mm_movemask_ps(_mm_cmplt_ps(*a4, _mm_setzero_ps())) & 7) << 4) | flagLow;
             a4[1] = _mm_add_ps(_mm_add_ps(t1, t0), t2);
-            a3[1] = mask;
+            feature[1] = mask;
 
-            int count = a2->unk21 - 1;
+            int count = manifold->unk21 - 1;
             if (count >= 0) {
-                uint8_t b0 = *a3;
+                uint8_t b0 = *feature;
                 int64_t i = count;
                 do {
-                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)a2)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)a2)[i].unk01 == mask)
+                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk01 == mask)
                         return 1;
                     --i;
                 } while (i >= 0);
@@ -292,20 +292,20 @@ extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a
         __m128 cmpB = _mm_cmplt_ps(vecB, z);
 
         uint8_t byte0 = (((uint8_t)maskA | 0xF8) << 4) | (uint8_t)colA;
-        *a3 = byte0;
+        *feature = byte0;
         int maskB = _mm_movemask_ps(cmpB);
         uint8_t byte1 = (((~(uint8_t)maskB) & 7) << 4) + (uint8_t)colB;
-        a3[1] = byte1;
+        feature[1] = byte1;
 
         a4[3].m128_i32[2] = byte0;
-        a4[3].m128_i32[3] = a3[1];
+        a4[3].m128_i32[3] = feature[1];
 
-        int count = a2->unk21 - 1;
+        int count = manifold->unk21 - 1;
         if (count >= 0) {
-            uint8_t b0 = *a3;
+            uint8_t b0 = *feature;
             int64_t i = count;
             do {
-                if (*(uint8_t*)&((Struct_140c92380_a2_el*)a2)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)a2)[i].unk01 == a3[1])
+                if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk01 == feature[1])
                     return 1;
                 --i;
             } while (i >= 0);

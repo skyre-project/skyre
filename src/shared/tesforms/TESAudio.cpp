@@ -297,8 +297,8 @@ struct TagScope_1405e85e0 {
 }
 struct BSTEventSource;
 extern "C" void BSTEventSource_UnregisterSink(void* source /* src: GUESS (medium) */, void* sink /* src: GUESS (medium) */);  // 1403cd9e0
-extern "C" void BSTEventSource_RemoveEventSink_eba40(BSTEventSource* a1, void* a2);  // 1405eba40
-extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void* a1, void* a2);  // 1405ebbd0
+extern "C" void BSTEventSource_RemoveEventSink_eba40(BSTEventSource* self, void* entry);  // 1405eba40
+extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(void* self, void* item);  // 1405ebbd0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long DAT_1420b4a20;
 extern "C" int DAT_1420b4a04;
@@ -400,8 +400,8 @@ struct ScrapArray {
 };
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" TESRegionData* TESRegionDataList_Find(void* a1, int a2);  // 140251400
-extern "C" bool RollRandomChance(float a1);  // 1404270d0
+extern "C" TESRegionData* TESRegionDataList_Find(void* self, int key);  // 140251400
+extern "C" bool RollRandomChance(float chance);  // 1404270d0
 extern "C" void NotInRegionFinder_call(void* table, void* arr);  // 1405ea590
 extern "C" void BSTHashMap_Insert_ea8e0(void* table, unsigned int* key, void* val, void* out);  // 1405ea8e0
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
@@ -409,7 +409,7 @@ extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_IsPlaying(int* p);  // 140cc96e0
 extern "C" bool BSSoundHandle_SetPosition_c99c0(int* p, float a, float b, float c);  // 140cc99c0
 extern "C" bool BSSoundHandle_NonForwardingRelease(int* self);  // 140cc9dd0
-extern "C" char BSSoundHandle_FadeInPlay(unsigned int* a1, unsigned short a2);  // 140cc9e90
+extern "C" char BSSoundHandle_FadeInPlay(unsigned int* self, unsigned short a2);  // 140cc9e90
 extern "C" bool BSSoundHandle_FadeOutAndRelease(int* p, unsigned short v);  // 140cc9ee0
 extern "C" void BSSoundHandle_CloneState(int* p, int arg);  // 140cc9f60
 extern "C" void sub_140cccf50(unsigned long long a1, void* a2, unsigned int a3);

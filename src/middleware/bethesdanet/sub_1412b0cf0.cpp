@@ -9,7 +9,7 @@ struct Struct_1412b0cf0_self {
 };
 static_assert(sizeof(Struct_1412b0cf0_self) == 0x10, "Struct_1412b0cf0_self layout");
 }
-extern "C" void* bnet_std_Functional_ctor_a96a0(void* tmp, void* self8, void* a3, unsigned long long a4);  // 1412a96a0
+extern "C" void* bnet_std_Functional_ctor_a96a0(void* tmp, void* self8, void* buffer, unsigned long long room);  // 1412a96a0
 
 namespace {
 struct MoveTmp {
@@ -22,9 +22,9 @@ struct MoveTmp {
 };
 }
 
-extern "C" void** sub_1412b0cf0(Struct_1412b0cf0_self* self, void** out, void* a3, unsigned long long a4) {
+extern "C" void** sub_1412b0cf0(Struct_1412b0cf0_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveTmp t;
-    void** v = (void**)bnet_std_Functional_ctor_a96a0(&t, &self->unk08, a3, a4);
+    void** v = (void**)bnet_std_Functional_ctor_a96a0(&t, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

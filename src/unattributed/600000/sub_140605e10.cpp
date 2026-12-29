@@ -12,7 +12,7 @@ struct MessageBoxData;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" MessageBoxData* MessageBoxData_ctor_821b0(MessageBoxData* self) noexcept;  // 1405821b0
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" void* vtbl_141905080[];

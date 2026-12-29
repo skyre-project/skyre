@@ -71,7 +71,7 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 
 
 struct Opaque_140ac9350_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ac9350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ac9350(hkbRagdollDriver* self, Opaque_140ac9350_a2* a2, Opaque_140ac9350_a3* a3) {
+extern "C" void* sub_140ac9350(hkbRagdollDriver* self, Opaque_140ac9350_a2* poseLocal /* src: GUESS (medium) */, Opaque_140ac9350_a3* poseLocalOut /* src: GUESS (medium) */) {
     hkaSkeletonMapper* r15 = (hkaSkeletonMapper*)(char*)((hkbCharacterSetup*)(*(char**)&self->character->setup))->animationToRagdollSkeletonMapper;
     hkaSkeleton* r13 = r15->mapping.skeletonB;
     hkaSkeleton* skeletonA = r15->mapping.skeletonA;
@@ -96,10 +96,10 @@ extern "C" void* sub_140ac9350(hkbRagdollDriver* self, Opaque_140ac9350_a2* a2, 
     else
         val2->stack.cur = secondCurrent;
 
-    hkaSkeletonUtils_transformLocalPoseToModelPose(size, skeletonA->parentIndices.data, a2, current);
+    hkaSkeletonUtils_transformLocalPoseToModelPose(size, skeletonA->parentIndices.data, poseLocal, current);
     hkaSkeletonUtils_transformLocalPoseToModelPose(reloadedSize, r13->parentIndices.data, r13->referencePose.data, reloadedCurrent);
     hkaSkeletonMapper_mapPose_ecaa0(r15, current, r13->referencePose.data, reloadedCurrent, 2);
-    hkaSkeletonUtils_transformModelPoseToLocalPose(reloadedSize, r13->parentIndices.data, reloadedCurrent, a3);
+    hkaSkeletonUtils_transformModelPoseToLocalPose(reloadedSize, r13->parentIndices.data, reloadedCurrent, poseLocalOut);
 
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int v16 = (alignedSize + 0xF) & 0xFFFFFFF0;

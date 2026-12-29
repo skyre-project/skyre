@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_140fc9ec0_table) == 0x20, "Struct_140fc9ec0_table la
 }
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, const void* a2);  // 140eae250
+extern "C" unsigned int NiBinaryStream_PutS(void* self, const void* pBuffer);  // 140eae250
 extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710
 
 extern "C" char* DAT_14219dee8;

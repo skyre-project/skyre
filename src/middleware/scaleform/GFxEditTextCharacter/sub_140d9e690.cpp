@@ -44,11 +44,11 @@ static_assert(sizeof(Struct_140d9e690_state) == 0xF8, "Struct_140d9e690_state la
 }
 // Virtual-dispatch refresh of self+0x138/0x140 with refcounted handle swap.
 struct Obj;
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" Struct_140d9e690* GFxTextDocView_GetText(char* a1, void* a2);  // 140e4de40
-extern "C" char GASEnvironment_SetVariable(void* p1, const char*** p2, unsigned char* p3, long long*, bool p5);  // 140d2e740
+extern "C" Struct_140d9e690* GFxTextDocView_GetText(char* self, void* a2);  // 140e4de40
+extern "C" char GASEnvironment_SetVariable(void* self, const char*** path, unsigned char* value, long long*, bool doDisplayErrors);  // 140d2e740
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" int sub_140d9e690(GFxEditTextCharacter* self /* src: GUESS (high) */) {

@@ -46,8 +46,8 @@ namespace std {
 struct ostream;
 }
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);
-extern "C" void* std_string_Reallocate_grow_by_insert_3ff80(void* Src, unsigned long long a2, char a3, unsigned long long a4, const char* Srca, unsigned long long Size);
-extern "C" void* std_write_78a60(void* a1, char a2);
+extern "C" void* std_string_Reallocate_grow_by_insert_3ff80(void* Src, unsigned long long extraSize, char a3, unsigned long long position, const char* Srca, unsigned long long Size);
+extern "C" void* std_write_78a60(void* stream, char a2);
 extern "C" void* std_Insert_string(void* os, const char* s, unsigned long long n);
 extern "C" void operator_delete_sized(__int64 aw1);
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);

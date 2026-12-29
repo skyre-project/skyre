@@ -75,7 +75,7 @@ extern "C" long long NiPointer_dtor_03190(void** a1);  // 140403190
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
-extern "C" void bhkAabbPhantom_Init(long long* self, unsigned* p2);  // 1410838a0
+extern "C" void bhkAabbPhantom_Init(long long* self, unsigned* desc);  // 1410838a0
 extern "C" void hkpAabbPhantom_setAabb(char* self, void* aabb);  // 140b4ef10
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

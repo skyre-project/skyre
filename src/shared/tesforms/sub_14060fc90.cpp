@@ -36,7 +36,7 @@ extern "C" __declspec(dllimport) int __cdecl _makepath_s(char* path, unsigned lo
                                                          const char* dir, const char* fname, const char* ext);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" TESFile* TESFile_ctor_c9b20(void* self, const char* dir, const char* name, unsigned flags, int a5, void* a6);  // 1401c9b20
+extern "C" TESFile* TESFile_ctor_c9b20(void* self, const char* dir, const char* name, unsigned flags, int mode, void* parent);  // 1401c9b20
 extern "C" void TESFile_AddToDataHandler(void* file);  // 1401cc730
 extern "C" void TESFile_SetChecked(void* file, bool flag);  // 1401ce4e0
 extern "C" MemoryManager DAT_14369a810;

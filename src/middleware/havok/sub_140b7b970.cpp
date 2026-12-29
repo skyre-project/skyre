@@ -17,8 +17,8 @@ struct Lifo {
 extern "C" uint32_t DAT_14325a844;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" void hkUnionFind_ctor(void* a1, void* a2, unsigned int a3);  // 140c12570
-extern "C" bool hkpSimulationIsland_isFullyConnected_7be60(hkpSimulationIsland* a1, char* a2);  // 140b7be60
+extern "C" void hkUnionFind_ctor(void* self, void* parents, unsigned int numElements);  // 140c12570
+extern "C" bool hkpSimulationIsland_isFullyConnected_7be60(hkpSimulationIsland* self, char* a2);  // 140b7be60
 
 namespace {
 struct BufDesc {
@@ -27,11 +27,11 @@ struct BufDesc {
 };
 }
 
-extern "C" bool sub_140b7b970(hkpSimulationIsland* a1) {
+extern "C" bool sub_140b7b970(hkpSimulationIsland* island /* src: GUESS (low) */) {
     BufDesc desc;
     char localObj[24];
 
-    int count = a1->entities.unk08;
+    int count = island->entities.unk08;
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int allocSize = (count * 4 + 0x7F) & ~0x7F;
     char* mem = (char*)lifo->stack.cur;
@@ -41,11 +41,11 @@ extern "C" bool sub_140b7b970(hkpSimulationIsland* a1) {
     else
         lifo->stack.cur = next;
 
-    unsigned int count2 = a1->entities.unk08;
+    unsigned int count2 = island->entities.unk08;
     desc.ptr = mem;
     desc.count = count;
     hkUnionFind_ctor(localObj, &desc, count2);
-    bool res = hkpSimulationIsland_isFullyConnected_7be60(a1, localObj);
+    bool res = hkpSimulationIsland_isFullyConnected_7be60(island, localObj);
 
     int savedCount = desc.count;
     char* savedPtr = (char*)desc.ptr;

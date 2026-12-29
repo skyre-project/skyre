@@ -2,7 +2,7 @@
 // sub_140e27e20: decodes a shape stream segment (0x84 line or 0x85 curve) into a float quad and advances the stream
 #include <stdint.h>
 
-extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* a1);  // 140e2a5f0
+extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* self);  // 140e2a5f0
 
 namespace {
 struct StreamInner {

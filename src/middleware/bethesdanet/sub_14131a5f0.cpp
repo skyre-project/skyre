@@ -5,9 +5,9 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void bnet_AuthInfo_ctor_1a7e0(void*, void*);  // 14131a7e0
 extern "C" char DAT_141aea390[];
 
-extern "C" void* sub_14131a5f0(void* a1) {
+extern "C" void* sub_14131a5f0(void* other /* src: GUESS (medium) */) {
     char* obj = (char*)g_bnet_ModDetails_dtor_pItem(0x458);
-    bnet_AuthInfo_ctor_1a7e0(obj, a1);
+    bnet_AuthInfo_ctor_1a7e0(obj, other);
     *(void**)obj = bnet_GogExternalAuthInfo_vftable;
     return obj;
 }

@@ -8,14 +8,14 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Destroys object (base cleanup), then frees it per flag bits (bit0: free, bit2: sized free).
-extern "C" void** sub_140ded900(Opaque_140ded900_a1** a1, char a2) {
-    GRefCountImplCore_dtor_f3100((void**)a1);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return (void**)a1;
+extern "C" void** sub_140ded900(Opaque_140ded900_a1** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    GRefCountImplCore_dtor_f3100((void**)self);
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return (void**)self;
         }
-        ((void (*)(void**, unsigned))crt_global_delete)((void**)a1, 0x10);
+        ((void (*)(void**, unsigned))crt_global_delete)((void**)self, 0x10);
     }
-    return (void**)a1;
+    return (void**)self;
 }

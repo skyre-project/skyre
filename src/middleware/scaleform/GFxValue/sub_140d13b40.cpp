@@ -97,35 +97,35 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_add_Ref(void* a, void* b, void* pair, __int64);  // 140d10950
 
-extern "C" long long sub_140d13b40(long long* a1, long long* a2, unsigned char* a3) {
+extern "C" long long sub_140d13b40(long long* pmemAddr /* src: GUESS (medium) */, long long* a2, unsigned char* src /* src: GUESS (medium) */) {
     Struct_140d13b40_k* k = (Struct_140d13b40_k*)*a2;
-    Struct_140d13b40_t* t = (Struct_140d13b40_t*)*a1;
+    Struct_140d13b40_t* t = (Struct_140d13b40_t*)*pmemAddr;
     void* pair[2];
     pair[0] = a2;
-    pair[1] = a3;
+    pair[1] = src;
     unsigned int h = k->unk14;
-    if (!t) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+    if (!t) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
     unsigned long long m = t->unk08;
     unsigned long long idx = m & h;
     Struct_140d13b40_e* e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[idx];
     if (e->unk00 == -2 || ((m & ((Struct_140d13b40_unk08*)e->unk08)->unk14) != idx))
-        return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+        return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
     long long v9 = idx;
     for (;;) {
         Struct_140d13b40_v11* v11 = (Struct_140d13b40_v11*)e->unk08;
         if ((m & v11->unk14) == idx && (long long)v11 == (long long)k) break;
         v9 = e->unk00;
-        if (v9 == -1) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+        if (v9 == -1) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
         e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[v9];
     }
-    if (v9 < 0) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(a1, a1, pair, h);
+    if (v9 < 0) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
     ++*(unsigned int*)&k->unk10;
     Struct_140d13b40_rec* rec = (Struct_140d13b40_rec*)((Struct_140d13b40_t_el*)t)[v9].unk00;
     Struct_140d13b40_old* old = (Struct_140d13b40_old*)rec->unk18;
     if (--old->unk10 == 0) GASStringNode_ReleaseNode((Obj*)old);
     rec->unk18 = k;
-    GASValue_assign((unsigned char*)&rec->unk20, a3);
-    long long result = a3[1];
+    GASValue_assign((unsigned char*)&rec->unk20, src);
+    long long result = src[1];
     rec->unk21 = result;
     return result;
 }

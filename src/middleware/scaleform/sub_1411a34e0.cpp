@@ -3,11 +3,11 @@
 #include "types/PngInfo.h"
 extern "C" void png_free_data(char* mgr, PngInfo* obj, unsigned mask, int idx);  // 141196d20
 
-extern "C" void sub_1411a34e0(char* a1, PngInfo* pngInfo, char* a3) {
-    if (a1 && pngInfo) {
+extern "C" void sub_1411a34e0(char* mgr /* src: GUESS (medium) */, PngInfo* pngInfo, char* a3) {
+    if (mgr && pngInfo) {
         char* v = (char*)pngInfo->rowPointers;
         if (v && v != a3)
-            png_free_data(a1, pngInfo, 0x40, 0);
+            png_free_data(mgr, pngInfo, 0x40, 0);
         pngInfo->rowPointers = a3;
         if (a3)
             pngInfo->valid |= 0x8000u;

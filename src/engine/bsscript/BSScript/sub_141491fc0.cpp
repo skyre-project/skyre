@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* a1, const char* a2);  // 1414968b0
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* self, const char* name);  // 1414968b0
 
 extern "C" void* sub_141491fc0(BSScript__ObjectTypeInfo* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, u64* key /* src: GUESS (low) */, bool requireFull /* src: GUESS (low) */) {
     unsigned flags /* src: GUESS (medium) */ = self->linkedValid & 3;

@@ -63,11 +63,11 @@ struct Variant {
     unsigned long long d1;
 };
 }
-extern "C" void* BSScript_TypeTraits_TESNPC_ExtractFromVariable(int* a1);  // 140a3e170
+extern "C" void* BSScript_TypeTraits_TESNPC_ExtractFromVariable(int* variable);  // 140a3e170
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* a2);  // 14149e7f0
+extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac

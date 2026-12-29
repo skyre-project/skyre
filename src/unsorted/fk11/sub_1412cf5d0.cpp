@@ -33,10 +33,10 @@ static_assert(sizeof(Struct_1412cf5d0_vt) == 0x38, "Struct_1412cf5d0_vt layout")
 }
 
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
-extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* a1);  // 1412b4840
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* key);  // 1412b4840
 extern "C" long long BSPlatform_OnUploadStarted(void* a1, int a2, void* a3);  // 1412d3900
 extern "C" void DestroyObject_d3ab0(void*** a);  // 1412d3ab0
-extern "C" void* sub_1412e9c60(void* a1, const char* a2, void* a3, void* a4, void* a5, const void* a6);
+extern "C" void* sub_1412e9c60(void* result, const char* text, void* a3, void* a4, void* a5, const void* source);
 
 extern "C" char vtbl_141ae16d8[];
 extern "C" char vtbl_141ae1930[];

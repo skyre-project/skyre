@@ -43,7 +43,7 @@ struct ArrData {
 }
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert(__int64* a1, __m128i* a2, __m128i* a3);  // 140c674f0
+extern "C" __int64 hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_insert(__int64* a1, __m128i* keyPtr, __m128i* a3);  // 140c674f0
 extern "C" int hkMapBase_hkDataObject_Handle_Copier_LiveObjectInfo_findKey(__int64* a1, __m128i* a2);  // 140c66ab0
 extern "C" void** DAT_1420bce08;
 

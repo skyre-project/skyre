@@ -20,15 +20,16 @@ struct ArrData {
     unsigned flags;
 };
 
-extern "C" void* hkXmlStreamParser_getBlockName(void* a1, void* out);  // 140cc0d30
+extern "C" void* hkXmlStreamParser_getBlockName(void* self, void* out);  // 140cc0d30
 extern "C" void* Reader_getString(void* a1, void* v);  // 140c6e3f0
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c6f770(Struct_140c6d970* self /* src: GUESS (medium) */) {
     char nameStorage[24];
-    void* v2 = hkXmlStreamParser_getBlockName(self, nameStorage);
-    void* blockName = Reader_getString(self, v2);
+    void* text = hkXmlStreamParser_getBlockName(self, nameStorage);
+    void* blockName = Reader_getString(self, text);
     ArrData* unk100 = (ArrData*)((Struct_140c6f770_a1*)self)->unk100;
     if (unk100->count == (int)(unk100->flags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk100, 8);

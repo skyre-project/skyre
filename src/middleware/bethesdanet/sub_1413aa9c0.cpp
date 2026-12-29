@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1413aa9c0_v5) == 0x1D0, "Struct_1413aa9c0_v5 layout"
 }
 
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(char* self, char* src) noexcept;  // 1412eea70
-extern "C" void bnet_SetStepResult(char* a1, int a2, unsigned long long a3, char* a4);  // 1414250e0
+extern "C" void bnet_SetStepResult(char* results, int step, unsigned long long error, char* response);  // 1414250e0
 
 namespace {
 

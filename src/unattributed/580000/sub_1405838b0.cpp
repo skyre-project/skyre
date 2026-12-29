@@ -34,10 +34,10 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_no
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" long long vector_void_ptr_Emplace_reallocate(PtrVec* v, void* where, unsigned long long* val);  // 14011a950
-extern "C" void sub_1405843a0(void* a1, uintptr_t a2);
-extern "C" long long BSPlatform_UnlinkAndFreeNode(long long* a1, long long* a2);  // 1405846e0
-extern "C" void BSPlatform_BSUserContent_ctor_84ba0(uintptr_t a1, uintptr_t a2);  // 140584ba0
-extern "C" void BSPlatform_NotifyUserContentEvent(unsigned a1, void* a2, unsigned a3, bool a4);  // 140587640
+extern "C" void sub_1405843a0(void* self, uintptr_t content);
+extern "C" long long BSPlatform_UnlinkAndFreeNode(long long* node, long long* head);  // 1405846e0
+extern "C" void BSPlatform_BSUserContent_ctor_84ba0(uintptr_t self, uintptr_t other);  // 140584ba0
+extern "C" void BSPlatform_NotifyUserContentEvent(unsigned event, void* contents, unsigned id, bool onlyValid);  // 140587640
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" bool BSPlatform_BSUserContent_IsDownloaded(uintptr_t a1);  // 14125d340
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c

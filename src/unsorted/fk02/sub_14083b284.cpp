@@ -3,7 +3,7 @@
 #include "types/AutoRegisterCombatMagicCaster.h"
 struct AutoRegisterCombatMagicCaster;
 struct Opaque_14083b284_a1;
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterScript_delete(AutoRegisterCombatMagicCaster* a1, char a2);  // 140832680
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterScript_delete(AutoRegisterCombatMagicCaster* self, char flags);  // 140832680
 
 extern "C" AutoRegisterCombatMagicCaster* sub_14083b284(Opaque_14083b284_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatMagicCaster_CombatMagicCasterScript_delete((AutoRegisterCombatMagicCaster*)((char*)subobject - 0x18), deleteFlags);

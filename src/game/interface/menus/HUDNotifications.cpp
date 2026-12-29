@@ -141,10 +141,10 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
-extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf7330
-extern "C" __int64 CharacterProgression_GetLevelInfo(unsigned int** a1, unsigned int* a2, float* a3);  // 14078dc60
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
+extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, char* info);  // 140cf7330
+extern "C" __int64 CharacterProgression_GetLevelInfo(unsigned int** self, unsigned int* outValue, float* outFloat);  // 14078dc60
 extern "C" char DAT_141b58020[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" MemoryManager DAT_14369a810;
@@ -196,12 +196,12 @@ static __forceinline void blankText(char* movie, const char* path) {
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void Actor_GetLevel(char* a);  // 1406797a0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100
 extern "C" double DAT_141839e70;
 extern "C" double DAT_141b5be38;
 extern "C" const char* DAT_1420abf60;
@@ -335,8 +335,8 @@ struct BSStr {
     unsigned int pad;
 };
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" unsigned BSTArray_BSStringPair_Push(void* a1, void* a2);  // 14093c370
-extern "C" char* sub_14093b590(char* a1);
+extern "C" unsigned BSTArray_BSStringPair_Push(void* arr, void* src);  // 14093c370
+extern "C" char* sub_14093b590(char* self);
 extern "C" char** BSFixedString_assign_b11e0(char** self, void* other);  // 140eb11e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
@@ -397,7 +397,7 @@ static __forceinline void initStr(BSStr* s) {
 
 }
 extern "C" void HUDNotifications_DestroyEntryArray(void* self);  // 14093b770
-extern "C" long long HUDObject_Teardown(char* a1);  // 14093ba60
+extern "C" long long HUDObject_Teardown(char* self);  // 14093ba60
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct Base {
@@ -441,7 +441,7 @@ struct Obj : Base {
 struct DialogueResponseEntry;
 struct TESQuest;
 struct BSStr_1409364b0;
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void BGSQuestInstanceText_ParseString(DialogueResponseEntry* a, const TESQuest* p, int n);  // 140399c40
 extern "C" int DAT_14369a278;
 extern "C" UIMessageQueue* DAT_1421a05c0;

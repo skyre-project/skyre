@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_14042eed0_table) == 0x20, "Struct_14042eed0_table la
 
 extern "C" char* BSResource_ScopedTableAccess_ctor(void* self) throw(...);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
-extern "C" void** BSResource_FindEntrySlot(char* a1, void* a2, void* a3) throw(...);  // 140430500
+extern "C" void BSResource_Table_FindOrCreateRecord(void* self, void* key, void* a3) throw(...);  // 140ec83d0
+extern "C" void** BSResource_FindEntrySlot(char* table, void* key, void* a3) throw(...);  // 140430500
 extern "C" void BSScatterTable_Compact_2f3a0(void* self) throw(...);  // 14042f3a0
 extern "C" char DAT_1420b06a0[];
 

@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 struct Actor;
 struct Opaque_140a46240_arg2;
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
 extern "C" MenuTopicManager* DAT_1431df408;
 
 extern "C" char sub_140a46240(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, Opaque_140a46240_arg2* arg2 /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */) {

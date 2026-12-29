@@ -12,17 +12,17 @@ extern "C" void* hkbMirrorModifier_ctor_14590(char* a, hkbMirrorModifier* b);  /
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" char* sub_140b145e0(hkbMirrorModifier* a1) {
-    hkbVariableBindingSet* v1 = a1->variableBindingSet;
+extern "C" char* sub_140b145e0(hkbMirrorModifier* mod /* src: GUESS (medium) */) {
+    hkbVariableBindingSet* v1 = mod->variableBindingSet;
     if (v1 && v1->bindings.size > 0) {
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = value->heap;
         hkbMirrorModifier* v4 = (hkbMirrorModifier*)obj->blockAlloc(0x58);
         v4->memSizeAndFlags = 0x58;
-        return (char*)hkbMirrorModifier_ctor_14590((char*)v4, a1);
+        return (char*)hkbMirrorModifier_ctor_14590((char*)v4, mod);
     } else {
-        a1->cloneState = 3;
-        a1->AddReference();
-        return (char*)a1;
+        mod->cloneState = 3;
+        mod->AddReference();
+        return (char*)mod;
     }
 }

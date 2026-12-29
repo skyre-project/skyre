@@ -125,7 +125,7 @@ static_assert(sizeof(Struct_140d3cfc0_v15) == 0x28, "Struct_140d3cfc0_v15 layout
 
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void HashSet_CheckResize(void* a1, void* a2);  // 140d45060
+extern "C" void HashSet_CheckResize(void* table, void* pmemAddr);  // 140d45060
 
 extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* src: GUESS (medium) */, Struct_140d3cfc0_a3* key /* src: GUESS (medium) */, uint64_t hashValue /* src: GUESS (medium) */) {
     HashSet_CheckResize(self, pmemAddr);

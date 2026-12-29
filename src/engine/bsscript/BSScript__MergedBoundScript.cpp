@@ -84,7 +84,7 @@ extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void* out);  // 140ce3f0
 extern "C" void AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void BSTBTree_dtor_99650(void* a1);  // 141499650
+extern "C" void BSTBTree_dtor_99650(void* self);  // 141499650
 extern "C" bool BTreeInsertRecursive(void* tree, void* root, void* outSplit, ScriptBTreeEntry* splitEntry, void* k1, void* k2, void* ctx, bool flag);  // 1414991b0
 // 1414991b0
 namespace {

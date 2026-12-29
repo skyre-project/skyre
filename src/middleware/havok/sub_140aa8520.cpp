@@ -14,15 +14,15 @@ inline __m128 sum4(__m128 v) {
 }
 }
 
-// a1: n groups of 3 __m128 (rows at +0, +1, +2); a2: n floats. Scales rows 0 and 2 of each group by 1/a2[i],
-// then normalises the 4-vectors held in a1[1 + 3k] (4 at a time, then the remainder).
-extern "C" void sub_140aa8520(__m128* a1, const float* a2, unsigned a3) {
+// pose: n groups of 3 __m128 (rows at +0, +1, +2); sums: n floats. Scales rows 0 and 2 of each group by 1/sums[i],
+// then normalises the 4-vectors held in pose[1 + 3k] (4 at a time, then the remainder).
+extern "C" void sub_140aa8520(__m128* pose /* src: GUESS (low) */, const float* sums /* src: GUESS (low) */, unsigned a3) {
     if (a3) {
-        __m128* p = a1;
+        __m128* p = pose;
         long long n = a3;
         do {
-            __m128 d = _mm_shuffle_ps(_mm_set_ss(*a2), _mm_set_ss(*a2), 0);
-            ++a2;
+            __m128 d = _mm_shuffle_ps(_mm_set_ss(*sums), _mm_set_ss(*sums), 0);
+            ++sums;
             __m128 r = _mm_div_ps(*(const __m128*)kVec4_1_copy3, d);
             r = _mm_shuffle_ps(r, r, 0);
             p[0] = _mm_mul_ps(p[0], r);
@@ -34,10 +34,10 @@ extern "C" void sub_140aa8520(__m128* a1, const float* a2, unsigned a3) {
     if (q) {
         long long n = q;
         do {
-            __m128 v1 = a1[1];
-            __m128 s0 = sum4(_mm_mul_ps(a1[10], a1[10]));
-            __m128 s1 = sum4(_mm_mul_ps(a1[7], a1[7]));
-            __m128 s2 = sum4(_mm_mul_ps(a1[4], a1[4]));
+            __m128 v1 = pose[1];
+            __m128 s0 = sum4(_mm_mul_ps(pose[10], pose[10]));
+            __m128 s1 = sum4(_mm_mul_ps(pose[7], pose[7]));
+            __m128 s2 = sum4(_mm_mul_ps(pose[4], pose[4]));
             __m128 s3 = sum4(_mm_mul_ps(v1, v1));
             __m128 B = _mm_shuffle_ps(_mm_shuffle_ps(s1, s1, 0), _mm_shuffle_ps(s0, s0, 0), 0x44);
             __m128 A = _mm_shuffle_ps(_mm_shuffle_ps(s3, s3, 0), _mm_shuffle_ps(s2, s2, 0), 0x44);
@@ -48,16 +48,16 @@ extern "C" void sub_140aa8520(__m128* a1, const float* a2, unsigned a3) {
                                   _mm_mul_ps(*(const __m128*)hkQuadRealHalf, rs));
             __m128 f1 = _mm_shuffle_ps(f, f, 0x55);
             __m128 f2 = _mm_shuffle_ps(f, f, 0xaa);
-            a1[1] = _mm_mul_ps(v1, _mm_shuffle_ps(f, f, 0x00));
-            a1[4] = _mm_mul_ps(_mm_shuffle_ps(f1, f1, 0), a1[4]);
-            a1[7] = _mm_mul_ps(_mm_shuffle_ps(f2, f2, 0), a1[7]);
-            a1[10] = _mm_mul_ps(_mm_shuffle_ps(f, f, 0xff), a1[10]);
-            a1 += 12;
+            pose[1] = _mm_mul_ps(v1, _mm_shuffle_ps(f, f, 0x00));
+            pose[4] = _mm_mul_ps(_mm_shuffle_ps(f1, f1, 0), pose[4]);
+            pose[7] = _mm_mul_ps(_mm_shuffle_ps(f2, f2, 0), pose[7]);
+            pose[10] = _mm_mul_ps(_mm_shuffle_ps(f, f, 0xff), pose[10]);
+            pose += 12;
         } while (--n);
     }
     unsigned rem = a3 & 3;
     if (rem) {
-        __m128* p = a1 + 1;
+        __m128* p = pose + 1;
         long long n = rem;
         __m128 zero = _mm_setzero_ps();
         do {

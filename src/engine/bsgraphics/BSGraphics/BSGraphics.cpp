@@ -122,7 +122,7 @@ extern "C" void* DirectX_ScratchImage_GetImage(const void* p, unsigned long long
 extern "C" int DirectX_SaveToDDSFile(const void* a1, unsigned long long a2, void* a3, int a4, const void* a5);  // 141022a10
 extern "C" long long DirectX_SaveToTGAFile(void* img, const void* path);  // 141025300
 extern "C" unsigned int DirectX_SaveToWICFile_26a80(void* a1, unsigned int a2, void* a3, void* a4);  // 141026a80
-extern "C" int DirectX_CaptureTexture(void* a1, void* a2, void* a3, void* a4);  // 141029fd0
+extern "C" int DirectX_CaptureTexture(void* device, void* context, void* srcResource, void* outImage);  // 141029fd0
 // 141029fd0
 namespace {
 
@@ -198,7 +198,7 @@ extern "C" char DAT_143435fa0[];
 extern "C" float DAT_1433d3d20;
 extern "C" float DAT_1420d6818;
 extern "C" float DAT_143275608;
-extern "C" char* BSGraphics_State_FindCameraDataCache(char* a1, NiCamera* a2, char a3);  // 14101ccb0
+extern "C" char* BSGraphics_State_FindCameraDataCache(char* self, NiCamera* key, char flag);  // 14101ccb0
 extern "C" void* D3DXMatrixTranspose_a9c78(void* out, const void* in);  // 1415a9c78
 extern "C" void* D3DXMatrixInverse(void* out, float* det, const void* in);  // 1415a9c72
 extern "C" __m128 sincosf_a8050(float x, float unused1, float unused2);  // 1415a8050
@@ -297,13 +297,13 @@ __forceinline void MoveNoise(Point3& offset, const FogSettings& fog) {
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(void* a);  // 14100a460
-extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int a2, int a3, int a4, char a5);  // 141015670
 extern "C" int GetDepthStencilTarget_MAIN(void* unused);  // 141015790
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" void sub_14158c9f0(void* a1, void* a2);
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
+extern "C" void sub_14158c9f0(void* self, void* src);
 extern "C" float DAT_14191c7a8;
 extern "C" clib::NiPoint3 DAT_1420cff68;
 extern "C" UI* DAT_14219e5c0;

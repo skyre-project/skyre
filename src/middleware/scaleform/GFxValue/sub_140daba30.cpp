@@ -69,7 +69,7 @@ struct Struct_140daba30_node {
 static_assert(sizeof(Struct_140daba30_node) == 0x20, "Struct_140daba30_node layout");
 }
 extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
 extern "C" void sub_140daba30(Struct_140daba30_a1* a1, GRefCountCollector_323* a2) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)a1, a2);

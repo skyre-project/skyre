@@ -292,16 +292,16 @@ extern "C" float DAT_1420a5180;
 extern "C" float DAT_1420a5198;
 extern "C" void* DAT_1432543f0;
 extern "C" char* DAT_143254a78;
-extern "C" bool CombatController_IsSearching(char* a1);  // 140561310
-extern "C" bool Actor_IsTalking(char* a1);  // 1406754b0
-extern "C" unsigned char Actor_IsIgnoringCombat(char* p1);  // 1406c98c0
+extern "C" bool CombatController_IsSearching(char* self);  // 140561310
+extern "C" bool Actor_IsTalking(char* self);  // 1406754b0
+extern "C" unsigned char Actor_IsIgnoringCombat(char* self);  // 1406c98c0
 extern "C" bool Actor_IsAttacking_cb920(char* a);  // 1406cb920
 extern "C" bool Actor_IsCasting(char* self, long long key);  // 1406d6780
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, long long param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
-extern "C" void sub_140856ac0(Struct_140855c70* a1);
-extern "C" void CombatState_UpdateThreatRatio(Struct_140855c70* a1);  // 140856b90
-extern "C" char BSTArray_CopyRefCountedElements(char* a1, char* a2);  // 1408578c0
-extern "C" float CombatThreatMap_FindAnticipatedThreats(char* a1, char* a2, float a3, void* a4);  // 140864840
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* self, long long request, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" void sub_140856ac0(Struct_140855c70* self);
+extern "C" void CombatState_UpdateThreatRatio(Struct_140855c70* self);  // 140856b90
+extern "C" char BSTArray_CopyRefCountedElements(char* src, char* dst);  // 1408578c0
+extern "C" float CombatThreatMap_FindAnticipatedThreats(char* self, char* target, float a3, void* a4);  // 140864840
 extern "C" unsigned char CombatUtilities_IsStaggeredOrRecoiling(char* a1);  // 14086aa30
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 // 140ce11f0
@@ -509,11 +509,11 @@ struct Struct_140857030_self {
 static_assert(sizeof(Struct_140857030_self) == 0xA, "Struct_140857030_self layout");
 }
 struct BGSSaveGameBuffer;
-extern "C" void BGSWorldLocation_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 1402a1070
+extern "C" void BGSWorldLocation_SaveGame(void* self, BGSSaveGameBuffer* dst);  // 1402a1070
 extern "C" long long BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer*, long long, int);  // 140639a80
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" void AITimer_SaveGame(void* self, BGSSaveGameBuffer* stream);  // 140736e90
-extern "C" void AITimeStamp_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 140736f90
+extern "C" void AITimeStamp_SaveGame(void* self, BGSSaveGameBuffer* buf);  // 140736f90
 // 140736f90
 namespace {
 
@@ -603,12 +603,12 @@ struct Struct_140857470_arr1 {
 };
 static_assert(sizeof(Struct_140857470_arr1) == 0x14, "Struct_140857470_arr1 layout");
 }
-extern "C" TESForm* BGSWorldLocation_LoadGame(CombatPath* a1, BGSLoadGameBuffer* a2);  // 1402a10c0
+extern "C" TESForm* BGSWorldLocation_LoadGame(CombatPath* self, BGSLoadGameBuffer* buf);  // 1402a10c0
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(char* s, void* dst, unsigned n, unsigned stride);  // 140637e70
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
+extern "C" void AITimeStamp_LoadGame(float* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140736ff0
 extern "C" void sub_140857fd0(void* arr, unsigned int start, unsigned int count);
-extern "C" unsigned char BSTSmartPointerArray_Resize_58090(char* a1, unsigned int a2);  // 140858090
+extern "C" unsigned char BSTSmartPointerArray_Resize_58090(char* arr, unsigned int newCount);  // 140858090
 extern "C" void* CombatThreatMap_GetThreat(void* mgr, unsigned int key);  // 140864770
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50

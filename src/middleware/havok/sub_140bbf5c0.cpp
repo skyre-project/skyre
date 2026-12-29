@@ -40,7 +40,7 @@ extern "C" char DAT_141b5bdc4[];
 extern "C" char DAT_141b5be64[];
 extern "C" char DAT_141b5be60[];
 extern "C" char DAT_141b5be14[];
-extern "C" __m128* hkaPose_accessBoneModelSpace(long long* a1, int a2, int a3);  // 140a9fc60
+extern "C" __m128* hkaPose_accessBoneModelSpace(long long* self, int boneIdx, int propagateOrNot);  // 140a9fc60
 extern "C" float SafeACos(float x);  // 140b21cb0
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
 extern "C" float BSLimbIKModifier_ComputeClampedWeight(float a1, float a2);  // 140bbea80

@@ -70,7 +70,7 @@ struct TempVar {
 namespace {
 struct Variant_140a2b830;
 }
-extern "C" long long BSScript_Variable_FromString(unsigned int* a1, void* const* a2);  // 1414906d0
+extern "C" long long BSScript_Variable_FromString(unsigned int* self, void* const* src);  // 1414906d0
 namespace {
 struct Variant_140a2b830 {
     unsigned long long type;
@@ -83,7 +83,7 @@ struct Variant_140a2b830 {
     }
 };
 }
-extern "C" unsigned long long* BSScript_TypeTraits_TESForm_CreateVarFromValue_291d0(unsigned long long* dst, TESForm* v, void* a3);  // 140a291d0
+extern "C" unsigned long long* BSScript_TypeTraits_TESForm_CreateVarFromValue_291d0(unsigned long long* dst, TESForm* v, void* obj);  // 140a291d0
 namespace {
 struct Var {
     unsigned long long d[4];
@@ -99,7 +99,7 @@ inline int vtype(int v) {
 }
 }
 extern "C" long long BSScript_TypeTraits_BGSListForm_ExtractFromVariable(void* a1, void* a2);  // 140a2ffd0
-extern "C" void BSScript_TypeTraits_TESForm_CreateVarFromValue_2fba0(unsigned long long* dst, long long v, void* a3);  // 140a2fba0
+extern "C" void BSScript_TypeTraits_TESForm_CreateVarFromValue_2fba0(unsigned long long* dst, long long v, void* vm);  // 140a2fba0
 namespace {
 struct Var_140a30420 {
     unsigned long long d[4];

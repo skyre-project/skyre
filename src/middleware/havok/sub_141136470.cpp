@@ -77,12 +77,12 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" long long hkAabbTree_collectNodes_34fa0(char* a1, unsigned short a2, ArrData* a3, ArrData* a4);  // 141134fa0
+extern "C" long long hkAabbTree_collectNodes_34fa0(char* self, unsigned short firstNode, ArrData* a3, ArrData* leavesOut);  // 141134fa0
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode_Aabb16_35e30(char* a, char* b);  // 141135e30
-extern "C" long long hkAabbTreeNodeManager_deleteNode_37250(char* a1, unsigned short a2);  // 141137250
-extern "C" void hkAabbTree_buildBranch_333d0(char* a1, void* a2, void* a3, int a4, void* a5, ArrData* a6, char a7);  // 1411333d0
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_refitNode(char* a1, void* a2, unsigned short a3, unsigned int a4);  // 141135980
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_visitNodes(char* a1, void* a2, unsigned int a3);  // 141134920
+extern "C" long long hkAabbTreeNodeManager_deleteNode_37250(char* self, unsigned short index);  // 141137250
+extern "C" void hkAabbTree_buildBranch_333d0(char* self, void* boxes, void* userData, int count, void* node, ArrData* leaves, char usesOldLeaves);  // 1411333d0
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_refitNode(char* self, void* node, unsigned short index, unsigned int next);  // 141135980
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u16_visitNodes(char* self, void* root, unsigned int a3);  // 141134920
 
 }  // namespace
 extern "C" void sub_141136470(Struct_141136470_a1* a1) {

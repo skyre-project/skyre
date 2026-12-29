@@ -34,7 +34,7 @@ extern "C" int DAT_1433363c8;
 extern "C" __int64 MapMenu_ExecutePick(MapMenu* self);  // 14099ea50
 extern "C" char DAT_143258d50[];
 extern "C" int DAT_143258d84;
-extern "C" void LocalMapMenu_SetRenderLocalMap(char* self, char a2);  // 1409933a0
+extern "C" void LocalMapMenu_SetRenderLocalMap(char* self, char isEnabled);  // 1409933a0
 extern "C" void BSTimer_Disable(void* p);  // 140ce3ab0
 extern "C" void BSTimer_Enable(void* p);  // 140ce3a50
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160

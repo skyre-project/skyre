@@ -93,7 +93,7 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP* sp, bool flag);
-extern "C" char* bnet_Url_ctor(char* self, void* a2);
+extern "C" char* bnet_Url_ctor(char* self, void* text);
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);
 extern "C" char vtbl_141af2038[];
 extern "C" char vtbl_141af9398[];

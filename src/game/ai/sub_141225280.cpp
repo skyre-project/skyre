@@ -126,12 +126,12 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
+extern "C" bool IMovementState_CanStrafe(long long* self);  // 1411d69f0
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2);  // 14120e310
-extern "C" void MovementPlannerArbiter_ModifyTranslationForObstacles(MovementPlannerArbiter* a1, void* a2, float* a3);  // 141225d60
-extern "C" void ComputeAccelerationDeceleration_26ed0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);  // 141226ed0
-extern "C" void ComputeRotationSpeed(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 141227060
+extern "C" void MovementPlannerArbiter_ModifyTranslationForObstacles(MovementPlannerArbiter* self, void* a2, float* a3);  // 141225d60
+extern "C" void ComputeAccelerationDeceleration_26ed0(void* self, void* scaler, void* owner, void* actor, void* a5, void* a6, void* a7);  // 141226ed0
+extern "C" void ComputeRotationSpeed(void* self, void* a2, void* probe, void* a4, void* outLimited, void* outScaled);  // 141227060
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];

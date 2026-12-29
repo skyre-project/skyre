@@ -32,7 +32,7 @@ struct Struct_140fc5870_ctx {
 static_assert(sizeof(Struct_140fc5870_ctx) == 0x8, "Struct_140fc5870_ctx layout");
 }
 
-extern "C" bool SynchronizedMap_FindInBucket_c4bd0(void* self, unsigned int a2, void* a3);  // 140fc4bd0
+extern "C" bool SynchronizedMap_FindInBucket_c4bd0(void* self, unsigned int bucketIdx, void* target);  // 140fc4bd0
 extern "C" void BSSynchronizedMap_PruneStaleNodes(void* self);  // 140fc5de0
 
 extern "C" char sub_140fc5870(SynchronizedMapEntry* state /* src: GUESS (low) */, unsigned int key /* src: GUESS (low) */, Struct_140fc5870_ctx* ctx /* src: GUESS (low) */) {

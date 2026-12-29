@@ -26,13 +26,13 @@ extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" unsigned long long DAT_141ae4400;
 
-extern "C" unsigned int BSPlatform_GetBNetResultFromError(__int64 a1);  // 1412b4840
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(__int64 key);  // 1412b4840
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);  // 1415a97ec
 extern "C" void Vector_EmplaceReallocate8(void* vec, void* where, void** val);  // 1412eb6e0
 extern "C" void* std_vector_Emplace_reallocate_0e400(Vec3* v, char* where, void** val);  // 14010e400
-extern "C" long long bnet_FileChunk_GetNextChunk(long long a1, long long a2, long long a3);  // 1412ed9c0
-extern "C" void BSPlatform_BSDownloadRequest_Complete(unsigned long long a1, int a2, long long* a3);  // 1412ec3d0
+extern "C" long long bnet_FileChunk_GetNextChunk(long long self, long long buffer, long long size);  // 1412ed9c0
+extern "C" void BSPlatform_BSDownloadRequest_Complete(unsigned long long key, int a2, long long* a3);  // 1412ec3d0
 
 namespace {
 struct RefBlock {
@@ -56,6 +56,7 @@ struct ArgGuard {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412eb060(long long** a1, __int64* a2) {
     ArgGuard guard{a2};
     unsigned long long operation = a2[0];
@@ -64,14 +65,14 @@ extern "C" void sub_1412eb060(long long** a1, __int64* a2) {
     if (status) {
         err = status;
     } else {
-        unsigned long long v7 = *(unsigned long long*)(a2[1] + 0x38);
-        void* v19 = (void*)v7;
-        if (v7) {
+        unsigned long long size = *(unsigned long long*)(a2[1] + 0x38);
+        void* v19 = (void*)size;
+        if (size) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            void* v8 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, v7, 0, false);
+            void* v8 = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, 0, false);
             void* chunkData = v8;
-            crt_memcpy(v8, (const void*)((*a1)[6]), v7);
+            crt_memcpy(v8, (const void*)((*a1)[6]), size);
             long long* chunkVector = *a1;
             void** v10 = (void**)(chunkVector[1]);
             if ((void**)(chunkVector[2]) != v10) {
@@ -83,7 +84,7 @@ extern "C" void sub_1412eb060(long long** a1, __int64* a2) {
             Vec3* vec = (Vec3*)((*a1) + 3);
             char* last = vec->last;
             if (vec->end != last) {
-                *(unsigned long long*)last = v7;
+                *(unsigned long long*)last = size;
                 vec->last += 8;
             } else {
                 std_vector_Emplace_reallocate_0e400(vec, last, &v19);

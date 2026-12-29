@@ -61,12 +61,12 @@ struct Token {
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void std_deque_Json_Reader_ErrorInfo_Tidy(uint64_t* a1);  // 140a7f880
-extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* a2);  // 140a89100
+extern "C" void std_deque_Json_Reader_ErrorInfo_Tidy(uint64_t* self);  // 140a7f880
+extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* valuePtr);  // 140a89100
 extern "C" bool Json_Reader_readValue(void* a1);  // 140a8cae0
 extern "C" bool Json_Reader_readToken(Reader* r, Token* token);  // 140a8c060
-extern "C" void* Json_Value_setComment(char* a1, char* a2, unsigned long long a3, int a4);  // 140a8eab0
-extern "C" char Json_Reader_addError(char* a1, void** a2, unsigned long long* a3, long long a4);  // 140a7fd90
+extern "C" void* Json_Value_setComment(char* self, char* text, unsigned long long length, int placement);  // 140a8eab0
+extern "C" char Json_Reader_addError(char* a1, void** msg, unsigned long long* tok, long long a4);  // 140a7fd90
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 extern "C" char DAT_141b58020;

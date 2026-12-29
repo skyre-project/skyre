@@ -33,11 +33,12 @@ extern "C" hkbBlenderGeneratorChild* hkbBlenderGeneratorChild_ctor(hkbBlenderGen
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b01500(hkbBlenderGenerator* a1, hkbBlenderGenerator* blender /* name src: FO4_PDB */) {
     hkbBlenderGenerator* self = a1;
     hkbBlenderGenerator* src = blender;
     long long i;
-    long long v5;
+    long long count;
     hkbNode_ctor((void**)a1, (char*)blender);
     i = 0;
     *(void**)self = hkbBlenderGenerator_vftable;
@@ -60,10 +61,10 @@ extern "C" void* sub_140b01500(hkbBlenderGenerator* a1, hkbBlenderGenerator* ble
     *(void**)&self->endIntervalWeight = 0;
     *(int*)&self->beginIntervalIndex = 0;
     *(unsigned short*)&self->initSync = 0;
-    v5 = src->children.size;
-    if ((int)((unsigned int)self->children.capacityAndFlags & 0x3FFFFFFF) < (int)v5)
-        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->children, v5, 8);
-    if (v5 > 0) {
+    count = src->children.size;
+    if ((int)((unsigned int)self->children.capacityAndFlags & 0x3FFFFFFF) < (int)count)
+        hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->children, count, 8);
+    if (count > 0) {
         do {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = tls->heap;
@@ -76,7 +77,7 @@ extern "C" void* sub_140b01500(hkbBlenderGenerator* a1, hkbBlenderGenerator* ble
             i++;
             ((void**)self->children.data)[self->children.size] = v8;
             (self->children.size)++;
-        } while (i < v5);
+        } while (i < count);
     }
     return a1;
 }

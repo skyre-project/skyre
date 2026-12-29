@@ -23,7 +23,7 @@ extern "C" unsigned long long DAT_1420da488;
 extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14141aaf0(Struct_14141aaf0_a1* a1, void* a2) {
+extern "C" void* sub_14141aaf0(Struct_14141aaf0_a1* left /* src: GUESS (low) */, void* right /* src: GUESS (low) */) {
     long long v5[9];
     // splitlocal_fix: retail stack record rsp+0x78..0x90 {v6 +0x0, v7 +0x8} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v6[0x8 + 0x70];
@@ -40,11 +40,11 @@ extern "C" void* sub_14141aaf0(Struct_14141aaf0_a1* a1, void* a2) {
     unsigned long long cookie = security_cookie ^ (unsigned long long)(&v5[0]);
     void* result;
 
-    FixedString_FixedString_Move_0c6e0(v5, (long long*)a1);
-    FixedString_FixedString_Move_7c470(&v6, &a1->unk48);
-    v8 = a1->unkA8;
-    bnet_SystemName_assign_Move(a1, a2);
-    bnet_SystemName_assign_Move(a2, v5);
+    FixedString_FixedString_Move_0c6e0(v5, (long long*)left);
+    FixedString_FixedString_Move_7c470(&v6, &left->unk48);
+    v8 = left->unkA8;
+    bnet_SystemName_assign_Move(left, right);
+    bnet_SystemName_assign_Move(right, v5);
     result = g_bnet_ModDetails_dtor_ptr;
     if (v6) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

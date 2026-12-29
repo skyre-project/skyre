@@ -186,17 +186,17 @@ extern "C" long long PathFollowerStatePlayIdle_Init_457d0(void* a, long long b, 
 extern "C" unsigned long long PathFollower_SetTargetLocation(char* a, char* b, char* c, float d, unsigned long long e);  // 141246b70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void** a1);  // 1411d25d0
-extern "C" char* PathIdleData_ctor(char* a1);  // 1411d26a0
-extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** a1, volatile long* a2);  // 1411d28e0
-extern "C" char* IdleResultMovementData_assign(char* a1, char* a2);  // 1411d2950
+extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void** self);  // 1411d25d0
+extern "C" char* PathIdleData_ctor(char* self);  // 1411d26a0
+extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** slot, volatile long* newObj);  // 1411d28e0
+extern "C" char* IdleResultMovementData_assign(char* dst, char* src);  // 1411d2950
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
-extern "C" float IMovementState_DenormalizeAcceleration(IMovementState* a1, float a2);  // 1411d6c80
-extern "C" float BSPathingSolution_FindMinimumTurnRadius(void* a1, float a, float b);  // 1411da1b0
+extern "C" float IMovementState_DenormalizeAcceleration(IMovementState* self, float a2);  // 1411d6c80
+extern "C" float BSPathingSolution_FindMinimumTurnRadius(void* self, float a, float b);  // 1411da1b0
 extern "C" char* ZeroInit_0x78(char* a);  // 141218830
 extern "C" void EmptyDtor(void* self);  // 141218890
-extern "C" int* MovementCorrection_assign(int* a1, int* a2);  // 141218990
-extern "C" bool MovementSelectIdleUtils_SelectClosestIdleToPath(void* a1, IMovementSelectIdle* a2, void* a3, float a4, float a5, float a6, float a7, void* a8, void* a9);  // 141234c40
+extern "C" int* MovementCorrection_assign(int* dst, int* src);  // 141218990
+extern "C" bool MovementSelectIdleUtils_SelectClosestIdleToPath(void* owner, IMovementSelectIdle* selector, void* target, float speed, float a5, float maxDist, float a7, void* outVec, void* outResult);  // 141234c40
 extern "C" float DAT_1420d3f20;
 extern "C" char DAT_143350a10[];
 extern "C" char DAT_143350a30[];
@@ -254,7 +254,7 @@ extern "C" char DAT_143350908[];
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be80;
-extern "C" long long BSPathingSolution_FindPointOnPathOnCylinder(MovementAgentPathFollowerStandard* a1, float* a2, float a3, float a4, float a5, char a6, void* a7, void* a8, float a9);  // 1411d8ce0
+extern "C" long long BSPathingSolution_FindPointOnPathOnCylinder(MovementAgentPathFollowerStandard* self, float* pos, float a3, float halfHeight, float a5, char forward, void* a7, void* a8, float a9);  // 1411d8ce0
 extern "C" float BSNavmeshMath_SqrLengthFromVerticalSegment(void* a1, void* a2, float a3);  // 1411fd2a0
 namespace {
 struct Vec3 {
@@ -283,7 +283,7 @@ struct RefGuard {
 };
 }
 extern "C" bool MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(MovementAgentPathFollowerStandard* self, void* out);  // 1411d1ff0
-extern "C" void BSPathingFaceTarget_ComputeTargetAngle(void* box, long long a2, long long a3, float f, long long a5);  // 141244480
+extern "C" void BSPathingFaceTarget_ComputeTargetAngle(void* box, long long origin, long long a3, float f, long long outAngles);  // 141244480
 extern "C" char DAT_1420ced88[];
 extern "C" char DAT_1420ced8c[];
 extern "C" char DAT_1420ced90[];
@@ -301,7 +301,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 extern "C" float PathCurve_GetSegmentLength(void* self, float t0, float t1, int n);  // 1411b5560
 extern "C" float* BSPathingSpline_ctor(void* vec);  // 1411dc620
-extern "C" void BSPathingSpline_SetKeys(float* coeffs, float* p0, float* p1, float* t0, float* t1);  // 140190410
+extern "C" void BSPathingSpline_SetKeys(float* coeffs, float* startPoint, float* endPoint, float* t0, float* t1);  // 140190410
 extern "C" float BSPathingSolution_ComputeDetailedPathLength(char* self);  // 1411d8080
 namespace {
 // Struct_1411d8d80_lastSegment: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -326,8 +326,8 @@ static_assert(sizeof(Struct_1411d8d80_outTriple) == 0x10, "Struct_1411d8d80_outT
 }
 extern "C" float DAT_1417ed698;
 extern "C" void CubicSegment_EvaluateDerivative(void* p, float f, void* out);  // 1411b5370
-extern "C" void CubicSegment_EvaluateDerivatives(float* param_1, float param_2, float* param_3, float* param_4);  // 1411b5420
-extern "C" void PathCurve_FindClosestPoint(void* param_1, void* param_2, float* param_3, float param_4, int param_5, float* param_6, float* param_7, float* param_8);  // 1411daaf0
+extern "C" void CubicSegment_EvaluateDerivatives(float* seg, float param_2, float* firstDeriv, float* secondDeriv);  // 1411b5420
+extern "C" void PathCurve_FindClosestPoint(void* self, void* cb, float* ctx, float startParam, int steps, float* outT, float* outPt, float* outDist);  // 1411daaf0
 namespace {
 struct Vec3_1411da7e0 {
     float x, y, z;
@@ -338,7 +338,7 @@ struct SplineSeg {
     uint32_t max_dist_bits;
 };
 }
-extern "C" bool BSPathingSolution_FindPointOnPath(MovementAgentPathFollowerStandard* a1, float a3, float tol, bool forward, int* flags, float* v, float one);  // 1411d8c20
+extern "C" bool BSPathingSolution_FindPointOnPath(MovementAgentPathFollowerStandard* self, float sampleParam, float tol, bool forward, int* flags, float* v, float one);  // 1411d8c20
 namespace {
 // Struct_1411ced30_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411ced30_self_b {

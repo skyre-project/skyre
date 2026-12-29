@@ -264,7 +264,7 @@ struct TagScope_140cd9380 {
 };
 }
 extern "C" char DAT_1420cc908;
-extern "C" bool BSXAudio2DataSrc_DoFinishAsyncOpen(char* a1);  // 140cdbd80
+extern "C" bool BSXAudio2DataSrc_DoFinishAsyncOpen(char* self);  // 140cdbd80
 namespace {
 struct TagScope_140cd9510 {
     unsigned* slot;
@@ -319,7 +319,7 @@ extern "C" __declspec(dllimport) void X3DAudioCalculate(
 extern "C" char* DAT_143273b30;
 extern "C" float DAT_1417f4248;
 extern "C" bool BSXAudio2DataSrc_StartReadFromStream(void* obj, void* entry);  // 140cdc2e0
-extern "C" bool BSXAudio2DataSrc_TestReadFromStream(BSXAudio2DataSrc* a1);  // 140cdc3d0
+extern "C" bool BSXAudio2DataSrc_TestReadFromStream(BSXAudio2DataSrc* self);  // 140cdc3d0
 extern "C" __declspec(dllimport) unsigned long GetTickCount(void);
 extern "C" void BSAudioManager_GetListenerPosition();  // 140cccf30
 extern "C" unsigned int BSXAudio2DataSrc_MillisecondsToSamples(void* p, long long);  // 140cdc280

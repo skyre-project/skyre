@@ -20,10 +20,10 @@ struct Struct_1405f5c40_a1 {
 };
 static_assert(sizeof(Struct_1405f5c40_a1) == 0x10, "Struct_1405f5c40_a1 layout");
 }
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
-extern "C" void BNETRequestList_AddWithText(char* a1, unsigned a2, void* a3, void* a4, const char* a5);  // 1405f72e0
-extern "C" long long BNETRequester_OnRequestDone_fa8a0(int a1, long long a2, long long a3);  // 1405fa8a0
-extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(char* a1, char* a2, char* a3);  // 1412568c0
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequestList_AddWithText(char* self, unsigned a2, void* a3, void* a4, const char* src);  // 1405f72e0
+extern "C" long long BNETRequester_OnRequestDone_fa8a0(int a1, long long key, long long a3);  // 1405fa8a0
+extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(char* self, char* a2, char* a3);  // 1412568c0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char DAT_141900148[];
@@ -37,21 +37,21 @@ struct Frame {
 };
 }
 
-extern "C" unsigned long long sub_1405f5c40(Struct_1405f5c40_a1* self /* src: GUESS (medium) */, unsigned a2, void* a3) {
+extern "C" unsigned long long sub_1405f5c40(Struct_1405f5c40_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
     Frame f;
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F == 0) {
-        BNETRequester_QueueRequestResponse((long long)self, a2, 0, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 0x30);
         return 0xFFFFFFFFFFFFFFFFULL;
     }
     f.v10[0] = (unsigned long long)std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContentCollection_cons;
     f.v10[1] = (unsigned long long)(char*)BNETRequester_OnRequestDone_fa8a0;
     f.v10[7] = (unsigned long long)f.v10;
-    void* contentId = BSPlatform_ContentId_ContentId_FromPath(f.v11, a3);
+    void* contentId = BSPlatform_ContentId_ContentId_FromPath(f.v11, src);
     long long callProviderReleaseId = BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId((char*)g_pBSPlatform_BSBethesdaPlatform, (char*)contentId, (char*)f.v10);
     unsigned long long result = callProviderReleaseId;
     if (callProviderReleaseId == -1)
-        BNETRequester_QueueRequestResponse((long long)self, a2, 0, 2);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, 0, 2);
     else
-        BNETRequestList_AddWithText((char*)&self->unk08, a2, 0, (void*)callProviderReleaseId, (const char*)a3);
+        BNETRequestList_AddWithText((char*)&self->unk08, requestCode, 0, (void*)callProviderReleaseId, (const char*)src);
     return result;
 }

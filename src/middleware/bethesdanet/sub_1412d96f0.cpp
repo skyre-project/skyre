@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1412d96f0_v7) == 0xC, "Struct_1412d96f0_v7 layout");
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int size);
-extern "C" void* sub_1413671e0(void* a1, __int64* a2, char* a3, const wchar_t* a4);
+extern "C" void* sub_1413671e0(void* self, __int64* session, char* query, const wchar_t* callback);
 
 namespace {
 struct Pair16 {
@@ -24,7 +24,7 @@ struct Pair16 {
 };
 }
 
-extern "C" long long sub_1412d96f0(long long* a1, char* a2, const wchar_t* a3) {
+extern "C" long long sub_1412d96f0(long long* a1, char* query /* src: GUESS (medium) */, const wchar_t* callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_1412d96f0_v7* v7 = (Struct_1412d96f0_v7*)a1[1];
     Pair16 pair;
@@ -37,5 +37,5 @@ extern "C" long long sub_1412d96f0(long long* a1, char* a2, const wchar_t* a3) {
     long long v9 = a1[0];
     pair.hi = (long long)v7;
     pair.lo = v9;
-    return (long long)sub_1413671e0(memory, (__int64*)&pair, a2, a3);
+    return (long long)sub_1413671e0(memory, (__int64*)&pair, query, callback);
 }

@@ -11,7 +11,7 @@ struct AIProcess;
 struct TESObjectCELL;
 struct TESObjectREFR;
 struct TES;
-extern "C" void ModelLoader_QueueReference(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(void* self, TESObjectREFR* ref, unsigned int lodLevel, char param_4);  // 140195c90
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600
 extern "C" char* DAT_1431df300;

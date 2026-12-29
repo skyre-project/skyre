@@ -558,7 +558,7 @@ extern "C" char* BGSPickupPutdownSounds_ctor(char* a);  // 1401db6b0
 extern "C" void* TESIcon_ctor(TESIcon* self);  // 1401e85b0
 extern "C" char* TESValueForm_ctor(char* a);  // 1401f3480
 extern "C" char* TESWeightForm_ctor(char* a);  // 1401f3700
-extern "C" void UpdateTaggedString(const char** a1, const char* a2);  // 14020d150
+extern "C" void UpdateTaggedString(const char** fixedStr, const char* str);  // 14020d150
 extern "C" char vtbl_14180fc30[];
 extern "C" char vtbl_14180fed0[];
 extern "C" char vtbl_14180ff08[];
@@ -1239,7 +1239,7 @@ extern "C" unsigned char DAT_1431dee78;
 extern "C" int DAT_1431dee7c;
 extern "C" char DAT_14181fe98[];
 extern "C" char DAT_141820e78[];
-extern "C" void** TESObjectCELL_ctor(void** param_1);  // 1402b7ce0
+extern "C" void** TESObjectCELL_ctor(void** self);  // 1402b7ce0
 extern "C" char DAT_141821570[];
 extern "C" char DAT_14182a8f0[];
 extern "C" char DAT_14182aeb8[];

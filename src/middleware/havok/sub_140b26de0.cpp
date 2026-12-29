@@ -31,6 +31,7 @@ extern "C" int hkbSyncUtils_findCommonSyncPoints(void* p, int n, void* out);  //
 extern "C" void hkbGeneratorSyncInfo_blendSyncPoints(void* rcx, float x, void* r8, int r9, void* stk5);  // 140adc6b0
 extern "C" void hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(void* rcx, void* rdx, float* r8);  // 140adc8d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140b26de0(float value /* src: GUESS (low) */, void* object /* src: GUESS (low) */, void* a3) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140b26de0_v6* current = (Struct_140b26de0_v6*)Value->stack.cur;
@@ -43,8 +44,8 @@ extern "C" float sub_140b26de0(float value /* src: GUESS (low) */, void* object 
     current->unk08 = a3;
     unsigned v13[8];
     float v12[4];
-    int v8 = hkbSyncUtils_findCommonSyncPoints(current, 2, v13);
-    hkbGeneratorSyncInfo_blendSyncPoints(object, value, v13, v8, v12);
+    int numOfKeys = hkbSyncUtils_findCommonSyncPoints(current, 2, v13);
+    hkbGeneratorSyncInfo_blendSyncPoints(object, value, v13, numOfKeys, v12);
     float result = 0.0f;
     hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(a3, v12, &result);
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

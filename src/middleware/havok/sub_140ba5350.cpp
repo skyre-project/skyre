@@ -15,7 +15,7 @@ struct Struct_140ba5350_ent {
 static_assert(sizeof(Struct_140ba5350_ent) == 0x20, "Struct_140ba5350_ent layout");
 }
 
-extern "C" void hkpPoweredChainMapper_getMotors(void* a1, void* a2, void* a3, void* out);  // 140ba5420
+extern "C" void hkpPoweredChainMapper_getMotors(void* self, void* linkIndex, void* motorIndex, void* out);  // 140ba5420
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -29,12 +29,12 @@ struct ArrBuf {
 struct Opaque_140ba5350_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ba5350_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ba5350_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140ba5350(Opaque_140ba5350_a1* a1, Opaque_140ba5350_a2* a2, Opaque_140ba5350_a3* a3, float a4, float a5) {
+extern "C" long long sub_140ba5350(Opaque_140ba5350_a1* a1, Opaque_140ba5350_a2* linkIndex /* src: GUESS (medium) */, Opaque_140ba5350_a3* motorIndex /* src: GUESS (medium) */, float a4, float a5) {
     ArrBuf arr;
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000;
-    hkpPoweredChainMapper_getMotors(a1, a2, a3, &arr);
+    hkpPoweredChainMapper_getMotors(a1, linkIndex, motorIndex, &arr);
     long long result = (unsigned int)arr.count;
     if (arr.count) {
         int i = 0;

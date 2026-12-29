@@ -39,17 +39,17 @@ static_assert(sizeof(Struct_140d4aca0_bucket) == 0x18, "Struct_140d4aca0_bucket 
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
-extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* a1, int a2) {
+extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS (low) */, int kind /* src: GUESS (medium) */) {
     Struct_140d4aca0_n* n;
-    long long idx = a2;
-    void* head = a1->pFreeEntry;
+    long long idx = kind;
+    void* head = heap->pFreeEntry;
     if (head) {
         n = (Struct_140d4aca0_n*)head;
-        *(void**)&a1->pFreeEntry = n->unk00;
+        *(void**)&heap->pFreeEntry = n->unk00;
         n->unk00 = 0;
-        --*(int*)&a1->FreeEntriesCount;
+        --*(int*)&heap->FreeEntriesCount;
     } else {
-        GMemoryHeap* alloc = a1->pHeap;
+        GMemoryHeap* alloc = heap->pHeap;
         n = (Struct_140d4aca0_n*)alloc->vtbl->Alloc_A(alloc, 0x70, 0);
         if (!n) return n;
         n->unk10 = 0;
@@ -70,7 +70,7 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* a1, int a2) {
         n->unk18 = 0;
         n->unk68 = 0;
     }
-    Struct_140d4aca0_bucket* bucket = &((Struct_140d4aca0_bucket*)a1)[idx];
+    Struct_140d4aca0_bucket* bucket = &((Struct_140d4aca0_bucket*)heap)[idx];
     void* v7 = bucket->unk08;
     if (v7) {
         n->unk00 = *(void**)v7;
@@ -82,7 +82,7 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* a1, int a2) {
     bucket->unk08 = n;
     if (!n->unk00)
         bucket->unk10 = n;
-    n->unk68 = a1->CurrentSessionId;
-    ++a1->ModId;
+    n->unk68 = heap->CurrentSessionId;
+    ++heap->ModId;
     return n;
 }

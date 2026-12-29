@@ -17,17 +17,17 @@ static_assert(sizeof(Struct_14140a530_a5) == 0x18, "Struct_14140a530_a5 layout")
 
 typedef unsigned long long u64;
 
-extern "C" int bnet_Json_CollectElements_256(char* a1, char* a2, long long* a3);  // 141408db0
-extern "C" uint64_t bnet_StringLength(const char* a1);  // 14128eb90
+extern "C" int bnet_Json_CollectElements_256(char* root, char* path, long long* a3);  // 141408db0
+extern "C" uint64_t bnet_StringLength(const char* str);  // 14128eb90
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
-extern "C" void FixedString_Append_28a50(char* a1, const char* a2);  // 141328a50
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void bnet_CustomDataConverter_ReadValue(void* a1, void* a2, char* a3, u64* a4, char* a5);  // 14140b010
+extern "C" void bnet_CustomDataConverter_ReadValue(void* a1, void* str, char* converter, u64* out, char* request);  // 14140b010
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" char DAT_141b58020;
@@ -57,26 +57,26 @@ struct ArrayBuffer {
 };
 }
 
-extern "C" void sub_14140a530(char* a1, char* a2, void* a3, u64* a4, Struct_14140a530_a5* a5) {
+extern "C" void sub_14140a530(char* root /* src: GUESS (medium) */, char* a2, void* a3, u64* a4, Struct_14140a530_a5* request /* src: GUESS (medium) */) {
     ArrayBuffer buf;
-    if (bnet_Json_CollectElements_256(a1, a2, (long long*)&buf.begin) == 0) {
+    if (bnet_Json_CollectElements_256(root, a2, (long long*)&buf.begin) == 0) {
         uint64_t count = buf.size;
         uint64_t expected = (*(uint64_t (**)(void*))(*(char**)a3 + 0x40))(a3);
         if (count < expected) {
-            a5->unk08 = 0;
-            a5->unk10 = 0;
+            request->unk08 = 0;
+            request->unk10 = 0;
             uint64_t len1 = bnet_StringLength("Array at key \"");
-            FixedString_Append_8baf0((char*)a5, "Array at key \"", len1);
-            FixedString_Append_28a50((char*)a5, a2);
+            FixedString_Append_8baf0((char*)request, "Array at key \"", len1);
+            FixedString_Append_28a50((char*)request, a2);
             uint64_t len2 = bnet_StringLength("\" is smaller than the expected array");
-            FixedString_Append_8baf0((char*)a5, "\" is smaller than the expected array", len2);
+            FixedString_Append_8baf0((char*)request, "\" is smaller than the expected array", len2);
             *a4 = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&a5->unk10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: %s", (char*)&request->unk10);
                 }
             }
         } else {
@@ -92,7 +92,7 @@ extern "C" void sub_14140a530(char* a1, char* a2, void* a3, u64* a4, Struct_1414
                     elemPtr = buf.sso;
                 }
                 char* dstElem = (*(char* (**)(void*, uint64_t))(*(char**)a3 + 0x38))(a3, i);
-                bnet_CustomDataConverter_ReadValue(*elemPtr, &str_Empty_19, dstElem, a4, (char*)a5);
+                bnet_CustomDataConverter_ReadValue(*elemPtr, &str_Empty_19, dstElem, a4, (char*)request);
                 if (*a4 != 0) {
                     break;
                 }

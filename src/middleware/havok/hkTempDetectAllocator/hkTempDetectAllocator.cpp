@@ -24,13 +24,13 @@ struct Rec {
 }
 extern "C" void hkMapBase_get_781a0(void* self, long long a2, void* key);  // 140c781a0
 extern "C" unsigned int hkStackTracer_CallTree_insertCallStack_b2850(void* self, long long v);  // 140ab2850
-extern "C" int HashTable_LookupWithDefault(void* self, unsigned int v7, unsigned int m);  // 140c782e0
+extern "C" int HashTable_LookupWithDefault(void* self, unsigned int key, unsigned int m);  // 140c782e0
 extern "C" void hkMapBase_int_int_insert_WithAllocator(void* self, long long base, unsigned int v7, unsigned int v8);  // 140c784b0
 extern "C" void hkMapBase_insert_78550(void* self, long long base, unsigned int v7, void* key);  // 140c78550
 extern "C" long long hkThread_getMyThreadId(void);  // 140ab37b0
-extern "C" int hkMapBase_findKey_77f50(void* self, unsigned int v7);  // 140c77f50
-extern "C" void hkMapBase_remove_ByKey_78810(void* self, unsigned int v7);  // 140c78810
-extern "C" long long hkMapBase_remove_ByKey_78ab0(void* self, long long a2);  // 140c78ab0
+extern "C" int hkMapBase_findKey_77f50(void* self, unsigned int key);  // 140c77f50
+extern "C" void hkMapBase_remove_ByKey_78810(void* self, unsigned int key);  // 140c78810
+extern "C" long long hkMapBase_remove_ByKey_78ab0(void* self, long long key);  // 140c78ab0
 
 // sub_140c76fc0  name: hkTempDetectAllocator::hkTempDetectAllocator  // src: EXE (RTTI hkTempDetectAllocator; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140c76fc0: hkTempDetectAllocator constructor (vtable, critical section, embedded buffers, field init)

@@ -38,9 +38,9 @@ struct Proc;
 struct MenuControls;
 struct MenuEventHandler;
 extern "C" void LocalMapCullingProcess_dtor(void* self_);  // 140248530
-extern "C" void BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(void* a1);  // 140995b10
+extern "C" void BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(void* container);  // 140995b10
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
-extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* a1);  // 14116f430
+extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* self);  // 14116f430
 
 extern "C" MenuControls* DAT_1431dfd78;
 

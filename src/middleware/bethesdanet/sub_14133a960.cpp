@@ -33,14 +33,14 @@ struct Struct_14133a960_self {
 static_assert(sizeof(Struct_14133a960_self) == 0x20, "Struct_14133a960_self layout");
 }
 
-extern "C" char* bnet_CallbackParams_ctor_81040(char* a1, char* a2);  // 141281040
+extern "C" char* bnet_CallbackParams_ctor_81040(char* self, char* other);  // 141281040
 extern "C" void BSPlatform_OnUserContentListed_Filtered(unsigned char a, int b, void* c, void* d, void* e, void* f, void* g);  // 14133d630
 extern "C" char DAT_141af0280[];
 extern "C" char DAT_141b58020[];
 
-extern "C" __declspec(safebuffers) void* sub_14133a960(Struct_14133a960_self* self, __int64 a2) {
+extern "C" __declspec(safebuffers) void* sub_14133a960(Struct_14133a960_self* self, __int64 other /* src: GUESS (medium) */) {
     char v6[1120];
-    void** v3 = (void**)bnet_CallbackParams_ctor_81040(v6, (char*)a2);
+    void** v3 = (void**)bnet_CallbackParams_ctor_81040(v6, (char*)other);
     unsigned long long len;
     if (self->unk18 == 0xFFFF) {
         len = 0xFFFFFFFFFFFFFFFFull;

@@ -10,7 +10,7 @@ struct Opaque_140336830_arg2;
 
 // Opaque_14035aaa0_unused2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14035aaa0_unused2;
-extern "C" void GetAmountSoldStolen_Condition(TESObjectREFR* a1, Opaque_140336830_arg2* a2, Opaque_140336830_arg3* a3, double* a4);
+extern "C" void GetAmountSoldStolen_Condition(TESObjectREFR* a1, Opaque_140336830_arg2* a2, Opaque_140336830_arg3* a3, double* outValue);
 
 extern "C" char sub_14035aaa0(
     SCRIPT_PARAMETER* self, /* src: GUESS (low) */

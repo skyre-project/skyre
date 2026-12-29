@@ -10,7 +10,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" unsigned BSTArray_PushBack_04d80(char* a1, unsigned long long* a2);  // 140904d80
+extern "C" unsigned BSTArray_PushBack_04d80(char* arr, unsigned long long* value);  // 140904d80
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 namespace {

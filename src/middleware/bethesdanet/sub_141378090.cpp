@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_141378090_a3) == 0x30, "Struct_141378090_a3 layout")
 }
 
 extern "C" void bnet_DownloadRequest_ctor_76c50(void* self, void* a2, void* v7);  // 141376c50
-extern "C" void* JsonWriter_ctor_07e40(void* buf, void* a3);  // 141407e40
-extern "C" void JsonWriter_assign(void* self, void* v8);  // 141378d60
+extern "C" void* JsonWriter_ctor_07e40(void* buf, void* value);  // 141407e40
+extern "C" void JsonWriter_assign(void* self, void* other);  // 141378d60
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" unsigned long long DAT_1420da488;

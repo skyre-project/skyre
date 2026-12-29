@@ -89,7 +89,7 @@ extern "C" void RefCountedObject_Release(long long p);  // 140aa2890
 extern "C" int hkString_strCmp(long long a, long long b);  // 140aa58f0
 extern "C" long long* DAT_143270908;
 extern "C" long long* DAT_143270910;
-extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsigned char same, long long p4, unsigned char p5) {
+extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsigned char same, long long p4, unsigned char flagRead /* src: GUESS (medium) */) {
     int variableIndex, unk1C;
     long long unk18, unk10;
     if (o->unk21 == 0) {
@@ -119,9 +119,9 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
     bool bVar4 = 0 < (int)s->unk58;
     bool bitMatches;
     if (unk1C == 5)
-        bitMatches = p5 == 0;
+        bitMatches = flagRead == 0;
     else
-        bitMatches = p5 == (o->unk24 & 1);
+        bitMatches = flagRead == (o->unk24 & 1);
     if (bitMatches && variableIndex != -1 && unk18 != 0) {
         unsigned* puVar16 = &((unsigned*)(((Struct_140b1ecb0_lVar17*)unk18)->unk10))[(long long)variableIndex];
         Struct_140b1ecb0_puVar10* memberAddress = (Struct_140b1ecb0_puVar10*)hkbVariableBindingSet_Binding_getMemberAddress(o, p4);
@@ -129,7 +129,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
         case 0: {
             unsigned char unk20 = o->unk20;
             if (unk20 == 0xff) {
-                sub_140b1f750(s, o, puVar16, variableIndex, &memberAddress->unk00, same, 0, p5);
+                sub_140b1f750(s, o, puVar16, variableIndex, &memberAddress->unk00, same, 0, flagRead);
             } else {
                 char unk22 = o->unk22;
                 unsigned bitMask = 1u << (unk20 & 0x1f);
@@ -140,7 +140,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
                     unk00 = (unsigned)(int)(short)memberAddress->unk00;
                 else if (unk22 == 7)
                     unk00 = memberAddress->unk00;
-                if (p5 == 0) {
+                if (flagRead == 0) {
                     unk00 = ((unsigned)(*puVar16 != 0) << (unk20 & 0x1f)) | (~bitMask & unk00);
                     if (unk22 == 3)
                         *(char*)memberAddress = unk00;
@@ -154,10 +154,10 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
             }
             break;
         }
-        case 1: hkbVariableBindingSetUtils_updateBindingInt8(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
-        case 2: hkbVariableBindingSetUtils_updateBindingInt16(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
-        case 3: TransferTypedSettingValue(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
-        case 4: hkbVariableBindingSetUtils_copyVariableToMemberInternal_float(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, p5); break;
+        case 1: hkbVariableBindingSetUtils_updateBindingInt8(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
+        case 2: hkbVariableBindingSetUtils_updateBindingInt16(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
+        case 3: TransferTypedSettingValue(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
+        case 4: hkbVariableBindingSetUtils_copyVariableToMemberInternal_float(s, o, puVar16, variableIndex, &memberAddress->unk00, same, bVar4, flagRead); break;
         case 5: {
             if (((long long*)(((Struct_140b1ecb0_lVar17*)unk18)->unk30))[(long long)(int)*puVar16] == 0) {
                 long long u13 = o->unk08;
@@ -191,7 +191,7 @@ extern "C" void sub_140b1ecb0(Struct_140b1ecb0_s* s, Struct_140aff450* o, unsign
         case 6:
         case 7:
         case 8:
-            if (p5 == 0) {
+            if (flagRead == 0) {
                 long long* pl = (long long*)&((Struct_140b1ecb0_unk20_el*)(((Struct_140b1ecb0_lVar17*)unk18)->unk20))[(long long)(int)*puVar16];
                 unk18 = pl[1];
                 *(long long*)memberAddress = *pl;

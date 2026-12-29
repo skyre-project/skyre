@@ -153,9 +153,9 @@ extern "C" void* DAT_1431f4e08;
 extern "C" char* DAT_1431f4e10;
 extern "C" unsigned int DAT_1431f4e20;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape_ctor_e2410(char* a1, char* a2, unsigned int a3);  // 140fe2410
+extern "C" BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape_ctor_e2410(char* self, char* a2, unsigned int a3);  // 140fe2410
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, char bit, char on);  // 1414e7ef0
-extern "C" char* BSDistantTreeShaderProperty_ctor(char* a1);  // 141558a80
+extern "C" char* BSDistantTreeShaderProperty_ctor(char* self);  // 141558a80
 namespace {
 
 struct TagScope {
@@ -219,12 +219,12 @@ extern "C" unsigned char DAT_1431f4de8;
 extern "C" struct NiAlphaProp* DAT_1431f4e00;
 extern "C" struct NiAlphaProp* DAT_143486718;
 extern "C" void BGSDistantTreeBlock_ReadTypes(void* a1);  // 14050b8b0
-extern "C" int FormatTerrainTreeLODPath(char* a1, unsigned int a2, const char* a3);  // 14051cb90
-extern "C" int BuildTerrainTreeLSTPath(char* a1, unsigned int a2, const char* a3);  // 14051cbc0
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* p4);  // 140eceac0
+extern "C" int FormatTerrainTreeLODPath(char* dst, unsigned int cap, const char* name);  // 14051cb90
+extern "C" int BuildTerrainTreeLSTPath(char* buffer, unsigned int bufferSize, const char* a3);  // 14051cbc0
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);  // 140eceac0
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* param_1);  // 140f014c0
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);  // 140f014c0
 extern "C" int BSTextureDB_Demand(char* param_1, long long* param_2, unsigned char param_3, char param_4, unsigned int param_5, unsigned char param_6, char param_7);  // 140fd39a0
 struct NiAlphaProp {
     void* vftable;
@@ -497,7 +497,7 @@ static_assert(sizeof(Struct_14050c410_extents) == 0x28, "Struct_14050c410_extent
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
-extern "C" BSTriShape* BSTriShape_Create(int a1, const void* a2, unsigned int a3, const NiPoint3* a4, const void* a5, const void* a6, const void* a7, const void* a8, const void* a9, const void* a10, const void* a11, const void* a12, const void* a13, const void* a14, const void* a15);
+extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const void* indices, unsigned int vertexCount, const NiPoint3* positions, const void* firstTexCoords, const void* secondTexCoords, const void* normals, const void* tangents, const void* bitangents, const void* colors, const void* boneWeights, const void* boneIndices, const void* extra0, const void* extra1, const void* extra2);
 namespace {
 struct TagScope_14050c410 {
     unsigned old;

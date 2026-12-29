@@ -96,10 +96,10 @@ static_assert(sizeof(Struct_140259d60_newNode) == 0x10, "Struct_140259d60_newNod
 }
 extern "C" float TESRegionPoint_GetDistanceSquared(const void* p, const void* q);  // 1402595a0
 extern "C" char TESRegionPoint_LineSegmentsIntersect(void* a, void* b, void* c, void* d);  // 140259680
-extern "C" void* BSSimpleList_TESRegionPoint_RemoveAll(Struct_140259d60* a1, long long (*a2)(void*, long long), long long a3);  // 14025b490
+extern "C" void* BSSimpleList_TESRegionPoint_RemoveAll(Struct_140259d60* listHead, long long (*callback)(void*, long long), long long callbackArg);  // 14025b490
 // Opaque_140259f70_nodeData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140259f70_nodeData;
-extern "C" float* TESRegionPointList_Find(void* a1, void* a2, float a3);  // 14025a430
+extern "C" float* TESRegionPointList_Find(void* self, void* needle, float tolerance);  // 14025a430
 extern "C" bool TESRegionPoint_PointLiesOnLine(const void* a, const void* b, const void* c, float d);  // 140259830
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 struct Opaque_14025a0e0_found;
@@ -160,7 +160,7 @@ struct Opaque_14025ac10_query;
 extern "C" float TESRegionPoint_XIntercept(void* a, void* b, float y);  // 140259640
 extern "C" void* NiPoint2_ctor(void* self);  // 140259190
 extern "C" bool NiPoint2_IsNearlyEqual(const void* a1, const void* a2);  // 1402592a0
-extern "C" float TESRegionPoint_GetDistance(const void* a1, const void* a2);  // 140259560
+extern "C" float TESRegionPoint_GetDistance(const void* self, const void* otherPoint);  // 140259560
 extern "C" bool TESRegionPointList_IsInsideRegion(void* self, void* pt);  // 14025ad80
 namespace {
 

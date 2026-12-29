@@ -134,12 +134,12 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void TES_CreateTextureImage(void* a, void* b, void** pp, void* c, unsigned char flag);  // 1401a44d0
 extern "C" int TESActorBase_GetSex(char* self);  // 1403afeb0
 extern "C" void TESNPC_CalculateBodyTintColor(char* self, float* out, char* effect, bool recompute);  // 1403bfe40
-extern "C" void* sub_1403c8870(char* a1, char* a2);
+extern "C" void* sub_1403c8870(char* self, char* outList);
 extern "C" void BSFaceGenManager_GetFaceGenModel(BSFaceGenManager* self, void* key, void* src, RefObj_140433120** out, bool load, bool flag);  // 140432630
-extern "C" long long BSFaceGenManager_SetHeadPartNormalMap(void* a1, void* a2, BSShaderProperty* a3);  // 1404337a0
+extern "C" long long BSFaceGenManager_SetHeadPartNormalMap(void* self, void* a2, BSShaderProperty* a3);  // 1404337a0
 extern "C" long long* NiPointer_NiSourceTexture_assign(long long** dst, long long* nv);  // 140434810
 extern "C" void BSFaceGenUtils_GenerateFaceTintTexture(void* a1, void* a2);  // 14043c530
-extern "C" void* GetActiveTintingTextureArray(char* a1);  // 14073f650
+extern "C" void* GetActiveTintingTextureArray(char* self);  // 14073f650
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -148,7 +148,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" void* NiSourceTexture_Create_f3b40(void* arg);  // 140ef3b40
 extern "C" void* BSGraphics_Renderer_CreateRenderTexture(void*, int a2, int a3);  // 14100d990
-extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long param_1, long long param_2);  // 1415237e0
+extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 extern "C" long long* BSLightingShaderMaterialFacegenTint_Ctor(long long* self);  // 141526e30
 extern "C" void BSLightingShaderMaterialFacegenTint_dtor_26e70(void** a);  // 141526e70
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
@@ -287,8 +287,8 @@ struct RefObj_140432ca0 {
     unsigned char unk98[0x1];           // 98 only its address is used: extent unknown
 };
 }
-extern "C" char BSFaceGenModel_CreateNewMesh(char* a1, char** a2);  // 1404352c0
-extern "C" char sub_1404354b0(char* a1, long long a2, char* a3, char** a4, float a5);
+extern "C" char BSFaceGenModel_CreateNewMesh(char* self, char** smartRef);  // 1404352c0
+extern "C" char sub_1404354b0(char* faceGenModel, long long a2, char* model, char** a4, float a5);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float BSFixedString_Release(void*);  // 140eb1100
 extern "C" void NiObjectNET_SetName(char* a, void* b);  // 140eeac80
@@ -372,18 +372,18 @@ struct ScrapArray {
 };
 static_assert(sizeof(ScrapArray) == 0x20, "retail BSScrapArray size");
 }
-extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* a1, char a2);  // 1401528e0
+extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* self, char flags);  // 1401528e0
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
-extern "C" unsigned long long TESModel_QueueTextures(char* a1, char* a2, int a3);  // 1401eb7e0
+extern "C" unsigned long long TESModel_QueueTextures(char* self, char* slot, int a3);  // 1401eb7e0
 extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet* self, unsigned id, QueuedFile* extra, bool flag);  // 14032dad0
-extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* param_1, void** param_2);  // 1403c39c0
-extern "C" long long BSFaceGenDB_TRI_QueuedHandles_AddRequest(char* a1, char* a2, void* a3);  // 140428340
-extern "C" char* BSAutoQueuedResourceCollection_arrow_34850(char* a1);  // 140434850
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* self, void** param_2);  // 1403c39c0
+extern "C" long long BSFaceGenDB_TRI_QueuedHandles_AddRequest(char* self, char* model, void* a3);  // 140428340
+extern "C" char* BSAutoQueuedResourceCollection_arrow_34850(char* self);  // 140434850
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
-extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned int a2, QueuedFile* a3);  // 140fc8380
-extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6990(char* a1, const char* a2, bool a3, char a4, unsigned a5, unsigned char a6);  // 140fd6990
+extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned int prio, QueuedFile* arg);  // 140fc8380
+extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6990(char* self, const char* name, bool a3, char a4, unsigned a5, unsigned char a6);  // 140fd6990
 extern "C" char vtbl_1417e2c48[];
 extern "C" char vtbl_1417e2ce8[];
 extern "C" char vtbl_1417e2dc8[];

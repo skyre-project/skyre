@@ -25,8 +25,8 @@ struct CSLock {
 }
 
 // sub_141291b80: lock this+0x40, conditionally run sub_1412915e0(this,this), unlock.
-extern "C" void sub_141291b80(Struct_141291b80_a1* a1, char a2) {
-    CSLock g((CRITICAL_SECTION*)&a1->unk40);
-    if (((char*)a1)[0x38] && !a2 && a1->unk30 == 0)
-        BSBizIntEventHelper_GetPersistentUuid(a1, a1);
+extern "C" void sub_141291b80(Struct_141291b80_a1* text /* src: GUESS (medium) */, char a2) {
+    CSLock g((CRITICAL_SECTION*)&text->unk40);
+    if (((char*)text)[0x38] && !a2 && text->unk30 == 0)
+        BSBizIntEventHelper_GetPersistentUuid(text, text);
 }

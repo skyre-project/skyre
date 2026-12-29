@@ -4,7 +4,7 @@ struct AutoRegisterCombatPathingRequestGeneric;
 
 // Opaque_14089b768_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14089b768_a1;
-extern "C" unsigned long long* AutoRegisterCombatPathingRequestGeneric_delete_93e30(AutoRegisterCombatPathingRequestGeneric* a1, char a2);  // 140893e30
+extern "C" unsigned long long* AutoRegisterCombatPathingRequestGeneric_delete_93e30(AutoRegisterCombatPathingRequestGeneric* self, char a2);  // 140893e30
 
 extern "C" unsigned long long* sub_14089b768(Opaque_14089b768_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatPathingRequestGeneric_delete_93e30((AutoRegisterCombatPathingRequestGeneric*)((char*)subobject - 0x10), deleteFlags);

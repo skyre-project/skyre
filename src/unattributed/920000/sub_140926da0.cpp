@@ -9,7 +9,7 @@ struct Struct_140926da0_lhs {
 static_assert(sizeof(Struct_140926da0_lhs) == 0x8, "Struct_140926da0_lhs layout");
 }
 
-extern "C" char* ItemChange_GetDisplayFullName(InventoryEntryData* param_1);  // 140229670
+extern "C" char* ItemChange_GetDisplayFullName(InventoryEntryData* self);  // 140229670
 
 // sub_140926da0: unsigned strcmp-like compare of two strings resolved via sub_140229670; returns -1/0/1.
 extern "C" int sub_140926da0(Struct_140926da0_lhs* lhs /* src: GUESS (low) */, Struct_140926da0_lhs* rhs /* src: GUESS (low) */) {

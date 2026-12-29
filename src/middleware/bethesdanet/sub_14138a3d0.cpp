@@ -18,7 +18,7 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" const char* bnet_User_GetText_Locked_05590(void* a1);  // 141305590
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_899b0(void* p);  // 1413899b0
-extern "C" unsigned long long* SystemNotificationsRequest_ctor(unsigned long long* a1, unsigned long long a2, void* a3, unsigned long long* a4);  // 141415e60
+extern "C" unsigned long long* SystemNotificationsRequest_ctor(unsigned long long* self, unsigned long long token, void* systems, unsigned long long* callback);  // 141415e60
 
 extern "C" void* (*DAT_143356368)(size_t);
 

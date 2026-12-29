@@ -23,7 +23,7 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_141327db0(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_141327db0(long long* a1, long long pair /* src: GUESS (medium) */, long long a3) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_141327db0_q* q = (Struct_141327db0_q*)a1[1];
     Pair v = {0, 0};
@@ -33,5 +33,5 @@ extern "C" long long sub_141327db0(long long* a1, long long a2, long long a3) {
     }
     v.q = (long long)q;
     v.p = a1[0];
-    return bnet_UgcModsStatsRequest_ctor(mem, &v, a2, a3);
+    return bnet_UgcModsStatsRequest_ctor(mem, &v, pair, a3);
 }

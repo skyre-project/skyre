@@ -52,8 +52,8 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" void* bnet_DeleteObject_1d4f0(void* p);  // 14131d4f0
-extern "C" Proxy* bnet_MakeOperation_AndQueueCallback_1f0b0(Proxy* a1, long long a2, long long* a3);  // 14131f0b0
-extern "C" void* bnet_SessionLoginTask_ctor(void* self, void* p, long long a3, void* r9, long long* a5, long long* a6);  // 1413b1b40
+extern "C" Proxy* bnet_MakeOperation_AndQueueCallback_1f0b0(Proxy* self, long long error, long long* callback);  // 14131f0b0
+extern "C" void* bnet_SessionLoginTask_ctor(void* self, void* p, long long a3, void* r9, long long* a5, long long* callback);  // 1413b1b40
 extern "C" long long DAT_143358f98;
 extern "C" void* (*DAT_143356368)(unsigned int);
 
@@ -86,7 +86,7 @@ struct Scope {
 };
 }
 
-extern "C" void** sub_141321280(void** object /* src: GUESS (low) */, unsigned long long a2, long long a3, long long* a4) {
+extern "C" void** sub_141321280(void** object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, long long a3, long long* a4) {
     if (!bnet_Library_IsRunning()) {
         struct {
             long long object;
@@ -101,8 +101,8 @@ extern "C" void** sub_141321280(void** object /* src: GUESS (low) */, unsigned l
         s.v21 = 0;
         s.v20 = 0;
         (*(void (**)(void*, void*))(*(char**)a4 + 0x18))(a4, &s.v20);
-        ((Struct_141321280_v20*)s.v20)->unk19E8 = a2;
-        bnet_UserRegistry_Find((Out*)&s.v22, a2);
+        ((Struct_141321280_v20*)s.v20)->unk19E8 = key;
+        bnet_UserRegistry_Find((Out*)&s.v22, key);
         if (g_bnet_Account_NoSession == s.v22.lo) {
             bnet_MakeOperation_AndQueueCallback_1f0b0((Proxy*)object, 0x3000000000000LL, &s.v20);
         } else {

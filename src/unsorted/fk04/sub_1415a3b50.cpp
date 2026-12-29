@@ -7,7 +7,7 @@
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
-extern "C" char* ResizeUInt32Vector(char** a1, unsigned long long a2);  // 14043dd90
+extern "C" char* ResizeUInt32Vector(char** vec, unsigned long long newCount);  // 14043dd90
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long size);  // 1415a97ec
 extern "C" void dtor_1415a3bf8(void*);
 

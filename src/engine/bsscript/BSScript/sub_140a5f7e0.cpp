@@ -13,7 +13,7 @@ extern "C" void BGSQuestObjective_SetState(void* a, int b);  // 14039b500
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" int DAT_1420bccc0;
-extern "C" void sub_140a5f7e0(VObj* a1, unsigned a2, TESQuest* a3, int a4, char a5);
+extern "C" void sub_140a5f7e0(VObj* a1, unsigned a2, TESQuest* objective, int objectiveId, char completed);
 
 extern "C" void sub_140a5f7e0(VObj* owner /* src: GUESS (low) */, unsigned targetId /* src: GUESS (low) */, TESQuest* objective /* src: GUESS (medium) */, int objectiveId /* src: GUESS (medium) */, char completed /* src: GUESS (medium) */) {
     char msg[1024];  // src: GUESS (medium)

@@ -7,7 +7,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 
 struct Arr;
-extern "C" unsigned BSTArray_PushBack12(Arr* a1, unsigned* a2);  // 1404c0500
+extern "C" unsigned BSTArray_PushBack12(Arr* array, unsigned* record);  // 1404c0500
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50

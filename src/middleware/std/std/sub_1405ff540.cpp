@@ -39,7 +39,7 @@ extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" void operator_delete_sized(void* p, unsigned size);  // 1415a743c
 extern "C" int sub_140609510(void* a, const char* b);
 
-extern "C" __int64 sub_1405ff540(char* a1, __int64 a2) {
+extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 size /* src: GUESS (low) */) {
     try {
         // splitlocal_fix: retail stack record rsp+0x30..0x144 {v14 +0x0, String +0x108, v16 +0x110} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v14[0x0 + 0x120];
@@ -55,7 +55,7 @@ extern "C" __int64 sub_1405ff540(char* a1, __int64 a2) {
         String = nullptr;
         nameLength = 0;
         Struct_1405ff540_obj* obj;
-        BSString_Assign_9ebc0(v14, a1, 0);
+        BSString_Assign_9ebc0(v14, src, 0);
         char* v3 = str_Empty_19;
         BSResource_NormalizePath(String ? String : str_Empty_19, v14, 0);
         if (String)
@@ -77,7 +77,7 @@ extern "C" __int64 sub_1405ff540(char* a1, __int64 a2) {
             if (String)
                 v3 = String;
             BSString_Assign_9ebc0((char*)&obj->unk38, v3, 0);
-            obj->unk150 = a2;
+            obj->unk150 = size;
             obj->unk158 = 0;
         } else {
             obj = nullptr;

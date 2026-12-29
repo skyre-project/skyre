@@ -9,7 +9,7 @@
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void BSSimpleList_TESPackage_AddTail(long long* a1, long long* a2, long long (*a3)(long long, long long), long long a4);  // 1404a30c0
+extern "C" void BSSimpleList_TESPackage_AddTail(long long* cursor, long long* src, long long (*makeNode)(long long, long long), long long a4);  // 1404a30c0
 extern "C" void sub_1404a31a0(void* a, void* b, unsigned long long c, unsigned long long d);
 extern "C" void BSSimpleList_RemoveAll_a32a0(void* a, unsigned long long b, unsigned long long c);  // 1404a32a0
 extern "C" MemoryManager DAT_14369a810;

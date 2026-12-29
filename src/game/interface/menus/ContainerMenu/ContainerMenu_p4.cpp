@@ -77,14 +77,14 @@ extern "C" unsigned DAT_143256180;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
-extern "C" void ActorEquipManager_ToggleEquipItem(char* a1, long long a2, long long* a3, long long a4, bool a5);  // 1406dd100
+extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
+extern "C" void ActorEquipManager_ToggleEquipItem(char* self, long long a2, long long* ev, long long a4, bool a5);  // 1406dd100
 extern "C" __int64 ItemList_GetSelectedItem(ItemList* a1);  // 140905290
-extern "C" void BookMenu_OpenBookMenu(BSStr* a1, BaseExtraList* a2, void* a3, char* a4, void* a5, void* a6, float a7, bool a8);  // 140907290
-extern "C" void* Inventory3DManager_GetModelTranslate(Inventory3DManager* a1, void* a2);  // 14093e360
-extern "C" void* Inventory3DManager_GetModelRotation(void* a1, void* a2);  // 14093e3d0
-extern "C" float Inventory3DManager_GetModelScale(Inventory3DManager* a1);  // 14093e430
-extern "C" void ItemList_FillItemReference(void* a1, void* a2);  // 140940270
+extern "C" void BookMenu_OpenBookMenu(BSStr* a1, BaseExtraList* a2, void* form, char* a4, void* a5, void* a6, float a7, bool a8);  // 140907290
+extern "C" void* Inventory3DManager_GetModelTranslate(Inventory3DManager* self, void* out);  // 14093e360
+extern "C" void* Inventory3DManager_GetModelRotation(void* self, void* a2);  // 14093e3d0
+extern "C" float Inventory3DManager_GetModelScale(Inventory3DManager* self);  // 14093e430
+extern "C" void ItemList_FillItemReference(void* a1, void* containerMenuItemEntry);  // 140940270
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 namespace {

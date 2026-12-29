@@ -211,7 +211,7 @@ struct Struct_140c263b0_info {
 static_assert(sizeof(Struct_140c263b0_info) == 0x118, "Struct_140c263b0_info layout");
 }
 
-extern "C" void hkMatrix3_TransformVector(__m128* a1, const __m128* a2, const __m128* a3);  // 140aa7140
+extern "C" void hkMatrix3_TransformVector(__m128* result, const __m128* columns, const __m128* vector);  // 140aa7140
 
 namespace {
 

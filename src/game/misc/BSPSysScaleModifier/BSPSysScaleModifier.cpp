@@ -54,7 +54,7 @@ struct TagScope {
 };
 }
 extern "C" void* BSTableCurve_ctor_07630(void* p);  // 141007630
-extern "C" int BSTableCurve_LoadBinary(BSTableCurve* a1, NiStream* a2);  // 141007790
+extern "C" int BSTableCurve_LoadBinary(BSTableCurve* self, NiStream* niStream);  // 141007790
 extern "C" long long BSTableCurve_SaveBinary(BSTableCurve* obj, NiStream* a2);  // 141007880
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

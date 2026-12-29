@@ -23,7 +23,7 @@ __forceinline char* CurSlot(char** a1) {
 }
 }
 
-extern "C" long long sub_140119620(char** a1, const char* a2, Struct_140119620_a3* a3) {
+extern "C" long long sub_140119620(char** a1, const char* text /* src: GUESS (medium) */, Struct_140119620_a3* a3) {
     // splitlocal_fix: retail stack record rsp+0x28..0x68 {local (retail v11) +0x0, v12 +0x38} as ONE object (were separate locals)
     alignas(16) unsigned char slf_local[0x8 + 0x40];
     using slf_local_t0 = char[0x38];
@@ -32,7 +32,7 @@ extern "C" long long sub_140119620(char** a1, const char* a2, Struct_140119620_a
     using slf_local_t1 = long long;
     slf_local_t1& v12 = *reinterpret_cast<slf_local_t1*>(slf_local + 0x8 + 0x38);
     static_assert(sizeof(slf_local_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
-    UI_Button3_SetText(CurSlot(a1), a2);
+    UI_Button3_SetText(CurSlot(a1), text);
     {
         char* e = CurSlot(a1);
         (*(void (**)(void*, bool))(*(char**)e + 0x30))(e, true);

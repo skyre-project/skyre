@@ -13,10 +13,10 @@ extern "C" unsigned int DAT_1420d5024;
 extern "C" char DAT_141acd380[];
 extern "C" char DAT_141acd328[];
 
-extern "C" long long sub_141270450(void* a1, const char* a2) {
-    if (a2) {
-        long long h = bnet_StringLength(a2);
-        return FixedString_Append_70500(a1, a2, h);
+extern "C" long long sub_141270450(void* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
+    if (text) {
+        long long h = bnet_StringLength(text);
+        return FixedString_Append_70500(self, text, h);
     }
     long long result = bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3);
     if (!(char)result) {

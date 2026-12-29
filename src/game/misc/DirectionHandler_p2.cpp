@@ -8,8 +8,8 @@
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_143210e30;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-extern "C" void* KeyEventQueue_AddEntry(void* self, unsigned int a2, unsigned int a3, unsigned char a4, unsigned int a5, unsigned char a6);  // 141172b70
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
+extern "C" void* KeyEventQueue_AddEntry(void* self, unsigned int eventType, unsigned int keyCode, unsigned char pressed, unsigned int wideChar, unsigned char modifiers);  // 141172b70
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 namespace {
 struct TagScope {
     unsigned* slot;

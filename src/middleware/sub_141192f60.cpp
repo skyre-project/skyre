@@ -10,7 +10,7 @@ static_assert(sizeof(Struct_141192f60_self) == 0x40, "Struct_141192f60_self layo
 }
 #pragma strict_gs_check(on)
 extern "C" char off_141AB7960[];
-extern "C" void* GHeapGranulator_ctor(void* self, void* sysAlloc, long long, long long, long long a5);  // 1411a4d50
+extern "C" void* GHeapGranulator_ctor(void* self, void* sysAlloc, long long, long long, long long headerPageSize);  // 1411a4d50
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" void* sub_141192f60(Struct_141192f60_self* self, void* sysAlloc /* src: GUESS (high) (handed to the granulator sub_1411a4d50 as its allocator) */) {

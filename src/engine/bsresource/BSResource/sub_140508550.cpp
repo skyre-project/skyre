@@ -24,7 +24,7 @@ extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, vo
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" unsigned int BSResource_ResolveEntryRef(void* a1, void* a2, const void* a3, void* a4, void* a5);  // 140508cc0
-extern "C" void BSResource_LoadDistantObjectBlock(void* a1, void* a2, const char* a3, BSResourceCacheSlot* a4, void* a5, unsigned char a6);  // 140507880
+extern "C" void BSResource_LoadDistantObjectBlock(void* self, void* unusedArg, const char* a3, BSResourceCacheSlot* path, void* a5, unsigned char a6);  // 140507880
 
 namespace {
 

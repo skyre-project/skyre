@@ -292,7 +292,7 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_140feaf60(void* unused, void** p2, void** p3);
+extern "C" void sub_140feaf60(void* unused, void** dst, void** src);
 extern "C" Struct_14100bac0* BSGraphics_Renderer_CreateVertexBuffer(char* self, unsigned size, void* src, unsigned stride, unsigned long long desc, bool flag);  // 14100d6f0
 extern "C" void DestroySkinPartitionNode(void* a1, long long* node);  // 14100d8d0
 extern "C" char DAT_143331f40[];
@@ -341,7 +341,7 @@ struct PartEntry {
 
 }
 extern "C" char NiSkinPartition_GetLevelActive(void* p, unsigned edx, unsigned r8);  // 140f085b0
-extern "C" int BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(BSGeometry* self, unsigned a2, unsigned a4);  // 14158a970
+extern "C" int BSLODMultiIndexTriShape_GetNumPrimitivesAtLodMode(BSGeometry* self, unsigned mode, unsigned indexSet);  // 14158a970
 
 // sub_1403cc770  name: HideHeadPartGeometry  // src: GUESS (confidence: medium) (hides geometry, or only its hair partition when dismemberable; inlined in LE map's HideHeadPartFunctor, same three arguments)
 // sub_1403cc770 -- if the object at this+0x130 derives from the class identified by DAT_14331d760 (RTTI chain via vcall 0x10), call sub_14021fe10 for each (code - bias) entry in its list with a flag derived from `flag` and other+0x130+0x1e; else toggle bit 0 of this+0xf4.

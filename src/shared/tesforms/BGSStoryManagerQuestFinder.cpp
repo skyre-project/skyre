@@ -119,7 +119,7 @@ extern "C" long long DAT_1421a05d0;
 extern "C" unsigned char DAT_1432043b8;  // a setting: ignore quests that have run lately
 extern "C" float DAT_14186a100;  // days in an hour
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0: hash
-extern "C" char BSTHashMap_Insert_37540(void* a1, void* a2, void* a3, void* a4);  // 140537540
+extern "C" char BSTHashMap_Insert_37540(void* map, void* key, void* value, void* a4);  // 140537540
 extern "C" bool BGSStoryManagerQuestNode_ShouldRunQuest(BGSStoryManagerQuestNode* a1, int a2, unsigned a3, unsigned char a4);  // 140538e50
 extern "C" float Calendar_GetDaysPassedExact(long long p);  // 140646020: Calendar: days passed
 extern "C" void BGSStoryManagerQuestNode_GetQuestHoursUntilReset(char* self, void* a, void* b, void* c);  // 1405376d0

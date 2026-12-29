@@ -285,13 +285,13 @@ static_assert(sizeof(Struct_140879080_dst) == 0x30, "Struct_140879080_dst layout
 struct Struct_14055f110;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, Struct_14055f110* out, unsigned n);
-extern "C" void* sub_140871190(void* a1, float a2);
+extern "C" void* sub_140871190(void* self, float a2);
 extern "C" __int64 CombatBehaviorAcquireItem_Enter(void* p);  // 140877130
 extern "C" unsigned int DAT_14369a278;
 extern "C" void sub_1408bc210(char* a);
 extern "C" void CombatBehaviorFindObject_SearchData_CheckLocation(char* self, char* out, char* p);  // 140878440
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
-extern "C" char* CombatBehaviorWatchTarget_ctor(char* a1, float a2, float a3, bool a4);  // 1408bb120
+extern "C" char* CombatBehaviorWatchTarget_ctor(char* self, float a2, float a3, bool a4);  // 1408bb120
 extern "C" float DAT_1417ed6a8;
 extern "C" char* CombatBehaviorEnableBlackboardFlag_ctor(char* a, char* b);  // 1408bb8c0
 extern "C" char* CombatBehaviorEnableBlackboardFlag_Enter(char* a);  // 1408bb8d0

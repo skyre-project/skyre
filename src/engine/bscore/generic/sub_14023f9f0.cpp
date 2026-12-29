@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14023f9f0_obj) == 0x1B8, "Struct_14023f9f0_obj layou
 
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" unsigned char BGSBipedObjectForm_FillsBipedSlot(BGSBipedObjectForm* p, int v);  // 1401d2170
-extern "C" unsigned long long ActorEquipManager_UnequipObject(void* param_1, long long param_2, TESBoundObject* param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, long long actor, TESBoundObject* item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" long long DAT_1431a42f8;
 
 // Calls ActorEquipManager::UnequipObject when the object's type byte matches and the check passes.

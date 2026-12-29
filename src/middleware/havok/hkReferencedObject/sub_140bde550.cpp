@@ -107,11 +107,12 @@ struct TempStr {
 }  // namespace
 
 struct Opaque_140bde550_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140bde550(void* a1, const char* a2, hkbCharacter* a3, Dst* a4, Opaque_140bde550_a5* a5, Struct_140bde550_a6* a6) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140bde550(void* a1, const char* path /* src: GUESS (medium) */, hkbCharacter* dst /* src: GUESS (medium) */, Dst* a4, Opaque_140bde550_a5* a5, Struct_140bde550_a6* a6) {
     LoaderGuard loader;
 
     typedef char* (*VCall3)(Loader*, void*, const char*, void*);
-    hkbProjectData* v10 = (hkbProjectData*)(*(VCall3*)((Struct_140bde550_vtbl*)loader.l.vtbl)->unk18)(&loader.l, a1, a2, hkbProjectDataClass);
+    hkbProjectData* desc = (hkbProjectData*)(*(VCall3*)((Struct_140bde550_vtbl*)loader.l.vtbl)->unk18)(&loader.l, a1, path, hkbProjectDataClass);
 
     if (loader.l.ptr68) {
         hkbHandlePointer_assign(a4, (char**)(loader.l.ptr68 + 8));
@@ -124,17 +125,17 @@ extern "C" long long sub_140bde550(void* a1, const char* a2, hkbCharacter* a3, D
     }
 
     long long v12 = 0;
-    if (v10 && v10->stringData != nullptr) {
-        v10->AddReference();
-        RefObj* v13 = (RefObj*)a3->projectData;
+    if (desc && desc->stringData != nullptr) {
+        desc->AddReference();
+        RefObj* v13 = (RefObj*)dst->projectData;
         if (v13) {
             hkReferencedObject_RemoveReference(v13);
         }
-        a3->projectData = v10;
-        hkReferencedObject_RemoveReference((RefObj*)v10);
-        BShkbUtils_LoadCharacterOfProject(a1, v10, a3, &loader.l.vtbl);
+        dst->projectData = desc;
+        hkReferencedObject_RemoveReference((RefObj*)desc);
+        BShkbUtils_LoadCharacterOfProject(a1, desc, dst, &loader.l.vtbl);
 
-        hkbCharacterSetup* v14 = a3->setup;
+        hkbCharacterSetup* v14 = dst->setup;
         if (v14) {
             hkbCharacterData* v15 = v14->data;
             if (v15) {
@@ -158,7 +159,7 @@ extern "C" long long sub_140bde550(void* a1, const char* a2, hkbCharacter* a3, D
                         s1.len = 0;
                         s2.ptr = nullptr;
                         s2.len = 0;
-                        SplitPathExtension(a2, &s1, &s2);
+                        SplitPathExtension(path, &s1, &s2);
                         const char* v19 = str_Empty_19;
                         if (s1.ptr) {
                             v19 = s1.ptr;
@@ -167,7 +168,7 @@ extern "C" long long sub_140bde550(void* a1, const char* a2, hkbCharacter* a3, D
                             TempStr ts(v19);
                             BSFixedString_MoveAssign(a5, (char*)ts.p);
                         }
-                        if (!sub_140be6440(a1, v10, a3, &loader.l)) {
+                        if (!sub_140be6440(a1, desc, dst, &loader.l)) {
                             v12 = 0;
                         }
                     }

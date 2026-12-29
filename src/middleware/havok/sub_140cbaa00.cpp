@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140cbaa00_v9) == 0x18, "Struct_140cbaa00_v9 layout")
 
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" char* hkDataObjectToNative_getNativeClass(char* a1, char* a2);  // 140cbb1e0
+extern "C" char* hkDataObjectToNative_getNativeClass(char* self, char* dataObject);  // 140cbb1e0
 extern "C" unsigned int hkClass_getObjectSize(char* a);  // 140ab1cb0
 extern "C" unsigned int hkClass_getNumDeclaredMembers(char* a);  // 140ab1ca0
 extern "C" char* hkClass_getParent_b16d0(char* a);  // 140ab16d0
@@ -43,12 +43,12 @@ extern "C" char* hkDataObject_getClass(char* a3, char* out);  // 140c5ae00
 extern "C" int sub_140c5b550(char* h, void* key);
 extern "C" void sub_140c5b540(char* h, int idx, void* out);
 extern "C" void hkDataClass_dtor(char* h);  // 140c5b3e0
-extern "C" long long hkDataObject_at_5ad50(char* a3, char* out, void* key);  // 140c5ad50
+extern "C" long long hkDataObject_at_5ad50(char* self, char* out, void* key);  // 140c5ad50
 extern "C" int hkClassMember_getCstyleArraySize(char* a);  // 140ab1060
 extern "C" int hkClassMember_getSizeInBytes(Struct_140cbaa00* a);  // 140ab0ae0
 extern "C" long long hkClassMember_getClass(char* a);  // 140ab1040
-extern "C" int hkDataObjectToNative_setNativeValue(Struct_140cbd6e0* a1, char* a2, int kind, char* arr, long long x, int flag, char* a7);
-extern "C" int CopyValueToNative(Struct_140cbd6e0* a1, char* a2, int kind, long long e, long long x, int flag, char* a7);  // 140cbd300
+extern "C" int hkDataObjectToNative_setNativeValue(Struct_140cbd6e0* a1, char* a2, int kind, char* arr, long long x, int flag, char* pending);
+extern "C" int CopyValueToNative(Struct_140cbd6e0* self, char* destination, int kind, long long e, long long x, int flag, char* pending);  // 140cbd300
 extern "C" char* hkDataObject_Value_asArray(char* src, char* out);  // 140c5ac30
 extern "C" char* hkDataObject_Value_asObject(char* src, char* out);  // 140c5ac60
 extern "C" int hkDataArray_getSize(char* h);  // 140c5b160
@@ -56,12 +56,12 @@ extern "C" char* hkDataArray_at(char* h, char* out, int idx);  // 140c5b1a0
 extern "C" char* hkDataArray_Value_asObject(char* e, char* out);  // 140c5b010
 extern "C" void hkRefPtr_Release(char* h);  // 140c5aa10
 extern "C" void hkDataArray_dtor(char* h);  // 140c5b120
-extern "C" long long hkDataObjectToNative_getMemberClassAndCheck(char* a1, char* a2, char* a3);  // 140cbd1f0
-extern "C" unsigned int hkDataObjectToNative_copyIntoNativeArray(char* a1, char* a2, Struct_140cbaa00* a3, char* a4, char* a5);  // 140cbb230
+extern "C" long long hkDataObjectToNative_getMemberClassAndCheck(char* self, char* member, char* obj);  // 140cbd1f0
+extern "C" unsigned int hkDataObjectToNative_copyIntoNativeArray(char* self, char* destination, Struct_140cbaa00* member, char* array, char* copied);  // 140cbb230
 extern "C" int hkDataObjectToNative_setNativeEnum(char* a1, char* a2, Struct_140cbaa00* a3, char* a4, char* a5);  // 140cbd190
 extern "C" unsigned int hkDataObjectToNative_FillRelArray(char* a1, char* a2, Struct_140cbaa00* a3, char* a4, char* a5, char* a6, char* a7);  // 140cbc460
 extern "C" void hkString_memSet(void* p, int v, unsigned n);  // 140aa5f90
-extern "C" long long hkDataObjectToNative_CopyInfoOut_addAlloc(char* a1, long long a2, int a3);  // 140cbdac0
+extern "C" long long hkDataObjectToNative_CopyInfoOut_addAlloc(char* self, long long a2, int a3);  // 140cbdac0
 
 namespace {
 struct Probe {  // 0x30 byte scratch (rbp-0x20)
@@ -76,21 +76,22 @@ inline bool stopKind(char* m) {
 }
 }  // namespace
 
-extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* destination /* src: GUESS (medium) */, char* dataObject /* src: GUESS (medium) */, char* pending /* src: GUESS (medium) */) {
     int v5 = 0;
-    char* v64 = hkDataObjectToNative_getNativeClass((char*)a1, a3);
+    char* v64 = hkDataObjectToNative_getNativeClass((char*)a1, dataObject);
     char* v6 = v64;
-    long long v68 = (long long)(a2 + ((long long)(int)(hkClass_getObjectSize(v64) + 0xf) & ~0xfll));
+    long long v68 = (long long)(destination + ((long long)(int)(hkClass_getObjectSize(v64) + 0xf) & ~0xfll));
     if (!v64) return v5;
     for (;;) {
         int v58 = 0;
         if ((int)hkClass_getNumDeclaredMembers(v6) > 0) {
             for (;;) {
                 Struct_140cbaa00* v8 = (Struct_140cbaa00*)hkClass_getDeclaredMember(v6, v58);
-                Struct_140cbaa00_v9* v9 = (Struct_140cbaa00_v9*)(a2 + v8->unk1E);
+                Struct_140cbaa00_v9* v9 = (Struct_140cbaa00_v9*)(destination + v8->unk1E);
                 int kind = v8->unk18;
                 bool process = false;
-                if (sub_140c5aeb0(a3, v8->unk00)) {
+                if (sub_140c5aeb0(dataObject, v8->unk00)) {
                     process = true;
                 } else {
                     Probe pr;
@@ -101,10 +102,10 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                     pr.d = 0;
                     pr.q = 0;
                     void* key = v8->unk00;
-                    int idx = sub_140c5b550(hkDataObject_getClass(a3, h1), key);
+                    int idx = sub_140c5b550(hkDataObject_getClass(dataObject, h1), key);
                     hkDataClass_dtor(h1);
                     if (idx > -1) {
-                        sub_140c5b540(hkDataObject_getClass(a3, h2), idx, &pr);
+                        sub_140c5b540(hkDataObject_getClass(dataObject, h2), idx, &pr);
                         hkDataClass_dtor(h2);
                     }
                     if (v8->unk18 == 0x16) ((Struct_140cbaa00_v9_2*)v9)->unk0C = 0x80000000;
@@ -114,8 +115,8 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                         process = true;
                 }
                 if (process) {
-                    alignas(16) char v60[16];
-                    hkDataObject_at_5ad50(a3, v60, v8->unk00);
+                    alignas(16) char holder[16];
+                    hkDataObject_at_5ad50(dataObject, holder, v8->unk00);
                     int dv = hkClassMember_getCstyleArraySize((char*)v8);
                     int div = 1;
                     if (dv) div = dv;
@@ -152,9 +153,9 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                     case 0x21:
                         if (div == 1) {
                             long long x = hkClassMember_getClass((char*)v8);
-                            v5 = hkDataObjectToNative_setNativeValue(a1, (char*)v9, kind, v60, x, flag, a4);
+                            v5 = hkDataObjectToNative_setNativeValue(a1, (char*)v9, kind, holder, x, flag, pending);
                         } else {
-                            hkDataObject_Value_asArray(v60, hh);
+                            hkDataObject_Value_asArray(holder, hh);
                             int i = 0;
                             if (hkDataArray_getSize(hh) > 0) {
                                 int off = 0;
@@ -162,7 +163,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                                     if (v5) break;
                                     long long x = hkClassMember_getClass((char*)v8);
                                     long long e = (long long)hkDataArray_at(hh, buf, i);
-                                    v5 = CopyValueToNative(a1, (char*)v9 + off, kind, e, x, flag, a4);
+                                    v5 = CopyValueToNative(a1, (char*)v9 + off, kind, e, x, flag, pending);
                                     ++i;
                                     off += quot;
                                 } while (i < hkDataArray_getSize(hh));
@@ -174,16 +175,16 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                         unsigned char sub = v8->unk19;
                         if (sub == 2) {
                             if (div == 1) {
-                                v5 = hkDataObjectToNative_setNativeValue(a1, (char*)v9, 0x1d, v60, 0, flag, a4);
+                                v5 = hkDataObjectToNative_setNativeValue(a1, (char*)v9, 0x1d, holder, 0, flag, pending);
                             } else {
-                                hkDataObject_Value_asArray(v60, hh);
+                                hkDataObject_Value_asArray(holder, hh);
                                 int i = 0;
                                 if (hkDataArray_getSize(hh) > 0) {
                                     int off = 0;
                                     do {
                                         if (v5) break;
                                         long long e = (long long)hkDataArray_at(hh, buf, i);
-                                        v5 = CopyValueToNative(a1, (char*)v9 + off, 0x1d, e, 0, flag, a4);
+                                        v5 = CopyValueToNative(a1, (char*)v9 + off, 0x1d, e, 0, flag, pending);
                                         ++i;
                                         off += quot;
                                     } while (i < hkDataArray_getSize(hh));
@@ -192,12 +193,12 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                             }
                         } else if (sub == 0x19) {
                             if (div == 1) {
-                                char* r = hkDataObject_Value_asObject(v60, h2);
+                                char* r = hkDataObject_Value_asObject(holder, h2);
                                 long long x = hkDataObjectToNative_getMemberClassAndCheck((char*)a1, (char*)v8, r);
-                                v5 = hkDataObjectToNative_setNativeValue(a1, (char*)v9, kind, v60, x, flag, a4);
+                                v5 = hkDataObjectToNative_setNativeValue(a1, (char*)v9, kind, holder, x, flag, pending);
                                 hkRefPtr_Release(h2);
                             } else {
-                                hkDataObject_Value_asArray(v60, hh);
+                                hkDataObject_Value_asArray(holder, hh);
                                 int i = 0;
                                 if (hkDataArray_getSize(hh) > 0) {
                                     int off = 0;
@@ -208,7 +209,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                                         char* r = hkDataArray_Value_asObject(e, h2);
                                         long long x = hkDataObjectToNative_getMemberClassAndCheck((char*)a1, (char*)v8, r);
                                         long long e2 = (long long)hkDataArray_at(hh, buf2, i);
-                                        v5 = CopyValueToNative(a1, (char*)v9 + off, kind, e2, x, flag, a4);
+                                        v5 = CopyValueToNative(a1, (char*)v9 + off, kind, e2, x, flag, pending);
                                         hkRefPtr_Release(h2);
                                         off += quot;
                                         ++i;
@@ -225,19 +226,19 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                             ret1 = true;
                             break;
                         }
-                        v5 = hkDataObjectToNative_copyIntoNativeArray((char*)a1, (char*)v9, v8, hkDataObject_Value_asArray(v60, hh), a4);
+                        v5 = hkDataObjectToNative_copyIntoNativeArray((char*)a1, (char*)v9, v8, hkDataObject_Value_asArray(holder, hh), pending);
                         hkDataArray_dtor(hh);
                         break;
                     case 0x18:
                     case 0x1f:
-                        v5 = hkDataObjectToNative_setNativeEnum((char*)a1, (char*)v9, v8, v60, v64);
+                        v5 = hkDataObjectToNative_setNativeEnum((char*)a1, (char*)v9, v8, holder, v64);
                         break;
                     case 0x1b: {
                         if (a1->unk08) {
                             ret1 = true;
                             break;
                         }
-                        hkDataObject_Value_asArray(v60, hh);
+                        hkDataObject_Value_asArray(holder, hh);
                         char* e0 = hkDataArray_at(hh, buf, 0);
                         char* r = hkDataArray_Value_asObject(e0, h2);
                         v9->unk00 = hkDataObjectToNative_getMemberClassAndCheck((char*)a1, (char*)v8, r);
@@ -251,7 +252,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                         void* p = heap->bufAlloc(&sz);
                         *(void**)&v9->unk08 = p;
                         hkString_memSet(p, 0, sz);
-                        hkDataObjectToNative_CopyInfoOut_addAlloc(a4, v9->unk08, esize * v9->unk10);
+                        hkDataObjectToNative_CopyInfoOut_addAlloc(pending, v9->unk08, esize * v9->unk10);
                         int i = 0;
                         if (v9->unk10 > 0) {
                             int off = 0;
@@ -260,7 +261,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                                 char* dst = (char*)(long long)off + v9->unk08;
                                 char* e = hkDataArray_at(hh, buf, i);
                                 char* rr = hkDataArray_Value_asObject(e, h2);
-                                v5 = sub_140cbaa00(a1, dst, rr, a4);
+                                v5 = sub_140cbaa00(a1, dst, rr, pending);
                                 hkRefPtr_Release(h2);
                                 ++i;
                                 off += esize;
@@ -274,7 +275,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* a1, char* a2, char* a3, char* a4)
                             ret1 = true;
                             break;
                         }
-                        v5 = hkDataObjectToNative_FillRelArray((char*)a1, (char*)v9, v8, hkDataObject_Value_asArray(v60, hh), a4, (char*)&v68, a2);
+                        v5 = hkDataObjectToNative_FillRelArray((char*)a1, (char*)v9, v8, hkDataObject_Value_asArray(holder, hh), pending, (char*)&v68, destination);
                         hkDataArray_dtor(hh);
                         break;
                     default:

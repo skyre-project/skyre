@@ -21,7 +21,7 @@ struct Pair {
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* bnet_Mods_GetReleaseNotesRequest_ctor_5b3f0(void* a1, long long* a2, unsigned char* a3, const wchar_t* a4);  // 14135b3f0
+extern "C" void* bnet_Mods_GetReleaseNotesRequest_ctor_5b3f0(void* self, long long* a2, unsigned char* a3, const wchar_t* a4);  // 14135b3f0
 
 extern "C" long long sub_1412d8c20(void** a1, void* a2, void* a3) {
     void* v6 = g_bnet_ModDetails_dtor_pItem(0x23040);

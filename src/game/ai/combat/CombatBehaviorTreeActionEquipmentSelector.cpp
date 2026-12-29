@@ -8,10 +8,10 @@
 extern "C" void* CombatBehaviorSequence_Create();  // 140878770
 extern "C" void* CombatBehaviorEquipObject_Create();  // 14087be90
 extern "C" void* CombatBehaviorRepeat_Create();  // 14087bf20
-extern "C" char CombatBehaviorEquipContext_CheckEquipmentChanged(void* a1);  // 14088ccf0
-extern "C" char CombatBehaviorEquipContext_CanEquipItem(void* a1);  // 14088cde0
-extern "C" char CombatBehaviorEquipContext_EquipItem(char* a1);  // 14088ce20
-extern "C" int sub_14088ce80(void* a1);
+extern "C" char CombatBehaviorEquipContext_CheckEquipmentChanged(void* self);  // 14088ccf0
+extern "C" char CombatBehaviorEquipContext_CanEquipItem(void* self);  // 14088cde0
+extern "C" char CombatBehaviorEquipContext_EquipItem(char* self);  // 14088ce20
+extern "C" int sub_14088ce80(void* self);
 extern "C" char vtbl_141958b58[];  // CombatBehaviorDynamicConditionalNode
 extern "C" char vtbl_141958c08[];  // CombatBehaviorChildSelector<ValueChildSelector>
 extern "C" char vtbl_141958d68[];  // CombatBehaviorEquipRangedWeapon

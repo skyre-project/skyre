@@ -6,10 +6,10 @@ extern "C" char DAT_141ae7a98[];
 extern "C" long long DAT_1433513f0;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141304370(void* a1, char a2) {
-    *(void**)a1 = bnet_Operation_CounterBase_vftable;
+extern "C" void* sub_141304370(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = bnet_Operation_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1LL);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 8);
-    return a1;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 8);
+    return self;
 }

@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140cf5820_a2) == 0x60, "Struct_140cf5820_a2 layout")
 extern "C" void GFxValue_ReleaseManagedValue(GFxValue*);  // 140cf6e60
 extern "C" void GFxMovieRoot_ASValue2GFxValue(void*, void*, void*, GFxValue*);  // 140cf3700
 
-extern "C" char sub_140cf5820(void** a1, Struct_140cf5820_a2* a2, int a3, GFxValue* a4) {
+extern "C" char sub_140cf5820(void** a1, Struct_140cf5820_a2* a2, int a3, GFxValue* tag /* src: GUESS (medium) */) {
     long long idx = a3;
-    if ((a4->Type >> 6) & 1)
-        GFxValue_ReleaseManagedValue(a4);
-    a4->Type = 0;
+    if ((tag->Type >> 6) & 1)
+        GFxValue_ReleaseManagedValue(tag);
+    tag->Type = 0;
     char* p = a2 ? (char*)&a2->unk58 : (char*)(unsigned long long)0x78;
     if ((unsigned)a3 >= *(unsigned*)p)
         return 0;
@@ -30,6 +30,6 @@ extern "C" char sub_140cf5820(void** a1, Struct_140cf5820_a2* a2, int a3, GFxVal
         return 0;
     char* obj = *(char**)&((GFxMovieRoot*)(*a1))->pLevel0Movie;
     void* r = (*(void* (**)(void*))(*(char**)obj + 0xe0))(obj);
-    GFxMovieRoot_ASValue2GFxValue(*a1, r, v10, a4);
+    GFxMovieRoot_ASValue2GFxValue(*a1, r, v10, tag);
     return 1;
 }

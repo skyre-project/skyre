@@ -28,28 +28,28 @@ extern "C" int DAT_1432664f4;
 
 extern "C" void hkpEntity_addEntityListener(hkpRigidBody* self, void* p);  // 140b4abb0
 extern "C" void hkpWorldObject_SetProperty(hkpWorldObject* self, int key, void* val);  // 140b5d6d0
-extern "C" void BShkbAnimationGraph_SetGraphVariableFloat_a4310(char* obj, char* a2);  // 140ba4310
+extern "C" void BShkbAnimationGraph_SetGraphVariableFloat_a4310(char* obj, char* world);  // 140ba4310
 
-extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* a1, hkpRigidBody* a2) {
-    *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    (*(void**)a1) = hkpTriggerVolume_vftable;
-    ((Struct_140ba38d0_a1*)a1)->unk10 = hkpTriggerVolume_vftable_10;
-    ((Struct_140ba38d0_a1*)a1)->unk18 = hkpTriggerVolume_vftable_18;
-    ((Struct_140ba38d0_a1*)a1)->unk20 = hkpTriggerVolume_vftable_20;
-    a1->overlappingBodies.data = 0;
-    a1->overlappingBodies.size = 0;
-    a1->overlappingBodies.capacityAndFlags = 0x80000000;
-    a1->eventQueue.data = 0;
-    a1->eventQueue.size = 0;
-    a1->eventQueue.capacityAndFlags = 0x80000000;
-    a1->triggerBody = a2;
-    a1->sequenceNumber = 0;
-    a2->AddContactListener(&((Struct_140ba38d0_a1*)a1)->unk10);
-    hkpEntity_addEntityListener(a2, &((Struct_140ba38d0_a1*)a1)->unk20);
-    hkpWorldObject_SetProperty(a2, 0x1310, a1);
+extern "C" hkpTriggerVolume* sub_140ba38d0(hkpTriggerVolume* val /* src: GUESS (medium) */, hkpRigidBody* a2) {
+    *(unsigned int*)&val->memSizeAndFlags = 0x1ffff;
+    (*(void**)val) = hkpTriggerVolume_vftable;
+    ((Struct_140ba38d0_a1*)val)->unk10 = hkpTriggerVolume_vftable_10;
+    ((Struct_140ba38d0_a1*)val)->unk18 = hkpTriggerVolume_vftable_18;
+    ((Struct_140ba38d0_a1*)val)->unk20 = hkpTriggerVolume_vftable_20;
+    val->overlappingBodies.data = 0;
+    val->overlappingBodies.size = 0;
+    val->overlappingBodies.capacityAndFlags = 0x80000000;
+    val->eventQueue.data = 0;
+    val->eventQueue.size = 0;
+    val->eventQueue.capacityAndFlags = 0x80000000;
+    val->triggerBody = a2;
+    val->sequenceNumber = 0;
+    a2->AddContactListener(&((Struct_140ba38d0_a1*)val)->unk10);
+    hkpEntity_addEntityListener(a2, &((Struct_140ba38d0_a1*)val)->unk20);
+    hkpWorldObject_SetProperty(a2, 0x1310, val);
     hkpWorldObject_SetProperty(a2, 0x1130, (void*)(intptr_t)DAT_1432664f4);
     if (a2->world)
-        BShkbAnimationGraph_SetGraphVariableFloat_a4310((char*)a1, (char*)a2->world);
-    a1->AddReference();
-    return a1;
+        BShkbAnimationGraph_SetGraphVariableFloat_a4310((char*)val, (char*)a2->world);
+    val->AddReference();
+    return val;
 }

@@ -14,14 +14,14 @@ extern "C" void* std_vector_dtor_5e680(void* p);  // 14135e680
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14135e0d0(Struct_14135e0d0_a1* a1) {
+extern "C" void* sub_14135e0d0(Struct_14135e0d0_a1* answer /* src: GUESS (medium) */) {
     void* result = 0;
-    if (a1) {
-        result = std_vector_dtor_5e680(&a1->unk28);
+    if (answer) {
+        result = std_vector_dtor_5e680(&answer->unk28);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(void*))result)(a1);
+                return ((void* (*)(void*))result)(answer);
         }
     }
     return result;

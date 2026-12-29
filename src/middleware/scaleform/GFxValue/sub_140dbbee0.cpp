@@ -50,7 +50,7 @@ extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
 extern "C" void GMsgFormat_FormatD1_int(char* self, const int* val);  // 140dbc910
-extern "C" void GMsgFormat_FormatD1_char_const(long long param_1, unsigned long long* param_2);  // 140dbca00
+extern "C" void GMsgFormat_FormatD1_char_const(long long self, unsigned long long* param_2);  // 140dbca00
 extern "C" Obj* GASStringManager_CreateStringNode_09c80(void* mgr, const char* str);  // 140d09c80
 
 extern "C" void sub_140dbbee0(void** a1) {

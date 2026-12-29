@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void bnet_SharedOperation_GetUser(long long a, void* out);  // 141305700
-extern "C" void bnet_StartSessionRequest_f5e40(long long a1, long long, long long obj, void* blk, long long a3, long long a4);  // 1412f5e40
+extern "C" void bnet_StartSessionRequest_f5e40(long long a1, long long, long long obj, void* blk, long long ticks, long long a4);  // 1412f5e40
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);
 
@@ -25,7 +25,7 @@ struct OptBlk {
 };
 }
 
-extern "C" long long sub_1412f6dd0(long long a1, long long a2, long long a3, long long a4) {
+extern "C" long long sub_1412f6dd0(long long a1, long long a2, long long ticks /* src: GUESS (medium) */, long long a4) {
     SpPair sp;
     OptBlk blk;
     sp.p = a1;
@@ -35,7 +35,7 @@ extern "C" long long sub_1412f6dd0(long long a1, long long a2, long long a3, lon
     blk.v15 = 0;
     blk.v13 = 1;
     bnet_SharedOperation_GetUser(a2, &sp);
-    bnet_StartSessionRequest_f5e40(a1, 1, sp.p, &blk, a3, a4);
+    bnet_StartSessionRequest_f5e40(a1, 1, sp.p, &blk, ticks, a4);
     volatile long* controlBlock = sp.cb;
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {

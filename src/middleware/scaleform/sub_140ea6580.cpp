@@ -43,7 +43,7 @@ struct HidCapsLocal {
 };
 }
 
-extern "C" long long sub_140ea6580(int a1, char* a2, unsigned short a3) {
+extern "C" long long sub_140ea6580(int a1, char* src /* src: GUESS (medium) */, unsigned short size /* src: GUESS (medium) */) {
     Struct_140ea6580_p* p = (Struct_140ea6580_p*)g_PadDevices;
     while (!*(void**)p || p->unk08 != a1) {
         p = (Struct_140ea6580_p*)((__int64)p + 0x1e8);
@@ -62,10 +62,10 @@ extern "C" long long sub_140ea6580(int a1, char* a2, unsigned short a3) {
     crt_memset(&caps, 0, sizeof(caps));
     if (HidP_GetCaps_b9418(pd, &caps) == 0x110000) {
         unsigned int outLen = caps.OutputReportByteLength;
-        unsigned int v7 = a3;
+        unsigned int v7 = size;
         unsigned int nbw = 0x4E;
         unsigned int v6;
-        if (outLen < (unsigned int)a3) {
+        if (outLen < (unsigned int)size) {
             v6 = 0x80010028;
         } else {
             char* buf;
@@ -76,14 +76,14 @@ extern "C" long long sub_140ea6580(int a1, char* a2, unsigned short a3) {
             if (buf) {
                 crt_memset(buf, 0, outLen);
                 if (outLen <= 0x20) {
-                    crt_memcpy(buf, a2, a3);
+                    crt_memcpy(buf, src, size);
                     buf[0] = 5;
                 } else {
                     if (outLen < nbw)
                         goto fail;
                     *(unsigned short*)buf = 0xC011;
                     buf[2] = 0;
-                    crt_memcpy(buf + 3, a2 + 1, a3 - 1);
+                    crt_memcpy(buf + 3, src + 1, size - 1);
                     *(unsigned int*)(buf + nbw - 4) = libScePad_ReportChecksum(0xA2, buf, nbw);
                 }
                 {

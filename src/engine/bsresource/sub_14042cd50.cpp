@@ -63,7 +63,7 @@ struct Struct_14042cd50_ref {
 };
 }
 #include "skd_ints.h"
-extern "C" unsigned int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_OpenEntryStream(void* a1, void* a3, const char* a2, void* x, void* outp);  // 14042e280
+extern "C" unsigned int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_OpenEntryStream(void* a1, void* key, const char* createArg, void* x, void* outp);  // 14042e280
 extern "C" void BSResource_Entry_DecRef(void* old);  // 14042f1b0
 extern "C" void BSFaceGenDB_TRI_DBTraits_Create(void* pp, const char* a2, void* a5, void* slot);  // 140427a20
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100

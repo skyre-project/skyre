@@ -48,7 +48,7 @@ __forceinline char* Take(Arena* ar) {
 }
 }
 
-extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsigned long long* a4) {
+extern "C" long long sub_140d1ad40(void* src /* src: GUESS (medium) */, const char* fmt /* src: GUESS (medium) */, long long a3, unsigned long long* extra /* src: GUESS (medium) */) {
     // retail: ONE formatter object at rsp+0x20 (0x3f8): state +0, bump arena at +0x1e0 (Hex-Rays v22, rsp+0x200);
     // the constructor sub_140d70350 initialises all of it (arena top / remaining included)
     struct {
@@ -59,8 +59,8 @@ extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsig
     static_assert(offsetof(decltype(fm), ar) == 0x1e0 && sizeof(fm) == 0x3f8, "formatter layout");
     Iter& it = fm.it;
     Arena& ar = fm.ar;
-    GMsgFormat_ctor((char*)&it, a1);
-    GMsgFormat_Parse((char*)&it, a2);
+    GMsgFormat_ctor((char*)&it, src);
+    GMsgFormat_Parse((char*)&it, fmt);
     while (GMsgFormat_NextFormatter((char*)&it)) {
         char* p = Take(&ar);
         char* obj = p ? sub_140d70550(p, (char*)&it, a3) : 0;
@@ -69,7 +69,7 @@ extern "C" long long sub_140d1ad40(void* a1, const char* a2, long long a3, unsig
     ++it.flag;
     while (GMsgFormat_NextFormatter((char*)&it)) {
         char* p = Take(&ar);
-        char* obj = p ? GStrFormatter_ctor(p, (char*)&it, *a4) : 0;
+        char* obj = p ? GStrFormatter_ctor(p, (char*)&it, *extra) : 0;
         GMsgFormat_AddFormatter((char*)&it, obj, 1);
     }
     ++it.flag;

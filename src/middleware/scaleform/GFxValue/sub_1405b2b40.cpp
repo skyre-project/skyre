@@ -3,7 +3,7 @@
 // Nothing happens if the entry has no content id or is syncing already.
 #include "mods_sync_request.h"
 
-extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_551e0(char* a1, char* a2, char* a3);  // 1412551e0
+extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_551e0(char* self, char* content, char* onResult);  // 1412551e0
 
 extern "C" void sub_1405b2b40(const gfx::PlayerValue* entry /* src: GUESS (high) (the GFxValue of the list entry) */) {
     mods::RequestChange(*entry, "followSyncing", mods::kRequestUnfollow, BSPlatform_BSBethesdaPlatform_UpdateContentPreference_551e0);

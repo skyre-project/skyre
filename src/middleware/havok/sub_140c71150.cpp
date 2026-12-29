@@ -4,7 +4,7 @@
 // sub_140c71150: copy 16 bytes from sub_140c5adb0(a2,&tmp) into a local and forward to sub_140c711d0(a1,&local,-1).
 #include <emmintrin.h>
 
-extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(void* a1, void* p, int n);  // 140c711d0
+extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(void* self, void* p, int n);  // 140c711d0
 extern "C" void* hkDataObject_getHandle(void* a, void* out);  // 140c5adb0
 
 struct Opaque_140c71150_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

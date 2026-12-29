@@ -52,7 +52,7 @@ struct RefGuard {
 extern "C" unsigned PathingRequestOptimalLocation_GetClassType();  // 1404f8d00
 extern "C" unsigned char PathBuilderOptimalLocation_BuildOptimalLocationPath(char** p, volatile long** q);  // 140503a30
 extern "C" int PathingRequestSafeStraightLine_GetClassType();  // 1404f93e0
-extern "C" unsigned char PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(char** slot, volatile long** a3);  // 140504230
+extern "C" unsigned char PathBuilderSafeStraightLine_BuildPathToSafeStraightLine(char** slot, volatile long** outPath);  // 140504230
 namespace {
 struct RefHold {
     char* h;

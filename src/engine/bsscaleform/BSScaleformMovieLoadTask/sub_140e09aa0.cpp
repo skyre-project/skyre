@@ -75,15 +75,15 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" int GFxStream_ReadMatrix(Struct_140d271d0* a1, void* a2);  // 140d78d90
-extern "C" int GFxStream_ReadRect(Struct_140d271d0* a1, float* a2);  // 140d79150
+extern "C" int GFxStream_ReadMatrix(Struct_140d271d0* self, void* matrix2D);  // 140d78d90
+extern "C" int GFxStream_ReadRect(Struct_140d271d0* self, float* rect);  // 140d79150
 extern "C" void GFxStream_ReadRgb(Struct_140d271d0* s, unsigned char* out);  // 140d79230
-extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* a1, char* a2);  // 140d79300
-extern "C" unsigned int ReadSBits(char* a1, int a2);  // 140d79400
-extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* a1, int a2);  // 140d79a00
-extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
-extern "C" void GArrayDataBase_Reserve_0a280(ScaleformByteBuffer* a1, __int64 a2, __int64 a3);  // 140e0a280
-extern "C" void ResizePooledBuffer(long long* a1, long long a2, long long a3);  // 140e0a3c0
+extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* self, char* out);  // 140d79300
+extern "C" unsigned int ReadSBits(char* a1, int bitCount);  // 140d79400
+extern "C" unsigned int GFxStream_ReadUInt(Struct_140d271d0* self, int numBits);  // 140d79a00
+extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
+extern "C" void GArrayDataBase_Reserve_0a280(ScaleformByteBuffer* buffer, __int64 a2, __int64 count);  // 140e0a280
+extern "C" void ResizePooledBuffer(long long* buffer, long long a2, long long count);  // 140e0a3c0
 
 extern "C" char str_141a2fb40[];
 extern "C" char str_141a2fc00[];

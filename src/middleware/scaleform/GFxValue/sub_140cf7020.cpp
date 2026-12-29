@@ -14,7 +14,7 @@ struct Struct_140cf7020_a1 {
 static_assert(sizeof(Struct_140cf7020_a1) == 0x18, "Struct_140cf7020_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void sub_140cf7020(Struct_140cf7020_a1* a1, void* a2, unsigned long long a3);
+extern "C" void sub_140cf7020(Struct_140cf7020_a1* self, void* a2, unsigned long long newCapacity);
 extern "C" void sub_140cf7020(Struct_140cf7020_a1* self /* src: GUESS (medium) */, void* a2, unsigned long long newCapacity /* src: GUESS (medium) */) {
     void* unk00 = self->unk00;
     if (newCapacity) {

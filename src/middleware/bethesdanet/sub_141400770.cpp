@@ -30,8 +30,8 @@ extern "C" unsigned char ReadJsonEnum_ed2b0(void* d, const char* name, void* fn,
 extern "C" unsigned char ReadJsonUInt64(void* d, const char* name, void* f, int z, bool b);  // 141448b90
 extern "C" unsigned char ReadJsonString_ee900(void* d, const char* name, void* f, int z, bool b);  // 1413ee900
 extern "C" unsigned char ReadJsonInt(void* d, const char* name, void* f, bool r9, bool b);  // 1414481a0
-extern "C" void bnet_Catalog_ConvertPriceArrayBase(void* a1, void* a2, void** a3, void* a4);  // 14144bc30
-extern "C" void* bnet_PlatformStringToEnum(void* a1, const char* a2);  // 1413098f0
+extern "C" void bnet_Catalog_ConvertPriceArrayBase(void* a1, void* priceList, void** a3, void* a4);  // 14144bc30
+extern "C" void* bnet_PlatformStringToEnum(void* result, const char* name);  // 1413098f0
 
 extern "C" void sub_141400770(Struct_141400770_a1* self /* src: GUESS (medium) */, Struct_141400770_a2* marketplaceData /* src: GUESS (medium) */, void** a3, void* a4) {
     const char* nm = "ConvertMarketplaceData";

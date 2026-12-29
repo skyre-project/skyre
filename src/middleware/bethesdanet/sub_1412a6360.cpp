@@ -25,7 +25,7 @@ extern "C" void DestroyObject_b1190(void*** a);  // 1412b1190
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" unsigned long long GetGlobal_b4b40();  // 1412b4b40
-extern "C" void* sub_141310da0(void* out_res, void* ctx, unsigned long long arg3, void* cb);
+extern "C" void* sub_141310da0(void* out_res, void* ctx, unsigned long long parameter, void* cb);
 
 extern "C" char vtbl_141ad83f0[];
 extern "C" char vtbl_141ad8c20[];
@@ -66,6 +66,7 @@ struct CallbackObj {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1412a6360(void** a1, Struct_1412a6360_aCallback* aCallback /* name src: FO4_PDB */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
     if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
@@ -86,9 +87,9 @@ extern "C" unsigned long long sub_1412a6360(void** a1, Struct_1412a6360_aCallbac
         cb.f_518 = 0;
         cb.vtbl = vtbl_141ad83f0;
 
-        unsigned long long v5 = GetGlobal_b4b40();
+        unsigned long long parameter = GetGlobal_b4b40();
         ResultObj res;
-        sub_141310da0(&res, g_BSPlatform_BNetUser, v5, &cb);
+        sub_141310da0(&res, g_BSPlatform_BNetUser, parameter, &cb);
 
         if (cb.f_d8) {
             cb.f_d8(cb.f_d0);

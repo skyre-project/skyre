@@ -43,10 +43,10 @@ struct Node {
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* CExpression_ctor(char* a);  // 14032e200
 extern "C" void EmptyFunction_2e230(void* a);  // 14032e230
-extern "C" void ScriptLocals_dtor(void* a1);  // 140341a10
-extern "C" void ScriptLocals_ClearActionFlags(void* a1);  // 140341a60
-extern "C" bool ScriptRunner_ExecuteCommand(ScriptExecutionContext* a1, Script* a2, int a3, char* a4, int* a5, unsigned int a6, int* a7, int a8, bool a9, bool a10);  // 140386320
-extern "C" void ScriptRunner_ScriptError(char* a1, Script* a2, const char* a3, ...);  // 140386df0
+extern "C" void ScriptLocals_dtor(void* self);  // 140341a10
+extern "C" void ScriptLocals_ClearActionFlags(void* self);  // 140341a60
+extern "C" bool ScriptRunner_ExecuteCommand(ScriptExecutionContext* self, Script* script, int opcode, char* target, int* skipBlock, unsigned int position, int* skipBranch, int line, bool skip, bool isOver);  // 140386320
+extern "C" void ScriptRunner_ScriptError(char* self, Script* script, const char* format, ...);  // 140386df0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* fromType, void* toType, int isRef);  // 1415a97da
 

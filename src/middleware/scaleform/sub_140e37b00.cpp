@@ -26,9 +26,9 @@ struct Struct_140e37b00_ptrBase {
 };
 }
 
-extern "C" long long GHashSetBase_Clear_34980(Struct_140e34760* a1);  // 140e34980
+extern "C" long long GHashSetBase_Clear_34980(Struct_140e34760* table);  // 140e34980
 extern "C" float crt_logf(float x);  // 1415a993c
-extern "C" void BSScatterTable_Insert_341e0(void** out, void* a2, void* a3, unsigned long long a4);  // 140e341e0
+extern "C" void BSScatterTable_Insert_341e0(void** out, void* a2, void* entry, unsigned long long hash);  // 140e341e0
 extern "C" long long GHashSetBase_dtor_346b0(void** p);  // 140e346b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 

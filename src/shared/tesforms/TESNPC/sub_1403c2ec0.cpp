@@ -119,10 +119,10 @@ extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) no
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" bool TESNPC_GetFaceGenGeomFileName(long long p, char* buf);  // 1403c2e00
-extern "C" char TESNPC_PrepareHeadPart(TESNPC* a1, void** a2, int* a3);  // 1403c34c0
+extern "C" char TESNPC_PrepareHeadPart(TESNPC* self, void** a2, int* a3);  // 1403c34c0
 extern "C" unsigned int sub_1403cb040(void* self, void* p2);
 extern "C" RC** NiPointer_QueuedHead_assign(RC** self, RC* p);  // 1403cb7b0
-extern "C" void BSFaceGenNiNode_SetAnimationData(void* a1, void* a2);  // 1403cd870
+extern "C" void BSFaceGenNiNode_SetAnimationData(void* self, void* newData);  // 1403cd870
 extern "C" char* BSFaceGenAnimationData_ctor(char* p);  // 1404237c0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float BSFixedString_Release(void);  // 140eb1100

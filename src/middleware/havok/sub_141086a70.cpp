@@ -13,7 +13,7 @@ struct Struct_141086a70_a1 {
 static_assert(sizeof(Struct_141086a70_a1) == 0xA0, "Struct_141086a70_a1 layout");
 }
 
-extern "C" bool* hkTransform_isApproximatelyEqual(__m128* a1, bool* a2, __m128* a3, float a4);  // 140aa42b0
+extern "C" bool* hkTransform_isApproximatelyEqual(__m128* self, bool* out, __m128* a3, float epsilon);  // 140aa42b0
 extern "C" __m128* hkVector4_setTransformedPos_a71c0(__m128* out, __m128* xf, __m128* v);  // 140aa71c0
 
 extern "C" float DAT_141867468;
@@ -30,13 +30,13 @@ struct MeshData {
 };
 }  // namespace
 
-extern "C" void sub_141086a70(__m128* a1, __m128* a2, float a3, __m128* a4) {
+extern "C" void sub_141086a70(__m128* a1, __m128* mat /* src: GUESS (medium) */, float a3, __m128* a4) {
     __m128 minB;
     __m128 maxB;
     __m128 v70 = a1[7];
     float x0 = _mm_cvtss_f32(_mm_shuffle_ps(v70, v70, 0));
     if (x0 != kFloat_3p40282e38 &&
-        *hkTransform_isApproximatelyEqual(a1 + 3, (bool*)&x0, a2, kFloat_0p001) &&
+        *hkTransform_isApproximatelyEqual(a1 + 3, (bool*)&x0, mat, kFloat_0p001) &&
         _mm_cvtss_f32(_mm_shuffle_ps(a1[10], a1[10], 0)) == *(float*)&a1[9]) {
         minB = a1[7];
         *a4 = minB;
@@ -59,7 +59,7 @@ extern "C" void sub_141086a70(__m128* a1, __m128* a2, float a3, __m128* a4) {
             tmp = _mm_move_ss(tmp, _mm_set_ss(z));
             pt = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), a1[10]);
             __m128 xformed;
-            hkVector4_setTransformedPos_a71c0(&xformed, a2, &pt);
+            hkVector4_setTransformedPos_a71c0(&xformed, mat, &pt);
             ++i;
             minB = _mm_min_ps(*a4, xformed);
             maxB = _mm_max_ps(a4[1], xformed);

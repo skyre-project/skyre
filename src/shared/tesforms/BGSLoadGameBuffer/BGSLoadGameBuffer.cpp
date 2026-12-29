@@ -163,7 +163,7 @@ struct ScrapArray;
 struct BGSSaveLoadGame;
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
 extern "C" char BGSSaveLoadGame_ClearChanges(BGSSaveLoadGame* self, int key);  // 140617030
-extern "C" void BGSSaveLoadGame_ClearFormID(void* a1, unsigned a2);  // 140617f20
+extern "C" void BGSSaveLoadGame_ClearFormID(void* self, unsigned a2);  // 140617f20
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
@@ -315,7 +315,7 @@ extern "C" long long DAT_1432303b8;
 extern "C" void ExtraDataList_SetPersistentCell(char* self, TESObjectCELL* x);  // 140161ed0
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" char* TESForm_LookupFormByID(char* self, int hi, unsigned short lo);  // 1401b4b50
-extern "C" undefined4* TESDataHandler_CreateReferenceAtLocation(undefined8 param_1, undefined4* outRef, undefined** form, float* pos, undefined4* rot, undefined8* param_6, longlong* param_7, longlong* reuseRef, longlong param_9, longlong param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" undefined4* TESDataHandler_CreateReferenceAtLocation(undefined8 param_1, undefined4* outRef, undefined** form, float* pos, undefined4* rot, undefined8* cell, longlong* world, longlong* reuseRef, longlong primitive, longlong linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" bool GetLocationCellOrWorld(TESForm* form, void* outCell, void* outWorld);  // 140224a90
 extern "C" long long TESObjectCELL_SetDetachTime_be610(char* self, int a2, char a3);  // 1402be610
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
@@ -323,25 +323,25 @@ extern "C" long long TESObjectREFR_SetRefPersists(char* self, char b);  // 1402e
 extern "C" void TESObjectREFR_EnsureStartingPosition(long long* self);  // 1402e7310
 extern "C" void TESObjectREFR_SetAngle(char* self, float* v);  // 1402f0c30
 extern "C" void TESObjectREFR_SetLocationOnReference(Obj* self, const float* pos);  // 1402f0ef0
-extern "C" void TESObjectREFR_MoveRefToNewSpace(long long* param_1, long long* param_2, long long* param_3);  // 1402f1e50
+extern "C" void TESObjectREFR_MoveRefToNewSpace(long long* self, long long* a_interior, long long* a_worldSpace);  // 1402f1e50
 extern "C" void TESWorldSpace_AddPersistentRef(char* self, char* obj);  // 1403106f0
 extern "C" unsigned long long TESWorldSpace_GetPersistentCell(char* a);  // 140310820
 extern "C" void TESWorldSpace_AddToSky(char* self, void** ref);  // 140311270
 extern "C" void TESWorldSpace_RemoveFromSky(void* self, char* obj);  // 140311510
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" void BGSSaveLoadGame_QueueSubBuffer(char* a, unsigned int a2, char* a3, unsigned int a4);  // 140617dd0
-extern "C" void BGSSaveLoadGame_DeleteForm(long long a1, char* a2);  // 140617f50
-extern "C" void BGSSaveLoadGame_CancelInitPackageLocations(char* a1, char* a2);  // 14061a4a0
+extern "C" void BGSSaveLoadGame_DeleteForm(long long a1, char* apForm);  // 140617f50
+extern "C" void BGSSaveLoadGame_CancelInitPackageLocations(char* self, char* form);  // 14061a4a0
 extern "C" void BGSSaveLoadInitialData_LoadInitialDataStruct_20960(void* src, unsigned int type, void* dst);  // 140620960
 extern "C" bool Actor_HasEditorLocation(char* a);  // 1406768c0
-extern "C" bool NiPoint3_IsOk(float* a1);  // 140edbd10
+extern "C" bool NiPoint3_IsOk(float* self);  // 140edbd10
 extern "C" char vtbl_14190bf98[];
 extern "C" char DAT_14190bf98[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char BSTArrayBase_InitialReserve(void* unused, void* functor, unsigned n, unsigned a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void QuickSortByteArray(void* a1, void* a2, unsigned a3, unsigned a4);  // 1406e3f40
+extern "C" void QuickSortByteArray(void* array, void* a2, unsigned lo, unsigned hi);  // 1406e3f40
 extern "C" void BSFixedStringCS_Set(void* param_1, char* param_2, long long param_3);  // 140eb1430
 namespace {
 // scrap array: allocator part (data ptr @+8, capacity @+0x10) followed by the BSTArrayBase size @+0x18
@@ -428,7 +428,7 @@ extern "C" void* DAT_1431e0b30;
 extern "C" void AnimationFileManagerSingleton_CancelRequest(char* self, void* arg);  // 140be7920
 extern "C" void IAnimationStreamRead_dtor(void** a);  // 1407d92c0
 extern "C" void sub_140be83e0(void* a);
-extern "C" void* sub_140be81b0(void* self, int a2, void* a3, void* a4, void* a5);
+extern "C" void* sub_140be81b0(void* self, int a2, void* a3, void* a4, void* owner);
 namespace {
 struct Frame {
     void** vt;

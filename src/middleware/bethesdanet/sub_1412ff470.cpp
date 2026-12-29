@@ -26,9 +26,9 @@ extern "C" __int64 sub_1412ff470(__int64 a1, __int64* a2);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" __int64 sub_1412ff470(__int64 a1, __int64* a2) {
-    __int64* v2 = a2;
-    Struct_1412ff470_i* i = (Struct_1412ff470_i*)a2;
+extern "C" __int64 sub_1412ff470(__int64 a1, __int64* root /* src: GUESS (low) */) {
+    __int64* v2 = root;
+    Struct_1412ff470_i* i = (Struct_1412ff470_i*)root;
     __int64 result = 0;
     while (!*(char*)&i->unk19) {
         result = sub_1412ff470(a1, (__int64*)((__int64*)i)[2]);

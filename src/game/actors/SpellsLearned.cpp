@@ -4,9 +4,9 @@
 #include "types/Actor.h"
 #include "types/BSTEventSource.h"
 #include "global_names.h"  // global names
-extern "C" void* SpellsLearned_GetEventSource(void* a1);  // 1406db6d0
-extern "C" void* BSTEventSource_SpellsLearned_Event_RegisterSink(BSTEventSource* a1, void* a2);  // 1406db940
-extern "C" __int64 BSTEventSource_SpellsLearned_Event_UnregisterSink(__int64 a1, __int64 a2);  // 1406dbd10
+extern "C" void* SpellsLearned_GetEventSource(void* self);  // 1406db6d0
+extern "C" void* BSTEventSource_SpellsLearned_Event_RegisterSink(BSTEventSource* self, void* entry);  // 1406db940
+extern "C" __int64 BSTEventSource_SpellsLearned_Event_UnregisterSink(__int64 self, __int64 a2);  // 1406dbd10
 extern "C" char DAT_143243e40[];
 extern "C" char DAT_143243e50[];
 extern "C" char DAT_143243e58[];

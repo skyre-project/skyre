@@ -42,7 +42,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SkyrimScript_LogFormError(TESForm* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" void* SkyrimScript_MoveToFunctor_delete(void* a1, char a2);  // 140a4fdd0
+extern "C" void* SkyrimScript_MoveToFunctor_delete(void* self, char freeSelf);  // 140a4fdd0
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(float* m, float* a, float* b, float* c);  // 140eddc30
 
 extern "C" void* vtbl_1419a8008[];

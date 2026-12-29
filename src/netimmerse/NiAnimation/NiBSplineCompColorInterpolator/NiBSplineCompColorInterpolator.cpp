@@ -19,8 +19,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57b10[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(void* a1, void* a2, void* a3);  // 140f77f10
-extern "C" NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_781a0(void* a1, void* a2, int a3, void* a4);  // 140f781a0
+extern "C" unsigned int NiBSplineColorInterpolator_CopyMembers(void* self, void* dst, void* a3);  // 140f77f10
+extern "C" NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_781a0(void* self, void* a2, int a3, void* a4);  // 140f781a0
 namespace {
 struct TagScope {
     unsigned old;

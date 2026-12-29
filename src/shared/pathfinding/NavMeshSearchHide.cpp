@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1404ee290_mesh) == 0x30, "Struct_1404ee290_mesh layo
 }
 extern "C" char DAT_1418de750[];
 extern "C" bool BSNavmeshMath_Get2DBaryCentricCoord_f8c70(void* v0, void* v1, void* v2, void* pt, void* out);  // 1411f8c70
-extern "C" float SumAvoidanceShapeWeights(void* a1, const void* a2);  // 1411fe8a0
+extern "C" float SumAvoidanceShapeWeights(void* shapeList, const void* point);  // 1411fe8a0
 namespace {
 struct OutVec3 {
     uint64_t xy;
@@ -161,14 +161,14 @@ struct Struct_1404eded0_self {
 };
 static_assert(sizeof(Struct_1404eded0_self) == 0x200, "Struct_1404eded0_self layout");
 }
-extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, long long param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);
-extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* a1, void* a2);
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long self, long long hitList, NavmeshPathResult* hitArray, Struct_1404f01e0* contactArray);
+extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* table, void* node);
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(long long* self);
-extern "C" int NavMeshSearch_AddNode(void* a1, unsigned int a2, float a3, void* a4, void** a5);
-extern "C" void BSPathingRequest_dtor_ee600(char* a1);
+extern "C" int NavMeshSearch_AddNode(void* self, unsigned int key, float cost, void* creator, void** result);
+extern "C" void BSPathingRequest_dtor_ee600(char* self);
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);
 extern "C" float BSPathingAvoidNodeArray_ComputeCenter(long long* arr, float* pt, float* out);
-extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* a1, char* a2, void* a3, void* a4);
+extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* self, char* request, void* navmesh, void* a4);
 extern "C" char vtbl_1418de770[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -291,7 +291,7 @@ NavMeshSearchHide* NavMeshSearchHide::DeletingDtor(unsigned int deleteFlags /* s
 // sub_1404eded0  name: NavMeshSearchHide::BuildNodePath  // src: LE_MAP (?BuildNodePath@NavMeshSearchHide@@QAE_NABUBSFastNavmeshTriLocation@@AAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1404eded0 — BSNavmeshSearch search execution with BSNavmeshSearchHideFilter
-bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathResult* outRes /* src: GUESS (medium) */, Struct_1404f01e0* a4) {
+bool NavMeshSearchHide::BuildNodePath_1404eded0(void* triInfo__p, NavmeshPathResult* outRes /* src: GUESS (medium) */, Struct_1404f01e0* contactArray /* src: GUESS (medium) */) {
     SKD_FN(1404eded0);
     Struct_1404eded0_self* self /* src: GUESS (high) */ = (Struct_1404eded0_self*)this;
     const TriInfo* triInfo /* src: GUESS (medium) */ = (const TriInfo*)triInfo__p;
@@ -422,7 +422,7 @@ after_find:
 
     Struct_1404eded0_finalNode* finalNode = (Struct_1404eded0_finalNode*)self->unk120;  // src: GUESS (medium) final node
     if (finalNode || (finalNode = (Struct_1404eded0_finalNode*)self->unk118) != 0) {
-        CombatNavmeshSearchT_FlattenHitList((long long)self, (long long)finalNode, outRes, a4);
+        CombatNavmeshSearchT_FlattenHitList((long long)self, (long long)finalNode, outRes, contactArray);
     }
 
     self->unk1A0 = nullptr;

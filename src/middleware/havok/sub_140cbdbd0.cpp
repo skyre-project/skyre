@@ -28,7 +28,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" char DAT_1420bce00[];
 
 struct Opaque_140cbdbd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned char sub_140cbdbd0(ArrData* self /* src: GUESS (medium) */, Opaque_140cbdbd0_a2* object /* src: GUESS (low) */, void* a3, int a4) {
+extern "C" unsigned char sub_140cbdbd0(ArrData* self /* src: GUESS (medium) */, Opaque_140cbdbd0_a2* object /* src: GUESS (low) */, void* variant /* src: GUESS (medium) */, int a4) {
     unsigned long long handle[2];
     unsigned char result = hkDataObject_getHandle(object, handle);
     if (handle[0] != 0 || handle[1] != 0) {
@@ -39,7 +39,7 @@ extern "C" unsigned char sub_140cbdbd0(ArrData* self /* src: GUESS (medium) */, 
         Struct_140cbdbd0_p* p = &((Struct_140cbdbd0_p*)self->data)[(long long)idx];
         self->size = idx + 1;
         _mm_storeu_si128((__m128i*)p, v8);
-        p->unk10 = a3;
+        p->unk10 = variant;
         p->unk19 = a4 != 0;
         p->unk18 = 1;
         return a4 != 0;

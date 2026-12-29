@@ -35,23 +35,23 @@ struct hkArrayTemp {
 extern "C" unsigned long long hkCachedHashMap_findKey_b5750(char** t, const char* key);  // 140ab5750
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
-extern "C" long long hkbUtils_collectNodesByClass(void* a1, void* a2, void* a3, unsigned a4, void* a5);  // 140aefb90
+extern "C" long long hkbUtils_collectNodesByClass(void* linker, void* a2, void* graph, unsigned flags, void* a5);  // 140aefb90
 
 extern "C" void* DAT_1420bce08;
 extern "C" char DAT_14325bc70[];
 extern "C" char DAT_14325cbc0[];
 
-extern "C" void sub_140b2c940(Struct_140b2c940_a1* a1, void* a2, const char* a3, void* a4, char** a5) {
+extern "C" void sub_140b2c940(Struct_140b2c940_a1* val /* src: GUESS (medium) */, void* a2, const char* key /* src: GUESS (medium) */, void* a4, char** a5) {
     hkArrayTemp arr;
 
     char** tbl = a5;
-    unsigned long long idx = hkCachedHashMap_findKey_b5750(a5, a3);
+    unsigned long long idx = hkCachedHashMap_findKey_b5750(a5, key);
     hkCachedHashMap_isValid((char*)tbl, (char*)&a5, (char*)idx);
     if (!(char)(uintptr_t)a5) {
         (*(void (**)(void*, char*, void*, const char*, void*))(*(char**)a4 + 0x18))(
-            a4, (char*)a1, a2, a3, hkbBehaviorGraphClass);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tbl, a3, a1);
-        void* v11 = a1->unk80;
+            a4, (char*)val, a2, key, hkbBehaviorGraphClass);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)tbl, key, val);
+        void* v11 = val->unk80;
         int i = 0;
         arr.capacityAndFlags = 0x80000000;
         arr.data = 0;

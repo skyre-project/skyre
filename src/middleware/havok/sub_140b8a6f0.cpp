@@ -45,15 +45,15 @@ struct Struct_140b8a6f0_v9 {
 static_assert(sizeof(Struct_140b8a6f0_v9) == 0x68, "Struct_140b8a6f0_v9 layout");
 }
 
-extern "C" bool* sub_140b8a6f0(bool* a1, Struct_140b89660* object /* src: GUESS (low) */, long long* a3, int a4) {
-    long long** cursor = (long long**)a3;
+extern "C" bool* sub_140b8a6f0(bool* a1, Struct_140b89660* object /* src: GUESS (low) */, long long* constraints /* src: GUESS (low) */, int numConstraints /* src: GUESS (low) */) {
+    long long** cursor = (long long**)constraints;
     unsigned long long unkB8 = object->unkB8;
     unsigned long long schemaSizes[3];
     schemaSizes[0] = (unsigned long long)object->unk50;
     schemaSizes[1] = (unsigned long long)object->unk70;
     schemaSizes[2] = (unsigned long long)object->unk90;
-    unsigned long long constraintsEnd = (unsigned long long)&a3[a4];
-    if ((unsigned long long)a3 < constraintsEnd) {
+    unsigned long long constraintsEnd = (unsigned long long)&constraints[numConstraints];
+    if ((unsigned long long)constraints < constraintsEnd) {
         do {
             Struct_140b8a6f0_v9* constraint = (Struct_140b8a6f0_v9*)*cursor++;
             Struct_140b8a6f0_v10* unk60 = (Struct_140b8a6f0_v10*)constraint->unk60;

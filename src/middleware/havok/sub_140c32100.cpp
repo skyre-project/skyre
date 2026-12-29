@@ -221,10 +221,10 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkTransform_setInverse(void* dst, const void* src);  // 140aa4330
 extern "C" void hkAabbUtil_initOffsetAabbInput(void* motion, void* outBuf);  // 140aa7d80
-extern "C" void hkAlgorithm_quickSortRecursive_hkpKeyedAabb(void* list, int left, int right, uint8_t p4);  // 140c338d0
-extern "C" void hkAlgorithm_quickSortRecursive_33a70(void* list, int left, int right, uint8_t p4);  // 140c33a70
+extern "C" void hkAlgorithm_quickSortRecursive_hkpKeyedAabb(void* list, int left, int right, uint8_t cmpTag);  // 140c338d0
+extern "C" void hkAlgorithm_quickSortRecursive_33a70(void* list, int left, int right, uint8_t cmpTag);  // 140c33a70
 extern "C" int hkAabbUtil_sweepOffsetAabb(Struct_140c32100* a1, void* a2, void* a3, void* a4, void* outBuf, int maxCount, int allocBytes);  // 140c33ba0
-extern "C" int hkBvTreeAgent3_calcAabbAndQueryTree(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* outHits, int maxHits);  // 140c350e0
+extern "C" int hkBvTreeAgent3_calcAabbAndQueryTree(void* bodyA, void* bodyB, void* bFromA, void* linearTimInfo, void* input, void* cachedBox, void* outHits, int maxHits);  // 140c350e0
 extern "C" void* sub_140c35480(Struct_140c32100* coll, void* buf);
 extern "C" int hk1AxisSweep_collideBipartite(void* listA, int countA, void* listB, int countB, void* outPairs, int maxPairs, int* numSkippedOut);  // 140ca0d60
 
@@ -263,7 +263,7 @@ __forceinline void timerMetric(const char* s, int val) {
 }
 }  // namespace
 
-extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, void* a4) {
+extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* shapes /* src: GUESS (medium) */, void* a3, void* a4) {
     SweptTransformBuf buf143;
     uint8_t buf154[512];
     uint32_t hits[2048];
@@ -273,7 +273,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
     int numSkipped;
 
     void* savedA3 = a3;
-    void* savedA2 = a2;
+    void* savedA2 = shapes;
 
     timerBeginTwo(str_LtCollColl3, str_StInit);
 
@@ -322,7 +322,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
     void* secondShape = nullptr;
 
     if (flagA && flagB) {
-        int n = (*(int(__fastcall**)(void*))(*(uint64_t*)a2 + 8))(a2);
+        int n = (*(int(__fastcall**)(void*))(*(uint64_t*)shapes + 8))(shapes);
         Struct_140c32100* cA = (Struct_140c32100*)a1->unk00;
         int cap = n;
         if (cA->unk18 == nullptr && cA->unk58 != nullptr &&
@@ -341,7 +341,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
         } else {
             lifo->cur = next;
         }
-        count1 = hkAabbUtil_sweepOffsetAabb((Struct_140c32100*)(a1->unk00), a1->unk10, a2, a1->unk18, list1, cap, rawBytes);
+        count1 = hkAabbUtil_sweepOffsetAabb((Struct_140c32100*)(a1->unk00), a1->unk10, shapes, a1->unk18, list1, cap, rawBytes);
         secondColl = (Struct_140c32100*)a1->unk08;
         firstColl = a1->unk00;
         secondShape = a3;
@@ -361,7 +361,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
             qCount = hkBvTreeAgent3_calcAabbAndQueryTree(a1->unk08, a1->unk00, (uint8_t*)a1 + 0x30, &vec141, a1->unk18, nullptr, hits, 0x800);
             secondColl = (Struct_140c32100*)a1->unk08;
             firstColl = a1->unk00;
-            queryShape = a2;
+            queryShape = shapes;
             secondShape = savedA3;
         }
         count1 = qCount;

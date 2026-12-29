@@ -9,14 +9,14 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" long long std_vector_0x158_Reallocate(char** a1, long long a2);  // 1414035c0
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" long long std_vector_0x158_Reallocate(char** a1, long long capacity);  // 1414035c0
 extern "C" void std_vector_Xlen_04260();  // 141404260
 
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
-extern "C" void sub_1413f9120(char** a1, char* a2);
-extern "C" void std_vector_0x158_Emplace_reallocate(char** a1, char* a2);  // 1413f5940
+extern "C" void sub_1413f9120(char** a1, char* record);
+extern "C" void std_vector_0x158_Emplace_reallocate(char** alloc, char* a2);  // 1413f5940
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -40,33 +40,33 @@ struct Vec {
 extern "C" bool sub_1413eacf0(
     char** a1,
     char* a2,
-    void (*a3)(void*, char*, uint64_t*, char*),
-    char** a4,
-    bool a5,
-    bool a6) {
+    void (*convertItem /* src: GUESS (low) */)(void*, char*, uint64_t*, char*),
+    char** alloc /* src: GUESS (medium) */,
+    bool mayBeMissing /* src: GUESS (low) */,
+    bool mayBeNull /* src: GUESS (low) */) {
     Vec v;
     unsigned int err = ReadJsonArray_f1f30(a1[1], a2, reinterpret_cast<long long*>(&v));
     bool res;
     if (err == 0) {
         void** end = v.last;
         size_t count = end - v.first;
-        size_t cap = static_cast<size_t>(a4[2] - a4[0]) / 0x158;
+        size_t cap = static_cast<size_t>(alloc[2] - alloc[0]) / 0x158;
         if (count > cap) {
             if (count > 0xBE82FA0BE82FA0ULL) {
                 std_vector_Xlen_04260();
             }
-            std_vector_0x158_Reallocate(a4, count);
+            std_vector_0x158_Reallocate(alloc, count);
             end = v.last;
         }
         for (void** it = v.first; it != end; ++it) {
-            char* cur = a4[1];
-            if (a4[2] != cur) {
-                sub_1413f9120(a4, cur);
-                a4[1] += 0x158;
+            char* cur = alloc[1];
+            if (alloc[2] != cur) {
+                sub_1413f9120(alloc, cur);
+                alloc[1] += 0x158;
             } else {
-                std_vector_0x158_Emplace_reallocate(a4, cur);
+                std_vector_0x158_Emplace_reallocate(alloc, cur);
             }
-            a3(*it, a4[1] - 0x158, reinterpret_cast<uint64_t*>(a1[2]), a1[3]);
+            convertItem(*it, alloc[1] - 0x158, reinterpret_cast<uint64_t*>(a1[2]), a1[3]);
             if (*reinterpret_cast<uint64_t*>(a1[2]) != 0) {
                 res = false;
                 return res;
@@ -75,7 +75,7 @@ extern "C" bool sub_1413eacf0(
         res = true;
     } else {
         if (err == 0x22) {
-            if (!a6) {
+            if (!mayBeNull) {
                 FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
                 *reinterpret_cast<uint64_t*>(a1[2]) = 0x1000000010002ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
@@ -88,7 +88,7 @@ extern "C" bool sub_1413eacf0(
                 }
             }
         } else {
-            if (!a5) {
+            if (!mayBeMissing) {
                 FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
                 *reinterpret_cast<uint64_t*>(a1[2]) = 0x1000000010001ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {

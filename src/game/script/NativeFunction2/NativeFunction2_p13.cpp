@@ -24,7 +24,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 struct Variant;
 }
-extern "C" __int64 BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a1);  // 1409fdef0
+extern "C" __int64 BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* variant);  // 1409fdef0
 extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 struct Struct_14149c7d0;

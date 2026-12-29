@@ -319,7 +319,7 @@ struct ScopedLock_140ccc180 {
     }
 };
 }
-extern "C" void BSAudioManager_ComposeMessage_cd1a0(BSAudioManager* self, int kind, int a, int b, void* p5, char** p6, int* p7);  // 140ccd1a0
+extern "C" void BSAudioManager_ComposeMessage_cd1a0(BSAudioManager* self, int kind, int a, int b, void* p5, char** payloadRef, int* vec);  // 140ccd1a0
 extern "C" void BSSoundMessage_SetSPData(Struct_140ccdc90* self, void** srcRef);  // 140cd4510
 extern "C" void sub_140cd2750(void* p);
 extern "C" char* DAT_143273930;
@@ -567,7 +567,7 @@ struct Pair {
     void* b;
 };
 }
-extern "C" char BSTHashMap_RemoveAndGet_d10d0(void* self, unsigned long long k, unsigned v9, int* pv, void** ref);  // 140cd10d0
+extern "C" char BSTHashMap_RemoveAndGet_d10d0(void* self, unsigned long long k, unsigned hashIn, int* pv, void** ref);  // 140cd10d0
 namespace {
 // Struct_140ccfbf0_match: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccfbf0_match {
@@ -747,7 +747,7 @@ struct RefObj_140ccf8c0 {
     float unkA4;                        // A4
     float unkA8;                        // A8
 };
-extern "C" long long BSAudioManager_HandleUnRegisterMovingSound(BSAudioManager* a1, unsigned long long a2);  // 140ccfb00
+extern "C" long long BSAudioManager_HandleUnRegisterMovingSound(BSAudioManager* self, unsigned long long key);  // 140ccfb00
 extern "C" char BSTScatterTable_Insert_d1e60(void*, void*, void*, void*);  // 140cd1e60
 namespace {
 struct RefGuard {

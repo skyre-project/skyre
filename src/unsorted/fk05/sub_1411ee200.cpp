@@ -39,7 +39,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" bool BSTArray_uint64_t_BSScrapArrayAllocator_assign(const void* a1, void* a2);  // 1411ef470
+extern "C" bool BSTArray_uint64_t_BSScrapArrayAllocator_assign(const void* source, void* target);  // 1411ef470
 extern "C" float BSNavmeshMath_ComputeTriangleXYArea(const void* a, const void* b, const void* c);  // 1411fc180
 extern "C" bool BSNavmeshMath_IsPointInsideTriangle(void* a, void* b, void* c, void* p, void* outDz, float above, float below);  // 1411fa5f0
 extern "C" void BSNavmeshMath_ComputeTriangleNormalAndXYArea(const void* a1, const void* a2, const void* a3, void* a4, void* a5);  // 1411fc1d0

@@ -401,7 +401,7 @@ struct Struct_1403cfa80_cur {
 };
 static_assert(sizeof(Struct_1403cfa80_cur) == 0x10, "Struct_1403cfa80_cur layout");
 }
-extern "C" void sub_1403df0e0(long long* a1, long long* a2, long long (*a3)(long long, long long), long long a4);
+extern "C" void sub_1403df0e0(long long* a1, long long* srcValue, long long (*transform)(long long, long long), long long a4);
 namespace {
 struct ListNode {
     char* item;
@@ -704,10 +704,10 @@ struct Evt {
 }
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void ClearConditionsCache();  // 1403df4c0
-extern "C" char* BSTScatterTable_Init(char* a1, unsigned int a2);  // 1403ddd80
-extern "C" void BSScrapArray_Clear_05d10(char* a1);  // 140205d10
+extern "C" char* BSTScatterTable_Init(char* table, unsigned int requested);  // 1403ddd80
+extern "C" void BSScrapArray_Clear_05d10(char* self);  // 140205d10
 extern "C" char BSScatterTable_Insert_059c0(char* set, unsigned* key, unsigned char* val, void* scratch);  // 1402059c0
-extern "C" long long BGSStoryEvent_ctor_32790(QuestAliasLoadContext* a1, void* a2);  // 140532790
+extern "C" long long BGSStoryEvent_ctor_32790(QuestAliasLoadContext* self, void* src);  // 140532790
 extern "C" char* DAT_1431e05a8;
 extern "C" unsigned DAT_1431e05b0;
 extern "C" char* DAT_14209a3a0;
@@ -755,9 +755,9 @@ __forceinline void release(char* ref) {
         ((NiRefObject*)&((Struct_release_a0_9*)ref)->unk20[0])->DeleteThis();
 }
 }
-extern "C" void ExtraDataList_SetLinkedRef(void* self, long long param_2, long long param_3);  // 1401675c0
+extern "C" void ExtraDataList_SetLinkedRef(void* self, long long value, long long key);  // 1401675c0
 extern "C" void EmptyFunction_97b70();  // 140297b70
-extern "C" unsigned int TESObjectCELL_RemoveReference(TESObjectCELL* a1, int* a2);  // 1402c01d0
+extern "C" unsigned int TESObjectCELL_RemoveReference(TESObjectCELL* self, int* a2);  // 1402c01d0
 extern "C" void EmptyFunction_14a40();  // 140314a40
 extern "C" unsigned int DAT_1421a426c;
 extern "C" unsigned int DAT_1421a4270;
@@ -822,7 +822,7 @@ struct Struct_1403d4bc0_targetRef {
 };
 static_assert(sizeof(Struct_1403d4bc0_targetRef) == 0x18, "Struct_1403d4bc0_targetRef layout");
 }
-extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* p1);  // 1402057e0
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* lockHolder);  // 1402057e0
 extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();  // 140205810
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(long long param_1, int* param_2, unsigned* param_3);  // 140293160
 extern "C" bool BSScatterTable_Remove_e05c0(clib::BSTScatterTable* table, unsigned* keyPtr);  // 1403e05c0
@@ -953,15 +953,15 @@ extern "C" Struct_1403ba390* ConditionCheckParams_ctor_a6660(char* self, void* a
 extern "C" unsigned char TESCondition_IsTrue_a6e70(void* a, void* b);  // 1404a6e70
 extern "C" void HandleTable_ReleaseHandle(unsigned* h);  // 1401c7bb0
 extern "C" BGSLocation* TESObjectREFR_GetCurrentLocation(void* self);  // 1402f3b70
-extern "C" char* BGSLocation_FindLocationWithKeyword(char* p1, void* p2);  // 140299bd0
+extern "C" char* BGSLocation_FindLocationWithKeyword(char* head, void* apKeyword);  // 140299bd0
 extern "C" bool TESQuest_CanLocBeAlias(void* a1, char a2, char a3);  // 1403d5610
 extern "C" bool TESQuest_IsFormReserved(unsigned a1);  // 1403d5810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* hdr, void* functor, unsigned n, unsigned a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* hdr);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* storage);  // 140ce11f0
-extern "C" void* sub_1403dde90(void** a1, BGSLocAlias* a2, TESQuest* a3, void* a4, void* a5);
-extern "C" long long GetAllGoodLocationsFunctor_call(char* a1, unsigned char a2, long long* a3);  // 1403dc4e0
+extern "C" void* sub_1403dde90(void** self, BGSLocAlias* a2, TESQuest* a3, void* a4, void* a5);
+extern "C" long long GetAllGoodLocationsFunctor_call(char* a1, unsigned char bucketIndex, long long* a3);  // 1403dc4e0
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" char* DAT_14219ded8;

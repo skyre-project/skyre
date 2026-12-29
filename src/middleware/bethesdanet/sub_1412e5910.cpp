@@ -22,11 +22,11 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_d7780(void* p);  // 1412d7780
-extern "C" long long bnet_client_MakeErrorResult_daa20(long long a1, long long a2, long long* a3);  // 1412daa20
-extern "C" void* bnet_Mods_SearchContentListRequest_ctor(void* a1, unsigned int a2, void* a3, const wchar_t* a4);  // 141367380
+extern "C" long long bnet_client_MakeErrorResult_daa20(long long result, long long error, long long* callback);  // 1412daa20
+extern "C" void* bnet_Mods_SearchContentListRequest_ctor(void* self, unsigned int platform, void* query, const wchar_t* a4);  // 141367380
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);

@@ -7,7 +7,7 @@ extern "C" char DAT_1418eec28[];
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct GFxVal;
-extern "C" void ModManagerMenu_ReportObject(void* a1, unsigned int a2);
+extern "C" void ModManagerMenu_ReportObject(void* pargs, unsigned int kind);
 
 // sub_1405b7e70  name: ModManager::ReportMod_CategoryCallback::`scalar deleting destructor'  // src: FO4_PDB (ModManager::ReportMod_CategoryCallback::`scalar deleting destructor', vtable sim 0.70)
 // sub_1405b7e70: cloned from sub_1405b7b80 (same instruction shape; address references re-pointed by shapeclone.py)

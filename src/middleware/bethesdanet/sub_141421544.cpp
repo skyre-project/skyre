@@ -8,7 +8,7 @@ struct Struct_141421560_self;
 
 extern "C" void* bnet_RetryRequestTask_delete(Struct_141421560_self* self /* src: SHAPE (object pointer) */, char a2 /* src: GUESS (high) (passed through from the caller's rdx) */);
 
-extern "C" void* sub_141421544(char* subobject /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
+extern "C" void* sub_141421544(char* subobject /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
     // The thunk's first argument points 0x178 bytes into the object; step back to its start.
-    return bnet_RetryRequestTask_delete((Struct_141421560_self*)(subobject - 0x178), a2);
+    return bnet_RetryRequestTask_delete((Struct_141421560_self*)(subobject - 0x178), flags);
 }

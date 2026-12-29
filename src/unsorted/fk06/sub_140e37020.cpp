@@ -74,18 +74,18 @@ extern "C" unsigned int G_towlower(uint16_t c);  // 140cfc3e0
 extern "C" void** GString_ctor_fc9d0(void** self);  // 140cfc9d0
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void* GStringBuffer_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdcb0
-extern "C" void GString_AppendString_fde30(unsigned long long* a1, void* a2, unsigned long long a3);  // 140cfde30
-extern "C" void GStringBuffer_AppendString(unsigned long long* a1, void* a2, unsigned long long a3);  // 140cfdfa0
-extern "C" char* GFxTextFormat_SetFontList_003e0(char* a1, const char* a2, unsigned long long a3);  // 140e003e0
-extern "C" void CssDisplayProperty_Apply(void* a1, TargetArray* a2, CssTokenArray* a3);  // 140e355a0
-extern "C" void ApplyCssFontStyle(void* a1, TargetArray* a2, CssTokenArray* a3);  // 140e35a20
-extern "C" void ProcessCssFontWeight(void* a1, TargetArray* a2, CssTokenArray* a3);  // 140e35bf0
-extern "C" __int64 sub_140e35dc0(__int64 a1, unsigned long long* a2, unsigned long long* a3);
-extern "C" __int16 SetTextFieldAlignment(void* a1, long long* a2, unsigned long long* a3);  // 140e36170
-extern "C" void ScaleformCSS_ApplyTextDecoration(void* a1, ElemArray* a2, CssArgs* a3);  // 140e364b0
-extern "C" char BSScaleform_ParseFloat(float* a1, unsigned short* a2, long long a3);  // 140e36e10
-extern "C" int crt_strcmp(const char* a0, const char* a1);  // 1415a990c
+extern "C" void* GStringBuffer_AppendChar(unsigned long long* self, unsigned int ch);  // 140cfdcb0
+extern "C" void GString_AppendString_fde30(unsigned long long* tagged, void* src, unsigned long long srcLen);  // 140cfde30
+extern "C" void GStringBuffer_AppendString(unsigned long long* self, void* src, unsigned long long count);  // 140cfdfa0
+extern "C" char* GFxTextFormat_SetFontList_003e0(char* self, const char* names, unsigned long long length);  // 140e003e0
+extern "C" void CssDisplayProperty_Apply(void* a1, TargetArray* targets, CssTokenArray* tokens);  // 140e355a0
+extern "C" void ApplyCssFontStyle(void* a1, TargetArray* targets, CssTokenArray* tokens);  // 140e35a20
+extern "C" void ProcessCssFontWeight(void* a1, TargetArray* targets, CssTokenArray* tokens);  // 140e35bf0
+extern "C" __int64 sub_140e35dc0(__int64 a1, unsigned long long* items, unsigned long long* args);
+extern "C" __int16 SetTextFieldAlignment(void* unusedArg, long long* objList, unsigned long long* args);  // 140e36170
+extern "C" void ScaleformCSS_ApplyTextDecoration(void* unused, ElemArray* elems, CssArgs* args);  // 140e364b0
+extern "C" char BSScaleform_ParseFloat(float* outValue, unsigned short* str, long long length);  // 140e36e10
+extern "C" int crt_strcmp(const char* lhs, const char* rhs);  // 1415a990c
 extern "C" int __cdecl isxdigit_a9b22(int C);  // 1415a9b22
 
 extern "C" char* DAT_143275ae0;

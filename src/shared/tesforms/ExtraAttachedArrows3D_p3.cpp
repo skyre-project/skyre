@@ -41,10 +41,10 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, const TESForm* other, int a3);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int a5);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int elementSize, int a5);  // 140639f00
 extern "C" void* BGSSaveGameBuffer_SaveData(BGSSaveGameBuffer* a1, const void* a2, int n, int a4);  // 140639f80
-extern "C" unsigned long long NiAVObject_GetCollisionObject(void* p1);  // 140405a50
-extern "C" long long GetCollisionObjectIndexInSceneGraph_23d10(BSFadeNode* p1, long long, char p3, char p4, char p5);  // 140223d10
+extern "C" unsigned long long NiAVObject_GetCollisionObject(void* self);  // 140405a50
+extern "C" long long GetCollisionObjectIndexInSceneGraph_23d10(BSFadeNode* self, long long, char p3, char p4, char p5);  // 140223d10
 namespace {
 struct Rec {
     char* node;                         // +0x00

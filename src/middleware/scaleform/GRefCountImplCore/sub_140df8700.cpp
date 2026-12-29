@@ -5,11 +5,11 @@
 
 extern "C" void GFxURLBuilder_DefaultBuildURL(unsigned long long* self, unsigned long long* a2);  // 140df2c40
 
-extern "C" void sub_140df8700(GFxLoadStates* self /* src: GUESS (medium) */, unsigned long long* object /* src: GUESS (low) */, unsigned long long* a3) {
+extern "C" void sub_140df8700(GFxLoadStates* self /* src: GUESS (medium) */, unsigned long long* object /* src: GUESS (low) */, unsigned long long* location /* src: GUESS (medium) */) {
     void* obj = self->pBindStates->pURLBulider;
     if (obj) {
-        (*(void (**)(void*, unsigned long long*, unsigned long long*))(*(char**)obj + 0x8))(obj, object, a3);
+        (*(void (**)(void*, unsigned long long*, unsigned long long*))(*(char**)obj + 0x8))(obj, object, location);
     } else {
-        GFxURLBuilder_DefaultBuildURL(object, a3);
+        GFxURLBuilder_DefaultBuildURL(object, location);
     }
 }

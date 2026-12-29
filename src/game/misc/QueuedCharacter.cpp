@@ -13,7 +13,7 @@ extern "C" char vtbl_1417ef920[];
 extern "C" __declspec(thread) void* tls_5f0_tls5f0;
 extern "C" __declspec(thread) void* tls_5f8_tls5f8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* param_1, void* param_2, void* param_3, void* param_4);  // 140198c30
+extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* self, void* param_2, void* param_3, void* param_4);  // 140198c30
 namespace {
 struct TagScope_140198ac0 {
     unsigned old;

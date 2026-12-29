@@ -315,7 +315,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void** BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" char* Pathing_GetCell(char* a, void* b);  // 1404db6b0
 extern "C" void* Pathing_GetWorldSpace(char* a, void* b);  // 1404db6d0
-extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* a1);  // 140447930
+extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* self);  // 140447930
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" void* BSTSmartPointer_assign_sub(void** self, void* p);  // 140461760
@@ -323,17 +323,17 @@ extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  //
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
 extern "C" void Actor_InitiateMovementBlockedPackage(void** self);  // 140680db0
 extern "C" float Calendar_GetHour(const Struct_140645ef0* self);  // 140645fe0
-extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* a1);  // 1404478e0
-extern "C" bool BGSProcedureSandboxExecState_ShouldPickNewProcedure(char* a1, char* a2);  // 140480dd0
+extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* self);  // 1404478e0
+extern "C" bool BGSProcedureSandboxExecState_ShouldPickNewProcedure(char* self, char* actor);  // 140480dd0
 extern "C" void BGSAIOperationsMeter_LogPathing(char* a);  // 140447920
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" bool sub_140480d80(char* a1, Actor* a2, char a3);
 extern "C" void sub_1406f5e40(long long a, float b);
-extern "C" long long* BGSProcedureSitSleepExecState_Process(long long a1, void* ctx);  // 140486b40
-extern "C" long long BGSProcedureEatExecState_Process(long long a1, void* ctx);  // 140464a40
-extern "C" void BGSProcedureWanderExecState_Process(long long a1, void* ctx, int a3);  // 140494ec0
-extern "C" long long* BGSProcedureUseIdleMarkerExecState_Process(long long a1, void* ctx);  // 14048d930
-extern "C" bool Actor_IsPathingComplete(Actor* a1);  // 1406a6940
+extern "C" long long* BGSProcedureSitSleepExecState_Process(long long self, void* ctx);  // 140486b40
+extern "C" long long BGSProcedureEatExecState_Process(long long self, void* ctx);  // 140464a40
+extern "C" void BGSProcedureWanderExecState_Process(long long self, void* ctx, int a3);  // 140494ec0
+extern "C" long long* BGSProcedureUseIdleMarkerExecState_Process(long long self, void* ctx);  // 14048d930
+extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" char* DAT_1421a05d0;
 extern "C" char* DAT_1431df208;
 extern "C" unsigned* DAT_1431e7768;
@@ -370,14 +370,14 @@ extern "C" long long DAT_1432303b8;
 extern "C" char* DAT_143242650;
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);  // 1404d71a0
-extern "C" void sub_1406681b0(char* a1, char* a2, IAIWorldLocation* a3);
-extern "C" unsigned Actor_WarpTo(Actor* param_1, long long param_2, float param_3, float param_4, long long param_5, long long param_6, char param_7);  // 140677370
+extern "C" void sub_1406681b0(char* self, char* obj, IAIWorldLocation* a3);
+extern "C" unsigned Actor_WarpTo(Actor* self, long long pos, float heading, float param_4, long long destCell, long long destWorldspace, char param_7);  // 140677370
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObjectREFR* a, float f, Opaque_1406a58b0_loc* d);
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" char BSTArrayBase_InitialReserve(void* obj, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
-extern "C" bool BSPathingLocation_GetNavMeshInfos(void* a1, void* a2);  // 1411b6df0
+extern "C" bool BSPathingLocation_GetNavMeshInfos(void* self, void* a2);  // 1411b6df0
 namespace {
 
 struct RefObj {
@@ -474,11 +474,11 @@ struct AllocObj {
 typedef uint64_t u64;
 extern "C" float AiFormulas_ComputeRandomSandboxSubProcessDuration(float scale, int idx);  // 14041dae0
 extern "C" void BGSProcedureEatExecState_Init(char* a, char* b);  // 140464a20
-extern "C" u64 BGSProcedureSitSleepExecState_InitSit(char* a1, u64 a2);  // 140486810
-extern "C" u64 BGSProcedureSitSleepExecState_InitSleep(char* a1, u64 a2);  // 1404868c0
-extern "C" unsigned long long BGSProcedureUseIdleMarkerExecState_Init(char* a1, int* a2, bool a3);  // 14048d880
-extern "C" void* sub_140494de0(void* a1, void* a2, bool a3, float a4);
-extern "C" long long sub_140494e30(char* a1, TESObjectREFR* a2, bool a3, float a4);
+extern "C" u64 BGSProcedureSitSleepExecState_InitSit(char* self, u64 a2);  // 140486810
+extern "C" u64 BGSProcedureSitSleepExecState_InitSleep(char* self, u64 a2);  // 1404868c0
+extern "C" unsigned long long BGSProcedureUseIdleMarkerExecState_Init(char* self, int* ahTarget, bool abSkipMovement);  // 14048d880
+extern "C" void* sub_140494de0(void* self, void* a2, bool a3, float a4);
+extern "C" long long sub_140494e30(char* handle, TESObjectREFR* obj, bool a3, float a4);
 extern "C" void PackageTarget_SetTargType(unsigned char* dataRef, unsigned int typeTag);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404a5c90
 extern "C" u64 DAT_1431ec728;
@@ -499,7 +499,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" void* ExtraDataList_GetPatrolRefData(void* p1);  // 14016d980
+extern "C" void* ExtraDataList_GetPatrolRefData(void* self);  // 14016d980
 extern "C" float TESObjectREFR_GetModelBoundSize(char* a);  // 1402eeba0
 extern "C" bool Actor_IsTryingToEnterFurniture(Actor* self);  // 1406a1120
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
@@ -529,7 +529,7 @@ extern "C" __declspec(dllimport) int rand(void);
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(char* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long param_1, Actor* param_2, char param_3);  // 1402ff700
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long self, Actor* targetRef, char param_3);  // 1402ff700
 extern "C" int DAT_1420b1a10[];
 extern "C" char DAT_1420a08b0[];
 extern "C" char DAT_1420a0970[];
@@ -540,7 +540,7 @@ extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf,
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* buf, void* other, unsigned x);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveString(BGSSaveGameBuffer* buf, const char* s, unsigned x);  // 140639b90
 extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* buf, unsigned* v, unsigned flag);  // 14017ad80
-extern "C" void AITimeStamp_SaveGame(float* a1, BGSSaveGameBuffer* buf);  // 140736f90
+extern "C" void AITimeStamp_SaveGame(float* self, BGSSaveGameBuffer* buf);  // 140736f90
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 namespace {
@@ -561,7 +561,7 @@ static inline char* lookup(char* tbl, unsigned long long tblOff, unsigned long l
     return n->val;
 }
 }
-extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* buf);  // 140736ff0
+extern "C" void AITimeStamp_LoadGame(float* self, BGSLoadGameBuffer* buf);  // 140736ff0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -577,9 +577,9 @@ static void fillEmpty(char* p, unsigned long long n) {
         --n;
     }
 }
-extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, Actor* p3, char p4, char p5);  // 1402ff520
-extern "C" void IAIWorldLocation_Destroy(void** p1);  // 140450980
-extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(char* a1, unsigned long long a2);  // 140486970
+extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, Actor* targetRef, char allowCreate, char allowMismatch);  // 1402ff520
+extern "C" void IAIWorldLocation_Destroy(void** self);  // 140450980
+extern "C" void BGSProcedureSitSleepExecState_SetExternalTarget(char* self, unsigned long long value);  // 140486970
 extern "C" char* BGSLoadFormData_GetActor(char* s);  // 140637520
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
@@ -602,13 +602,13 @@ struct Rec {
 };
 }
 extern "C" __int64 sub_140296ed0(char* self, __int64 a2, float a3, __int64 a4, __int64 a5);
-extern "C" long long sub_140296f10(char* a1, long long a2, float a3, long long a4, long long a5);
+extern "C" long long sub_140296f10(char* self, long long a2, float a3, long long a4, long long a5);
 extern "C" bool BGSAIOperationsMeter_CheckPermissionForEnumRefs(char* a);  // 140447960
 extern "C" void BGSAIOperationsMeter_LogEnumRefs(char* a);  // 140447980
 extern "C" void BGSProcedureSandboxExecState_EvaluateReferenceforUse(void* a1, void* a2);  // 140481120
-extern "C" void FindOrAppendKeyedElement(void* a1, void* a2);  // 1404828e0
+extern "C" void FindOrAppendKeyedElement(void* a1, void* key);  // 1404828e0
 extern "C" void* Pathing_MakePathingLocation_d7300(void* a1, void* out, void* a3, char* obj);  // 1404d7300
-extern "C" void* Pathing_MakePathingLocation_d74c0(void* a1, void* out, void* a3, char* a4);  // 1404d74c0
+extern "C" void* Pathing_MakePathingLocation_d74c0(void* self, void* out, void* a3, char* form);  // 1404d74c0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void TESObjectREFR_SetTargeted(char* obj, bool flag);  // 1402e4920

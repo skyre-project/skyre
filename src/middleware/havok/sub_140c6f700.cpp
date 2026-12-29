@@ -17,11 +17,12 @@ extern "C" void* hkXmlStreamParser_getBlockName(void* p, void* out);  // 140cc0d
 extern "C" void* Reader_getString(void* p, void* v);  // 140c6e3f0
 extern "C" void hkXmlStreamParser_advance_c0c70(void* p);  // 140cc0c70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140c6f700(Struct_140c6f700_a1* self /* src: GUESS (medium) */) {
     char nameStorage[24];
     Reader_skipWhiteSpace(self);
-    void* v2 = hkXmlStreamParser_getBlockName(self, nameStorage);
-    void* blockName = Reader_getString(self, v2);
+    void* text = hkXmlStreamParser_getBlockName(self, nameStorage);
+    void* blockName = Reader_getString(self, text);
     if (self->unk108 <= 0 ||
         blockName != ((void**)self->unk100)[self->unk108 - 1]) {
         return 1;

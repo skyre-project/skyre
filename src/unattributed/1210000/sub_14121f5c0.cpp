@@ -27,7 +27,7 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsi
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
-extern "C" void BSTArray_ConstructItems_1f040(void* a1, unsigned idx, unsigned count, const void* a4);  // 14121f040
+extern "C" void BSTArray_ConstructItems_1f040(void* scrapArray, unsigned idx, unsigned count, const void* elem);  // 14121f040
 extern "C" void ScrapArray_DefaultConstructRange(void* a, unsigned int oldSize, unsigned int delta);  // 14121fb70
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];

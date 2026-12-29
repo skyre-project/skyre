@@ -29,7 +29,7 @@ extern "C" bool TESObjectREFR_GetInterior(char* s);
 extern "C" void TESObjectREFR_GetTeleport(char* a);
 extern "C" unsigned char Actor_HasObjects(Actor* self, TESKey* key, unsigned reqCount, unsigned flagsB, unsigned slot, Opaque_14068be80_extra* extra);
 extern "C" void Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);
-extern "C" bool BSPathing_CanCreatePath(long long a1, float* a2, float* a3, long long a4);
+extern "C" bool BSPathing_CanCreatePath(long long self, float* a2, float* a3, long long a4);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 extern "C" char* DAT_1431df298;
 extern "C" Pathing* DAT_1431df208;

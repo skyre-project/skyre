@@ -11,10 +11,10 @@ struct Struct_14142ef70_a2 {
 };
 static_assert(sizeof(Struct_14142ef70_a2) == 0xC8, "Struct_14142ef70_a2 layout");
 }
-extern "C" __int64 AuthSchemeStringToEnum(__int64 a1, const char* a2);  // 141309750
+extern "C" __int64 AuthSchemeStringToEnum(__int64 result, const char* name);  // 141309750
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" void ReadJsonEnum_2c790(void* a, const char* b, void* c, void* d, bool e);  // 14142c790
-extern "C" void UnescapeJsonText_f07a0(void* a1, void* a2, void* a3, void* a4);  // 1413f07a0
+extern "C" void UnescapeJsonText_f07a0(void* a1, void* textOut, void* a3, void* a4);  // 1413f07a0
 extern "C" void UnescapeJsonText_2d3c0(void* a1, void* a2, void* a3, void* a4);  // 14142d3c0
 extern "C" void UnescapeJsonText_bf730(void* a1, void* a2, void* a3, void* a4);  // 1413bf730
 
@@ -27,24 +27,24 @@ struct Ctx {
 };
 }  // namespace
 
-extern "C" void sub_14142ef70(void* object /* src: GUESS (low) */, Struct_14142ef70_a2* a2, unsigned long long* out /* src: GUESS (medium) */, void* a4) {
+extern "C" void sub_14142ef70(void* object /* src: GUESS (low) */, Struct_14142ef70_a2* account /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* request /* src: GUESS (low) */) {
     Ctx ctx;
     ctx.name = "ConvertExternalAccountInfo";
     ctx.a1 = object;
     ctx.a3 = out;
-    ctx.a4 = a4;
+    ctx.a4 = request;
     *out = 0;
-    ReadJsonEnum_2c790(&ctx, "external_platform", (void*)AuthSchemeStringToEnum, a2, true);
+    ReadJsonEnum_2c790(&ctx, "external_platform", (void*)AuthSchemeStringToEnum, account, true);
     ctx.name = nullptr;
     ctx.a1 = nullptr;
     if (!bnet_JsonNode_ReadStringView(object, "external_username", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_f07a0)(&ctx, &a2->unk08);
+        ((void (*)(void*, void*))UnescapeJsonText_f07a0)(&ctx, &account->unk08);
     ctx.name = nullptr;
     ctx.a1 = nullptr;
     if (!bnet_JsonNode_ReadStringView(object, "external_account_id", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_2d3c0)(&ctx, &a2->unk68);
+        ((void (*)(void*, void*))UnescapeJsonText_2d3c0)(&ctx, &account->unk68);
     ctx.name = nullptr;
     ctx.a1 = nullptr;
     if (!bnet_JsonNode_ReadStringView(object, "external_secondary_id", (unsigned long long*)&ctx))
-        ((void (*)(void*, void*))UnescapeJsonText_bf730)(&ctx, &a2->unkC0);
+        ((void (*)(void*, void*))UnescapeJsonText_bf730)(&ctx, &account->unkC0);
 }

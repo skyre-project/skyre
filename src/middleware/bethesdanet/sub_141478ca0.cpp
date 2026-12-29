@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_141478ca0_str_obj) == 0x28, "Struct_141478ca0_str_ob
 }
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
-extern "C" void* FixedString_ctor_90280(void* a1, long long a2);  // 141390280
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
+extern "C" void* FixedString_ctor_90280(void* self, long long text);  // 141390280
 extern "C" long long FixedString_assign_79d10(long long a1_, long long a2_);  // 141479d10
 
 extern "C" long long DAT_143356368;
@@ -84,30 +84,30 @@ struct CallbackPair {
 };
 }  // namespace
 
-extern "C" void sub_141478ca0(uint64_t* a1, uint64_t* a2) {
-    Arg2Guard guard{a2};
+extern "C" void sub_141478ca0(uint64_t* a1, uint64_t* key /* src: GUESS (low) */) {
+    Arg2Guard guard{key};
 
     Struct_141478ca0_ctx1* ctx1 = (Struct_141478ca0_ctx1*)*(uint64_t*)(*a1 + 0x1A8);
-    ctx1->unk78 = a2[0];
+    ctx1->unk78 = key[0];
 
     Struct_141478ca0_ctx2* ctx2 = (Struct_141478ca0_ctx2*)*(uint64_t*)(*a1 + 0x1A8);
-    ctx2->unk88 = a2[2];
+    ctx2->unk88 = key[2];
 
     Struct_141478ca0_str_obj* str_obj = (Struct_141478ca0_str_obj*)(*(uint64_t*)(*a1 + 0x1A8) + 0x90);
     str_obj->unk18 = 0;
     str_obj->unk20 = 0;
     str_obj->unk08 = str_obj->unk00;
 
-    uint64_t src1 = a2[3];
-    if (a2[5] == src1) {
-        src1 = (uint64_t)(a2 + 7);
+    uint64_t src1 = key[3];
+    if (key[5] == src1) {
+        src1 = (uint64_t)(key + 7);
     }
-    FixedString_512_Append((long long*)str_obj, src1, a2[6]);
+    FixedString_512_Append((long long*)str_obj, src1, key[6]);
 
-    if (a2[2]) {
-        uint64_t src2 = a2[3];
-        if (a2[5] == src2) {
-            src2 = (uint64_t)(a2 + 7);
+    if (key[2]) {
+        uint64_t src2 = key[3];
+        if (key[5] == src2) {
+            src2 = (uint64_t)(key + 7);
         }
         uint64_t* self = (uint64_t*)*a1;
         if (!self[1]) {

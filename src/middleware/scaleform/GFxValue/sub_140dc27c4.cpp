@@ -5,7 +5,7 @@ struct GVClass_141a36280;  // src: SHAPE (opaque placeholder, class not known)
 
 extern "C" GVClass_141a36280* GASPrototype_GASExternalInterface_GASEnvironment_delete(GVClass_141a36280* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140dc2810
 
-extern "C" GVClass_141a36280* sub_140dc27c4(GVClass_141a36280* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
+extern "C" GVClass_141a36280* sub_140dc27c4(GVClass_141a36280* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
     // The second argument is in rdx and is passed on untouched.
-    return GASPrototype_GASExternalInterface_GASEnvironment_delete((GVClass_141a36280*)((char*)a1 - 0x20), a2);
+    return GASPrototype_GASExternalInterface_GASEnvironment_delete((GVClass_141a36280*)((char*)self - 0x20), flags);
 }

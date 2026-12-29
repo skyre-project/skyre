@@ -30,9 +30,9 @@ extern "C" char* DAT_143230778;
 extern "C" char* VATS_GetFirstQueuedCommand(char* a1);  // 140806d70
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" float CombatUtilities_GetDistanceBetweenFacingActors(char* a, char* b, char flag, char* c);  // 140866600
-extern "C" bool Actor_GetIsDualCasting(char* a1);  // 1406d6b30
-extern "C" MagicCaster* Actor_GetMagicCasterAt(char* a1, int a2);  // 1406d4d20
-extern "C" char* EffectSetting_GetProjectile(unsigned long long a1, bool a2);  // 14014b6a0
+extern "C" bool Actor_GetIsDualCasting(char* self);  // 1406d6b30
+extern "C" MagicCaster* Actor_GetMagicCasterAt(char* self, int idx);  // 1406d4d20
+extern "C" char* EffectSetting_GetProjectile(unsigned long long self, bool useOverride);  // 14014b6a0
 
 namespace {
 struct RefGuard {

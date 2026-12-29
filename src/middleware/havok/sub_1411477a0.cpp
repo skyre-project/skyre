@@ -73,7 +73,7 @@ struct StackEntry {
 extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" bool* hkVector4_isNormalized3(__m128* a1, bool* a2, float a3);  // 140aa7540
+extern "C" bool* hkVector4_isNormalized3(__m128* self, bool* result, float tolerance);  // 140aa7540
 extern "C" void hkgpMesh_fetchAreaSortedTriangles(hkgpMesh* a1, ArrData* a2, bool a3);
 
 extern "C" unsigned int sub_1411477a0(hkgpMesh* a1, float a2, float a3, bool a4) {

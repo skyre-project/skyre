@@ -8,7 +8,7 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_9b8b0();
-extern "C" char std_vector_Buy_6fd20(__int64* a1, unsigned __int64 a2);  // 14146fd20
+extern "C" char std_vector_Buy_6fd20(__int64* self, unsigned __int64 capacity);  // 14146fd20
 extern "C" void* crt_memmove(void* dst, const void* src, size_t n);  // 1415a97f2
 
 namespace {

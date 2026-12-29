@@ -218,7 +218,7 @@ extern "C" char DAT_14180ed34[];
 extern "C" char DAT_141811bd8[];
 extern "C" bool TESObjectACTI_GetCanInteract(TESForm* self, TESObjectREFR* a2);  // 14027a090
 extern "C" bool TESObjectREFR_HasFreeMarker(TESObjectREFR* self, bool flag);  // 1402ff6d0
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void** BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0

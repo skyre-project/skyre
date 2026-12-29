@@ -16,16 +16,16 @@ extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
 extern "C" void FixedString_Append_58f90(void* self, const char* s);  // 141458f90
 extern "C" void FixedString_Append_ae090(void* self, const char* s, unsigned long long n);  // 1412ae090
 
-extern "C" char* sub_1414594d0(const char* a1, Struct_1414594d0_a2* textOut /* src: GUESS (medium) */) {
-    char* dotPosition = ((char* (*)(char*, char*, char*))bnet_FindChar)((char*)a1, (char*)0x2e, 0);
+extern "C" char* sub_1414594d0(const char* text /* src: GUESS (medium) */, Struct_1414594d0_a2* textOut /* src: GUESS (medium) */) {
+    char* dotPosition = ((char* (*)(char*, char*, char*))bnet_FindChar)((char*)text, (char*)0x2e, 0);
     textOut->unk18 = 0;
     char* savedDot = dotPosition;
     ((char*)textOut)[0x20] = 0;
     textOut->unk08 = textOut->unk00;
     if (dotPosition) {
-        FixedString_Append_ae090(textOut, a1, dotPosition - (char*)a1);
+        FixedString_Append_ae090(textOut, text, dotPosition - (char*)text);
         return savedDot + 1;
     }
-    FixedString_Append_58f90(textOut, a1);
+    FixedString_Append_58f90(textOut, text);
     return 0;
 }

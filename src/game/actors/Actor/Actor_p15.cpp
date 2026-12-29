@@ -582,7 +582,7 @@ static_assert(sizeof(Struct_1406d4260_objectReference) == 0xA8, "Struct_1406d426
 struct Opaque_1406d4260_scriptHolder;
 extern "C" void TESSpellList_RemoveSpell_f1d10(char* self, void* x, int z);  // 1401f1d10
 extern "C" bool BGSKeywordForm_HasKeyword_f20e0(char* self, void* x);  // 1401f20e0
-extern "C" void MagicItem_Unload(char* param_1);  // 140150df0
+extern "C" void MagicItem_Unload(char* self);  // 140150df0
 extern "C" void TESShout_Unload(char* self);  // 140388080
 extern "C" char* CombatController_SetInventoryDirty(char* a, char* b);  // 140561c00
 extern "C" void ScriptEventSourceHolder_SendEquipEvent(char* self, char** p2, int a, short c, int b, char d);  // 1406c2af0
@@ -751,7 +751,7 @@ extern "C" int TESSoulGem_GetSoulLevelValue(int a);  // 14028ef80
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
 extern "C" int MagicFormulas_GetActorSoulLevel(unsigned int a, unsigned int b);  // 1404221e0
 extern "C" unsigned char AIProcess_GetSoulTrapped(char* a);  // 140728580
-extern "C" __int64 AIProcess_GetReanimateCaster(__int64 a1);  // 1407015e0
+extern "C" __int64 AIProcess_GetReanimateCaster(__int64 self);  // 1407015e0
 extern "C" void Actor_SetReanimated(Actor* self, bool f);  // 140687c00
 extern "C" SpellItem* AIProcess_GetReanimateSpell(AIProcess* p);  // 140701660
 extern "C" void BipedAnim_ClearDroppedWeapons(char* mgr);  // 14021aaa0

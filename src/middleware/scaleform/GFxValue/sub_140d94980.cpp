@@ -47,7 +47,7 @@ struct Struct_140d94980_v7 {
 static_assert(sizeof(Struct_140d94980_v7) == 0x18, "Struct_140d94980_v7 layout");
 }
 
-extern "C" void GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(Struct_140d990a0* a1, unsigned long long n);  // 140d99230
+extern "C" void GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(Struct_140d990a0* self, unsigned long long n);  // 140d99230
 extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n);  // 1415a97f2
 
 extern "C" unsigned long long sub_140d94980(Struct_140d990a0* self /* src: GUESS (medium) */, u64 a2, Struct_140d94980_a3* object /* src: GUESS (low) */) {

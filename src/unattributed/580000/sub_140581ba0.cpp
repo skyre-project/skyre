@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140581ba0_args) == 0x8, "Struct_140581ba0_args layou
 
 extern "C" unsigned int GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // 140623d80
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
-extern "C" void SetMenuMusicEnabled(char a1);  // 14095b0d0
+extern "C" void SetMenuMusicEnabled(char enable);  // 14095b0d0
 extern "C" void BSPlatform_DispatchBoolEvent(char a, unsigned int b);  // 140581b00
 extern "C" unsigned char DAT_1420b4298;
 

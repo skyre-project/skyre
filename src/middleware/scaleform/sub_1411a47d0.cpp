@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" void MultiplyMatrix4x4(void* dst, const void* m1, const void* m2);  // 140d015b0
 
 namespace {

@@ -4,7 +4,7 @@
 #include "types/hkJobQueue.h"
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 
-extern "C" hkJobQueue__DynamicData* sub_140bf9f60(hkJobQueue* a1) {
-    EnterCriticalSection(a1);
-    return a1->data;
+extern "C" hkJobQueue__DynamicData* sub_140bf9f60(hkJobQueue* queue /* src: GUESS (medium) */) {
+    EnterCriticalSection(queue);
+    return queue->data;
 }

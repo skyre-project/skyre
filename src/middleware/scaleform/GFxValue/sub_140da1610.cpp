@@ -54,7 +54,7 @@ using Val = GASValue;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void GASValue_Add_0c350(Value* a1, void* a2, Value* a3);  // 140d0c350
+extern "C" void GASValue_Add_0c350(Value* self, void* a2, Value* a3);  // 140d0c350
 extern "C" char* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
@@ -62,11 +62,11 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" float* GASMatrixObject_GetMatrixTwips(char* a1, float* a2, char* a3);  // 140da2a90
-extern "C" void GASValue_Mul(Val* a1, char* a2, Val* a3);  // 140da3540
-extern "C" void** GASPointObject_ctor_ae910(void** a1, char* a2);  // 140dae910
-extern "C" __int64 GASPointObject_GetProperties_af380(char* self, __int64* a2, __int64 a3);  // 140daf380
-extern "C" long long GASPointObject_SetProperties_afa20(char* a1, long long* a2, char* a3);  // 140dafa20
+extern "C" float* GASMatrixObject_GetMatrixTwips(char* self, float* out, char* env);  // 140da2a90
+extern "C" void GASValue_Mul(Val* self, char* environment, Val* a3);  // 140da3540
+extern "C" void** GASPointObject_ctor_ae910(void** self, char* environment);  // 140dae910
+extern "C" __int64 GASPointObject_GetProperties_af380(char* self, __int64* strings, __int64 coordinates);  // 140daf380
+extern "C" long long GASPointObject_SetProperties_afa20(char* self, long long* strings, char* coordinates);  // 140dafa20
 
 namespace {
 

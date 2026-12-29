@@ -3,12 +3,12 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" long long BSTScatterTable_Insert_71400(void* a1, void* a2, void* a3, void* a4);  // 140b71400
+extern "C" long long BSTScatterTable_Insert_71400(void* self, void* a2, void* key, void* val);  // 140b71400
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_140b713d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b713d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140b713d0(Opaque_140b713d0_a1* object /* src: GUESS (low) */, __m128* a2, Opaque_140b713d0_a3* a3) {
+extern "C" long long sub_140b713d0(Opaque_140b713d0_a1* object /* src: GUESS (low) */, __m128* a2, Opaque_140b713d0_a3* val /* src: GUESS (medium) */) {
     __m128 v = *a2;
-    return BSTScatterTable_Insert_71400(object, hkContainerHeapAllocator_s_alloc, &v, a3);
+    return BSTScatterTable_Insert_71400(object, hkContainerHeapAllocator_s_alloc, &v, val);
 }

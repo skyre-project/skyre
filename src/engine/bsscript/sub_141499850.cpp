@@ -83,11 +83,11 @@ static_assert(sizeof(Struct_141499850_dst) == 0x30, "Struct_141499850_dst layout
 }
 typedef unsigned long long u64;
 
-extern "C" char* BSScrapHashTable_Init(char* a1, unsigned a2);  // 1414994a0
-extern "C" char BSTScatterTable_Insert_8cb20(char* a1, u64* a2, void* a3);  // 14148cb20
-extern "C" void* BSScript_BoundScript_SimpleValue_ctor(void* a1, void* a2);  // 141497140
-extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(char* a1, void* a2);  // 141497c50
-extern "C" void BSTScatterTableBase_dtor_bff00(char* a1);  // 1409bff00
+extern "C" char* BSScrapHashTable_Init(char* self, unsigned requestedCount);  // 1414994a0
+extern "C" char BSTScatterTable_Insert_8cb20(char* map, u64* key, void* value);  // 14148cb20
+extern "C" void* BSScript_BoundScript_SimpleValue_ctor(void* self, void* a2);  // 141497140
+extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(char* self, void* a2);  // 141497c50
+extern "C" void BSTScatterTableBase_dtor_bff00(char* header);  // 1409bff00
 extern "C" void ScrapHeap_Deallocate(void* heap, u64 p);  // 140cdfc60
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 // sub_1409c1380 is a retail `ret` stub (nullsub_314) called by the clear loop; it has no effect.

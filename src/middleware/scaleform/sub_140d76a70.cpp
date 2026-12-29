@@ -12,12 +12,12 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor(void* a1);  // 140d6eb90
 extern "C" char GWaitable_AddWaitHandler(char* a1, unsigned long long a2, unsigned long long a3);  // 140d758e0
 extern "C" __int64 GWaitable_SingleWaitHandler(void** a1);  // 140d75f20
-extern "C" char Scaleform_Waitable_RemoveWaitHandler(char* a1, unsigned long long a2, unsigned long long a3);  // 140d76530
+extern "C" char Scaleform_Waitable_RemoveWaitHandler(char* self, unsigned long long function, unsigned long long userData);  // 140d76530
 extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
 extern "C" GVClass_141a3dc40* GMutex_ctor(long long* self, unsigned char a, unsigned char b);  // 140e13690
 extern "C" long long* GWaitCondition_ctor(long long* out);  // 140e13960
-extern "C" void GMutex_dtor(void** a1);  // 140e13a00
-extern "C" long long GWaitConditionImpl_dtor(char** a1);  // 140e13af0
+extern "C" void GMutex_dtor(void** self);  // 140e13a00
+extern "C" long long GWaitConditionImpl_dtor(char** self);  // 140e13af0
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" void GWaitCondition_Wait(char* a, char* b, unsigned int c);  // 140e14ef0

@@ -21,7 +21,7 @@ struct Struct_140e43e70_self {
 };
 static_assert(sizeof(Struct_140e43e70_self) == 0x30, "Struct_140e43e70_self layout");
 }
-extern "C" void GFxSGMLParser_wchar_t_ParseName(BSScaleformTokenScanner* self, void* a2, void* a3);  // 140e43c90: ParseNextToken
+extern "C" void GFxSGMLParser_wchar_t_ParseName(BSScaleformTokenScanner* self, void* outStart, void* outLen);  // 140e43c90: ParseNextToken
 extern "C" void ParseXMLCharacterReference(void* slot);  // 140e3e040: ParseXMLCharacterReference
 extern "C" void GFxSGMLParser_wchar_t_SkipSpaces(void* self);  // 140e46b90: ScanCharClassRun
 

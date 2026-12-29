@@ -24,7 +24,7 @@ extern "C" char DAT_141b16500[];
 extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, char a2) {
+extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = bnet_TerminateNotificationsOperation_vftable;
     self->unk18 = bnet_TerminateNotificationsOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
@@ -43,7 +43,7 @@ extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, char a2) {
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
     *(void**)self = bnet_Job_vftable;
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(char*, int))operator_delete_sized)((char*)self, 0x68);
     return self;
 }

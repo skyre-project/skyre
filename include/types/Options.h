@@ -80,7 +80,7 @@ struct Options : public UI_page {
     SKD_METHOD unsigned long long Update();             // sub_1416042e0
     SKD_METHOD void** Update_141604460(float f /* src: GUESS (low) scale passed to each child update */); // sub_141604460
     SKD_METHOD Options* Construct();                    // sub_141606c50
-    SKD_METHOD long long CreateYesNoDialog(long long a2, Struct_1416049c0* a3__p, void* a4__p); // sub_1416049c0
+    SKD_METHOD long long CreateYesNoDialog(long long labelText /* src: GUESS (medium) */, Struct_1416049c0* a3__p, void* a4__p); // sub_1416049c0
     SKD_METHOD void UpdateCreationsMusicText();         // sub_141604c00
     SKD_METHOD long long RegisterCreationsSurePrompt(); // sub_141604e20
     SKD_METHOD void SelectPreviousEntry();              // sub_1416050d0

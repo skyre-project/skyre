@@ -54,7 +54,7 @@ extern "C" void bnet_Mods_StartUpdateContentPreference(void* out, long long a, v
 
 typedef void (*CallFn)(void*);
 
-extern "C" long long sub_1412c48c0(Struct_1412c48c0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c48c0_a3* a3) {
+extern "C" long long sub_1412c48c0(Struct_1412c48c0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c48c0_a3* src /* src: GUESS (medium) */) {
     unsigned long long exceptionState = 0xFFFFFFFFFFFFFFFEull;
     long long result = -1;
     // splitlocal_fix: retail stack record rsp+0x20..0x48 {v12 +0x0, v13 +0x20} as ONE object (were separate locals)
@@ -105,7 +105,7 @@ extern "C" long long sub_1412c48c0(Struct_1412c48c0_a1* self /* src: GUESS (medi
             void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void* asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)a3);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)src);
             else
                 asyncRequest = 0;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
@@ -114,11 +114,11 @@ extern "C" long long sub_1412c48c0(Struct_1412c48c0_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = a3->unk38;
+    char* unk38 = src->unk38;
     if (unk38) {
-        unsigned char isHeapFunction = (unk38 != (char*)a3);
+        unsigned char isHeapFunction = (unk38 != (char*)src);
         (*(void (**)(char*, unsigned char))(*(char**)unk38 + 0x20))(unk38, isHeapFunction);
-        a3->unk38 = 0;
+        src->unk38 = 0;
     }
     return result;
 }

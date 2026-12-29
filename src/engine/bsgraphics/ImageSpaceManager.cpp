@@ -68,7 +68,7 @@ struct LockGuard {
     ~LockGuard() { BSReadWriteLock_UnlockForRead(lock); }
 };
 }
-extern "C" void* ImageSpaceData_ApplyBaseModifier(void* self, void* a2, void* a3, float f);  // 1415370b0
+extern "C" void* ImageSpaceData_ApplyBaseModifier(void* self, void* multiplier, void* offset, float f);  // 1415370b0
 extern "C" void* sub_141537310(void* self, void* a2, void* a3, float f);
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -78,8 +78,8 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void NiTArray_SetSize(void* a, unsigned newCap);  // 14150b8f0
-extern "C" char BSTArrayBase_Reserve_0b830(void* a1, unsigned int a2);  // 14150b830
-extern "C" unsigned BSTArray_char_const_BSTArrayHeapAllocator_Add(char* a1, const char** a2);  // 141509b50
+extern "C" char BSTArrayBase_Reserve_0b830(void* arr, unsigned int req);  // 14150b830
+extern "C" unsigned BSTArray_char_const_BSTArrayHeapAllocator_Add(char* arr, const char** value);  // 141509b50
 extern "C" void* BSImagespaceShader_Ctor(void* self, const char* name);  // 141564680
 extern "C" void BSImagespaceShader_LoadShaders(char* self);  // 141565200
 extern "C" void NiTPrimitiveArray_SetAt(char* arr, unsigned idx, void** p);  // 14150b880
@@ -870,7 +870,7 @@ struct Struct_1414edb70_container {
 };
 static_assert(sizeof(Struct_1414edb70_container) == 0x18, "Struct_1414edb70_container layout");
 }
-extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
+extern "C" long long ReleaseRefCountedSlot_54ed0(void* refSlot);  // 141554ed0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2) throw(...);  // 141554f40
 extern "C" __m128i DAT_141b3d490;
 namespace {

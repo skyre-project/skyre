@@ -82,10 +82,10 @@ struct V16 {
 struct IAllocatorFunctor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
-extern "C" unsigned BSFaceGenAnimationData_Update_24ae0(BSFaceGenAnimationData* self, float dt, unsigned char a3);  // 140424ae0
-extern "C" char ProcessLists_ContainsNearbyActor(long long a1, long long a2, unsigned int a3, float a4, unsigned char (*a5)(int*));  // 14077e2f0
-extern "C" unsigned char IsFaceGenVisible(int* a1);  // 14043a950
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
+extern "C" unsigned BSFaceGenAnimationData_Update_24ae0(BSFaceGenAnimationData* self, float dt, unsigned char isBlinking);  // 140424ae0
+extern "C" char ProcessLists_ContainsNearbyActor(long long a1, long long refr, unsigned int maxCount, float cutoffDist, unsigned char (*filter)(int*));  // 14077e2f0
+extern "C" unsigned char IsFaceGenVisible(int* handle);  // 14043a950
 extern "C" float DAT_143275608;
 extern "C" float DAT_1417ed6a8;
 extern "C" char DAT_1431df300[];

@@ -19,7 +19,7 @@ struct ZStream {
     char tail[0x58 - 0x40];             // 0x40
 };
 
-extern "C" int inflate_95710(void* param_1, int param_2);  // 140a95710
+extern "C" int inflate_95710(void* stream, int flushMode);  // 140a95710
 extern "C" int inflateEnd(void* s);  // 140a96fb0
 extern "C" int zlib_inflateInit(void* strm, const char* version, int stream_size);  // 140a971a0
 

@@ -69,7 +69,7 @@ struct EHGuard {
 
 }
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" int NiOBBLeaf_TestEdgeTri(float* p1, float* p2, float** p3, float* p4, float p5, float* p6, float p7, float* p8, long long p9);
+extern "C" int NiOBBLeaf_TestEdgeTri(float* end0, float* end1, float** triangle, float* normal, float planeDistance, float* velocity, float deltaTime, float* time, long long point);
 namespace {
 // Struct_140f42c60_leafB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f42c60_leafB {

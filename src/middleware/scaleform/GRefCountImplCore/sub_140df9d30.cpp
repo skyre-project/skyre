@@ -25,7 +25,7 @@ extern "C" char vtbl_141a3c438[];
 extern "C" void GString_ctor_fc9d0(void*);  // 140cfc9d0
 extern "C" void GFxFontManager_commonInit(void*);  // 140dfc5a0
 
-extern "C" void* sub_140df9d30(Struct_140df9d30_self* self, void* a2, void* state /* src: GUESS (medium) */) {
+extern "C" void* sub_140df9d30(Struct_140df9d30_self* self, void* def /* src: GUESS (low) */, void* state /* src: GUESS (medium) */) {
     self->unk00 = vtbl_1418ef390;
     self->RefCount = 1;
     self->unk00 = vtbl_141a3c438;
@@ -35,7 +35,7 @@ extern "C" void* sub_140df9d30(Struct_140df9d30_self* self, void* a2, void* stat
     self->unk40 = 0x3F800000u;
     self->unk4C = 0x10;
     self->pIMECandidateFont = 0;
-    self->unk18 = a2;
+    self->unk18 = def;
     self->unk20 = 0;
     self->unk28 = state;
     GFxFontManager_commonInit(self);

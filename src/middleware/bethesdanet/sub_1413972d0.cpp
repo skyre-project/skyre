@@ -102,17 +102,17 @@ struct Msg {
 
 #define NOTIFY_FMT "Notification User %s - NotifyError System: %s, MessageId: %u, Error: %s, AdditionalInfo: %s"
 
-extern "C" void sub_1413972d0(Struct_1413972d0_a1* a1, const char* a2, unsigned short a3, unsigned long long a4, const char* a5) {
+extern "C" void sub_1413972d0(Struct_1413972d0_a1* a1, const char* str /* src: GUESS (medium) */, unsigned short messageId /* src: GUESS (medium) */, unsigned long long error /* src: GUESS (medium) */, const char* message /* src: GUESS (medium) */) {
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-            const char* e = BNetErrorCodeToString(a4);
+            const char* e = BNetErrorCodeToString(error);
             const char* u = bnet_Session_GetText_Locked_08740(a1->unk00);
-            bnet_Log_BDK_Network_f8170(0, NOTIFY_FMT, u, a2, a3, e, a5);
+            bnet_Log_BDK_Network_f8170(0, NOTIFY_FMT, u, str, messageId, e, message);
         }
         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-            const char* e = BNetErrorCodeToString(a4);
+            const char* e = BNetErrorCodeToString(error);
             const char* u = bnet_Session_GetText_Locked_08740(a1->unk00);
-            bnet_ReportLog_bdk_network_f81e0(0, NOTIFY_FMT, u, a2, a3, e, a5);
+            bnet_ReportLog_bdk_network_f81e0(0, NOTIFY_FMT, u, str, messageId, e, message);
         }
     }
     unsigned long long lock = (unsigned long long)a1 + 0x1358;
@@ -141,17 +141,17 @@ extern "C" void sub_1413972d0(Struct_1413972d0_a1* a1, const char* a2, unsigned 
                 tmp.del(tmp.p);
             tmp.p = 0;
             Msg m;
-            FixedString_ctor_60a70(&m.name, a2);
-            m.id = a3;
-            m.code = a4;
+            FixedString_ctor_60a70(&m.name, str);
+            m.id = messageId;
+            m.code = error;
             m.info.begin = 0;
             m.info.len = 0;
             m.info.inl[0] = 0;
             m.info.end = 0;
             m.info.cap = 0;
-            if (a5) {
-                unsigned long long n = bnet_StringLength(a5);
-                FixedString_Append_71060(&m.info, a5, n);
+            if (message) {
+                unsigned long long n = bnet_StringLength(message);
+                FixedString_Append_71060(&m.info, message, n);
             } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 3)
                     bnet_Logger_Log_bnet_BdkMemoryLogT(3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

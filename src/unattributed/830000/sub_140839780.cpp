@@ -5,7 +5,7 @@
 
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* CombatInventoryItemMagic_ctor(void* a1, long long a2, float a3);  // 14082e7f0
+extern "C" void* CombatInventoryItemMagic_ctor(void* self, long long a2, float a3);  // 14082e7f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;

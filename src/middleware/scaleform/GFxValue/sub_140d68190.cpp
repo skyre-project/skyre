@@ -91,7 +91,7 @@ struct Val;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
@@ -100,19 +100,19 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, void* c, void* d);  // 140d0dd80
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* env);  // 140d0df40
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
-extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" bool G_QuickSortSlicedSafe_GArray_IndexedValue_GASArraySortOnFunctor(void* arr, unsigned long long start, unsigned long long end, void* cmp);  // 140d69d30
 extern "C" bool QuickSortPointerArray_6a410(void* arr, unsigned long long start, unsigned long long end, void* cmp);  // 140d6a410
-extern "C" char* GASArraySortFunctor_ctor(char* a1, char* a2);  // 140d6ad70
+extern "C" char* GASArraySortFunctor_ctor(char* self, char* arraySortFunctor);  // 140d6ad70
 extern "C" char GASArraySortFunctor_dtor(char* a1);  // 140d6b140
 extern "C" int GASArraySortFunctor_Compare(void* cmp, void* a, void* b);  // 140d6b410
-extern "C" void GArrayDataBase_Reserve_6d440(void** a1, void* a2, unsigned long long a3);  // 140d6d440
-extern "C" void GArrayDataBase_int_Reserve(void* a1, void* a2, unsigned long long a3);  // 140d6d4e0
-extern "C" void GArrayData_Resize_6d620(long long* a1, unsigned long long a2);  // 140d6d620
-extern "C" unsigned long long GASArrayObject_ShallowCopyFrom(char* a1, char* a2);  // 140d6db10
+extern "C" void GArrayDataBase_Reserve_6d440(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d6d440
+extern "C" void GArrayDataBase_int_Reserve(void* self, void* pheapAddr, unsigned long long newCapacity);  // 140d6d4e0
+extern "C" void GArrayData_Resize_6d620(long long* self, unsigned long long newSize);  // 140d6d620
+extern "C" unsigned long long GASArrayObject_ShallowCopyFrom(char* self, char* a2);  // 140d6db10
 
 namespace {
 

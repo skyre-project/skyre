@@ -32,12 +32,12 @@ static_assert(sizeof(Struct_140e7a410_unk08) == 0x28, "Struct_140e7a410_unk08 la
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
-extern "C" int GFxStream_ReadMatrix(void* a1, void* a2);  // 140d78d90
-extern "C" __int64 GFxStream_ReadRgba(char* a1, char* a2);  // 140d79300
-extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
-extern "C" __int64 GGradientData_ctor(__int64 a1, char a2, unsigned short a3, char a4);  // 140e03830
+extern "C" int GFxStream_ReadMatrix(void* self, void* matrix2D);  // 140d78d90
+extern "C" __int64 GFxStream_ReadRgba(char* self, char* out);  // 140d79300
+extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
+extern "C" __int64 GGradientData_ctor(__int64 self, char type, unsigned short numRecords, char isLinearRGB);  // 140e03830
 extern "C" void* GFxResourcePtr_GFxImageResource_assign_03b30(void* a1, void* a2);  // 140e03b30
-extern "C" long long GFxGradientRecord_Read(char* a1, char* a2, int a3);  // 140e05f00
+extern "C" long long GFxGradientRecord_Read(char* self, char* process, int tagType);  // 140e05f00
 
 extern "C" char str_141a3ff98[];
 extern "C" char str_141a3ffb8[];
@@ -92,11 +92,11 @@ __forceinline unsigned int ReadU16(char* s) {
 
 }  // namespace
 
-extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int a3, GFxFillStyle* a4, GFxFillStyle* a5) {
+extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* process /* src: GUESS (medium) */, int tagType /* src: GUESS (medium) */, GFxFillStyle* a4, GFxFillStyle* a5) {
     (void)(void*)a1;
-    char* s = (char*)a2->pAltStream;
+    char* s = (char*)process->pAltStream;
     if (!s)
-        s = (char*)((Struct_140e7a410_a2*)a2)->unk48;
+        s = (char*)((Struct_140e7a410_a2*)process)->unk48;
 
     GFxFillStyle* dst2 = a5;
     unsigned char type = ReadU8(s);
@@ -122,7 +122,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
 
         bool linearRgb = false;
         unsigned char numGrad = ReadU8(s);
-        if (a3 == 0x54 || *(unsigned char*)a4 == 0x13) {
+        if (tagType == 0x54 || *(unsigned char*)a4 == 0x13) {
             unsigned char raw = numGrad;
             numGrad &= 0x0F;
             linearRgb = (raw & 0x10) != 0;
@@ -144,8 +144,8 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
                 uintptr_t off = 0;
                 uintptr_t n = count;
                 do {
-                    GFxGradientRecord_Read(*(char**)&((GFxGradientData*)a4->RawColor)->pRecords + off, (char*)a2, a3);
-                    GFxGradientRecord_Read(((Struct_140e7a410_unk08*)dst2->RawColor)->unk18 + off, (char*)a2, a3);
+                    GFxGradientRecord_Read(*(char**)&((GFxGradientData*)a4->RawColor)->pRecords + off, (char*)process, tagType);
+                    GFxGradientRecord_Read(((Struct_140e7a410_unk08*)dst2->RawColor)->unk18 + off, (char*)process, tagType);
                     off += 8;
                     --n;
                 } while (n);
@@ -165,7 +165,7 @@ extern "C" void sub_140e7a410(GFxMorphCharacterDef* a1, GFxLoadProcess* a2, int 
         unsigned int bmpId = ReadU16(s);
         GFxLogBase_LogParse_634c0(s, str_morphFsrBitmapChar, bmpId);
         *(unsigned int*)&a5 = bmpId;
-        GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)(void*)a2->pLoadData, (char*)&a4->pImage, (unsigned int*)&a5);
+        GFxMovieDataDef_LoadTaskData_GetResourceHandle((char*)(void*)process->pLoadData, (char*)&a4->pImage, (unsigned int*)&a5);
         GFxResourcePtr_GFxImageResource_assign_03b30(&(*(unsigned char(*)[16])(&dst2->pImage)), &a4->pImage);
         GFxStream_ReadMatrix(s, &a4->ImageMatrix_M_);
         GFxStream_ReadMatrix(s, &(*(unsigned char(*)[8])(&dst2->ImageMatrix_M_)));

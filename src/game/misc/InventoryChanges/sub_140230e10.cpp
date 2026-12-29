@@ -55,10 +55,10 @@ extern "C" float DAT_141b5be98;
 extern "C" float DAT_141b5beb4;
 
 extern "C" void ExtraDataList_SetCount(void* self, unsigned short v);  // 140160760
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(TESDataHandler* param_1, void* outRef, TESForm* form, const void* pos, void* rot, TESObjectCELL* param_6, TESWorldSpace* param_7, TESObjectREFR* reuseRef, BGSPrimitive* param_9, unsigned long long param_10, bool param_11, bool param_12);  // 1401bc1c0
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float a2, float a3, float a4);  // 140ede280
+extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(TESDataHandler* param_1, void* outRef, TESForm* form, const void* pos, void* rot, TESObjectCELL* cell, TESWorldSpace* world, TESObjectREFR* reuseRef, BGSPrimitive* primitive, unsigned long long linkedRoom, bool isPersistent, bool clearsFlag);  // 1401bc1c0
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned* sub_140230e10(

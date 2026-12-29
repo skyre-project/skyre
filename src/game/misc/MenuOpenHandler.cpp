@@ -243,7 +243,7 @@ __forceinline bool OpenMenuFor(ButtonEvent* event, bool mayOpenMenus) {
 }
 
 }
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" ControlMap* DAT_1431a5690;
 namespace {
 struct RefPtr {

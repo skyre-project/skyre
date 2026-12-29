@@ -19,8 +19,8 @@ struct Struct_14051fc10_owner {
 static_assert(sizeof(Struct_14051fc10_owner) == 0x2C0, "Struct_14051fc10_owner layout");
 }
 
-extern "C" long long BSResource_EntryDB_FreeLoadRequest_1eea0(void* a1, unsigned long long a2);  // 14051eea0
-extern "C" void BSResource_EntryBucketQueue_Push(void* param_1, void* param_2, unsigned int param_3);  // 14051fe80
+extern "C" long long BSResource_EntryDB_FreeLoadRequest_1eea0(void* table, unsigned long long value);  // 14051eea0
+extern "C" void BSResource_EntryBucketQueue_Push(void* param_1, void* entry, unsigned int param_3);  // 14051fe80
 extern "C" unsigned int sub_14051faa0(BSResourceManager* a1, void* a2, unsigned long long a3, void* a4, int a5);
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 

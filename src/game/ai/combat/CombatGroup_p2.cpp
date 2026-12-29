@@ -417,12 +417,12 @@ static_assert(sizeof(Struct_140818570_self) == 0x168, "Struct_140818570_self lay
 }
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" char CombatGroup_UpdateCounts(char* a1);  // 140821830
-extern "C" void CombatGroup_UpdateAttackerCounts(char* a1);  // 140821930
-extern "C" void CombatGroup_UpdateTargets(CombatGroup* a1);  // 140821a60
-extern "C" char CombatGroup_UpdateMembers(char* a1);  // 140821ce0
-extern "C" void CombatGroup_UpdateSearch(CombatGroup* a1);  // 14081d020
-extern "C" void CombatGroup_UpdateCombatStrength(char* a1);  // 14081f4d0
+extern "C" char CombatGroup_UpdateCounts(char* self);  // 140821830
+extern "C" void CombatGroup_UpdateAttackerCounts(char* self);  // 140821930
+extern "C" void CombatGroup_UpdateTargets(CombatGroup* self);  // 140821a60
+extern "C" char CombatGroup_UpdateMembers(char* self);  // 140821ce0
+extern "C" void CombatGroup_UpdateSearch(CombatGroup* self);  // 14081d020
+extern "C" void CombatGroup_UpdateCombatStrength(char* self);  // 14081f4d0
 extern "C" float DAT_1420a37f0;
 extern "C" float DAT_1420a3868;
 extern "C" float DAT_1420a3880;
@@ -899,7 +899,7 @@ __forceinline ElemA8* FindA8(BSTArray<ElemA8>* arr, unsigned int* key) {
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool CombatGroup_AddTarget(char* self, char* target);  // 140818870
-extern "C" unsigned long long CombatGroup_AddMember(unsigned* param_1, long long* param_2);  // 140818f00
+extern "C" unsigned long long CombatGroup_AddMember(unsigned* self, long long* newObj);  // 140818f00
 extern "C" void CombatGroup_AddSearchLocation(char* self, Entry_1408198e0* e, float dur, float start);  // 14081ec40
 extern "C" void CombatGroup_AddSearchDoor(char* self, TESObjectREFR* key) throw(...);  // 14081f390
 struct Pathing;
@@ -909,7 +909,7 @@ extern "C" unsigned DAT_1421a4280[];
 extern "C" char* DAT_1431df300;
 extern "C" Pathing* DAT_1431df208;
 extern "C" void* DAT_1432543f0;
-extern "C" void CombatGroup_CalculateDetectionLevel(char* a1, char* entry);  // 140820f50
+extern "C" void CombatGroup_CalculateDetectionLevel(char* self, char* entry);  // 140820f50
 extern "C" bool ActorState_DoGetMoveModeBits(char* flags, unsigned bit);  // 1406e1530
 extern "C" bool BaseExtraList_HasExtra(char* extra, unsigned type);  // 1401573e0
 extern "C" float BGSWorldLocation_GetDistanceSquared(void* a, char* b);  // 1402a0ef0
@@ -917,7 +917,7 @@ extern "C" float CombatUtilities_CalculateDistanceSquared_6a770(Actor* actor, ch
 extern "C" void Pathing_MakePathingLocation_d71a0(void* mgr, void* out, Actor* actor);  // 1404d71a0
 extern "C" bool CombatUtilities_CheckNavmeshLocation(void* p, char* pos);  // 140869390
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" unsigned long long CombatDialogueManager_StartDialogue_17110(void* mgr, Actor* actor, Actor* target, int a4, int a5, char a6, CombatController* a7);  // 140817110
+extern "C" unsigned long long CombatDialogueManager_StartDialogue_17110(void* mgr, Actor* actor, Actor* target, int type, int subtype, char interrupts, CombatController* combat);  // 140817110
 extern "C" void CombatState_UpdateDetection(char* controller, Actor* target, DetectionState* result);  // 140857030
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(Actor* actor, Actor* target);  // 14086a730
 // 14086a730
@@ -1393,24 +1393,24 @@ struct EHGuard {
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
-extern "C" bool BGSWorldLocation_GetCellOrWorld(void* a1, void* a2, void* a3);  // 1402a0e50
-extern "C" unsigned char BGSWorldLocation_IsLocationLoaded(long long a1);  // 1402a0e90
+extern "C" bool BGSWorldLocation_GetCellOrWorld(void* self, void* a2, void* a3);  // 1402a0e50
+extern "C" unsigned char BGSWorldLocation_IsLocationLoaded(long long self);  // 1402a0e90
 extern "C" void BSTEventSource_Event_SendEvent_64b70(Source* src, void* evt);  // 140564b70
-extern "C" unsigned char Actor_IsWaitingOnPath(void* a1);  // 1406a6960
+extern "C" unsigned char Actor_IsWaitingOnPath(void* self);  // 1406a6960
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
-extern "C" long long Actor_GetCombatState(void* a1);  // 1406c90b0
-extern "C" void* CombatGroup_FindRandomMember(char* a1, char* a2);  // 14081bc10
-extern "C" void CombatGroup_UpdateSearchLocations(char* a1);  // 14081dac0
+extern "C" long long Actor_GetCombatState(void* self);  // 1406c90b0
+extern "C" void* CombatGroup_FindRandomMember(char* self, char* a2);  // 14081bc10
+extern "C" void CombatGroup_UpdateSearchLocations(char* self);  // 14081dac0
 extern "C" void CombatGroup_StartSearch(char* self);  // 14081db80
-extern "C" void CombatGroup_ComputeSearchArea(char* a1);  // 14081e070
-extern "C" void CombatGroup_BuildSearchTeleportDoorArray(char* a1);  // 14081e850
-extern "C" void CombatGroup_ClearSearch(char* a1);  // 14081e910
+extern "C" void CombatGroup_ComputeSearchArea(char* self);  // 14081e070
+extern "C" void CombatGroup_BuildSearchTeleportDoorArray(char* self);  // 14081e850
+extern "C" void CombatGroup_ClearSearch(char* self);  // 14081e910
 extern "C" long long* BSTSmartPointer_assign_229b0(long long* self, long long newp);  // 1408229b0
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" bool BSPathing_ComputeLineOfSightMap(Pathing* a1, char** a2, char* a3, char* a4);  // 1411bb650
-extern "C" void BSPathingLOSGridMap_Initialize(char* a1, void* a2, float a3);  // 1412002f0
-extern "C" void sub_141200530(BSPathingLOSGridMap* a1);
+extern "C" bool BSPathing_ComputeLineOfSightMap(Pathing* a1, char** srcRef, char* items, char* a4);  // 1411bb650
+extern "C" void BSPathingLOSGridMap_Initialize(char* self, void* sourceLocation, float searchRadius);  // 1412002f0
+extern "C" void sub_141200530(BSPathingLOSGridMap* self);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -1650,7 +1650,7 @@ struct LockGuard_14081eb60 {
 // Opaque_14081eec0_h2Ref: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14081eec0_h2Ref;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" int ResolveHandleToBaseRef(void* a1, void* a2);  // 140191aa0
+extern "C" int ResolveHandleToBaseRef(void* entry, void* outRef);  // 140191aa0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" char sub_1408567a0(void* a1, void* a2);
 extern "C" char CombatUtilities_CanActorExistInSpace(Actor* a1, void* a2);  // 140868f80
@@ -1916,17 +1916,17 @@ struct Struct_1408201b0_refr1 {
 };
 static_assert(sizeof(Struct_1408201b0_refr1) == 0x30, "Struct_1408201b0_refr1 layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" TESForm* BGSWorldLocation_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1402a10c0
+extern "C" TESForm* BGSWorldLocation_LoadGame(char* self, BGSLoadGameBuffer* buf);  // 1402a10c0
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void AITimeStamp_LoadGame(float* a1, long long a2);  // 140736ff0
+extern "C" void AITimeStamp_LoadGame(float* self, long long apLoadGameBuffer);  // 140736ff0
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" unsigned char ArrayResizeToCount(void* self, unsigned want);  // 140823170
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
-extern "C" BSPathingLOSGridMap* BSPathingLOSGridMap_ctor(char* a1);  // 141200230
+extern "C" BSPathingLOSGridMap* BSPathingLOSGridMap_ctor(char* self);  // 141200230
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de278[];
@@ -1985,7 +1985,7 @@ struct Struct_140820ab0_slotEntry {
 static_assert(sizeof(Struct_140820ab0_slotEntry) == 0xA8, "Struct_140820ab0_slotEntry layout");
 }
 extern "C" void UnTintScenegraph(NiObject* self);  // 140223c60
-extern "C" long long sub_1408533b0(char* a1, TESObjectREFR* a2, unsigned* a3);
+extern "C" long long sub_1408533b0(char* hashTable, TESObjectREFR* ref, unsigned* bitIndex);
 extern "C" uint8_t DAT_1420b9790;
 namespace {
 
@@ -2124,10 +2124,10 @@ struct Struct_140821a60_entry {
 };
 static_assert(sizeof(Struct_140821a60_entry) == 0x90, "Struct_140821a60_entry layout");
 }
-extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* a1, void* a2, void* a3, int a4);  // 1405651c0
-extern "C" Actor* CombatGroup_FindClosestMemberToLocation(CombatGroup* a1, void* a2, Actor* a3, float a4);  // 14081bac0
-extern "C" void CombatGroup_RemoveTarget_21480(CombatGroup* a1, unsigned int a2);  // 140821480
-extern "C" bool CombatGroup_CheckRemoveCombatTarget(CombatGroup* a1, void* a2);  // 140821560
+extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* self, void* a2, void* a3, int a4);  // 1405651c0
+extern "C" Actor* CombatGroup_FindClosestMemberToLocation(CombatGroup* self, void* a2, Actor* exclude, float maxDist);  // 14081bac0
+extern "C" void CombatGroup_RemoveTarget_21480(CombatGroup* self, unsigned int index);  // 140821480
+extern "C" bool CombatGroup_CheckRemoveCombatTarget(CombatGroup* self, void* a2);  // 140821560
 extern "C" const float DAT_1418de6c0;
 namespace {
 

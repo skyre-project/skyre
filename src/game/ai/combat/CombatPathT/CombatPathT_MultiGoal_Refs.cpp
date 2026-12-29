@@ -29,7 +29,7 @@ struct Struct_1408eaf40_self {
 static_assert(sizeof(Struct_1408eaf40_self) == 0x50, "Struct_1408eaf40_self layout");
 }
 extern "C" void CombatPath_Queue(CombatPath* self);  // 1408d8fd0
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* DAT_143254a80;
 extern "C" bool CombatPathManager_QueueRequest(void* g, char* self, void** out);  // 1408dc9d0

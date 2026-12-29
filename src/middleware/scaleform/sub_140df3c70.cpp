@@ -5,9 +5,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a3be28[];
 
-extern "C" void** sub_140df3c70(GVClass_141a3be28* a1 /* src: EXE (the objects of vtable 141a3be28 this stores) */, char a2) {
-    a1->__vftable = GFxLogBase_GFxLoaderImpl_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void**, int))operator_delete_sized)((void**)a1, 8);
-    return (void**)a1;
+extern "C" void** sub_140df3c70(GVClass_141a3be28* self /* src: EXE (the objects of vtable 141a3be28 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = GFxLogBase_GFxLoaderImpl_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void**, int))operator_delete_sized)((void**)self, 8);
+    return (void**)self;
 }

@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_141440bf0_a2) == 0xD0, "Struct_141440bf0_a2 layout")
 extern "C" char* bnet_Url_ctor(char* self, const char* path);  // 1413e5980: URL/path string ctor
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void* FixedString_FixedString_Format_9deb0(void* a1, const char* a2, ...);  // 14139deb0
-extern "C" char* FixedString_ctor_55310(char* a1, char* a2, ...);  // 141355310
+extern "C" void* FixedString_FixedString_Format_9deb0(void* self, const char* format, ...);  // 14139deb0
+extern "C" char* FixedString_ctor_55310(char* self, char* format, ...);  // 141355310
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -65,9 +65,9 @@ struct RawBuf {
 };
 }
 
-extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, Struct_141440bf0_a2* a2) {
+extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, Struct_141440bf0_a2* options /* src: GUESS (low) */) {
     bnet_Url_ctor((char*)object, "/catalog/bundle/list");  // retail: rdx = str 0x141b17ef0
-    int platformNumber = *(int*)a2;
+    int platformNumber = *(int*)options;
     if (platformNumber) {
         FmtBuf buf;
         buf.d[0] = 0;
@@ -81,26 +81,26 @@ extern "C" long long* sub_141440bf0(long long* object /* src: GUESS (low) */, St
             unk20 = (char*)((Struct_141440bf0_p_2*)p)->unk20;
         bnet_Url_AppendParameter(object, "catalog_id", unk20);
     } else {
-        char* unk08 = a2->unk08;
-        if (a2->unk18 == unk08)
-            unk08 = (char*)a2->unk28;
+        char* unk08 = options->unk08;
+        if (options->unk18 == unk08)
+            unk08 = (char*)options->unk28;
         if (unk08 && strnlen(unk08, -1)) {
-            char* v8 = a2->unk08;
-            if (a2->unk18 == v8)
-                v8 = (char*)a2->unk28;
+            char* v8 = options->unk08;
+            if (options->unk18 == v8)
+                v8 = (char*)options->unk28;
             bnet_Url_AppendParameter(object, "catalog_external_id", v8);
         }
     }
-    char* unk68 = a2->unk68;
-    if (a2->unk78 == unk68)
-        unk68 = (char*)a2->unk88;
+    char* unk68 = options->unk68;
+    if (options->unk78 == unk68)
+        unk68 = (char*)options->unk88;
     if (unk68 && strnlen(unk68, -1)) {
-        char* v10 = a2->unk68;
-        if (a2->unk78 == v10)
-            v10 = (char*)a2->unk88;
+        char* v10 = options->unk68;
+        if (options->unk78 == v10)
+            v10 = (char*)options->unk88;
         bnet_Url_AppendParameter(object, "currency_external_id", v10);
     }
-    unsigned long long unkC8 = a2->unkC8;
+    unsigned long long unkC8 = options->unkC8;
     if (unkC8) {
         RawBuf b2;
         Struct_141440bf0_p* p = (Struct_141440bf0_p*)FixedString_ctor_55310((char*)&b2, "%ju", unkC8);

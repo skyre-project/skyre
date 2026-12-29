@@ -47,18 +47,18 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 
-extern "C" __int64 sub_140b31a30(char* a1, int a2) {
+extern "C" __int64 sub_140b31a30(char* a1, int alignment /* src: GUESS (medium) */) {
     ArrData d;
     int streamPosition = (*(int (**)(char*))(*(char**)a1 + 0x40))(a1);
     d.cap = 0x80000000u;
     d.data = 0;
     d.count = 0;
     int oldPosition = streamPosition;
-    int copy = a2;
+    int copy = alignment;
     char* data;
-    if (a2) {
+    if (alignment) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v8 = (a2 + 0x7F) & 0xFFFFFF80;
+        int v8 = (alignment + 0x7F) & 0xFFFFFF80;
         char* base = (char*)Value->stack.cur;
         char* current = base + v8;
         if (v8 > Value->stack.slabSize || (uintptr_t)current > (uintptr_t)Value->stack.end) {
@@ -72,29 +72,29 @@ extern "C" __int64 sub_140b31a30(char* a1, int a2) {
     }
     d.data = data;
     char* savedData = data;
-    d.cap = a2 | (int)0x80000000u;
-    if ((a2 & 0x3FFFFFFF) < a2) {
-        int t = a2 & 0x3FFFFFFF;
-        int r8 = a2;
-        if (a2 < 2 * t) r8 = 2 * t;
+    d.cap = alignment | (int)0x80000000u;
+    if ((alignment & 0x3FFFFFFF) < alignment) {
+        int t = alignment & 0x3FFFFFFF;
+        int r8 = alignment;
+        if (alignment < 2 * t) r8 = 2 * t;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &d, r8, 1);
         data = d.data;
     }
-    int n = a2 - d.count;
+    int n = alignment - d.count;
     if (n > 0) {
         __stosb((unsigned char*)(d.data + d.count), 0, n);
         data = d.data;
     }
-    d.count = a2;
-    if ((oldPosition & (a2 - 1)) != 0) {
-        (*(void (**)(char*, char*, int))(*(char**)a1 + 0x20))(a1, d.data, a2 - (oldPosition & (a2 - 1)));
+    d.count = alignment;
+    if ((oldPosition & (alignment - 1)) != 0) {
+        (*(void (**)(char*, char*, int))(*(char**)a1 + 0x20))(a1, d.data, alignment - (oldPosition & (alignment - 1)));
         data = d.data;
-        a2 = d.count;
+        alignment = d.count;
     }
     char* v13 = savedData;
-    if (savedData == data) a2 = 0;
+    if (savedData == data) alignment = 0;
     int alignedSize = (copy + 0x7F) & 0xFFFFFF80;
-    d.count = a2;
+    d.count = alignment;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int savedBuffer = (alignedSize + 0xF) & 0xFFFFFFF0;
     if (alignedSize > result->stack.slabSize || v13 + savedBuffer != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == v13) {

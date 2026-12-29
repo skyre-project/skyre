@@ -42,7 +42,7 @@ struct ScrapArray {
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void BSTScatterTable_Insert_eaa70(void* table, const int* key, void* const* val, void* out);  // 1403eaa70
 extern "C" void BSTScatterTable_Insert_eac00(void* table, const uint64_t* key, void* const* val, void* out);  // 1403eac00
-extern "C" void* sub_140543e10(char* a1, void* a2, long long a3);
+extern "C" void* sub_140543e10(char* self, void* a2, long long a3);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0

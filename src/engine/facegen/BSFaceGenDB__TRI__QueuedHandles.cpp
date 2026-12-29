@@ -86,7 +86,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);  // 140ecdeb0
 extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 extern "C" void sub_14042bf50(void* self, void* slot, bool flag, void* arg);
-extern "C" int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(char* self, char* buf, void* r, long long* out, unsigned int flag, void* a3);  // 14042fe60
+extern "C" int BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(char* self, char* buf, void* r, long long* out, unsigned int flag, void* options);  // 14042fe60
 extern "C" char* BSFaceGenUtils_GetAsTRIFile(void* dst, const char* src);  // 14043d130
 extern "C" char* DAT_1431e1180;
 extern "C" void* DAT_142079500;
@@ -94,7 +94,7 @@ extern "C" void* DAT_142079500;
 struct BSFaceGenDB__TRI__QueuedHandles;
 struct Opaque_140434934_a1;
 struct QueuedHandles_140434934;
-extern "C" BSFaceGenDB__TRI__QueuedHandles* BSFaceGenDB_TRI_QueuedHandles_delete_34a40(BSFaceGenDB__TRI__QueuedHandles* a1, unsigned int a2);  // 140434a40
+extern "C" BSFaceGenDB__TRI__QueuedHandles* BSFaceGenDB_TRI_QueuedHandles_delete_34a40(BSFaceGenDB__TRI__QueuedHandles* self, unsigned int flags);  // 140434a40
 namespace {
 // Struct_14042bf50_unk1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042bf50_unk1F8 {

@@ -11,20 +11,20 @@ __forceinline float dot3(__m128 v) {
 }
 }
 
-extern "C" long long sub_140c01ac0(__m128* a1, __m128* a2, __m128* a3, __m128* a4) {
-    __m128 p0 = *a2;
-    __m128 d = _mm_sub_ps(*a3, p0);
-    float t = dot3(_mm_mul_ps(_mm_sub_ps(*a1, p0), d));
+extern "C" long long sub_140c01ac0(__m128* point /* src: GUESS (medium) */, __m128* start /* src: GUESS (medium) */, __m128* end /* src: GUESS (medium) */, __m128* pointOnEdge /* src: GUESS (medium) */) {
+    __m128 p0 = *start;
+    __m128 d = _mm_sub_ps(*end, p0);
+    float t = dot3(_mm_mul_ps(_mm_sub_ps(*point, p0), d));
     float len2 = dot3(_mm_mul_ps(d, d));
     if (t > 0.0f) {
         if (!(t >= len2)) {
             float s = t / len2;
-            *a4 = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(s), d), p0);
+            *pointOnEdge = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(s), d), p0);
             return 0;
         }
-        *a4 = *a3;
+        *pointOnEdge = *end;
         return 4;
     }
-    *a4 = p0;
+    *pointOnEdge = p0;
     return 8;
 }

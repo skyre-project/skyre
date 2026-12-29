@@ -334,10 +334,10 @@ extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void* TESHavokUtilities_FindCollidableObject(NiAVObject* p);  // 1402236d0
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
-extern "C" void TESObjectCELL_AddDecal(void* self, void* data, int a3);  // 1402c3980
+extern "C" void TESObjectCELL_AddDecal(void* self, void* data, int force);  // 1402c3980
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" void* HitCaster_GetInstance(int a1, bool a2);  // 1403ff300
-extern "C" char sub_1403ff900(char* a1, char* a2, float* a3, float* a4, float a5);
+extern "C" char sub_1403ff900(char* self, char* world, float* from, float* direction, float length);
 extern "C" void sub_1403ffb10(char* self, unsigned v);
 extern "C" void BSTempEffectParticle_Spawn_ae870(void* self, float a2, void* a3, void* src, void* a5, float a6, int a7, void* a8);  // 1404ae870
 extern "C" char BGSImpactManager_PlayImpactDataSounds(void* param_1, long long* param_2, void* param_3);  // 140642610

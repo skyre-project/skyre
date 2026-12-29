@@ -23,7 +23,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369ad10;
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" __int64** std_map_erase_110d0(__int64 a1, __int64** a2, __int64* a3);  // 1401110d0
+extern "C" __int64** std_map_erase_110d0(__int64 a1, __int64** next, __int64* node);  // 1401110d0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
 extern "C" int crt_memcmp(const void* s1, const void* s2, unsigned long long n);  // 1415a9804

@@ -10,7 +10,7 @@
 #include "global_names.h"  // global names
 struct NiBSplineFloatInterpolator;
 struct NiCloningProcess;
-extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(NiBSplineFloatInterpolator* a1, NiBSplineFloatInterpolator* a2, NiCloningProcess* a3);  // 140f7a420
+extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(NiBSplineFloatInterpolator* self, NiBSplineFloatInterpolator* pkDest, NiCloningProcess* kCloning);  // 140f7a420
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;

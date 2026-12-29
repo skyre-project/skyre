@@ -68,7 +68,7 @@ extern "C" void BSScript_FormatError_9ab10(long long a1, const char* a2, int a3,
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned long long kind);  // 141499d90
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" void BSScript_Internal_VirtualMachine_SetWaitingForLatent(char* a1, int a2);  // 1414b9ee0
+extern "C" void BSScript_Internal_VirtualMachine_SetWaitingForLatent(char* self, int stackId);  // 1414b9ee0
 extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 extern "C" int DAT_143259170;
 extern "C" unsigned long long DAT_143259160;

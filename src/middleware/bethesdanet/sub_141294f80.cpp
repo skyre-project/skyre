@@ -45,7 +45,7 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* a1, const char* a2);  // 14125b430
+extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* self, const char* text);  // 14125b430
 extern "C" void bnet_DownloadInfo_dtor(void** a1);  // 141293d90
 extern "C" bool sub_141296820(void* rcx, void* rdx, const char* r8, void* r9, void* s1, void* s2);
 

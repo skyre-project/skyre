@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1412743c0_p) == 0x48, "Struct_1412743c0_p layout");
 }
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
-extern "C" void std_Destroy_range_64e70(long long* a1, long long* a2);  // 141264e70
+extern "C" void std_Destroy_range_64e70(long long* first, long long* last);  // 141264e70
 
 extern "C" void* sub_1412743c0(long long* self) {
     void* result = 0;

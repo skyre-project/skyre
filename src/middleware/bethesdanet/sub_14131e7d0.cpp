@@ -19,7 +19,7 @@ struct Struct_14131e7d0_r9 {
 };
 static_assert(sizeof(Struct_14131e7d0_r9) == 0xC, "Struct_14131e7d0_r9 layout");
 }
-extern "C" void* IsAccountLinkableRequest_ctor(void* self, void* pair, unsigned int v, void* a3);  // 1413bab90
+extern "C" void* IsAccountLinkableRequest_ctor(void* self, void* pair, unsigned int v, void* callback);  // 1413bab90
 extern "C" char DAT_143356368[];
 
 namespace {
@@ -30,7 +30,7 @@ struct Pair {
 }
 
 // Allocate a 0x23040 object, snapshot (a1[0], refcounted a1[1]) into a pair, and forward to sub_1413bab90.
-extern "C" void* sub_14131e7d0(Struct_14131e7d0_a1* self /* src: GUESS (medium) */, unsigned int* a2, void* a3) {
+extern "C" void* sub_14131e7d0(Struct_14131e7d0_a1* self /* src: GUESS (medium) */, unsigned int* a2, void* callback /* src: GUESS (medium) */) {
     void* obj = ((void* (*)(unsigned int))(*(void**)g_bnet_ModDetails_dtor_pItem))(0x23040);
     Pair p = {0, 0};
     Struct_14131e7d0_r9* r9 = (Struct_14131e7d0_r9*)self->unk08;
@@ -40,5 +40,5 @@ extern "C" void* sub_14131e7d0(Struct_14131e7d0_a1* self /* src: GUESS (medium) 
     }
     p.a = self->unk00;
     p.b = r9;
-    return IsAccountLinkableRequest_ctor(obj, &p, *a2, a3);
+    return IsAccountLinkableRequest_ctor(obj, &p, *a2, callback);
 }

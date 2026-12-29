@@ -63,12 +63,12 @@ struct TempRec {
 };
 }  // namespace
 
-extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* a2) {
+extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* response /* src: GUESS (low) */) {
     char ch_buf[8];
     long long out_pair[3];
     Buf528 work;
 
-    long long* pair = bnet_HttpResponse_GetErrorMessage((char*)a2, out_pair);
+    long long* pair = bnet_HttpResponse_GetErrorMessage((char*)response, out_pair);
     unsigned long long cur_len = 0;
     work.len = 0;
     work.data[0] = 0;
@@ -121,8 +121,8 @@ extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* a2) {
     }
 
     TempRec tmp;
-    int v_10 = *(int*)&a2->unk10;
-    int v_c = *(int*)&a2->status;
+    int v_10 = *(int*)&response->unk10;
+    int v_c = *(int*)&response->status;
     tmp.f0 = v_c;
     tmp.f4 = v_10;
     tmp.s1.len = 0;
@@ -154,7 +154,7 @@ extern "C" long long sub_14145ad10(void* a1, Struct_14145ad10_a2* a2) {
     using Fn30 = long long(__fastcall*)(void*, long long);
     long long r = reinterpret_cast<Fn28>(vtbl[5])(
         a1,
-        *(unsigned int*)&a2->status,
-        *(unsigned int*)&a2->unk10);
+        *(unsigned int*)&response->status,
+        *(unsigned int*)&response->unk10);
     return reinterpret_cast<Fn30>(vtbl[6])(a1, r);
 }

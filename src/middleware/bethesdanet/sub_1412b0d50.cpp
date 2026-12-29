@@ -9,7 +9,7 @@ struct Struct_1412b0d50_a1 {
 };
 static_assert(sizeof(Struct_1412b0d50_a1) == 0x10, "Struct_1412b0d50_a1 layout");
 }
-extern "C" void* bnet_std_Functional_ctor_a97a0(void* out, void* src, void* a3, unsigned long long);  // 1412a97a0
+extern "C" void* bnet_std_Functional_ctor_a97a0(void* out, void* src, void* buffer, unsigned long long);  // 1412a97a0
 
 namespace {
 struct Guard {
@@ -21,9 +21,9 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_1412b0d50(Struct_1412b0d50_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* a3, unsigned __int64 a4) {
+extern "C" void* sub_1412b0d50(Struct_1412b0d50_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     Guard g;
-    unsigned __int64* functional = (unsigned __int64*)bnet_std_Functional_ctor_a97a0(&g, &self->unk08, a3, a4);
+    unsigned __int64* functional = (unsigned __int64*)bnet_std_Functional_ctor_a97a0(&g, &self->unk08, buffer, room);
     ((unsigned __int64*)out)[0] = functional[0];
     ((unsigned __int64*)out)[1] = functional[1];
     functional[0] = 0;

@@ -25,7 +25,7 @@ extern "C" WOut* bnet_Request_BuildAgentText(WOut* out);  // 141349950
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 }  // namespace
-extern "C" void* sub_141361410(void* a1) {
+extern "C" void* sub_141361410(void* self /* src: GUESS (medium) */) {
     unsigned long long buf[1016];
     V5 v5;
     void* rbx = bnet_Request_BuildAgentText((WOut*)buf);
@@ -36,7 +36,7 @@ extern "C" void* sub_141361410(void* a1) {
     v5.b = 0;
     unsigned long long n = wcslen16((const unsigned short*)wstr_XBNETAgent);
     FixedStringW_48_Append((long long*)&v5, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860((char*)a1, &v5, rbx);
+    bnet_Request_AddHeader_49860((char*)self, &v5, rbx);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (v5.a) {
         if (g_bnet_ModDetails_dtor_pItem && result) {

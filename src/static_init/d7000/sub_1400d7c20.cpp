@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400d7c20_r;
 extern "C" void* hkpConstraintChainInstance_getVtable(void);  // 140b52d40
-extern "C" void hkpConstraintChainInstance_dtor_50d60(char* a1);  // 140b50d60
+extern "C" void hkpConstraintChainInstance_dtor_50d60(char* self);  // 140b50d60
 extern "C" void sub_140b50db0(char* a);
 extern "C" void* DAT_143263f90[6];
 

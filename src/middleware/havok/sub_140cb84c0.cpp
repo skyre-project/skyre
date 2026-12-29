@@ -16,13 +16,13 @@ struct ArrData {
 extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" ArrData* sub_140cb84c0(ArrData* a1, int a2, int a3) {
+extern "C" ArrData* sub_140cb84c0(ArrData* a1, int numRows /* src: GUESS (low) */, int numColumns /* src: GUESS (low) */) {
     a1->cap = 0x80000000;
     a1->data = nullptr;
     a1->size = 0;
-    int total = a2 * a3;
-    a1->rows = a2;
-    a1->cols = a3;
+    int total = numRows * numColumns;
+    a1->rows = numRows;
+    a1->cols = numColumns;
     int cap = a1->cap & 0x3FFFFFFF;
     if (cap < total) {
         int doubleCap = cap * 2;

@@ -96,7 +96,7 @@ extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
 extern "C" void* bnet_DeleteObject_d75c0(void* p);  // 1412d75c0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void* bnet_Mods_MediaUploadRequest_ctor_64560(void* a1, void** a2, void** a3, const wchar_t* a4);  // 141364560
+extern "C" void* bnet_Mods_MediaUploadRequest_ctor_64560(void* self, void** a2, void** pathParts, const wchar_t* contentType);  // 141364560
 
 namespace {
 struct RawMem {
@@ -106,7 +106,7 @@ struct RawMem {
 };
 }
 
-extern "C" char* sub_1412df980(char* a1, unsigned long long a2, char** a3, VObj* a4) {
+extern "C" char* sub_1412df980(char* a1, unsigned long long key /* src: GUESS (medium) */, char** pathParts /* src: GUESS (medium) */, VObj* a4) {
     bool ok = bnet_Library_IsRunning();
     void** vtbl = a4->vtbl;
     if (!ok) {
@@ -116,16 +116,16 @@ extern "C" char* sub_1412df980(char* a1, unsigned long long a2, char** a3, VObj*
     } else {
         Holder h1;
         ((Holder * (*)(VObj*, Holder*)) vtbl[3])(a4, &h1);
-        h1.ptr->unkDF0 = a2;
+        h1.ptr->unkDF0 = key;
         Out sp_main;
-        bnet_UserRegistry_Find(&sp_main, a2);
+        bnet_UserRegistry_Find(&sp_main, key);
         if (std_shared_ptr_ReleaseAndTest(&SP(sp_main.sp))) {
-            if (*a3 && **a3) {
+            if (*pathParts && **pathParts) {
                 void* task;
                 {
                     RawMem mem(0x23040);
                     SP sp_arg(sp_main.sp);
-                    task = bnet_Mods_MediaUploadRequest_ctor_64560(mem.p, (void**)&sp_arg, (void**)a3, (const wchar_t*)&h1);
+                    task = bnet_Mods_MediaUploadRequest_ctor_64560(mem.p, (void**)&sp_arg, (void**)pathParts, (const wchar_t*)&h1);
                     mem.p = nullptr;
                 }
                 TaskHolder th;

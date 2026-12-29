@@ -1673,7 +1673,7 @@ inline bool FindNode(char* p) {
 }
 }
 extern "C" unsigned DAT_14219e55c;
-extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* p1, bhkWorld* p2, unsigned d);  // 1406683f0
+extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* target, bhkWorld* extra, unsigned d);  // 1406683f0
 extern "C" unsigned* ExtraDataList_GetOpenCloseActivateRef(BaseExtraList* self, unsigned* out);  // 140169130
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, long long* out);  // 14017ed00
@@ -1874,7 +1874,7 @@ extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(char* self, unsigned v, 
 extern "C" void TESForm_InitLoadGame();  // 1401e5830
 extern "C" void TESObjectREFR_GetEnableStateInverse(char* ref /* src: GUESS (low) */);  // 140302ff0
 extern "C" void ExtraDataList_InitLoadGame(void* self, long long obj);  // 140178f70
-extern "C" long long InventoryChanges_VisitEntryList(void** a1, char* a2);  // 14023ed40
+extern "C" long long InventoryChanges_VisitEntryList(void** entryList, char* obj);  // 14023ed40
 extern "C" void* TESWorldSpace_GetTerrainManager(void* list /* src: GUESS (low) */);  // 14030db20
 extern "C" void BGSTerrainManager_RegisterReferenceCell(char* list /* src: GUESS (low) */, char* ref /* src: GUESS (low) */);  // 140516740
 namespace {
@@ -1927,7 +1927,7 @@ extern "C" int DAT_1420cedb8;
 extern "C" char* DAT_1421a3df8;
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
-extern "C" void TESObjectREFR_SetExtraDecalGroup(void* self, long long param_2);  // 140166b20
+extern "C" void TESObjectREFR_SetExtraDecalGroup(void* self, long long groupPtr);  // 140166b20
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
@@ -1954,11 +1954,11 @@ struct NodeRef {
 }
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
 extern "C" bool TESObjectREFR_IsHavokStillActive(char* p1);  // 1402e57b0
-extern "C" void TESObjectCELL_AttachReference3D(long long param_1, long long* param_2);  // 1402d77d0
+extern "C" void TESObjectCELL_AttachReference3D(long long self, long long* placedRef);  // 1402d77d0
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" void ExtraDataList_ClearMatchingTextData(char* a1, long long a2, long long a3);  // 140163110
+extern "C" void ExtraDataList_ClearMatchingTextData(char* self, long long a2, long long a3);  // 140163110
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(BaseExtraList* self, unsigned* out);  // 140164c80
-extern "C" void ExtraDataList_RemoveAliasFromExtraInstanceArray(char* a1, long long a2);  // 140172a00
+extern "C" void ExtraDataList_RemoveAliasFromExtraInstanceArray(char* self, long long a2);  // 140172a00
 extern "C" long long sub_1402fb870(BGSBaseAlias* key);
 namespace {
 struct RefGuard {
@@ -1993,9 +1993,9 @@ extern "C" long long DAT_1431df300;
 extern "C" void* DAT_1431a42f8;
 extern "C" char* DAT_14219e5c0;
 extern "C" void* Actor_GetBestWeapon(TESObjectREFR* self, int arg);  // 14068ab80
-extern "C" void ActorEquipManager_EquipObject_dc310(void *param_1, long long param_2, long long param_3, BaseExtraList* param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(void *self, long long actor, long long form, BaseExtraList* filterRef, unsigned param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(TESObjectREFR* a, void* b);  // 14098dea0
-extern "C" void InventoryChanges_AddWorn(void** p1, long long p2, int p3, void* p4, void* p5, bool b6, bool b7, bool b8);  // 140231280
+extern "C" void InventoryChanges_AddWorn(void** self, long long baseForm, int count, void* actor, void* extraList, bool b6, bool b7, bool b8);  // 140231280
 typedef long long ll;
 extern "C" float TESContainer_GetContainerWeight(char* self);  // 1401e0a80
 extern "C" float Actor_GetMaxCarryWeight(void* self);  // 140685f70
@@ -2053,7 +2053,7 @@ struct LockGuard_1402e8dd0 {
 }
 struct Obj;
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
-extern "C" void TESObjectREFR_DetachWaterfallHavok(TESObjectREFR* p1);  // 1402e9130
+extern "C" void TESObjectREFR_DetachWaterfallHavok(TESObjectREFR* self);  // 1402e9130
 extern "C" void BGSAcousticSpaceListener_QueueRemoval(BGSAcousticSpaceListener* self, s64* handleSlot);  // 1403f63b0
 extern "C" unsigned long TES_LockHavokUpdateMT(TES* self, char blocking);  // 1401a1830
 extern "C" TES* DAT_1432303b8;
@@ -2400,7 +2400,7 @@ struct Obj_1402f11b0;
 }
 extern "C" void BaseExtraList_RemoveExtra(BaseExtraList* self, int type);  // 140157020
 extern "C" unsigned* ExtraDataList_GetAshPileRef(void* list, unsigned* out);  // 1401672a0
-extern "C" void* ExtraDataList_GetActivateData(void* self, long long param_2);  // 1401680a0
+extern "C" void* ExtraDataList_GetActivateData(void* self, long long form);  // 1401680a0
 extern "C" bool ExtraDataList_IsActivateParentOnly(void* self);  // 1401689b0
 extern "C" void ExtraDataList_SetActionAndRef(char* self, long long v, long long, long long);  // 140170b50
 extern "C" void ExtraDataList_NotifyGuardsAboutActivation(char* self, TESObjectREFR* p2, void* p3);  // 1401719a0
@@ -2408,10 +2408,10 @@ extern "C" void sub_1402fa750(Obj_1402f11b0* o, void* arg);
 extern "C" void sub_1402fa990(char* self, void* a2);
 extern "C" void* TESActivateEvent_GetEventSource(void);  // 1402fb8f0
 extern "C" void TESObjectREFR_InitChildActivates(TESObjectREFR* self, TESObjectREFR* target);  // 140302bf0
-extern "C" void sub_140681af0(Actor* a1, TESObjectREFR* a2);
+extern "C" void sub_140681af0(Actor* actor, TESObjectREFR* target);
 extern "C" bool Actor_CanChildUseObject(Actor* self, TESObjectREFR* refr);  // 1406a03d0
-extern "C" void Actor_ActivatedReference(char* a1, TESObjectREFR* a2, long long a3, int a4, char a5);  // 1406a77c0
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" void Actor_ActivatedReference(char* self, TESObjectREFR* other, long long a3, int a4, char a5);  // 1406a77c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
 extern "C" void PlayerCharacter_CheckForQuestTargetUpdate(char* self, void* a);  // 14074ad20
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(char* self);  // 14075adf0
@@ -2507,7 +2507,7 @@ struct SaveGuard {
 }
 typedef uint32_t u32;
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" void ExtraDataList_SetLastFinishedSequence(char* list, void* p2);  // 140162670
+extern "C" void ExtraDataList_SetLastFinishedSequence(char* list, void* sequence);  // 140162670
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, u32 want);  // 14019ebc0
 extern "C" void TESObjectREFR_LoadControllerManager(char* self, BGSLoadGameBuffer* seq, float t);  // 1402e3270
 extern "C" void sub_1402fe0f0(char* self, void** out, unsigned n);
@@ -2569,7 +2569,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" void* GetGlobal_f5030();  // 1401f5030
 extern "C" unsigned char sub_1401f5040(char* a);
 extern "C" void TaskQueueInterface_QueueHavokMotionChange(void* a, char* obj, unsigned v, unsigned char b);  // 1406684c0
-extern "C" void AnimationObjects_CheckEvent(void* a1, void* a2, void* a3);  // 1407d88f0
+extern "C" void AnimationObjects_CheckEvent(void* self, void* wantId, void* a3);  // 1407d88f0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" char* crt_strchr_a97e0(const char* str, int ch);  // 1415a97e0
 extern "C" void AtExit_BSFixedString_41290();  // 141741290
@@ -2635,8 +2635,8 @@ extern "C" void BGSFootIkRaycastInterfaceDB_RegisterFootIKData(void* obj, void* 
 extern "C" long long BGSSynchronizedAnimationManager_RemoveScenesContainingReference(void* obj, unsigned* p);  // 1405504b0
 extern "C" long long ExtraDataList_SetAnimationGraphManager(char* p, void* q);  // 14015f380
 extern "C" void ExtraDataList_GetAnimationGraphManager(void* self, void* p);  // 1401642e0
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* param_1, long long param_2);  // 1402fe580
-extern "C" void GetAnimationSaveDetails(TESObjectREFR* a1, char* p2, char* p3, char* p4);  // 1402fe440
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
+extern "C" void GetAnimationSaveDetails(TESObjectREFR* arRefr, char* arbHasGraph, char* arbIsUsedFurniture, char* arbShouldSaveControllers);  // 1402fe440
 extern "C" float DAT_143275608;
 extern "C" void BSTArrayBase_MoveItems(void* cnt, void* data, unsigned idx, unsigned next, unsigned n, int elemSize);  // 140ce0980
 namespace {
@@ -2726,7 +2726,7 @@ struct RefG {
 };
 struct LNode { Struct_140302bf0_entryObj* item; LNode* next; };
 }
-extern "C" void ExtraDataList_GetEnableStateParent(char* list, int* p2);  // 140165560
+extern "C" void ExtraDataList_GetEnableStateParent(char* list, int* out);  // 140165560
 extern "C" void ExtraDataList_RemoveEnableStateChild(char* list, unsigned* p);  // 140165ad0
 extern "C" void ExtraDataList_SetEnableStateParent(char* list, int* p2);  // 140165660
 struct RefrPtr;
@@ -2804,8 +2804,8 @@ extern "C" char str_1418382c8[];
 extern "C" char str_141838570[];
 extern "C" char CompareRefFilteredEditorLocations(TESObjectREFR* a, void* b, BGSKeyword* c);  // 1403406e0  
 extern "C" void TESObjectREFR_SetAngleOnReferenceY(void* node /* src: GUESS (medium) */, float rad /* src: GUESS (medium) */);  // 1402f0da0  
-extern "C" bool InventoryChanges_RemoveReference(long long** self, char* obj, long long arg3, char flag);  // 140230cc0
-extern "C" unsigned Actor_WarpTo(long long* param_1, long long param_2, float param_3, float param_4, long long param_5, long long param_6, char param_7);  // 140677370
+extern "C" bool InventoryChanges_RemoveReference(long long** self, char* obj, long long forceMode, char flag);  // 140230cc0
+extern "C" unsigned Actor_WarpTo(long long* self, long long pos, float heading, float param_4, long long destCell, long long destWorldspace, char param_7);  // 140677370
 extern "C" unsigned int PlayerCharacter_RequestPositionPlayer(char* a, char* b);  // 140743e50
 extern "C" bool TESActorBaseData_GetTemplateUseFlag(void* p, int k);  // 1401dcaf0
 extern "C" void* ExtraDataList_GetLevCreaTemplate(void* a);  // 1401696a0
@@ -2827,12 +2827,12 @@ extern "C" float DAT_1420a0298;
 extern "C" float DAT_14209f9c8;
 extern "C" float DAT_1420a0280;
 extern "C" float DAT_14209f9e0;
-extern "C" bool BGSIdleCollection_HasIdleForActor(char* self, void* p2, TESObjectREFR* p3);  // 1401d81c0
+extern "C" bool BGSIdleCollection_HasIdleForActor(char* self, void* apActor, TESObjectREFR* apTargetRef);  // 1401d81c0
 extern "C" bool TESFurniture_IsSpecial(TESFurniture* self);  // 14026e700
-extern "C" char TESObjectACTI_GetCanInteract(TESForm* a1, TESObjectREFR* a2);  // 14027a090
+extern "C" char TESObjectACTI_GetCanInteract(TESForm* self, TESObjectREFR* a2);  // 14027a090
 extern "C" void TESObjectREFR_SetTargeted(char* ref, bool flag);  // 1402e4920
 extern "C" void FindOrAppendKeyedElement(char* list, void* entry);  // 1404828e0
-extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(char* a1);  // 140ff13d0
+extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(char* self);  // 140ff13d0
 extern "C" const float DAT_1420a08c8;
 extern "C" const float DAT_1420a08e0;
 
@@ -2846,7 +2846,7 @@ struct ScrapArray {
     uint32_t pad1C;
 };
 }
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" unsigned long long AnimationClipDataSingleton_GetClipInformation(char* self, void* name, long long* key, long long* out);  // 14053fa80
 extern "C" void BoundAnimationData_GetTranslationAtTime(void* clip, float time, float* outPos);  // 14053ff70
 extern "C" void BoundAnimationData_GetRotationAtTime(void* clip, float time, float* outRot);  // 14053ffc0
@@ -4606,7 +4606,7 @@ unsigned int* TESObjectREFR::RemoveItem(unsigned int* outHandle /* src: GUESS (m
 
 // sub_1402e8260  name: TESObjectREFR::AddWornItem  // src: COMMONLIB (vtable slot 0x57: virtual bool AddWornItem(TESBoundObject* a_item, std::int32_t a_count, bool a_forceEquip, std::uint32_t a_arg4, std::uint32_t a_arg5))
 // sub_1402e8260: dispatch on object type byte at +0x1a of this->+0x40; calls sub_14022b2e0 then sub_140231280.
-char TESObjectREFR::AddWornItem(TESBoundObject* item /* src: GUESS (high) */, int count /* src: GUESS (medium) */, void* arg4 /* src: GUESS (low) */) {
+char TESObjectREFR::AddWornItem(TESBoundObject* item /* src: GUESS (high) */, int count /* src: GUESS (medium) */, void* extraList /* src: GUESS (low) */) {
     SKD_FN(1402e8260);
     Struct_1402e8260_baseObj* baseObj = (Struct_1402e8260_baseObj*)*(long long*)&this->data.objectReference;  // src: GUESS (medium) (object reached through data at +0x40)
     if (!baseObj)
@@ -4623,7 +4623,7 @@ char TESObjectREFR::AddWornItem(TESBoundObject* item /* src: GUESS (high) */, in
     if ((long long)baseObj + offset) {
         InventoryChanges* holder = this->MakeInventoryChanges();  // src: GUESS (medium) (MakeInventoryChanges)
         // InventoryChanges::RemoveItem (known name, comment only)
-        InventoryChanges_AddWorn((void**)holder, (long long)item, count, this, arg4, false, false, false);
+        InventoryChanges_AddWorn((void**)holder, (long long)item, count, this, extraList, false, false, false);
         return 1;
     }
     return 0;

@@ -13,13 +13,13 @@ struct GFxDrawingContext;
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" void GMatrix2D_Transform(const void* mat, void* outPt, const void* inPt);  // 140d03e90
-extern "C" GFxDrawingContext* GFxDrawingContext_ctor(GFxDrawingContext* a1);  // 140e06900
+extern "C" GFxDrawingContext* GFxDrawingContext_ctor(GFxDrawingContext* self);  // 140e06900
 extern "C" void GFxDrawingContext_PackPath(void* self);  // 140e06d70
 extern "C" void GFxDrawingContext_LineTo(void* self, float a2, float a3);  // 140e07070
 extern "C" void GFxDrawingContext_MoveTo(void* self, float a2, float a3);  // 140e070a0
-extern "C" int GFxDrawingContext_SetFill(void* a1, int a2);  // 140e07370
+extern "C" int GFxDrawingContext_SetFill(void* self, int rgba);  // 140e07370
 
 namespace {
 struct Point2F {

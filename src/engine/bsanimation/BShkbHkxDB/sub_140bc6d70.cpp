@@ -13,7 +13,7 @@ extern "C" void* vtbl_141a06028[];
 extern "C" void* vtbl_141a05f70[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void* hkLoader_dtor_3c300(void* a1);  // 140c3c300
+extern "C" void* hkLoader_dtor_3c300(void* self);  // 140c3c300
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void BSTArray_Destroy_83810(void* p);  // 140383810
@@ -21,9 +21,9 @@ extern "C" void BShkbHkxDB_ProjectDBData_ReleaseEntryArray(void* self);  // 1403
 extern "C" void BSTArray_dtor_1bff0(void* self);  // 14071bff0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void ProjectDBData_FreeHeapBuffer(void* self);  // 140bc5e20
-extern "C" void ReleaseRefCountedArray_c5e90(void* a1);  // 140bc5e90
-extern "C" void BShkbHkxDB_ProjectDBData_ClearEntryTable(void* a1);  // 140bc61e0
-extern "C" void sub_140bc6300(void* a1);
+extern "C" void ReleaseRefCountedArray_c5e90(void* holder);  // 140bc5e90
+extern "C" void BShkbHkxDB_ProjectDBData_ClearEntryTable(void* self);  // 140bc61e0
+extern "C" void sub_140bc6300(void* holder);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30

@@ -26,7 +26,7 @@ struct Struct_140f1aa30_bucket {
 static_assert(sizeof(Struct_140f1aa30_bucket) == 0x18, "Struct_140f1aa30_bucket layout");
 }
 
-extern "C" unsigned int ComputeStringHashMod513(void* a1, const char* a2, unsigned int a3);  // 140f1adb0
+extern "C" unsigned int ComputeStringHashMod513(void* a1, const char* text, unsigned int length);  // 140f1adb0
 
 extern "C" void* sub_140f1aa30(Struct_140f1aa30_self* self /* src: GUESS (medium) */, char* name /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     unsigned int bucketIndex = ComputeStringHashMod513(self, name, key);  // src: GUESS (medium)

@@ -9,6 +9,6 @@ struct Struct_140de1fc8_outer;
 
 extern "C" void* GASBlurFilterProto_delete(Struct_140de2150_self* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);
 
-extern "C" void* sub_140de1fc8(Struct_140de1fc8_outer* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASBlurFilterProto_delete(reinterpret_cast<Struct_140de2150_self*>(reinterpret_cast<char*>(self) - 0x20), a2);
+extern "C" void* sub_140de1fc8(Struct_140de1fc8_outer* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASBlurFilterProto_delete(reinterpret_cast<Struct_140de2150_self*>(reinterpret_cast<char*>(self) - 0x20), flags);
 }

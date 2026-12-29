@@ -27,16 +27,16 @@ struct Struct_140c874d0_p {
 static_assert(sizeof(Struct_140c874d0_p) == 0x3048, "Struct_140c874d0_p layout");
 }
 
-extern "C" char hkpSphereBoxAgent_processCollision(void* a1, void* a3, void* a2, __int64 a4, void* a5);  // 140c86710
+extern "C" char hkpSphereBoxAgent_processCollision(void* agent, void* a3, void* a2, __int64 input, void* output);  // 140c86710
 extern "C" char DAT_1418ea790[];
 
 // sub_140c874d0: vector fixup pass over obj range, then flag-gated table rotate/swap.
 struct Opaque_140c874d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140c874d0(Opaque_140c874d0_a1* a1, hkpCdBody* a2, hkpCdBody* a3, __int64 a4, hkpProcessCollisionOutput* a5) {
-    hkpProcessCollisionOutput* p = a5;
+extern "C" char sub_140c874d0(Opaque_140c874d0_a1* agent /* src: GUESS (medium) */, hkpCdBody* a2, hkpCdBody* a3, __int64 input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
+    hkpProcessCollisionOutput* p = output;
     Struct_140c874d0_v5* v5 = (Struct_140c874d0_v5*)p->firstFreeContactPoint;
     float v6 = p->toi.time;
-    char v7 = hkpSphereBoxAgent_processCollision(a1, a3, a2, a4, a5);
+    char v7 = hkpSphereBoxAgent_processCollision(agent, a3, a2, input, output);
     if ((uintptr_t)v5 < (uintptr_t)p->firstFreeContactPoint) {
         __m128* v8 = (__m128*)&v5->unk10;
         do {

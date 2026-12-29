@@ -58,7 +58,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkpConstraintInstance_FindModifierAtom(void* p, unsigned int v);  // 140b83270
-extern "C" void hkpWorldConstraintUtil_addModifier(long long param_1, long long* param_2, short* param_3);  // 140b82f10
+extern "C" void hkpWorldConstraintUtil_addModifier(long long self, long long* constraintOwner, short* param_3);  // 140b82f10
 
 extern "C" void* sub_140b87360(hkpDynamicsContactMgr* manager, hkpConstraintOwner* constraintOwner) {
     void* result = manager->getConstraintInstance();

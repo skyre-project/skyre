@@ -9,18 +9,18 @@ struct SearchCtx;
 struct Provider;
 
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void BarterMenu_RefreshContainerItemList(BarterMenu* a1);  // 1409026a0
 extern "C" void ContainerMenu_RefreshItemList(char* a1);  // 140902810
-extern "C" void ItemList_SortItemsByValue(__int64* a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1409030c0
-extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
-extern "C" void ItemList_SortItemsByName(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 140903340
+extern "C" void ItemList_SortItemsByValue(__int64* items, __int64 order, unsigned int first, unsigned int last);  // 1409030c0
+extern "C" void ItemList_QuickSort(long long* a1, long long ascending, unsigned int lo, unsigned int hi);  // 140903200
+extern "C" void ItemList_SortItemsByName(long long* items, long long order, unsigned int first, unsigned int last);  // 140903340
 extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
 extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
 extern "C" void ItemList_FindSelectedItem(SearchCtx* a1, void** a2, ItemList* a3);  // 1409402c0
 extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
-extern "C" long long BestInClass_AddItem(long long a1, long long a2);  // 140941da0
-extern "C" void BestInClassEquipment_MarkItems(char* a1);  // 140941f20
+extern "C" long long BestInClass_AddItem(long long self, long long item);  // 140941da0
+extern "C" void BestInClassEquipment_MarkItems(char* player);  // 140941f20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a1);  // 140ce0f30

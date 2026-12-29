@@ -12,7 +12,7 @@ struct Struct_140b210e0_v6_el {
 };
 }
 struct Map;
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_140b210e0(hkbCompiledExpressionSet* a1, Map* variables /* name src: FO4_PDB */) {

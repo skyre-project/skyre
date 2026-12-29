@@ -42,7 +42,7 @@ struct FixedStrGuard {
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void sub_1406112c0(void* a1, void* a2);
+extern "C" void sub_1406112c0(void* dst, void* src);
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" bool sub_141599470(BSWin32SystemUtility* self, void* a2);
 extern "C" void RegisterMissingFixedStrings(void* a1);  // 1406109e0

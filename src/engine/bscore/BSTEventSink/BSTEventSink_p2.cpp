@@ -4,7 +4,7 @@
 #include "types/BSTEventSource.h"
 #include "types/BSTEventSink.h"
 extern "C" BSTEventSource* ActorKill_GetEventSource(void);  // 1406c0bd0
-extern "C" long long sub_1406c1370(BSTEventSource* a1, BSTEventSink* a2);
+extern "C" long long sub_1406c1370(BSTEventSource* self, BSTEventSink* item);
 
 // sub_14066fa00  name: BSTEventSink::RegisterEventSink  // src: GUESS (confidence: medium) (fetches event source via GetEventSource, then passes it with self to a sink-style call; InitGlobalSu)
 long long BSTEventSink::RegisterEventSink() {

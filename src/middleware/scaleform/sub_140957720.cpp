@@ -50,9 +50,9 @@ struct VObj;
 
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
+extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
 extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" void InventoryChanges_VisitInventory(void** a1, void* a2);  // 1402372c0
+extern "C" void InventoryChanges_VisitInventory(void** self, void* visitor);  // 1402372c0
 extern "C" long long BSTHashMap_unsigned_int_ItemChange_dtor(char* self);  // 140955810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570

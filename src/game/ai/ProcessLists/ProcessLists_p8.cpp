@@ -53,7 +53,7 @@ extern "C" float Calendar_GetTimeScale(char* a);  // 140646160
 extern "C" void sub_140675490(char* a);
 extern "C" unsigned Actor_GetCurrentProcessType(Actor* a);  // 140675520
 extern "C" bool AIProcess_CheckCombatDelayTimer(char* a);  // 1406e98c0
-extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long param_1, Actor* param_2);  // 1407812e0
+extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long listOwner, Actor* actor);  // 1407812e0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" char* DAT_1421a05d0;
 extern "C" unsigned int DAT_1421a4280[];

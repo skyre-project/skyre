@@ -48,13 +48,13 @@ inline void LogErr(WBuf& b, const char* fmt, bool first) {
 }
 }
 
-extern "C" void sub_1413e4c10(long long* a1, const wchar_t* a2, unsigned long long a3) {
+extern "C" void sub_1413e4c10(long long* a1, const wchar_t* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     try {
         a1[3] = 0;
         char* inl = (char*)(a1 + 4);
         *inl = 0;
         a1[1] = a1[0];
-        if (!a3)
+        if (!length)
             return;
         WBuf w;
         w.begin = 0;
@@ -62,8 +62,8 @@ extern "C" void sub_1413e4c10(long long* a1, const wchar_t* a2, unsigned long lo
         w.end = 0;
         w.inl[0] = 0;
         w.x8 = 0;
-        FixedString_Append_84710(&w, a2, a3);
-        unsigned long long n = bnet_WideToUtf8(0, 0, WPtr(w), a3);
+        FixedString_Append_84710(&w, text, length);
+        unsigned long long n = bnet_WideToUtf8(0, 0, WPtr(w), length);
         if (n == 0xFFFFFFFFFFFFFFFFull) {
             LogErr(w, str_FixedStringErrorStringUtilWCharToChar, true);
             FreeW(w);
@@ -87,7 +87,7 @@ extern "C" void sub_1413e4c10(long long* a1, const wchar_t* a2, unsigned long lo
         char* dst = inl;
         if (a1[2] != a1[0])
             dst = (char*)a1[0];
-        unsigned long long r = bnet_WideToUtf8(dst, n + 1, WPtr(w), a3);
+        unsigned long long r = bnet_WideToUtf8(dst, n + 1, WPtr(w), length);
         if (r == 0xFFFFFFFFFFFFFFFFull)
             LogErr(w, str_FixedStringErrorStringUtilWCharToChar_2, false);
         FreeW(w);

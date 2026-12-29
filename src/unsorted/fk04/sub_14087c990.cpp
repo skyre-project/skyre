@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14087c990_a1) == 0x30, "Struct_14087c990_a1 layout")
 }
 
 extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n);
-extern "C" long long CombatBehaviorTreeNodeObjectBase_CreateChildThreads(void* a1);  // 1408708a0
+extern "C" long long CombatBehaviorTreeNodeObjectBase_CreateChildThreads(void* self);  // 1408708a0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void dtor_14087c990(void* p);

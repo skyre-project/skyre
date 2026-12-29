@@ -22,7 +22,7 @@ extern "C" char DAT_141a3bc70[];
 extern "C" char DAT_141a9a998[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140df16d0(Struct_140df16d0_self* a1, char a2) {
+extern "C" void* sub_140df16d0(Struct_140df16d0_self* a1, char flags /* src: GUESS (medium) */) {
     Struct_140df16d0_self* self = a1;
     self->unk00 = GFxMeshCacheManager_vftable;
     void* p = self->unk30;
@@ -40,8 +40,8 @@ extern "C" void* sub_140df16d0(Struct_140df16d0_self* a1, char a2) {
     }
     self->unk00 = GFxState_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
             return a1;
         }

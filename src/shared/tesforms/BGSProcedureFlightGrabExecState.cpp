@@ -100,7 +100,7 @@ static_assert(sizeof(Struct_14046e340_refObj) == 0x30, "Struct_14046e340_refObj 
 }
 extern "C" char DAT_1418cbc20[];
 extern "C" char DAT_1418c6910[];
-extern "C" void Actor_StartFlight(long long param_1, int param_2);  // 1406a4530
+extern "C" void Actor_StartFlight(long long self, int param_2);  // 1406a4530
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
@@ -115,7 +115,7 @@ struct Obj9 {
 };
 }
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00

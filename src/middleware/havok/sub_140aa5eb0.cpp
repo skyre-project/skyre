@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned long DAT_14325a844;
-extern "C" char* hkString_strNdup_a5dc0(const char* a1, int a2, void* a3);  // 140aa5dc0
+extern "C" char* hkString_strNdup_a5dc0(const char* text, int maxLength, void* allocator);  // 140aa5dc0
 
 extern "C" char* sub_140aa5eb0(const char* source, int maxlen) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

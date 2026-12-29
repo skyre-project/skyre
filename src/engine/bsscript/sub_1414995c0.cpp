@@ -15,7 +15,7 @@ struct Struct_1414995c0_self {
 static_assert(sizeof(Struct_1414995c0_self) == 0x20, "Struct_1414995c0_self layout");
 }
 struct ScrapArray;
-extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(MemoryManager* a1, VariantBufferDescriptor* a2);  // 141497c50
+extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(MemoryManager* self, VariantBufferDescriptor* a2);  // 141497c50
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

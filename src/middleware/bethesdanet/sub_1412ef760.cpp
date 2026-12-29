@@ -26,10 +26,10 @@ extern "C" unsigned int sub_1412fe140(char* a);
 extern "C" char DAT_141afbde8[];
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" void* sub_1412ef760(void* object /* src: GUESS (low) */, unsigned long long* a2, void* a3) {
+extern "C" void* sub_1412ef760(void* object /* src: GUESS (low) */, unsigned long long* a2, void* callback /* src: GUESS (low) */) {
     if (bnet_Library_IsRunning(object)) {
         Out g2;
-        bnet_HttpRequest_HttpRequest_FromUrl(&g2, a2[0], a2 + 4, a3);
+        bnet_HttpRequest_HttpRequest_FromUrl(&g2, a2[0], a2 + 4, callback);
         unsigned long long* queryPtr = (unsigned long long*)kUnknownFileSize;
         if (a2[1]) queryPtr = a2 + 1;
         unsigned long long v19 = *(unsigned long long*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
@@ -44,7 +44,7 @@ extern "C" void* sub_1412ef760(void* object /* src: GUESS (low) */, unsigned lon
         return object;
     } else {
         Out g1;
-        void* copy = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &g1);
+        void* copy = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &g1);
         bnet_MakeOperation_AndQueueCallback_db1b0(object, 0x1000000000006ULL, copy);
         return object;
     }

@@ -9,7 +9,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/SCRIPT_PARAMETER.h"
 struct TESObjectREFR;
-extern "C" bool DoesNotExist_Condition(TESObjectREFR* ref, void* a2, void* a3, void* result);  // 1403390b0
+extern "C" bool DoesNotExist_Condition(TESObjectREFR* ref, void* unusedArg2, void* unusedArg3, void* result);  // 1403390b0
 
 extern "C" bool sub_140361c10(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     (void)((void*)self);

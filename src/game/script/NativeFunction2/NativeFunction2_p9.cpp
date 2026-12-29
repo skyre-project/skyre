@@ -121,7 +121,7 @@ struct Variant_140a34600 {
     __forceinline ~Variant_140a34600();
 };
 }
-extern "C" __int64 BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(int* a1);  // 140a343c0
+extern "C" __int64 BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(int* variable);  // 140a343c0
 extern "C" __declspec(thread) int boot_tls2a08;
 namespace {
 __forceinline void Variant_140a34600::InitFrom(unsigned long long* src) {
@@ -153,7 +153,7 @@ struct Variant_140a3aeb0 {
     unsigned long long d1;
 };
 }
-extern "C" long long BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(int* a1);  // 140a3aad0
+extern "C" long long BSScript_TypeTraits_TESImageSpaceModifier_ExtractFromVariable(int* variant);  // 140a3aad0
 namespace {
 struct ScopedVariant {
     Variant_140a3aeb0 v;
@@ -185,7 +185,7 @@ struct Variant_140a5a140 {
     __forceinline ~Variant_140a5a140();
 };
 }
-extern "C" long long BSScript_TypeTraits_Actor_GetFromStackFrame(char* a1, unsigned a2, unsigned a3);  // 140a56da0
+extern "C" long long BSScript_TypeTraits_Actor_GetFromStackFrame(char* self, unsigned index, unsigned a3);  // 140a56da0
 namespace {
 __forceinline Variant_140a5a140::Variant_140a5a140(unsigned long long* src) {
     d[0] = 0;

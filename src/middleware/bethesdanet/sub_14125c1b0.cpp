@@ -14,19 +14,20 @@ static_assert(sizeof(Struct_14125c1b0_p) == 0x14, "Struct_14125c1b0_p layout");
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14125c1b0(void* self, unsigned want) {
     Struct_14125c1b0_p* p = (Struct_14125c1b0_p*)self;
     bool result = true;
     if (want != 0) {
-        int v5 = p->unk10;
-        if (want == (unsigned)v5) {
+        int front = p->unk10;
+        if (want == (unsigned)front) {
             p->unk10 = want;
             return result;
         }
         unsigned v6 = p->unk08;
         if (want > v6) {
             if (v6)
-                result = BSTArrayHeapAllocator_Reallocate((void**)self, want, v5, 0, 0, 4);
+                result = BSTArrayHeapAllocator_Reallocate((void**)self, want, front, 0, 0, 4);
             else
                 result = BSTArrayHeapAllocator_Allocate((void**)self, want, 4);
             if (!result)

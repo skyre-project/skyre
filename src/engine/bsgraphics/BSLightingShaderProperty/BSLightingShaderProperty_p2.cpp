@@ -30,9 +30,9 @@
 #include "array_allocator_functor.h"
 extern "C" void BSLightingShader_ReleaseTechnique(void* mgr, unsigned int flags);  // 14154acd0
 extern "C" void* DAT_143436400;
-extern "C" __int64 BSTHashMap_u32_u32_IncrementCount(__int64 a1, unsigned int a2);  // 1414e8390
+extern "C" __int64 BSTHashMap_u32_u32_IncrementCount(__int64 self, unsigned int id);  // 1414e8390
 extern "C" void BSLightingShaderProperty_SetRefractionRecurse(NiObject* self, unsigned char a2, float a3, unsigned char a4);  // 141519b70
-extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int a2, unsigned char a3);  // 1414e7ef0
+extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int bit, unsigned char on);  // 1414e7ef0
 extern "C" char DAT_1433d49d8[];
 #define F(name) (*(float*)name)
 extern "C" char DAT_1420d6bb8[];
@@ -85,8 +85,8 @@ struct BSRenderPass;
 struct BSShader;
 struct BSShaderProperty;
 extern "C" long long DAT_143698b60;
-extern "C" void BSShaderProperty_RenderPassArray_Clear(void* a1);  // 1414e77f0
-extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* a1, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, void* a7, void* a8, void* a9, void* a10);  // 1414e78e0
+extern "C" void BSShaderProperty_RenderPassArray_Clear(void* self);  // 1414e77f0
+extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* self, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, void* extraArg0, void* extraArg1, void* extraArg2, void* extraArg3);  // 1414e78e0
 // 1414e78e0
 namespace {
 struct TagScope_14151bf00 {
@@ -97,8 +97,8 @@ struct TagScope_14151bf00 {
 }
 struct BSTriShape;
 struct BSUtilityShader;
-extern "C" long long sub_141555350(BSRenderPass* a1, void* a2, void* a3, void* a4, int a5, unsigned char a6, void* a7);
-extern "C" void* BSShader_MakeRenderPass(BSShader* a1, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);  // 141555820
+extern "C" long long sub_141555350(BSRenderPass* self, void* a2, void* a3, void* a4, int a5, unsigned char mode, void* a7);
+extern "C" void* BSShader_MakeRenderPass(BSShader* self, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820
 // 141555820
 namespace {
 struct TagScope_14151c0e0 {
@@ -144,7 +144,7 @@ struct Struct_14151c3b0_renderPass {
 static_assert(sizeof(Struct_14151c3b0_renderPass) == 0x28, "Struct_14151c3b0_renderPass layout");
 }
 extern "C" unsigned int BSShaderLightData_CountShadowLights(BSShaderLightData* a, void* b);  // 141569380
-extern "C" long long BSLightingShaderProperty_AddTechniqueBase(BSLightingShaderProperty* a1, int a2);  // 14151d030
+extern "C" long long BSLightingShaderProperty_AddTechniqueBase(BSLightingShaderProperty* self, int flags);  // 14151d030
 
 // sub_141519380  name: BSLightingShaderProperty::ReleaseTechniques  // src: GUESS (confidence: medium) (gives back the property's techniques through BSLightingShader)
 // Clears pending flags in the object at +0x12c, calling sub_14154acd0 on the global manager for each change.

@@ -20,7 +20,7 @@ extern "C" void ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" const char* DAT_1420b4760;
 extern "C" char DAT_141b58020[];
 
-extern "C" char sub_14037fbf0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, int* a8) {
+extern "C" char sub_14037fbf0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     char buffer[520];
     // splitlocal_fix: retail stack record rsp+0x50..0x164 {v13 +0x0, v15 +0x110} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x120];
@@ -35,7 +35,7 @@ extern "C" char sub_14037fbf0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION
     const char* volatile& nameChars = *reinterpret_cast<const char* volatile*>(slf_v13 + 0x108);
     nameChars = nullptr;
     nameLength = 0;
-    char result = Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, (unsigned*)a8, (int)reference, (long long)a4, (char*)script, (long long)scriptLocals, buffer);
+    char result = Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, (unsigned*)off, (int)reference, (long long)a4, (char*)script, (long long)scriptLocals, buffer);
     if (result) {
         nameChars = nullptr;
         nameLength = 0;

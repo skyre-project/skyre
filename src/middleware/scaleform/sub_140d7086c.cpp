@@ -3,9 +3,9 @@
 
 struct GDoubleFormatter;
 
-extern "C" GDoubleFormatter* GDoubleFormatter_delete(GDoubleFormatter* a1, char a2);  // 140d708c0
+extern "C" GDoubleFormatter* GDoubleFormatter_delete(GDoubleFormatter* self, char flags);  // 140d708c0
 
 extern "C" GDoubleFormatter* sub_140d7086c(char* self /* src: GUESS (medium) (the sub-object pointer, passed in rcx) */,
-                                           char a2 /* src: GUESS (medium) (passed through unchanged in dl) */) {
-    return GDoubleFormatter_delete((GDoubleFormatter*)(self - 0x18), a2);
+                                           char flags /* src: GUESS (medium) (passed through unchanged in dl) */) {
+    return GDoubleFormatter_delete((GDoubleFormatter*)(self - 0x18), flags);
 }

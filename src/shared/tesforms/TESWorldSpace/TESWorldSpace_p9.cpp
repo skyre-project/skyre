@@ -20,7 +20,7 @@ struct ShadowSceneNode;
 struct Opaque_1403130e0_dummy;
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" unsigned long TES_UnloadDistantGridCells(char* self, char all);  // 140292330
-extern "C" void sub_1402925b0(char* a1, int a2, int a3);
+extern "C" void sub_1402925b0(char* a1, int gridX, int gridY);
 extern "C" TES* DAT_1432303b8;
 extern "C" int DAT_14207b628;
 extern "C" int DAT_142079eb0;
@@ -37,7 +37,7 @@ extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void** TESObjectCELL_ctor(void** param_1);  // 1402b7ce0
+extern "C" void** TESObjectCELL_ctor(void** self);  // 1402b7ce0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void TESObjectCELL_SetPersistentCell(char* self, bool v);  // 1402bb150
 namespace {

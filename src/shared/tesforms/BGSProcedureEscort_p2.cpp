@@ -8,7 +8,7 @@
 #include "types/TESPackage.h"
 #include "global_names.h"  // global names
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
-extern "C" void Actor_InitiateEscortFollowerPackage(Actor* self, TESForm* a3, BGSPackageDataLocation* a4, TESPackage* a5, float a6, float a7, unsigned char a8, bool a9);  // 1406816a0
+extern "C" void Actor_InitiateEscortFollowerPackage(Actor* self, TESForm* targetForm, BGSPackageDataLocation* a4, TESPackage* sourcePackage, float a6, float a7, unsigned char a8, bool a9);  // 1406816a0
 extern "C" void* DAT_1431df300;
 
 // sub_140467090  name: BGSProcedureEscort::CreateFollower  // src: FO4_PDB (BGSProcedureEscort::CreateFollower, Diaphora partial match (Local affinity, ratio 0.789), agrees with candidate rank 1)

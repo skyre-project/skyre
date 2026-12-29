@@ -362,7 +362,7 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
-extern "C" void* TESTexture_SetTextureName(char* a1, const char* a2);  // 1401f3420
+extern "C" void* TESTexture_SetTextureName(char* self, const char* str);  // 1401f3420
 extern "C" void BGSLargeRefData_LoadChunk(char* self, TESFile* rec);  // 14028ffb0
 extern "C" void TESWorldSpace_ValidateMapOffsetBlock(void* buf, unsigned size);  // 140313400
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -777,7 +777,7 @@ extern "C" void* sub_1405166e0(char* a, void* b, unsigned char c);
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);  // 140f1f810
 extern "C" void NiPick_dtor(char* self);  // 140f1f8d0
-extern "C" unsigned long long NiPick_PickObjects(int* param_1, void* param_2, void* param_3, char param_4);  // 140f1f920
+extern "C" unsigned long long NiPick_PickObjects(int* self, void* param_2, void* param_3, char resetCount);  // 140f1f920
 extern "C" float DAT_141986500;
 extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
@@ -824,9 +824,9 @@ extern "C" long long DAT_1431a5478;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1420d6cd0;
 extern "C" TES* DAT_1432303b8;
-extern "C" void sub_1401a8150(char* p1);
+extern "C" void sub_1401a8150(char* self);
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
-extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(long long param_1, float* param_2, unsigned long long param_3, unsigned long long param_4);  // 1408f89b0
+extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(long long self, float* focusPos, unsigned long long param_3, unsigned long long param_4);  // 1408f89b0
 struct Opaque_1409a0d30_resolved;
 extern "C" void* DAT_143258d40;
 extern "C" void* dynamic_initializer_for_sMapCloudNIF(TESWorldSpace* a);  // 14030e140
@@ -839,7 +839,7 @@ extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a9
 struct ScrapArr;
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
 extern "C" char BGSSaveLoadGame_ClearChanges(BGSSaveLoadGame* self, int key);  // 140617030
-extern "C" void BGSSaveLoadGame_ClearFormID(void* a1, unsigned a2);  // 140617f20
+extern "C" void BGSSaveLoadGame_ClearFormID(void* self, unsigned a2);  // 140617f20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0

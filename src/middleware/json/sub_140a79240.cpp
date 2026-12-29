@@ -11,7 +11,7 @@ extern "C" void std_Uninitialized_move_7ad20(void* first, void* last, void* dest
 extern "C" void Json_OurReader_StructuredError_dtor(void* p);  // 140a7ca90
 extern "C" __int64 std_Destroy_range_Json_OurReader_StructuredError(void* a1, char* a2, char* a3);  // 140a7e6d0
 extern "C" void std_vector_Xlen_7fa00();  // 140a7fa00
-extern "C" void sub_140a81be0(void* a1, void* ptr, unsigned long long count);
+extern "C" void sub_140a81be0(void* unused, void* ptr, unsigned long long count);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 

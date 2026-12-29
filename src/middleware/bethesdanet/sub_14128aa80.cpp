@@ -24,11 +24,11 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" unsigned long long DAT_1420da488;
 
-extern "C" void* sub_14128aa80(char* a1, const void* a2, unsigned int a3) {
+extern "C" void* sub_14128aa80(char* a1, const void* mid /* src: GUESS (medium) */, unsigned int a3) {
     unsigned long long v7[230];
     unsigned long long cookie = security_cookie ^ (unsigned long long)_AddressOfReturnAddress();
     JsonWriter_BeginMember(a1);
-    JsonWriter_WriteKey(a1, a2);
+    JsonWriter_WriteKey(a1, mid);
     Struct_14128aa80_p* p = (Struct_14128aa80_p*)FixedString_FixedString_Format_fff60(v7, a3);
     const char* s = (p->unk10 == p->unk00) ? (const char*)&p->unk20 : (const char*)p->unk00;
     void* ret = FixedString_Append_8b8d0((Buf*)a1, s);

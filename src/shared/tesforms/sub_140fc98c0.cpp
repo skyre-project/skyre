@@ -41,7 +41,7 @@ struct Desc;
 struct IAllocatorFunctor;
 
 extern "C" void BSResource_EntryDB_QueueReleasedEntry(void* base, void* val, unsigned int param3);  // 14019d710
-extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* param_1, void* param_2, void* param_3, char param_4);  // 14020bd20
+extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* cacheBase, void* key, void* outEntry, char skipLock);  // 14020bd20
 extern "C" void sub_14020c310();
 extern "C" int MeshRequestQueue_QueueRequest(void* self, void* src, void* entry, void* owner, int bucket, void* desc);  // 14020ca20
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20

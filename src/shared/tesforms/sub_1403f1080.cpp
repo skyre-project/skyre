@@ -40,10 +40,10 @@ static_assert(sizeof(Struct_1403f1080_srcChain) == 0x48, "Struct_1403f1080_srcCh
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void TESTopicInfo_ClearResponseList(void* p1);  // 1403f1010
+extern "C" void TESTopicInfo_ClearResponseList(void* head);  // 1403f1010
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* TESResponse_ctor(void* p);  // 1403ec8a0
-extern "C" unsigned long long TESTopicInfo_ResponseData_assign(void* obj, void* p2);  // 1403ec920
+extern "C" unsigned long long TESTopicInfo_ResponseData_assign(void* obj, void* other);  // 1403ec920
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;

@@ -12,7 +12,7 @@ struct Struct_140196620_owner {
 };
 static_assert(sizeof(Struct_140196620_owner) == 0xA0, "Struct_140196620_owner layout");
 }
-extern "C" char sub_1401996e0(void* param_1, void* param_2);
+extern "C" char sub_1401996e0(void* queue, void* request);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 

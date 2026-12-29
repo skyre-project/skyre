@@ -25,7 +25,7 @@ struct Wrapper {
 };
 }  // namespace
 
-extern "C" uint64_t hkgpConvexHullImpl_build(void* a1, uint64_t a2, uint64_t a3, bool a4, uint64_t a5);  // 1410fa090
+extern "C" uint64_t hkgpConvexHullImpl_build(void* a1, uint64_t points, uint64_t cmpLess, bool isFlat, uint64_t source);  // 1410fa090
 
 extern "C" uint64_t sub_1410f1270(Wrapper* object /* src: GUESS (low) */, uint64_t extraArgA /* src: GUESS (low) */, u64 extraArgB /* src: GUESS (low) */, const __m128* direction /* src: GUESS (medium) */, const Unaligned16* offsetVec /* src: GUESS (low) */) {
     *(Unaligned16*)object->inner = *offsetVec;

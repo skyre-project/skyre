@@ -89,20 +89,20 @@ struct TempHolder {
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long GFxValue_Clear(char* a1);  // 14093cfe0
-extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* a2, const unsigned char* a3, char* a4);  // 140cf3700
-extern "C" void GArrayDataBase_GASString_Resize(Arr* a1, unsigned long long a2);  // 140d007c0
+extern "C" long long GFxValue_Clear(char* self);  // 14093cfe0
+extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* env, const unsigned char* a3, char* tag);  // 140cf3700
+extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long a2);  // 140d007c0
 extern "C" unsigned int Scaleform_UTF8Util_DecodeNextChar_Advance0(const char** p);  // 140d048a0
-extern "C" GASStringNode* GASStringManager_CreateStringNode_09c80(void* a1, const char* a2);  // 140d09c80
+extern "C" GASStringNode* GASStringManager_CreateStringNode_09c80(void* self, const char* str);  // 140d09c80
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" unsigned char GASEnvironment_GetVariable(char* a1, void* a2, unsigned char* a3, void* a4, void* a5, void* a6, int a7);  // 140d27e80
+extern "C" unsigned char GASEnvironment_GetVariable(char* self, void* varname, unsigned char* presult, void* pwithStack, void* ppnewTarget, void* powner, int excludeFlags);  // 140d27e80
 
-extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* a3, int a4, Struct_140d49150_a5_el* a5, unsigned int a6) {
+extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* str /* src: GUESS (medium) */, int a4, Struct_140d49150_a5_el* a5, unsigned int a6) {
     int64_t type = a2;
     GFxSprite* clip = a1->pLevel0Movie;
     if (!clip)
@@ -110,7 +110,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* a1, int a2, const char* a3, int a4, 
 
     GASEnvironment* env = (GASEnvironment*)((char* (*)(void*))clip->vtbl->vf1C)(clip);
     void* strMgr = ((Struct_140d49150_unkF0*)(*(uintptr_t*)&env->StringContext_pContext))->unk4F8;
-    GASStringNode* pathNode = GASStringManager_CreateStringNode_09c80(strMgr, a3);
+    GASStringNode* pathNode = GASStringManager_CreateStringNode_09c80(strMgr, str);
     GASStringNode* pathStr = pathNode;
     ++pathNode->RefCount;
 

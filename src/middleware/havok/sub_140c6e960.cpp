@@ -32,26 +32,26 @@ extern "C" void* DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" unsigned char* hkSubString_equals_bb490(void* a1, unsigned char* a2, const char* a3);  // 140abb490
-extern "C" __int64 Reader_getAttribute(__int64 a1, __int64 a2);  // 140c6e2f0
-extern "C" unsigned char* Reader_getBoolAttribute(void* a1, unsigned char* a2, void* a3, char a4);  // 140c6e360
+extern "C" unsigned char* hkSubString_equals_bb490(void* self, unsigned char* result, const char* other);  // 140abb490
+extern "C" __int64 Reader_getAttribute(__int64 a1, __int64 key);  // 140c6e2f0
+extern "C" unsigned char* Reader_getBoolAttribute(void* self, unsigned char* result, void* attribute, char defaultValue);  // 140c6e360
 extern "C" int hkXmlTagfileReader_GetTypeFromName(void* a1);  // 140c6e550
-extern "C" long long Reader_popBlock(void* a1);  // 140c6f700
-extern "C" void* Reader_pushBlock(void* a1);  // 140c6f770
-extern "C" unsigned int Reader_skipWhiteSpace(Struct_140c6d970* a1);  // 140c6f8b0
-extern "C" int hkXmlStreamParser_advance_c0c70(Struct_140c6d970* a1);  // 140cc0c70
-extern "C" void* hkXmlStreamParser_getBlockName(void* a1, void* a2);  // 140cc0d30
-extern "C" int hkXmlStreamParser_getIntAttribute(void* a1, void* a2, void* a3);  // 140cc0df0
+extern "C" long long Reader_popBlock(void* self);  // 140c6f700
+extern "C" void* Reader_pushBlock(void* self);  // 140c6f770
+extern "C" unsigned int Reader_skipWhiteSpace(Struct_140c6d970* reader);  // 140c6f8b0
+extern "C" int hkXmlStreamParser_advance_c0c70(Struct_140c6d970* reader);  // 140cc0c70
+extern "C" void* hkXmlStreamParser_getBlockName(void* self, void* a2);  // 140cc0d30
+extern "C" int hkXmlStreamParser_getIntAttribute(void* self, void* key, void* value);  // 140cc0df0
 
-extern "C" __int64 sub_140c6e960(Struct_140c6d970* a1) {
-    Reader_pushBlock(a1);
-    __int64 name = Reader_getAttribute((__int64)a1, (__int64)"name");
+extern "C" __int64 sub_140c6e960(Struct_140c6d970* self /* src: GUESS (medium) */) {
+    Reader_pushBlock(self);
+    __int64 name = Reader_getAttribute((__int64)self, (__int64)"name");
     if (!name)
         return 1;
 
     int version = 0;
-    hkXmlStreamParser_getIntAttribute(a1, "version", &version);
-    __int64 parent = Reader_getAttribute((__int64)a1, (__int64)"parent");
+    hkXmlStreamParser_getIntAttribute(self, "version", &version);
+    __int64 parent = Reader_getAttribute((__int64)self, (__int64)"parent");
 
     ClassDesc desc;
     desc.version = version;
@@ -61,16 +61,16 @@ extern "C" __int64 sub_140c6e960(Struct_140c6d970* a1) {
     desc.name = name;
     desc.parent = parent;
 
-    hkXmlStreamParser_advance_c0c70(a1);
-    while (Reader_skipWhiteSpace(a1) == 2) {
+    hkXmlStreamParser_advance_c0c70(self);
+    while (Reader_skipWhiteSpace(self) == 2) {
         char tagBuf[16];
         unsigned char isMember;
-        void* tag = hkXmlStreamParser_getBlockName(a1, tagBuf);
+        void* tag = hkXmlStreamParser_getBlockName(self, tagBuf);
         if (!*hkSubString_equals_bb490(tag, &isMember, "member"))
             break;
 
-        __int64 memName = Reader_getAttribute((__int64)a1, (__int64)"name");
-        __int64 memTypeStr = Reader_getAttribute((__int64)a1, (__int64)"type");
+        __int64 memName = Reader_getAttribute((__int64)self, (__int64)"name");
+        __int64 memTypeStr = Reader_getAttribute((__int64)self, (__int64)"type");
         if (!memName || !memTypeStr)
             goto fail;
 
@@ -79,11 +79,11 @@ extern "C" __int64 sub_140c6e960(Struct_140c6d970* a1) {
             goto fail;
 
         unsigned char isArray;
-        if (*Reader_getBoolAttribute(a1, &isArray, "array", 0))
+        if (*Reader_getBoolAttribute(self, &isArray, "array", 0))
             flags |= 0x10;
 
         int count = 0;
-        hkXmlStreamParser_getIntAttribute(a1, "count", &count);
+        hkXmlStreamParser_getIntAttribute(self, "count", &count);
         if (count > 0)
             flags |= 0x20;
 
@@ -98,23 +98,23 @@ extern "C" __int64 sub_140c6e960(Struct_140c6d970* a1) {
         m->name = memName;
         m->flags = flags;
         m->count = count;
-        m->className = Reader_getAttribute((__int64)a1, (__int64)"class");
+        m->className = Reader_getAttribute((__int64)self, (__int64)"class");
         m->unk18 = 0;
-        hkXmlStreamParser_getIntAttribute(a1, "count", &m->count);
+        hkXmlStreamParser_getIntAttribute(self, "count", &m->count);
         if (m->className) {
-            void* ctx = a1->unkB8;
+            void* ctx = self->unkB8;
             (*(void (**)(void*, __int64))(*(char**)ctx + 0x48))(ctx, m->className);
         }
-        hkXmlStreamParser_advance_c0c70(a1);
+        hkXmlStreamParser_advance_c0c70(self);
     }
 
     unsigned int res;
-    if ((unsigned int)Reader_popBlock(a1) == 1) {
+    if ((unsigned int)Reader_popBlock(self) == 1) {
     fail:
         res = 1;
     } else {
-        hkXmlStreamParser_advance_c0c70(a1);
-        void* ctx = a1->unkB8;
+        hkXmlStreamParser_advance_c0c70(self);
+        void* ctx = self->unkB8;
         (*(void (**)(void*, ClassDesc*))(*(char**)ctx + 0x18))(ctx, &desc);
         res = 0;
     }

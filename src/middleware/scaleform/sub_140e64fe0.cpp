@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140e64fe0_a1) == 0x88, "Struct_140e64fe0_a1 layout")
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void GArrayDataBase_GFxCachedStroke_Reserve(void** a1, void* a2, unsigned long long a3);  // 140e67b90
+extern "C" void GArrayDataBase_GFxCachedStroke_Reserve(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e67b90
 extern "C" void GArrayDataBase_GFxMeshSet_MeshSubShape_Reserve_67c30(void** a1, void* a2, unsigned long long a3);  // 140e67c30
-extern "C" void GFxTexture9Grid_ctor(void* a1, const void* a2);  // 140e63be0
+extern "C" void GFxTexture9Grid_ctor(void* self, const void* other);  // 140e63be0
 
 namespace {
 struct ArrayHeader {
@@ -40,7 +40,7 @@ struct Entry20 {
 };
 }  // namespace
 
-extern "C" unsigned int sub_140e64fe0(GFxMeshSet* a1, const void* a2) {
+extern "C" unsigned int sub_140e64fe0(GFxMeshSet* a1, const void* other /* src: GUESS (medium) */) {
     ArrayHeader* arr = (ArrayHeader*)a1->pTexture9Grids;
     if (!arr) {
         int tag = 2;
@@ -73,7 +73,7 @@ extern "C" unsigned int sub_140e64fe0(GFxMeshSet* a1, const void* a2) {
 
     char* base = arr->data - 0x158;
     arr->size = newSize;
-    GFxTexture9Grid_ctor((char*)&((Struct_140e64fe0_a0_el*)base)[newSize], a2);
+    GFxTexture9Grid_ctor((char*)&((Struct_140e64fe0_a0_el*)base)[newSize], other);
 
     ArrayHeader* arr2 = (ArrayHeader*)((Struct_140e64fe0_a1*)a1)->unk80;
     uint64_t oldSize2 = arr2->size;

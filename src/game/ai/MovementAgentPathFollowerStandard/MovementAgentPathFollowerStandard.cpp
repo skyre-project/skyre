@@ -670,7 +670,7 @@ extern "C" void EmptyDtor(void* a);  // 141218890
 extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 extern "C" void IMovementPlayIdleResult_dtor_34b30(void** a);  // 141234b30
 extern "C" void ICheckEndReachedFunctor_dtor(void** a);  // 141245680
-extern "C" void** PathFollowerStatePlayIdle_dtor_45760(void** a1);  // 141245760
+extern "C" void** PathFollowerStatePlayIdle_dtor_45760(void** self);  // 141245760
 extern "C" void PathFollowerStateFollowPathToParameter_dtor(void** a);  // 141245e30
 extern "C" void PathFollowerStateTurnToAngle_dtor(void** a);  // 1412468e0
 extern "C" void PathFollowerStateKeepLastDirection_dtor(void** a);  // 141246b50
@@ -1077,12 +1077,12 @@ struct LockGuard_1411cf1a0 {
 extern "C" char PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(MovementAgentPathFollowerStandard* obj, float* v, float r, void* p, void* a2);  // 141246250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" bool MovementAgentPathFollowerStandard_ShouldRotateAtGoal(MovementAgentPathFollowerStandard* a1);  // 1411d16a0
-extern "C" unsigned int MovementAgentPathFollowerStandard_StartRotatingTowardsGoal(char* a1);  // 1411cfff0
+extern "C" bool MovementAgentPathFollowerStandard_ShouldRotateAtGoal(MovementAgentPathFollowerStandard* self);  // 1411d16a0
+extern "C" unsigned int MovementAgentPathFollowerStandard_StartRotatingTowardsGoal(char* self);  // 1411cfff0
 extern "C" float MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(MovementAgentPathFollowerStandard* self);  // 1411d1bb0
-extern "C" void* PathFollowerStateUpdateData_ctor(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, float a7, float a8);  // 1412455b0
+extern "C" void* PathFollowerStateUpdateData_ctor(void* self, void* a2, void* refCounter, void* owner, void* a5, void* a6, float a7, float a8);  // 1412455b0
 extern "C" unsigned long long PathFollower_SetTargetLocation(char* a, char* b, char* c, float d, unsigned long long e);  // 141246b70
-extern "C" void PathFollowerStateUpdateData_dtor(char* a1);  // 1411d2870
+extern "C" void PathFollowerStateUpdateData_dtor(char* self);  // 1411d2870
 namespace {
 struct LockGuard_1411cf510 {
     void* lock;
@@ -1096,7 +1096,7 @@ struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void ICheckEndReachedFunctorMapper_dtor(void** a);  // 1412456c0
-extern "C" void* CheckEndReachedFunctorMapper_ctor(void* self, void* a2, void* a3, void* a4);  // 1411d2490
+extern "C" void* CheckEndReachedFunctorMapper_ctor(void* self, void* paramReachedFunctor, void* goalReachedFunctor, void* stoppedMovingFunctor);  // 1411d2490
 extern "C" char vtbl_141abe4b0[];
 namespace {
 
@@ -1162,9 +1162,9 @@ struct LockGuard_1411cfe00 {
 };
 }
 extern "C" void BSPathingSpline_ctor(float* seg);  // 1411dc620
-extern "C" int* BSPathingSolution_GetLastNode(char* a1);  // 1411dcbd0
-extern "C" void BSPathingSpline_SetKeys(float* param_1, float* param_2, float* param_3, float* param_4, float* param_5);  // 140190410
-extern "C" unsigned char BSPathingSpline_FindPointOnSpline(float* a1, float* a2, float a3, float a4, char a5, float* a6, float* a7, float a8);  // 1411db660
+extern "C" int* BSPathingSolution_GetLastNode(char* self);  // 1411dcbd0
+extern "C" void BSPathingSpline_SetKeys(float* self, float* startPoint, float* endPoint, float* startTangent, float* endTangent);  // 140190410
+extern "C" unsigned char BSPathingSpline_FindPointOnSpline(float* curve, float* capsule, float startParam, float radius, char forward, float* outT, float* outPoint, float tolerance);  // 1411db660
 namespace {
 inline void copy3(float* dst, const int* src) {
     ((int*)dst)[0] = src[0];
@@ -1179,8 +1179,8 @@ inline void build_seg(float* seg, char* pts, unsigned i) {
 }
 extern "C" unsigned DAT_1420d3fc0;
 extern "C" float DAT_1420d3fd8;
-extern "C" unsigned int BSPathingSolution_FindPointOnPathImpl_dae00(void* a1, void* a2, float a3, float a4, bool a5, float* a6, uint32_t* a7, float a8);  // 1411dae00
-extern "C" char BSPathingSolution_FindTangentAndAccelerationOnPath(char* a1, float a2, float* a3, float* a4);  // 1411d8ef0
+extern "C" unsigned int BSPathingSolution_FindPointOnPathImpl_dae00(void* self, void* a2, float a3, float a4, bool forward, float* outParam, uint32_t* outPos, float a8);  // 1411dae00
+extern "C" char BSPathingSolution_FindTangentAndAccelerationOnPath(char* self, float progress, float* a3, float* a4);  // 1411d8ef0
 extern "C" float MovementUtils_ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float p1, float p2, float p3, float p4, float p5, float p6, float* p7, float* p8);  // 1412100d0
 namespace {
 inline float fsqrt_(float a) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(a))); }
@@ -1306,14 +1306,14 @@ static_assert(sizeof(Struct_1411d2870_self) == 0x28, "Struct_1411d2870_self layo
 struct Opaque_1411d8ce0_a7;
 // Opaque_1411d8ce0_a8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d8ce0_a8;
-extern "C" long long BSPathingSolution_FindPointOnPathImpl_db230(MovementAgentPathFollowerStandard* a1, float* v, float a5, float a3, char a6, void* a7, void* a8, float a9);  // 1411db230
+extern "C" long long BSPathingSolution_FindPointOnPathImpl_db230(MovementAgentPathFollowerStandard* self, float* v, float path_param, float a3, char forward, void* out_param, void* out_point, float a9);  // 1411db230
 // Opaque_1411d9020_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9020_ctx;
 // Opaque_1411d9020_out0: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9020_out0;
 // Opaque_1411d9020_out1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9020_out1;
-extern "C" char FindClosestPointFunctor(float* a1, const float* a2, const float* a3, float* a4, float* a5, float* a6);  // 1411da200
+extern "C" char FindClosestPointFunctor(float* posA, const float* a2, const float* a3, float* posB, float* outDistance, float* a6);  // 1411da200
 extern "C" long long BSPathingSolution_FindClosestPointOnPathImpl(MovementAgentPathFollowerStandard*, void*, void*, float, void*, void*);  // 1411da7e0
 // Opaque_1411d9050_extraArg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9050_extraArg4;

@@ -23,7 +23,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSNiNode_CopyMembers(__int64 aw1, __int64 aw2, __int64 aw3);  // 141005030
-extern "C" BSOrderedNode* BSOrderedNode_ctor_70530(void* a1);  // 141570530
+extern "C" BSOrderedNode* BSOrderedNode_ctor_70530(void* self);  // 141570530
 namespace {
 struct TagScope {
     unsigned old;

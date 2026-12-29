@@ -16,16 +16,17 @@ extern "C" void std_uninitialized_copy_f3e80(void* b, void* e, void* d, char*); 
 extern "C" void std_allocator_0x38_deallocate(void* p, void* q, unsigned long long n);  // 1412f4d90
 extern "C" long long std_vector_Change_array_f45d0(void* v, void* nb, long long sz, unsigned long long cap);  // 1412f45d0
 
-extern "C" long long sub_1412f4900(Struct_1412f4900_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
-    long long v4 = (self->unk08 - self->unk00) / 56;
-    unsigned long long n = a2 > 0x492492492492492ULL ? ~0ULL : 56 * a2;
-    unsigned long long v6 = MemoryManager_AllocAligned_0ec50(n);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412f4900(Struct_1412f4900_a1* self /* src: GUESS (medium) */, unsigned long long capacity /* src: GUESS (low) */) {
+    long long size = (self->unk08 - self->unk00) / 56;
+    unsigned long long n = capacity > 0x492492492492492ULL ? ~0ULL : 56 * capacity;
+    unsigned long long block = MemoryManager_AllocAligned_0ec50(n);
     try {
-        std_uninitialized_copy_f3e80((void*)self->unk00, (void*)self->unk08, (void*)v6, (char*)self);
+        std_uninitialized_copy_f3e80((void*)self->unk00, (void*)self->unk08, (void*)block, (char*)self);
     } catch (...) {
         char* v12 = ReturnArgument_f4790((char*)self);
-        std_allocator_0x38_deallocate(v12, (void*)v6, a2);
+        std_allocator_0x38_deallocate(v12, (void*)block, capacity);
         throw;
     }
-    return std_vector_Change_array_f45d0(self, (void*)v6, v4, a2);
+    return std_vector_Change_array_f45d0(self, (void*)block, size, capacity);
 }

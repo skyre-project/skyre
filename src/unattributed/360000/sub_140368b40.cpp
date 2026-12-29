@@ -9,7 +9,7 @@
 struct Actor;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" void Actor_SetCommandState(Actor* param_1, char param_2);  // 140687cd0
+extern "C" void Actor_SetCommandState(Actor* self, char isActive);  // 140687cd0
 
 extern "C" char sub_140368b40(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* obj /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     TESForm* target = 0;  // src: GUESS (medium)

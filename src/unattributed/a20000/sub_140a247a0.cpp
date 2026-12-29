@@ -25,7 +25,7 @@ struct ScrapArray {
     unsigned int pad1C;
 };
 
-extern "C" __int64 sub_140787ea0(void* a1, void* a2, float a3, char* a4, char a5);
+extern "C" __int64 sub_140787ea0(void* a1, void* a2, float a3, char* container, char a5);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0

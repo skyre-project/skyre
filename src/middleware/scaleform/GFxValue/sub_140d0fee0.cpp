@@ -118,13 +118,13 @@ __forceinline It begin9(long long* slot) {
 }
 }
 
-extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* p2) {
+extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     It it = begin6((long long*)&p1->Members);
     for (;;) {
         Struct_140d0fee0_tbl* tbl;
         if (it.slot == 0 || (tbl = (Struct_140d0fee0_tbl*)*it.slot) == 0 || *(long long*)&tbl->unk08 < it.idx)
             break;
-        GASValue_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((unsigned long long)&((Struct_140d0fee0_tbl_el*)tbl)[it.idx].unk20[0], p2);
+        GASValue_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((unsigned long long)&((Struct_140d0fee0_tbl_el*)tbl)[it.idx].unk20[0], prcc);
         long long cnt = ((Struct_140d0fee0_slot*)(*it.slot))->unk08;
         if (it.idx <= cnt && (it.idx = it.idx + 1, (unsigned long long)it.idx <= (unsigned long long)cnt)) {
             long long* e = (long long*)&((Struct_140d0fee0_slot_el*)(*it.slot))[it.idx].unk10[0];
@@ -136,7 +136,7 @@ extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* p
         }
     }
 
-    GASFunctionRefBase_ForEachChild_GC_159d0((long long)&p1->unk40, (long long)p2);
+    GASFunctionRefBase_ForEachChild_GC_159d0((long long)&p1->unk40, (long long)prcc);
 
     It it2 = begin9((long long*)p1->pWatchpoints);
     for (;;) {
@@ -144,8 +144,8 @@ extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* p
         if (it2.slot == 0 || (tbl = (Struct_140d0fee0_tbl*)*it2.slot) == 0 || *(long long*)&tbl->unk08 < it2.idx)
             break;
         long long ent = (unsigned long long)&((Struct_140d0fee0_tbl_el_2*)tbl)[it2.idx];
-        GASFunctionRefBase_ForEachChild_GC_159d0(ent + 0x20, (long long)p2);
-        GASValue_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(ent + 0x38, p2);
+        GASFunctionRefBase_ForEachChild_GC_159d0(ent + 0x20, (long long)prcc);
+        GASValue_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(ent + 0x38, prcc);
         long long cnt = ((Struct_140d0fee0_slot_b*)(*it2.slot))->unk08;
         if (it2.idx <= cnt && (it2.idx = it2.idx + 1, (unsigned long long)it2.idx <= (unsigned long long)cnt)) {
             long long* e = &((long long*)(*it2.slot))[(it2.idx * 9 + 2)];
@@ -161,15 +161,15 @@ extern "C" void sub_140d0fee0(Struct_140d0fee0_p1* p1, GRefCountCollector_323* p
     if (o != 0) {
         o->unk10 = (int)o->unk10 - 1;
         if ((o->unk10 & 0x3ffffff) == 0) {
-            GRefCountCollector_323_RemoveFromRoots(p2, (long long)o);
+            GRefCountCollector_323_RemoveFromRoots(prcc, (long long)o);
             unsigned uVar1 = o->unk10;
             o->unk10 = uVar1 | 0x4000000;
             if ((uVar1 & 0x8000000) == 0) {
-                o->unk18 = (void*)((GRefCountBaseGC_323*)(*(long long*)&p2->pLastPtr->pRCC))->pPrev;
-                o->unk08 = *(void**)(long long*)&p2->pLastPtr->pNext;
-                *(long long*)(void**)&((GRefCountBaseGC_323*)(*(long long*)&p2->pLastPtr->pRCC))->pPrev = (long long)o;
-                *(long long*)&p2->pLastPtr->pNext = (long long)o;
-                p2->pLastPtr = (GRefCountBaseGC_323*)o;
+                o->unk18 = (void*)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
+                o->unk08 = *(void**)(long long*)&prcc->pLastPtr->pNext;
+                *(long long*)(void**)&((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev = (long long)o;
+                *(long long*)&prcc->pLastPtr->pNext = (long long)o;
+                prcc->pLastPtr = (GRefCountBaseGC_323*)o;
                 o->unk10 = o->unk10 | 0x8000000;
             }
         } else {

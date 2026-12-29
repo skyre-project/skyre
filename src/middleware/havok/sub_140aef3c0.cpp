@@ -20,9 +20,9 @@ struct Struct_140aef3c0_p3 {
 };
 static_assert(sizeof(Struct_140aef3c0_p3) == 0x90, "Struct_140aef3c0_p3 layout");
 }
-extern "C" void sub_140aef3c0(char** p1, char* p2, Struct_140aef3c0_p3* p3) {
+extern "C" void sub_140aef3c0(char** p1, char* node /* src: GUESS (low) */, Struct_140aef3c0_p3* p3) {
     if (p3->unk88 == 0) {
-        ((void (*)(void*, void*))VSLOT(p2, 0x20))(p2, p1);
+        ((void (*)(void*, void*))VSLOT(node, 0x20))(node, p1);
         p3->unk88 = 1;
         char* q = ((Struct_140aef3c0_p1*)(*p1))->unk58;
         q[0x12e] = (0 < p3->unk70) | (q[0x12e] != 0);

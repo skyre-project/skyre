@@ -10,12 +10,12 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" long long std_vector_0x5618_Reallocate(long long* a1, long long a2);  // 141455c10
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" long long std_vector_0x5618_Reallocate(long long* a1, long long capacity);  // 141455c10
 extern "C" void std_vector_Xlen_56480();  // 141456480
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_Catalog_Bundle_ctor(void* a1);  // 1412a1310
 extern "C" void std_vector_0x5618_Emplace_reallocate(long long* a1, long long a2);  // 1414508d0
 

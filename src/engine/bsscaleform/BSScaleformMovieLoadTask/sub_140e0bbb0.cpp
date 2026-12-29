@@ -81,14 +81,14 @@ extern "C" void* DAT_143275ae0;
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" void GFxLogBase_LogParse_2b8b0(void* a, const char* fmt, ...);  // 140d2b8b0
-extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* a2, ...);  // 140e0ebb0
+extern "C" long long GFxLogBase_GFxLoadProcess_LogError(long long a1, const char* fmt, ...);  // 140e0ebb0
 extern "C" unsigned long long GFxLoadStates_GetBindImageCreator(char* a, unsigned long long b);  // 140df9620
 extern "C" GMemoryHeap* GFxMovieDataDef_LoadTaskData_GetImageHeap(char* self);  // 140d80510
 extern "C" GImage* GImage_CreateImage(unsigned a, int b, int c, void* alloc);  // 140e6a2d0
-extern "C" long long GFxLoadProcess_ReadU8(char* a1);  // 140dda710
-extern "C" void GFx_ApplyAlphaBleed(GFxRasterImage* a1);  // 140e0eed0
-extern "C" void GFxLoadProcess_AddImageResource(char* a1, unsigned* a2, void* a3);  // 140df8400
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" long long GFxLoadProcess_ReadU8(char* self);  // 140dda710
+extern "C" void GFx_ApplyAlphaBleed(GFxRasterImage* image);  // 140e0eed0
+extern "C" void GFxLoadProcess_AddImageResource(char* self, unsigned* rid, void* pimage);  // 140df8400
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
 namespace {
 typedef void (*ReadFn)(char* zs, char* stream, char* buf, unsigned size, int fmt, int w, int h);

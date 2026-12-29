@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141378420_a1) == 0x21FE8, "Struct_141378420_a1 layou
 extern "C" char DAT_141afbd60[];
 
 extern "C" void* bnet_DownloadParams_DownloadParams_Copy_78360(void* a, __int64 b);  // 141378360
-extern "C" void bnet_BytesRequestA_ctor_77500(void* a1, void* a2, void* a3, __int64 a4, void* a5, char a7);  // 141377500
+extern "C" void bnet_BytesRequestA_ctor_77500(void* self, void* params, void* body, __int64 bodySize, void* callback, char flag);  // 141377500
 
 namespace {
 struct Holder {
@@ -35,7 +35,7 @@ struct HolderGuard {
 };
 }
 
-extern "C" void* sub_141378420(Struct_141378420_a1* self, __int64 a2, char* a3, __int64 a4, void* fileWriter /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */, char a7) {
+extern "C" void* sub_141378420(Struct_141378420_a1* self, __int64 a2, char* body /* src: GUESS (medium) */, __int64 bodySize /* src: GUESS (medium) */, void* fileWriter /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
     unsigned long long exceptionState = 0xFFFFFFFFFFFFFFFEull;
     char destination[0x21ba0];
     char paramsStorage[0x21ba0];
@@ -50,7 +50,7 @@ extern "C" void* sub_141378420(Struct_141378420_a1* self, __int64 a2, char* a3, 
         g.h = &h;
         copy = (*(void* (**)(void*, Holder*))(*(char**)callback + 0x18))(callback, &h);
         downloadParams = bnet_DownloadParams_DownloadParams_Copy_78360(destination, a2);
-        bnet_BytesRequestA_ctor_77500(self, downloadParams, a3, a4, copy, a7);
+        bnet_BytesRequestA_ctor_77500(self, downloadParams, body, bodySize, copy, flag);
     }
     self->unk00 = DAT_141afbd60;
     (*(void (**)(void*, void*))(*(char**)fileWriter + 0x10))(fileWriter, &self->unk21FE0);

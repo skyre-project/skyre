@@ -74,8 +74,8 @@ struct IAllocatorFunctor {
     void* allocator;
 };
 }
-extern "C" void BSTEventSource_RegisterSink_44f40(void* a1, void* a2);
-extern "C" void sub_140931f70(HelpMessageManager* a1, unsigned int a2);
+extern "C" void BSTEventSource_RegisterSink_44f40(void* self, void* entry);
+extern "C" void sub_140931f70(HelpMessageManager* self, unsigned int index);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 extern "C" char vtbl_1417e16e8[];

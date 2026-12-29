@@ -63,7 +63,7 @@ extern "C" float DAT_141b5bdc4;
 
 extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* outQ, __m128* from, __m128* to);  // 1403fa250
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: acosf
-extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
+extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
 extern "C" void hkbFootIkDriver_computeAxis(float angle, __m128* axis, __m128* v);  // 140ad6d00
 
 namespace {

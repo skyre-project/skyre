@@ -26,7 +26,7 @@ struct Struct_140e78210_self {
 };
 static_assert(sizeof(Struct_140e78210_self) == 0x38, "Struct_140e78210_self layout");
 }
-extern "C" void GArrayData_Resize_7a950(void* rcx, unsigned long long a2);  // 140e7a950
+extern "C" void GArrayData_Resize_7a950(void* rcx, unsigned long long newCapacity);  // 140e7a950
 
 extern "C" __int64 sub_140e78210(GFxMorphCharacterDef__Path* a1) {
     GFxMorphCharacterDef__Path* self = a1;

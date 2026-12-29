@@ -70,6 +70,7 @@ extern "C" void hkSolveIntegrateVelocitiesByTheSteps(__m128* a, int b, void* c, 
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, int d);  // 140bf9980
 
 struct Opaque_14110b650_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14110b650(__m128** a1, Opaque_14110b650_a2* object /* src: GUESS (low) */, void* oldJob) {
     Struct_14110b650_Value* Value = (Struct_14110b650_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b650_v7* unk08 = (Struct_14110b650_v7*)Value->unk08;
@@ -82,11 +83,11 @@ extern "C" long long sub_14110b650(__m128** a1, Opaque_14110b650_a2* object /* s
     }
     Struct_14110b650_p3* p3 = (Struct_14110b650_p3*)oldJob;
     void* unk38 = p3->unk38;
-    __m128* v10 = *a1 + 0x2C;
+    __m128* info = *a1 + 0x2C;
     void* unk30 = p3->unk30;
     int unk40 = p3->unk40;
     unsigned char v17 = 0;
-    hkSolveIntegrateVelocitiesByTheSteps(v10, unk40, unk30, unk38, &v17);
+    hkSolveIntegrateVelocitiesByTheSteps(info, unk40, unk30, unk38, &v17);
     p3->unk44 = v17;
     Struct_14110b650_v13* monitorStream = (Struct_14110b650_v13*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b650_v14* timerCommand = (Struct_14110b650_v14*)monitorStream->unk08;

@@ -18,7 +18,7 @@ extern "C" void INISettingCollection_MainKey(void* src, void* dst);  // 140fd11f
 extern "C" void INISettingCollection_SubKey(SettingT* src, void* dst);  // 140fd1250
 #pragma function(strcmp)
 extern "C" int sscanf_956b0(char* Buffer, char* Format, ...);  // 140a956b0
-extern "C" Setting* Setting_assign(void* a1, const char* a2);  // 140fc2390
+extern "C" Setting* Setting_assign(void* self, const char* value);  // 140fc2390
 extern "C" const char* DAT_1420779f0;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b59bf0[];

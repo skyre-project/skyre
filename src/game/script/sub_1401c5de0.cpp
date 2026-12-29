@@ -34,7 +34,7 @@ struct Struct_1401c5de0_candidate {
 static_assert(sizeof(Struct_1401c5de0_candidate) == 0x18, "Struct_1401c5de0_candidate layout");
 }
 extern "C" void* BSTSmartPointer_assign_c6ab0(void* dst, void* srcp);  // 1401c6ab0
-extern "C" long long sub_1401c7b40(HashMapEntry* a1, HashMapEntry* a2, void* a3, void* a4);
+extern "C" long long sub_1401c7b40(HashMapEntry* self, HashMapEntry* a2, void* src, void* srcRef);
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSTScatterTable_Grow_c8aa0(void* self);  // 1401c8aa0

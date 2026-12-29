@@ -2,7 +2,7 @@
 // Adjustor thunk subtracting 0x10 from this and forwarding to sub_141523590
 #include "types/BSGrassShader.h"
 #include "types/NiBoneMatrixSetterI.h"
-extern "C" BSGrassShader* BSGrassShader_dtor(void* a1, char a2);  // 141523590
+extern "C" BSGrassShader* BSGrassShader_dtor(void* self, char deleteFlag);  // 141523590
 
 extern "C" BSGrassShader* sub_141523584(NiBoneMatrixSetterI* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return BSGrassShader_dtor((char*)subobject - 0x10, deleteFlags);

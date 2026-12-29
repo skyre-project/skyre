@@ -12,18 +12,18 @@ extern "C" char DAT_141a36e90[];
 extern "C" char DAT_141a36f38[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GVClass_141a36f40* sub_140dc6b80(GVClass_141a36f40* a1, char a2) {
-    *(void**)a1 = GASPrototype_GASAmpMarker_GASEnvironment_vftable;
-    a1->unk20 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_20;
-    a1->unk68 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
-    GASPrototypeBase_dtor((Rec*)&a1->unk68);
-    GASObject_dtor((char*)a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" GVClass_141a36f40* sub_140dc6b80(GVClass_141a36f40* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = GASPrototype_GASAmpMarker_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASAmpMarker_GASEnvironment_vftable_68;
+    GASPrototypeBase_dtor((Rec*)&self->unk68);
+    GASObject_dtor((char*)self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(char*, int))crt_global_delete)((char*)a1, 0xA8);
+        ((void (*)(char*, int))crt_global_delete)((char*)self, 0xA8);
     }
-    return a1;
+    return self;
 }

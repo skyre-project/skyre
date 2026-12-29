@@ -70,16 +70,16 @@ struct Opaque_14048c740_mgr;
 extern "C" void BGSProcedureTreeBranch_dtor(void*);  // 14048a880
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 typedef uint64_t u64;
-extern "C" void BGSProcedureTreeOneChildExecState_SetChildState(char* a1, u64 a2, u64** a3);  // 14048b140
-extern "C" void BGSProcedureTreeRandomExecState_CreateNewPermutation(char* a1);  // 14048c7b0
-extern "C" long long ApplyFlagOverrides(long long** a1, char* a2);  // 14048cfd0
+extern "C" void BGSProcedureTreeOneChildExecState_SetChildState(char* self, u64 apChildState, u64** arContext);  // 14048b140
+extern "C" void BGSProcedureTreeRandomExecState_CreateNewPermutation(char* self);  // 14048c7b0
+extern "C" long long ApplyFlagOverrides(long long** a1, char* treeProc);  // 14048cfd0
 extern "C" void BGSProcessContext_SetNodeSucceeded(char* a);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" char* ConditionCheckParams_ctor(char* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(char* self, char* form);  // 1404a6710
-extern "C" bool TESCondition_IsTrue_a6e70(char* a1, char* a2);  // 1404a6e70
+extern "C" bool TESCondition_IsTrue_a6e70(char* self, char* context);  // 1404a6e70
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
-extern "C" char* AIProcess_GetActorPackage(char* a1);  // 1407220d0
+extern "C" char* AIProcess_GetActorPackage(char* self);  // 1407220d0
 namespace {
 struct StepCallArg {
     void* unk00;

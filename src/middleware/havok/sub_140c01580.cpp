@@ -39,10 +39,10 @@ extern "C" char DAT_1420bce08[];
 extern "C" char DAT_143272fa0[];
 
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" unsigned long long hkClassMember_getStructClass(char* a);  // 140ab1030
 extern "C" unsigned long long hkClass_getParent_b16e0(char* a);  // 140ab16e0
-extern "C" hkClassMember* hkClass_getMemberByName(char* a1, void* a2);  // 140ab1a50
+extern "C" hkClassMember* hkClass_getMemberByName(char* self, void* name);  // 140ab1a50
 extern "C" char* hkClass_getDeclaredMember(char* a, char* b);  // 140ab1b80
 extern "C" unsigned int hkClass_getNumDeclaredMembers(char* a);  // 140ab1ca0
 

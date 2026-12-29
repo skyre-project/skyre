@@ -4,8 +4,8 @@
 
 extern "C" bool DAT_143351351;
 
-extern "C" bool sub_14128c360(int a1, int a2) {
-    if (a1 == 9 || a2 >= 3)
+extern "C" bool sub_14128c360(int a1, int level /* src: GUESS (medium) */) {
+    if (a1 == 9 || level >= 3)
         return DAT_143351351;
     return false;
 }

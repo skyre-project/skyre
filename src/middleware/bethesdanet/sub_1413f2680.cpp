@@ -4,10 +4,10 @@
 #include <stddef.h>
 #include <new>
 
-extern "C" void* bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(char* a1, char* a2);  // 1413faa70
-extern "C" long long bnet_Mods_MediaInfo_MediaInfo_Move(long long a1, long long a2);  // 1413fb480
+extern "C" void* bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(char* dst, char* src);  // 1413faa70
+extern "C" long long bnet_Mods_MediaInfo_MediaInfo_Move(long long dst, long long other);  // 1413fb480
 extern "C" void* bnet_FixedVector_0x5A8_dtor(char* self);  // 141404510
-extern "C" __int64 std_vector_dtor_73e60(char* a1);  // 141273e60
+extern "C" __int64 std_vector_dtor_73e60(char* self);  // 141273e60
 // retail EH map: the only unwind action is __std_terminate -- the move ctor is noexcept.
 
 namespace {

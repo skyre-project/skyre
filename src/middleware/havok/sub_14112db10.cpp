@@ -35,13 +35,13 @@ struct Struct_14112db10_a2 {
 static_assert(sizeof(Struct_14112db10_a2) == 0x90, "Struct_14112db10_a2 layout");
 }
 
-extern "C" __int64 hkpMoppDefaultAssembler_initTopDown(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5);  // 14112c260
-extern "C" unsigned __int64 hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(void* a1, void* a2, void* a3, void* a4);  // 14112c2d0
-extern "C" int hkpMoppDefaultAssembler_assembleNonTerminalCommand(hkpMoppDefaultAssembler* a1, void* a2, void* a3, void* a4, unsigned char* a5);  // 14112c360
+extern "C" __int64 hkpMoppDefaultAssembler_initTopDown(__int64 self, __int64 node, __int64 reference, __int64 target, __int64 rescale);  // 14112c260
+extern "C" unsigned __int64 hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(void* self, void* node, void* rightNode, void* a4);  // 14112c2d0
+extern "C" int hkpMoppDefaultAssembler_assembleNonTerminalCommand(hkpMoppDefaultAssembler* self, void* node, void* parentInfo, void* info, unsigned char* rescale);  // 14112c360
 extern "C" void hkpMoppDefaultAssembler_fixScale(void* a1, void* a2);  // 14112d510
-extern "C" unsigned char* sub_14112dae0(void* a1, void* a2, void* a3, void* a4);
-extern "C" void hkpMoppDefaultAssembler_releaseNode(hkpMoppDefaultAssembler* a1, char* a2);  // 14112e750
-extern "C" __int64 hkpMoppAssemblerNodeInfo_ctor(__int64 a1, __int64 a2, int* a3, __int64 a4);  // 14112e7b0
+extern "C" unsigned char* sub_14112dae0(void* a1, void* result, void* a3, void* a4);
+extern "C" void hkpMoppDefaultAssembler_releaseNode(hkpMoppDefaultAssembler* self, char* a2);  // 14112e750
+extern "C" __int64 hkpMoppAssemblerNodeInfo_ctor(__int64 a1, __int64 parent, int* source, __int64 space);  // 14112e7b0
 
 namespace {
 struct StateBlock {
@@ -57,19 +57,19 @@ struct TempInfo {
 };
 }  // namespace
 
-extern "C" int sub_14112db10(hkpMoppDefaultAssembler* a1, Struct_14112db10_a2* a2, void* a3, StateBlock* a4) {
-    if (a2->unk3C)
+extern "C" int sub_14112db10(hkpMoppDefaultAssembler* a1, Struct_14112db10_a2* node /* src: GUESS (medium) */, void* parent /* src: GUESS (low) */, StateBlock* state /* src: GUESS (low) */) {
+    if (node->unk3C)
         return 3;
 
-    if (a4->val0 <= a1->unk30 && (a4->val0 % a1->unk90) == 0 && !a4->flag4) {
-        a4->flag4 = 1;
+    if (state->val0 <= a1->unk30 && (state->val0 % a1->unk90) == 0 && !state->flag4) {
+        state->flag4 = 1;
         int res = -1;
         int saved30 = a1->unk30;
-        if (!a2->unk3C) {
+        if (!node->unk3C) {
             do {
-                StateBlock subState = *a4;
+                StateBlock subState = *state;
                 int saved14 = ((Struct_14112db10_unk20*)a1->unk20)->unk14;
-                res = sub_14112db10(a1, a2, a3, &subState);
+                res = sub_14112db10(a1, node, parent, &subState);
                 if (a1->unk40 > a1->unk3C)
                     break;
                 if (saved14 == ((Struct_14112db10_unk20*)a1->unk20)->unk14) {
@@ -78,46 +78,46 @@ extern "C" int sub_14112db10(hkpMoppDefaultAssembler* a1, Struct_14112db10_a2* a
                         break;
                     a1->unk30 = cur30 - a1->unk90;
                 }
-            } while (!a2->unk3C);
+            } while (!node->unk3C);
         }
         a1->unk30 = saved30;
-        a4->flag4 = 0;
+        state->flag4 = 0;
         return res;
     }
 
-    if (a2->unk08) {
-        hkpMoppDefaultAssembler_fixScale(a1, a2);
+    if (node->unk08) {
+        hkpMoppDefaultAssembler_fixScale(a1, node);
         void* dummy;
-        if (*sub_14112dae0(a1, &dummy, a2, a4))
-            return hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(a1, a2, a3, a4);
+        if (*sub_14112dae0(a1, &dummy, node, state))
+            return hkpMoppDefaultAssembler_assembleCutAndTerminalCommand(a1, node, parent, state);
         return -1;
     }
 
     TempInfo temp;
     temp.flag = 0;
     temp.val = -1;
-    hkpMoppDefaultAssembler_initTopDown((__int64)a1, (__int64)a2, (__int64)a3, (__int64)a4, (__int64)&temp);
+    hkpMoppDefaultAssembler_initTopDown((__int64)a1, (__int64)node, (__int64)parent, (__int64)state, (__int64)&temp);
 
     int resRight = -1;
-    char* childRight = (char*)a2->unk88;
+    char* childRight = (char*)node->unk88;
     StateBlock childState;
     if (childRight) {
-        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)a4, (int*)childRight, (__int64)((Struct_14112db10_a1*)a1)->unk50);
-        resRight = sub_14112db10(a1, (Struct_14112db10_a2*)childRight, a4, &childState);
+        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childRight, (__int64)((Struct_14112db10_a1*)a1)->unk50);
+        resRight = sub_14112db10(a1, (Struct_14112db10_a2*)childRight, state, &childState);
         if (resRight >= 0)
             hkpMoppDefaultAssembler_releaseNode(a1, childRight);
     }
 
-    char* childLeft = (char*)a2->unk80;
+    char* childLeft = (char*)node->unk80;
     if (childLeft) {
-        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)a4, (int*)childLeft, (__int64)((Struct_14112db10_a1*)a1)->unk50);
-        int resLeft = sub_14112db10(a1, (Struct_14112db10_a2*)childLeft, a4, &childState);
+        hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childLeft, (__int64)((Struct_14112db10_a1*)a1)->unk50);
+        int resLeft = sub_14112db10(a1, (Struct_14112db10_a2*)childLeft, state, &childState);
         if (resLeft >= 0) {
             hkpMoppDefaultAssembler_releaseNode(a1, childLeft);
             if (resRight >= 0) {
-                if (*sub_14112dae0(a1, &childLeft, a2, a4)) {
+                if (*sub_14112dae0(a1, &childLeft, node, state)) {
                     ++a1->unk40;
-                    return hkpMoppDefaultAssembler_assembleNonTerminalCommand(a1, a2, a3, a4, &temp.flag) + resLeft + resRight;
+                    return hkpMoppDefaultAssembler_assembleNonTerminalCommand(a1, node, parent, state, &temp.flag) + resLeft + resRight;
                 }
             }
         }

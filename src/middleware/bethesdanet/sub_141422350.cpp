@@ -5,8 +5,8 @@
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" void* FixedString_ctor_90280(void* a1, long long a2);  // 141390280
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void* FixedString_ctor_90280(void* self, long long text);  // 141390280
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 
 namespace {
 struct SboString {
@@ -31,7 +31,7 @@ struct SboString {
 };
 }
 
-extern "C" void sub_141422350(uint64_t* a1, long long a2, long long a3) {
+extern "C" void sub_141422350(uint64_t* a1, long long error /* src: GUESS (medium) */, long long a3) {
     if (!a1[1]) {
         {
             SboString tmp(a3);
@@ -63,6 +63,6 @@ extern "C" void sub_141422350(uint64_t* a1, long long a2, long long a3) {
                 FixedString_512_Append((long long*)dst, (long long)tmp.buf, tmp.len);
             }
         }
-        (*(void (**)(uint64_t*, long long))(*a1 + 0x28))(a1, a2);
+        (*(void (**)(uint64_t*, long long))(*a1 + 0x28))(a1, error);
     }
 }

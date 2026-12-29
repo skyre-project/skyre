@@ -31,13 +31,13 @@ struct Tmp56 {
 };
 }
 
-extern "C" __int64 sub_14012d4c0(Struct_14012d4c0_a1* object /* src: GUESS (low) */, Struct_14012d4c0_a2* a2) {
+extern "C" __int64 sub_14012d4c0(Struct_14012d4c0_a1* object /* src: GUESS (low) */, Struct_14012d4c0_a2* source /* src: GUESS (medium) */) {
     char* unk38 = object->unk38;
     if (unk38 != (char*)object) {
-        char* r = a2->unk38;
-        if (r != (char*)a2) {
+        char* r = source->unk38;
+        if (r != (char*)source) {
             object->unk38 = r;
-            a2->unk38 = unk38;
+            source->unk38 = unk38;
             return (__int64)r;
         }
     }
@@ -56,8 +56,8 @@ extern "C" __int64 sub_14012d4c0(Struct_14012d4c0_a1* object /* src: GUESS (low)
         object->unk38 = nullptr;
     }
 L10:
-    std_function_Move(object, a2);
-    __int64 result = std_function_Move(a2, localStorage.d);
+    std_function_Move(object, source);
+    __int64 result = std_function_Move(source, localStorage.d);
     if (savedTarget)
         return (*(__int64 (**)(void*, bool))(*(void***)savedTarget + 4))(savedTarget, savedTarget != localStorage.d);
     return result;

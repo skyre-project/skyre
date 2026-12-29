@@ -61,7 +61,7 @@ struct Struct_140d7dbe0_a2 {
 static_assert(sizeof(Struct_140d7dbe0_a2) == 0x48, "Struct_140d7dbe0_a2 layout");
 }
 
-extern "C" void GFxExporterInfoImpl_SetData(char* self, unsigned short w, unsigned int d, void* p1, void* p2, unsigned int d2, void* z);  // 140df67f0
+extern "C" void GFxExporterInfoImpl_SetData(char* self, unsigned short w, unsigned int d, void* name, void* pprefix, unsigned int d2, void* z);  // 140df67f0
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40

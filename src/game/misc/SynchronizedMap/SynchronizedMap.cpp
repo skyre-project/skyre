@@ -130,7 +130,7 @@ extern "C" char vtbl_141a68a58[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" char* SynchronizedMap_Initialize(char* a1, unsigned a2);  // 140fc3e90
+extern "C" char* SynchronizedMap_Initialize(char* table, unsigned count);  // 140fc3e90
 namespace {
 __forceinline void* mm_alloc(size_t sz) {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -169,7 +169,7 @@ struct SubObj {
 }
 extern "C" char DAT_141a68a58[];
 extern "C" char DAT_1417eee90[];
-extern "C" void SynchronizedMap_dtor(SynchronizedMap* a1, int a2);  // 140fc4130
+extern "C" void SynchronizedMap_dtor(SynchronizedMap* self, int a2);  // 140fc4130
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 struct TagScope_140fc4880 {
@@ -222,7 +222,7 @@ struct LockGuard {
     }
 };
 }
-extern "C" unsigned char SynchronizedMap_Remove(void* self, unsigned int v, unsigned long long a2);  // 140fc5c60
+extern "C" unsigned char SynchronizedMap_Remove(void* self, unsigned int v, unsigned long long key);  // 140fc5c60
 namespace {
 struct LockGuard_140fc5bb0 {
     void* p;
@@ -243,7 +243,7 @@ struct LockGuard_140fc5bb0 {
     }
 };
 }
-extern "C" unsigned char LockFreeBucketInsert(unsigned long long a1, int a2, __int64 a3, __int64 a4, unsigned char a5);  // 140fc60b0
+extern "C" unsigned char LockFreeBucketInsert(unsigned long long a1, int bucket, __int64 key, __int64 valPtr, unsigned char allowReplace);  // 140fc60b0
 namespace {
 struct LockRelease {
     void* p;  // src: GUESS (medium) pointer to the lock words (owner, count)

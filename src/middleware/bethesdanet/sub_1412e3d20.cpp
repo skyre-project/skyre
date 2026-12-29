@@ -106,7 +106,7 @@ bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);
 void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);
 }
 
-extern "C" char* sub_1412e3d20(char* a1, unsigned long long a2, char** a3, Obj* a4) {
+extern "C" char* sub_1412e3d20(char* a1, unsigned long long key /* src: GUESS (medium) */, char** mediaId /* src: GUESS (medium) */, Obj* a4) {
     if (!bnet_Library_IsRunning()) {
         Holder h25;
         Holder* r = a4->vftable->clone(a4, &h25);
@@ -114,17 +114,17 @@ extern "C" char* sub_1412e3d20(char* a1, unsigned long long a2, char** a3, Obj* 
     } else {
         Holder h18;
         a4->vftable->clone(a4, &h18);
-        ((Struct_1412e3d20_ptr*)h18.ptr)->unk4B8 = a2;
+        ((Struct_1412e3d20_ptr*)h18.ptr)->unk4B8 = key;
 
         Out v20;
-        bnet_UserRegistry_Find(&v20, a2);
+        bnet_UserRegistry_Find(&v20, key);
 
         SP v24(v20.sp);
         if (std_shared_ptr_ReleaseAndTest(&v24)) {
-            if (*a3 && **a3 != 0) {
+            if (*mediaId && **mediaId != 0) {
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
                 SP v21(v20.sp);
-                void* res = bnet_Mods_DeleteMediaRequest_ctor(mem, &v21, a3, &h18);
+                void* res = bnet_Mods_DeleteMediaRequest_ctor(mem, &v21, mediaId, &h18);
                 Holder h22(res, (void (*)(void*))bnet_DeleteObject_d74c0);
                 Struct_1412e3d20_ctx* ctx = (Struct_1412e3d20_ctx*)bnet_GetGlobalContext();
                 bnet_Network_StartRequest(ctx->unk1A70, a1, &h22);

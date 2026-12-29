@@ -93,16 +93,16 @@ typedef long long longlong;
 typedef unsigned long long undefined8;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
-extern "C" void TESDataHandler_RemoveItemBarterContainer(longlong param_1, undefined8* param_2, int param_3, undefined8 param_4);  // 1401c2590
+extern "C" void TESDataHandler_RemoveItemBarterContainer(longlong self, undefined8* bought, int count, undefined8 merchant);  // 1401c2590
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" long long** InventoryChanges_RemoveGold(char* a1, long long* a2, unsigned int a3, long long* a4);  // 140239cd0
+extern "C" long long** InventoryChanges_RemoveGold(char* self, long long* a2, unsigned int count, long long* a4);  // 140239cd0
 extern "C" __int64 ItemList_GetSelectedItem(char* a1);  // 140905290
-extern "C" void BSTEventSource_SendEvent_054c0(char* a1, void* a2);  // 1409054c0
+extern "C" void BSTEventSource_SendEvent_054c0(char* src, void* evt);  // 1409054c0
 extern "C" char* TimesBartered_QEventSource();  // 140905840
-extern "C" void ItemList_FillItemReference(void* a1, void* a2);  // 140940270
+extern "C" void ItemList_FillItemReference(void* a1, void* containerMenuItemEntry);  // 140940270
 extern "C" void* InventoryListUtils_GetTransferExtra(void* a1, unsigned int a2, unsigned int a3);  // 140941290
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(char* a, void* b);  // 14098dea0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30

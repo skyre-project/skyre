@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1412afd10_v6) == 0x88, "Struct_1412afd10_v6 layout")
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" char* bnet_CallbackParams_ctor_ab970(void* out, void* a2);  // 1412ab970
+extern "C" char* bnet_CallbackParams_ctor_ab970(void* out, void* other);  // 1412ab970
 extern "C" void* RTDynamicCast_a97da(void* obj, long, void* from, void* to, int);  // 1415a97da
 extern "C" int BSPlatform_GetBNetResultFromError(void* p);  // 1412b4840
 extern "C" char DAT_142181670[];
@@ -48,9 +48,9 @@ namespace {
 typedef void* (*FnT)(void*);
 }
 
-extern "C" FnT sub_1412afd10(void* unusedArg /* src: GUESS (low) */, void* a2) {
+extern "C" FnT sub_1412afd10(void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1128];
-    Struct_1412afd10_p* p = (Struct_1412afd10_p*)bnet_CallbackParams_ctor_ab970(paramsStorage, a2);
+    Struct_1412afd10_p* p = (Struct_1412afd10_p*)bnet_CallbackParams_ctor_ab970(paramsStorage, other);
     unsigned long long unk00 = p->unk00;
     Struct_1412afd10_v4* answerData = (Struct_1412afd10_v4*)*(unsigned long long*)&p->unk08;
     ((void (*)(unsigned long long, void*, void*))BSPlatform_LogOperationResult_Stripped)(unk00, p->unk18, (char*)&p->unk20);

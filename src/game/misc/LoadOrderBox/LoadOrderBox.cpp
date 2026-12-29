@@ -135,7 +135,7 @@ struct Button3 {
     Obj** end;
 };
 }
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" void UI_Button3_CenterImageAt(void* p, float x, float y);  // 1415f1b00
 extern "C" char vtbl_141b59880[];
 extern "C" __m128 DAT_141b5c0f0;

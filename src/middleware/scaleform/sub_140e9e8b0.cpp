@@ -24,8 +24,8 @@ struct Struct_140e9e8b0_v6 {
 };
 static_assert(sizeof(Struct_140e9e8b0_v6) == 0x28, "Struct_140e9e8b0_v6 layout");
 }
-extern "C" __int64 GFxGlyphSlotQueue_findFontInSlot(__int64* a1, __int64 a2);  // 140ea0250
-extern "C" long long GFxGlyphSlotQueue_releaseSlot(GFxGlyphSlotQueue* a1, Struct_140ea0ae0* a2);  // 140ea2440
+extern "C" __int64 GFxGlyphSlotQueue_findFontInSlot(__int64* node, __int64 font);  // 140ea0250
+extern "C" long long GFxGlyphSlotQueue_releaseSlot(GFxGlyphSlotQueue* self, Struct_140ea0ae0* slot);  // 140ea2440
 
 extern "C" void sub_140e9e8b0(GFxGlyphSlotQueue* self, __int64 font /* src: GUESS (medium) */) {
     Struct_140ea0ae0* slot = (Struct_140ea0ae0*)self->unk50;

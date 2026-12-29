@@ -27,7 +27,7 @@ extern "C" float DAT_1420d4920;
 extern "C" float DAT_1418121c8;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct MovementHandlerAgentStrafing;
-extern "C" MovementHandlerAgentStrafing* MovementHandlerAgentStrafing_dtor_2cce0(void* a1, char a2);  // 14122cce0
+extern "C" MovementHandlerAgentStrafing* MovementHandlerAgentStrafing_dtor_2cce0(void* self, char freeSelf);  // 14122cce0
 
 // sub_14122ca70  name: MovementHandlerAgentStrafing::MovementHandlerAgentStrafing  // src: LE_MAP (??0MovementHandlerAgentStrafing@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14122ca70: MovementHandlerAgentStrafing ctor; base ctor, then primary and +0x18 vtable pointers, returns this.

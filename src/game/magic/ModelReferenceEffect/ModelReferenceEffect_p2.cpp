@@ -44,7 +44,7 @@ struct SceneGraph;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
 extern "C" void BSAttachTechniques_AttachTechniqueInput_SetRoot(char* self, NiNode* p);  // 1405c3130
-extern "C" long long ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* a1);  // 1405d7a90
+extern "C" long long ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* self);  // 1405d7a90
 extern "C" void BSVisit_TraverseScenegraphAVObjects_SetAlwaysDrawFunctor(char* self, void* out);  // 1405d8650
 extern "C" float* InvertMatrix3x3(const float* m, float* out);  // 1405d8920
 extern "C" Actor* ReferenceEffect_GetTargetActor(ReferenceEffect* s);  // 1405db670
@@ -69,7 +69,7 @@ struct NiMatrix3 {
 
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* param_1, long long param_2);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
 namespace {
 struct RelGuard {
     long long p;
@@ -81,11 +81,11 @@ struct RelGuard {
     }
 };
 }
-extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** a1);  // 140556240
-extern "C" void* ReferenceEffect_dtor_db120(void* a1);  // 1405db120
+extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** self);  // 140556240
+extern "C" void* ReferenceEffect_dtor_db120(void* self);  // 1405db120
 extern "C" long long ReferenceEffect_Detach(char* self);  // 1405db5e0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
-extern "C" void BSAttachTechniques_AttachTechniqueInput_dtor(void** a1);  // 140fe0170
+extern "C" void BSAttachTechniques_AttachTechniqueInput_dtor(void** self);  // 140fe0170
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long) noexcept;  // 1415a743c
 extern "C" char vtbl_1418277a8[];
 extern "C" char vtbl_1418f95d8[];

@@ -104,10 +104,10 @@ extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void GString_ctor_fc9d0(unsigned long long* s);  // 140cfc9d0
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0

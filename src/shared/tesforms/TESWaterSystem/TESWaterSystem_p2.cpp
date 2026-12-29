@@ -94,12 +94,12 @@ static_assert(sizeof(Struct_14052cfd0_entry) == 0x20, "Struct_14052cfd0_entry la
 extern "C" bool TESWaterForm_TestFlags_07010(char* form /* src: GUESS (low) */);  // 140307010
 extern "C" char DAT_1420d6d78[];
 extern "C" char DAT_1420b3730[];
-extern "C" void BSTArray_ReleaseRefCountedElements_2f550(void* a1, char a2);  // 14052f550
-extern "C" void BSTArray_ReleaseRefCountedElements_2f5e0(char* a1, char a2);  // 14052f5e0
-extern "C" void BSTArrayRefs_ReleaseAll(char* a1, char a2);  // 14052f4c0
+extern "C" void BSTArray_ReleaseRefCountedElements_2f550(void* arr, char a2);  // 14052f550
+extern "C" void BSTArray_ReleaseRefCountedElements_2f5e0(char* array, char a2);  // 14052f5e0
+extern "C" void BSTArrayRefs_ReleaseAll(char* array, char a2);  // 14052f4c0
 extern "C" void* DAT_143203fe0;
 extern "C" unsigned char DAT_143436468;
-extern "C" void BGSWaterAudio_SetUnderWater(void* a1, unsigned int a2);  // 140524080
+extern "C" void BGSWaterAudio_SetUnderWater(void* self, unsigned int begin);  // 140524080
 struct BSTriShape;
 struct MemoryManager;
 struct NiAVObject;
@@ -144,8 +144,8 @@ extern "C" long long crt_NiMalloc(long long id);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);
 extern "C" int BSModelDB_Demand_c92c0(const char* a, void* out, const void*);
-extern "C" BSTriShape* CreateQuadTriShape(float a1, float a2, unsigned int a3, bool a4, bool a5);
-extern "C" void* BGSWaterAudio_ctor(void* a1);
+extern "C" BSTriShape* CreateQuadTriShape(float width, float height, unsigned int uvTile, bool hasNormals, bool hasColors);
+extern "C" void* BGSWaterAudio_ctor(void* self);
 extern "C" void* DAT_1421a05e8;
 extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;

@@ -13,15 +13,15 @@ static_assert(sizeof(Struct_140af8850_e) == 0x58, "Struct_140af8850_e layout");
 }
 extern "C" void hkbStateMachine_updateTransitionIntervalsForEvent_f87b0(void* self, int a, void* x, void* y);  // 140af87b0
 
-extern "C" void sub_140af8850(hkbStateMachine* a1, int a2) {
+extern "C" void sub_140af8850(hkbStateMachine* a1, int eventId /* src: GUESS (medium) */) {
     hkbStateMachine* const self_ = a1;
     unsigned long long idx = self_->sCurrentStateIndexAndEntered;
     idx >>= 1;
     char* base = (char*)(*(clib::hkArray*)&self_->states).data;
     Struct_140af8850_e* e = (Struct_140af8850_e*)((char**)base)[idx];
     void* r8 = e->unk50;
-    hkbStateMachine_updateTransitionIntervalsForEvent_f87b0(a1, a2, r8, &a1->transitionFlags);
+    hkbStateMachine_updateTransitionIntervalsForEvent_f87b0(a1, eventId, r8, &a1->transitionFlags);
     hkbStateMachine__TransitionInfoArray* v = self_->wildcardTransitions;
     if (v)
-        hkbStateMachine_updateTransitionIntervalsForEvent_f87b0(a1, a2, v, &a1->wildcardTransitionFlags);
+        hkbStateMachine_updateTransitionIntervalsForEvent_f87b0(a1, eventId, v, &a1->wildcardTransitionFlags);
 }

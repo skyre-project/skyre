@@ -16,13 +16,13 @@ static_assert(sizeof(Struct_140982120_r8) == 0x50, "Struct_140982120_r8 layout")
 }
 extern "C" void SmartPtr_Assign_82010(void* a, Struct_1409794f0* b);  // 140982010
 
-extern "C" int sub_140982120(_A0xd9af04ff__GetStatsNode* self, Struct_1409794f0* a2) {
-    Struct_140982120_r8* r8 = (Struct_140982120_r8*)a2->unk00;
+extern "C" int sub_140982120(_A0xd9af04ff__GetStatsNode* self, Struct_1409794f0* src /* src: GUESS (medium) */) {
+    Struct_140982120_r8* r8 = (Struct_140982120_r8*)src->unk00;
     if (r8->unk40 != self->unk10 ||
         r8->unk44 != self->unk14 ||
         r8->unk48 != self->unk18) {
         return 1;
     }
-    SmartPtr_Assign_82010(&self->unk08, a2);
+    SmartPtr_Assign_82010(&self->unk08, src);
     return 0;
 }

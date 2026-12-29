@@ -22,7 +22,7 @@ extern "C" unsigned char sub_141305a90(char* a);
 extern "C" char** std_shared_ptr_shared_ptr_FromAt18(char* a, void* out);  // 141305a30
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
 extern "C" void DestroyObject_98740(void*** a);  // 141398740
-extern "C" void** bnet_NotificationUser_Connect_Locked(char* self, void** a2, void** a3, void* a4);  // 141398b60
+extern "C" void** bnet_NotificationUser_Connect_Locked(char* self, void** proxyOut, void** a3, void* a4);  // 141398b60
 extern "C" void* bnet_MoveListNode_Locked(void* a1, void* a2);  // 14129a080
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 
@@ -63,6 +63,7 @@ struct ReqBlock {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int64_t sub_141395480(Struct_141395480_a1* a1) {
     int64_t result = (uint8_t)((char*)a1)[0x11];
     if ((uint8_t)result)
@@ -81,7 +82,7 @@ extern "C" int64_t sub_141395480(Struct_141395480_a1* a1) {
 
     SharedPtr sp;
     char** v5 = std_shared_ptr_shared_ptr_FromAt18((char*)&a1->unk28, &sp);
-    char* v6 = (char*)bnet_Session_GetNotifications(*v5);
+    char* notifications = (char*)bnet_Session_GetNotifications(*v5);
     RefBlock* v7 = sp.ref;
     if (v7) {
         if (_InterlockedExchangeAdd(&v7->use_count, -1) == 1) {
@@ -109,7 +110,7 @@ extern "C" int64_t sub_141395480(Struct_141395480_a1* a1) {
 
     void* zero_arg = nullptr;
     OutBuf out;
-    void** v8 = bnet_NotificationUser_Connect_Locked(v6, out.head, &zero_arg, &req.vtbl);
+    void** v8 = bnet_NotificationUser_Connect_Locked(notifications, out.head, &zero_arg, &req.vtbl);
     bnet_MoveListNode_Locked(&a1->unk50, v8);
     std_shared_ptr_dtor_84e80(out.tail);
 

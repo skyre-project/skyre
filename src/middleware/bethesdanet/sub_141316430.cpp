@@ -12,8 +12,8 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 
-extern "C" int sub_141316430(int a1) {
-    switch (a1) {
+extern "C" int sub_141316430(int geoId /* src: GUESS (low) */) {
+    switch (geoId) {
     case 0x2: return 0x9;
     case 0x3: return 0x1;
     case 0x4: return 0x4;
@@ -253,10 +253,10 @@ extern "C" int sub_141316430(int a1) {
     default:
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 3) {
-                bnet_Log_BDK_Internal((void*)3, "GeoIdToCountryEnum: Unknown GeoId: %ld", a1);
+                bnet_Log_BDK_Internal((void*)3, "GeoIdToCountryEnum: Unknown GeoId: %ld", geoId);
             }
             if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal)) {
-                bnet_ReportLog_bdk_internal((void*)3, "GeoIdToCountryEnum: Unknown GeoId: %ld", a1);
+                bnet_ReportLog_bdk_internal((void*)3, "GeoIdToCountryEnum: Unknown GeoId: %ld", geoId);
             }
         }
         return 0;

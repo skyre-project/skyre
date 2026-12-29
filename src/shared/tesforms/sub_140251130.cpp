@@ -14,7 +14,7 @@ struct Struct_140251130_list {
 };
 static_assert(sizeof(Struct_140251130_list) == 0x18, "Struct_140251130_list layout");
 }
-extern "C" void* DrainList(void** a1, void* (*a2)(void*, void*), Opaque_1402515a0_callbackArg* a3);
+extern "C" void* DrainList(void** list, void* (*callback)(void*, void*), Opaque_1402515a0_callbackArg* callbackArg);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" char sub_140251130(Struct_140251130_list* list /* src: GUESS (medium) */, int aRemove /* name src: FO4_PDB */) {

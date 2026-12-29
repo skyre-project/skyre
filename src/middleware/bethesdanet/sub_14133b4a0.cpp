@@ -24,11 +24,11 @@ struct Guard {
 };
 }
 
-extern "C" void** bnet_std_Functional_ctor_33070(void* out, void* src, void* a3, void* a4);  // 141333070
+extern "C" void** bnet_std_Functional_ctor_33070(void* out, void* src, void* buffer, void* room);  // 141333070
 
-extern "C" void** sub_14133b4a0(Struct_14133b4a0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_14133b4a0(Struct_14133b4a0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Guard g;
-    void** v = bnet_std_Functional_ctor_33070(&g.p, &self->unk08, a3, a4);
+    void** v = bnet_std_Functional_ctor_33070(&g.p, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

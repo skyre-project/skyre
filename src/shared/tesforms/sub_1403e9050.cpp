@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1403e9050_slot) == 0x18, "Struct_1403e9050_slot layo
 }
 
 extern "C" int sub_1403ea820(void*, void*);
-extern "C" void ReleaseAnimationProjectData(void* a1);  // 1403ec3b0
+extern "C" void ReleaseAnimationProjectData(void* self);  // 1403ec3b0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" void* DAT_1431e09f0;

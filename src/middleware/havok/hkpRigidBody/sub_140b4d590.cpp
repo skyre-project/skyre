@@ -20,49 +20,50 @@ extern "C" void hkpWorldOperationUtil_addEntityBP(char* a, hkpWorldObject* b);  
 extern "C" void hkpEntityCallbackUtil_fireEntityShapeSet(hkpRigidBody* a);  // 140b68360
 extern "C" void hkpWorldCallbackUtil_fireEntityShapeSet(char* a, char* b);  // 140b6a2c0
 
-extern "C" int sub_140b4d590(hkpRigidBody* a1, char* a2) {
-    // retail: ONE record at rsp+0x20 {type +0, body +8, shape +0x10} (room 0x20); sub_140b5c280 reads it through v13
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140b4d590(hkpRigidBody* entity /* src: GUESS (medium) */, char* a2) {
+    // retail: ONE record at rsp+0x20 {type +0, body +8, shape +0x10} (room 0x20); sub_140b5c280 reads it through halfExtents
     struct {
         char v13[8];
         char* v14;
         char* v15;
         char pad[8];
     } rec13;
-    char* v13 = rec13.v13;
-    hkpWorld* v2 = a1->world;
+    char* halfExtents = rec13.v13;
+    hkpWorld* v2 = entity->world;
     if (v2 && v2->criticalOperationsLockCount) {
-        rec13.v14 = (char*)a1;
+        rec13.v14 = (char*)entity;
         rec13.v15 = a2;
-        v13[0] = 5;
-        ((void (*)(char*, char*))hkpWorld_queueOperation)((char*)v2, v13);
+        halfExtents[0] = 5;
+        ((void (*)(char*, char*))hkpWorld_queueOperation)((char*)v2, halfExtents);
         return 0;
     }
     if (v2) {
         ++v2->criticalOperationsLockCount;
-        hkpWorldOperationUtil_removeEntityBP(a1->world, (hkpWorldObject*)a1);
+        hkpWorldOperationUtil_removeEntityBP(entity->world, (hkpWorldObject*)entity);
     }
-    hkpShape* v6 = a1->collidable.shape;
-    *(char**)&a1->collidable.shape = a2;
+    hkpShape* v6 = entity->collidable.shape;
+    *(char**)&entity->collidable.shape = a2;
     hkReferencedObject_AddReference(a2);
     if (v6)
         hkReferencedObject_RemoveReference((RefObj*)v6);
-    hkpRigidBody_updateCachedShapeInfo((hkpEntity*)a1, a2, (float*)v13);
+    hkpRigidBody_updateCachedShapeInfo((hkpEntity*)entity, a2, (float*)halfExtents);
     unsigned fmax = 0x7F7FFFEEu;
-    if (v6 && a1->collidable.allowedPenetrationDepth != *(float*)&fmax)
-        *(unsigned int*)&a1->collidable.allowedPenetrationDepth = 0xBF800000u;
-    if (a1->collidable.allowedPenetrationDepth <= 0.0f)
-        sub_140b4df70((char*)&a1->collidable, a2, v13);
-    char* v8 = (char*)a1->world;
+    if (v6 && entity->collidable.allowedPenetrationDepth != *(float*)&fmax)
+        *(unsigned int*)&entity->collidable.allowedPenetrationDepth = 0xBF800000u;
+    if (entity->collidable.allowedPenetrationDepth <= 0.0f)
+        sub_140b4df70((char*)&entity->collidable, a2, halfExtents);
+    char* v8 = (char*)entity->world;
     if (v8)
-        hkpEntity_setCachedShapeData((hkpEntity*)a1, v8, a2);
-    char* v9 = (char*)a1->world;
+        hkpEntity_setCachedShapeData((hkpEntity*)entity, v8, a2);
+    char* v9 = (char*)entity->world;
     if (v9)
-        hkpWorldCallbackUtil_fireEntityShapeSet(v9, (char*)a1);
-    hkpEntityCallbackUtil_fireEntityShapeSet(a1);
-    char* v10 = (char*)a1->world;
+        hkpWorldCallbackUtil_fireEntityShapeSet(v9, (char*)entity);
+    hkpEntityCallbackUtil_fireEntityShapeSet(entity);
+    char* v10 = (char*)entity->world;
     if (v10) {
-        hkpWorldOperationUtil_addEntityBP(v10, (hkpWorldObject*)a1);
-        hkpWorld* v11 = a1->world;
+        hkpWorldOperationUtil_addEntityBP(v10, (hkpWorldObject*)entity);
+        hkpWorld* v11 = entity->world;
         if ((v11->criticalOperationsLockCount)-- == 1 && !(char)v11->blockExecutingPendingOperations) {
             if (v11->pendingOperationsCount)
                 hkpWorld_executePendingOperations((char*)v11);

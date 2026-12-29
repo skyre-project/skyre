@@ -31,17 +31,17 @@ struct Struct_1412d31e0_v6 {
 };
 static_assert(sizeof(Struct_1412d31e0_v6) == 0x20, "Struct_1412d31e0_v6 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_d16e0(void* buf, void* a2);  // 1412d16e0
+extern "C" void* bnet_CallbackParams_ctor_d16e0(void* buf, void* other);  // 1412d16e0
 extern "C" unsigned int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 1412b4840
 extern "C" void bnet_OwnedPointer_assign_d1e60(void* dst, void* src);  // 1412d1e60
 extern "C" void BSPlatform_OnUploadStarted(void* rcx, unsigned int edx, void* r8);  // 1412d3900
 extern "C" void BSPlatform_BSUploadRequest_UploadNextChunk(void* rcx);  // 1412d4060
 
-extern "C" void* sub_1412d31e0(Struct_1412d31e0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_1412d31e0(Struct_1412d31e0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     try {
         char buf[1112];
         void* result = 0;
-        Struct_1412d31e0_v3* callbackParams = (Struct_1412d31e0_v3*)bnet_CallbackParams_ctor_d16e0(buf, a2);
+        Struct_1412d31e0_v3* callbackParams = (Struct_1412d31e0_v3*)bnet_CallbackParams_ctor_d16e0(buf, other);
         unsigned int status = BSPlatform_GetBNetResultFromError(callbackParams->unk18);
         if (status) {
             if (callbackParams->unk18 == 0x10000000000003ULL)

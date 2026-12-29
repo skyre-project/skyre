@@ -247,27 +247,27 @@ extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" float BSGraphics_Renderer_UpdateViewPort(void* unused, int width, unsigned int height, char skipScale);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
-extern "C" void BSGraphics_Renderer_SetClearColor(void* a1, float r, float g, float b, float a);  // 14100a3f0
+extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
-extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" unsigned BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int slot, int mode, int a4, char flush);  // 141015670
 extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
 extern "C" char* BSShaderManager_GetFogProperty(char* a);  // 1414ec040
-extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(char* a1, unsigned a2, unsigned a3, unsigned a4, char* a5);  // 1414ee060
+extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(char* self, unsigned index, unsigned a3, unsigned a4, char* a5);  // 1414ee060
 extern "C" unsigned int GetGlobal_3c8f0();  // 14153c8f0
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" void sub_14158b880(char* a1, void* a2);
-extern "C" void sub_14158b950(char* a1, void* a2);
-extern "C" void BSImagespaceShader_UpdateConstantBuffer_8ba20(char* a1, void* a2);  // 14158ba20
-extern "C" void sub_14158bb00(char* a1, void* a2);
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
+extern "C" void sub_14158b880(char* self, void* src);
+extern "C" void sub_14158b950(char* self, void* value);
+extern "C" void BSImagespaceShader_UpdateConstantBuffer_8ba20(char* self, void* a2);  // 14158ba20
+extern "C" void sub_14158bb00(char* self, void* src);
 extern "C" void sub_14158bc40(char* self, const void* src);
-extern "C" void sub_14158bd80(char* a1, void* a2);
-extern "C" void sub_14158bec0(char* a1, void* a2);
-extern "C" void BSImagespaceShader_UpdateConstantBuffer_8bfb0(char* a1, void* a2);  // 14158bfb0
-extern "C" void sub_14158c0a0(char* a1, void* a2);
-extern "C" void BSImagespaceShader_UpdateConstantBuffer_8c1a0(char* a1, void* a2);  // 14158c1a0
+extern "C" void sub_14158bd80(char* self, void* src);
+extern "C" void sub_14158bec0(char* self, void* record);
+extern "C" void BSImagespaceShader_UpdateConstantBuffer_8bfb0(char* self, void* record);  // 14158bfb0
+extern "C" void sub_14158c0a0(char* self, void* src);
+extern "C" void BSImagespaceShader_UpdateConstantBuffer_8c1a0(char* self, void* record);  // 14158c1a0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -508,7 +508,7 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* a, unsigned int b, unsigned int c, unsigned int d);  // 141015730
 extern "C" void BSGraphics_SetScissorRect(void* a, int b, int c, int d, int e);  // 141010620
 extern "C" void* BSGraphics_GetThreadRenderContext();  // 141555990
-extern "C" void* BSShader_MakeRenderPass(BSShader* a1, void* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);  // 141555820
+extern "C" void* BSShader_MakeRenderPass(BSShader* self, void* a2, BSTriShape* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820
 extern "C" void BSBatchRenderer_RenderPassImmediately(BSRenderPass* obj, unsigned int a, unsigned int b, unsigned int c);  // 141560340
 extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass* obj);  // 141555920
 extern "C" long long BSBatchRenderer_EndPass(bool a);  // 1415608d0

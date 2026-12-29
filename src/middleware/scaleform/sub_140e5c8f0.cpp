@@ -38,9 +38,10 @@ extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3b338[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
-extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 extern "C" void sub_140e5c8f0(void*, void**, unsigned int);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e5c8f0(void* a1, void** a2, unsigned int a3) {
     Struct_140e5c8f0_self* self = (Struct_140e5c8f0_self*)a1;
     unsigned long long unk10 = 0;
@@ -59,11 +60,11 @@ extern "C" void sub_140e5c8f0(void* a1, void** a2, unsigned int a3) {
     (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &unk28, 4);
     self->unk28 = unk28;
 
-    unsigned int v24 = 0;
-    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &v24, 4);
-    unsigned long long copy = v24;
+    unsigned int newSize = 0;
+    (*(void (**)(void*, void*, int))((char*)*a2 + 0x50))(a2, &newSize, 4);
+    unsigned long long copy = newSize;
     unsigned long long unk38 = self->unk38;
-    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->unk30, &self->unk30, v24);
+    GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->unk30, &self->unk30, newSize);
     if (copy > unk38) {
         unsigned long long newChildCount = copy - unk38;
         if (newChildCount) {

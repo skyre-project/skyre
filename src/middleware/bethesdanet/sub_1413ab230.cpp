@@ -61,20 +61,20 @@ struct Struct_1413ab230_v4 {
 static_assert(sizeof(Struct_1413ab230_v4) == 0x1E19, "Struct_1413ab230_v4 layout");
 }
 
-extern "C" bool bnet_TokenUpgradeTask_HasUser(void* a1);  // 1413aa5e0
-extern "C" void* bnet_unknown_GetShared(void* a1, void* a2);  // 141305a60
+extern "C" bool bnet_TokenUpgradeTask_HasUser(void* self);  // 1413aa5e0
+extern "C" void* bnet_unknown_GetShared(void* self, void* result);  // 141305a60
 extern "C" void sub_141308510(char* a, __int64 aw2);
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
-extern "C" long long* bnet_OwnedPointer_assign_a8960(long long* a1, long long* a2);  // 1413a8960
+extern "C" long long* bnet_OwnedPointer_assign_a8960(long long* self, long long* other);  // 1413a8960
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
-extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* a1, char* a2, unsigned long long* a3);  // 1412dbc10
+extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* self, char* place, unsigned long long* item);  // 1412dbc10
 
 extern "C" unsigned int DAT_1420d5020;
 
@@ -124,15 +124,16 @@ __forceinline void UnlockCS(void* cs) {
 
 }  // namespace
 
-extern "C" void sub_1413ab230(Struct_1413ab230_a1* a1) {
-    bnet_TokenUpgradeTask_HasUser(a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) */) {
+    bnet_TokenUpgradeTask_HasUser(self);
     {
         SharedTemp tmp;
-        bnet_unknown_GetShared(&a1->unk158, &tmp);
+        bnet_unknown_GetShared(&self->unk158, &tmp);
         sub_141308510(tmp.ptr, 0);
     }
 
-    Struct_1413ab230_cb* cb = (Struct_1413ab230_cb*)a1->unk198;
+    Struct_1413ab230_cb* cb = (Struct_1413ab230_cb*)self->unk198;
     if (!cb) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 4)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 4) {
@@ -149,22 +150,22 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* a1) {
         return;
     }
 
-    if (a1->unk1B8) {
+    if (self->unk1B8) {
         cb->unk90 = 0x200000000000BULL;
     } else if (!(*(uint64_t (**)(void*))(*(void***)cb + 2))(cb)) {
-        Struct_1413ab230_v4* v4 = (Struct_1413ab230_v4*)a1->unk198;
-        bnet_OwnedPointer_assign_a8960((long long*)&v4->unk80, (long long*)&a1->unk1A8);
+        Struct_1413ab230_v4* v4 = (Struct_1413ab230_v4*)self->unk198;
+        bnet_OwnedPointer_assign_a8960((long long*)&v4->unk80, (long long*)&self->unk1A8);
         v4->unk1E18 = 1;
     }
 
-    void* v5 = a1->unk198;
-    a1->unk198 = nullptr;
+    void* v5 = self->unk198;
+    self->unk198 = nullptr;
 
     CallbackPair pair;
     pair.obj = v5;
     pair.deleter = bnet_DeleteObject_09e30;
 
-    Struct_1412dd9e0* v7 = (Struct_1412dd9e0*)a1->unk190;
+    Struct_1412dd9e0* v7 = (Struct_1412dd9e0*)self->unk190;
     if (v7) {
         void* cs1 = &v7->unk10;
         LockCS(cs1);
@@ -172,12 +173,12 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* a1) {
         LockCS(cs2);
         Struct_1413ab230_v10* v10 = (Struct_1413ab230_v10*)((char*)v7 + ((int64_t)v7->unk08 << 6));
         LockCS(&v10->unk10);
-        Struct_1413ab230_v11* v11 = (Struct_1413ab230_v11*)v10->unk40;
-        if (v10->unk48 == (char*)v11) {
-            std_vector_Emplace_reallocate_dbc10((__int64*)&v10->unk38, (char*)v11, (unsigned long long*)&pair);
+        Struct_1413ab230_v11* place = (Struct_1413ab230_v11*)v10->unk40;
+        if (v10->unk48 == (char*)place) {
+            std_vector_Emplace_reallocate_dbc10((__int64*)&v10->unk38, (char*)place, (unsigned long long*)&pair);
         } else {
-            v11->unk00 = v5;
-            v11->unk08 = (void*)bnet_DeleteObject_09e30;
+            place->unk00 = v5;
+            place->unk08 = (void*)bnet_DeleteObject_09e30;
             pair.obj = nullptr;
             pair.deleter = nullptr;
             v10->unk40 += 0x10;

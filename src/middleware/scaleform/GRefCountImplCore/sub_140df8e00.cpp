@@ -119,7 +119,7 @@ extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" void GString_add(u64* a, u64* b);  // 140cfd8e0
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
-extern "C" void* GFxResourceFileInfo_ctor_06840(void* a1, void* a2);  // 140d06840
+extern "C" void* GFxResourceFileInfo_ctor_06840(void* self, void* src);  // 140d06840
 extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
 extern "C" void** GFxResourceKey_assign(void** dst, void** src);  // 140d06f30
 extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
@@ -131,7 +131,7 @@ extern "C" void GFxResourceLib_ResourceSlot_Resolve(char* self, char* res);  // 
 extern "C" GFxResource* GFxResourceLib_BindHandle_WaitForResolve(int* rec);  // 140d084d0
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
 extern "C" void GFxURLBuilder_DefaultBuildURL(unsigned long long* self, unsigned long long* a2);  // 140df2c40
-extern "C" void* sub_140e73cd0(void* a1, void* a2, void* a3, void* a4, void* a5);
+extern "C" void* sub_140e73cd0(void* a1, void* fileOpener, void* a3, void* imageCreator, void* a5);
 
 namespace {
 __forceinline void FreeStr(unsigned long long s) {
@@ -145,18 +145,18 @@ __forceinline void FreeStr(unsigned long long s) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_140d06840* a2, void*** a3, GFxLoadStates* a4) {
+extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_140d06840* src /* src: GUESS (medium) */, void*** a3, GFxLoadStates* a4) {
     (void)(void*)a1;
     GMemoryHeap* globalHeap = GMemory_pGlobalHeap;
     Struct_140df8e00_v9* v9 = (Struct_140df8e00_v9*)(char*)globalHeap->vtbl->Alloc_A(globalHeap, 0x40, 0);
     char* v8 = nullptr;
     if (v9) {
-        GFxResourceFileInfo_ctor_06840(v9, a2);
+        GFxResourceFileInfo_ctor_06840(v9, src);
         v9->__vftable = vtbl_141a3c280;
         GString_ctor_fc9d0(&v9->unk38);
-        v9->unk28 = a2->unk28;
-        v9->unk2A = a2->unk2A;
-        v9->unk2C = a2->unk2C;
+        v9->unk28 = src->unk28;
+        v9->unk2A = src->unk2A;
+        v9->unk2C = src->unk2C;
     } else {
         v9 = nullptr;
     }
@@ -169,7 +169,7 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
 
     UrlBuilderInfo urlInfo;
     urlInfo.type = 2;
-    GString_ctor_fc640(&urlInfo.fileName, (unsigned long long*)((Struct_140df8e00_a2*)a2)->unk20);
+    GString_ctor_fc640(&urlInfo.fileName, (unsigned long long*)((Struct_140df8e00_a2*)src)->unk20);
     GString_ctor_fc640(&urlInfo.path, (unsigned long long*)&a4->RelativePath);
 
     GFxMovieDefBindStates* state10 = a4->pBindStates;
@@ -195,10 +195,10 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
 
     if (GFxResourceWeakLib_BindResourceKey((char*)a4->pWeakResourceLib, &bindData.state, key) == 3) {
         ImageCreateInfo icInfo;
-        uint32_t useVal = a2->unk2C;
+        uint32_t useVal = src->unk2C;
         GFxMovieDefBindStates* s10 = a4->pBindStates;
         icInfo.use = useVal;
-        int syncVal = a2->unk30 & 1;
+        int syncVal = src->unk30 & 1;
         icInfo.type = 2;
         icInfo.sync = syncVal;
         icInfo.heap = heap;
@@ -211,7 +211,7 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
         if (a4->ThreadedLoading != 0 || (icInfo.threadedLoading = 0, a4->pTaskManager != nullptr)) {
             icInfo.threadedLoading = 1;
         }
-        unsigned long long protoStr = a2->unk38;
+        unsigned long long protoStr = src->unk38;
         Struct_140df8e00_img* img = nullptr;
         icInfo.protocol = (protoStr & ~3ULL) + 0xC;
 

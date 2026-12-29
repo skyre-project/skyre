@@ -56,7 +56,7 @@ struct Connectivity {
 }
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);
-extern "C" __int64 hkArrayBase_hkVector4f_insertAt(void* a1, void* a2, int a3, void* a4, int a5);
+extern "C" __int64 hkArrayBase_hkVector4f_insertAt(void* self, void* alloc, int index, void* src, int numElems);
 extern "C" __m128 DAT_1419ba490;
 extern "C" __m128 DAT_1419ba4a0;
 extern "C" __m128 DAT_1419ba4b0;

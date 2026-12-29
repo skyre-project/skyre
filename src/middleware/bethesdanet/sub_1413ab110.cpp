@@ -11,7 +11,7 @@ struct Struct_1413ab110_self {
 static_assert(sizeof(Struct_1413ab110_self) == 0x10, "Struct_1413ab110_self layout");
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_a7290(void* guard, void* src, void* a3, unsigned long long a4);  // 1413a7290
+extern "C" unsigned long long* bnet_std_Functional_ctor_a7290(void* guard, void* src, void* buffer, unsigned long long room);  // 1413a7290
 
 namespace {
 struct CleanupGuard {
@@ -24,9 +24,9 @@ struct CleanupGuard {
 };
 }
 
-extern "C" unsigned long long* sub_1413ab110(Struct_1413ab110_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1413ab110(Struct_1413ab110_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CleanupGuard g;
-    unsigned long long* v = bnet_std_Functional_ctor_a7290(&g, &self->unk08, a3, a4);
+    unsigned long long* v = bnet_std_Functional_ctor_a7290(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

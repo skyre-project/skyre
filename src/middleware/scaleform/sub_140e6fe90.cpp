@@ -4,8 +4,8 @@
 #include "types/GRenderer.h"
 #include "types/GFxFontCacheManager.h"
 
-extern "C" long long GFxFontCacheManagerImpl_setRenderer(void* p, long long a2);  // 140e73970
-extern "C" long long GFxGlyphRasterCache_InitTextures(void* p, long long a2);  // 140e9f4c0
+extern "C" long long GFxFontCacheManagerImpl_setRenderer(void* p, long long renderer);  // 140e73970
+extern "C" long long GFxGlyphRasterCache_InitTextures(void* p, long long renderer);  // 140e9f4c0
 
 extern "C" long long sub_140e6fe90(GFxFontCacheManager* self, GRenderer* ren) {
     GFxFontCacheManagerImpl* v = self->pCache;

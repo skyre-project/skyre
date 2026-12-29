@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* bnet_Mods_GetCollectionRequest_ctor_56220(void* a1, long long* a2, char* a3, const wchar_t* a4);  // 141356220
+extern "C" void* bnet_Mods_GetCollectionRequest_ctor_56220(void* self, long long* a2, char* a3, const wchar_t* a4);  // 141356220
 
 extern "C" void* sub_1412d8900(long long* a1, char* a2, const wchar_t* a3) {
     void* v8 = g_bnet_ModDetails_dtor_pItem(0x23040);

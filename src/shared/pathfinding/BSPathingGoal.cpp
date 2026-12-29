@@ -27,7 +27,7 @@ struct Struct_1411cb230_fallback {
 };
 static_assert(sizeof(Struct_1411cb230_fallback) == 0x10, "Struct_1411cb230_fallback layout");
 }
-extern "C" void WrapAngleToRange(void* a1, float a2, float a3);
+extern "C" void WrapAngleToRange(void* value, float rangeMin, float rangeMax);
 extern "C" float NiPoint3_GetZAngleFromVector(void* v);
 extern "C" float crt_fmodf(float x, float y);
 extern "C" float asinf_a9900(float x);

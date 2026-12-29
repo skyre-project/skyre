@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1402d2150_vtbl) == 0x2A0, "Struct_1402d2150_vtbl lay
 
 struct Obj;
 
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" void TESObjectREFR_SetLocationOnReference(Obj* self, const float* pos);  // 1402f0ef0
 
 extern "C" float DAT_14207b9bc;

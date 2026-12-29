@@ -31,26 +31,26 @@ static_assert(sizeof(Struct_1413f9910_a2) == 0x28, "Struct_1413f9910_a2 layout")
 
 extern "C" void FixedString_Append_70cc0(void* dst, void* src, unsigned long long n);  // 141270cc0
 
-extern "C" void* sub_1413f9910(Struct_1413f9910_a1* a1, Struct_1413f9910_a2* a2) {
+extern "C" void* sub_1413f9910(Struct_1413f9910_a1* self /* src: GUESS (medium) */, Struct_1413f9910_a2* a2) {
     try {
-        a1->unk00 = 0;
-        a1->unk08 = 0;
-        a1->unk10 = 0;
-        a1->unk18 = 0;
-        a1->unk20 = 0;
-        a1->unk08 = a1->unk00;
+        self->unk00 = 0;
+        self->unk08 = 0;
+        self->unk10 = 0;
+        self->unk18 = 0;
+        self->unk20 = 0;
+        self->unk08 = self->unk00;
         if (a2->unk10 == a2->unk00) {
-            FixedString_Append_70cc0(a1, &a2->unk20, a2->unk18);
+            FixedString_Append_70cc0(self, &a2->unk20, a2->unk18);
         } else {
-            if ((char*)a1 != (char*)a2) {
-                a1->unk00 = a2->unk00;
-                a1->unk08 = a2->unk08;
-                a1->unk10 = a2->unk10;
+            if ((char*)self != (char*)a2) {
+                self->unk00 = a2->unk00;
+                self->unk08 = a2->unk08;
+                self->unk10 = a2->unk10;
                 a2->unk00 = 0;
                 a2->unk08 = 0;
                 a2->unk10 = 0;
             }
-            a1->unk18 = a2->unk18;
+            self->unk18 = a2->unk18;
         }
         a2->unk18 = 0;
         a2->unk20 = 0;
@@ -58,5 +58,5 @@ extern "C" void* sub_1413f9910(Struct_1413f9910_a1* a1, Struct_1413f9910_a2* a2)
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

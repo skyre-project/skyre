@@ -3,7 +3,7 @@
 #include "types/BGSBribeNPCEvent.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);
 extern "C" unsigned DAT_14219e55c;
 
 // sub_140530a70  name: BGSBribeNPCEvent::BGSBribeNPCEvent  // src: FO4_PDB (order: between 140530990 and 140530c20; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 95, here 95)

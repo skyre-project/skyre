@@ -21,7 +21,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void hkPackfileData_setContentsWithName(char* a, unsigned long long b);  // 140cbfee0
-extern "C" char* hkPackfileData_ctor(char* a1);  // 140cbf540
+extern "C" char* hkPackfileData_ctor(char* self);  // 140cbf540
 extern "C" void Copier_deepCopyToNative(void* a, void* b, void* c);  // 140c66710
 extern "C" void sub_140c66db0(void* a, unsigned long long b);
 extern "C" long long Copier_dtor(void* self);  // 140c662c0
@@ -31,7 +31,7 @@ extern "C" long long Copier_dtor(void* self);  // 140c662c0
 #define FR_U(off) (*(unsigned int*)(F + (off)))
 
 struct Opaque_140c65cd0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* a1, long long a2) {
+extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* implPtr /* src: GUESS (medium) */, long long a2) {
     long long result = 0;
     unsigned char F[0x90];
     FR_Q(0x00) = 0;
@@ -57,7 +57,7 @@ extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* a1, long long a2) {
     FR_Q(0x68) = a2;
     FR_Q(0x70) = 0;
     FR_D(0x78) = 0;
-    if (!hkDataObject_isNull(a1)) {
+    if (!hkDataObject_isNull(implPtr)) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* o = Value->heap;
         unsigned int sz = 0x98;
@@ -68,7 +68,7 @@ extern "C" long long sub_140c65cd0(Opaque_140c65cd0_a1* a1, long long a2) {
         if (FR_Q(0x70) && FR_Q(0x70) != packfileData)
             hkReferencedObject_RemoveReference((RefObj*)FR_Q(0x70));
         FR_Q(0x70) = savedPackfileData;
-        Copier_deepCopyToNative(F, F + 0x80, a1);
+        Copier_deepCopyToNative(F, F + 0x80, implPtr);
         if (FR_Q(0x80) && FR_Q(0x88) != 0) {
             long long v9 = FR_Q(0x88);
             sub_140c66db0(F, FR_Q(0x70));

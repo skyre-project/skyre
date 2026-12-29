@@ -33,11 +33,11 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void* DAT_143260f70;
 extern "C" void* DAT_1420c8ad0;
 extern "C" bool* hkClass_hasVtable(char* node, bool* out);  // 140ab1cd0
-extern "C" void hkPackfileWriter_addObject(char* a1, unsigned long long a2, unsigned long long a3, void* a4, void* a5, void* a6);  // 140c592f0
+extern "C" void hkPackfileWriter_addObject(char* self, unsigned long long object, unsigned long long declaredClass, void* classRegistry, void* addListener, void* sectionTag);  // 140c592f0
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, unsigned long long k, unsigned long long m);  // 140aa6960
 struct Map;
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" unsigned int hkPackfileWriter_sectionTagToIndex(char* self, unsigned long long x);  // 140c599f0
 struct Tab140ab5b10;
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
@@ -60,7 +60,7 @@ struct Entry40 {
 }
 extern "C" void* off_1420BCE08;
 extern "C" char DAT_14325b1b0[];
-extern "C" long long hkPackfileWriter_findSectionFor(char* a1, unsigned long long a2, char* a3, void* a4);  // 140c59230
+extern "C" long long hkPackfileWriter_findSectionFor(char* a1, unsigned long long pointer, char* klass, void* sectionTag);  // 140c59230
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 // sub_140b98340  name: hkPackfileWriter::AddObjectListener::~AddObjectListener  // src: EXE (RTTI: slot 0 of hkPackfileWriter::AddObjectListener's vtable, the deleting destructor)
@@ -133,13 +133,14 @@ int hkPackfileWriter::setSectionForPointer(unsigned long long ptr /* name src: F
 }
 
 // sub_140c591c0  name: hkPackfileWriter::setSectionForClass  // src: HAVOK_SDK (vtable slot 0xa of hkPackfileWriter, declared by hkPackfileWriter: void setSectionForClass(hkClass* k, const char* sectionTag))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c591c0: forwards (this+0xE8) table insert with key from a2 and 32-bit value from sub_140c599f0(a1,a3).
 void hkPackfileWriter::setSectionForClass(char* k /* name src: FO4_PDB */, char* sectionTag /* name src: FO4_PDB */) {
     SKD_FN(140c591c0);
     Struct_140c591c0_a1* a1 = (Struct_140c591c0_a1*)this;
-    unsigned int v5 = ((unsigned int (*)(char* a, char* b))hkPackfileWriter_sectionTagToIndex)((char*)a1, sectionTag);
-    unsigned long long v6 = hkClass_getName(k);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->sectionOverrideByType, (const char*)v6, (void*)(uintptr_t)v5);
+    unsigned int val = ((unsigned int (*)(char* a, char* b))hkPackfileWriter_sectionTagToIndex)((char*)a1, sectionTag);
+    unsigned long long key = hkClass_getName(k);
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->sectionOverrideByType, (const char*)key, (void*)(uintptr_t)val);
 }
 
 // sub_140c59740  name: hkPackfileWriter::addPendingWrite  // src: FO4_PDB (hkPackfileWriter::addPendingWrite, tufill sim 0.70)

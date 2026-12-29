@@ -36,12 +36,12 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_1420bce08;
 
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void* hkJobQueueHwSetup_ctor(void* a1);  // 140bf84e0
-extern "C" hkJobQueue* hkJobQueue_ctor(char* a1, char* a2);  // 140bf8530
+extern "C" void* hkJobQueueHwSetup_ctor(void* self);  // 140bf84e0
+extern "C" hkJobQueue* hkJobQueue_ctor(char* a1, char* cinfo);  // 140bf8530
 extern "C" void hkJobQueueHwSetup_dtor(void* a1);  // 140bfa080
-extern "C" long long RegisterPhysicsJobs(void* a1);  // 1410e4a20
+extern "C" long long RegisterPhysicsJobs(void* queue);  // 1410e4a20
 extern "C" long long hkbBehaviorJobQueueUtils_registerWithJobQueue(long long a1);  // 1410e4b50
-extern "C" char* HavokWorkerThreadInfo_ctor(char* a1);  // 1410e4c60
+extern "C" char* HavokWorkerThreadInfo_ctor(char* self);  // 1410e4c60
 
 namespace {
 
@@ -136,6 +136,7 @@ struct Obj420 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* a1) {
     DWORD tid = GetCurrentThreadId();
     if (a1->unk20 == 0) {
@@ -155,9 +156,9 @@ extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* a1) {
             ci2.f0 = 1;
             ci2.f4 = 0;
 
-            Obj420* p2 = new Obj420(ci2);
-            a1->unk28 = p2;
-            RegisterPhysicsJobs(p2);
+            Obj420* queue = new Obj420(ci2);
+            a1->unk28 = queue;
+            RegisterPhysicsJobs(queue);
             hkbBehaviorJobQueueUtils_registerWithJobQueue((long long)a1->unk28);
         }
     }

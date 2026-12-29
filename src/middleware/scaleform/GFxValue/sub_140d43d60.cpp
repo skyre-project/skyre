@@ -183,15 +183,15 @@ extern "C" unsigned char GFxFontManagerStates_CheckStateChange(char* self, long 
 // GFxMovieRoot::Advance's static state-type query: {UserEventHandler 7, FSCommandHandler 8, ExternalInterface 9,
 // ActionControl 6, Log 4, FontLib 0x13, FontMap 0x15, FontProvider 0x14, Translator 3, RenderConfig 1}.
 extern "C" char DAT_141a2b130[];
-extern "C" long long Scaleform_GFx_FontManager_CleanCache(char* a1);  // 140dfafd0
+extern "C" long long Scaleform_GFx_FontManager_CleanCache(char* self);  // 140dfafd0
 extern "C" long long GFxSprite_ExecuteFrame0Events(char* a1);  // 140d5df40
 extern "C" long long GFxMovieRoot_DoActions(char* a1);  // 140d46b60
-extern "C" long long GFxMovieRoot_ProcessUnloadQueue(GFxMovieRoot* a1);  // 140d4f680
-extern "C" void GFxMovieRoot_ProcessLoadQueue(GFxMovieRoot* a1);  // 140d4ea30
+extern "C" long long GFxMovieRoot_ProcessUnloadQueue(GFxMovieRoot* self);  // 140d4f680
+extern "C" void GFxMovieRoot_ProcessLoadQueue(GFxMovieRoot* self);  // 140d4ea30
 extern "C" unsigned long long GTimer_GetProfileTicks();  // 140df0ed0
-extern "C" char GFxMovieRoot_ProcessInput(GFxMovieRoot* a1);  // 140d4d8f0
-extern "C" void GArrayDataBase_Reserve_50380(Struct_140d5f1e0* a1, char* a2, unsigned long long a3);  // 140d50380
-extern "C" unsigned int GASRefCountCollector_AdvanceFrame(unsigned int* a1, unsigned int* a2, unsigned int* a3);  // 140d1deb0
+extern "C" char GFxMovieRoot_ProcessInput(GFxMovieRoot* self);  // 140d4d8f0
+extern "C" void GArrayDataBase_Reserve_50380(Struct_140d5f1e0* self, char* pheapAddr, unsigned long long newCapacity);  // 140d50380
+extern "C" unsigned int GASRefCountCollector_AdvanceFrame(unsigned int* self, unsigned int* movieFrameCount, unsigned int* movieLastCollectionFrame);  // 140d1deb0
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(char* self);  // 140d3f180
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0

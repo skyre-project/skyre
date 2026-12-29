@@ -14,7 +14,7 @@ struct Struct_1415f50e0_selected {
 static_assert(sizeof(Struct_1415f50e0_selected) == 0x20, "Struct_1415f50e0_selected layout");
 }
 struct TC;
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" void* DAT_14369ade0;
 
 // sub_1415f50e0  name: UIText_MeasureSelectedString  // src: GUESS (confidence: medium) (picks an inline or heap string by flag, calls a measuring routine with width delta, returns first fl)

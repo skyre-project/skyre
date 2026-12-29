@@ -12,7 +12,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void stbi_cleanup_jpeg(void* owner);  // 1415d9e20
 extern "C" unsigned char* FillRunsFromColumns(unsigned char* out, unsigned char* in_near, unsigned char* in_far, int w, int hs);  // 1415da0b0
-extern "C" unsigned char* UpsampleRowBy2(unsigned char* a1, unsigned char* a2, long long a3, int a4);  // 1415da1d0
+extern "C" unsigned char* UpsampleRowBy2(unsigned char* dst, unsigned char* src, long long a3, int width);  // 1415da1d0
 extern "C" unsigned char* BlendScanlinesWeighted3to1(unsigned char* out, unsigned char* in_near, unsigned char* in_far, int w, int hs);  // 1415da2b0
 extern "C" char* sub_1415da500(char* a, char* b);
 extern "C" int DecodeJpegImage(void* j, int scan);  // 1415da510

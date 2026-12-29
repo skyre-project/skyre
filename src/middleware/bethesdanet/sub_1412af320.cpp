@@ -21,12 +21,12 @@ struct Tmp {
 };
 }
 
-extern "C" void** bnet_std_Functional_ctor_a9a60(void** a1, void** a2, void** a3, unsigned long long a4);  // 1412a9a60
+extern "C" void** bnet_std_Functional_ctor_a9a60(void** self, void** lambda, void** buffer, unsigned long long room);  // 1412a9a60
 
-extern "C" unsigned long long* sub_1412af320(Struct_1412af320_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1412af320(Struct_1412af320_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp g;
     void* unk08 = self->unk08;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a9a60((void**)&g, &unk08, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a9a60((void**)&g, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

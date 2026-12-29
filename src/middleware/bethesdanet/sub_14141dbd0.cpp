@@ -2,8 +2,8 @@
 // sub_14141dbd0: if (flags & 1) release this with size 8 via sub_1415a743c; return this.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14141dbd0(void* a1, char a2) {
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_14141dbd0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 8);
+    return self;
 }

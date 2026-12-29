@@ -184,11 +184,11 @@ struct IAllocatorFunctor {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" long long TESModel_LoadModelChildDataChunk(char* a1, long long a2);  // 1401eaf00
-extern "C" void TESModelTextureSwap_LoadModelTextureSwapChunk(char* a1, TESFile* a2);  // 1401ecf20
+extern "C" void TESModelTextureSwap_LoadModelTextureSwapChunk(char* self, TESFile* file);  // 1401ecf20
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

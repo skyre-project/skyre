@@ -11,7 +11,7 @@ struct Struct_1412ce2c0_a1 {
 static_assert(sizeof(Struct_1412ce2c0_a1) == 0x10, "Struct_1412ce2c0_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_cd410(void* out, void* in, void* a3, unsigned long long a4);  // 1412cd410
+extern "C" void* bnet_std_Functional_ctor_cd410(void* out, void* in, void* buffer, unsigned long long room);  // 1412cd410
 
 namespace {
 struct Guard {
@@ -23,10 +23,10 @@ struct Guard {
 };
 }
 
-extern "C" unsigned long long* sub_1412ce2c0(Struct_1412ce2c0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1412ce2c0(Struct_1412ce2c0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     unsigned long long* cur = (unsigned long long*)self->unk08;
-    unsigned long long* src = (unsigned long long*)bnet_std_Functional_ctor_cd410(&g, &cur, a3, a4);
+    unsigned long long* src = (unsigned long long*)bnet_std_Functional_ctor_cd410(&g, &cur, buffer, room);
     out[0] = src[0];
     out[1] = src[1];
     src[0] = 0;

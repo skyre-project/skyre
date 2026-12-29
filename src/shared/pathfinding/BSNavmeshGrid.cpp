@@ -95,7 +95,7 @@ struct Struct_1411dd7d0_grid {
 static_assert(sizeof(Struct_1411dd7d0_grid) == 0x30, "Struct_1411dd7d0_grid layout");
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" char* BSTArray_ctor_de870(char* a1);  // 1411de870
+extern "C" char* BSTArray_ctor_de870(char* self);  // 1411de870
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {

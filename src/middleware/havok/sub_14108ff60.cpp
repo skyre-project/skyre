@@ -44,11 +44,11 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" char* ahkpMalleableConstraintData_ctor(char* a1);  // 141090810
-extern "C" long long bhkConstraintManager_Clone(char* a1, char* a2);  // 1410cf530
-extern "C" void ahkpMalleableConstraintData_SetChild(char* a1, char* a2);  // 14108fed0
+extern "C" long long bhkConstraintManager_Clone(char* newChild, char* a2);  // 1410cf530
+extern "C" void ahkpMalleableConstraintData_SetChild(char* self, char* obj);  // 14108fed0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
-extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2);  // 1410910a0
+extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
 
 namespace {
 struct TagScope {

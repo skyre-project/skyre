@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140183470_self) == 0x18, "Struct_140183470_self layo
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" long long BSTArrayBase_RemoveRange_7f2e0(void* a1, int a2, int a3);  // 14017f2e0
+extern "C" long long BSTArrayBase_RemoveRange_7f2e0(void* array, int index, int removeCount);  // 14017f2e0
 
 namespace {
 struct TagScope {

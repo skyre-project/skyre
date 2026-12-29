@@ -25,7 +25,7 @@ struct HashTable {
 };
 }
 
-extern "C" void hkbHandIkDriver_doHandIk(void* obj, uint64_t a2, uint64_t a3, float a4, bool a5);  // 140af9bc0
+extern "C" void hkbHandIkDriver_doHandIk(void* obj, uint64_t context, uint64_t output, float timestep, bool isFixup);  // 140af9bc0
 
 extern "C" void sub_140afeed0(void* a1, HashTable* sceneCharacters /* name src: FO4_PDB */, float timestep /* name src: FO4_PDB */) {
     (void)a1;

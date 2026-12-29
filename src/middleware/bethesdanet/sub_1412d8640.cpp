@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1412d8640_p) == 0xC, "Struct_1412d8640_p layout");
 extern "C" void* (*alloc_143356368)(unsigned int size);
 extern "C" long long bnet_Mods_DeleteContentRequest_ctor(void* mem, void* pair, long long a, long long b);  // 1413522b0
 
-extern "C" long long sub_1412d8640(long long* a1, long long* a2, long long a3) {
+extern "C" long long sub_1412d8640(long long* a1, long long* a2, long long callback /* src: GUESS (medium) */) {
     struct Pair {
         long long a;
         long long b;
@@ -30,5 +30,5 @@ extern "C" long long sub_1412d8640(long long* a1, long long* a2, long long a3) {
     long long x = *a2;
     v.b = (long long)p;
     v.a = a1[0];
-    return bnet_Mods_DeleteContentRequest_ctor(mem, &v, x, a3);
+    return bnet_Mods_DeleteContentRequest_ctor(mem, &v, x, callback);
 }

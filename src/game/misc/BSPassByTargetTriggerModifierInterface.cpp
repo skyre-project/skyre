@@ -92,7 +92,7 @@ extern "C" void* DAT_143252688;
 extern "C" char DAT_14193bb78[];
 extern "C" void* DAT_143230778;
 extern "C" long long DAT_1431a5478;
-extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(long long param_1, float* param_2, unsigned long long param_3, unsigned long long param_4);  // 1408f89b0
+extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(long long self, float* focusPos, unsigned long long param_3, unsigned long long param_4);  // 1408f89b0
 namespace {
 struct Vec3 {
     float x;

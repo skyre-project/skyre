@@ -9,9 +9,9 @@
 struct NiStream;
 namespace {
 }
-extern "C" int NiAnimationKey_LoadBinary(void* a1, NiStream* a2);
+extern "C" int NiAnimationKey_LoadBinary(void* self, NiStream* a2);
 extern "C" int NiAnimationKey_SaveBinary(void* a1, void* a2);
-extern "C" bool FloatEqualsByPtr(void* a1, void* a2);
+extern "C" bool FloatEqualsByPtr(void* left, void* right);
 // sub_140f6ecb0: sampled-key search + interpolation. a2 = key table (stride a6 bytes, float time at +0, value at +4),
 // a4 = key count, *a5 = cached key index (updated). Finds the segment [v10, v10+1] containing a1 by an unrolled
 // linear scan starting at the cached index, then interpolates through the per-type function table

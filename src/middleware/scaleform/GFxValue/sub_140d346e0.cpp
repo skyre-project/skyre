@@ -218,29 +218,29 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" long long GStringBuffer_Insert(long long* a1, char* a2, long long a3, long long a4);  // 140cfed30
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
-extern "C" Obj* GASStringManager_CreateStringNode_09c80(long long p1, const char* p2);  // 140d09c80
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" long long GStringBuffer_Insert(long long* buf, char* str, long long a3, long long length);  // 140cfed30
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
+extern "C" Obj* GASStringManager_CreateStringNode_09c80(long long self, const char* str);  // 140d09c80
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" void GASValue_SetAsCharacter(unsigned char* a1, long long* a2);  // 140d0d5c0
+extern "C" void GASValue_SetAsCharacter(unsigned char* self, long long* character);  // 140d0d5c0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void sub_140d1f2f0(char* a, char* b, char* c);
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
-extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
-extern "C" long long GASValue_SetString(unsigned char* a1, long long* a2);  // 140d2e4b0
+extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
+extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
+extern "C" long long GASValue_SetString(unsigned char* self, long long* text);  // 140d2e4b0
 extern "C" long long GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
-extern "C" void* GFxASCharacter_GetGeomData(char* a1, char* a2);  // 140d33ab0
-extern "C" void* GFxCharacter_GetWorldMatrix_358e0(GFxASCharacter* a1, void* a2);  // 140d358e0
-extern "C" void GArrayDataBase_char_Reserve(long long* a1, long long a2, unsigned long long a3);  // 140d36ca0
-extern "C" long long GFxMovieRoot_GetTopMostEntity(char* a1, float* a2, int a3, bool a4, long long a5);  // 140d48ea0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a1, char* a2);  // 140d6aaf0
-extern "C" long long GASArrayObject_PushBack_6cd40(char* a1, char* a2);  // 140d6cd40
+extern "C" void* GFxASCharacter_GetGeomData(char* self, char* a2);  // 140d33ab0
+extern "C" void* GFxCharacter_GetWorldMatrix_358e0(GFxASCharacter* self, void* out);  // 140d358e0
+extern "C" void GArrayDataBase_char_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140d36ca0
+extern "C" long long GFxMovieRoot_GetTopMostEntity(char* self, float* mouse, int controller, bool testsAll, long long ignored);  // 140d48ea0
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);  // 140d6cd40
 extern "C" void* GASBitmapFilterObject_CreateFromDesc(char* a1, char* a2);  // 140ddd9e0
 
 namespace {
@@ -269,17 +269,18 @@ __forceinline void AssignStringNode(unsigned char* a3, Obj* node) {
 }
 }  // namespace
 
-extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, bool a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, int a2, unsigned char* a3, bool a4) {
     long long prop = a2;
     if (a4 && (unsigned int)a2 > 0x15u) {
-        char* r = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+        char* r = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         GASEnvironment_LogScriptError(r, "Invalid GetProperty query, property number %d\n", (int)prop);
         return false;
     }
     if (a2 == -1 || a2 > 0x1F)
         return false;
 
-    int mask = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf46)(a1);
+    int mask = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf46)(self);
     if (!_bittest((const long*)&mask, prop))
         return false;
 
@@ -288,37 +289,37 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
     case 0: {
         PropGeom g;
         InitPropGeom(g);
-        int* res = (int*)GFxASCharacter_GetGeomData((char*)a1, (char*)&g);
+        int* res = (int*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
         GASValue_SetNumber(a3, (double)res[0] / 20.0);
         return true;
     }
     case 1: {
         PropGeom g;
         InitPropGeom(g);
-        int* res = (int*)GFxASCharacter_GetGeomData((char*)a1, (char*)&g);
+        int* res = (int*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
         GASValue_SetNumber(a3, (double)res[1] / 20.0);
         return true;
     }
     case 2: {
         PropGeom g;
         InitPropGeom(g);
-        char* res = (char*)GFxASCharacter_GetGeomData((char*)a1, (char*)&g);
+        char* res = (char*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
         GASValue_SetNumber(a3, *(double*)&((GFxASCharacter__GeomDataType*)res)->XScale);
         return true;
     }
     case 3: {
         PropGeom g;
         InitPropGeom(g);
-        char* res = (char*)GFxASCharacter_GetGeomData((char*)a1, (char*)&g);
+        char* res = (char*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
         GASValue_SetNumber(a3, *(double*)&((GFxASCharacter__GeomDataType*)res)->YScale);
         return true;
     }
     case 6: {
-        GASValue_SetNumber(a3, a1->unk50 * 100.0f);
+        GASValue_SetNumber(a3, self->unk50 * 100.0f);
         return true;
     }
     case 7: {
-        unsigned char b = ((unsigned char (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf4)(a1);
+        unsigned char b = ((unsigned char (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf4)(self);
         GASValue_DropRefs(a3);
         *a3 = 2;
         a3[8] = b;
@@ -326,30 +327,30 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
     }
     case 8: {
         float rect[4];
-        ((void (*)(GFxASCharacter*, float*, char*))(*(const GFxASCharacter_vtbl**)a1)->vfD)(a1, rect, (char*)&a1->Matrix_1_M_);
+        ((void (*)(GFxASCharacter*, float*, char*))(*(const GFxASCharacter_vtbl**)self)->vfD)(self, rect, (char*)&self->Matrix_1_M_);
         val = rect[2] - rect[0];
         goto floor_div20;
     }
     case 9: {
         float rect[4];
-        ((void (*)(GFxASCharacter*, float*, char*))(*(const GFxASCharacter_vtbl**)a1)->vfD)(a1, rect, (char*)&a1->Matrix_1_M_);
+        ((void (*)(GFxASCharacter*, float*, char*))(*(const GFxASCharacter_vtbl**)self)->vfD)(self, rect, (char*)&self->Matrix_1_M_);
         val = rect[3] - rect[1];
         goto floor_div20;
     }
     case 10: {
         PropGeom g;
         InitPropGeom(g);
-        char* res = (char*)GFxASCharacter_GetGeomData((char*)a1, (char*)&g);
+        char* res = (char*)GFxASCharacter_GetGeomData((char*)self, (char*)&g);
         GASValue_SetNumber(a3, *(double*)&((GFxASCharacter__GeomDataType*)res)->Rotation);
         return true;
     }
     case 11: {
         long long sb[6];
         GStringBuffer_ctor_fcaa0((char*)sb, (char*)GMemory_pGlobalHeap);
-        Struct_140d346e0_stop* stop = (Struct_140d346e0_stop*)((char* (*)(GFxASCharacter*, long long))(*(const GFxASCharacter_vtbl**)a1)->vf1A)(a1, 0);
+        Struct_140d346e0_stop* stop = (Struct_140d346e0_stop*)((char* (*)(GFxASCharacter*, long long))(*(const GFxASCharacter_vtbl**)self)->vf1A)(self, 0);
         if (stop)
             ++stop->unk08;
-        for (Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)a1; (char*)cur != (char*)stop;) {
+        for (Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)self; (char*)cur != (char*)stop;) {
             Struct_140d346e0_v25* v25 = (Struct_140d346e0_v25*)cur->unkD0;
             if (!v25) {
                 v25 = (Struct_140d346e0_v25*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
@@ -366,7 +367,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         }
         const char* str = sb[0] ? (const char*)sb[0] : "";
         unsigned long long len = sb[1];
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
         AssignStringNode(a3, node);
@@ -376,11 +377,11 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 13: {
-        long long v20 = (long long)a1->pNameHandle;
+        long long v20 = (long long)self->pNameHandle;
         if (!v20) {
-            v20 = GFxASCharacter_CreateCharacterHandle(a1);
+            v20 = GFxASCharacter_CreateCharacterHandle(self);
             if (!v20) {
-                Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+                Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
                 v20 = d8->unkF0;
             }
         }
@@ -390,12 +391,12 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
     case 14: {
         GASValue_DropRefs(a3);
         *a3 = 0;
-        char* d8 = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
-        Struct_140d346e0_v33* v33 = (Struct_140d346e0_v33*)GASEnvironment_GetMovieRoot(d8);
+        char* d8 = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
+        Struct_140d346e0_v33* movieRoot = (Struct_140d346e0_v33*)GASEnvironment_GetMovieRoot(d8);
         float pt[2];
-        pt[0] = v33->unk9C8;
-        pt[1] = v33->unk9CC;
-        Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)GFxMovieRoot_GetTopMostEntity((char*)v33, pt, 0, true, (long long)a1);
+        pt[0] = movieRoot->unk9C8;
+        pt[1] = movieRoot->unk9CC;
+        Struct_140d346e0_cur* cur = (Struct_140d346e0_cur*)GFxMovieRoot_GetTopMostEntity((char*)movieRoot, pt, 0, true, (long long)self);
         long long sb[6];
         GStringBuffer_ctor_fcaa0((char*)sb, (char*)GMemory_pGlobalHeap);
         for (; cur; cur = cur->unk30) {
@@ -412,7 +413,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         }
         const char* str = sb[0] ? (const char*)sb[0] : "";
         unsigned long long len = sb[1];
-        Struct_140d346e0_ad8* ad8 = (Struct_140d346e0_ad8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+        Struct_140d346e0_ad8* ad8 = (Struct_140d346e0_ad8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         long long mgr = ad8->unkF0->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, const_cast<char*>(str), len);
         AssignStringNode(a3, node);
@@ -421,7 +422,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
     }
     case 15: {
         ArrayBuf buf = {nullptr, 0, 0};
-        char* b8 = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf17)(a1);
+        char* b8 = ((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf17)(self);
         const char* src = (*(const char* (**)(char*))(*(char**)b8 + 0x60))(b8);
         unsigned long long len = 0;
         if (src) {
@@ -442,7 +443,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         unsigned long long strObj = 0;
         GString_ctor_fc9d0(&strObj);
         sub_140d1f2f0(dst, (char*)len, (char*)&strObj);
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         unsigned long long sptr = strObj & ~3ull;
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = (Obj*)GASStringManager_CreateStringNode_0a130(mgr, (char*)&((GString__DataDesc*)sptr)->Data[0], *(unsigned long long*)sptr & 0x7FFFFFFFFFFFFFFFull);
@@ -463,7 +464,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 17: {
-        unsigned int flags = a1->unkE8;
+        unsigned int flags = self->unkE8;
         GASValue_DropRefs(a3);
         unsigned int f = flags & 0x180;
         if (f) {
@@ -479,7 +480,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 19: {
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         const char* s = "HIGH";
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
@@ -487,24 +488,24 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 20: {
-        Struct_140d346e0_a8* a8 = (Struct_140d346e0_a8*)(((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf15)(a1) + 0x9C8);
+        Struct_140d346e0_a8* a8 = (Struct_140d346e0_a8*)(((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self) + 0x9C8);
         float inPt[2];
         inPt[0] = *(float*)a8;
         inPt[1] = a8->unk04;
         float mat[6];
-        GFxCharacter_GetWorldMatrix_358e0(a1, mat);
+        GFxCharacter_GetWorldMatrix_358e0(self, mat);
         float outPt[2];
         GMatrix2D_TransformByInverse(mat, outPt, inPt);
         val = (double)outPt[0] + 0.5;
         goto floor_div20;
     }
     case 21: {
-        Struct_140d346e0_a8* a8 = (Struct_140d346e0_a8*)(((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf15)(a1) + 0x9C8);
+        Struct_140d346e0_a8* a8 = (Struct_140d346e0_a8*)(((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self) + 0x9C8);
         float inPt[2];
         inPt[0] = *(float*)a8;
         inPt[1] = a8->unk04;
         float mat[6];
-        GFxCharacter_GetWorldMatrix_358e0(a1, mat);
+        GFxCharacter_GetWorldMatrix_358e0(self, mat);
         float outPt[2];
         GMatrix2D_TransformByInverse(mat, outPt, inPt);
         val = (double)outPt[1] + 0.5;
@@ -513,7 +514,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 22: {
-        long long* p = (long long*)a1->pParent;
+        long long* p = (long long*)self->pParent;
         if (p) {
             GASValue_SetAsCharacter(a3, p);
         } else {
@@ -523,20 +524,20 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 23: {
-        int idx = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf5)(a1);
+        int idx = ((int (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf5)(self);
         const char* s = DAT_1420cd7f0[idx];
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         long long mgr = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk4F8;
         Obj* node = GASStringManager_CreateStringNode_09c80(mgr, s);
         AssignStringNode(a3, node);
         return true;
     }
     case 25: {
-        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)a1)->vf1B)(a1);
+        Struct_140d346e0_d8* d8 = (Struct_140d346e0_d8*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf1B)(self);
         void* heap = ((Struct_140d346e0_unkF0_2*)d8->unkF0)->unk520;
         char* mem = (*(char* (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x98, 0);
         GVClass_141a2c670* arrObj = (GVClass_141a2c670*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, (char*)d8) : nullptr);
-        Struct_140d346e0* filt = (Struct_140d346e0*)a1->pFilters;
+        Struct_140d346e0* filt = (Struct_140d346e0*)self->pFilters;
         if (filt && filt->unk18) {
             unsigned int count = filt->unk08;
             if (filt->unk19)
@@ -567,21 +568,21 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 26: {
-        unsigned int v = a1->unkE8 >> 4;
+        unsigned int v = self->unkE8 >> 4;
         GASValue_DropRefs(a3);
         *a3 = 2;
         a3[8] = v & 1;
         return true;
     }
     case 27: {
-        unsigned int v = a1->unkE8 >> 13;
+        unsigned int v = self->unkE8 >> 13;
         GASValue_DropRefs(a3);
         *a3 = 2;
         a3[8] = v & 1;
         return true;
     }
     case 29: {
-        unsigned int flags = a1->unkE8;
+        unsigned int flags = self->unkE8;
         GASValue_DropRefs(a3);
         unsigned int f = flags & 0x60;
         if (f) {
@@ -593,11 +594,11 @@ extern "C" bool sub_140d346e0(GFxASCharacter* a1, int a2, unsigned char* a3, boo
         return true;
     }
     case 30: {
-        GASValue_SetNumber(a3, (double)(short)a1->TabIndex);
+        GASValue_SetNumber(a3, (double)(short)self->TabIndex);
         return true;
     }
     case 31: {
-        unsigned int f = a1->unkE8 & 0x600;
+        unsigned int f = self->unkE8 & 0x600;
         if (!f)
             return false;
         GASValue_DropRefs(a3);

@@ -117,8 +117,8 @@ struct Struct_140e66c90_v19 {
 static_assert(sizeof(Struct_140e66c90_v19) == 0x150, "Struct_140e66c90_v19 layout");
 }
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" long long GFxVertexArray_ApplyToRenderer(void* a1, void* a2, long long a3);  // 140e86e90
-extern "C" void GFxTexture9Grid_Display(void* a1, void* a2, void* a3, void* a4);  // 140deec70
+extern "C" long long GFxVertexArray_ApplyToRenderer(void* self, void* prenderer, long long pcp);  // 140e86e90
+extern "C" void GFxTexture9Grid_Display(void* a1, void* context, void* style, void* mtx);  // 140deec70
 extern "C" long long GFxMesh_Display(char* a1, char* a2, char* a3, unsigned int a4, unsigned int a5, unsigned int a6,
                                      float a7, char* a8, char a9);
 extern "C" unsigned char GFxCachedStroke_Display(void* a1, void* a2, void* a3, void* a4, float a5, float a6, unsigned char a7,

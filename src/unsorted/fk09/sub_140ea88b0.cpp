@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140ea88b0_buf) == 0x8, "Struct_140ea88b0_buf layout"
 // Opaque_140ea88b0_preparsedData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ea88b0_preparsedData;
 
-extern "C" void* crt_memset(void* a1, int Val, unsigned long long Size);  // 1415a97f8
+extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);  // 1415a97f8
 extern "C" unsigned char HidD_GetPreparsedData_b9430(HANDLE HidDeviceObject, void** PreparsedData);  // 1415b9430
 extern "C" unsigned char HidD_FreePreparsedData_b9436(void* PreparsedData);  // 1415b9436
 extern "C" int HidP_GetCaps_b9418(void* PreparsedData, void* Capabilities);  // 1415b9418

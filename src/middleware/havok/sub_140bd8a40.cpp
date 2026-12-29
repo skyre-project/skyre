@@ -36,6 +36,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 extern "C" long long hkLifoAllocator_slowBlockFree(void* arena, void* ptr, int size);  // 140aa3430
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140bd8a40(Struct_140bd8a40_p* p) {
     long long unk10 = p->unk10;
     if (unk10 == (long long)p->unk00)
@@ -43,11 +44,11 @@ extern "C" long long sub_140bd8a40(Struct_140bd8a40_p* p) {
     int unk18 = p->unk18;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (2 * unk18 + 0x7F) & 0xFFFFFF80;
-    int v6 = (alignedSize + 0xF) & 0xFFFFFFF0;
+    int size = (alignedSize + 0xF) & 0xFFFFFFF0;
     if (alignedSize > result->stack.slabSize ||
-        unk10 + (long long)v6 != (long long)result->stack.cur ||
+        unk10 + (long long)size != (long long)result->stack.cur ||
         (long long)result->stack.firstNonLifoEnd == unk10)
-        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, (void*)unk10, v6);
+        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, (void*)unk10, size);
     else
         *(long long*)&result->stack.cur = unk10;
     p->unk08 = 0;

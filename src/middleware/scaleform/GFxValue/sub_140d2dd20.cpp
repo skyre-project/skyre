@@ -24,16 +24,16 @@ struct Val {
 };
 }
 
-extern "C" int GASString_GetCharAt(char*** a1, int a2);  // 140d0a410
+extern "C" int GASString_GetCharAt(char*** self, int index);  // 140d0a410
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" __int64* GASString_Substring(char*** a1, __int64* a2, int a3, int a4);  // 140d0ab60
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" GFxASCharacter* GASEnvironment_FindTarget(char* a1, char*** a2, char a3, long long a4);  // 140d24cb0
+extern "C" GFxASCharacter* GASEnvironment_FindTarget(char* self, char*** a2, char a3, long long a4);  // 140d24cb0
 
-extern "C" bool sub_140d2dd20(GASActionBuffer* a1, GASEnvironment* env, GASValue* val, void** outTarget, uint32_t* outFrame) {
-    (void)(void*)a1;
+extern "C" bool sub_140d2dd20(GASActionBuffer* buffer /* src: GUESS (low) */, GASEnvironment* env, GASValue* val, void** outTarget, uint32_t* outFrame) {
+    (void)(void*)buffer;
     bool ok = false;
     void* target = env->Target;
     uint8_t t = (uint8_t)(char)val->T;

@@ -2,7 +2,7 @@
 // sub_140e18ff0: parses a serialized header block from a byte buffer at offset a2
 #include <stdint.h>
 
-extern "C" void GArrayUnsafeBase_char_GAllocatorGH_POD_char_2_Reserve(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e1f050
+extern "C" void GArrayUnsafeBase_char_GAllocatorGH_POD_char_2_Reserve(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e1f050
 
 namespace {
 struct Buffer {

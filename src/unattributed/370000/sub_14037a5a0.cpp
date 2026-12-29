@@ -15,7 +15,7 @@ extern "C" void* DAT_1431dfb70;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void HavokFileStreambufWriter_ctor(void* self, void* params);  // 1403fddc0
 extern "C" void HavokFileStreambufWriter_dtor_fde80(void* self);  // 1403fde80
-extern "C" char* hkpHavokSnapshot_save_97e50(char* a1, void* a2, void* a3, int a4, void* a5, unsigned char a6);  // 140b97e50
+extern "C" char* hkpHavokSnapshot_save_97e50(char* result, void* world, void* writer, int options, void* targetLayout, unsigned char saveContactPoints);  // 140b97e50
 
 namespace {
 struct SnapGuard {

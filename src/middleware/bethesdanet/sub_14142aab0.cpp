@@ -3,9 +3,9 @@
 // sub_14142aab0: loads **a1, calls sub_1413e7330(*v2, a2, &out), returns out.
 extern "C" void bnet_JsonNode_ReadUInt64(long long, unsigned char*, unsigned long long*);  // 1413e7330
 
-extern "C" unsigned long long sub_14142aab0(long long** a1, unsigned char* a2) {
+extern "C" unsigned long long sub_14142aab0(long long** a1, unsigned char* str /* src: GUESS (medium) */) {
     long long* nodePtr = *a1;
     unsigned long long result = 0;
-    bnet_JsonNode_ReadUInt64(*nodePtr, a2, &result);
+    bnet_JsonNode_ReadUInt64(*nodePtr, str, &result);
     return result;
 }

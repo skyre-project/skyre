@@ -3,9 +3,9 @@
 
 struct GFxLoaderImpl;
 
-extern "C" GFxLoaderImpl* GFxLoaderImpl_delete(GFxLoaderImpl* self, unsigned int a2);  // 140df3e20
+extern "C" GFxLoaderImpl* GFxLoaderImpl_delete(GFxLoaderImpl* self, unsigned int flags);  // 140df3e20
 
 extern "C" GFxLoaderImpl* sub_140df3c58(char* subobject /* src: GUESS (confidence: medium) (the pointer to the +0x20 subobject) */,
-                                        unsigned int a2 /* src: GUESS (confidence: low) (forwarded unchanged; the tail jump leaves rdx as the caller set it) */) {
-    return GFxLoaderImpl_delete(reinterpret_cast<GFxLoaderImpl*>(subobject - 0x20), a2);
+                                        unsigned int flags /* src: GUESS (confidence: low) (forwarded unchanged; the tail jump leaves rdx as the caller set it) */) {
+    return GFxLoaderImpl_delete(reinterpret_cast<GFxLoaderImpl*>(subobject - 0x20), flags);
 }

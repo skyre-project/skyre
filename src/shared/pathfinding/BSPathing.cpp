@@ -342,9 +342,9 @@ extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
-extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
-extern "C" void BSPathingLocation_dtor_b6ab0(void* param_1);  // 1411b6ab0
-extern "C" bool BSPathing_CheckLineOfSight_bae60(void* a1, float* a2, void* a3, void* a4, void* a5);  // 1411bae60
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* point, long long param_3, long long param_4);  // 1411b6950
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" bool BSPathing_CheckLineOfSight_bae60(void* self, float* key, void* context, void* outItem, void* a5);  // 1411bae60
 namespace {
 struct TagScope_1411bb220 {
     unsigned prev;
@@ -483,7 +483,7 @@ struct Struct_1411bef90_v16 {
 }
 extern "C" char DAT_141abc9f0[];
 extern "C" char* sub_141241940(char* a);
-extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* a1, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(Pathing* self, long long a2, Struct_1411c7090* a3, IPathSmootherRayCast* a4, void* a5, long long a6, long long a7, long long a8, long long a9, long long a10);  // 1411bf0c0
 extern "C" void** TrianglePathWaterAndLedgeSplitter_dtor(char* self);  // 1411c0890
 namespace {
 // retail object at rsp+0x60, 0x70 bytes: +0 vtbl, +8 a2, +0x10 dword, +0x14 sub_141241940 member,
@@ -628,16 +628,16 @@ extern "C" char DAT_1417efb40[];
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned BSTScrapArray_Push_e9760(char* self, char* e);  // 1404e9760
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
-extern "C" Struct_1411b6600* BSPathingNode_ctor_03c80(void* a1, void* a2);  // 141203c80
-extern "C" void BSPathingNode_SetActionAtNode(void* a1, void* a2);  // 141204030
+extern "C" Struct_1411b6600* BSPathingNode_ctor_03c80(void* dst, void* arNode);  // 141203c80
+extern "C" void BSPathingNode_SetActionAtNode(void* self, void* srcRef);  // 141204030
 extern "C" void* BSPathSmootherPOVSearch_ctor(void* self, unsigned long long a2, unsigned long long a3, unsigned long long a4,
                                               unsigned long long a5, unsigned long long a6, unsigned long long a7,
                                               unsigned long long a8);
-extern "C" unsigned char BSPathSmootherPOVSearch_SmoothPath(char* a1, char* a2, char* a3);  // 141238340
-extern "C" long long BSPathSmootherPOVSearch_dtor_381e0(void* a1);  // 1412381e0
+extern "C" unsigned char BSPathSmootherPOVSearch_SmoothPath(char* self, char* start, char* goal);  // 141238340
+extern "C" long long BSPathSmootherPOVSearch_dtor_381e0(void* self);  // 1412381e0
 extern "C" int MovementMessageJump_GetClassType();  // 14121b360
 extern "C" char* BSPathingSolution_GetLastNode_c7090(Struct_1411c7090* a);
-extern "C" void sub_1411c4a10(char* a1);
+extern "C" void sub_1411c4a10(char* self);
 namespace {
 struct ScrapArr_1411bf0c0 {
     void* alloc;
@@ -782,7 +782,7 @@ static_assert(sizeof(Struct_1411b9070_sub) == 0x10, "Struct_1411b9070_sub layout
 }
 extern "C" char vtbl_141abc9a0[];
 extern "C" char vtbl_141868420[];
-extern "C" void BSPathBuilder_ctor_04570(void* obj, __int64 a2, __int64 a3);  // 141204570
+extern "C" void BSPathBuilder_ctor_04570(void* obj, __int64 aspRequest, __int64 aspSolution);  // 141204570
 extern "C" unsigned int BSPathBuilder_UpdatePathMoveToLow(void* obj);  // 141204c60
 extern "C" void BSPathBuilder_dtor_04600(void* obj);  // 141204600
 // 141204600
@@ -827,7 +827,7 @@ struct IAllocatorFunctor;
 struct ScrapArray;
 }
 extern "C" void BSNavmeshMath_ProjectPointOntoSegment_f8f00(float* a1, float* a2, float* a3, float* a4);  // 1411f8f00
-extern "C" char* BSNavmeshEdgeLocation_ctor(char* a1, char* a2);  // 141237e80
+extern "C" char* BSNavmeshEdgeLocation_ctor(char* self, char* a2);  // 141237e80
 extern "C" int EdgeSortFunction(const void*, const void*);  // 1411c1320
 extern "C" __declspec(dllimport) void qsort(void* base, size_t num, size_t width, int (*compare)(const void*, const void*));
 extern "C" float DAT_141b5bde4;
@@ -1007,7 +1007,7 @@ struct Struct_1411b9f00_path {
 };
 static_assert(sizeof(Struct_1411b9f00_path) == 0x40, "Struct_1411b9f00_path layout");
 }
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 // 1411b6ab0
 namespace {
 
@@ -1238,12 +1238,12 @@ struct Opaque_1411be8f0_extraArg;
 namespace {
 struct ScrapArray_1411be8f0;
 }
-extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* a1, void* a2, float* a3);  // 1404f9830
-extern "C" char* BSPathingLocation_ctor_b6760(char* a1, char* a2);  // 1411b6760
-extern "C" void sub_1411c1490(Struct_140502030* a1, void* a2);
+extern "C" unsigned BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);  // 1404f9830
+extern "C" char* BSPathingLocation_ctor_b6760(char* self, char* arLoc);  // 1411b6760
+extern "C" void sub_1411c1490(Struct_140502030* self, void* src);
 extern "C" void IPathSmootherRayCast_dtor_0aa60(void** a);  // 14120aa60
-extern "C" char PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(void* a1, void* a2, void* a3, void* a4, char a5, char a6, char a7, char a8, void* a9);  // 14120b260
-extern "C" void* sub_141241500(void* a1, void* a2, void* a3, void* a4, void* a5, float a6, float a7);
+extern "C" char PathSmootherActorWidthCast_TripleCheckSegmentAgainstNavMesh(void* walker, void* startPos, void* endPos, void* a4, char halfStepA, char halfStepB, char skipFirstPair, char stopAfterFirstPair, void* a9);  // 14120b260
+extern "C" void* sub_141241500(void* self, void* a2, void* a3, void* a4, void* a5, float a6, float a7);
 extern "C" void* vtbl_141abca70[];
 namespace {
 
@@ -1404,7 +1404,7 @@ struct ScrapArray_1411bfa50 {
     unsigned int pad1C;
 };
 }
-extern "C" unsigned ScrapArray_AddScrapEntry(char* a1, char* a2, float* a3);  // 1411c13e0
+extern "C" unsigned ScrapArray_AddScrapEntry(char* self, char* record, float* pos);  // 1411c13e0
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
 extern "C" bool TripleCheckRayFromEdge(void* a1, void* a2);  // 1411c7960
 namespace {

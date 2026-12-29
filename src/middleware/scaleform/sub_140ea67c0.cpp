@@ -30,7 +30,7 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" __declspec(dllimport) int ReleaseSemaphore(void*, long, long*);
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 
-extern "C" long long sub_140ea67c0(int a1, const void* a2, unsigned short reportSize /* src: GUESS (medium) */, void* a4) {
+extern "C" long long sub_140ea67c0(int handle /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned short reportSize /* src: GUESS (medium) */, void* whenSent /* src: GUESS (medium) */) {
     unsigned int size = reportSize;
     void* p;
     if (g_scePad_Shutdown_ptr)
@@ -40,7 +40,7 @@ extern "C" long long sub_140ea67c0(int a1, const void* a2, unsigned short report
     void* data = p;
     if (!p)
         return 0x80010004LL;
-    crt_memcpy(p, a2, size);
+    crt_memcpy(p, src, size);
     EnterCriticalSection(g_PadWriteQueueLock);
     PendingNode* pendingNode = (PendingNode*)g_pPadWriteQueueFreeNodes;
     PendingNode* next = 0;
@@ -58,11 +58,11 @@ extern "C" long long sub_140ea67c0(int a1, const void* a2, unsigned short report
         free(data);
         return 0x80010004LL;
     }
-    next->tag = a1;
+    next->tag = handle;
     next->data = data;
     next->size = reportSize;
     next->next = 0;
-    next->ctx = a4;
+    next->ctx = whenSent;
     EnterCriticalSection(g_PadWriteQueueLock);
     next->next = 0;
     PendingNode* t = (PendingNode*)g_pPadWriteQueueHead;

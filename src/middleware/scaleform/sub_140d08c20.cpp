@@ -55,8 +55,8 @@ extern "C" char DAT_141b58020[];
 extern "C" char vtbl_141a27a60[];
 
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
-extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);  // 140cfdf30
-extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 a1, const char* a2, ...);  // 140d0a640
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
+extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 self, const char* format, ...);  // 140d0a640
 extern "C" void sub_140cfd1d0(char* a);
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100

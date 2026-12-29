@@ -92,16 +92,16 @@ extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned 
 extern "C" void Actor_EndInterruptPackage(char* self, char quick);  // 140687080
 extern "C" void* Actor_GetCurrentPackage_a15c0(char* a);  // 1406a15c0
 extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
-extern "C" int BGSProcedureDialogueActivateExecState_ProcessHigh(char* a1, char*** a2);  // 140463800
+extern "C" int BGSProcedureDialogueActivateExecState_ProcessHigh(char* self, char*** ctx);  // 140463800
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" long long* BGSDialogueEvent_ctor(long long* s, BGSLocation* a, TESObjectREFR* o1, char* o2);  // 140530450
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObjectREFR* a, float f, Opaque_1406a58b0_loc* d);
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
-extern "C" int BGSProcessContext_SetNodeSucceeded(char*** a2);  // 1404965e0
+extern "C" int BGSProcessContext_SetNodeSucceeded(char*** self);  // 1404965e0
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned DAT_1420b3a70;
 extern "C" float DAT_1417e2820;
-extern "C" unsigned long long BGSTopicSubtypeUnion_SaveGame(unsigned int* a1, BGSSaveGameBuffer* a2);  // 1403ae840
+extern "C" unsigned long long BGSTopicSubtypeUnion_SaveGame(unsigned int* self, BGSSaveGameBuffer* apSaveGameBuffer);  // 1403ae840
 extern "C" char* PathingStreamSaveGame_ctor(char* a, char* b);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a);  // 1407ac2b0
 namespace {
@@ -140,9 +140,9 @@ struct StreamWrap {
 };
 }
 typedef unsigned long long u64;
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void BGSTopicSubtypeUnion_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1403ae8c0
+extern "C" void BGSTopicSubtypeUnion_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 1403ae8c0
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -231,19 +231,19 @@ struct Self;
 struct T;
 struct Request;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* a1);  // 140447930
+extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* self);  // 140447930
 extern "C" void* BSTSmartPointer_assign_sub(void** self, PathingRequest* p);  // 140461760
-extern "C" long long sub_140461e60(char* a1, void** a2);
+extern "C" long long sub_140461e60(char* self, void** objRef);
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, Actor* key);  // 1404d71a0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
-extern "C" void Actor_InitiateWaitForDialoguePackage(Actor* a1);  // 1406812a0
+extern "C" void Actor_InitiateWaitForDialoguePackage(Actor* self);  // 1406812a0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" bool Actor_RequestRotate_a5bf0(Actor* self, float* v, float t);  // 1406a5bf0
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
-extern "C" unsigned char Actor_GetCurrentPathfindingGoal_a6ff0(Actor* param_1, void* param_2);  // 1406a6ff0
+extern "C" unsigned char Actor_GetCurrentPathfindingGoal_a6ff0(Actor* self, void* param_2);  // 1406a6ff0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Request* BSPathingRequest_ctor(Request* self);  // 1411cb830
 extern "C" void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* self, int v);  // 1411cbef0

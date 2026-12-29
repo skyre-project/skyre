@@ -54,7 +54,7 @@ extern "C" bool bnet_Library_IsRunning(void* a);  // 1412fce70
 extern "C" void bnet_MakeOperation_AndQueueCallback_daef0(void* result, unsigned long long code, void* data);  // 1412daef0
 extern "C" void* bnet_UserRegistry_Find(Struct_1412e4b70_shared* out, unsigned long long account);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(Struct_1412e4b70_shared* p);  // 141305bc0
-extern "C" void* bnet_Mods_PurchaseRequest_ctor_72fc0(void* memory, Struct_1412e4b70_shared* account, void* a3, Struct_1412e4b70_owned* context);  // 141372fc0
+extern "C" void* bnet_Mods_PurchaseRequest_ctor_72fc0(void* memory, Struct_1412e4b70_shared* account, void* priceId, Struct_1412e4b70_owned* context);  // 141372fc0
 extern "C" void* bnet_DeleteObject_d7680(void* p);  // 1412d7680
 extern "C" Struct_1412e4b70_engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(void* queue, void* result, Struct_1412e4b70_owned* request);  // 1413485b0

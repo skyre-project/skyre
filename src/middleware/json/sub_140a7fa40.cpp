@@ -47,11 +47,11 @@ struct JStr {
 };
 }
 
-extern "C" u64* sub_140a7fa40(Struct_140a7fa40_self* self, const char* a2, u64 a3, int placement /* src: GUESS (medium) */) {
+extern "C" u64* sub_140a7fa40(Struct_140a7fa40_self* self, const char* begin /* src: GUESS (medium) */, u64 end /* src: GUESS (medium) */, int placement /* src: GUESS (medium) */) {
     JStr s;
     if (!self->unkC8)
         _wassert(L"collectComments_", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0x5E3);
-    Json_Reader_normalizeEOL(&s, a2, a3);
+    Json_Reader_normalizeEOL(&s, begin, end);
     u64* result;
     if (placement == 1) {
         if (!self->unk90)

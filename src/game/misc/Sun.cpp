@@ -258,13 +258,13 @@ struct Obj;
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" void NiNode_AttachChild(char* self, Obj* child, bool firstAvail);  // 140ee1b00
-extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int a3);  // 140efb480
-extern "C" void** sub_140efb4f0(void** a1, int a2, unsigned int a3);
+extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int align);  // 140efb480
+extern "C" void** sub_140efb4f0(void** out, int count, unsigned int align);
 extern "C" void** NiGeometryData_AllocateColors(void** a1, int a2, unsigned a3);  // 140efb560
-extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);  // 140efb5f0
+extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int alignment);  // 140efb5f0
 extern "C" NiLight* NiDirectionalLight_Ctor(char* self);  // 140f04570
-extern "C" BSTriShape* BSTriShape_Create(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, int* a12, long long a13, long long a14, long long a15);  // 141017bb0
-extern "C" void* BSSkyShaderProperty_ctor(char* a1);  // 141553390
+extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const void* indices, unsigned vertexCount, long long positions, long long firstTexCoords, long long secondTexCoords, long long normals, long long tangents, long long bitangents, long long colors, long long boneWeights, int* boneIndices, long long extra0, long long extra1, long long extra2);  // 141017bb0
+extern "C" void* BSSkyShaderProperty_ctor(char* self);  // 141553390
 extern "C" float DAT_1417e2820;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" __m128 DAT_14181abb0;
@@ -350,7 +350,7 @@ extern "C" unsigned BGSLightingTemplate_GetDirectionalZ(char* a);  // 140295730
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
-extern "C" float Sun_GetSunOcclusionPercent(Sun* a1);  // 14041ad30
+extern "C" float Sun_GetSunOcclusionPercent(Sun* self);  // 14041ad30
 extern "C" float DAT_1420ced98[];
 extern "C" float DAT_1420cedb8;
 extern "C" TES* DAT_1432303b8;
@@ -450,7 +450,7 @@ __forceinline void StoreOrientation(char* a1, char* a2) {
     ((NiDirectionalLight*)dst)->local.rotate.entry[2][2] = r[8];
 }
 }
-extern "C" unsigned int BSShaderAccumulator_SetupDepth(char* a1, void* a2, unsigned int a3, NiCamera* a4);  // 141520db0
+extern "C" unsigned int BSShaderAccumulator_SetupDepth(char* self, void* geometry, unsigned int slotIndex, NiCamera* cameraData);  // 141520db0
 namespace {
 struct RefObj {
     void** vtbl;

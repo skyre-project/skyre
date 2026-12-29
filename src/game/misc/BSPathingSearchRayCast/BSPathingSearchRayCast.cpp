@@ -91,8 +91,8 @@ struct SubInit {
 }
 extern "C" long long BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
-extern "C" void BSPathingSearchRayCast_ComputeBounds(void* a1, void* src);  // 141240f30
-extern "C" void BSPathingSearchRayCast_ReleaseBuffers(void* a1);  // 141240710
+extern "C" void BSPathingSearchRayCast_ComputeBounds(void* self, void* src);  // 141240f30
+extern "C" void BSPathingSearchRayCast_ReleaseBuffers(void* self);  // 141240710
 extern "C" void BSTArrayBase_MoveItems(void* arr, void* base, int dst, int src, int count, int elemSize);  // 140ce0980
 extern "C" char BSNavmeshInfo_GetNavMesh(void* p, void** out);  // 1411eaa10
 extern "C" void BSPathingLocation_ctor_b6900(void* self, float* pos, void* mesh, unsigned id);  // 1411b6900

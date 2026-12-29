@@ -13,8 +13,8 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 
-extern "C" void* sub_141362720(Struct_14134dc00* self, int a2, void* a3, int a4, void** src /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
-    bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+extern "C" void* sub_141362720(Struct_14134dc00* self, int service /* src: GUESS (low) */, void* path /* src: GUESS (low) */, int method /* src: GUESS (low) */, void** src /* src: GUESS (medium) */, unsigned char a6, unsigned char a7) {
+    bnet_Request_ctor_d39a0(self, service, path, method, a6, a7);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = src[0];

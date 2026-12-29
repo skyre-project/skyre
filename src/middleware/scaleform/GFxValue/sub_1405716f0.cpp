@@ -31,7 +31,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" unsigned char BNETRequester_CompleteRequest(char* a1, unsigned int a2, void* a3);  // 1405f6bc0
+extern "C" unsigned char BNETRequester_CompleteRequest(char* self, unsigned int a2, void* a3);  // 1405f6bc0
 extern "C" void ImageLoader_DeleteEntryByName(char* self, const char* str);  // 1405773c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

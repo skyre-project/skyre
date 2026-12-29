@@ -31,7 +31,7 @@ struct VObj;
 extern "C" void sub_1405710a0(char* self, void* val, const char* str);
 extern "C" void ImageLoader_MoveEntryToRemoveList(char* self, const char* name);  // 140577260
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* a4);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -100,8 +100,8 @@ struct GFxValue {
 
 }  // namespace
 
-extern "C" void sub_140574c80(Struct_140574c80_a1* a1, SharedEvent a2, unsigned char* a3) {
-    EventPayload* ev = a2.ptr;
+extern "C" void sub_140574c80(Struct_140574c80_a1* a1, SharedEvent event /* src: GUESS (low) */, unsigned char* keepEvent /* src: GUESS (low) */) {
+    EventPayload* ev = event.ptr;
     unsigned int t = ev->type18;
     if (t == 0) {
         g_bContentMenuHandleNextDetailImageFailure = 1;
@@ -111,7 +111,7 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* a1, SharedEvent a2, unsigned 
         }
         ImageLoader_MoveEntryToRemoveList((char*)&a1->unk160, name);
     } else if (t == 2 || t == 0x17) {
-        *a3 = 0;
+        *keepEvent = 0;
         if (g_bContentMenuHandleNextDetailImageFailure != 0) {
             g_bContentMenuHandleNextDetailImageFailure = 0;
             GFxValue v19;
@@ -119,8 +119,8 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* a1, SharedEvent a2, unsigned 
             GFxValue v16;
 
             const char* key = &str_Empty_19;
-            if (a2.ptr->str08) {
-                key = a2.ptr->str08;
+            if (event.ptr->str08) {
+                key = event.ptr->str08;
             }
 
             reinterpret_cast<const GFxValue*>((char*)&a1->unk98)->GetMember(key, &v16);
@@ -143,15 +143,15 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* a1, SharedEvent a2, unsigned 
                         v22.GetMember("imageTextureName", &v25);
 
                         const char* targetName = &str_Empty_19;
-                        if (a2.ptr->str28) {
-                            targetName = a2.ptr->str28;
+                        if (event.ptr->str28) {
+                            targetName = event.ptr->str28;
                         }
 
                         const char* texName = ((v25.type >> 6) & 1) ? *reinterpret_cast<char**>(v25.value) : v25.value;
                         if (_stricmp(texName, targetName) == 0) {
                             const char* idStr = &str_Empty_19;
-                            if (a2.ptr->str08) {
-                                idStr = a2.ptr->str08;
+                            if (event.ptr->str08) {
+                                idStr = event.ptr->str08;
                             }
                             sub_1405710a0((char*)a1, &v22, idStr);
                         }

@@ -23,7 +23,7 @@ extern char DAT_141b58020[];
 extern char str_141a42f10[];
 }
 
-extern "C" unsigned int sub_140ec2430(BSSystemFileStorage* self /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, Opaque_140ec2430_arg3* arg3 /* src: GUESS (low) */, Opaque_140ec2430_arg4* arg4 /* src: GUESS (low) */, Opaque_140ec2430_arg5* arg5 /* src: GUESS (low) */) {
+extern "C" unsigned int sub_140ec2430(BSSystemFileStorage* self /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, Opaque_140ec2430_arg3* includeList /* src: GUESS (low) */, Opaque_140ec2430_arg4* excludeList /* src: GUESS (low) */, Opaque_140ec2430_arg5* arg5 /* src: GUESS (low) */) {
     int idx = 0;  // src: GUESS (high)
     unsigned short entryCount = 0;  // src: GUESS (high)
     unsigned int status = ReadBTARHeader(self, &entryCount);  // src: GUESS (low)
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_140ec2430(BSSystemFileStorage* self /* src: GUESS (m
     if (entryCount) {
         do {
             if (status) break;
-            status = ExtractArchiveFileRecord(self, &norm, arg3, arg4, arg5);  // src: GUESS (low)
+            status = ExtractArchiveFileRecord(self, &norm, includeList, excludeList, arg5);  // src: GUESS (low)
             ++idx;
         } while (idx < count);
     }

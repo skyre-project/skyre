@@ -94,10 +94,10 @@ static_assert(sizeof(Struct_14088d510_entry) == 0x18, "Struct_14088d510_entry la
 }
 extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1431a42f8;
-extern "C" long long MagicSystem_GetMagicCastingSource(long long a1);  // 1401536e0
+extern "C" long long MagicSystem_GetMagicCastingSource(long long node);  // 1401536e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void ActorEquipManager_EquipSpellForSlot(void* a, void* b, SpellItem* c, int k);  // 1406dc560
-extern "C" void CombatInventory_Equip(void* a1, unsigned int a2, CombatInventoryItem* a3);  // 140824610
+extern "C" void CombatInventory_Equip(void* self, unsigned int slotIndex, CombatInventoryItem* newItem);  // 140824610
 namespace {
 struct HandleInput {
     unsigned int h;
@@ -255,13 +255,13 @@ struct Struct_1405614a0_self {
 };
 static_assert(sizeof(Struct_1405614a0_self) == 0xE0, "Struct_1405614a0_self layout");
 }
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
-extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* a1, char** a2, char** a3, int a4);  // 1405651c0
-extern "C" long long Actor_GetCombatState(void* a1);  // 1406c90b0
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
-extern "C" unsigned long long CombatGroup_IncrementAttackerCount(char* a1, Actor* a2);  // 140819800
+extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* self, char** a2, char** a3, int a4);  // 1405651c0
+extern "C" long long Actor_GetCombatState(void* self);  // 1406c90b0
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* self, CombatController* request, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" unsigned long long CombatGroup_IncrementAttackerCount(char* self, Actor* a2);  // 140819800
 extern "C" void CombatGroup_DecrementAttackerCount(char* self, void* obj);  // 140819870
 extern "C" unsigned int DAT_14219e55c;
 extern "C" void* DAT_1432543f0;

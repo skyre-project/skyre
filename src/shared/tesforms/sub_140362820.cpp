@@ -18,7 +18,7 @@ struct BSString {
 };
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" bool Script_BuildMessageBoxStringFromParameters(void* unused, const void* data, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, void* unused2, void* offset, const char* fmt, void* out);  // 14034c7c0
+extern "C" bool Script_BuildMessageBoxStringFromParameters(void* unused, const void* data, TESObjectREFR* reference, TESObjectREFR* secondRef, Script* scriptObj, ScriptLocals* locals, void* unused2, void* offset, const char* fmt, void* out);  // 14034c7c0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 

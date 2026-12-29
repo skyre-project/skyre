@@ -15,9 +15,9 @@ extern "C" void std_Uninitialized_move_68d20(char* a, char* b, char* c, char* d)
 extern "C" char* ReturnArgument_73950(char* a);  // 141273950
 extern "C" void sub_141274950(char* a, char* b);
 
-extern "C" char* sub_141273970(long long* a1, long long a2) {
+extern "C" char* sub_141273970(long long* a1, long long capacity /* src: GUESS (medium) */) {
     long long usedCount = (a1[1] - a1[0]) / 0x60;
-    long long byteCount = 0x60 * a2;
+    long long byteCount = 0x60 * capacity;
     char* newBuffer = (char*)((void* (*)(long long))g_bnet_ModDetails_dtor_pItem)(byteCount);
     char* v11 = newBuffer;
     char* newBegin;

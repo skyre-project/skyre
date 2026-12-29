@@ -13,7 +13,7 @@ struct Pair {
 };
 }
 
-extern "C" long long sub_1413c9910(long long* a1, long long* a2, void* token /* src: GUESS (medium) */, int* providerPtr /* src: GUESS (medium) */, long long a5) {
+extern "C" long long sub_1413c9910(long long* a1, long long* a2, void* token /* src: GUESS (medium) */, int* providerPtr /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* h = g_bnet_ModDetails_dtor_pItem(0x23048);
     long long c = a2[1];
     // splitlocal_fix: retail stack record rsp+0x60..0x65 {v18 +0x0, v19 +0x4} as ONE object (were separate locals)
@@ -46,5 +46,5 @@ extern "C" long long sub_1413c9910(long long* a1, long long* a2, void* token /* 
     copy.p = a1[0];
     copy.c = c1;
     (void)isLinking;
-    return bnet_Session_GameAccountExternalLinkRequest_ctor(h, &copy, &pair, token, &provider, a5);
+    return bnet_Session_GameAccountExternalLinkRequest_ctor(h, &copy, &pair, token, &provider, callback);
 }

@@ -59,21 +59,21 @@ extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 14125
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
-extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 141280b30
-extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
-extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
+extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* self, unsigned long long place, unsigned long long* item);  // 141280b30
+extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
+extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
-extern "C" long long std_vector_Reallocate_85760(long long* a1, long long a2);  // 141285760
+extern "C" long long std_vector_Reallocate_85760(long long* self, long long capacity);  // 141285760
 extern "C" __declspec(noreturn) void std_vector_Xlen_85a20();
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" char bnet_ReportAssert(void* a, void* b, void* c, unsigned d);  // 14128e9d0
 extern "C" void* bnet_Mods_PagedSearch_ctor(void* self, void* fn, void* ctx, int optVal, const char* defStr);  // 141335ae0
-extern "C" long long std_Ref_count_obj_Destroy_3bec0(char* a1);  // 14133bec0
+extern "C" long long std_Ref_count_obj_Destroy_3bec0(char* self);  // 14133bec0
 extern "C" long long bnet_Mods_ListAuthoredContent(void* sp);  // 14133c8a0
-extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d920
 
 extern "C" void* vtbl_141aefa30[];
 extern "C" char DAT_141b58020[];

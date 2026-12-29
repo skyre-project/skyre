@@ -12,7 +12,7 @@
 struct RefObj;
 extern "C" void RefCountImpl_Release(void* p);
 extern "C" bool BSTCRC32Map_Find(void* map, void* key, void* out);
-extern "C" long long UIMessageQueue_HasMessage(void* a1, void* a2, int a3);
+extern "C" long long UIMessageQueue_HasMessage(void* self, void* key, int id);
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" volatile unsigned int DAT_14333b050;

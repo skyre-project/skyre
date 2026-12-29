@@ -7,7 +7,7 @@ struct BSScript__IVirtualMachine;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_1419a0f98[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
-extern "C" long long* BSScript_TypeTraits_TESWordOfPower_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 140a2e9b0
+extern "C" long long* BSScript_TypeTraits_TESWordOfPower_QTypeInfo(void* out, BSScript__IVirtualMachine* obj);  // 140a2e9b0
 
 // sub_140a29b60  name: NativeFunction1::NativeFunction1  // src: GUESS (confidence: high) (calls NativeFunctionBase ctor first, then sets the vtable and stores the arg at +0x50)
 // sub_140a29b60: NativeFunction1<StaticFunctionTag,void,TESWordOfPower*> ctor

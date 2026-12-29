@@ -13,7 +13,7 @@ struct Struct_14146f950_a1 {
 };
 static_assert(sizeof(Struct_14146f950_a1) == 0x398, "Struct_14146f950_a1 layout");
 }
-extern "C" long long bnet_AsyncOperationProxy_IsPending(char* a1);  // 1412ed8d0
+extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 
 extern "C" bool sub_14146f950(Struct_14146f950_a1* a1) {
     if (a1->unk10)

@@ -45,7 +45,7 @@ struct Map;
 extern "C" unsigned int CombatPathingRequestGeneric_GetType_60ff0(void);  // 140860ff0
 extern "C" unsigned int CombatPathT_GetObjectType_60eb0(void);  // 140860eb0
 extern "C" unsigned long long BSTScatterTable_int_InsertOrAssign(long long param_1, int* param_2, unsigned long long* param_3, void* extra);  // 1404e33a0
-extern "C" bool BSTScatterTable_Insert_f34a0(long long param_1, int* param_2, unsigned long long* param_3, void* extra);  // 1404f34a0
+extern "C" bool BSTScatterTable_Insert_f34a0(long long self, int* keyPtr, unsigned long long* valuePtr, void* extra);  // 1404f34a0
 extern "C" bool BSScatterTable_Insert_0d6f0(Map* m, int* pkey, unsigned long long* pval, void* extra);  // 14080d6f0
 extern "C" void* BSTSingletonImplicit_QInstance_0dc90(void);  // 14080dc90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930

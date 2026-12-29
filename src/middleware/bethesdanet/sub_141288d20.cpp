@@ -16,8 +16,8 @@ struct BSStr {
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned long long* std_vector_0x58_vector_Copy(unsigned long long* a1, long long* a2);  // 141288480
-extern "C" unsigned long long* std_vector_ctor_886c0(unsigned long long* a1, long long* a2);  // 1412886c0
-extern "C" u64* std_vector_ctor_888f0(u64* a1, u64* a2);  // 1412888f0
+extern "C" unsigned long long* std_vector_ctor_886c0(unsigned long long* self, long long* other);  // 1412886c0
+extern "C" u64* std_vector_ctor_888f0(u64* self, u64* other);  // 1412888f0
 extern "C" void dtor_141288ee0(void*);
 
 extern "C" char DAT_141b58020[];

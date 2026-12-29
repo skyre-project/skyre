@@ -15,8 +15,8 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" char* BSSystemFile_ctor_c0190(void* a);  // 140ec0190
 extern "C" void* BSSystemFile_assign(void* dst, void* src);  // 140ec01e0
 extern "C" unsigned int BSResource_DeleteFile(const void* path);  // 140ec0250
-extern "C" int BSSystemFile_DoOpen(void* a1, const void* a2, int a3, int a4);  // 140ec0410
-extern "C" unsigned int BSSystemFile_SetTime(void* path, const void* a2, const void* a3, const void* a4);  // 140ec0370
+extern "C" int BSSystemFile_DoOpen(void* file, const void* path, int access, int disposition);  // 140ec0410
+extern "C" unsigned int BSSystemFile_SetTime(void* path, const void* creationTime, const void* lastAccessTime, const void* lastWriteTime);  // 140ec0370
 extern "C" bool BSSystemFileAsyncFunctor_Wait(void* self, bool wait);  // 140ec09d0
 extern "C" void BSSystemFile_Close(void* self);  // 140ec0960
 extern "C" int BSSystemFile_DoGetInfo(void* self, void* out);  // 140ec08f0

@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140be90e0_v2) == 0x10, "Struct_140be90e0_v2 layout")
 
 extern "C" void BSResource_DecRefAndRelease(void* a1);  // 140bc8780
 extern "C" unsigned char sub_140bea990(void* a1, void* a2);
-extern "C" unsigned int AnimationFileManagerSingleton_HeapSiftDown(void* a1, unsigned int a2);  // 140beb640
-extern "C" unsigned int HeapSiftUp(void* a1, unsigned int a2);  // 140beb8e0
+extern "C" unsigned int AnimationFileManagerSingleton_HeapSiftDown(void* a1, unsigned int index);  // 140beb640
+extern "C" unsigned int HeapSiftUp(void* arr, unsigned int idx);  // 140beb8e0
 
 namespace {
 struct Key {

@@ -3,7 +3,7 @@
 #include "types/BGSPackageDataBasicTemplate.h"
 struct BGSPackageDataBasicTemplate;
 struct Opaque_14044e974_a1;
-extern "C" BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate_delete(void* a1, char a2);  // 14044f040
+extern "C" BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate_delete(void* self, char freeMemory);  // 14044f040
 
 extern "C" BGSPackageDataBasicTemplate* sub_14044e974(Opaque_14044e974_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return BGSPackageDataBasicTemplate_delete((char*)subobject - 8, deleteFlags);

@@ -77,7 +77,7 @@ extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void* BSPlatform_GetUserContentEntryInfo(void* a1, void* a2, const void* a3);  // 140611680
+extern "C" void* BSPlatform_GetUserContentEntryInfo(void* a1, void* out, const void* key);  // 140611680
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" bool IsVersionNewer(void* a, void* b);  // 140ce8260
 

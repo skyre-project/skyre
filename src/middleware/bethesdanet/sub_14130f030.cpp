@@ -21,11 +21,11 @@ struct Holder {
 };
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_0bdb0(void* scratch, char* src, void* a3, unsigned long long a4);  // 14130bdb0
+extern "C" unsigned long long* bnet_std_Functional_ctor_0bdb0(void* scratch, char* src, void* buffer, unsigned long long room);  // 14130bdb0
 
-extern "C" unsigned long long* sub_14130f030(Struct_14130f030_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_14130f030(Struct_14130f030_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder h;
-    unsigned long long* v = bnet_std_Functional_ctor_0bdb0(&h, (char*)&self->unk08, a3, a4);
+    unsigned long long* v = bnet_std_Functional_ctor_0bdb0(&h, (char*)&self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

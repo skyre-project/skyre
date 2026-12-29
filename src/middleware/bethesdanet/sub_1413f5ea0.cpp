@@ -6,7 +6,7 @@
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void std_Uninitialized_move_f8bd0(void* first, void* last, void* dest, void* alloc);  // 1413f8bd0
-extern "C" long long std_vector_Change_array_02290(long long* a1, long long a2, long long a3, long long a4);  // 141402290
+extern "C" long long std_vector_Change_array_02290(long long* self, long long records, long long size, long long capacity);  // 141402290
 extern "C" __declspec(noreturn) void std_vector_Xlen_74240();
 
 extern "C" char* sub_1413f5ea0(long long* self, char* where) {

@@ -67,7 +67,7 @@ struct RayCasterLocal {
 };
 }
 
-extern "C" void* sub_140b599e0(hkpWorld* a1, hkpWorldRayCastInput* a2, hkpRayHitCollector* a3) {
+extern "C" void* sub_140b599e0(hkpWorld* a1, hkpWorldRayCastInput* input /* src: GUESS (medium) */, hkpRayHitCollector* collector /* src: GUESS (medium) */) {
     hkpWorld* const self_ = a1;
     hkpWorld* self = a1;
     void* result;
@@ -82,13 +82,13 @@ extern "C" void* sub_140b599e0(hkpWorld* a1, hkpWorldRayCastInput* a2, hkpRayHit
     hkpTreeWorldManager* obj = self_->kdTreeManager;
     if (obj && (*(unsigned char (**)(void*))(*(char**)obj + 0x20))(obj)) {
         hkpTreeWorldManager* o = self_->kdTreeManager;
-        (*(void (**)(void*, void*, void*, void*))(*(char**)o + 0x30))(o, a2, self_->collisionFilter, a3);
+        (*(void (**)(void*, void*, void*, void*))(*(char**)o + 0x30))(o, input, self_->collisionFilter, collector);
     } else {
         RayCasterLocal c;
         c.vt = (void**)hkpWorldRayCaster_vftable;
         c.f50 = 0;
         c.f58 = 0;
-        hkpWorldRayCaster_castRay(&c, self_->broadPhase, a2, self_->collisionFilter, 0, a3);
+        hkpWorldRayCaster_castRay(&c, self_->broadPhase, input, self_->collisionFilter, 0, collector);
     }
     Struct_140b599e0_v2* v2 = (Struct_140b599e0_v2*)TlsGetValue(hkMonitorStream_m_instance);
     result = v2;

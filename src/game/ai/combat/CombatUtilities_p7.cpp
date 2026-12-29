@@ -74,8 +74,8 @@ __forceinline float wrapPi(float a /* src: GUESS (medium) angle in radians */) {
 }
 extern "C" int DAT_1420a63c8;
 extern "C" float CombatUtilities_FindAngleOfProjectile_67700(float p1, float p2, float p3, float p4, char p5);  // 140867700
-extern "C" float crt_cosf(float a0);  // 1415a98e8
-extern "C" float crt_tanf(float a0);  // 1415a9942
+extern "C" float crt_cosf(float angle);  // 1415a98e8
+extern "C" float crt_tanf(float angle);  // 1415a9942
 // 1415a9942
 namespace {
 struct Vec3 {
@@ -121,7 +121,7 @@ extern "C" unsigned char BGSWorldLocation_IsLocationLoaded(TESObjectCELL* value 
 struct NiPoint3;
 extern "C" void* BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" bool CombatNavmeshSearchT_ResolveMoveAlongSurface(void* a1, NiPoint3* a2, void* a3, void* a4);  // 14086d1b0
+extern "C" bool CombatNavmeshSearchT_ResolveMoveAlongSurface(void* a1, NiPoint3* a2, void* out, void* a4);  // 14086d1b0
 // 14086d1b0
 namespace {
 struct Buf {
@@ -179,7 +179,7 @@ extern "C" float TESObjectREFR_GetModelBoundSize(char* a);  // 1402eeba0
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, char* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation_d7410(void* a, void* b, void* c, char* d);  // 1404d7410
 extern "C" float Actor_GetCachedScaledBoundExtent(void* a);  // 1406859f0
-extern "C" float CombatNavmeshSearchT_SquaredDistance2D(char* a1, void* a2, float* a3);  // 14086ba70
+extern "C" float CombatNavmeshSearchT_SquaredDistance2D(char* rec, void* query_ctx, float* result_pt);  // 14086ba70
 extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long long* out);  // 1411b6fc0
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 // 1411b70b0
@@ -215,7 +215,7 @@ extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" char* DAT_1431a5728;
 // Opaque_14086afe0_params: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14086afe0_params;
-extern "C" void CombatUtilities_CalculateItemRanges(Actor* a1, void* a2, float* a3, float* a4, void* a5);  // 14086aca0
+extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, void* form, float* outFloor, float* outClamp, void* extraForm);  // 14086aca0
 struct MagicItem;
 struct MagicItemTraversalFunctor;
 struct TESAmmo;
@@ -238,8 +238,8 @@ struct Struct_14086b020_target {
 static_assert(sizeof(Struct_14086b020_target) == 0x98, "Struct_14086b020_target layout");
 }
 extern "C" int TESShout_GetHighestVariation(TESShout* p);  // 140387e20
-extern "C" void MagicItem_Traverse(MagicItem* param_1, MagicItemTraversalFunctor* param_2);  // 140151d10
-extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* p1, TESObjectWEAP* obj, TESAmmo* p3);  // 14041ec50
+extern "C" void MagicItem_Traverse(MagicItem* self, MagicItemTraversalFunctor* param_2);  // 140151d10
+extern "C" float CombatFormulas_CalcWeaponDamagePerSecond(void* self, TESObjectWEAP* obj, TESAmmo* p3);  // 14041ec50
 extern "C" char DAT_1419430f8[];
 typedef float (*Fn3)(char*, char*, char*);
 namespace {
@@ -320,7 +320,7 @@ static_assert(sizeof(Out) == 0x28, "retail layout");
 }
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b7080
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, void* p3, void* p4);  // 1411e3a50
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, void* query, void* outHeight);  // 1411e3a50
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" char* BSPathingLocation_ctor_b6900(void* self, void* a, void* b, unsigned short c);  // 1411b6900
 extern "C" bool NavmeshStraightLineRayCast(void* p, void* a, void* b, void* out);  // 14086c310

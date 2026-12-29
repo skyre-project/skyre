@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1409116b0_itemEntry) == 0x10, "Struct_1409116b0_item
 }
 extern "C" long long ItemList_GetSelectedItem(ItemList* self);
 extern "C" void DisableHeavyItemsFunc_FindEncumbrance(void* out, void* src);
-extern "C" bool ContainerMenu_TransferItem(ContainerMenu* self, void* v4, unsigned int v13, unsigned char v7);
+extern "C" bool ContainerMenu_TransferItem(ContainerMenu* self, void* entry, unsigned int count, unsigned char v7);
 extern "C" void ItemList_Update_Impl(void* self, TESObjectREFR* data);
 extern "C" float TESWeightForm_GetFormWeight(TESForm* self);
 extern "C" char DAT_143256180[];

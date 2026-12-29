@@ -41,10 +41,10 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
-extern "C" int sub_1404301e0(void* a1, void* a3, void* out_flag);
+extern "C" int sub_1404301e0(void* a1, void* lockObj, void* out_flag);
 extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release(void* p);  // 14042f150
 extern "C" void* SortLinkedListByKey_29b70(void* lock_obj, void* head_ptr, void* a4_addr);  // 140429b70
-extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_HandleRequest(void* a1, void* node);  // 14042e930
+extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_HandleRequest(void* self, void* node);  // 14042e930
 
 namespace {
 

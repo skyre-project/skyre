@@ -45,10 +45,10 @@ struct Struct_140436400_self {
 static_assert(sizeof(Struct_140436400_self) == 0x38, "Struct_140436400_self layout");
 }
 
-extern "C" unsigned long long* BSTScatterTable_Erase(void* a1, void* a2, void* a3);  // 140436e90
+extern "C" unsigned long long* BSTScatterTable_Erase(void* self, void* result, void* iter);  // 140436e90
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" void BSFaceGenModel_UnloadMeshData(void* a1);  // 140435720
+extern "C" void BSFaceGenModel_UnloadMeshData(void* self);  // 140435720
 
 namespace {
 struct RefObj {

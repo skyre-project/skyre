@@ -185,7 +185,7 @@ extern "C" void* BSTriShape_Create(int a1, const void* a2, unsigned a3, long lon
 extern "C" void sub_141533280(void* shape, void* emitter);
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" unsigned long long BSShaderManager_GetTexture(const char* Source, char a2, void** a3, char a4);  // 1414ec0a0
-extern "C" void* BSParticleShaderCubeEmitter_ctor(void* a1, unsigned short a2);  // 1402a0830
+extern "C" void* BSParticleShaderCubeEmitter_ctor(void* self, unsigned short typeId);  // 1402a0830
 namespace {
 inline float F(unsigned bits) {
     union {

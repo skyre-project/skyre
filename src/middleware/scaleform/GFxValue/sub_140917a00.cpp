@@ -12,29 +12,29 @@ struct Struct_140917a00_a1 {
 static_assert(sizeof(Struct_140917a00_a1) == 0x18, "Struct_140917a00_a1 layout");
 }
 extern "C" unsigned BGSListForm_GetItemIndex(char* self, char* e);  // 140320140
-extern "C" __int64 sub_140917a00(Struct_140917a00_a1* a1, char* a2) {
+extern "C" __int64 sub_140917a00(Struct_140917a00_a1* keywordForm /* src: GUESS (low) */, char* search /* src: GUESS (low) */) {
     unsigned i = 0;
     unsigned n;
-    if (a1->unk10 > i) {
+    if (keywordForm->unk10 > i) {
         do {
-            char* e = ((char**)a1->unk08)[(size_t)i];
-            if (e && (int)BGSListForm_GetItemIndex(*(char**)a2, e) >= 0) {
-                a2[8] = 1;
-                i = a1->unk10;
+            char* e = ((char**)keywordForm->unk08)[(size_t)i];
+            if (e && (int)BGSListForm_GetItemIndex(*(char**)search, e) >= 0) {
+                search[8] = 1;
+                i = keywordForm->unk10;
                 n = i;
             } else {
-                if (a2[8])
-                    i = a1->unk10;
-                n = a1->unk10;
+                if (search[8])
+                    i = keywordForm->unk10;
+                n = keywordForm->unk10;
             }
             i++;
         } while (i < n);
     }
-    char* result = (char*)(*(__int64 (**)(void*))(*(char**)a1 + 0x28))(a1);
+    char* result = (char*)(*(__int64 (**)(void*))(*(char**)keywordForm + 0x28))(keywordForm);
     if (result) {
-        result = (char*)(BGSListForm_GetItemIndex(*(char**)a2, result));
+        result = (char*)(BGSListForm_GetItemIndex(*(char**)search, result));
         if ((int)result >= 0)
-            a2[8] = 1;
+            search[8] = 1;
     }
     return (__int64)result;
 }

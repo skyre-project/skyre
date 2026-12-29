@@ -15,6 +15,7 @@ static_assert(sizeof(Struct_141310090_v9) == 0xC, "Struct_141310090_v9 layout");
 extern "C" __int64 bnet_Wallet_PurchaseRequest_ctor_a0d40(void* a, void* b, __int64 c, __int64 d, __int64 e);  // 1413a0d40
 extern "C" void* (*DAT_143356368)(unsigned int);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141310090(__int64* a1, __int64* a2, __int64* a3, __int64 a4) {
     void* v8 = g_bnet_ModDetails_dtor_pItem(0x23040);
     __int64 copy[2];
@@ -26,8 +27,8 @@ extern "C" __int64 sub_141310090(__int64* a1, __int64* a2, __int64* a3, __int64 
         controlBlock = (Struct_141310090_v9*)a1[1];
     }
     __int64 v10 = *a3;
-    __int64 v11 = *a2;
+    __int64 priceId = *a2;
     copy[0] = a1[0];
     copy[1] = (__int64)controlBlock;
-    return bnet_Wallet_PurchaseRequest_ctor_a0d40(v8, copy, v11, v10, a4);
+    return bnet_Wallet_PurchaseRequest_ctor_a0d40(v8, copy, priceId, v10, a4);
 }

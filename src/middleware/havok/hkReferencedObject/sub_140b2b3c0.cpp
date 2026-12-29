@@ -41,7 +41,7 @@ extern "C" void* DAT_143260f70;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkbBehaviorGraph_setEventIdMap(hkbBehaviorGraph* self, void* p);  // 140acd790
 extern "C" void hkbBehaviorGraph_setAttributeIdMap(hkbBehaviorGraph* self, void* p);  // 140acd7e0
 extern "C" void hkbBehaviorGraph_setVariableIdMap(hkbBehaviorGraph* self, void* p);  // 140acd830

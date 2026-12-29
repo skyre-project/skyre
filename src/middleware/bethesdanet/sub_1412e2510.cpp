@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1412e2510_v13) == 0x1A78, "Struct_1412e2510_v13 layo
 }
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
-extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long a1, long long a2, long long* a3);  // 1412da8c0
-extern "C" void* bnet_FixedVector_FixedVector_Copy_6be60(void* a1, void* a2);  // 14126be60
-extern "C" long long bnet_Mods_ValidateHardwarePlatforms(unsigned long long* a1);  // 1412e9ed0
-extern "C" void* bnet_ListCuratedRequest_ctor(void* a1, unsigned int a2, __int64 a3, const wchar_t* a4);  // 141359b30
+extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long self, long long a2, long long* a3);  // 1412da8c0
+extern "C" void* bnet_FixedVector_FixedVector_Copy_6be60(void* a1, void* other);  // 14126be60
+extern "C" long long bnet_Mods_ValidateHardwarePlatforms(unsigned long long* list);  // 1412e9ed0
+extern "C" void* bnet_ListCuratedRequest_ctor(void* self, unsigned int platform, __int64 options, const wchar_t* callback);  // 141359b30
 extern "C" void* bnet_DeleteObject_d7280(void* p);  // 1412d7280
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
@@ -57,14 +57,15 @@ struct VTableObj {
 };
 }
 
-extern "C" long long sub_1412e2510(long long a1, __int64 a2, VTableObj* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412e2510(long long a1, __int64 options /* src: GUESS (medium) */, VTableObj* object /* src: GUESS (low) */) {
     if (!bnet_Library_IsRunning()) {
         Pending pending;
         long long* copy = object->vtbl->get_pending(object, &pending);
         bnet_MakeOperation_AndQueueCallback_da8c0(a1, 0x1000000000006LL, copy);
     } else {
         char storage[104];
-        unsigned long long* copy = (unsigned long long*)bnet_FixedVector_FixedVector_Copy_6be60(storage, (void*)(a2 + 8));
+        unsigned long long* copy = (unsigned long long*)bnet_FixedVector_FixedVector_Copy_6be60(storage, (void*)(options + 8));
         long long v8 = bnet_Mods_ValidateHardwarePlatforms(copy);
         if (v8) {
             Pending pending;
@@ -72,12 +73,12 @@ extern "C" long long sub_1412e2510(long long a1, __int64 a2, VTableObj* object /
             bnet_MakeOperation_AndQueueCallback_da8c0(a1, v8, v9);
         } else {
             Pending pending;
-            const wchar_t* v10 = (const wchar_t*)object->vtbl->get_pending(object, &pending);
+            const wchar_t* callback = (const wchar_t*)object->vtbl->get_pending(object, &pending);
             void* v11 = g_bnet_ModDetails_dtor_pItem(0x23040);
-            void* task = bnet_ListCuratedRequest_ctor(v11, 0x11, a2, v10);
+            void* task = bnet_ListCuratedRequest_ctor(v11, 0x11, options, callback);
             ScopedTask scopedTask(task, bnet_DeleteObject_d7280);
-            Struct_1412e2510_v13* v13 = (Struct_1412e2510_v13*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(v13->unk1A70, (void*)a1, &scopedTask);
+            Struct_1412e2510_v13* globalContext = (Struct_1412e2510_v13*)bnet_GetGlobalContext();
+            bnet_Network_StartRequest(globalContext->unk1A70, (void*)a1, &scopedTask);
         }
     }
     return a1;

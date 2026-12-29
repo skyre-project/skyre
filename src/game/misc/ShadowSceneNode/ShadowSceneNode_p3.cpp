@@ -351,7 +351,7 @@ extern "C" char DAT_14331d7f0[];
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" unsigned int ShadowSceneNode_AddAllLightsFromNode_Recurse(ShadowSceneNode* self, Struct_14150cd30_node* node /* src: GUESS (medium) */, float val /* src: GUESS (medium) */);
 struct ShadowSceneNode;
-extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long param_1, BSCullingProcess* param_2);  // 14150d410
+extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long self, BSCullingProcess* camera);  // 14150d410
 struct NiLight;
 extern "C" float BSLight_ComputeLightContribution(BSLight* light, void* point, void* viewer, NiLight* ignored);  // 141576db0
 // 141576db0: the light it gives there
@@ -364,7 +364,7 @@ struct BSMultiBoundShape;
 struct BSOcclusionShape;
 // Opaque_14052c760_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14052c760_a3;
-extern "C" bool BSMultiBoundShape_VisibleAgainstActiveOccluders(BSMultiBoundShape* p1, void* p2, void* p3, BSOcclusionShape* p4);  // 140fe5010
+extern "C" bool BSMultiBoundShape_VisibleAgainstActiveOccluders(BSMultiBoundShape* self, void* p2, void* akCuller, BSOcclusionShape* apOccluder);  // 140fe5010
 namespace {
 // Struct_141511070_lightRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141511070_lightRef {

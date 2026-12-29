@@ -14,8 +14,8 @@ struct Struct_140ea2440_result {
 };
 static_assert(sizeof(Struct_140ea2440_result) == 0x30, "Struct_140ea2440_result layout");
 }
-extern "C" void GFxGlyphSlotQueue_releaseGlyphTree(void* a1, void* a2);  // 140ea2360
-extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void* a1, void* a2);  // 140e9d2b0
+extern "C" void GFxGlyphSlotQueue_releaseGlyphTree(void* self, void* glyph);  // 140ea2360
+extern "C" void GFxGlyphRasterCache_GlyphTable_Remove(void* self, void* glyph);  // 140e9d2b0
 
 extern "C" long long sub_140ea2440(GFxGlyphSlotQueue* self, Struct_140ea0ae0* slot) {
     GFxGlyphSlotQueue_releaseGlyphTree(self, slot->unk10->unk18);

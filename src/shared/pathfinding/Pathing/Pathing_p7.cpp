@@ -107,9 +107,9 @@ extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
-extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
-extern "C" void BSPathingLocation_dtor_b6ab0(void* param_1);  // 1411b6ab0
-extern "C" bool BSPathing_CheckLineOfSight_bae60(void* a1, float* a2, void* a3, void* a4, void* a5);  // 1411bae60
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* point, long long param_3, long long param_4);  // 1411b6950
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" bool BSPathing_CheckLineOfSight_bae60(void* self, float* key, void* context, void* outItem, void* a5);  // 1411bae60
 namespace {
 // Struct_1411bb8d0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411bb8d0_target {

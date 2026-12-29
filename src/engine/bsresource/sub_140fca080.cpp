@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140fca080_leftPayload) == 0x8, "Struct_140fca080_lef
 // payload at +0x20), run-length doubling from 1; the merged list head is stored back to *listHeadSlot. This is the
 // same merge shape as sub_140429ce0 (separate TU). Partial: transcribed from the decompiled control flow.
 
-extern "C" void sub_140fca080(void* p1, s64* p2 /* src: GUESS (high) */);
+extern "C" void sub_140fca080(void* unusedPrimary, s64* p2 /* src: GUESS (high) */);
 
 extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64* listHeadSlot /* src: GUESS (medium) */) {
     if (*listHeadSlot == 0) return;

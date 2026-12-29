@@ -23,11 +23,11 @@ struct EntryArray {
     unsigned int size;
 };
 }
-extern "C" void BGSWorldLocation_SaveGame(void* a1, BGSSaveGameBuffer* a2);
+extern "C" void BGSWorldLocation_SaveGame(void* self, BGSSaveGameBuffer* dst);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned int n, int elemSize, int endian);
 struct BGSLoadGameBuffer;
 struct TESForm;
-extern "C" TESForm* BGSWorldLocation_LoadGame(void* a1, BGSLoadGameBuffer* a2);
+extern "C" TESForm* BGSWorldLocation_LoadGame(void* self, BGSLoadGameBuffer* buf);
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);
 extern "C" void* CombatPathT_InitElementRange(void* arr, unsigned int oldSize, unsigned int count);

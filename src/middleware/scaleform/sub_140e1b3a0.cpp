@@ -89,24 +89,24 @@ inline unsigned rd8(char* s);
 }
 
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0: parse log (checks verbosity itself)
-extern "C" unsigned long long GFxLogBase_GFxStream_LogError(char* a1, long long a2, ...);  // 140d63480: error log
+extern "C" unsigned long long GFxLogBase_GFxStream_LogError(char* self, long long format, ...);  // 140d63480: error log
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
 extern "C" bool GFxStream_PopulateBuffer1(char* s);  // 140d78530
 extern "C" bool GFxStream_IsVerboseParse(char* s);  // 140d782a0
-extern "C" unsigned int GFxStream_ReadUInt(char* a1, int a2);  // 140d79a00: read bits
-extern "C" long long GFxStream_SetPosition(char* a1, int a2);  // 140d79cc0: seek (absolute)
-extern "C" unsigned int GFxStream_GetTagEndPosition(const char* a1);  // 140d78120: tag end position
-extern "C" char* GFxStream_ReadStringWithLength_79730(char* a1, char* a2);  // 140d79730: read a length-prefixed name
-extern "C" int GFxStream_ReadRect(char* a1, float* a2);  // 140d79150: read a RECT
-extern "C" void GArrayDataBase_Reserve_6d3a0(void** a1, void* a2, unsigned long long a3);  // 140d6d3a0
-extern "C" void GArrayDataBase_GPtr_GFxShapeBase_Resize(long long* a1, unsigned long long a2);  // 140e1ef90: resize the glyph array
+extern "C" unsigned int GFxStream_ReadUInt(char* self, int numBits);  // 140d79a00: read bits
+extern "C" long long GFxStream_SetPosition(char* self, int position);  // 140d79cc0: seek (absolute)
+extern "C" unsigned int GFxStream_GetTagEndPosition(const char* stream);  // 140d78120: tag end position
+extern "C" char* GFxStream_ReadStringWithLength_79730(char* self, char* heap);  // 140d79730: read a length-prefixed name
+extern "C" int GFxStream_ReadRect(char* self, float* rect);  // 140d79150: read a RECT
+extern "C" void GArrayDataBase_Reserve_6d3a0(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d6d3a0
+extern "C" void GArrayDataBase_GPtr_GFxShapeBase_Resize(long long* self, unsigned long long a2);  // 140e1ef90: resize the glyph array
 extern "C" void GArrayData_Resize_1ef10(void* self, unsigned long long n);  // 140e1ef10: resize the layout array
 extern "C" void* GFxShapeBase_ctor(void* self);  // 140e24930
-extern "C" void* GFxConstShapeNoStyles_Read(void* a1, void* a2, int a3, int a4, char a5, long long a6);  // 140e2a480
+extern "C" void* GFxConstShapeNoStyles_Read(void* self, void* a2, int tagType, int lenInBytes, char withStyle, long long allocator);  // 140e2a480
 extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370: AddRef
-extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0: Release
+extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0: Release
 extern "C" void GFxFontData_ReadCodeTable(char* a1, char* a2);  // 140e1d800: read the code table
-extern "C" unsigned int* GHashSetBase_Add_17900(long long* a1, long long a2, long long a3, long long a4);  // 140e17900
+extern "C" unsigned int* GHashSetBase_Add_17900(long long* table, long long heapOwner, long long item, long long hash);  // 140e17900
 extern "C" char vtbl_141a3e130[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a3e1c8[];  // "reading DefineFont\n"

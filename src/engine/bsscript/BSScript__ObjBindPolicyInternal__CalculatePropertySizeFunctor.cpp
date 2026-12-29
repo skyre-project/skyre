@@ -16,9 +16,9 @@ extern "C" void BSFixedString_Release(void* str);
 extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" void BSTArrayBase_dtor_e0ca0();
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
-extern "C" unsigned int GetVariantSerializedSize(void* a1, void* a2);
-extern "C" void BSScript_SimpleValue_dtor(void* a1);
-extern "C" char BSScript_BoundScript_SimpleValue_AsArray(void* a1, ScriptVariableRange* a2);
+extern "C" unsigned int GetVariantSerializedSize(void* serializer, void* variable);
+extern "C" void BSScript_SimpleValue_dtor(void* self);
+extern "C" char BSScript_BoundScript_SimpleValue_AsArray(void* self, ScriptVariableRange* dstArray);
 // 141497700
 namespace {
 struct ScrapVec {

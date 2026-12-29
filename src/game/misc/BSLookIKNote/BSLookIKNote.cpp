@@ -19,9 +19,9 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a5c870[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void BSAnimNote_CopyMembers(char* a1, void* b, long long c);  // 140f8a7b0
+extern "C" void BSAnimNote_CopyMembers(char* self, void* b, long long c);  // 140f8a7b0
 extern "C" unsigned char BSAnimNote_ParseTextKey(char* a, char* b);  // 140f8a810
-extern "C" bool NiString_ToFloat(const char** a1, float* a2);  // 14156cc90
+extern "C" bool NiString_ToFloat(const char** self, float* a2);  // 14156cc90
 extern "C" void NiString_ctor_6b660(void* a, void* b);  // 14156b660
 extern "C" void NiString_dtor(void* a);  // 14156b700
 namespace {

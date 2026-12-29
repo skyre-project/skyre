@@ -134,14 +134,14 @@ struct IAllocatorFunctor {
 }
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
-extern "C" void BSTArray_ReleaseRefEntries(void* a1, bool a2);  // 140575d80
-extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" void BSTArray_ReleaseRefEntries(void* self, bool a2);  // 140575d80
+extern "C" void* std_shared_ptr_assign_8eec0(void** dest, void** src);  // 14058eec0
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" void* BSPlatform_BSContentDetails_GetImage120(char* a1, unsigned long long* a2, unsigned int a3);  // 1412768e0
+extern "C" void* BSPlatform_BSContentDetails_GetImage120(char* self, unsigned long long* out, unsigned int a3);  // 1412768e0
 namespace {
 
 struct RefCtrl {
@@ -288,7 +288,7 @@ struct IAllocatorFunctor_1415bcc00 {
 };
 }
 extern "C" char vtbl_1417efb40[];
-extern "C" void ScrapArray_Clear_0e050(char* a1, char a2);  // 14010e050
+extern "C" void ScrapArray_Clear_0e050(char* array, char freeStorage);  // 14010e050
 namespace {
 __forceinline IAllocatorFunctor_1415bcc00::~IAllocatorFunctor_1415bcc00() noexcept {
     vtbl = vtbl_1417e1408;

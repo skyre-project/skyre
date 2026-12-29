@@ -9,7 +9,7 @@ struct Opaque_1407cf370_arg2;
 
 // Opaque_1407cf370_value: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407cf370_value;
-extern "C" void PlayerCamera_StartAnimatedMode(PlayerCamera* a1, void* a2, bool a3);  // 1408f9fd0
+extern "C" void PlayerCamera_StartAnimatedMode(PlayerCamera* self, void* a2, bool a3);  // 1408f9fd0
 extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];

@@ -64,21 +64,21 @@ struct Lifo {
 using Arena = Lifo;
 }
 
-extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* a1);  // 140a9f0e0
+extern "C" void* hkaPose_getSyncedPoseLocalSpace(void* pose);  // 140a9f0e0
 extern "C" void* hkaPose_getSyncedPoseModelSpace(void* a1);  // 140a9f100
-extern "C" long long hkaPose_accessSyncedPoseModelSpace(void* a1);  // 140aa00a0
-extern "C" void hkaPose_accessUnsyncedPoseModelSpace(void* a1);  // 140aa0110
+extern "C" long long hkaPose_accessSyncedPoseModelSpace(void* self);  // 140aa00a0
+extern "C" void hkaPose_accessUnsyncedPoseModelSpace(void* self);  // 140aa0110
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, int64_t a2, int64_t a3, void* a4, int a5);  // 140becaa0
-extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int a1, long long a2, __int64 a3, __int64 a4);  // 140bf1250
-extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int a1, long long a2, long long a3, long long a4);  // 140bf1410
-extern "C" void hkaSkeletonUtils_transformWorldPoseToLocalPose(int a1, int64_t a2, void* a3, void* a4, void* a5);  // 140bf1930
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, int64_t poseA, int64_t poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
+extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, long long parentIndices, __int64 poseLocal, __int64 poseWorldOut);  // 140bf1250
+extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, long long parentIndices, long long poseWorld, long long poseLocalOut);  // 140bf1410
+extern "C" void hkaSkeletonUtils_transformWorldPoseToLocalPose(int numTransforms, int64_t parentIndices, void* worldFromModel, void* poseWorld, void* poseLocalOut);  // 140bf1930
 extern "C" void hkaRagdollInstance_getApproxCurrentPoseWorldSpace(char* self, void* arg);  // 140bf3ed0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" void bhkRagdollController_SetRagdollEnabled(char* a1, bool a2);  // 14106d290
+extern "C" void bhkRagdollController_SetRagdollEnabled(char* self, bool a2);  // 14106d290
 
 extern "C" __m128 DAT_14183dd50;
 extern "C" __m128 DAT_1419ba4b0;

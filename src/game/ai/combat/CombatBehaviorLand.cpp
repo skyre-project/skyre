@@ -75,14 +75,14 @@ namespace {
 extern "C" unsigned* ExtraDataList_GetForcedLandingMarker(void* list, unsigned* out);  // 1401722a0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(char* p1);  // 1402e66e0
+extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(char* self);  // 1402e66e0
 extern "C" unsigned char Actor_GetInjured(char* self);  // 140673c80
 extern "C" char* Actor_FindClosestLandingZone(char* actor, void* a2, bool a3, bool a4);  // 14067ef20
-extern "C" __int64 Actor_FindClosestLandingZones(char* a1, unsigned* a2, void** a3, void** a4);  // 14067f090
+extern "C" __int64 Actor_FindClosestLandingZones(char* self, unsigned* a2, void** a3, void** a4);  // 14067f090
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void* CombatPathUtilities_CreateLandingPath_ed8d0(char* a1, char* a2, unsigned a3, int a4);  // 1408ed8d0
+extern "C" void* CombatPathUtilities_CreateLandingPath_ed8d0(char* self, char* ref, unsigned a3, int a4);  // 1408ed8d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float DAT_1417ed6a8;
 extern "C" PlayerCharacter* DAT_143230778;

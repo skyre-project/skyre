@@ -229,7 +229,7 @@ struct ScrapArray {
 static_assert(sizeof(ScrapArray) == 0x20, "retail size");
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" unsigned int BSNavmesh_GetGridIndicesForTriangle(void* obj, unsigned short w, void* out);  // 1411e71f0
-extern "C" bool BSPathingLOSGridCell_SetLocationSeen(void* p, void* a2, bool a3);  // 141202030
+extern "C" bool BSPathingLOSGridCell_SetLocationSeen(void* p, void* query, bool value);  // 141202030
 extern "C" void* vtbl_141ac1de8[];
 extern "C" void operator_delete_sized(__int64 aw1, ...);  // 1415a743c
 // 1415a743c

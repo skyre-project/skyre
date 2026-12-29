@@ -20,8 +20,8 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140e152e0(Struct_140e152e0_p* a1) {
-    Struct_140e152e0_p* p = a1;
+extern "C" void sub_140e152e0(Struct_140e152e0_p* binding /* src: GUESS (low) */) {
+    Struct_140e152e0_p* p = binding;
     if (p->unk10) {
         uint64_t n = p->unk08;
         void** e = (void**)p->unk10;

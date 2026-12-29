@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a172e0[];
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkDataWorldDict_ObjectTracker_ctor(void* obj, void* a2);  // 140c5cf10
+extern "C" void* hkDataWorldDict_ObjectTracker_ctor(void* obj, void* mall);  // 140c5cf10
 namespace {
 // Struct_140c5bd30_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5bd30_v2 {

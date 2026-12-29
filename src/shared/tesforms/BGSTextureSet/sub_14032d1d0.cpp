@@ -43,7 +43,7 @@ extern "C" void TESForm_LoadVMData(char* self, TESFile* form);  // 1401e6640
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
 extern "C" void* DecalData_ctor(void* self);  // 14032dff0
-extern "C" char DecalData_Load(char* a1, TESFile* a2);  // 14032e070
+extern "C" char DecalData_Load(char* self, TESFile* file);  // 14032e070
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

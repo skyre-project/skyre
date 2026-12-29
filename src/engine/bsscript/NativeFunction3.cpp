@@ -197,7 +197,7 @@ __forceinline unsigned int Get_rawType(unsigned int* p) {
 struct Variant_140a5ab00;
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
 extern "C" long long BSScript_TypeTraits_TESNPC_GetFromStackFrame(void* self, unsigned zero, unsigned idx, void* a3);  // 140a56ea0
-extern "C" void sub_140a51da0(unsigned long long* out, void* v, void* a3);
+extern "C" void sub_140a51da0(unsigned long long* out, void* v, void* scriptIVirtualMachine);
 namespace {
 struct Variant_140a5ad20;
 }

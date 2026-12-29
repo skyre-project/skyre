@@ -153,9 +153,9 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
 extern "C" long long* hkaDefaultAnimationControl_ctor_f5ca0(long long* self, long long a, char flag, unsigned c);  // 140bf5ca0
-extern "C" float hkbClipGenerator_getDurationLocalTime(char* a1);  // 140ae9710
-extern "C" float hkbClipGenerator_computeSpeed(char* a1);  // 140aea5c0
-extern "C" long long hkbClipGenerator_processCyclicTriggersNoLoop(char* a1, float f1, float f2, bool b, long long a5, long long a6);  // 140ae9f10
+extern "C" float hkbClipGenerator_getDurationLocalTime(char* self);  // 140ae9710
+extern "C" float hkbClipGenerator_computeSpeed(char* self);  // 140aea5c0
+extern "C" long long hkbClipGenerator_processCyclicTriggersNoLoop(char* self, float f1, float f2, bool b, long long a5, long long a6);  // 140ae9f10
 struct RingBuf {
     char* data;
     int32_t cap;
@@ -166,7 +166,7 @@ struct RingBuf {
     uint8_t useTable;
 };
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
-extern "C" int64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a1, int64_t a2, int64_t a3);  // 140aa6960
+extern "C" int64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* table, int64_t key, int64_t defaultVal);  // 140aa6960
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);  // 140acb130
 namespace {
 struct EventRec {

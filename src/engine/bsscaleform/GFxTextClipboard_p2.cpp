@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140d9d5b0_self) == 0x40, "Struct_140d9d5b0_self layo
 extern "C" void GRefCountNTSImpl_Release(void* p);
 extern "C" void GFxWStringBuffer_SetString_2e800(void* p, void* a, void* b);
 extern "C" void* GFxTextAllocator_ctor(void* a, void* b, bool c);
-extern "C" void** GFxStyledText_ctor_3b120(void** t, char* p2);
+extern "C" void** GFxStyledText_ctor_3b120(void** t, char* table);
 extern "C" long long Scaleform_Render_Text_StyledText_CopyStyledText(void* a, void* b, int c, long long d);
 extern "C" char DAT_143275ae0[];
 extern "C" char DAT_141a273a8[];

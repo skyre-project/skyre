@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140e48b30_self) == 0x188, "Struct_140e48b30_self lay
 }
 
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(long long* param_1, unsigned int param_2, unsigned int param_3);  // 140e33810
+extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(long long* self, unsigned int start, unsigned int count);  // 140e33810
 
 extern "C" void sub_140e48b30(GFxTextDocView* self /* src: GUESS (high) */) {
     void* owned10 = self->pDocument;  // src: GUESS (medium)

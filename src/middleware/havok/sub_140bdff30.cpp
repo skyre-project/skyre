@@ -171,8 +171,9 @@ inline bool lookup(char* map, unsigned long long key, unsigned hash, unsigned* o
 }
 
 struct Opaque_140bdff30_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* a1, int a2, long long a3, char* a4, char a5) {
-    long long result = (long long)hkbCharacter_accessAnimationBindingSet(a1);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low) */, int a2, long long a3, char* table /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+    long long result = (long long)hkbCharacter_accessAnimationBindingSet(cont);
     Struct_140bdff30_v9* v9;
     if (result) {
         result = ((Struct_140bdff30_result*)result)->unk10;
@@ -182,8 +183,8 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* a1, int a2, long long a3
     }
     Struct_140bdff30_v10* v10 = 0;
     if (a3) {
-        unsigned long long v11 = hkClass_getName(g_hkClass_2);
-        result = hkRootLevelContainer_findObjectByType((long long*)a3, (void*)v11, 0);
+        unsigned long long typeName = hkClass_getName(g_hkClass_2);
+        result = hkRootLevelContainer_findObjectByType((long long*)a3, (void*)typeName, 0);
         if (result) {
             if (((Struct_140bdff30_result*)result)->unk38 > 0) {
                 result = ((Struct_140bdff30_result*)result)->unk30;
@@ -193,7 +194,7 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* a1, int a2, long long a3
     }
     if (!v9) return result;
     v9->unk10 = (long long)v10;
-    if (!a5 || !v10) return result;
+    if (!flag || !v10) return result;
     Struct_140bdff30_v12* v12 = v10->unk18;
     if (!v12) return result;
     unsigned int nOuter = v12->unk30;
@@ -214,7 +215,7 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* a1, int a2, long long a3
             unsigned int idx = 0xFFFFFFFFu;
             unsigned h43;
             BSCRC32_CRC_8Bytes(&h43, (unsigned long long)key42);
-            bool found = lookup(a4, (unsigned long long)key42, h43, &idx);
+            bool found = lookup(table, (unsigned long long)key42, h43, &idx);
             if (found) {
                 int w = v16->unk00;
                 int cnt = v9->unk20;
@@ -242,7 +243,7 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* a1, int a2, long long a3
                     BSFixedString_ctor_b0f90(&key47, dest);
                     unsigned h44;
                     BSCRC32_CRC_8Bytes(&h44, (unsigned long long)key47);
-                    bool found2 = lookup(a4, (unsigned long long)key47, h44, &idx);
+                    bool found2 = lookup(table, (unsigned long long)key47, h44, &idx);
                     if (found2) {
                         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                         char* alloc = (char*)tls->heap;

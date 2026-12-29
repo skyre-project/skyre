@@ -25,7 +25,7 @@ struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" long long sub_1412bfd60(Struct_1412bfd60_a1* a1, Rec* a2, Struct_1412bfd60_a3* a3) {
+extern "C" long long sub_1412bfd60(Struct_1412bfd60_a1* a1, Rec* src /* src: GUESS (medium) */, Struct_1412bfd60_a3* a3) {
     long long r = -1;
     try {
         char* obj = a1->unk00;
@@ -42,14 +42,14 @@ extern "C" long long sub_1412bfd60(Struct_1412bfd60_a1* a1, Rec* a2, Struct_1412
                 char* h = a3->unk38;
                 if (h)
                     v14 = (*(void* (**)(void*, void*))(*(char**)h))(h, v13);
-                Rec* t = BSPlatform_ContentId_ContentId_Copy((Rec*)v12, a2);
+                Rec* t = BSPlatform_ContentId_ContentId_Copy((Rec*)v12, src);
                 r = (*(long long (**)(void*, void*, void*))(*(char**)r14 + 0x70))(r14, t, v13);
             }
         }
     } catch (...) {
         throw;
     }
-    BSPlatform_ContentId_dtor((char*)a2);
+    BSPlatform_ContentId_dtor((char*)src);
     char* o = a3->unk38;
     if (o) {
         (*(void (**)(void*, bool))(*(char**)o + 0x20))(o, o != (char*)a3);

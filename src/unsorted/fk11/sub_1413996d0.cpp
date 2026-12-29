@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_1413996d0_arr) == 0x28, "Struct_1413996d0_arr layout
 
 extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
-extern "C" void* std_Move(void* a1, void* a2, void* a3);  // 14138ed70
-extern "C" void* FixedVector_erase_9bae0(void* a1, const void* a2, const void* a3);  // 14139bae0
+extern "C" void* std_Move(void* first, void* last, void* to);  // 14138ed70
+extern "C" void* FixedVector_erase_9bae0(void* self, const void* first, const void* last);  // 14139bae0
 
 namespace {
 struct LockGuard {

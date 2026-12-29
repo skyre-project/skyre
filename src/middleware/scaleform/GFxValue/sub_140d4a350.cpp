@@ -12,15 +12,15 @@ struct Struct_140d4a350_MovieLevels {
 };
 }
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
-extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool a2);  // 140d35f00
-extern "C" long long GFxMovieRoot_GetTopMostEntity(char* a1, float* a2, int a3, bool a4, long long a5);  // 140d48ea0
+extern "C" bool GFxASCharacter_IsUsedAsMask(void* a1, bool flag);  // 140d35f00
+extern "C" long long GFxMovieRoot_GetTopMostEntity(char* self, float* mouse, int controller, bool testsAll, long long ignored);  // 140d48ea0
 
-extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, int a5) {
+extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, int controller /* src: GUESS (medium) */) {
     float outX = a3;
     float outY = a4;
 
@@ -63,7 +63,7 @@ extern "C" bool sub_140d4a350(GFxMovieRoot* a1, float* a2, float a3, float a4, i
         bool alwaysCheck = (*(bool(__fastcall**)(char*))(*(char**)entry + 0x10))(entry);
         if (alwaysCheck || (bounds[2] >= ptOut[0] && ptOut[0] >= bounds[0] && bounds[3] >= ptOut[1] && ptOut[1] >= bounds[1])) {
             char* target = (*(char*(__fastcall**)(char*))(*(char**)entry + 0xA8))(entry);
-            hitObj = (void*)GFxMovieRoot_GetTopMostEntity(target, ptIn, a5, true, 0);
+            hitObj = (void*)GFxMovieRoot_GetTopMostEntity(target, ptIn, controller, true, 0);
             if (hitObj)
                 break;
         }

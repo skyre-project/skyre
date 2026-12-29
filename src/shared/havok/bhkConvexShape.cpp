@@ -32,7 +32,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char DAT_141827fe0[];
 extern "C" int DAT_1433378e0;
 extern "C" void** bhkSphereRepShape_dtor_83b90(bhkSphereRepShape* self);  // 141083b90
-extern "C" void* bhkShape_LoadBinary(void* a1, NiStream* a2);  // 141082cf0
+extern "C" void* bhkShape_LoadBinary(void* self, NiStream* stream);  // 141082cf0
 extern "C" float DAT_141b5bde4;
 extern "C" long long bhkShape_SaveBinary(bhkShape* shape /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
 

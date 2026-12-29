@@ -50,7 +50,7 @@ struct IAllocatorFunctor {
 extern "C" TESFile* TESDataHandler_GetListFile(TESDataHandler* self, const char* name);  // 1401bd730
 extern "C" unsigned long long TESFile_CheckMastersPresent(TESFile* self);  // 1401cc4e0
 extern "C" bool TESFile_GetChecked(TESFile* a);  // 1401ce510
-extern "C" char BSTArrayBase_CopyAssign(void* p1, void* p2);  // 140a6bbb0
+extern "C" char BSTArrayBase_CopyAssign(void* srcArr, void* dstArr);  // 140a6bbb0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0

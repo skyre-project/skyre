@@ -151,19 +151,20 @@ extern "C" char vtbl_141a3fa38[];
 extern "C" char vtbl_141a3fab0[];
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" void GStringLH_ctor_fd1b0(void* a1);  // 140cfd1b0
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** a1, void* a2, unsigned long long a3);  // 140deb4f0
+extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
+extern "C" void GArrayDataBase_Reserve_8_eb4f0(void** array, void* a2, unsigned long long newCapacity);  // 140deb4f0
 extern "C" void* GFxMovieStats_ctor(void* self);  // 140e57e60
 extern "C" void GFxAmpMovieFunctionTreeStats_Read(void* a1, void* a2, unsigned int a3);  // 140e5cd10
 extern "C" void sub_140e5d1d0(void* a1, void* a2, unsigned int a3);
-extern "C" void Node_Load(void* a1, void* a2, unsigned int a3);  // 140e5d570
+extern "C" void Node_Load(void* record, void* reader, unsigned int version);  // 140e5d570
 extern "C" void GFxAmpMovieSourceLineStats_Read(void* a1, void* a2, unsigned int a3);  // 140e5da80
-extern "C" void GFxMovieStats_Read(void* a1, void* a2, unsigned int a3);  // 140e5ec40
-extern "C" void GArrayDataBase_Reserve_5f480(void** a1, void* a2, unsigned long long a3);  // 140e5f480
-extern "C" void BSTArrayBase_Resize_5fc50(__int64* a1, __int64 a2, unsigned __int64 a3);  // 140e5fc50
-extern "C" void BSTArray_Resize_5fcf0(char* a1, void* a2, unsigned long long a3);  // 140e5fcf0
+extern "C" void GFxMovieStats_Read(void* self, void* file, unsigned int version);  // 140e5ec40
+extern "C" void GArrayDataBase_Reserve_5f480(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140e5f480
+extern "C" void BSTArrayBase_Resize_5fc50(__int64* vec, __int64 a2, unsigned __int64 newSize);  // 140e5fc50
+extern "C" void BSTArray_Resize_5fcf0(char* self, void* a2, unsigned long long newCount);  // 140e5fcf0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
     uint64_t unk10;
     ReadVal(text, unk10);
@@ -510,9 +511,9 @@ extern "C" void sub_140e5e100(Struct_140e5e100_a1* self, Stream* text /* src: GU
                 if (fontNameLength) {
                     uint64_t cnt = fontNameLength;
                     do {
-                        int8_t v152;
-                        ReadVal(text, v152);
-                        GString_AppendChar((unsigned long long*)&elem->unk20, (unsigned int)(int)v152);
+                        int8_t character;
+                        ReadVal(text, character);
+                        GString_AppendChar((unsigned long long*)&elem->unk20, (unsigned int)(int)character);
                         --cnt;
                     } while (cnt);
                 }

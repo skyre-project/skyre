@@ -84,7 +84,7 @@ struct IterRecord {
 
 }  // namespace
 
-extern "C" void* GFxPathData_EdgesIterator_ctor(void* a1, void* a2);  // 140e24520
+extern "C" void* GFxPathData_EdgesIterator_ctor(void* self, void* pathDataPathsIterator);  // 140e24520
 extern "C" char GFxPathData_PathsIterator_EdgesIterator_GetEdge(void* s, void* out, char half);  // 140e27bd0
 extern "C" short GFxPathData_PathsIterator_Skip(void* p);  // 140e2bb90
 

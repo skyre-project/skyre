@@ -3,9 +3,9 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" long long BSTHashMap_Resize_9ed70(void* a1, long long a2, unsigned long long a3);  // 140d9ed70
+extern "C" long long BSTHashMap_Resize_9ed70(void* tablePtr, long long a2, unsigned long long newCapacity);  // 140d9ed70
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0: GFx::String::Assign
-extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(void* a1, void* a2);  // 140d8c630: BSScaleform::RecordCopyCtor
+extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(void* dst, void* src);  // 140d8c630: BSScaleform::RecordCopyCtor
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 

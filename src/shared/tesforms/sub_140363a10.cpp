@@ -8,7 +8,7 @@ struct TESObjectREFR;
 // Opaque_140363a10_resolverOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140363a10_resolverOut;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char IsLastIdlePlayed_Condition(TESObjectREFR* a1, long long a2, long long a3, void* a4);  // 140339440
+extern "C" char IsLastIdlePlayed_Condition(TESObjectREFR* a1, long long a2, long long a3, void* outResult);  // 140339440
 
 extern "C" char sub_140363a10(
     SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */,

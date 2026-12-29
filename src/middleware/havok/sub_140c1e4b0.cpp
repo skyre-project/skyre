@@ -167,7 +167,7 @@ extern "C" void sub_140c55610(int link, int row, char* motors, char* work);
 extern "C" void hkSolver_PoweredChain_ForwardSweep(ChainCtx* ctx, char* temps);  // 140c55760
 extern "C" void hkpPoweredChainSolver_findRowToFree(ChainCtx* ctx, int* link, int* row, int* flag, char* motors);  // 140c55a30
 extern "C" void hkSolver_PoweredChain_FindWorstLimit(ChainCtx* ctx, int* link, int* row, int* flag, char* motors);  // 140c55840
-extern "C" __m128i* sub_140c54d80(int a1, int a2, char* a3, char* a4);
+extern "C" __m128i* sub_140c54d80(int numDone, int numConstraints, char* motorsState, char* schemas);
 extern "C" void sub_140c55660(int link, int row, ChainCtx* ctx, char* work);
 
 extern "C" void sub_140c1e4b0(__m128* info, Struct_140c1e4b0_st* st, __int64 accums, Struct_140c1e4b0_sc* sc, float* results) {

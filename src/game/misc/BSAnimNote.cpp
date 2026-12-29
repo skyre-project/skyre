@@ -6,7 +6,7 @@
 #include "types/NiObject.h"
 #include "types/NiCloningProcess.h"
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 namespace {
 // Struct_140f8a7b0_src: the part of an object this function uses; src: SHAPE (a view, class not known)

@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_141593c70_p) == 0xC, "Struct_141593c70_p layout");
 }
 // sub_141593c70: BSTArray<12-byte elem>::resize(newSize): grow capacity if needed, zero-fill new tail, set size; returns success.
 extern "C" bool BSScrapArrayAllocator_Allocate(void* arr, int cap, int elemSize);  // 140ce1010: BSScrapArray::Init
-extern "C" bool BSScrapArrayAllocator_Reallocate(void* arr, unsigned int cap, unsigned int oldSize, unsigned int a4, unsigned int a5, unsigned int elemSize);  // 140ce10a0: BSScrapArray::Grow
+extern "C" bool BSScrapArrayAllocator_Reallocate(void* arr, unsigned int cap, unsigned int oldSize, unsigned int gap, unsigned int copyBackCount, unsigned int elemSize);  // 140ce10a0: BSScrapArray::Grow
 extern "C" void sub_141593bb0(void* arr, unsigned from, unsigned count);
 
 namespace {

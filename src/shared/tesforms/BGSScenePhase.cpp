@@ -42,7 +42,7 @@ struct Obj {
 }
 namespace {
 }
-extern "C" long long TESCondition_InitItem(long long a1, TESForm* a2);  // 1404a6940
+extern "C" long long TESCondition_InitItem(long long self, TESForm* apOwner);  // 1404a6940
 namespace {
 // Struct_1403adcc0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403adcc0_holder {

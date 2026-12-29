@@ -21,7 +21,7 @@ extern "C" char* DAT_1431df300;
 extern "C" char* DAT_143230778;
 extern "C" char DAT_1432755f0[];
 extern "C" void BGSEntryPoint_HandleEntryPoint(int, void*, void*, void*);  // 14038cff0
-extern "C" void Actor_HeavyBreath(Actor* p1, unsigned int p2, char p3);  // 14068ec90
+extern "C" void Actor_HeavyBreath(Actor* self, unsigned int p2, char p3);  // 14068ec90
 extern "C" void PlayerCharacter_AddPlayerAction(PlayerCharacter* self, int idx, TESObjectREFR* obj);  // 140756d20
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(BSTimer* self, float scale, bool force);  // 140ce3970
 extern "C" char DAT_141937e30[];

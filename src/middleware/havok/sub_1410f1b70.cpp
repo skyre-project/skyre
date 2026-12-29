@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_1410f1b70_a1) == 0x18, "Struct_1410f1b70_a1 layout")
 }
 extern "C" void hkgpConvexHullImpl_ensureContainment(void* p, long long, long long);  // 1410fce80
 
-extern "C" long long sub_1410f1b70(Struct_1410f1b70_a1* hull /* src: GUESS (medium) */, long long a2, long long a3) {
-    hkgpConvexHullImpl_ensureContainment(hull->unk10, a2, a3);
+extern "C" long long sub_1410f1b70(Struct_1410f1b70_a1* hull /* src: GUESS (medium) */, long long a2, long long points /* src: GUESS (medium) */) {
+    hkgpConvexHullImpl_ensureContainment(hull->unk10, a2, points);
     return a2;
 }

@@ -5,9 +5,9 @@
 extern "C" unsigned short bnet_ParseHex4(const char* p);  // 14128edf0
 extern "C" void FixedString_Append_70cc0(void* out, const void* src, unsigned long long n);  // 141270cc0
 
-extern "C" void sub_1413bf9e0(long long* a1, void* a2) {
-    const char* p = (const char*)a1[0];
-    const char* endp = p + a1[1];
+extern "C" void sub_1413bf9e0(long long* text /* src: GUESS (medium) */, void* a2) {
+    const char* p = (const char*)text[0];
+    const char* endp = p + text[1];
     bool esc = false;
     if (p == endp) return;
     for (; p != endp; ++p) {

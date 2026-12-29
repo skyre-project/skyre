@@ -4,7 +4,7 @@
 #include "types/hkpTriggerVolume.h"
 #include "skd_derived.h"
 
-extern "C" uint64_t hkpTriggerVolume_addEvent(hkpTriggerVolume* a1, void* a2, int a3);  // 140ba4900
+extern "C" uint64_t hkpTriggerVolume_addEvent(hkpTriggerVolume* self, void* obj, int val);  // 140ba4900
 
 namespace {
 struct PairArg {

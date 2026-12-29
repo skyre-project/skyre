@@ -301,7 +301,7 @@ struct TagScope_1406236e0 {
     ~TagScope_1406236e0() { *slot = old; }
 };
 }
-extern "C" void BGSSaveLoadManager_DestroyMembers(char* a1);  // 140614570
+extern "C" void BGSSaveLoadManager_DestroyMembers(char* entryStrings);  // 140614570
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
@@ -313,7 +313,7 @@ struct Struct_140623a00_node {
 };
 static_assert(sizeof(Struct_140623a00_node) == 0x18, "Struct_140623a00_node layout");
 }
-extern "C" void BSTHashMap_dtor_2bf20(char* a1);  // 14062bf20
+extern "C" void BSTHashMap_dtor_2bf20(char* self);  // 14062bf20
 extern "C" unsigned char SaveCharacterID_Equal(char* a, char* b);  // 140632c40
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
@@ -413,14 +413,14 @@ static_assert(sizeof(Struct_140624ff0_v15) == 0xAA8, "Struct_140624ff0_v15 layou
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" Struct_140be0b90* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
+extern "C" Struct_140be0b90* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
 extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(void* self, const char* str, int initArg);  // 140614490
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(BSSaveDataSystemUtilityFile* src, BGSSaveLoadFileEntry* dst);  // 14061ee40
 extern "C" int BSprintf(char* Format, ...);  // 14062e600
-extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPolicy_Set(void* a1, const char* a2, int a3);  // 140630570
-extern "C" void BSMaxSizeString_Set(void* a1, const char* a2, int a3);  // 1406306b0
+extern "C" void BSStringT_char_1024_FixedLengthMemoryManagementPolicy_Set(void* self, const char* text, int capacity);  // 140630570
+extern "C" void BSMaxSizeString_Set(void* self, const char* str, int maxLen);  // 1406306b0
 extern "C" bool BSFixedString_IsEmpty(char* a);  // 140eb1270
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoRead(char* self, void* buf, unsigned size, unsigned long long* out);  // 140ec0590
 extern "C" int BSSystemFile_DoGetSize(char* self, long long* out);  // 140ec0710
@@ -428,7 +428,7 @@ extern "C" Struct_140ec0af0* BSSystemDir_ctor(char* self, const char* path);
 extern "C" void BSFindFile_dtor(void* self);  // 140ec0b30
 extern "C" unsigned BSSystemDir_NextEntry(char* self, bool* done);  // 140ec0ce0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" __int64 BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility* self, __int64 a2, __int64 a3, unsigned char a4);  // 14159aad0
+extern "C" __int64 BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility* self, __int64 outFile, __int64 a3, unsigned char mode);  // 14159aad0
 extern "C" char* BSSaveDataRequest_Ctor(char* a, char* b, char* c, char* d);  // 14159b3b0
 extern "C" char* sub_14159daf0();
 extern "C" unsigned char DAT_1420b54d0;
@@ -519,7 +519,7 @@ extern "C" float DAT_1420baf18;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BGSSaveLoadRequest_ctor(bgs__saveload__Request* self, int flags, int id);  // 140632b30
 extern "C" __int64 BGSSaveLoadManager_Thread_RequestTask(char* self, void* pp);  // 14062a160
-extern "C" void* bgs_saveload_LoadEntryRequest_delete(void* a1, unsigned char a2);  // 14062df80
+extern "C" void* bgs_saveload_LoadEntryRequest_delete(void* self, unsigned char flag);  // 14062df80
 extern "C" char DAT_14190ac18[];
 namespace {
 struct RefHold {
@@ -537,13 +537,13 @@ extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 extern "C" bool sub_140665fc0();
 extern "C" void sub_140665f80();
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" void BSSaveDataRequest_SetIgnoreMissingContent(void* a1, char a2);  // 14159b440
+extern "C" void BSSaveDataRequest_SetIgnoreMissingContent(void* obj, char flag);  // 14159b440
 extern "C" void BSSaveDataRequest_SetField8(void* a, unsigned int b);  // 14159b420
 extern "C" void MemoryManager_CleanCompactingStore(char* self, unsigned char a);  // 140cdd6d0
-extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* a1);  // 140614660
+extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* self);  // 140614660
 extern "C" long long RevertUIFromBadSave();  // 140627b20
 extern "C" void sub_14065c460(void* a1);
-extern "C" bool BGSSaveLoadManager_LoadGame(BGSSaveLoadManager* a1, void* a2, unsigned a3, unsigned char a4, unsigned char a5, unsigned a6);  // 140627de0
+extern "C" bool BGSSaveLoadManager_LoadGame(BGSSaveLoadManager* self, void* a2, unsigned a3, unsigned char a4, unsigned char a5, unsigned a6);  // 140627de0
 extern "C" char DAT_14219e5f6;
 extern "C" int DAT_143230008;
 extern "C" unsigned char DAT_14323000c;
@@ -652,8 +652,8 @@ extern "C" unsigned long long TES_ShowLoadingMenu(char freeze, BGSLocation* arg,
 extern "C" void TESWaterSystem_ResetWaterDisplacementSimulation(char* a);  // 14052af40
 extern "C" void ScriptLocals_ClearOptimizations(void);  // 140342a00
 extern "C" void Script_ClearOptimizations(void);  // 140346440
-extern "C" void ModelLoader_CancelAllFiles(long long param_1);  // 140197440
-extern "C" void VATS_QuitVATSPlayback(char* a1, bool a2, bool a3, bool a4);  // 140806b40
+extern "C" void ModelLoader_CancelAllFiles(long long self);  // 140197440
+extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
 extern "C" void VATS_SetMode(long long a, int b);  // 140805d50
 extern "C" void UI_CloseAllMenus(long long a);  // 14116b3b0
 extern "C" void BSPathManager_Update(char* a, int b);  // 1411f3950
@@ -690,24 +690,24 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
-extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
+extern "C" char BSTArray_BSFixedString_assign(BSTArr* src, BSTArr* dst);  // 140581c10
 extern "C" long long GetBethesdaPlatformState();  // 1406003c0
-extern "C" bool BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager* a1, char* a2, int a3);  // 140624d70
-extern "C" void sub_140629000(BGSSaveLoadManager* a1, ArrayHeader* a2, char* a3);
-extern "C" char* ConstructMissingContentLists(char* a1);  // 14062b9d0
-extern "C" long long BSTArray_dtor_2bbc0(void** a1);  // 14062bbc0
-extern "C" unsigned sub_14062e3f0(char* a1, char** a2);
-extern "C" void FormatContentNamesToBSString(void* a1, BSStr* a2, char a3);  // 140630bb0
-extern "C" void FormatStringArrayToBSString(void* a1, BSStr* a2, char a3);  // 140630f40
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
+extern "C" bool BGSSaveLoadManager_SetMostRecentSaveGame(BGSSaveLoadManager* self, char* src, int value);  // 140624d70
+extern "C" void sub_140629000(BGSSaveLoadManager* self, ArrayHeader* a2, char* a3);
+extern "C" char* ConstructMissingContentLists(char* dst);  // 14062b9d0
+extern "C" long long BSTArray_dtor_2bbc0(void** self);  // 14062bbc0
+extern "C" unsigned sub_14062e3f0(char* arr, char** srcOpt);
+extern "C" void FormatContentNamesToBSString(void* entries, BSStr* str, char a3);  // 140630bb0
+extern "C" void FormatStringArrayToBSString(void* arr, BSStr* out, char clearFirst);  // 140630f40
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" char sub_14159b720(char* a1);
+extern "C" char sub_14159b720(char* self);
 extern "C" int DAT_141908e30;
 extern "C" int DAT_141908e34;
 extern "C" int DAT_141908e38;
@@ -836,14 +836,14 @@ extern "C" char DAT_1417e1408[];
 extern "C" char DAT_1420b55a8[];
 extern "C" unsigned int DAT_1420b5530;
 struct EventSource;
-extern "C" void BSThread_Close(void* a1);  // 140ce4190
-extern "C" void* sub_140967680(void* a1);
+extern "C" void BSThread_Close(void* self);  // 140ce4190
+extern "C" void* sub_140967680(void* listener);
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
-extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2);  // 1406309a0
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* item);  // 1406309a0
 extern "C" void BSThread_dtor_e3fe0(char* self) noexcept;  // 140ce3fe0
-extern "C" void sub_14062bb20(void** a1);
+extern "C" void sub_14062bb20(void** array);
 extern "C" void BSTScatterTable_BSFixedString_BSFixedString_dtor(char* self);  // 14062c000
-extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(char* a1, void (*a2)(void*, void*), bool a3);  // 14062ae20
+extern "C" void BSTScatterTableBase_unsigned_int_BSFixedString_KillTable(char* a1, void (*callback)(void*, void*), bool freeEntries);  // 14062ae20
 extern "C" void sub_14062be10(char* self);
 extern "C" void EmptyFunction_2f270(void* a1, void* a2);  // 14062f270
 extern "C" char vtbl_14190ad28[];

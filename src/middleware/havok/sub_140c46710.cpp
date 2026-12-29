@@ -20,7 +20,7 @@ extern "C" DWORD DAT_14325a844;
 extern "C" void* hkVectorN_setElements(void* dst, void* src, int n);  // 140c46bc0
 
 struct Opaque_140c46710_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140c46710(Struct_140c46710_a1* self, Opaque_140c46710_a2* a2, int size) {
+extern "C" char* sub_140c46710(Struct_140c46710_a1* self, Opaque_140c46710_a2* source /* src: GUESS (medium) */, int size) {
     self->unk08 = size;
     self->unk0C = 0;
     if (size > 0) {
@@ -29,7 +29,7 @@ extern "C" char* sub_140c46710(Struct_140c46710_a1* self, Opaque_140c46710_a2* a
         hkMemoryAllocator* obj = tls->heap;
         void* unk00 = obj->blockAlloc(0x10 * numQuads);
         self->unk00 = unk00;
-        hkVectorN_setElements(unk00, a2, size);
+        hkVectorN_setElements(unk00, source, size);
         self->unk0C = 0x80000000u;
     }
     return (char*)self;

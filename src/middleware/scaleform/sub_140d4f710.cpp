@@ -54,16 +54,16 @@ struct Struct_140d4f710_proxy {
 };
 static_assert(sizeof(Struct_140d4f710_proxy) == 0x10, "Struct_140d4f710_proxy layout");
 }
-extern "C" void GASSelection_QueueSetFocus(void* a1, void* a2, unsigned a3, unsigned a4);  // 140dc5be0
+extern "C" void GASSelection_QueueSetFocus(void* environment, void* newFocus, unsigned controllerIdx, unsigned fmt);  // 140dc5be0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GFxASCharacter* GFxIMEManager_HandleFocus(void*, char*, void*, void*, void*);  // 140dd4cc0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharacter* a3, unsigned a4, unsigned a5) {
+extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharacter* a3, unsigned controllerIdx /* src: GUESS (medium) */, unsigned fmt /* src: GUESS (medium) */) {
     char* newFocus = (char*)a2;
     Struct_140d4f710_cur* cur = 0;
-    unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)a1 + a4))->unk2B4C + 0x7b;
+    unsigned long long group = (unsigned long long)((Struct_140d4f710_a1*)((char*)a1 + controllerIdx))->unk2B4C + 0x7b;
     char** slot = (char**)((char*)((Struct_140d4f710_a1_el*)a1)[group].unk00);
     Struct_140d4f710_proxy* proxy = (Struct_140d4f710_proxy*)*slot;
     if (proxy) {
@@ -90,9 +90,9 @@ extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharact
         }
         if (!same) {
             if (!cur || !cur->unk30 ||
-                ((bool (*)(void*, void*, unsigned, unsigned))((void**)cur->unk00)[0x1e0 / 8])(cur, newFocus, a4, a5)) {
+                ((bool (*)(void*, void*, unsigned, unsigned))((void**)cur->unk00)[0x1e0 / 8])(cur, newFocus, controllerIdx, fmt)) {
                 if (newFocus)
-                    ((void (*)(void*, unsigned))(*(void***)newFocus)[0x1d8 / 8])(newFocus, a4);
+                    ((void (*)(void*, unsigned))(*(void***)newFocus)[0x1d8 / 8])(newFocus, controllerIdx);
                 unsigned long long count = a1->MovieLevels_Size;
                 void* level0 = 0;
                 if (count) {
@@ -109,7 +109,7 @@ extern "C" void sub_140d4f710(GFxMovieRoot* a1, GFxASCharacter* a2, GFxASCharact
                     } while (idx < count);
                 }
                 void* target = ((void* (*)(void*))(*(void***)level0)[0xe0 / 8])(level0);
-                GASSelection_QueueSetFocus(target, newFocus, a4, a5);
+                GASSelection_QueueSetFocus(target, newFocus, controllerIdx, fmt);
             }
         }
         if (state)

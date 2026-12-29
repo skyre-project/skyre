@@ -47,7 +47,7 @@ struct Struct_140d12ea0_v7 {
 };
 static_assert(sizeof(Struct_140d12ea0_v7) == 0x28, "Struct_140d12ea0_v7 layout");
 }
-extern "C" char* GASFnCall_Arg(char* a1, int idx);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(char* v, void* ctx);  // 140d0e090
 extern "C" unsigned char GASValue_ToBool(char* v, void* ctx);  // 140d0dde0
 extern "C" void GASValue_ToStringImpl(char* v, long long* out, void* ctx, unsigned n, unsigned char flag);  // 140d0ead0
@@ -58,7 +58,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80
 extern "C" long long GASObject_ctor_10f50(void* mem, void* ctx);  // 140d10f50
 extern "C" void GASEnvironment_GetConstructor(void* ctx, void* out, int x);  // 140d27800
 extern "C" void* GASValue_ctor_0baa0(void* out, void* src);  // 140d0baa0
-extern "C" void GASValue_SetAsObject(void* dst, void* v7);  // 140d0d6d0
+extern "C" void GASValue_SetAsObject(void* dst, void* obj);  // 140d0d6d0
 
 struct Val {
     unsigned char type;

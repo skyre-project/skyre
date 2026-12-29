@@ -7,7 +7,7 @@
 struct Opaque_1415c1cc0_extraArg;
 
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
-extern "C" void I_ScrollingList_SetItemComponentMode(void** a1, unsigned int a2, char a3);  // 141619ba0
+extern "C" void I_ScrollingList_SetItemComponentMode(void** a1, unsigned int index, char flag);  // 141619ba0
 
 namespace {
 

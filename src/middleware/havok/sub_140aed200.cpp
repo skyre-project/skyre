@@ -217,19 +217,19 @@ __forceinline void tlsFree(unsigned u, char* p) {
 }
 }  // namespace
 
-extern "C" void sub_140aed200(long long* p1, long long* p2, float t, long long* p4) {
+extern "C" void sub_140aed200(long long* pose /* src: GUESS (medium) */, long long* p2, float t, long long* p4) {
     Struct_140aed200_h4* h4 = (Struct_140aed200_h4*)*p4;
     int n = (h4->unk04 < 3) ? 0 : (int)h4->unk32;
     float w0 = 1.0f - t;
     __m128 w0v = bc0(_mm_set_ss(w0));
     __m128 w1v = bc0(_mm_set_ss(t));
 
-    blendQs((char*)h4 + h4->unk14, (char*)*p1 + ((Struct_140aed200_p1*)(*p1))->unk14, (char*)*p2 + ((Struct_140aed200_p2*)(*p2))->unk14,
+    blendQs((char*)h4 + h4->unk14, (char*)*pose + ((Struct_140aed200_p1*)(*pose))->unk14, (char*)*p2 + ((Struct_140aed200_p2*)(*p2))->unk14,
             w0v, w1v);
 
     h4 = (Struct_140aed200_h4*)*p4;
     if (1 < h4->unk04) {
-        blendQs((char*)h4 + h4->unk24, (char*)*p1 + ((Struct_140aed200_p1*)(*p1))->unk24, (char*)*p2 + ((Struct_140aed200_p2*)(*p2))->unk24,
+        blendQs((char*)h4 + h4->unk24, (char*)*pose + ((Struct_140aed200_p1*)(*pose))->unk24, (char*)*p2 + ((Struct_140aed200_p2*)(*p2))->unk24,
                 w0v, w1v);
         *(unsigned*)&((Struct_140aed200_p4*)(*p4))->unk28 = 0x3f800000;
     }
@@ -238,7 +238,7 @@ extern "C" void sub_140aed200(long long* p1, long long* p2, float t, long long* 
         Struct_140aed200_b* b = (Struct_140aed200_b*)*p2;
         int nb = n + 1;
         Struct_140aed200_o* o = (Struct_140aed200_o*)*p4;
-        Struct_140aed200_a* a = (Struct_140aed200_a*)*p1;
+        Struct_140aed200_a* a = (Struct_140aed200_a*)*pose;
         unsigned words = (unsigned)(n + 0x20) >> 5;
         long long off = (long long)n * 0x30;
         char* outTr = (char*)o + o->unk34;
@@ -259,7 +259,7 @@ extern "C" void sub_140aed200(long long* p1, long long* p2, float t, long long* 
         aBits.numBits = nb;
         hkbGeneratorOutput_BlendTransformTrack(aTr, &aBits, bTr, &bBits, n, t, outTr, &outBits);
         *(unsigned*)&((Struct_140aed200_p4*)(*p4))->unk38 = 0x3f800000;
-        if ((((Struct_140aed200_p1*)(*p1))->unk3C & 1) != 0 && (((Struct_140aed200_p2*)(*p2))->unk3C & 1) != 0)
+        if ((((Struct_140aed200_p1*)(*pose))->unk3C & 1) != 0 && (((Struct_140aed200_p2*)(*p2))->unk3C & 1) != 0)
             *(unsigned char*)((char*)*p4 + 0x3c) = ((Struct_140aed200_p4*)(*p4))->unk3C | 1;
         // the three bit-field buffers carry the static-storage flag (bit 31): nothing to release
     }
@@ -275,7 +275,7 @@ extern "C" void sub_140aed200(long long* p1, long long* p2, float t, long long* 
     unsigned u2 = ((unsigned)n2 * 4 + 0x7f) & 0xffffff80;
     char* buf = tlsAlloc(u2, 0);
     hkbGeneratorOutput_resetTracks(p4);
-    hkbGeneratorOutputUtils_blendInTracks(p1, w0, p4, arr, buf);
+    hkbGeneratorOutputUtils_blendInTracks(pose, w0, p4, arr, buf);
     hkbGeneratorOutputUtils_blendInTracks(p2, t, p4, arr, buf);
     hkbGeneratorOutput_NormalizeByWeights((const float*)arr, (const float*)buf, (char**)p4);
     *(unsigned*)&((Struct_140aed200_p4*)(*p4))->unk18 = 0x3f800000;

@@ -45,7 +45,7 @@ extern "C" void BSTEventSource_dtor_eab40(void*);  // 1405eab40
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned long long TESObjectCELL_GetMusicType(char* a1);  // 1402bf1e0
+extern "C" unsigned long long TESObjectCELL_GetMusicType(char* self);  // 1402bf1e0
 extern "C" void BSTEventSource_SendEvent_44ca0(char* self, void* event);  // 140644ca0
 namespace {
 struct RefGuard {

@@ -8,6 +8,6 @@ constexpr unsigned long long kSelfOffsetBack = 0x108;
 
 extern "C" void* GASBlurFilterProto_delete(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (medium) */);  // 140de2150
 
-extern "C" void* sub_140de1fbc(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (medium) */) {
-    return GASBlurFilterProto_delete(self - kSelfOffsetBack, a2);
+extern "C" void* sub_140de1fbc(char* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
+    return GASBlurFilterProto_delete(self - kSelfOffsetBack, flags);
 }

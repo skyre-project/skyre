@@ -64,8 +64,8 @@ extern "C" uint64_t* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void ui_GoBack();  // 1415e59a0
 extern "C" void UIMenu_AddButtonRow(char* menu, const char* text, int id, void* fn, void*, void*, int p7);  // 1415e5de0
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
-extern "C" void sub_141611810(char* a1);
-extern "C" char SearchPage_SubmitSearchText(char* a1);  // 141611b30
+extern "C" void sub_141611810(char* self);
+extern "C" char SearchPage_SubmitSearchText(char* self);  // 141611b30
 namespace {
 struct FuncStorage {
     void* vtbl;

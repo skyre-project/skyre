@@ -146,7 +146,7 @@ struct BGSDebris_14025eb70 : Base1, Base2 {
 };
 
 }
-extern "C" long long BSTempEffectDebris_ctor_aa290(char* a1, void* a2, float a3, void* a4, long long a5, int* a6, float* a7, float* a8, float* a9, float a10, char a11, char a12);  // 1404aa290
+extern "C" long long BSTempEffectDebris_ctor_aa290(char* self, void* a2, float a3, void* fileName, long long a5, int* a6, float* direction, float* a8, float* a9, float a10, char a11, char forceFlag);  // 1404aa290
 extern "C" void BSTempEffectParticle_Spawn_ae870(TESObjectCELL* self, float a2, void* a3, void* src, void* a5, float a6, int a7, void* a8);  // 1404ae870
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400

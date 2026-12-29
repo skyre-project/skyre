@@ -57,11 +57,11 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void crt_NiFree(char* str);  // 140eaca30
 extern "C" void NiBSBoneLODController_FindBoneRootNodes(char* self, void* out);  // 140fec1b0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-extern "C" void NiBSBoneLODController_CollectMarkedBones(char* a1, Struct_140fec380* a2, char* a3, char* a4);
-extern "C" char NiBSBoneLODController_BuildBoneMap(NiBSBoneLODController* a1, void* a2, void** a3, unsigned int* a4);  // 140fec690
+extern "C" void NiBSBoneLODController_CollectMarkedBones(char* self, Struct_140fec380* node, char* a3, char* a4);
+extern "C" char NiBSBoneLODController_BuildBoneMap(NiBSBoneLODController* self, void* a2, void** a3, unsigned int* maxValue);  // 140fec690
 extern "C" void NiTMapBase_RemoveAll_ed360(char* self);  // 140fed360
 extern "C" long long BSTHashMap_Clear_ed410(char* self);  // 140fed410
-extern "C" long long NiBSBoneLODController_ResizeBoneArray(char* a1, unsigned int a2);  // 140fed580
+extern "C" long long NiBSBoneLODController_ResizeBoneArray(char* self, unsigned int count);  // 140fed580
 extern "C" void* vtbl_141a6ebb0[];
 extern "C" void* vtbl_141a6ebf0[];
 extern "C" void* vtbl_141a6ec30[];

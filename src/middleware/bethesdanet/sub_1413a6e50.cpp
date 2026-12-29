@@ -8,16 +8,16 @@ extern "C" void* DAT_143356370;
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
-extern "C" void sub_1413a6e50(Struct_141328320* a1) {
-    if (a1) {
-        a1->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
-        void (*v)(void*) = *(void (**)(void*))(&a1->unk23030);
+extern "C" void sub_1413a6e50(Struct_141328320* request /* src: GUESS (low) */) {
+    if (request) {
+        request->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
+        void (*v)(void*) = *(void (**)(void*))(&request->unk23030);
         if (v)
-            v(a1->unk23028);
-        a1->unk23028 = 0;
-        bnet_TextBuffers_Clear((void**)&a1->unk21FB8);
-        bnet_Request_dtor_283c0((char*)a1);
+            v(request->unk23028);
+        request->unk23028 = 0;
+        bnet_TextBuffers_Clear((void**)&request->unk21FB8);
+        bnet_Request_dtor_283c0((char*)request);
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1);
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(request);
     }
 }

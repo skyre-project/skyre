@@ -23,7 +23,7 @@ extern "C" void std_vector_clear_82fc0(void*);  // 141382fc0
 extern "C" void bnet_FixedVector_bnet_OwnedPointer_FreeBlock(void*);  // 141382f20
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141382650(void* p, unsigned char a2) {
+extern "C" void* sub_141382650(void* p, unsigned char flags /* src: GUESS (medium) */) {
     try {
         Struct_141382650_self* self = (Struct_141382650_self*)p;
         self->unk00 = DAT_141afd418;
@@ -35,7 +35,7 @@ extern "C" void* sub_141382650(void* p, unsigned char a2) {
         self->unk38 = 0;
         bnet_FixedVector_bnet_OwnedPointer_FreeBlock(&self->unk20);
         self->unk00 = bnet_Job_vftable;
-        if ((a2 & 1) != 0)
+        if ((flags & 1) != 0)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xe0);
         return self;
     } catch (...) {

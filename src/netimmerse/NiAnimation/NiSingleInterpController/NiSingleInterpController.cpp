@@ -19,7 +19,7 @@ extern "C" NiObject* NiStream_ResolveLinkID(NiStream*);  // 140ee5310
 extern "C" void NiInterpController_RegisterStreamables();  // 140f5f810
 extern "C" void NiInterpController_SaveBinary();  // 140f5f820
 extern "C" void NiInterpController_IsEqual();  // 140f5f830
-extern "C" char NiInterpController_ResetTimeExtrema(void* a1);  // 140f5f840
+extern "C" char NiInterpController_ResetTimeExtrema(void* self);  // 140f5f840
 extern "C" long long NiTimeController_ProcessClone(NiTimeController* ctlr /* src: GUESS (medium) */, long long cloning /* src: GUESS (medium) */);  // 140ef8900
 extern "C" char DAT_141a53ba8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

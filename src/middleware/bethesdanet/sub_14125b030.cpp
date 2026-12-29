@@ -14,12 +14,12 @@ struct TaggedStr {
 };
 }  // namespace
 
-extern "C" bool sub_14125b030(const TaggedStr* a1) {
-    uint32_t type = a1->type;
+extern "C" bool sub_14125b030(const TaggedStr* rec /* src: GUESS (medium) */) {
+    uint32_t type = rec->type;
     if (type <= 1)
         return true;
 
-    const char* s = a1->str ? a1->str : str_Empty_19;
+    const char* s = rec->str ? rec->str : str_Empty_19;
     size_t len = (size_t)-1;
     do {
         ++len;

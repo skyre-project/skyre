@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1403d8ee0_slotRec) == 0x28, "Struct_1403d8ee0_slotRe
 }
 // TESObjectREFR::GetHandle
 // FindMatchingEntryByType
-extern "C" bool BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(void* self, void* a2);  // 1403dbb90
+extern "C" bool BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(void* self, void* query);  // 1403dbb90
 // BSTHashMap::Find
 extern "C" bool BSTHashMap_Find_df8c0(void* t, void* pkey, void* pout);  // 1403df8c0
 

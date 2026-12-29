@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140637590_stream) == 0x38, "Struct_140637590_stream 
 }
 typedef uint64_t u64;
 extern "C" void BGSSaveLoadUtilities_DecompressBuffer(void* inBuf /* src: GUESS (low) */, int inSize /* src: GUESS (low) */, void* outBuf /* src: GUESS (low) */, int outSize /* src: GUESS (low) */);  // 140632fe0
-extern "C" void ScrapBuf_EnsureCapacity(void* a1, unsigned int a2);  // 140637750
+extern "C" void ScrapBuf_EnsureCapacity(void* self, unsigned int minCap);  // 140637750
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;

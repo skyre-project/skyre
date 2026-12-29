@@ -92,10 +92,10 @@ struct Struct_140d1b680_v4 {
 };
 static_assert(sizeof(Struct_140d1b680_v4) == 0x10, "Struct_140d1b680_v4 layout");
 }
-extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* a1, void* a2, unsigned long long a3);  // 140d2f370
-extern "C" long long GHashNode_assign_1cd60(long long* a1, long long** a2);  // 140d1cd60
+extern "C" long long GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(Struct_140d1e7a0* self, void* a2, unsigned long long a3);  // 140d2f370
+extern "C" long long GHashNode_assign_1cd60(long long* self, long long** a2);  // 140d1cd60
 
-extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2, long long** a3, unsigned long long a4) {
+extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium) */, void* a2, long long** pair /* src: GUESS (low) */, unsigned long long a4) {
     long long result;
     Struct_140d2f370* unk00;
     unsigned long long v8, unk08, slotIndex, sizeMask, freeIndex, naturalIndex;
@@ -124,10 +124,10 @@ L6:
     unk10 = occupiedEntry->unk10;
     if (unk10 == -2) {
         occupiedEntry->unk10 = -1;
-        k = (Struct_140d1b680_k*)**a3;
+        k = (Struct_140d1b680_k*)**pair;
         occupiedEntry->unk18 = k;
         ++k->unk10;
-        newValue = (Struct_140d2f370*)a3[1];
+        newValue = (Struct_140d2f370*)pair[1];
         result = newValue->unk00;
         occupiedEntry->unk20 = result;
         v17 = newValue->unk08;
@@ -157,7 +157,7 @@ L6:
                 movedObject = occupiedEntry->unk28;
             }
             freeEntry->unk28 = movedObject;
-            result = GHashNode_assign_1cd60((long long*)&occupiedEntry->unk18, a3);
+            result = GHashNode_assign_1cd60((long long*)&occupiedEntry->unk18, pair);
             occupiedEntry->unk10 = freeIndex;
         } else {
             chainLink = &((Struct_140d1b680_v11_el*)tableData)[naturalIndex].unk10;
@@ -178,7 +178,7 @@ L6:
             }
             freeEntry->unk28 = chainedObject;
             *chainLink = freeIndex;
-            result = GHashNode_assign_1cd60((long long*)&occupiedEntry->unk18, a3);
+            result = GHashNode_assign_1cd60((long long*)&occupiedEntry->unk18, pair);
             occupiedEntry->unk10 = -1;
         }
     }

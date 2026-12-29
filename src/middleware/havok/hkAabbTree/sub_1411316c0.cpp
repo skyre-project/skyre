@@ -18,18 +18,18 @@ struct Obj_sub_1411316c0 {
     unsigned char unk20;
 };
 }
-extern "C" void* sub_1411316c0(Obj_sub_1411316c0* a1, int a2) {
-    a1->__vftable = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_vftable;
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_clear(a1);
-    hkAabbTreeNodeManager_dtor_311d0(&a1->unk20);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+extern "C" void* sub_1411316c0(Obj_sub_1411316c0* self /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
+    self->__vftable = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_vftable;
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_clear(self);
+    hkAabbTreeNodeManager_dtor_311d0(&self->unk20);
+    if (flags & 1) {
+        if (!(flags & 4)) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = v->heap;
-            obj->blockFree(a1, 0x80);
-            return a1;
+            obj->blockFree(self, 0x80);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x80);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x80);
     }
-    return a1;
+    return self;
 }

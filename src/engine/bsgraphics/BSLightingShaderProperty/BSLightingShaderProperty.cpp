@@ -140,7 +140,7 @@ static_assert(sizeof(Struct_141518dd0_colorBlock) == 0x10, "Struct_141518dd0_col
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSShaderProperty_SetFlags(BSShaderProperty* self, char bit, char on);  // 1414e7ef0
-extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* a1);  // 141518dd0
+extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* self);  // 141518dd0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -256,7 +256,7 @@ namespace {
 inline float minss(float a, float b) { return (a < b) ? a : b; }
 inline float maxss(float a, float b) { return (a > b) ? a : b; }
 }
-extern "C" long long BSShaderProperty_RenderPassArray_MoveHeadToOtherArray(long long* a1, unsigned long long* a2);  // 1414e7a80
+extern "C" long long BSShaderProperty_RenderPassArray_MoveHeadToOtherArray(long long* self, unsigned long long* a2);  // 1414e7a80
 extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(long long* chainHead, BSShader* renderArg2, BSShaderProperty* renderArg3, BSGeometry* renderArg4, int renderArg5, char renderArg6, s64 extraArg0, s64 extraArg1, s64 extraArg2, s64 extraArg3);  // 1414e78e0
 
 extern "C" char* sub_1414e9f60(char* a);

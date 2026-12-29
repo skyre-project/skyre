@@ -10,7 +10,7 @@ extern "C" void FutBinaryFileC_dtor(void* self);  // 140427820
 extern "C" FutBinaryFileC* FutBinaryFileC_ctor(FutBinaryFileC* self, void* src);  // 14159fbf0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" bool FutBinaryFileC_openForRead(FutBinaryFileC* self, const void* a);  // 14159ff60
-extern "C" bool readCoordData(FutBinaryFileC* self, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9);  // 1415a42f0
+extern "C" bool readCoordData(FutBinaryFileC* self, void* headerInt0, void* headerInt1, void* headerInt2, void* headerInt3, void* floatBuf0, void* floatBuf1, void* floatBuf2, void* floatBuf3);  // 1415a42f0
 extern "C" [[noreturn]] void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b5c0d0[];
 extern "C" void* DAT_1417c8ed8;

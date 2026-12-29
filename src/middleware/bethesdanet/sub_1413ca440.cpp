@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Session_GameAccountGameCodeAuthRequest_ctor(void* a, long long b, long long c);  // 141437f00
 
-extern "C" long long sub_1413ca440(long long* a1, long long a2) {
+extern "C" long long sub_1413ca440(long long* a1, long long callback /* src: GUESS (medium) */) {
     void* v = g_bnet_ModDetails_dtor_pItem(0x23048);
-    return bnet_Session_GameAccountGameCodeAuthRequest_ctor(v, *a1, a2);
+    return bnet_Session_GameAccountGameCodeAuthRequest_ctor(v, *a1, callback);
 }

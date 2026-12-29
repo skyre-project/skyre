@@ -3,7 +3,7 @@
 // sub_140aaf030: format a short into a stack buffer, forward to sub_140aaf830 via a1+0x10, return a1
 
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 extern "C" char str_1419bf190[];
 
 extern "C" __int64 sub_140aaf030(hkOstream* self /* src: GUESS (medium) */, short a2) {

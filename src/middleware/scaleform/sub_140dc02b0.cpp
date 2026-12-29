@@ -3,8 +3,8 @@
 // retail runs it before the main menu. From the bytes.
 #include "skd_ints.h"
 extern "C" void GASPrototype_ForEachChild_GC_bf880(long long a1, long long a2);  // 140dbf880
-extern "C" void GASPrototype_ForEachChild_GC_bf730(long long a1, long long a2);  // 140dbf730
-extern "C" void GASPrototype_ForEachChild_GC_bfa50(long long a1, long long a2);  // 140dbfa50
+extern "C" void GASPrototype_ForEachChild_GC_bf730(long long self, long long prcc);  // 140dbf730
+extern "C" void GASPrototype_ForEachChild_GC_bfa50(long long a1, long long prcc);  // 140dbfa50
 
 extern "C" void sub_140dc02b0(s64 a1, s64 prcc, int op) {
     switch (op) {

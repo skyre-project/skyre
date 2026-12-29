@@ -46,7 +46,7 @@ struct Struct_1410bcee0_record {
 };
 static_assert(sizeof(Struct_1410bcee0_record) == 0x38, "Struct_1410bcee0_record layout");
 }
-extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* a1, void* a2);  // 1410ede20
+extern "C" void bhkBinaryAction_CopyCinfo(bhkRefObject* self, void* a2);  // 1410ede20
 extern "C" char DAT_1419ba810[];
 
 extern "C" void* sub_1410bcee0(bhkRefObject* self /* src: GUESS (high) */, Struct_1410bcee0_record* out /* src: GUESS (medium) */) {

@@ -11,7 +11,7 @@ struct Opaque_140ce5570_a2;
 // Opaque_140ce5570_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce5570_a3;
 
-extern "C" bool CompactingStore_Store_Allocate(void* self, void* a2, void* a3, void* out, unsigned long long a5, unsigned int a6, void* a7, bool a8, bool a9);  // 140ce4c40
+extern "C" bool CompactingStore_Store_Allocate(void* self, void* a2, void* a3, void* out, unsigned long long bytes, unsigned int alignment, void* kept, bool canGrow, bool canCommit);  // 140ce4c40
 extern "C" unsigned long long CompactingStore_Store_RequestCompact(void* self, unsigned long long want);  // 140ce5c10
 extern "C" long long CompactingStore_Accessor_BeginStoreBlockAccess(void* a1);  // 140ce49c0
 

@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void BSAnimNote_CopyMembers(void* a1, BSAnimNote* a2, long long a3);  // 140f8a7b0
+extern "C" void BSAnimNote_CopyMembers(void* self, BSAnimNote* pDest, long long arCloneData);  // 140f8a7b0
 struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

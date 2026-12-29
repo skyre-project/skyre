@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_1403fc0f0_handle) == 0x18, "Struct_1403fc0f0_handle 
 }
 typedef char* P;
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" unsigned long long bhkNiCollisionObject_Getbhk(hkpRigidBody* a1);  // 1403fca90
+extern "C" unsigned long long bhkNiCollisionObject_Getbhk(hkpRigidBody* self);  // 1403fca90
 extern "C" void ActorCause_DecRefCount(char* self);  // 140441f30
-extern "C" void TaskQueueInterface_QueueUpdateDestructibleObject(char* a1, TESObjectREFR* a2, float a3, char a4, void* a5);  // 140667f90
+extern "C" void TaskQueueInterface_QueueUpdateDestructibleObject(char* self, TESObjectREFR* ref, float amount, char flag, void* a5);  // 140667f90
 struct PlayerCharacter;
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" char* DAT_143242650;

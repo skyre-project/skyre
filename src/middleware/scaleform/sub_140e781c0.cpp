@@ -26,7 +26,7 @@ struct Struct_140e781c0_tail {
 };
 static_assert(sizeof(Struct_140e781c0_tail) == 0x18, "Struct_140e781c0_tail layout");
 }
-extern "C" void GArrayData_Resize_7a950(Struct_140e7a7e0* rcx, unsigned long long a2);  // 140e7a950
+extern "C" void GArrayData_Resize_7a950(Struct_140e7a7e0* rcx, unsigned long long newCapacity);  // 140e7a950
 
 extern "C" __int64 sub_140e781c0(GFxMorphCharacterDef__Path* morphCharacterDefPath, float startX /* src: GUESS (medium) */, float startY /* src: GUESS (medium) */, int fill0, int fill1, int line) {
     GFxMorphCharacterDef__Path* self = morphCharacterDefPath;

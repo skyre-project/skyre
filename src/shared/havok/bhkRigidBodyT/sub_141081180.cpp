@@ -17,7 +17,7 @@ struct Struct_141081180_dst {
 static_assert(sizeof(Struct_141081180_dst) == 0x64, "Struct_141081180_dst layout");
 }
 
-extern "C" long long sub_141058280(bhkRigidBody* a1, long long a2, void* a3);
+extern "C" long long sub_141058280(bhkRigidBody* self, long long dstNode, void* state);
 
 extern "C" long long sub_141081180(bhkRigidBodyT* self /* src: GUESS (high) */, bhkRigidBodyT* extra /* src: GUESS (low) */, NiCloningProcess* ctx /* src: GUESS (low) */) {
     char outBuf;  // src: GUESS (medium) out-param filled by vfunc 0x178

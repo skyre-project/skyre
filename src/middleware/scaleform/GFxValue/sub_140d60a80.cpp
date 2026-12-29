@@ -5,11 +5,11 @@
 #include <intrin.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" void GMatrix3D_EncloseTransform(float* a1, float* a2, float* a3, char a4);  // 140d00cb0
-extern "C" void* MultiplyMatrix4x4(void* a1, const void* a2, const void* a3);  // 140d015b0
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" char* GFxCharacter_GetLocalMatrix3D(char* a1, char* a2);  // 140d33d30
-extern "C" __int64 GFxDrawingContext_ComputeBound(void* a1, void* a2);  // 140e06e00
+extern "C" void GMatrix3D_EncloseTransform(float* self, float* result, float* rect, char hasPerspective);  // 140d00cb0
+extern "C" void* MultiplyMatrix4x4(void* product, const void* a2, const void* a3);  // 140d015b0
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" char* GFxCharacter_GetLocalMatrix3D(char* self, char* a2);  // 140d33d30
+extern "C" __int64 GFxDrawingContext_ComputeBound(void* self, void* rect);  // 140e06e00
 
 namespace {
 

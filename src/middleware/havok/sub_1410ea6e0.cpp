@@ -106,10 +106,11 @@ extern "C" __m128 DAT_1419bb0f0;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" char* hkpTriangleUtil_isDegenerate(char* a1, __m128* a2, __m128* a3, __m128* a4, float a5);  // 140b3e920
-extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(hkpCompressedMeshShapeBuilder* self, void* a2, __int64 a3, __int64 a4, int a5, char* a6);  // 1410eabf0
+extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* a3, __m128* a4, float tolerance);  // 140b3e920
+extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(hkpCompressedMeshShapeBuilder* self, void* a2, __int64 vertexB, __int64 vertexC, int material, char* map);  // 1410eabf0
 extern "C" void sub_1410ec100(char* a, char* b);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* a1, char** a2) {
     ArrData remap;
     remap.data = nullptr;
@@ -152,21 +153,21 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* a1, char** a2) {
             int64_t i2 = triBase->unk08;
 
             __m128* v0 = &((__m128*)verts)[i0];
-            __m128* v1 = &((__m128*)verts)[i1];
-            __m128* v2 = &((__m128*)verts)[i2];
+            __m128* vertexB = &((__m128*)verts)[i1];
+            __m128* vertexC = &((__m128*)verts)[i2];
 
             char degenResult;
-            if (*hkpTriangleUtil_isDegenerate(&degenResult, v0, v1, v2, hkDefaultTriangleDegeneracyTolerance) != 0) {
+            if (*hkpTriangleUtil_isDegenerate(&degenResult, v0, vertexB, vertexC, hkDefaultTriangleDegeneracyTolerance) != 0) {
                 ++a1->unk8C;
             } else {
                 char* extraElem = a2 ? ((char*)&((Struct_1410ea6e0_a2_el*)(*a2))[(int64_t)triIdx]) : nullptr;
                 int* rdata = (int*)remap.data;
                 if (a1->unk0D != 0 && (rdata[i0] == -1 || rdata[i1] == -1 || rdata[i2] == -1)) {
                     int triData = ((Struct_1410ea6e0_data*)((char*)tris->data + triByteOff))->unk0C;
-                    hkpCompressedMeshShapeBuilder_addLeftOverTriangle(a1, v0, (__int64)v1, (__int64)v2, triData, extraElem);
+                    hkpCompressedMeshShapeBuilder_addLeftOverTriangle(a1, v0, (__int64)vertexB, (__int64)vertexC, triData, extraElem);
                 } else {
-                    __m128 mn = _mm_min_ps(_mm_min_ps(_mm_min_ps(kVec4_3p40282e38, *v0), *v1), *v2);
-                    __m128 mx = _mm_max_ps(_mm_max_ps(_mm_max_ps(kVec4_Neg3p40282e38, *v0), *v1), *v2);
+                    __m128 mn = _mm_min_ps(_mm_min_ps(_mm_min_ps(kVec4_3p40282e38, *v0), *vertexB), *vertexC);
+                    __m128 mx = _mm_max_ps(_mm_max_ps(_mm_max_ps(kVec4_Neg3p40282e38, *v0), *vertexB), *vertexC);
                     __m128 diff = _mm_sub_ps(mx, mn);
                     __m128 masked = _mm_and_ps(_mm_and_ps(diff, kMask_AllA_copy2), kMask_FFF0_copy2);
                     __m128 m1 = _mm_max_ps(_mm_shuffle_ps(masked, masked, 0x4E), masked);
@@ -180,7 +181,7 @@ extern "C" void sub_1410ea6e0(hkpCompressedMeshShapeBuilder* a1, char** a2) {
 
                     if (threshold < diffArr[axis]) {
                         int triData = ((Struct_1410ea6e0_data*)((char*)tris->data + triByteOff))->unk0C;
-                        hkpCompressedMeshShapeBuilder_addLeftOverTriangle(a1, v0, (__int64)v1, (__int64)v2, triData, extraElem);
+                        hkpCompressedMeshShapeBuilder_addLeftOverTriangle(a1, v0, (__int64)vertexB, (__int64)vertexC, triData, extraElem);
                     } else {
                         _mm_storeu_ps((float*)triWrite, _mm_loadu_ps((const float*)((char*)tris->data + triByteOff)));
                         ++triWrite;

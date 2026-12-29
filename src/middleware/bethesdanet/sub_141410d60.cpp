@@ -82,40 +82,40 @@ struct Src {
     const void* p3;
 };
 
-extern "C" long long std_vector_dtor_6e430(long long* a1);  // 14126e430
+extern "C" long long std_vector_dtor_6e430(long long* self);  // 14126e430
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" unsigned long long bnet_StringLength(const char* a1);  // 14128eb90
-extern "C" void FixedString_Append_ae090(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412ae090
+extern "C" unsigned long long bnet_StringLength(const char* str);  // 14128eb90
+extern "C" void FixedString_Append_ae090(unsigned long long* self, const char* text, unsigned long long length);  // 1412ae090
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void FixedString_Append_fb060(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412fb060
-extern "C" void FixedString_WarnUnless_fb4a0(__int64 a1, bool a2, const char* a3);  // 1412fb4a0
+extern "C" void FixedString_Append_fb060(unsigned long long* self, const char* text, unsigned long long length);  // 1412fb060
+extern "C" void FixedString_WarnUnless_fb4a0(__int64 a1, bool condition, const char* message);  // 1412fb4a0
 extern "C" int bnet_ParsePlatformName(char* String1);  // 141309b80
-extern "C" void FixedString_Append_7d9d0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 14137d9d0
-extern "C" int bnet_JsonNode_ReadFixedString(void* a1, void* a2, unsigned long long* a3);  // 1413e7030
+extern "C" void FixedString_Append_7d9d0(unsigned long long* self, const char* text, unsigned long long length);  // 14137d9d0
+extern "C" int bnet_JsonNode_ReadFixedString(void* a1, void* str, unsigned long long* a3);  // 1413e7030
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" char ReadJsonString_ee180(void** a1, char* a2, void* a3, char a4, char a5);  // 1413ee180
-extern "C" char ReadJsonString_ee900(const char** a1, char* a2, void* a3, bool a4, bool a5);  // 1413ee900
+extern "C" char ReadJsonString_ee180(void** context, char* name, void* out, char optional, char nullable);  // 1413ee180
+extern "C" char ReadJsonString_ee900(const char** context, char* name, void* out, bool optional, bool nullable);  // 1413ee900
 extern "C" void UnescapeJsonText_f07a0(Src* a1, void* a2);  // 1413f07a0
-extern "C" char bnet_Json_ReadStringArray_0c400(void* a1, const char* a2, void* a3, char a4, char a5);  // 14140c400
-extern "C" char bnet_Json_ReadStringArray_0c6f0(void* a1, const char* a2, void* a3, char a4, char a5);  // 14140c6f0
-extern "C" char bnet_Json_ReadArray_0cf40(void* a1, const char* a2, void* a3, void* a4, char a5, char a6);  // 14140cf40
-extern "C" char bnet_Json_ReadArray_0d220(void* a1, const char* a2, void* a3, void* a4, char a5, char a6);  // 14140d220
-extern "C" char ReadJsonString_0d8e0(void** a1, char* a2, void* a3, char a4, char a5);  // 14140d8e0
+extern "C" char bnet_Json_ReadStringArray_0c400(void* a1, const char* path, void* allocator, char a4, char a5);  // 14140c400
+extern "C" char bnet_Json_ReadStringArray_0c6f0(void* a1, const char* path, void* a3, char a4, char a5);  // 14140c6f0
+extern "C" char bnet_Json_ReadArray_0cf40(void* a1, const char* path, void* a3, void* buffer, char a5, char a6);  // 14140cf40
+extern "C" char bnet_Json_ReadArray_0d220(void* a1, const char* path, void* a3, void* container, char a5, char a6);  // 14140d220
+extern "C" char ReadJsonString_0d8e0(void** context, char* name, void* out, char optional, char nullable);  // 14140d8e0
 extern "C" void UnescapeJsonText_0e130(void* a1, void* a2);  // 14140e130
 extern "C" void UnescapeJsonText_0e3e0(void* a1, void* a2);  // 14140e3e0
 extern "C" void std_Destroy_range_0x40_0f520(void* a1, void* a2);  // 14140f520
 extern "C" long long std_vector_dtor_105f0(long long* a1);  // 1414105f0
 extern "C" void bnet_FixedVector_0x40_clear(void* a1);  // 141410ce0
-extern "C" char ConvertEntryImage(const char* a1, long long a2, const char* a3, const char* a4);  // 141411450
-extern "C" char ConvertEntryVideo(char* a1, char* a2, char* a3, char* a4);  // 141411660
-extern "C" long long FixedVector_push_back_12a60(long long* a1, unsigned int* a2);  // 141412a60
-extern "C" char ReadJsonInt(const char** a1, const char* a2, int* a3, char a4, char a5);  // 1414481a0
-extern "C" char ReadJsonDate(void** a1, char* a2, unsigned long long* a3, bool a4);  // 141448540
+extern "C" char ConvertEntryImage(const char* json, long long image, const char* error, const char* request);  // 141411450
+extern "C" char ConvertEntryVideo(char* json, char* video, char* error, char* request);  // 141411660
+extern "C" long long FixedVector_push_back_12a60(long long* self, unsigned int* item);  // 141412a60
+extern "C" char ReadJsonInt(const char** context, const char* name, int* out, char optional, char nullable);  // 1414481a0
+extern "C" char ReadJsonDate(void** context, char* name, unsigned long long* out, bool optional);  // 141448540
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" unsigned long long DAT_143356368;
@@ -165,7 +165,7 @@ struct PlatformArray {
 
 }  // namespace
 
-extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3, Struct_141410d60_a4* a4) {
+extern "C" char sub_141410d60(const char* json /* src: GUESS (low) */, Struct_141410d60_a2* a2, char* error /* src: GUESS (low) */, Struct_141410d60_a4* request /* src: GUESS (low) */) {
     const char* ctx1[4];
     void* ctx2[4];
     void* ctx3[4];
@@ -174,31 +174,31 @@ extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3,
     int version = 0;
 
     ctx1[0] = "ConvertEntries";
-    ctx1[1] = a1;
-    ctx1[2] = a3;
-    ctx1[3] = (char*)a4;
+    ctx1[1] = json;
+    ctx1[2] = error;
+    ctx1[3] = (char*)request;
 
     ctx5_or_str.data = "ConvertEntries";
-    ctx5_or_str.unk8 = const_cast<char*>(a1);
-    ctx5_or_str.cap_ptr = a3;
-    ctx5_or_str.len = reinterpret_cast<unsigned long long>(a4);
+    ctx5_or_str.unk8 = const_cast<char*>(json);
+    ctx5_or_str.cap_ptr = error;
+    ctx5_or_str.len = reinterpret_cast<unsigned long long>(request);
 
     ctx3[0] = "ConvertEntries";
-    ctx3[1] = const_cast<char*>(a1);
-    ctx3[2] = a3;
-    ctx3[3] = a4;
+    ctx3[1] = const_cast<char*>(json);
+    ctx3[2] = error;
+    ctx3[3] = request;
 
     ctx4[0] = "ConvertEntries";
-    ctx4[1] = a1;
-    ctx4[2] = a3;
-    ctx4[3] = (char*)a4;
+    ctx4[1] = json;
+    ctx4[2] = error;
+    ctx4[3] = (char*)request;
 
     ctx2[0] = "ConvertEntries";
-    ctx2[1] = const_cast<char*>(a1);
-    ctx2[2] = a3;
-    ctx2[3] = a4;
+    ctx2[1] = const_cast<char*>(json);
+    ctx2[2] = error;
+    ctx2[3] = request;
 
-    *reinterpret_cast<unsigned long long*>(a3) = 0;
+    *reinterpret_cast<unsigned long long*>(error) = 0;
 
     if (!ReadJsonString_ee900(ctx1, "entry_title", &a2->unk14C8, false, false))
         return 0;
@@ -219,13 +219,13 @@ extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3,
 
     ctx1[0] = nullptr;
     ctx1[1] = nullptr;
-    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(a1), "body", reinterpret_cast<unsigned long long*>(ctx1))) {
+    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "body", reinterpret_cast<unsigned long long*>(ctx1))) {
         UnescapeJsonText_0e130(ctx1, &a2->unk1528);
     }
 
     ctx1[0] = nullptr;
     ctx1[1] = nullptr;
-    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(a1), "title", reinterpret_cast<unsigned long long*>(ctx1))) {
+    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "title", reinterpret_cast<unsigned long long*>(ctx1))) {
         UnescapeJsonText_f07a0(reinterpret_cast<Src*>(ctx1), &a2->unk1468);
     }
 
@@ -238,7 +238,7 @@ extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3,
 
     ctx1[0] = nullptr;
     ctx1[1] = nullptr;
-    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(a1), "start_date", reinterpret_cast<unsigned long long*>(ctx1))) {
+    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "start_date", reinterpret_cast<unsigned long long*>(ctx1))) {
         UnescapeJsonText_0e3e0(ctx1, &startDateStr);
         *(unsigned long long*)&a2->unk1840 = 0;
         *(char*)&a2->unk1848 = 0;
@@ -259,7 +259,7 @@ extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3,
 
     ctx1[0] = nullptr;
     ctx1[1] = nullptr;
-    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(a1), "end_date", reinterpret_cast<unsigned long long*>(ctx1))) {
+    if (!bnet_JsonNode_ReadStringView(const_cast<char*>(json), "end_date", reinterpret_cast<unsigned long long*>(ctx1))) {
         UnescapeJsonText_0e3e0(ctx1, &endDateStr);
         *(unsigned long long*)&a2->unk1890 = 0;
         *(char*)&a2->unk1898 = 0;
@@ -324,7 +324,7 @@ extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3,
         jsonStr.buf[0] = 0;
         jsonStr.unk8 = nullptr;
 
-        int err = bnet_JsonNode_ReadFixedString(const_cast<char*>(a1), "json", reinterpret_cast<unsigned long long*>(&jsonStr));
+        int err = bnet_JsonNode_ReadFixedString(const_cast<char*>(json), "json", reinterpret_cast<unsigned long long*>(&jsonStr));
         if (err == 0 || err == 0x21) {
             const char* p = jsonStr.buf;
             if (jsonStr.cap_ptr != jsonStr.data)
@@ -342,11 +342,11 @@ extern "C" char sub_141410d60(const char* a1, Struct_141410d60_a2* a2, char* a3,
                 FixedString_WarnUnless_fb4a0(reinterpret_cast<__int64>(dst), false, "Appending FixedString with nullptr");
             }
         } else {
-            *reinterpret_cast<unsigned long long*>(a3) = 0x1000000010001ULL;
-            *(unsigned long long*)&a4->unk08 = 0;
-            *(char*)&a4->unk10 = 0;
+            *reinterpret_cast<unsigned long long*>(error) = 0x1000000010001ULL;
+            *(unsigned long long*)&request->unk08 = 0;
+            *(char*)&request->unk10 = 0;
             unsigned long long n = bnet_StringLength("\"json\" not found in Json");
-            FixedString_Append_8baf0((char*)a4, "\"json\" not found in Json", n);
+            FixedString_Append_8baf0((char*)request, "\"json\" not found in Json", n);
 
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {

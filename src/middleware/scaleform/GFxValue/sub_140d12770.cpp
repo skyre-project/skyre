@@ -19,7 +19,7 @@ struct Struct_140d12770_rec {
 };
 static_assert(sizeof(Struct_140d12770_rec) == 0x10, "Struct_140d12770_rec layout");
 }
-extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex(void* a1, void* a2);  // 140d10dc0
+extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex(void* members, void* a2);  // 140d10dc0
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 
 extern "C" char sub_140d12770(void** object /* src: GUESS (low) */, GASString* string, GASMember* out /* src: GUESS (medium) */) {

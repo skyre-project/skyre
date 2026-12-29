@@ -7,8 +7,8 @@ struct GVClass_141a36f40;
 
 extern "C" GVClass_141a36f40* GASAmpMarkerProto_delete(GVClass_141a36f40* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140dc6b80
 
-extern "C" GVClass_141a36f40* sub_140dc6a14(GVClass_141a36f40* subObject /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
+extern "C" GVClass_141a36f40* sub_140dc6a14(GVClass_141a36f40* subObject /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
     // Move from the sub-object to the object that contains it (the sub-object sits 0x20 bytes into it).
     GVClass_141a36f40* container = (GVClass_141a36f40*)((char*)subObject - 0x20);
-    return GASAmpMarkerProto_delete(container, a2);
+    return GASAmpMarkerProto_delete(container, flags);
 }

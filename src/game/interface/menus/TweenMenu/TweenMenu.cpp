@@ -160,26 +160,26 @@ struct Provider;
 struct IAllocatorFunctor;
 }
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void TaskQueueInterface_QueueMenuTextureDegrade(char* self, int a2, int a3);  // 140669250
-extern "C" long long PlayerCamera_StartTweenMenuMode(char* a1);  // 1408f9910
+extern "C" long long PlayerCamera_StartTweenMenuMode(char* self);  // 1408f9910
 extern "C" void sub_1408f99c0(char* a, __int64 aw2);
-extern "C" char PlayerCamera_StopTweenMenuMode(char* a1);  // 1408f9a00
+extern "C" char PlayerCamera_StopTweenMenuMode(char* self);  // 1408f9a00
 extern "C" float PlayerCamera_ResetFOVToDefaults(char* a);  // 1408fb210
 extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
 extern "C" HUDData* HUDMenu_PrepHudForHide();  // 140935550
 extern "C" void sub_14095f6f0(char* a, char* b, char* c);
 extern "C" void sub_14095f710(char* a, float b, float c);
-extern "C" void TweenMenu_StartMenuOpenAnim(IMenu* a1);  // 140988710
-extern "C" void sub_140988b40(TweenMenu* a1);
+extern "C" void TweenMenu_StartMenuOpenAnim(IMenu* self);  // 140988710
+extern "C" void sub_140988b40(TweenMenu* self);
 extern "C" void TweenMenu_OpenHighlightedMenu(TweenMenu* self, int action);  // 140988ba0
-extern "C" void UIMessageQueue_PostIntMessage_8df90(void* a1, int a2, int* a3);  // 14098df90
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void UIMessageQueue_PostIntMessage_8df90(void* src, int type, int* value);  // 14098df90
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void EmptyFunction_66fe0(char* a1, unsigned char a2);  // 140a66fe0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
-extern "C" __int64 IMenu_ProcessMessage(IMenu* self, UIMessage* a2);  // 14116ede0
-extern "C" int Menu_CenterCursorAndHide(char* a1);  // 14117a120
+extern "C" __int64 IMenu_ProcessMessage(IMenu* self, UIMessage* message);  // 14116ede0
+extern "C" int Menu_CenterCursorAndHide(char* self);  // 14117a120
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -294,9 +294,9 @@ struct RefGuard {
 };
 }
 struct Provider_140988710;
-extern "C" int Calendar_GetTimeDateString(long long* a1, char* a2, unsigned a3, char a4);  // 140646170
+extern "C" int Calendar_GetTimeDateString(long long* self, char* buffer, unsigned bufSize, char withEraTail);  // 140646170
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
-extern "C" long long CharacterProgression_GetLevelInfo(void* a1, void* a2, void* a3);  // 14078dc60
+extern "C" long long CharacterProgression_GetLevelInfo(void* self, void* outValue, void* outFloat);  // 14078dc60
 extern "C" bool CharacterProgression_IsReadyToLevelUp(void* a1);  // 14078e250
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, void* tag, void* obj);  // 140cf6830

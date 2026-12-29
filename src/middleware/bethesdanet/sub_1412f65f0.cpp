@@ -48,7 +48,8 @@ struct Thunk {
 };
 }
 
-extern "C" __int64 sub_1412f65f0(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 unusedArg /* src: GUESS (low) */, __int64 a6, __int64 a7) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1412f65f0(__int64 a1, __int64 a2, __int64 eventType /* src: GUESS (medium) */, __int64 a4, __int64 unusedArg /* src: GUESS (low) */, __int64 a6, __int64 a7) {
     SP s26;
     SP s28;
     SpRef g28{&s28};
@@ -66,10 +67,10 @@ extern "C" __int64 sub_1412f65f0(__int64 a1, __int64 a2, __int64 a3, __int64 a4,
     else
         text = 0;
     void* v13 = bnet_User_GetText_Locked_051c0(user);
-    void* v14 = bnet_User_GetPersistentUuid(user);
+    void* persistentUuid = bnet_User_GetPersistentUuid(user);
     __int64 v15 = (*(__int64 (**)(void*, void*))(*(char**)a7 + 0x18))((void*)a7, &t24);
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-    t22.arg = (__int64)bnet_SessionRequest_ctor_811a0(mem, a3, a4, a6, 0, ticks, 0u, v14, v13, text, v15);
+    t22.arg = (__int64)bnet_SessionRequest_ctor_811a0(mem, eventType, a4, a6, 0, ticks, 0u, persistentUuid, v13, text, v15);
     t22.fn = bnet_DeleteObject_ede90;
     Struct_1412f65f0_obj* obj = (Struct_1412f65f0_obj*)bnet_GetGlobalContext();
     bnet_Network_StartRequest(obj->unk1A70, (void*)a1, &t22);

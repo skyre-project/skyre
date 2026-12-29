@@ -126,7 +126,7 @@ static_assert(sizeof(Struct_140d1ba40_v4) == 0x10, "Struct_140d1ba40_v4 layout")
 struct Obj;
 extern "C" void GHashSetBase_GHashNode_GASString_GASValue_setRawCapacity(void* m, long long a2, unsigned long long n);  // 140d2f690
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" char GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" char GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" char GASValue_assign(char* dst, char* src);  // 140d0be80
 
 extern "C" char sub_140d1ba40(long long* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d1ba40_a3* key /* src: GUESS (medium) */, long long hashValue /* src: GUESS (medium) */) {

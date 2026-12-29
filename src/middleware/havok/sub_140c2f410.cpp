@@ -205,9 +205,9 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char str_141a11bb8[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void havok_processToi(void* a1, float a2, float a3, float a4, void* a5, void* a6, void* a7);  // 140c9b230
-extern "C" void hkGskAgentUtil_processCollisionNoTim(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, int a7, void* a8);  // 140c9a890
-extern "C" int hkGskManifold_verifyAndGetPoints(void* a1, void* a2, int a3, void* a4, void* a5);  // 140c99320
+extern "C" void havok_processToi(void* agent, float allowedPenetration, float minSeparation, float toiSeparation, void* cache, void* separatingNormal, void* output);  // 140c9b230
+extern "C" void hkGskAgentUtil_processCollisionNoTim(void* input, void* entry, void* agentData, void* cache, void* manifold, void* separatingNormal, int forceAddPoint, void* output);  // 140c9a890
+extern "C" int hkGskManifold_verifyAndGetPoints(void* manifold, void* work, int firstPoint, void* output, void* contactMgr);  // 140c99320
 
 namespace {
 struct LocalBuf {
@@ -220,7 +220,8 @@ struct LocalBuf {
 };
 }
 
-extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* a2, Struct_140c2f410_a3* a3, float* a4, Struct_140c2f410* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* entry /* src: GUESS (medium) */, Struct_140c2f410_a3* cache /* src: GUESS (medium) */, float* separatingNormal /* src: GUESS (medium) */, Struct_140c2f410* output /* src: GUESS (medium) */) {
     Struct_140c2f410_tls* tls = (Struct_140c2f410_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c2f410_cur* cur = (Struct_140c2f410_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -230,7 +231,7 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* a2, Struct_140c2f410_a3* a
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
-    Struct_140c2f410_rdi* rdi = (Struct_140c2f410_rdi*)&a3->unk0C;
+    Struct_140c2f410_rdi* rdi = (Struct_140c2f410_rdi*)&cache->unk0C;
     float xmm3 = a1[0x1C];
     int ebx = 0;
     Struct_140c2f410_r8* r8 = (Struct_140c2f410_r8*)*(uint8_t**)&((Struct_140c2f410_a1*)(*((uint64_t*)a1 + 3)))->unk70;
@@ -246,7 +247,7 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* a2, Struct_140c2f410_a3* a
         __m128 s1 = _mm_load_ss((const float*)&rdx->unk68);
         s1 = _mm_min_ss(s1, _mm_load_ss((const float*)&rcx->unk68));
         float xmm1 = _mm_cvtss_f32(s1);
-        float xmm4 = a4[3];
+        float xmm4 = separatingNormal[3];
 
         __m128 t2 = _mm_add_ss(_mm_mul_ss(s1, _mm_load_ss((const float*)&r8->unk1C)), _mm_set_ss(xmm4));
         __m128 t0 = _mm_mul_ss(s1, _mm_load_ss((const float*)&r8->unk18));
@@ -255,17 +256,17 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* a2, Struct_140c2f410_a3* a
         if (xmm3 < xmm2) {
             __m128 u3 = _mm_add_ss(_mm_mul_ss(s1, _mm_load_ss((const float*)&r8->unk2C)), _mm_set_ss(xmm4));
             __m128 u0 = _mm_mul_ss(s1, _mm_load_ss((const float*)&r8->unk28));
-            float arg4 = _mm_cvtss_f32(_mm_min_ss(u3, u0));
-            havok_processToi(a1, xmm1, xmm2, arg4, a3, a4, a5);
+            float toiSeparation = _mm_cvtss_f32(_mm_min_ss(u3, u0));
+            havok_processToi(a1, xmm1, xmm2, toiSeparation, cache, separatingNormal, output);
             goto call_a890;
         }
     }
 
-    if (xmm3 <= r8->unk0C || (((uint8_t*)a3)[0xB] & 0x10) != 0) {
+    if (xmm3 <= r8->unk0C || (((uint8_t*)cache)[0xB] & 0x10) != 0) {
     call_a890:
-        hkGskAgentUtil_processCollisionNoTim(a1, a2, a3, a3, rdi, a4, ebx, a5);
+        hkGskAgentUtil_processCollisionNoTim(a1, entry, cache, cache, rdi, separatingNormal, ebx, output);
     } else {
-        a4[3] = xmm3;
+        separatingNormal[3] = xmm3;
         uint8_t dl = rdi->unk02;
         if (dl != 0) {
             LocalBuf buf;
@@ -283,7 +284,7 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* a2, Struct_140c2f410_a3* a
             float f1 = shapeB->unk20;
             buf.f1 = f1;
             sum += f1;
-            buf.extra = _mm_load_ps(a4);
+            buf.extra = _mm_load_ps(separatingNormal);
             buf.f3 = sum * sum;
 
             (*(void(__fastcall**)(void*, void*, uint32_t, __m128*))(shapeA->unk00 + 0x78))(
@@ -329,25 +330,25 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* a2, Struct_140c2f410_a3* a
                 --idxB;
             } while (idxB >= 0);
 
-            ebx = hkGskManifold_verifyAndGetPoints(rdi, buf.v, 0, a5, (void*)*((uint64_t*)a1 + 4));
-            if (ebx != 0 && (int8_t)((uint8_t*)a3)[0xB] < 0) {
-                a5->unk00 += (uint64_t)((intptr_t)rdi->unk02 * -0x30);
+            ebx = hkGskManifold_verifyAndGetPoints(rdi, buf.v, 0, output, (void*)*((uint64_t*)a1 + 4));
+            if (ebx != 0 && (int8_t)((uint8_t*)cache)[0xB] < 0) {
+                output->unk00 += (uint64_t)((intptr_t)rdi->unk02 * -0x30);
                 goto call_a890;
             }
             uint8_t c2 = rdi->unk02;
             if (c2 != 0) {
-                Struct_140c2f410_r8_ptr* r8_ptr = (Struct_140c2f410_r8_ptr*)a5->unk3090;
+                Struct_140c2f410_r8_ptr* r8_ptr = (Struct_140c2f410_r8_ptr*)output->unk3090;
                 if (r8_ptr != 0) {
-                    *(uint64_t*)r8_ptr->unk08 = a5->unk00 - (uint64_t)c2 * 0x30;
+                    *(uint64_t*)r8_ptr->unk08 = output->unk00 - (uint64_t)c2 * 0x30;
                     *(uint64_t*)&r8_ptr->unk08 += 8;
                 }
             }
         }
     }
 
-    a2[2] = rdi->unk02;
+    entry[2] = rdi->unk02;
     int offset = 4 + 2 * ((int)rdi->unk00 + (int)rdi->unk01 + 4 * (int)rdi->unk02);
-    uint8_t* result = (uint8_t*)a3 + (((intptr_t)offset + 0x1B) & -0x10);
+    uint8_t* result = (uint8_t*)cache + (((intptr_t)offset + 0x1B) & -0x10);
 
     Struct_140c2f410_tls2* tls2 = (Struct_140c2f410_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c2f410_cur2* cur2 = (Struct_140c2f410_cur2*)tls2->unk08;

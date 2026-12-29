@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_1408534d0_self) == 0x28, "Struct_1408534d0_self layo
 }
 
 extern "C" unsigned DAT_14219e55c;
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSTScatterTable_int_T_insert_or_assign(void* m, const void* key, void* val, void* out);  // 140854650
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0

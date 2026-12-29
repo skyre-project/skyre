@@ -12,12 +12,12 @@ struct Struct_1413dba50_a1 {
 static_assert(sizeof(Struct_1413dba50_a1) == 0x21FC0, "Struct_1413dba50_a1 layout");
 }
 
-extern "C" void* bnet_Request_ctor_d3800(void* self, void* a3, short a4, void* a5, int a2, char a7, bool f7, bool f8);  // 1413d3800
+extern "C" void* bnet_Request_ctor_d3800(void* self, void* a3, short a4, void* path, int a2, char a7, bool f7, bool f8);  // 1413d3800
 extern "C" void bnet_Request_AddHeaders(void* self, void* a6);  // 1413d3d60
 extern "C" char DAT_141b0c4b0[];
 
-extern "C" void* sub_1413dba50(Struct_1413dba50_a1* self, int a2, void* a3, short a4, void* a5, void* a6, char a7) {
-    bnet_Request_ctor_d3800(self, a3, a4, a5, a2, a7, false, false);
+extern "C" void* sub_1413dba50(Struct_1413dba50_a1* self, int a2, void* host /* src: GUESS (low) */, short port /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, void* a6, char isSecure /* src: GUESS (low) */) {
+    bnet_Request_ctor_d3800(self, host, port, path, a2, isSecure, false, false);
     self->unk00 = DAT_141b0c4b0;
     self->unk21FB8 = 0;
     bnet_Request_AddHeaders(self, a6);

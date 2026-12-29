@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_14152be10_src) == 0x68, "Struct_14152be10_src layout
 }
 
 extern "C" void NiCullingProcess_SetFrustum(NiCullingProcess* self, void* src);  // 140f04850
-extern "C" void sub_141586c90(BSParabolicCullingProcess* self, NiCamera* a, float p3, char flag);
+extern "C" void sub_141586c90(BSParabolicCullingProcess* self, NiCamera* a, float radius, char flag);
 extern "C" void BSParabolicCullingProcess_SetBackHemisphereAccumulator(BSParabolicCullingProcess* self, void* src);  // 141586d80
 
 extern "C" NiCullingProcess* sub_14152be10(int mode /* src: GUESS (medium) */, Struct_14152be10_src* src /* src: GUESS (medium) */, Struct_14152be10_dst* dst /* src: GUESS (medium) */) {

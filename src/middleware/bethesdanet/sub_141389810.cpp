@@ -25,11 +25,11 @@ struct ScopeGuard {
 };
 }
 
-extern "C" __int64* sub_141389810(__int64* object /* src: GUESS (low) */, __int64 a2, unsigned short systemId /* src: GUESS (medium) */) {
+extern "C" __int64* sub_141389810(__int64* object /* src: GUESS (low) */, __int64 mid /* src: GUESS (medium) */, unsigned short systemId /* src: GUESS (medium) */) {
     ScopeGuard g;
     unsigned int v3 = systemId;
     JsonWriter_BeginMember((char*)object);
-    JsonWriter_WriteKey(object, (const void*)a2);
+    JsonWriter_WriteKey(object, (const void*)mid);
     unsigned long long keyText[2];
     __m128i v9;
     char firstChar;

@@ -19,19 +19,19 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool sub_14056eca0(char* a1, float* a2);
-extern "C" bool sub_14056ed10(char* a1, float* a2);
+extern "C" bool sub_14056ed10(char* self, float* a2);
 extern "C" void SweptCapsule_OverlapsSweptSphere();  // 14056ed80
 extern "C" void sub_14056ee60();
 extern "C" void sub_14056ee70();
-extern "C" void sub_14056ee80(float* a1, float* a2);
+extern "C" void sub_14056ee80(float* self, float* input);
 extern "C" void sub_14056ef20(char* a1, float* a2);
-extern "C" bool sub_14056efa0(char* a1, float* a2);
+extern "C" bool sub_14056efa0(char* record, float* a2);
 extern "C" bool sub_14056f020(void* pa, void* pb);
 extern "C" void sub_14056f110();
 extern "C" void sub_14056f120();
 extern "C" bool sub_14056f130(float* a1, float* a2);
 extern "C" void SweptSphere_OverlapsSweptSphere();  // 14056f1d0
-extern "C" void sub_14056f2b0(void* a1v, float* a2);
+extern "C" void sub_14056f2b0(void* a1v, float* target);
 extern "C" bool sub_14056f350(char* a1, float* a2);
 extern "C" void sub_14056f3f0();
 extern "C" bool sub_14056f480(float* a1, Opaque_14056cbd0_shapeB* a2);
@@ -45,13 +45,13 @@ extern "C" void sub_14056f680();
 extern "C" void TestConvexShapesIntersect_Thunk();  // 14056f690
 extern "C" void sub_14056f6a0();
 extern "C" void sub_14056f6b0();
-extern "C" bool sub_14056f6c0(float* a1, float* a2);
+extern "C" bool sub_14056f6c0(float* a1, float* src);
 extern "C" void GJKOverlap_Thunk();  // 14056f750
 extern "C" void GJKIntersectShapeSphere_Thunk();  // 14056f760
 extern "C" void sub_14056f770();
 extern "C" bool sub_14056f780(float* a1, float* a2);
 extern "C" bool sub_14056f820(float* a1, float* a2);
-extern "C" bool sub_14056f8c0(float* a1, float* a2);
+extern "C" bool sub_14056f8c0(float* src, float* dir);
 extern "C" void sub_14056f960();
 extern "C" void sub_14056f970();
 namespace {

@@ -45,19 +45,19 @@ extern "C" char str_1419e36c4[];
 extern "C" char str_1419e36cc[];
 extern "C" char str_1419e36d8[];
 
-extern "C" void sub_140ae95b0(hkbClipGenerator* a1, Struct_140ae95b0_a2* a2) {
-    hkStatisticsCollectorUtil_addClassContents(a1, hkbClipGeneratorClass, a2);
+extern "C" void sub_140ae95b0(hkbClipGenerator* a1, Struct_140ae95b0_a2* collector /* src: GUESS (medium) */) {
+    hkStatisticsCollectorUtil_addClassContents(a1, hkbClipGeneratorClass, collector);
     int v4 = a1->echos.capacityAndFlags;
-    if (v4 >= 0 || a2->includeUnmanagedArrayMemory) {
+    if (v4 >= 0 || collector->includeUnmanagedArrayMemory) {
         if (v4 < 0)
             v4 &= 0x3fffffff;
         unsigned v5 = hkStatisticsCollector_getAllocatedSize(a1->echos.data, (unsigned)v4 << 4);
-        (*(void (**)(char*, int, const char*, void*, unsigned, unsigned))((char*)(a2->unk00)->unk28))(
-            (char*)a2, 3, str_Echos, a1->echos.data, (unsigned int)a1->echos.size << 4, v5);
+        (*(void (**)(char*, int, const char*, void*, unsigned, unsigned))((char*)(collector->unk00)->unk28))(
+            (char*)collector, 3, str_Echos, a1->echos.data, (unsigned int)a1->echos.size << 4, v5);
     }
     for (int i = 0; i < a1->echos.size; ++i)
-        hkStatisticsCollector_addNormalChunk(a2, str_Echo, (char*)ARRAY_ELEMENT(Struct_hkbClipGenerator_echos_data_el, a1->echos.data, i), 16, 0);
-    (*(void (**)(char*, const char*, void*, int))((char*)(a2->unk00)->unk18))(
-        (char*)a2, str_hkDefaultAnimationControl, (void*)a1->animationControl, 0);
-    return a1->hkReferencedObject::calcContentStatistics(a2, hkbGeneratorClass);
+        hkStatisticsCollector_addNormalChunk(collector, str_Echo, (char*)ARRAY_ELEMENT(Struct_hkbClipGenerator_echos_data_el, a1->echos.data, i), 16, 0);
+    (*(void (**)(char*, const char*, void*, int))((char*)(collector->unk00)->unk18))(
+        (char*)collector, str_hkDefaultAnimationControl, (void*)a1->animationControl, 0);
+    return a1->hkReferencedObject::calcContentStatistics(collector, hkbGeneratorClass);
 }

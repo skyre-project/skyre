@@ -63,7 +63,7 @@ static_assert(offsetof(Struct_1412e4980_engine, requestQueue) == 0x1A70, "reques
 struct Opaque_1412e4980_pending;
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
-extern "C" void bnet_MakeOperation_AndQueueCallback_daef0(void* a1, unsigned long long flags, void* a2);  // 1412daef0
+extern "C" void bnet_MakeOperation_AndQueueCallback_daef0(void* self, unsigned long long flags, void* a2);  // 1412daef0
 extern "C" Struct_1412e4980_engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" Struct_1412e4980_shared* bnet_UserRegistry_Find(Struct_1412e4980_shared* result, void* account);  // 1413050d0
 extern "C" void* bnet_Network_StartRequest(void* self, void* out, Struct_1412e4980_owned* request);  // 1413485b0

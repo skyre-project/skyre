@@ -7,13 +7,13 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkMemUtil_MemMove(char* dst, char* src, int bytes);  // 140aaaa10: memmove(dst, src, bytes): retail hands r8 on to the copy
 extern "C" char DAT_1420bce00[];
 
-extern "C" char* sub_140aae290(hkStringBuf* a1, int a2, int a3) {
-    long long rsi = a3;
-    if (a2) {
+extern "C" char* sub_140aae290(hkStringBuf* a1, int start /* src: GUESS (medium) */, int length /* src: GUESS (medium) */) {
+    long long rsi = length;
+    if (start) {
         char* p = (char*)a1->string.data;
-        ((void (*)(char*, char*, int))&hkMemUtil_MemMove)(p, p + (long long)a2, a3);
+        ((void (*)(char*, char*, int))&hkMemUtil_MemMove)(p, p + (long long)start, length);
     }
-    int edi = a3 + 1;
+    int edi = length + 1;
     int eax = (int)a1->string.capacityAndFlags & 0x3FFFFFFF;
     if (eax < edi) {
         int v7 = 2 * eax;

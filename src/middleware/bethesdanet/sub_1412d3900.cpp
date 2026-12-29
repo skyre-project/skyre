@@ -25,7 +25,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  //
 extern "C" void** sub_1412b71c0();
 extern "C" void DestroyObject_d3aa0(void* inner);  // 1412d3aa0
 extern "C" void sub_1412de2b0(void* out, void* vt, void* b, void* cb);
-extern "C" char* sub_1412d2400(char* a1, char a2);
+extern "C" char* sub_1412d2400(char* self, char flags);
 extern "C" void* __RTDynamicCast(void* obj, long vfdelta, void* from, void* to, int isref) noexcept(false);
 extern "C" char DAT_141ae1890[];
 extern "C" char DAT_141ad4928[];

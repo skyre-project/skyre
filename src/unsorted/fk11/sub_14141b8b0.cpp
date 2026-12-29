@@ -24,8 +24,8 @@ typedef VecB0 FixedVecB0;
 
 extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
-extern "C" void bnet_FixedVector_bnet_SystemName_16_push_back(void* a1, const void* a2);  // 14141bd20
-extern "C" void* bnet_FixedVector_bnet_SystemName_end(void* a1, void* a2, void* a3);  // 14141bae0
+extern "C" void bnet_FixedVector_bnet_SystemName_16_push_back(void* allocator, const void* other);  // 14141bd20
+extern "C" void* bnet_FixedVector_bnet_SystemName_end(void* self, void* eraseFirst, void* eraseLast);  // 14141bae0
 
 namespace {
 struct EmptyPred {};

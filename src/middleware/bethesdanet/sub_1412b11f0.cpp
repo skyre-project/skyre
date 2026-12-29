@@ -27,11 +27,11 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 extern "C" void BSTArray_DestroyItems_af040(void* arr, unsigned idx, unsigned n);  // 1412af040
 extern "C" void sub_1412af5c0(void* arr, unsigned idx, unsigned n);
 
-extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned a2) {
+extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned want /* src: GUESS (medium) */) {
     bool r = true;
     unsigned v8;
     unsigned v9;
-    if (a2 == 0) {
+    if (want == 0) {
         Struct_1412b11f0_data* data = (Struct_1412b11f0_data*)self->unk00;
         if (data) {
             unsigned n = self->unk10;
@@ -49,28 +49,28 @@ extern "C" bool sub_1412b11f0(Struct_1412b11f0_self* self, unsigned a2) {
         goto done;
     }
     v8 = self->unk10;
-    if (a2 == v8) {
+    if (want == v8) {
         r = true;
         goto done;
     }
     v9 = self->unk08;
-    if (a2 <= v9) {
-        if (a2 < v8) {
-            sub_1412af5c0(self, a2, v8 - a2);
+    if (want <= v9) {
+        if (want < v8) {
+            sub_1412af5c0(self, want, v8 - want);
             goto done;
         }
         goto grow;
     }
     if (v9)
-        r = BSTArrayHeapAllocator_Reallocate((void**)self, a2, v8, 0, 0, 0x38);
+        r = BSTArrayHeapAllocator_Reallocate((void**)self, want, v8, 0, 0, 0x38);
     else
-        r = BSTArrayHeapAllocator_Allocate((void**)self, a2, 0x38);
+        r = BSTArrayHeapAllocator_Allocate((void**)self, want, 0x38);
     if (!r)
         return false;
     v8 = self->unk10;
 grow:
-    BSTArray_DestroyItems_af040(self, v8, a2 - v8);
+    BSTArray_DestroyItems_af040(self, v8, want - v8);
 done:
-    self->unk10 = a2;
+    self->unk10 = want;
     return r;
 }

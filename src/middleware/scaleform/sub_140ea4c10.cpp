@@ -4,8 +4,8 @@
 #include "types/Struct_140ea30f0.h"
 extern "C" void* FindEntryById(int, int);  // 140ea47c0
 
-extern "C" int sub_140ea4c10(int a1, int a2) {
-    Struct_140ea30f0* entry = (Struct_140ea30f0*)FindEntryById(a1, 0);
+extern "C" int sub_140ea4c10(int handle /* src: GUESS (low) */, int a2) {
+    Struct_140ea30f0* entry = (Struct_140ea30f0*)FindEntryById(handle, 0);
     if (!entry)
         return 0x8001002D;
     entry->unk128 = a2;

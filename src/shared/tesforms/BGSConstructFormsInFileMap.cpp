@@ -39,11 +39,11 @@ struct Struct_1401fa0b0_mem {
 static_assert(sizeof(Struct_1401fa0b0_mem) == 0x38, "Struct_1401fa0b0_mem layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" long long BGSConstructFormsMap_AddForm(char* a1, TESForm* a2, int a3, int a4);  // 1401f8d60
-extern "C" void BGSConstructFormsInFileMap_AddCellForm(char* a1, TESObjectCELL* a2, char* a3, int a4, int a5);  // 1401fa3f0
-extern "C" long long BGSConstructFormsInFileMap_AddCellForm_fa670(char* a1, char* a2, unsigned a3, unsigned a4, long long a5, int a6, int a7);  // 1401fa670
+extern "C" long long BGSConstructFormsMap_AddForm(char* self, TESForm* form, int a3, int a4);  // 1401f8d60
+extern "C" void BGSConstructFormsInFileMap_AddCellForm(char* self, TESObjectCELL* cell, char* a3, int a4, int a5);  // 1401fa3f0
+extern "C" long long BGSConstructFormsInFileMap_AddCellForm_fa670(char* self, char* form, unsigned a3, unsigned a4, long long a5, int a6, int a7);  // 1401fa670
 extern "C" char BSTScatterTable_Insert_fcf80(char* a1, unsigned* a2, unsigned long long* a3);  // 1401fcf80
-extern "C" void GetLocationCellOrWorld(TESForm* a1, void** a2, void** a3);  // 140224a90
+extern "C" void GetLocationCellOrWorld(TESForm* self, void** a2, void** a3);  // 140224a90
 extern "C" unsigned int TESObjectCELL_GetDataX(char* a);  // 1402bc620
 extern "C" unsigned int TESObjectCELL_GetDataY(char* a);  // 1402bc640
 extern "C" void NavMesh_GetParentCell(char* a);  // 1404b9050
@@ -73,7 +73,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420791f0[];
 extern "C" char DAT_1420791f4[];
-extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* a1, TESObjectCELL* a2, Actor* a3, int a4, int a5);  // 1401f96b0
+extern "C" long long BGSConstructCellBlocksMap_AddCellForm(void* self, TESObjectCELL* a2, Actor* form, int a4, int a5);  // 1401f96b0
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(char* a1, unsigned int* a2, unsigned long long* a3);  // 1401fcad0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140ce2570

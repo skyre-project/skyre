@@ -305,12 +305,12 @@ extern "C" float DAT_1418de6c0;
 extern "C" float DAT_141b5be80;
 extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(long long param_1, long long* param_2, long long* param_3, void* param_4);  // 1404e8cf0
 extern "C" char* PagePool_Allocate(char* self);  // 1404ea810
-extern "C" void NavMeshSearchFlee_SetNodeData(void* a1, char* a2, char* a3, unsigned short a4);  // 1404ed3f0
+extern "C" void NavMeshSearchFlee_SetNodeData(void* self, char* record, char* a3, unsigned short triIndex);  // 1404ed3f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* a1, unsigned short a2, unsigned long long* a3, float* a4);  // 1411b8e30
+extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* self, unsigned short a2, unsigned long long* visitorRef, float* accum);  // 1411b8e30
 extern "C" bool BSNavmesh_GetMatchingEdge_dfdd0(char* self, unsigned short a, unsigned b, long long* o1, unsigned short* o2, unsigned* o3);  // 1411dfdd0
-extern "C" float SumAvoidanceShapeWeights(char* a1, const float* a2);  // 1411fe8a0
+extern "C" float SumAvoidanceShapeWeights(char* shapeList, const float* point);  // 1411fe8a0
 namespace {
 __forceinline float fast_sqrt(float x) {
     return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x)));
@@ -459,8 +459,8 @@ struct Struct_1404ecf40_self {
 };
 static_assert(sizeof(Struct_1404ecf40_self) == 0x1A8, "Struct_1404ecf40_self layout");
 }
-extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, long long param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);  // 1404e8990
-extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(float* a1, char* a2);  // 1404e97f0
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long self, long long hitList, NavmeshPathResult* hitArray, Struct_1404f01e0* contactArray);  // 1404e8990
+extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(float* table, char* node);  // 1404e97f0
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(long long* self);  // 1404ea080
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" float BSPathingAvoidNodeArray_ComputeCenter(long long* arr, float* pt, float* out);  // 1411feb10

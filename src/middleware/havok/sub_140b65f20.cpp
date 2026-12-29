@@ -19,7 +19,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpWorld_queueOperation(char* a, void* b);  // 140b5c280
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" long long hkpWorldOperationUtil_addPhantomBP(hkpWorld* a1, long long* a2);  // 140b5e430
+extern "C" long long hkpWorldOperationUtil_addPhantomBP(hkpWorld* self, long long* phantom);  // 140b5e430
 extern "C" void* hkpWorldOperationUtil_removePhantomBP(hkpWorld* self, char* a2);  // 140b5e5d0
 extern "C" void hkpWorldCallbackUtil_firePhantomShapeSet(hkpWorld* a, char* b);  // 140b6a840
 extern "C" void hkpPhantom_firePhantomShapeSet(char* a);  // 140b6f940

@@ -89,7 +89,7 @@ struct PtrSlot {
     }
 };
 }
-extern "C" TESTopicInfo* TESTopic_GetBestTopicInfo(TESTopic* self, uint8_t* outHit, Actor* pointX, Actor* pointY, char queryOnly, TESTopic* a6, Struct_1403ef3c0* excludeChain__p);
+extern "C" TESTopicInfo* TESTopic_GetBestTopicInfo(TESTopic* self, uint8_t* outHit, Actor* pointX, Actor* pointY, char queryOnly, TESTopic* forTopic, Struct_1403ef3c0* excludeChain__p);
 extern "C" void __cdecl _Init_thread_header(int*);
 extern "C" void __cdecl _Init_thread_footer(int*);
 extern "C" int DAT_14219f1dc;

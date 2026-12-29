@@ -9,13 +9,13 @@ namespace {
 struct Val;
 }
 
-extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" Val* GASFnCall_Arg(void* a1, unsigned int idx);  // 140d0c7f0
+extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" Val* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
-extern "C" void GASMatrixObject_SetMatrix(char* a1, char* a2, float* a3);  // 140da38b0
+extern "C" void GASMatrixObject_SetMatrix(char* self, char* environment, float* matrix);  // 140da38b0
 
 extern "C" void sub_140da1350(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr(a1, 0xF)) {

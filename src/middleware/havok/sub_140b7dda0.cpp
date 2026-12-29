@@ -26,7 +26,7 @@ struct Struct_140b7dda0_ar {
 static_assert(sizeof(Struct_140b7dda0_ar) == 0x28, "Struct_140b7dda0_ar layout");
 }
 extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);  // 140ab0710
-extern "C" long long hkStatisticsCollector_addNormalChunk(void* a1, void* a2, void* a3, int a4, int a5);  // 140ab05c0
+extern "C" long long hkStatisticsCollector_addNormalChunk(void* self, void* name, void* chunk, int size, int allocatedSize);  // 140ab05c0
 
 extern "C" long long sub_140b7dda0(hkpSimpleConstraintContactMgr* simpleConstraintContactMgr, Struct_140b7dda0_ar* collector /* src: GUESS (medium) */) {
     hkpSimpleConstraintContactMgr* self = (hkpSimpleConstraintContactMgr*)simpleConstraintContactMgr;

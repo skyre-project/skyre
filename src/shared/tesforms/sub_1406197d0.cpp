@@ -28,20 +28,20 @@ struct IAllocatorFunctor;
 
 extern "C" char TESDataHandler_CheckModsLoaded(TESDataHandler* owner, char checkFlag);  // 1401bfa00
 extern "C" bool TESFile_IsCompiledFile(char* a);  // 1401cc700
-extern "C" char sub_140626d80(void* a1, void* a2);
+extern "C" char sub_140626d80(void* self, void* a2);
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self);  // 140637850
-extern "C" void BGSLoadGameBuffer_Load_378a0(char* a1, NiBinaryStream* a2);  // 1406378a0
+extern "C" void BGSLoadGameBuffer_Load_378a0(char* self, NiBinaryStream* a2);  // 1406378a0
 extern "C" char* BGSLoadGameBuffer_LoadStringA_37b30(char* self, char* out);  // 140637b30
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* self, void* dst, unsigned n);  // 140637e70
-extern "C" unsigned char TESDataHandler_CompareActivePluginsToSaved(void* a1, SavedArray* a2);  // 140a69c40
+extern "C" unsigned char TESDataHandler_CompareActivePluginsToSaved(void* a1, SavedArray* saved);  // 140a69c40
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long* BSFixedString_ctor_b1090(long long* dst, long long* src);  // 140eb1090
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(const char* str);  // 14159a260
-extern "C" int crt_strcmp(const char* a0, const char* a1);  // 1415a990c
+extern "C" int crt_strcmp(const char* lhs, const char* rhs);  // 1415a990c
 
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];

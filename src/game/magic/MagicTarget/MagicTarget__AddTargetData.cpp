@@ -50,7 +50,7 @@ struct Struct_1405d1c10_targetRef {
 static_assert(sizeof(Struct_1405d1c10_targetRef) == 0x208, "Struct_1405d1c10_targetRef layout");
 }
 extern "C" unsigned char EffectItem_IsHostile(Effect* a);  // 1401489c0
-extern "C" float EffectItem_GetCost(Effect* param_1, PlayerCharacter* param_2);  // 140148a60
+extern "C" float EffectItem_GetCost(Effect* self, PlayerCharacter* playerCharacter);  // 140148a60
 extern "C" void EffectSetting_IsTrue_Conditions(EffectSetting*, void*, void*);  // 14014b890
 extern "C" unsigned char sub_14014b890_3(char* a, char* b, char* c);
 #pragma comment(linker, "/alternatename:sub_14014b890_3=sub_14014b890")

@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1402cd550_form) == 0x18, "Struct_1402cd550_form layo
 
 extern "C" char DAT_1418215b0[];
 extern "C" TES* DAT_1432303b8;
-extern "C" void sub_1402cd350(unsigned char flag, char* p1, float v);
+extern "C" void sub_1402cd350(unsigned char flag, char* player, float v);
 extern "C" char* GridCellArray_Get(char* list, unsigned int a, unsigned int b);  // 140227120
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(TESWorldSpace* o);  // 140311640
 

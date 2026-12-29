@@ -47,8 +47,8 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" BSPlatform__BSAsyncRequestBase* BSAsyncRequestBase_ctor(BSPlatform__BSAsyncRequestBase* self, void* arg2);
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, void* b);
 extern "C" size_t sub_1412b71a0();
-extern "C" long long bnet_Mods_StartMediaImageDownload(void* a1, void* a2, void* a3, long long a4);
-extern "C" void sub_1412ebae0(void* a1);
+extern "C" long long bnet_Mods_StartMediaImageDownload(void* a1, void* image, void* callback, long long a4);
+extern "C" void sub_1412ebae0(void* self);
 extern "C" void DestroyObject_ec6f0(void*** a);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);
 // 1415a743c

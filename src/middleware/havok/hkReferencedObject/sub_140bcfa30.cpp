@@ -60,6 +60,7 @@ struct Scrap {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_140bcfa30_a2* object /* src: GUESS (low) */) {
     char* unk08 = (char*)object->unk08;
     unsigned long long visitEnd = 0;
@@ -76,11 +77,11 @@ extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_14
         *unk18 = 0;
     }
     BShkbHkxDB__ProjectDBData* projectDBData = self->projectDBData;
-    int v8 = (int)projectDBData->unk7C - (((Struct_140bcfa30_v10*)projectDBData)->unk80);
+    int auiNewAllocSize = (int)projectDBData->unk7C - (((Struct_140bcfa30_v10*)projectDBData)->unk80);
     unsigned long long result;
     {
         Scrap fn(((char*)object));
-        result = BSTArrayBase_SetAllocSize(unk18, &fn, object->unk10, v8, 8);
+        result = BSTArrayBase_SetAllocSize(unk18, &fn, object->unk10, auiNewAllocSize, 8);
     }
     projectDBData = self->projectDBData;
     Struct_140bcfa30_v11* cursor = 0;

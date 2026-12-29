@@ -59,7 +59,7 @@ struct ArrData {
 };
 }
 
-extern "C" char* hkbBehaviorClient_getCharacterStateById(char* a1, long long a2);  // 141104fb0
+extern "C" char* hkbBehaviorClient_getCharacterStateById(char* self, long long a2);  // 141104fb0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 

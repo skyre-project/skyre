@@ -9,7 +9,7 @@ struct Struct_141465eb0_p {
 };
 static_assert(sizeof(Struct_141465eb0_p) == 0x898, "Struct_141465eb0_p layout");
 }
-extern "C" long long bnet_AsyncOperationProxy_IsPending(char* a1);  // 1412ed8d0
+extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 
 extern "C" bool sub_141465eb0(Struct_141465eb0_p* p) {
     if (((char*)p)[0x10]) {

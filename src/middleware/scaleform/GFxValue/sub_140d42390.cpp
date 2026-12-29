@@ -110,11 +110,11 @@ struct Struct_140d42390_v6 {
 };
 static_assert(sizeof(Struct_140d42390_v6) == 0x28, "Struct_140d42390_v6 layout");
 }
-extern "C" long long GFxLoadStates_delete_40be0(void* a2, int fail);  // 140d40be0
-extern "C" void* GFxLoadQueueEntryMT_LoadVars_ctor(void* mem, void* a2, void* a1);  // 140d3e040
-extern "C" void* GFxLoadQueueEntryMT_LoadXML_ctor(void* mem, Struct_140d3db60* a2, void* a1);  // 140d3e230
-extern "C" void* GFxLoadQueueEntryMT_LoadCSS_ctor(void* mem, Struct_140d3db60* a2, void* a1);
-extern "C" GFxLoadQueueEntryMT_LoadMovie* GFxLoadQueueEntryMT_LoadMovie_ctor(void* mem, Struct_140d3db60* a2, GFxMovieRoot* a1);
+extern "C" long long GFxLoadStates_delete_40be0(void* self, int fail);  // 140d40be0
+extern "C" void* GFxLoadQueueEntryMT_LoadVars_ctor(void* mem, void* a2, void* sourceObj);  // 140d3e040
+extern "C" void* GFxLoadQueueEntryMT_LoadXML_ctor(void* mem, Struct_140d3db60* pqueueEntry, void* pmovieRoot);  // 140d3e230
+extern "C" void* GFxLoadQueueEntryMT_LoadCSS_ctor(void* mem, Struct_140d3db60* pqueueEntry, void* pmovieRoot);
+extern "C" GFxLoadQueueEntryMT_LoadMovie* GFxLoadQueueEntryMT_LoadMovie_ctor(void* mem, Struct_140d3db60* a2, GFxMovieRoot* poot);
 extern "C" void* GString_GetLength(void* p);  // 140cfeb40
 extern "C" long long GASValue_ToObject(void* p, void* q);  // 140d0e3b0
 
@@ -123,26 +123,26 @@ static __forceinline void* heapAlloc(char* a1, int size) {
     return (*(void* (**)(char*, int, int))(*(char**)h + 0x50))(h, size, 0);
 }
 
-extern "C" long long sub_140d42390(GFxMovieRoot* a1, Struct_140d3db60* a2) {
-    unsigned flags = a2->unk08;
+extern "C" long long sub_140d42390(GFxMovieRoot* pmovieRoot /* src: GUESS (medium) */, Struct_140d3db60* pqueueEntry /* src: GUESS (medium) */) {
+    unsigned flags = pqueueEntry->unk08;
     Struct_140d42390_v6* v6;
     if (flags & 4) {
-        void* m = heapAlloc((char*)a1, 0x38);
+        void* m = heapAlloc((char*)pmovieRoot, 0x38);
         if (!m)
-            return GFxLoadStates_delete_40be0(a2, 1);
-        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadVars_ctor(m, a2, a1);
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadVars_ctor(m, pqueueEntry, pmovieRoot);
     } else if (flags & 8) {
-        if (!GString_GetLength(&a2->unk10))
-            return GFxLoadStates_delete_40be0(a2, 1);
-        void* m = heapAlloc((char*)a1, 0x38);
+        if (!GString_GetLength(&pqueueEntry->unk10))
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+        void* m = heapAlloc((char*)pmovieRoot, 0x38);
         if (!m)
-            return GFxLoadStates_delete_40be0(a2, 1);
-        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadXML_ctor(m, a2, a1);
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadXML_ctor(m, pqueueEntry, pmovieRoot);
         if (!v6)
-            return GFxLoadStates_delete_40be0(a2, 1);
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
         if (GASValue_ToObject(&v6->unk20->unk78, 0)) {
             long long id = GASValue_ToObject(&v6->unk20->unk78, 0);
-            for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
+            for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
                 char* o = n->unk20;
                 char c = *(char*)&((Struct_140d42390_unk20*)o)->unk78;
                 if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->unk78, 0))
@@ -150,17 +150,17 @@ extern "C" long long sub_140d42390(GFxMovieRoot* a1, Struct_140d3db60* a2) {
             }
         }
     } else if (flags & 0x10) {
-        if (!GString_GetLength(&a2->unk10))
-            return GFxLoadStates_delete_40be0(a2, 1);
-        void* m = heapAlloc((char*)a1, 0x38);
+        if (!GString_GetLength(&pqueueEntry->unk10))
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+        void* m = heapAlloc((char*)pmovieRoot, 0x38);
         if (!m)
-            return GFxLoadStates_delete_40be0(a2, 1);
-        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadCSS_ctor(m, a2, a1);
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadCSS_ctor(m, pqueueEntry, pmovieRoot);
         if (!v6)
-            return GFxLoadStates_delete_40be0(a2, 1);
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
         if (GASValue_ToObject(&v6->unk20->unkA0, 0)) {
             long long id = GASValue_ToObject(&v6->unk20->unkA0, 0);
-            for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
+            for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
                 char* o = n->unk20;
                 char c = *(char*)&((Struct_140d42390_unk20*)o)->unkA0;
                 if (c && c != 0xA && id == GASValue_ToObject((char*)&((Struct_140d42390_unk20*)o)->unkA0, 0))
@@ -168,13 +168,13 @@ extern "C" long long sub_140d42390(GFxMovieRoot* a1, Struct_140d3db60* a2) {
             }
         }
     } else {
-        void* m = heapAlloc((char*)a1, 0x58);
+        void* m = heapAlloc((char*)pmovieRoot, 0x58);
         if (!m)
-            return GFxLoadStates_delete_40be0(a2, 1);
-        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadMovie_ctor(m, a2, a1);
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+        v6 = (Struct_140d42390_v6*)GFxLoadQueueEntryMT_LoadMovie_ctor(m, pqueueEntry, pmovieRoot);
         if (!v6)
-            return GFxLoadStates_delete_40be0(a2, 1);
-        for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
+            return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+        for (Struct_140d42390_n* n = (Struct_140d42390_n*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead; n; n = (Struct_140d42390_n*)n->unk08) {
             Struct_140d42390_v23* v23 = (Struct_140d42390_v23*)v6->unk20;
             Struct_140d42390_v24* v24 = (Struct_140d42390_v24*)n->unk20;
             Struct_140d42390_v25* v25 = (Struct_140d42390_v25*)v23->unk20;
@@ -195,17 +195,17 @@ extern "C" long long sub_140d42390(GFxMovieRoot* a1, Struct_140d3db60* a2) {
         }
     }
     if (!v6)
-        return GFxLoadStates_delete_40be0(a2, 1);
-    long long result = (unsigned int)++a1->LastLoadQueueEntryCnt;
-    a2->unk70 = result;
-    Struct_140d42390_tail* tail = (Struct_140d42390_tail*)(GFxLoadQueueEntryMT_LoadMovie*)a1->pLoadQueueMTHead;
+        return GFxLoadStates_delete_40be0(pqueueEntry, 1);
+    long long result = (unsigned int)++pmovieRoot->LastLoadQueueEntryCnt;
+    pqueueEntry->unk70 = result;
+    Struct_140d42390_tail* tail = (Struct_140d42390_tail*)(GFxLoadQueueEntryMT_LoadMovie*)pmovieRoot->pLoadQueueMTHead;
     if (tail) {
         for (result = tail->unk08; result; result = ((Struct_140d42390_result*)result)->unk08)
             tail = (Struct_140d42390_tail*)result;
         *(char**)&tail->unk08 = (char*)v6;
         v6->unk10 = tail;
     } else {
-        a1->pLoadQueueMTHead = (GFxLoadQueueEntryMT_LoadMovie*)v6;
+        pmovieRoot->pLoadQueueMTHead = (GFxLoadQueueEntryMT_LoadMovie*)v6;
     }
     return result;
 }

@@ -104,14 +104,14 @@ extern "C" char vtbl_1418fc068[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" long long* BSPathingRequest_GetSingleton(void);  // 1411cc020
-extern "C" long long IPathBuilderTracker_Message(NullPathBuilderTracker* a1, const char* fmt, ...);  // 141204450
+extern "C" long long IPathBuilderTracker_Message(NullPathBuilderTracker* self, const char* fmt, ...);  // 141204450
 extern "C" __int64 IPathBuilderTracker_Warning(NullPathBuilderTracker* self, void* firstVararg, ...);  // 141204480
 extern "C" __int64 IPathBuilderTracker_Error(NullPathBuilderTracker* self, void* fmt, ...);  // 1412044c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char BSTArrayBase_InitialReserve(void* self, void* functor, unsigned int n, unsigned int elemSize);  // 140ce09f0
-extern "C" bool BSPathing_BuildStraightPath(void* a1, float* a2, float* a3, char* a4, void* a5, char* a6);  // 1411be8f0
+extern "C" bool BSPathing_BuildStraightPath(void* self, float* startPos, float* goalPos, char* request, void* a5, char* a6);  // 1411be8f0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -122,16 +122,16 @@ extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
-extern "C" char* BSPathingLocation_ctor_b68b0(char* self, unsigned* a2, char* a3);  // 1411b68b0
+extern "C" char* BSPathingLocation_ctor_b68b0(char* self, unsigned* srcData, char* a3);  // 1411b68b0
 extern "C" void sub_14120a720(short a1, void* a2, char* a3, unsigned int a4, void* a5, unsigned int a6, void* a7,
                               char* a8);
-extern "C" long long CheckEndLocationAgainstHighLevelPath(BSPathingRequest* a1, char* a2, unsigned int a3, void* a4, float a5);  // 14120a470
+extern "C" long long CheckEndLocationAgainstHighLevelPath(BSPathingRequest* self, char* a2, unsigned int index, void* pos, float radius);  // 14120a470
 extern "C" char* PathSmootherRayCastUsePreferredTris_ctor(char* a, char* b);  // 14120aa80
 extern "C" void IPathSmootherRayCast_dtor_0aaa0(void* a);  // 14120aaa0
 extern "C" unsigned char BSPathing_PiecewiseSmoothPath(long long a1, long long a2, long long a3, long long a4, long long a5,
                                                        long long a6, long long a7, long long a8, long long a9);
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);  // 141203cd0
+extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSTArray_RemoveRange_0a650(char* self, unsigned int idx, unsigned int count);  // 14120a650
 namespace {
 
@@ -225,12 +225,12 @@ namespace {
 struct Rec;
 }
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
-extern "C" void* BSPathingLocation_ctor_b6900(void* self, const void* pos, __int64 a3, unsigned short a4);  // 1411b6900
+extern "C" void* BSPathingLocation_ctor_b6900(void* self, const void* pos, __int64 owner, unsigned short a4);  // 1411b6900
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" unsigned BSPathing_FindClosestEdges(__int64 a1, char* a2, int a3, __int64 a4);  // 1411b94c0
-extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* p1);  // 141203bc0
-extern "C" unsigned int BSPathBuilder_BuildPathToValidNavMeshTriangle(BSPathBuilder* a1, char* a2, char* a3, __int64 a4, __int64 a5);  // 141207b30
+extern "C" unsigned BSPathing_FindClosestEdges(__int64 self, char* a2, int a3, __int64 a4);  // 1411b94c0
+extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* self);  // 141203bc0
+extern "C" unsigned int BSPathBuilder_BuildPathToValidNavMeshTriangle(BSPathBuilder* self, char* req, char* out, __int64 a4, __int64 a5);  // 141207b30
 extern "C" bool BSPathBuilder_FindExitPoint(BSPathBuilder* a1, char* a2, char* a3, void* a4);  // 141208bf0
 extern "C" unsigned BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(char* self, void* a2);  // 14120a020
 namespace {

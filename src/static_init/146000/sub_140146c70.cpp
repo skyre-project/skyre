@@ -33,9 +33,9 @@ struct SV {
     char           _pad[6];
 };
 
-extern "C" void sub_140146c70(void* param_1, TESFile* a2) {
+extern "C" void sub_140146c70(void* param_1, TESFile* rec /* src: GUESS (medium) */) {
     SV sv;
-    TESFileChunkBuffer_ctor(&sv, a2);
+    TESFileChunkBuffer_ctor(&sv, rec);
 
     unsigned char* cur = sv.cur;
     unsigned char* end = (unsigned char*)(sv.off + sv.size);

@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1412d8fd0_v7) == 0xC, "Struct_1412d8fd0_v7 layout");
 }
 // sub_1412d8fd0: allocate 0x23040 bytes, build {a1[0], a1[1]} pair (refcount-bump a1[1]), forward to sub_141362350.
 extern "C" void* DAT_143356368;
-extern "C" long long bnet_Mods_DeleteMediaRequest_ctor(void* obj, void* pair, long long a2, long long a3);  // 141362350
+extern "C" long long bnet_Mods_DeleteMediaRequest_ctor(void* obj, void* pair, long long mediaId, long long callback);  // 141362350
 
-extern "C" long long sub_1412d8fd0(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d8fd0(long long* a1, long long mediaId /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     struct Pair {
         long long lo;
         long long hi;
@@ -32,5 +32,5 @@ extern "C" long long sub_1412d8fd0(long long* a1, long long a2, long long a3) {
     long long sessionObject = *a1;
     p.hi = (long long)controlBlock;
     p.lo = sessionObject;
-    return bnet_Mods_DeleteMediaRequest_ctor(obj, &p, a2, a3);
+    return bnet_Mods_DeleteMediaRequest_ctor(obj, &p, mediaId, callback);
 }

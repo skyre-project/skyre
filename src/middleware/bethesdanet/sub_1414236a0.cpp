@@ -37,12 +37,12 @@ namespace {
 struct Buf;
 }
 
-extern "C" void bnet_HeaderPair_dtor(void** a1);  // 1412dc260
-extern "C" void* bnet_HttpRequest_HttpRequest_FromUrl(void* a1, void* a2, void* a3, void* a4);  // 1413748a0
-extern "C" void* bnet_StreamRequest_ctor(void* a1, int a2, int a3, int a4, long long a5);  // 141374f40
+extern "C" void bnet_HeaderPair_dtor(void** item);  // 1412dc260
+extern "C" void* bnet_HttpRequest_HttpRequest_FromUrl(void* a1, void* str, void* a3, void* a4);  // 1413748a0
+extern "C" void* bnet_StreamRequest_ctor(void* self, int a2, int a3, int a4, long long a5);  // 141374f40
 extern "C" void* bnet_DeleteChunkList_23410(void* a1);  // 141423410
 extern "C" void DestroyObject_23ea0(void*** a);  // 141423ea0
-extern "C" void bnet_ChunkBuffer_Resize(Buf* a1, size_t a2);  // 141471170
+extern "C" void bnet_ChunkBuffer_Resize(Buf* self, size_t a2);  // 141471170
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
@@ -101,16 +101,16 @@ struct VecFrame {
 
 }  // namespace
 
-extern "C" void* sub_1414236a0(uint64_t* a1, void* a2) {
+extern "C" void* sub_1414236a0(uint64_t* chunk /* src: GUESS (low) */, void* callback /* src: GUESS (low) */) {
     DeleterPair tmp24;
-    uint64_t* clonedCallback = (*(uint64_t* (**)(void*, DeleterPair*))(*(uint64_t*)a2 + 0x18))(a2, &tmp24);
+    uint64_t* clonedCallback = (*(uint64_t* (**)(void*, DeleterPair*))(*(uint64_t*)callback + 0x18))(callback, &tmp24);
 
-    uint64_t oldDeleter = a1[0x127];
-    a1[0x127] = clonedCallback[1];
+    uint64_t oldDeleter = chunk[0x127];
+    chunk[0x127] = clonedCallback[1];
     clonedCallback[1] = oldDeleter;
 
-    uint64_t oldCallback = a1[0x126];
-    a1[0x126] = clonedCallback[0];
+    uint64_t oldCallback = chunk[0x126];
+    chunk[0x126] = clonedCallback[0];
     clonedCallback[0] = oldCallback;
 
     void (*v6)(uint64_t) = (void (*)(uint64_t))clonedCallback[1];
@@ -123,7 +123,7 @@ extern "C" void* sub_1414236a0(uint64_t* a1, void* a2) {
         tmp24.deleter(tmp24.ptr);
     }
 
-    a1[0x128] = 0;
+    chunk[0x128] = 0;
 
     Struct_1414236a0_v7* newBuffer = (Struct_1414236a0_v7*)g_bnet_ModDetails_dtor_pItem(0x28);
     ((uint64_t*)newBuffer)[0] = (uint64_t)DAT_14335b660;
@@ -132,10 +132,10 @@ extern "C" void* sub_1414236a0(uint64_t* a1, void* a2) {
     ((uint64_t*)newBuffer)[3] = 0;
     newBuffer->unk20 = 0;
 
-    void (*bufferDeleter)(uint64_t) = (void (*)(uint64_t))a1[0x124];
-    a1[0x124] = (uint64_t)&bnet_DeleteChunkList_23410;
-    uint64_t oldBuffer = a1[0x123];
-    a1[0x123] = (uint64_t)newBuffer;
+    void (*bufferDeleter)(uint64_t) = (void (*)(uint64_t))chunk[0x124];
+    chunk[0x124] = (uint64_t)&bnet_DeleteChunkList_23410;
+    uint64_t oldBuffer = chunk[0x123];
+    chunk[0x123] = (uint64_t)newBuffer;
     if (bufferDeleter) {
         bufferDeleter(oldBuffer);
         if (bufferDeleter) {
@@ -143,10 +143,10 @@ extern "C" void* sub_1414236a0(uint64_t* a1, void* a2) {
         }
     }
 
-    bnet_ChunkBuffer_Resize((Buf*)a1[0x123], 0xC801);
+    bnet_ChunkBuffer_Resize((Buf*)chunk[0x123], 0xC801);
 
     CallbackFrame cb;
-    cb.owner = a1;
+    cb.owner = chunk;
     cb.closure_vtbl = vtbl_141b13700;
     cb.target = &cb.closure_vtbl;
     cb.dtor = &DestroyObject_23ea0;
@@ -169,9 +169,9 @@ extern "C" void* sub_1414236a0(uint64_t* a1, void* a2) {
     vec.cap = nullptr;
     vec.count = 0;
 
-    void* v10 = (void*)a1[0xE];
-    if ((void*)a1[0x10] == v10) {
-        v10 = a1 + 0x12;
+    void* v10 = (void*)chunk[0xE];
+    if ((void*)chunk[0x10] == v10) {
+        v10 = chunk + 0x12;
     }
 
     GuardedDeleterPair res22;
@@ -237,14 +237,14 @@ extern "C" void* sub_1414236a0(uint64_t* a1, void* a2) {
     }
     cb.target = nullptr;
 
-    void* v16 = *(void**)(a1[0x123] + 8);
+    void* v16 = *(void**)(chunk[0x123] + 8);
     uint64_t v21 = 0;
     void* v17 = g_bnet_ModDetails_dtor_pItem(0x11F0);
 
     using Fn141374f40 = void* (*)(void*, void*, void*, int, void*);
     Struct_1414236a0_v18* streamRequest = (Struct_1414236a0_v18*)((Fn141374f40)&bnet_StreamRequest_ctor)(v17, &res22, v16, 0xC800, &v21);
 
-    Struct_1414236a0_v19* newMessage = (Struct_1414236a0_v19*)a1[0x126];
+    Struct_1414236a0_v19* newMessage = (Struct_1414236a0_v19*)chunk[0x126];
     void* subobj = &streamRequest->unk120;
     newMessage->unk78 = (*(void* (**)(void*))(*(uint64_t*)subobj + 0x10))(subobj);
 

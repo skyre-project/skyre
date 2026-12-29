@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_14125dff0_a1) == 0x230, "Struct_14125dff0_a1 layout"
 
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
-extern "C" void BSPlatform_ContentVersion_Make_FromId(void* a1, void* a2);  // 141296d20
-extern "C" void BSPlatform_ContentVersion_SetPlatforms(void* a1, void* a2);  // 141298470
+extern "C" void BSPlatform_ContentVersion_Make_FromId(void* a1, void* src);  // 141296d20
+extern "C" void BSPlatform_ContentVersion_SetPlatforms(void* self, void* src);  // 141298470
 extern "C" unsigned BSTArray_BSTSmartPointer_push_back_Moved(char* self, unsigned long long* src);  // 141270060
 extern "C" void dtor_14125dff0(void* self);
 
@@ -33,15 +33,15 @@ struct RetGuard {
 };
 }  // namespace
 
-extern "C" unsigned long long* sub_14125dff0(Struct_14125dff0_a1* a1, unsigned long long* a2) {
-    RetGuard guard(a2);
+extern "C" unsigned long long* sub_14125dff0(Struct_14125dff0_a1* a1, unsigned long long* src /* src: GUESS (medium) */) {
+    RetGuard guard(src);
     char temp[56];
     char* s = BSPlatform_ContentId_GetText((char*)&a1->unkD0);
     void* obj = BSPlatform_ContentId_ContentId_FromPath(temp, s);
-    BSPlatform_ContentVersion_Make_FromId(a2, obj);
+    BSPlatform_ContentVersion_Make_FromId(src, obj);
     guard.flag = 1;
-    *(uint32_t*)(*(char**)a2 + 0x70) = a1->unk114;
-    BSPlatform_ContentVersion_SetPlatforms(*(void**)a2, &a1->unk1C8);
-    BSTArray_BSTSmartPointer_push_back_Moved((char*)&a1->unk228, a2);
-    return a2;
+    *(uint32_t*)(*(char**)src + 0x70) = a1->unk114;
+    BSPlatform_ContentVersion_SetPlatforms(*(void**)src, &a1->unk1C8);
+    BSTArray_BSTSmartPointer_push_back_Moved((char*)&a1->unk228, src);
+    return src;
 }

@@ -19,9 +19,9 @@ struct Owned {
 };
 }
 
-extern "C" char* sub_1413109a0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, void** a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((char*)self, (void*)a2);
-    *(long long*)((char*)a3[0] + 0x90) = a2;
+extern "C" char* sub_1413109a0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long mask /* src: GUESS (low) */, void** a3) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((char*)self, (void*)mask);
+    *(long long*)((char*)a3[0] + 0x90) = mask;
     *(long long*)((char*)a3[0] + 0x78) = self->operation;
     Owned rec;
     rec.payload = (long long)a3[0];

@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void* BSSimpleList_ClearWithCallback(char* a1, void* (*a2)(void*, void*), void* a3);  // 1402166e0
+extern "C" void* BSSimpleList_ClearWithCallback(char* list, void* (*callback)(void*, void*), void* callbackArg);  // 1402166e0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 namespace {

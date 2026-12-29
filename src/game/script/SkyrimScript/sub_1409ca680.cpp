@@ -18,7 +18,7 @@ namespace {
 struct Table;
 }
 
-extern "C" void ClearEntriesAndFree(void* a1);  // 1401c6630
+extern "C" void ClearEntriesAndFree(void* self);  // 1401c6630
 extern "C" void ReleaseAllEntries(void* self);  // 1409cad00
 extern "C" void BSTScatterTable_Resize_cbd30(void* self);  // 1409cbd30
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570

@@ -19,9 +19,9 @@ struct Struct_140d78120_a1 {
 static_assert(sizeof(Struct_140d78120_a1) == 0x4C, "Struct_140d78120_a1 layout");
 }
 
-extern "C" uint32_t sub_140d78120(const Struct_140d78120_a1* a1) {
-    uint32_t idx = (const uint32_t)a1->unk48 - 1;
+extern "C" uint32_t sub_140d78120(const Struct_140d78120_a1* stream /* src: GUESS (medium) */) {
+    uint32_t idx = (const uint32_t)stream->unk48 - 1;
     if (idx < 2)
-        return ((const uint32_t*)((Struct_140d78120_a1_h*)a1)->unk40)[(uintptr_t)idx];
+        return ((const uint32_t*)((Struct_140d78120_a1_h*)stream)->unk40)[(uintptr_t)idx];
     return 0;
 }

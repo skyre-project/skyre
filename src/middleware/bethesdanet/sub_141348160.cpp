@@ -9,7 +9,7 @@ struct Struct_141348160_a1 {
 };
 static_assert(sizeof(Struct_141348160_a1) == 0x768, "Struct_141348160_a1 layout");
 }
-extern "C" void** bnet_OperationQueues_Pop(char* a1, void** a2, unsigned char a3);  // 141383130
+extern "C" void** bnet_OperationQueues_Pop(char* self, void** out, unsigned char queueMask);  // 141383130
 
 extern "C" void** sub_141348160(Struct_141348160_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, unsigned char index /* src: GUESS (low) */) {
     bnet_OperationQueues_Pop((char*)&self->unk760, proxyOut, index);

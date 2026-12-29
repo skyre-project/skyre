@@ -40,15 +40,15 @@ static_assert(sizeof(Struct_140e8e7c0_vec) == 0x20, "Struct_140e8e7c0_vec layout
 extern "C" bool Tessellator_CheckMonotoneChainVertex(void* self, unsigned flags);  // 140e92a30
 extern "C" void GArrayPagedBase_allocatePage_8eb40(void* vec, unsigned long long idx);  // 140e8eb40
 extern "C" void GTessellator_TriangulateStripLoop(void* self);  // 140e94b70
-extern "C" void GTessellator_createCoherentNucleus(void* self, unsigned a2, unsigned a3, unsigned a4);  // 140e90ac0
+extern "C" void GTessellator_createCoherentNucleus(void* self, unsigned firstVertex, unsigned secondVertex, unsigned thirdVertex);  // 140e90ac0
 extern "C" void GTessellator_TriangulateStripClosest(void* self);  // 140e944e0
 extern "C" void GArrayPagedBase_allocatePage_8f220(void* vec, unsigned long long idx);  // 140e8f220
 
-extern "C" void sub_140e8e7c0(GTessellator* self, unsigned a2, unsigned a3, unsigned a4) {
+extern "C" void sub_140e8e7c0(GTessellator* self, unsigned a2, unsigned secondVertex /* src: GUESS (medium) */, unsigned thirdVertex /* src: GUESS (medium) */) {
     unsigned firstIndex = a2 & 0xBFFFFFFFu;
-    unsigned secondIndex = a3 & 0xBFFFFFFFu;
+    unsigned secondIndex = secondVertex & 0xBFFFFFFFu;
     unsigned long long indexPair = (unsigned long long)firstIndex | ((unsigned long long)secondIndex << 32);
-    unsigned thirdIndex = a4 & 0xBFFFFFFFu;
+    unsigned thirdIndex = thirdVertex & 0xBFFFFFFFu;
 
     if (firstIndex == secondIndex || secondIndex == thirdIndex || thirdIndex == firstIndex)
         return;
@@ -96,7 +96,7 @@ extern "C" void sub_140e8e7c0(GTessellator* self, unsigned a2, unsigned a3, unsi
             ((Struct_140e8e7c0_a1*)self)->unk364 = 0;
             *(unsigned int*)&self->TrianglesCutOff = lastTriangle;
         }
-        GTessellator_createCoherentNucleus(self, a2, a3, a4);
+        GTessellator_createCoherentNucleus(self, a2, secondVertex, thirdVertex);
     }
 LABEL_28: {
     Struct_140e8e7c0* unk2D8 = (Struct_140e8e7c0*)&self->Triangles;

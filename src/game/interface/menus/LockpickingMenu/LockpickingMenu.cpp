@@ -185,7 +185,7 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" void* BGSAudio_GetSoundDescriptor_59a70(const char* name);  // 140559a70
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
 struct IUIMessageData;
 struct MenuControls;

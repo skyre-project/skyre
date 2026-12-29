@@ -29,21 +29,21 @@ struct Struct_141400a60_a1 {
 };
 static_assert(sizeof(Struct_141400a60_a1) == 0x38, "Struct_141400a60_a1 layout");
 }
-extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540
-extern "C" char ReadJsonEnum_eccb0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, unsigned long long*, char p5);  // 1413eccb0
-extern "C" char ReadJsonEnum_eceb0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, unsigned long long*, char p5);  // 1413eceb0
-extern "C" char ReadJsonString_ee900(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee900
-extern "C" char ReadJsonString_eecc0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413eecc0
-extern "C" char ReadJsonString_ef1e0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ef1e0
-extern "C" char ReadJsonString_ed8a0(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ed8a0
-extern "C" char ReadJsonInt(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1414481a0
-extern "C" char bnet_Json_ReadNumberMember(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 141448370
-extern "C" char ReadJsonBool(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 141447b10
-extern "C" __int64 ClassificationFromText(__int64 a1, const char* a2);  // 141400950
-extern "C" __int64 MediaStatusFromText(__int64 a1, const char* a2);  // 141400c90
+extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540
+extern "C" char ReadJsonEnum_eccb0(unsigned long long* context, unsigned long long name, unsigned long long convert, unsigned long long*, char optional);  // 1413eccb0
+extern "C" char ReadJsonEnum_eceb0(unsigned long long* context, unsigned long long name, unsigned long long convert, unsigned long long*, char optional);  // 1413eceb0
+extern "C" char ReadJsonString_ee900(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1413ee900
+extern "C" char ReadJsonString_eecc0(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1413eecc0
+extern "C" char ReadJsonString_ef1e0(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1413ef1e0
+extern "C" char ReadJsonString_ed8a0(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1413ed8a0
+extern "C" char ReadJsonInt(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 1414481a0
+extern "C" char bnet_Json_ReadNumberMember(unsigned long long* p1, unsigned long long str, unsigned long long p3, char p4, char p5);  // 141448370
+extern "C" char ReadJsonBool(unsigned long long* context, unsigned long long name, unsigned long long out, char optional, char nullable);  // 141447b10
+extern "C" __int64 ClassificationFromText(__int64 result, const char* name);  // 141400950
+extern "C" __int64 MediaStatusFromText(__int64 result, const char* name);  // 141400c90
 extern "C" char DAT_141b0fae0[];
 
-extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) */, Struct_141400a60_a2* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* a4) {
+extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) */, Struct_141400a60_a2* object /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, unsigned long long* request /* src: GUESS (medium) */) {
     unsigned long long v8[4], sizeContext[4], urlContext[4], typeContext[4], idContext[4];
     char r = 0;
     *out = 0;
@@ -56,19 +56,19 @@ extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) *
     typeContext[0] = (unsigned long long)str_ConvertMediaItem;
     idContext[1] = (unsigned long long)self;
     idContext[2] = (unsigned long long)out;
-    idContext[3] = (unsigned long long)a4;
+    idContext[3] = (unsigned long long)request;
     sizeContext[1] = (unsigned long long)self;
     sizeContext[2] = (unsigned long long)out;
-    sizeContext[3] = (unsigned long long)a4;
+    sizeContext[3] = (unsigned long long)request;
     urlContext[1] = (unsigned long long)self;
     urlContext[2] = (unsigned long long)out;
-    urlContext[3] = (unsigned long long)a4;
+    urlContext[3] = (unsigned long long)request;
     v8[1] = (unsigned long long)self;
     v8[2] = (unsigned long long)out;
-    v8[3] = (unsigned long long)a4;
+    v8[3] = (unsigned long long)request;
     typeContext[1] = (unsigned long long)self;
     typeContext[2] = (unsigned long long)out;
-    typeContext[3] = (unsigned long long)a4;
+    typeContext[3] = (unsigned long long)request;
 
     r = bnet_Json_ReadString_Required(v8, (unsigned long long)"media_id", (unsigned long long)object, 0, 0);
     if (!r) return r;

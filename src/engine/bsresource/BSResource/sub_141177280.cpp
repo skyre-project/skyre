@@ -20,8 +20,8 @@ struct Opaque_141177280_a3;
 
 extern "C" char* BSResource_ScopedTableAccess_ctor(void* self);  // 140ec7e70: BSResource::ScopedTableAccess::ScopedTableAccess
 extern "C" void sub_140ec7ee0(void*);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
-extern "C" void** BSResource_EntryDB_FindSlot(Struct_1411758a0* self, void* a2, void* a3);  // 141177850: BSResource::EntryDB::FindSlot
+extern "C" void BSResource_Table_FindOrCreateRecord(void* self, void* key, void* a3) throw(...);  // 140ec83d0: BSResource::Table::FindOrCreateRecord
+extern "C" void** BSResource_EntryDB_FindSlot(Struct_1411758a0* self, void* query, void* target);  // 141177850: BSResource::EntryDB::FindSlot
 extern "C" void BSTScatterTable_Rehash_77540(void* self);  // 141177540: BSTScatterTable::Rehash
 extern "C" char DAT_1420d3070[];
 

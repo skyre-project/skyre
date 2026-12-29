@@ -23,12 +23,13 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
 extern "C" char* GASFnCall_Arg(char* self, int id);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
-extern "C" char* GASNumberUtil_ToString(double a1, char* a2, unsigned long long a3, int a4);  // 140d0b270
+extern "C" char* GASNumberUtil_ToString(double a1, char* dst, unsigned long long sizeInBytes, int a4);  // 140d0b270
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* a, unsigned long long b);  // 140d09c80
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140db41d0(GASFnCall* fnCall) {
     char destStr[64];
     if (!GASFnCall_CheckThisPtr(fnCall, 9)) {
@@ -45,10 +46,10 @@ extern "C" long long sub_140db41d0(GASFnCall* fnCall) {
     if (!thisObject)
         unk48 = (char*)0x68;
     char* unk50 = (char*)&thisObject->unk50;
-    char* v8 = GASNumberUtil_ToString(*(double*)unk48, destStr, 0x40u, radixPrecision);
+    char* str = GASNumberUtil_ToString(*(double*)unk48, destStr, 0x40u, radixPrecision);
     if (!thisObject)
         unk50 = (char*)0x70;
-    BSFixedString_Set((unsigned long long*)unk50, v8);
+    BSFixedString_Set((unsigned long long*)unk50, str);
     GASEnvironment* p = fnCall->Env;
     GASGlobalContext* q = p->StringContext_pContext;
     char* r = (char*)(void*)q->StringManager;

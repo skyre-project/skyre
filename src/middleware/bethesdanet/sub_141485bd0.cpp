@@ -24,9 +24,9 @@ struct TmpGuard {
 };
 }
 extern "C" long long* bnet_std_Functional_ctor_7e520(Tmp* out, void* src, __int64, unsigned __int64);  // 14147e520
-extern "C" long long* sub_141485bd0(Struct_141485bd0_self* self, long long* out, __int64 a3, unsigned __int64 a4) {
+extern "C" long long* sub_141485bd0(Struct_141485bd0_self* self, long long* out, __int64 buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     TmpGuard g;
-    long long* functional = bnet_std_Functional_ctor_7e520(&g.t, &self->unk08, a3, a4);
+    long long* functional = bnet_std_Functional_ctor_7e520(&g.t, &self->unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

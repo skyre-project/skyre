@@ -20,7 +20,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned short SplitPathAtLastSeparator(void* path, void* a, void* b);  // 140ec0f70
 extern "C" int BSResource_EnsureTrailingBackslash(void* path, int size);  // 140ec4f00
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
-extern "C" BSResource__CacheDrive* BSResource_CacheDrive_ctor_d7ec0(void* self, int a2, char a3, unsigned char a4);  // 140ed7ec0
+extern "C" BSResource__CacheDrive* BSResource_CacheDrive_ctor_d7ec0(void* self, int priority, char flag, unsigned char mode);  // 140ed7ec0
 extern "C" void QueueData_dtor(void*);  // 14019aa10
 extern "C" __declspec(thread) char boot_tls8b0;
 #define bsr29_tlsExePath (&boot_tls8b0)

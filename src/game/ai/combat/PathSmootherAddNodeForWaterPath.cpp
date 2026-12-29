@@ -27,8 +27,8 @@ struct BSNavmesh;
 namespace {
 }
 extern "C" bool BSNavmeshMath_SnapPointToPlane(void* p1, void* p2, void* p3, void* p4);  // 1411fd240
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, void* p3, void* p4);  // 1411e3a50
-extern "C" unsigned int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* p1, void* p2);  // 141243c90
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, void* query, void* outHeight);  // 1411e3a50
+extern "C" unsigned int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* obj, void* record);  // 141243c90
 
 // sub_1412416e0  name: PathSmootherAddNodeForWaterPath::PathSmootherAddNodeForWaterPath  // src: FO4_PDB (order: between 141241670 and 141241770; position, no other candidate close, 2 direct neighbours paired; FO4 size 205, here 135)
 void* PathSmootherAddNodeForWaterPath::Construct_1412416e0(s64 ptr40 /* src: GUESS (low) */, s64 ptr48 /* src: GUESS (low) */, s64 ptr50 /* src: GUESS (low) */, s64 ptr20 /* src: GUESS (low) */, s64 ptr28 /* src: GUESS (low) */, s64 ptr30 /* src: GUESS (low) */, float planeDist /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {

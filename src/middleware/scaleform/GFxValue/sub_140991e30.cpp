@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140991e30_a1) == 0x30, "Struct_140991e30_a1 layout")
 }
 
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
@@ -21,7 +21,7 @@ extern "C" bool ControlMap_GetButtonNameFromUserEvent(char* self, char** key, un
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" long long FxDelegateArgs_Respond(long long a1, long long* a2);  // 14117a8a0
+extern "C" long long FxDelegateArgs_Respond(long long self, long long* fxResponseArgs);  // 14117a8a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 

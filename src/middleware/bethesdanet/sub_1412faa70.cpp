@@ -20,14 +20,14 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" void* sub_1412faa70(Struct_1412faa70_a1* a1, char a2) {
+extern "C" void* sub_1412faa70(Struct_1412faa70_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        CRT_EHVectorDestructorIterator(&a1->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        a1->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
-        bnet_TaskList_dtor((void**)a1);
-        if ((a2 & 1) != 0)
-            ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x178);
-        return a1;
+        CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
+        self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
+        bnet_TaskList_dtor((void**)self);
+        if ((flags & 1) != 0)
+            ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x178);
+        return self;
     } catch (...) {
         throw;
     }

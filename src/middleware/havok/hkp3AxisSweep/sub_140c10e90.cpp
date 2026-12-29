@@ -43,15 +43,15 @@ struct ArrHdr {
 };
 }
 
-extern "C" long long sub_140c10e90(Struct_140c10e90_a1* self /* src: GUESS (medium) */, Struct_140c10e90_a2* a2, ArrHdr* a3) {
-    ArrHdr* h = a3;
+extern "C" long long sub_140c10e90(Struct_140c10e90_a1* self /* src: GUESS (medium) */, Struct_140c10e90_a2* other /* src: GUESS (medium) */, ArrHdr* pairs /* src: GUESS (medium) */) {
+    ArrHdr* h = pairs;
     if (h->count == (int)(h->cap & 0x3FFFFFFFu))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)a3, 16);
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)pairs, 16);
     int i = h->count;
     Struct_140c10e90_v6* newPair = &((Struct_140c10e90_v6*)h->data)[(long long)i];
     h->count = i + 1;
     newPair->unk00 = self->unk10;
-    long long result = a2->unk10;
+    long long result = other->unk10;
     newPair->unk08 = (void*)result;
     return result;
 }

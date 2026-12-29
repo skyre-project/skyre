@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140e3b390_src) == 0x40, "Struct_140e3b390_src layout
 typedef unsigned long long u64;
 extern "C" void GFxTextFormat_dtor(void* self);
 extern "C" unsigned long long GFxTextAllocator_AllocateParagraphFormat(void* self, void* key);
-extern "C" unsigned int* GFxTextAllocator_AllocateTextFormat(void* param_1, void* param_2);
+extern "C" unsigned int* GFxTextAllocator_AllocateTextFormat(void* table, void* key);
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);
 extern "C" void BSTArray_Resize_44ee0(IntervalRangeArray* v, IntervalRangeArray* a, unsigned long long n);
 extern "C" GMemoryHeap* DAT_143275ae0;

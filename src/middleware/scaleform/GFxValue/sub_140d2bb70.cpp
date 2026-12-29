@@ -42,7 +42,7 @@ struct StrView {
 }
 
 extern "C" char str_141a28e88[];
-extern "C" long long G_Format(void* a1, const char* a2, long long a3, unsigned long long* a4);  // 140d1ad40
+extern "C" long long G_Format(void* src, const char* fmt, long long a3, unsigned long long* extra);  // 140d1ad40
 
 extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* a1, const char* a2, ...) {
     va_list va;

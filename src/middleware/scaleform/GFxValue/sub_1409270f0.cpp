@@ -14,7 +14,7 @@ struct Struct_1409270f0_a2 {
 static_assert(sizeof(Struct_1409270f0_a2) == 0x28, "Struct_1409270f0_a2 layout");
 }
 
-extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
+extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 

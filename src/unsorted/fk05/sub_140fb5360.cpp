@@ -5,8 +5,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
-extern "C" long long NiPointer_Release_b46f0(void* a1);  // 140fb46f0
-extern "C" void* AllocCountPrefixedArray(unsigned int a1);  // 140fb4fb0
+extern "C" long long NiPointer_Release_b46f0(void* refSlot);  // 140fb46f0
+extern "C" void* AllocCountPrefixedArray(unsigned int count);  // 140fb4fb0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(__int64 aw1);  // 1415a7f50
 

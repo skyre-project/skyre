@@ -20,7 +20,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* sub_1403b1da0(void* self, unsigned short a2);
+extern "C" void* sub_1403b1da0(void* self, unsigned short key);
 
 // sub_1403b0860  name: TESAnimGroup::~TESAnimGroup  // src: GUESS (confidence: medium) (resets derived vptr, frees two owned heap fields via MemoryManager, restores NiRefObject vptr, decre)
 // TESAnimGroup dtor body (sub_1403b0860): vptr, two guarded MM frees, NiRefObject vptr, refcount dec.

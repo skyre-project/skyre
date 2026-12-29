@@ -85,12 +85,12 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void GHashSetBase_add_10790(void* a1, void* a2, void* a3, unsigned int a4);  // 140d10790
+extern "C" void GHashSetBase_add_10790(void* self, void* heapOwner, void* key, unsigned int hash);  // 140d10790
 extern "C" unsigned long long GHashSetBase_findIndex_NoCase(unsigned long long* a1, unsigned long long* a2);  // 140d10b50
-extern "C" long long GASStringHash_GASMember_FindIndex(unsigned long long* a1, unsigned long long* a2);  // 140d10d30
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" long long GASStringHash_GASMember_FindIndex(unsigned long long* members, unsigned long long* name);  // 140d10d30
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 
-extern "C" char sub_140d14b40(GASObject* a1, GASStringContext* a2, GASString* a3, GASFunctionRef* a4, GASValue* a5) {
+extern "C" char sub_140d14b40(GASObject* a1, GASStringContext* a2, GASString* a3, GASFunctionRef* a4, GASValue* src /* src: GUESS (medium) */) {
     PropDesc prop;
     prop.v0 = 0;
     prop.v1 = 0;
@@ -100,7 +100,7 @@ extern "C" char sub_140d14b40(GASObject* a1, GASStringContext* a2, GASString* a3
     val[0] = 0;
 
     GASFunctionRefBase_Assign(&prop.v0, (long long*)a4);
-    GASValue_assign(val, (unsigned char*)a5);
+    GASValue_assign(val, (unsigned char*)src);
 
     unsigned long long* tbl = (unsigned long long*)a1->Members;
     if (!tbl) {

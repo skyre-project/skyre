@@ -26,17 +26,17 @@ struct ArrData {
 
 extern "C" void* DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" int IntersectPlanes(PlaneArr* a1, int a2, int a3, int a4, Item32* out);  // 141128a70
+extern "C" int IntersectPlanes(PlaneArr* planes, int a2, int a3, int a4, Item32* out);  // 141128a70
 
-extern "C" char* sub_141128e30(char* a1, __m128* a2, PlaneArr* a3, int a4, int a5, __m128* a6, ArrData* a7) {
+extern "C" char* sub_141128e30(char* a1, __m128* a2, PlaneArr* planes /* src: GUESS (medium) */, int a4, int a5, __m128* a6, ArrData* a7) {
     char res = 0;
     float minVal = 3.40282e38f;
     int i = 0;
-    if (a3->count > 0) {
+    if (planes->count > 0) {
         int64_t offset = 0;
         do {
             if (i != a4 && i != a5) {
-                __m128 v13 = _mm_mul_ps(*(__m128*)((char*)a3->data + offset), *a2);
+                __m128 v13 = _mm_mul_ps(*(__m128*)((char*)planes->data + offset), *a2);
                 __m128 shuf1 = _mm_shuffle_ps(v13, v13, 0x55);
                 __m128 sum1 = _mm_add_ss(shuf1, v13);
                 __m128 shuf2 = _mm_shuffle_ps(v13, v13, 0xAA);
@@ -48,7 +48,7 @@ extern "C" char* sub_141128e30(char* a1, __m128* a2, PlaneArr* a3, int a4, int a
                 if (v14 > 1.0e-8f) {
                     ((int32_t*)a6)[3] = 0x3F800000;
                     float v15 = fabsf(v14);
-                    __m128 v16 = _mm_mul_ps(*(__m128*)((char*)a3->data + offset), *a6);
+                    __m128 v16 = _mm_mul_ps(*(__m128*)((char*)planes->data + offset), *a6);
                     __m128 v17 = _mm_add_ps(_mm_shuffle_ps(v16, v16, 0x4E), v16);
                     __m128 dot4 = _mm_add_ps(_mm_shuffle_ps(v17, v17, 0xB1), v17);
                     volatile float dot4_spilled;
@@ -57,7 +57,7 @@ extern "C" char* sub_141128e30(char* a1, __m128* a2, PlaneArr* a3, int a4, int a
 
                     if (v18 < minVal + 1.0e-4f) {
                         Item32 temp;
-                        if (IntersectPlanes(a3, a4, a5, i, &temp) == 0) {
+                        if (IntersectPlanes(planes, a4, a5, i, &temp) == 0) {
                             res = 1;
                             if (fabsf(v18 - minVal) < 1.0e-4f) {
                                 if ((uint32_t)a7->size == (a7->cap & 0x3FFFFFFFu)) {
@@ -86,7 +86,7 @@ extern "C" char* sub_141128e30(char* a1, __m128* a2, PlaneArr* a3, int a4, int a
             }
             ++i;
             offset += 0x10;
-        } while (i < a3->count);
+        } while (i < planes->count);
     }
     *a1 = res;
     return a1;

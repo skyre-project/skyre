@@ -43,7 +43,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 struct NiIntersector;
 extern "C" float DAT_141b5be28;
-extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int a5);  // 140f43660
+extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" void NiIntersector_dtor(NiIntersector* a);  // 140f436e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {
@@ -55,7 +55,7 @@ struct Struct_140f46890_self {
 };
 static_assert(sizeof(Struct_140f46890_self) == 0x78, "Struct_140f46890_self layout");
 }
-extern "C" float NiSqrDistance_Compute_47490(const void* a1, const void* a2, void* outParam, void* a4, void* a5);
+extern "C" float NiSqrDistance_Compute_47490(const void* segment, const void* triangle, void* outParam, void* coordU, void* coordV);
 // 140f47490
 
 

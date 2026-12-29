@@ -38,7 +38,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
-extern "C" void sub_1411768e0(void* a1, void* a3, long long a2, long long cfg, unsigned** out);
+extern "C" void sub_1411768e0(void* a1, void* cacheSlot, long long path, long long cfg, unsigned** out);
 extern "C" void* ScaleformFile_GetDefaultFile();  // 141177190
 extern "C" void BSResource_ReleaseNodeRef(void* entry);  // 141177370: ref release
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040

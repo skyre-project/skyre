@@ -46,7 +46,7 @@ struct Struct_140c45af0_self {
 static_assert(sizeof(Struct_140c45af0_self) == 0x1F8, "Struct_140c45af0_self layout");
 }
 
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* a2, __m128* a3, float a4);  // 140aa4ee0
+extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
 
 namespace {
 
@@ -100,9 +100,9 @@ static __forceinline __m128 quatMul(__m128 a, __m128 b) {
 
 }  // namespace
 
-extern "C" void sub_140c45af0(char* a1, Bones* b, char* weights, QsT* root, Rec* out) {
+extern "C" void sub_140c45af0(char* local /* src: GUESS (low) */, Bones* b, char* weights, QsT* root, Rec* out) {
     for (int i = 0; i < b->count; ++i) {
-        const QsT& L = *(const QsT*)&((Struct_140c45af0_a1_el*)a1)[i].unk00[0];
+        const QsT& L = *(const QsT*)&((Struct_140c45af0_a1_el*)local)[i].unk00[0];
         const int parent = b->parents[i];
         const QsT* P = parent >= 0 ? &out[parent].model : root;
         Rec& R = out[i];

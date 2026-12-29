@@ -125,11 +125,11 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void* hkbBehaviorGraph_copyVariablesToMembersRoot(hkbBehaviorGraph* self, char* a2, bool a3);  // 140ad0d70
+extern "C" void* hkbBehaviorGraph_copyVariablesToMembersRoot(hkbBehaviorGraph* self, char* a2, bool only);  // 140ad0d70
 extern "C" void hkbBehaviorGraph_updateActiveNodes(Graph* self, Ctx* ctx, void* out);  // 140b29f40
 extern "C" void hkbBehaviorGraph_computeTimestepForActiveNodes(hkbBehaviorGraph* self, float dt, void* buf);  // 140ad0ea0
 
-extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* a2, bool a3, bool a4) {
+extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* a2, bool a3, bool flag /* src: GUESS (low) */) {
     TimerBeginList("LthkbBehaviorGraph::preGenerate", "Stbegin", hkMonitorStream_m_instance);
 
     if (a3) {
@@ -160,7 +160,7 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* a2, b
 
     TimerSplit("Stanalyze recycling at root", hkMonitorStream_m_instance);
 
-    if (a4) {
+    if (flag) {
         Struct_140acd8f0_p40* p40 = (Struct_140acd8f0_p40*)a2->unk40;
         Struct_140acd8f0_arr* arr = (Struct_140acd8f0_arr*)p40->unk98;
         int64_t idx = arr->unk08 - 1;

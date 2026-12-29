@@ -39,7 +39,7 @@ struct IAllocatorFunctor {
     void* vtbl;
     void* allocator;
 };
-extern "C" unsigned int sub_140cd2be0(void* a1, void* a2);
+extern "C" unsigned int sub_140cd2be0(void* array, void* entry);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20

@@ -81,10 +81,10 @@ struct MsgObj {
 };
 }
 
-extern "C" void sub_14057f5d0(char* a1, unsigned a2) {
+extern "C" void sub_14057f5d0(char* a1, unsigned code /* src: GUESS (medium) */) {
     TextBuf buf;
-    BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(a2), 0);
-    BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(GetShownMenuErrorCode(a2)), 0);
+    BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(code), 0);
+    BSString_Set_0d710(&buf, BSPlatform_BSBethesdaPlatform_GetBNetResultString(GetShownMenuErrorCode(code)), 0);
     if (a1[0x48])
         return;
     BNetLogin_LogOut();

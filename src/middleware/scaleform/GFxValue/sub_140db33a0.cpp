@@ -21,18 +21,18 @@ struct Struct_140db33a0_v7 {
 };
 static_assert(sizeof(Struct_140db33a0_v7) == 0x500, "Struct_140db33a0_v7 layout");
 }
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 
-extern "C" long long* sub_140db33a0(long long* a1, long long* contextPtr /* src: GUESS (medium) */, const char* a3, long long length /* src: GUESS (low) */) {
+extern "C" long long* sub_140db33a0(long long* a1, long long* contextPtr /* src: GUESS (medium) */, const char* str /* src: GUESS (medium) */, long long length /* src: GUESS (low) */) {
     int n;
     if (length == 0) {
         unsigned long long v = -1;
         do {
             ++v;
-        } while (a3[v]);
+        } while (str[v]);
         n = v;
     } else {
-        n = (unsigned int)length - (unsigned int)(unsigned long long)a3;
+        n = (unsigned int)length - (unsigned int)(unsigned long long)str;
     }
     int c = n < 0 ? 0 : n;
     Struct_140db33a0_v7* globalContext = (Struct_140db33a0_v7*)*contextPtr;
@@ -40,7 +40,7 @@ extern "C" long long* sub_140db33a0(long long* a1, long long* contextPtr /* src:
     if (c <= 0) {
         unk10 = (Struct_140db33a0_v8*)globalContext->unk10;
     } else {
-        unk10 = (Struct_140db33a0_v8*)GASStringManager_CreateStringNode_0a130(globalContext->unk4F8, (char*)a3, (unsigned long long)(long long)c);
+        unk10 = (Struct_140db33a0_v8*)GASStringManager_CreateStringNode_0a130(globalContext->unk4F8, (char*)str, (unsigned long long)(long long)c);
     }
     *a1 = (long long)unk10;
     ++unk10->unk10;

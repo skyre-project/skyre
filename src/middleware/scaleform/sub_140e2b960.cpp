@@ -73,10 +73,10 @@ static_assert(sizeof(Struct_140e2b960_a1) == 0xC0, "Struct_140e2b960_a1 layout")
 
 extern "C" GFxFillStyle* GFxFillStyle_ctor_037f0(char* self);  // 140e037f0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void GArrayDataBase_GFxFillStyle_ResizeNoConstruct(char* self, long long a2, unsigned long long n);  // 140e2b520
+extern "C" void GArrayDataBase_GFxFillStyle_ResizeNoConstruct(char* self, long long pheapAddr, unsigned long long n);  // 140e2b520
 extern "C" void GFxPathPacker_AddLineTo(void* p, int a, int b, int c);  // 140e260f0
 extern "C" void GFxPathPacker_SetMoveTo(void* p, int a, int b, int c);  // 140e2b620
-extern "C" void GFxFillStyle_SetImageFill(char* a1, char a2, void* a3, char* a4);  // 140e062a0
+extern "C" void GFxFillStyle_SetImageFill(char* self, char fillType, void* pimage, char* mtx);  // 140e062a0
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GFxPathPacker_Pack(void* p, void* a, void* b);  // 140e29220
 extern "C" GMemoryHeap* DAT_143275ae0;

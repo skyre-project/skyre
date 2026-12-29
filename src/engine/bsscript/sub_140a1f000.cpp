@@ -10,7 +10,7 @@ struct Opaque_140a1f000_a3;
 struct Variant;
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void* sub_140a228a0(void* a);
-extern "C" char GameScript_LatentPlayerMover_TryMovePlayer(TeleportTravelState* obj, void* a4, int one, unsigned int a2, BSScript__IVirtualMachine* a1);  // 140a22920
+extern "C" char GameScript_LatentPlayerMover_TryMovePlayer(TeleportTravelState* obj, void* destination, int one, unsigned int a2, BSScript__IVirtualMachine* logger);  // 140a22920
 
 namespace {
 struct VarBox {

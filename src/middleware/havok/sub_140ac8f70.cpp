@@ -12,7 +12,7 @@ struct Struct_140ac8f70_a1 {
 static_assert(sizeof(Struct_140ac8f70_a1) == 0x90, "Struct_140ac8f70_a1 layout");
 }
 struct Map;
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkaRagdollInstance_FindBoneIndexForRigidBody(void* p, unsigned long long);  // 140acad50
 extern "C" char DAT_1420bce08[];
 

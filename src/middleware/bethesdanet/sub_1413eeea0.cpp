@@ -19,30 +19,31 @@ extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" long long UnescapeJsonUnicode_Append_f3de0(unsigned char* a1, long long a2, char* a3);  // 1413f3de0
-extern "C" void FixedString_WarnUnless_720d0(void* a1, char a2, const char* a3);  // 1412720d0
-extern "C" int crt_memcpy_s_06000(void* a1, size_t a2, const void* a3, size_t a4);  // 141406000
+extern "C" long long UnescapeJsonUnicode_Append_f3de0(unsigned char* a1, long long textLength, char* a3);  // 1413f3de0
+extern "C" void FixedString_WarnUnless_720d0(void* a1, char condition, const char* message);  // 1412720d0
+extern "C" int crt_memcpy_s_06000(void* to, size_t room, const void* from, size_t size);  // 141406000
 extern "C" int DAT_1420d5040;
 
-extern "C" char sub_1413eeea0(const char** a1, char* a2, Struct_1413eeea0_a3* a3, char a4, char a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_1413eeea0(const char** a1, char* a2, Struct_1413eeea0_a3* a3, char optional /* src: GUESS (low) */, char nullable /* src: GUESS (low) */) {
     unsigned long long span[2] = {0, 0};
     int v10 = bnet_JsonNode_ReadStringView((void*)a1[1], a2, &span[0]);
     if (v10) {
         if (v10 == 0x22) {
-            if (a5)
+            if (nullable)
                 return 0;
             FixedText512_Format((char*)a1[3], "%s: \"%s\" was null in JSON", *a1, a2);
         } else {
-            if (a4)
+            if (optional)
                 return 0;
             const char* v19 = *a1;
-            char* v20 = (char*)a1[3];
+            char* buf = (char*)a1[3];
             if (v10 == 0x21) {
-                FixedText512_Format(v20, "%s: \"%s\" not found in JSON", v19, a2);
+                FixedText512_Format(buf, "%s: \"%s\" not found in JSON", v19, a2);
                 *(unsigned long long*)a1[2] = 0x1000000010001ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
@@ -52,7 +53,7 @@ extern "C" char sub_1413eeea0(const char** a1, char* a2, Struct_1413eeea0_a3* a3
                 }
                 return 0;
             }
-            FixedText512_Format(v20, "%s: \"%s\" was invalid in JSON", v19, a2);
+            FixedText512_Format(buf, "%s: \"%s\" was invalid in JSON", v19, a2);
         }
         *(unsigned long long*)a1[2] = 0x1000000010002ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {

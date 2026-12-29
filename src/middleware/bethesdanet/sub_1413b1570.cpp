@@ -13,9 +13,9 @@ struct Struct_1413b1570_a1 {
 static_assert(sizeof(Struct_1413b1570_a1) == 0x10, "Struct_1413b1570_a1 layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_b0fe0(void* out, void** pv, void* a3, unsigned long long a4);  // 1413b0fe0
+extern "C" void** bnet_std_Functional_ctor_b0fe0(void* out, void** pv, void* buffer, unsigned long long room);  // 1413b0fe0
 
-extern "C" void** sub_1413b1570(Struct_1413b1570_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_1413b1570(Struct_1413b1570_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     struct Ret {
         void* v7;
         void (*v8)(void*);
@@ -25,7 +25,7 @@ extern "C" void** sub_1413b1570(Struct_1413b1570_a1* self /* src: GUESS (medium)
     unk08 = out;
     unk08 = self->unk08;
     try {
-        functional = bnet_std_Functional_ctor_b0fe0(&r, &unk08, a3, a4);
+        functional = bnet_std_Functional_ctor_b0fe0(&r, &unk08, buffer, room);
     } catch (...) {
         throw;
     }

@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140de7590_a) == 0x100, "Struct_140de7590_a layout");
 extern "C" char DAT_141a3b368[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 extern "C" void GHashSetBase_dtor_e74f0(void* a);  // 140de74f0
 extern "C" void GHashSetBase_dtor_e7450(void* a);  // 140de7450
 extern "C" void GFxAmpViewStats_dtor_e7330(void* a);  // 140de7330

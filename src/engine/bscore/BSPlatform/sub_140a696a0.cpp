@@ -105,13 +105,13 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_141b58020;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" long long RefreshActivePlugins(char* a1);  // 140a6a940
-extern "C" char BSTArrayBase_CopyAssign(void* p1, void* p2);  // 140a6bbb0
-extern "C" void RemoveInstalledContentEntry(Struct_140a6b3e0* a1, char** a2, char a3);  // 140a76bb0
-extern "C" Struct_140a68fd0* FindEntryByNameAndId(void* a1, void* a2);  // 140a76d00
-extern "C" Struct_140a762e0* sub_140a76dd0(const char* String2, void* a2);
-extern "C" unsigned AppendMatchingStrings(const char* a1, void* a2, void* a3);  // 140a76f60
-extern "C" char SetContentEntryEnabled(Struct_140a762e0* a1, char a2);  // 140a77390
+extern "C" long long RefreshActivePlugins(char* owner);  // 140a6a940
+extern "C" char BSTArrayBase_CopyAssign(void* srcArr, void* dstArr);  // 140a6bbb0
+extern "C" void RemoveInstalledContentEntry(Struct_140a6b3e0* self, char** array, char destroy);  // 140a76bb0
+extern "C" Struct_140a68fd0* FindEntryByNameAndId(void* key, void* entries);  // 140a76d00
+extern "C" Struct_140a762e0* sub_140a76dd0(const char* String2, void* array);
+extern "C" unsigned AppendMatchingStrings(const char* key, void* src, void* dst);  // 140a76f60
+extern "C" char SetContentEntryEnabled(Struct_140a762e0* self, char flag);  // 140a77390
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

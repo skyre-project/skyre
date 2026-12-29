@@ -15,8 +15,8 @@ extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14195b450[];
 
 extern "C" CombatPath* CombatPath_ctor(CombatPath* self, Actor* src);  // 1408d8ba0: CombatPath::CombatPath
-extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190: ActorCombat::AttachMovementController
-extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a2);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190: ActorCombat::AttachMovementController
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 namespace {

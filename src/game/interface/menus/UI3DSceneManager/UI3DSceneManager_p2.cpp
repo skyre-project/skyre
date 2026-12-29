@@ -204,41 +204,41 @@ struct ScrapArray;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void LocalMapCamera_dtor_495e0(void* self);  // 1402495e0
 extern "C" void sub_14098a3c0(void* a1);
-extern "C" void sub_14098a670(void* a1, void* a2);
-extern "C" void sub_14098bf50(void* a1);
+extern "C" void sub_14098a670(void* self, void* cam);
+extern "C" void sub_14098bf50(void* self);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned int a3, char a4);  // 141009960
+extern "C" float BSGraphics_Renderer_UpdateViewPort(void* self, int width, unsigned int height, char a4);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
-extern "C" void BSGraphics_Renderer_SetClearColor(void* a1, float a2, float a3, float a4, float a5);  // 14100a3f0
+extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float a2, float a3, float a4, float a5);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
-extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(char* a1);  // 1410107b0
-extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(char* self);  // 1410107b0
+extern "C" unsigned BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* self, unsigned int a2, unsigned int a3, unsigned int a4, char a5);  // 141015670
 extern "C" int GetDepthStencilTarget_MAIN(void* a1);  // 141015790
-extern "C" void BSGraphics_State_SetCameraData(void* a1, void* a2, unsigned int a3);  // 14101c660
-extern "C" void UpdatePreviousFrameHistory(void* a1);  // 14101ca60
-extern "C" void sub_14101cb50(void* a1, void* a2, bool a3, char a4);
+extern "C" void BSGraphics_State_SetCameraData(void* self, void* key, unsigned int flags);  // 14101c660
+extern "C" void UpdatePreviousFrameHistory(void* self);  // 14101ca60
+extern "C" void sub_14101cb50(void* owner, void* a2, bool keyByte, char a4);
 extern "C" bool UI_QPauseMenuDisabled(char* a);  // 1411696e0
 extern "C" void ImageSpaceManager_RenderEffectPasses(char* a1, unsigned int a2, unsigned int a3, unsigned int a4);  // 1414edbf0
-extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(char* a1, unsigned a2, unsigned a3, unsigned a4, char* a5);  // 1414ee060
-extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* a1);  // 1414eec10
+extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(char* self, unsigned index, unsigned a3, unsigned a4, char* a5);  // 1414ee060
+extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* self);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(char* a);  // 1414eed00
 extern "C" char* ImageSpaceManager_GetDepthOfFieldParams(char* a1);  // 1414eedb0
-extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long param_1, long long param_2);  // 14150d410
-extern "C" void sub_14150e330(long long a1, long long a2);
-extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long a1, long long a2, unsigned int a3);  // 141515230
-extern "C" long long BSGraphics_Renderer_StartAccumulating(long long a1, long long a2, unsigned a3);  // 1415152d0
-extern "C" long long ShadowSceneNode_CollectLightingShaderGeometry(void* a1, long long a2);  // 141516b90
-extern "C" void sub_141516bc0(void* a1, void* a2);
+extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long self, long long camera);  // 14150d410
+extern "C" void sub_14150e330(long long self, long long light);
+extern "C" long long BSGraphics_Renderer_SubmitAccumulator(long long camera, long long accumulator, unsigned int flags);  // 141515230
+extern "C" long long BSGraphics_Renderer_StartAccumulating(long long camera, long long accumulator, unsigned flags);  // 1415152d0
+extern "C" long long ShadowSceneNode_CollectLightingShaderGeometry(void* self, long long value);  // 141516b90
+extern "C" void sub_141516bc0(void* arr, void* setBit);
 extern "C" void sub_141520c90(char* a, char* b);
 extern "C" void BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
-extern "C" void BSCullingProcess_Process_2b740(void* self, unsigned int a2, unsigned int a3);  // 14152b740
+extern "C" void BSCullingProcess_Process_2b740(void* self, unsigned int mode, unsigned int a3);  // 14152b740
 extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
-extern "C" unsigned sub_141544680(char* a1, unsigned a2, unsigned a3);
-extern "C" unsigned int sub_141544da0(char* a1, unsigned int a2, unsigned int a3);
+extern "C" unsigned sub_141544680(char* state, unsigned disabledResult, unsigned enabledResult);
+extern "C" unsigned int sub_141544da0(char* self, unsigned int a2, unsigned int a3);
 extern "C" unsigned int BSShaderPackageManager_FlushPendingShaders(char* a1);  // 141562bf0
 extern "C" extern float DAT_1418de6c0;
 extern "C" extern float DAT_1419843f4;
@@ -363,7 +363,7 @@ struct BSShadowLight;
 struct ShadowSceneNode;
 extern "C" int DAT_1433357f8;
 extern "C" int DAT_1433357fc;
-extern "C" void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* self, void* obj, unsigned int a3, unsigned int a4);  // 14150fe80
+extern "C" void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* self, void* obj, unsigned int start, unsigned int count);  // 14150fe80
 extern "C" void NiCamera_ScreenSpaceBoundBound(NiCamera* cam, void* sphere, void* minOut, void* maxOut, float eps);  // 140ef04b0
 extern "C" BSShadowLight* ShadowSceneNode_GetShadowLight_0fee0(ShadowSceneNode* a, void* b);  // 14150fee0
 // 14150fee0

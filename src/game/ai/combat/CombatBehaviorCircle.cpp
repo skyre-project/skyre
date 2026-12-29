@@ -55,17 +55,17 @@ extern "C" float DAT_1420a1e40;
 extern "C" float DAT_1420a1e70;
 extern "C" float DAT_14324430c;
 extern "C" char* DAT_143254a78;
-extern "C" bool RollRandomChance(float a1);  // 1404270d0
-extern "C" bool CombatController_CheckAim(char* a1, long long a2);  // 140562bb0
+extern "C" bool RollRandomChance(float chance);  // 1404270d0
+extern "C" bool CombatController_CheckAim(char* self, long long a2);  // 140562bb0
 extern "C" bool CombatController_CheckStraightPath(char* self, float* pos, float f2, float r);  // 1405631b0
 extern "C" float CombatTargetLocationSearch_CalculateActorWidth(float a1, float a2);  // 14085a0b0
-extern "C" char* CombatTargetMap_ReserveTarget(void* a1, unsigned int a2, unsigned int* a3, float* a4);  // 14085c1a0
-extern "C" void CombatBehaviorContextCloseMovement_SetTargetLocation(__int64 a1, void* a2);  // 140882990
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
+extern "C" char* CombatTargetMap_ReserveTarget(void* self, unsigned int key, unsigned int* a3, float* a4);  // 14085c1a0
+extern "C" void CombatBehaviorContextCloseMovement_SetTargetLocation(__int64 self, void* a2);  // 140882990
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
 extern "C" __int64 sub_140889b10(char* node);
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" float CombatPath_CalculateSpeed_d9bb0(char* a1, int a2, int a3);  // 1408d9bb0
-extern "C" void* CombatPathUtilities_CreateStraightPath(void* a1, int* a2, float a3, int a4);  // 1408ed500
+extern "C" void* CombatPathUtilities_CreateStraightPath(void* self, int* pos, float a3, int mode);  // 1408ed500
 extern "C" float CombatAIFormulas_CalcCircleAngle(float* a1, float* a2);  // 1408f1ef0
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
@@ -245,10 +245,10 @@ struct Struct_1408850a0_ctx {
 };
 static_assert(sizeof(Struct_1408850a0_ctx) == 0x10, "Struct_1408850a0_ctx layout");
 }
-extern "C" float CombatNavmeshSearchT_Distance(char* a1, char* a2, float t);  // 14086a460
+extern "C" float CombatNavmeshSearchT_Distance(char* first, char* second, float t);  // 14086a460
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
-extern "C" long long CombatPath_GetPathDestination(void* a1, void* a2);  // 1408d9290
+extern "C" long long CombatPath_GetPathDestination(void* self, void* a2);  // 1408d9290
 extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" float DAT_1420a15b8;

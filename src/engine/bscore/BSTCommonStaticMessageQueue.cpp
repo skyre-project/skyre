@@ -136,8 +136,8 @@ struct Pair {
 }
 extern "C" char DAT_141ac1130[];
 extern "C" char DAT_141b29938[];
-extern "C" void BSScript_Internal_SuspendedStack_dtor(char* a1);  // 1414c7a60
-extern "C" char* BSScript_Stack_CopyAssign(char* a1, char* a2);  // 1414c7f60
+extern "C" void BSScript_Internal_SuspendedStack_dtor(char* self);  // 1414c7a60
+extern "C" char* BSScript_Stack_CopyAssign(char* dst, char* src);  // 1414c7f60
 namespace {
 // RefCounted: the queued object (BSAnimationGraphManager); only its intrusive reference count; src: SHAPE
 struct RefCounted {

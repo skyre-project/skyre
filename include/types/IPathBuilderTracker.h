@@ -30,7 +30,7 @@ struct IPathBuilderTracker {
     SKD_METHOD IPathBuilderTracker* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_1411cc230
     SKD_METHOD long long Message(long long fmt /* src: GUESS (medium) */, ...); // sub_141204450
     SKD_METHOD __int64 Error(void* fmt /* src: GUESS (medium) */, ...); // sub_1412044c0
-    SKD_METHOD long long MessageWithPathingLocation(long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, ...); // sub_141204500
+    SKD_METHOD long long MessageWithPathingLocation(long long loc /* src: GUESS (low) */, long long msg /* src: GUESS (low) */, ...); // sub_141204500
 };
 
 static_assert(sizeof(IPathBuilderTracker) == 0x8, "IPathBuilderTracker layout");

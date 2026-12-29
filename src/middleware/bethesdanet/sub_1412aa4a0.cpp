@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_1412aa4a0_v2) == 0x1E20, "Struct_1412aa4a0_v2 layout
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad8218[];
 extern "C" char vtbl_141ad8238[];
-extern "C" long long* bnet_std_Functional_assign_acb10(long long* a1, long long* a2);  // 1412acb10
-extern "C" char* bnet_DocumentsParams_ctor(char* a1, char* a2);  // 1412ab7b0
+extern "C" long long* bnet_std_Functional_assign_acb10(long long* target, long long* source);  // 1412acb10
+extern "C" char* bnet_DocumentsParams_ctor(char* self, char* other);  // 1412ab7b0
 
 namespace {
 struct TempPtr {

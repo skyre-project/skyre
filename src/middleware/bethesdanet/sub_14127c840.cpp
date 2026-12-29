@@ -58,6 +58,7 @@ extern "C" void** BSAsyncRequestBase_ctor(void** self, void* other);  // 1412b1f
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void bnet_Mods_StartLookupContentRequest(void* self, unsigned long long v, void*** cb);  // 1412e20c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) */, char* object /* src: GUESS (low) */, Struct_14127c840_a3* a3) {
     unsigned char R[0x4D8];
     unsigned char* rbp = R + 0x80;
@@ -69,10 +70,10 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
     unsigned long long* v10;
 
     if (g_pBSPlatform_BSBethesdaPlatform && g_pBSPlatform_BSBethesdaPlatform[0xa]) {
-        char* v36 = (char*)BSPlatform_ContentId_ContentId_Copy((Rec*)v17, (const Rec*)object);
-        ((Struct_14127c840_rbp*)rbp)->unk4A8 = v36;
-        unsigned char isEmpty = BSPlatform_ContentId_IsEmpty(v36);
-        BSPlatform_ContentId_dtor(v36);
+        char* rec = (char*)BSPlatform_ContentId_ContentId_Copy((Rec*)v17, (const Rec*)object);
+        ((Struct_14127c840_rbp*)rbp)->unk4A8 = rec;
+        unsigned char isEmpty = BSPlatform_ContentId_IsEmpty(rec);
+        BSPlatform_ContentId_dtor(rec);
         if (isEmpty) {
             char* contentId = (char*)BSPlatform_ContentId_ContentId_Copy((Rec*)v22, (const Rec*)object);
             unsigned long long legacyId = BSPlatform_ContentId_ToNumber_AndRelease(contentId);

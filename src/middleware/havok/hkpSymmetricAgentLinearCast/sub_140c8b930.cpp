@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_140c8b930_v5) == 0x18, "Struct_140c8b930_v5 layout")
 extern "C" char hkpListAgent_processCollision(__int64, __int64, __int64*, __int64, void*);  // 140c8b090
 extern "C" char DAT_1418ea790[];
 
-extern "C" char sub_140c8b930(__int64 a1, __int64* a2, __int64 a3, __int64 a4, __m128* a5) {
-    Struct_140c83db0* rbx = (Struct_140c83db0*)a5;
+extern "C" char sub_140c8b930(__int64 a1, __int64* bodyB /* src: GUESS (medium) */, __int64 bodyA /* src: GUESS (medium) */, __int64 input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
+    Struct_140c83db0* rbx = (Struct_140c83db0*)output;
     Struct_140c8b930_v5* v5 = (Struct_140c8b930_v5*)rbx->unk00;
     float v6 = rbx->unk3030;
-    unsigned int v7 = (unsigned char)hkpListAgent_processCollision(a1, a3, a2, a4, a5);
+    unsigned int v7 = (unsigned char)hkpListAgent_processCollision(a1, bodyA, bodyB, input, output);
     if ((uintptr_t)v5 < (uintptr_t)rbx->unk00) {
         __m128* v8 = (__m128*)&v5->unk10;
         do {

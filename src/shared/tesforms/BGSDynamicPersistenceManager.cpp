@@ -179,7 +179,7 @@ extern "C" bool TESForm_IsCreated(char* a);  // 1401e6010
 struct BGSDynamicPersistenceManager;
 extern "C" long long TESForm_SetInGameFormFlags(void* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" unsigned long long** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" __int64 sub_140230bf0(unsigned long long** a1, TESObjectREFR* a2);
+extern "C" __int64 sub_140230bf0(unsigned long long** self, TESObjectREFR* ref);
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -352,10 +352,10 @@ struct IAllocatorFunctor_1402050e0;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArray_ctor(char* self, const char* src);  // 140205860
-extern "C" unsigned long long IOManager_TryCancelTask(long long* param_1, long long* param_2, void* param_3);  // 140fc2f60
+extern "C" unsigned long long IOManager_TryCancelTask(long long* self, long long* param_2, void* param_3);  // 140fc2f60
 // 140ce0a20
 struct ScrapArray_1402050e0;
-extern "C" unsigned int IOManager_WaitForTask(char* a1, char* a2);  // 140fc30e0
+extern "C" unsigned int IOManager_WaitForTask(char* self, char* task);  // 140fc30e0
 namespace {
 // BSScrapArray<NiPointer<T>> storage: {ScrapHeap*, data, capacity, pad, size}
 struct SA {

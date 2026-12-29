@@ -64,9 +64,9 @@ namespace {
 typedef void* (*AllocFn)(void*, unsigned long long, int);
 }
 
-extern "C" void** sub_140d0a130(GASStringManager* p1, char* p2, unsigned long long p3) {
-    unsigned uVar1 = GString_BernsteinHashFunctionCIS(p2, p3, 0x1505);
-    Struct_140d09ca0* tbl = (Struct_140d09ca0*)p1->StringSet;
+extern "C" void** sub_140d0a130(GASStringManager* self /* src: GUESS (medium) */, char* str /* src: GUESS (medium) */, unsigned long long len /* src: GUESS (medium) */) {
+    unsigned uVar1 = GString_BernsteinHashFunctionCIS(str, len, 0x1505);
+    Struct_140d09ca0* tbl = (Struct_140d09ca0*)self->StringSet;
     if (tbl != 0) {
         unsigned long long idx = tbl->unk08 & (unsigned long long)(uVar1 & 0xffffff);
         Struct_140cf4d20* slot = (Struct_140cf4d20*)&((Struct_140d091b0_unk10_el*)tbl)[(idx + 1)];
@@ -76,58 +76,58 @@ extern "C" void** sub_140d0a130(GASStringManager* p1, char* p2, unsigned long lo
             Struct_140cf4d20* ent;
             while (ent = slot->unk08,
                    ((unsigned long long)ent->unk14 & tbl->unk08) != idx ||
-                       ent->unk18 != (unsigned)p3 ||
-                       strncmp((char*)ent->unk00, p2, p3) != 0) {
+                       ent->unk18 != (unsigned)len ||
+                       strncmp((char*)ent->unk00, str, len) != 0) {
                 cur = (unsigned long long)slot->unk00;
                 if (cur == 0xffffffffffffffffULL) goto insert;
-                tbl = (Struct_140d09ca0*)p1->StringSet;
+                tbl = (Struct_140d09ca0*)self->StringSet;
                 slot = (Struct_140cf4d20*)&((Struct_140d091b0_unk10_el*)tbl)[(cur + 1)];
             }
             if ((long long)cur >= 0)
-                return ((Struct_140d0a130_unk10_el*)((Struct_140d0a130_unk10_h*)p1->StringSet)->unk18)[cur].unk00;
+                return ((Struct_140d0a130_unk10_el*)((Struct_140d0a130_unk10_h*)self->StringSet)->unk18)[cur].unk00;
         }
     }
 insert:
-    Struct_140cf4d20* node = (Struct_140cf4d20*)(void*)p1->pFreeStringNodes;
+    Struct_140cf4d20* node = (Struct_140cf4d20*)(void*)self->pFreeStringNodes;
     if (node == 0) {
-        GASStringManager_AllocateStringNodes((long long)p1);
-        node = (Struct_140cf4d20*)(void*)p1->pFreeStringNodes;
+        GASStringManager_AllocateStringNodes((long long)self);
+        node = (Struct_140cf4d20*)(void*)self->pFreeStringNodes;
         if (node == 0) goto done;
     }
-    *(void**)&p1->pFreeStringNodes = node->unk08;
+    *(void**)&self->pFreeStringNodes = node->unk08;
 done:
     if (node != 0) {
         void** holder = (void**)node;
         void** buf;
-        if (p3 < 0x10) {
-            void** sb = (void**)(void*)p1->pFreeTextBuffers;
+        if (len < 0x10) {
+            void** sb = (void**)(void*)self->pFreeTextBuffers;
             if (sb == 0) {
-                GASStringManager_AllocateTextBuffers((long long)p1);
-                sb = (void**)(void*)p1->pFreeTextBuffers;
+                GASStringManager_AllocateTextBuffers((long long)self);
+                sb = (void**)(void*)self->pFreeTextBuffers;
             }
             buf = 0;
             if (sb != 0) {
-                *(void**)&p1->pFreeTextBuffers = *sb;
+                *(void**)&self->pFreeTextBuffers = *sb;
                 buf = sb;
             }
         } else {
-            void* iface = (void*)p1->pHeap;
-            buf = (void**)((AllocFn)(*(void***)iface)[0x50 / 8])(iface, p3 + 1, 0);
+            void* iface = (void*)self->pHeap;
+            buf = (void**)((AllocFn)(*(void***)iface)[0x50 / 8])(iface, len + 1, 0);
         }
         if (buf != 0) {
-            memcpy(buf, p2, p3);
-            *((char*)buf + p3) = 0;
+            memcpy(buf, str, len);
+            *((char*)buf + len) = 0;
         }
         *(void**)&node->unk00 = buf;
         if (buf != 0) {
             node->unk10 = 0;
-            node->unk18 = (int)p3;
+            node->unk18 = (int)len;
             node->unk14 = uVar1 & 0xffffff;
             node->unk08 = 0;
-            GHashSet_GASStringNode_Add_088d0((long long)&p1->StringSet, (long long)&p1->StringSet, &holder);
+            GHashSet_GASStringNode_Add_088d0((long long)&self->StringSet, (long long)&self->StringSet, &holder);
             return (void**)node;
         }
-        GASStringManager_FreeStringNode(p1, node);
+        GASStringManager_FreeStringNode(self, node);
     }
-    return (void**)(void*)p1->pEmptyStringNode;
+    return (void**)(void*)self->pEmptyStringNode;
 }

@@ -129,8 +129,8 @@ struct Functor {
 };
 }
 extern "C" unsigned int DAT_14369a278;
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
@@ -169,7 +169,7 @@ extern "C" long long DAT_1432303b8;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void ExtraDataList_SetActivateLoopSound(char* list, const SoundHandle* p);  // 1401613e0
-extern "C" long long ExtraDataList_GetActivateLoopSound(long long a1, char* a2);  // 140164bd0
+extern "C" long long ExtraDataList_GetActivateLoopSound(long long self, char* out);  // 140164bd0
 extern "C" void ExtraDataList_AddBadPositionExtra(char* self);  // 140169a90
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned char REFR_LOCK_SetLocked(char* self, char on);  // 140180d30
@@ -179,24 +179,24 @@ extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
 extern "C" void* DoorTeleportData_GetTeleportWorldSpace(unsigned* idp);  // 140191a00
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" void BGSOpenCloseForm_HandleActivate(TESObjectREFR* self, TESObjectREFR* a2);  // 1401d9590
-extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* a1);  // 1401da110
+extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* self);  // 1401da110
 extern "C" char TESObjectDOOR_CanActorIgnoreLock_844d0(long long a1, Actor* a2, unsigned char a3, char a4);  // 1402844d0
 extern "C" void* TESObjectDOOR_FindRandomTeleportTarget(char* a1, char* a2, char* a3);  // 140284d90
-extern "C" void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR* a1, TESObjectREFR* a2);  // 140285080
+extern "C" void TESObjectDOOR_LinkRandomTeleportDoors(TESObjectREFR* self, TESObjectREFR* otherRef);  // 140285080
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
-extern "C" void TESObjectREFR_ActivateRef(char* a1, char* a2, int a3, int a4, int a5, char a6);  // 1402f11b0
+extern "C" void TESObjectREFR_ActivateRef(char* self, char* activator, int unk10, int object, int count, char defaultProcessingOnly);  // 1402f11b0
 extern "C" void* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" unsigned char Actor_HasObjects(Actor* self, TESKey* a, unsigned b, unsigned c, unsigned d, void* e);  // 14068be80
 extern "C" bool Actor_IsEscortingPlayer(Actor* self);  // 1406a00c0
 struct AIProcess;
 extern "C" void Actor_ClearPath(Actor* self);  // 1406a61f0
 extern "C" unsigned AIProcess_GetFadeState(AIProcess* self);  // 1406fe000
-extern "C" void AIProcess_FadeOut(char* self, Actor* a2, TESObjectREFR* a3, bool a4);  // 1406fe0b0
+extern "C" void AIProcess_FadeOut(char* self, Actor* actor, TESObjectREFR* reference, bool open);  // 1406fe0b0
 extern "C" int* AIProcess_GetOccupiedFurniture(char* self, void* out);  // 140725300
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" long long LockpickingMenu_OpenLockpickingMenu(char* a1);  // 14094dc60
-extern "C" long long MistMenu_Show(char a1);  // 140965710
+extern "C" long long LockpickingMenu_OpenLockpickingMenu(char* self);  // 14094dc60
+extern "C" long long MistMenu_Show(char resetMenu);  // 140965710
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_92170(BGSSoundDescriptorForm* p1);  // 140992170
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
@@ -207,7 +207,7 @@ extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 #pragma comment(linker, "/alternatename:sub_14068be80_r=sub_14068be80")
 extern "C" void* sub_140301090_r(char* a);
 extern "C" unsigned char sub_14068be80_r(char* self, void* a, unsigned b, unsigned c, unsigned d, void* e);
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" float DAT_141b5be44;
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
@@ -229,7 +229,7 @@ extern "C" unsigned char NiObjectNET_AddExtraData_eac90(void* a, long long* key,
 extern "C" long long TESObjectDOOR_AutoDoorCallback(long long a1, int a2, bool a3);  // 1402846b0
 extern "C" unsigned int DoorTeleportData_SetTeleportPosition(char* a, char* b);  // 140191bc0
 extern "C" unsigned int DoorTeleportData_SetTeleportRotation(char* a, char* b);  // 140191be0
-extern "C" void* TESObjectREFR_AddTeleport(TESForm* a1);  // 140300f80
+extern "C" void* TESObjectREFR_AddTeleport(TESForm* self);  // 140300f80
 extern "C" void TESObjectREFR_GetRandomTeleportMarker(char* a);  // 140302030
 extern "C" float DAT_14207b080;
 namespace {
@@ -311,11 +311,11 @@ struct Ev {
     unsigned char f0, f1, f2;
 };
 }
-extern "C" void DoorLock_ctor(void* buf, void* a1);  // 140267860
-extern "C" char sub_140267b10(void* buf, Actor* a2, void* a1, void* a3);
+extern "C" void DoorLock_ctor(void* buf, void* ref);  // 140267860
+extern "C" char sub_140267b10(void* buf, Actor* a2, void* a1, void* outFailed);
 // Opaque_140284660_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140284660_arg3;
-extern "C" void sub_140286180(char* self, int a2, unsigned int a3);
+extern "C" void sub_140286180(char* self, int dstIdx, unsigned int removeCount);
 namespace {
 
 struct TagScope_140284c20 {
@@ -469,7 +469,7 @@ static_assert(sizeof(Struct_140284040_ctx) == 0x48, "Struct_140284040_ctx layout
 }
 extern "C" SceneGraph* DAT_143230740;
 extern "C" char DAT_1420bc7c0;
-extern "C" unsigned int Actor_WarpTo(Actor* param_1, void* param_2, float param_3, float param_4, TESObjectCELL* param_5, TESWorldSpace* param_6, char param_7);  // 140677370
+extern "C" unsigned int Actor_WarpTo(Actor* self, void* pos, float heading, float param_4, TESObjectCELL* destCell, TESWorldSpace* destWorldspace, char param_7);  // 140677370
 extern "C" void sub_1407513a0(void* a);
 extern "C" void TESObjectDOOR_PlayerPullFollower();  // 1402841d0
 extern "C" unsigned long TESObjectCELL_ProcessActorsAnimPose(void* a);  // 1402c0a20
@@ -537,7 +537,7 @@ extern "C" char PlayerControls_IsActivateDisabled(void* self);  // 1407ae170
 extern "C" void UI_CloseAllMenus(void* self);  // 14116b3b0
 extern "C" void* ExtraDataList_GetTeleportName(char* self);  // 140164ee0
 extern "C" void* DoorTeleportData_GetTeleportCellMapName(void* self);  // 140191910
-extern "C" long long BGSLocalizedString_QLength(char* const* a1);  // 14020d280
+extern "C" long long BGSLocalizedString_QLength(char* const* _byteswap_ulong);  // 14020d280
 extern "C" void HUDMenu_ShowAutoLoadDoorText(bool flag, const char* s);  // 1409350b0
 extern "C" PlayerControls* DAT_1431a5698;
 extern "C" ControlMap* DAT_1431a5690;
@@ -555,7 +555,7 @@ struct ScrapArray {
 extern "C" long long TESObjectCELL_PickRandomTeleportDoorInSpace(void* a1, void* a2, void* a3);  // 1402c0aa0
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* self);  // 1402f3e00
 extern "C" char PlayerCharacter_GetLastSpaceForDoor(void* self, TESObjectDOOR* key);  // 1407557c0
-extern "C" void sub_140755860(void* a1, TESObjectDOOR* a2, unsigned char a3);
+extern "C" void sub_140755860(void* self, TESObjectDOOR* a2, unsigned char flag);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0

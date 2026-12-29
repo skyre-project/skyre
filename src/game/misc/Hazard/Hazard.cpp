@@ -110,7 +110,7 @@ struct Struct_1407ee680_self {
 };
 static_assert(sizeof(Struct_1407ee680_self) == 0xE0, "Struct_1407ee680_self layout");
 }
-extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
+extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" char DAT_1419405d8[];
 extern "C" char DAT_141940b08[];
 extern "C" char DAT_141940b20[];

@@ -23,14 +23,14 @@ extern "C" void sub_1414045b0(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" char* sub_1413f4820(char** a1, char* a2) {
-    char* oldBegin = a1[0];
-    long long idx = (a2 - oldBegin) / 0x60;
-    long long n = (a1[1] - oldBegin) / 0x60;
+extern "C" char* sub_1413f4820(char** extra /* src: GUESS (medium) */, char* place /* src: GUESS (low) */) {
+    char* oldBegin = extra[0];
+    long long idx = (place - oldBegin) / 0x60;
+    long long n = (extra[1] - oldBegin) / 0x60;
     if (n == 0x2AAAAAAAAAAAAAALL)
         std_vector_Xlen_041a0();
     unsigned long long newSize = (unsigned long long)n + 1;
-    unsigned long long cap = (a1[2] - oldBegin) / 0x60;
+    unsigned long long cap = (extra[2] - oldBegin) / 0x60;
     unsigned long long grow;
     if (cap <= 0x2AAAAAAAAAAAAAALL - (cap >> 1)) {
         grow = cap + (cap >> 1);
@@ -55,29 +55,29 @@ extern "C" char* sub_1413f4820(char** a1, char* a2) {
         slot->unk20 = 0;
         slot->unk08 = *(unsigned long long*)(buf + v13);
         v23 = buf + v13;
-        char* end = a1[1];
-        char* begin = a1[0];
-        if (a2 == end) {
-            std_Uninitialized_move_0x60(begin, end, buf, a1);
+        char* end = extra[1];
+        char* begin = extra[0];
+        if (place == end) {
+            std_Uninitialized_move_0x60(begin, end, buf, extra);
         } else {
-            std_Uninitialized_move_0x60(begin, a2, buf, a1);
+            std_Uninitialized_move_0x60(begin, place, buf, extra);
             v23 = v12;
-            std_Uninitialized_move_0x60(a2, a1[1], v25, a1);
+            std_Uninitialized_move_0x60(place, extra[1], v25, extra);
         }
     } catch (...) {
-        std_Destroy_range_0x60_85400(a1, v23, v25);
-        sub_1414045b0((char*)a1, (char*)newCap);
+        std_Destroy_range_0x60_85400(extra, v23, v25);
+        sub_1414045b0((char*)extra, (char*)newCap);
         throw;
     }
-    if (a1[0]) {
-        std_Destroy_range_7bde0(a1[0], a1[1], a1);
+    if (extra[0]) {
+        std_Destroy_range_7bde0(extra[0], extra[1], extra);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(a1[0]);
+                g_bnet_ModDetails_dtor_ptr(extra[0]);
         }
     }
-    a1[0] = v12;
-    a1[1] = v12 + 0x60 * newSize;
-    a1[2] = v12 + 0x60 * newCap;
-    return a1[0] + v13;
+    extra[0] = v12;
+    extra[1] = v12 + 0x60 * newSize;
+    extra[2] = v12 + 0x60 * newCap;
+    return extra[0] + v13;
 }

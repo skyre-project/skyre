@@ -38,16 +38,17 @@ extern "C" __m128 DAT_1419ba490;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void* hkgpConvexHull_BuildConfig_ctor(void* a1);  // 1410f0e20
+extern "C" void* hkgpConvexHull_BuildConfig_ctor(void* self);  // 1410f0e20
 extern "C" void* hkgpConvexHull_ctor(void* a1);  // 1410f0e90
 extern "C" void** hkgpConvexHull_dtor_f0f00(void** a1);  // 1410f0f00
-extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* a2, void* a3);  // 1410f1130
-extern "C" unsigned char* hkgpConvexHull_buildMassProperties(void* a1, unsigned char* a2, long long a3, char a4, float a5);  // 1410f30e0
-extern "C" __int64 MakeCube(__m128* a1);  // 141123450
-extern "C" Aabb* hkgpMesh_getBoundingBox(void* a1, Aabb* a2);  // 1411401a0
-extern "C" void hkgpMesh_fetchPositions_404e0(void* a1, ArrData* a2);  // 1411404e0
-extern "C" float hkgpMesh_squaredDistanceToPoint(void* a1, void* a2, __m128* a3, bool* a4);  // 141143300
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* points, void* config);  // 1410f1130
+extern "C" unsigned char* hkgpConvexHull_buildMassProperties(void* self, unsigned char* out, long long point, char usePlanes, float a5);  // 1410f30e0
+extern "C" __int64 MakeCube(__m128* box);  // 141123450
+extern "C" Aabb* hkgpMesh_getBoundingBox(void* self, Aabb* result);  // 1411401a0
+extern "C" void hkgpMesh_fetchPositions_404e0(void* self, ArrData* positions);  // 1411404e0
+extern "C" float hkgpMesh_squaredDistanceToPoint(void* a1, void* point, __m128* a3, bool* out);  // 141143300
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, bool a5) {
     void* v49[6];
     hkgpConvexHull_ctor(v49);
@@ -72,8 +73,8 @@ extern "C" void** sub_1411493a0(hkgpMesh* a1, int a2, float a3, ArrData* a4, boo
     u70.src.elemSize = 0x10;
 
     __m128 v48;
-    void* v9 = hkgpConvexHull_BuildConfig_ctor(&v48);
-    unsigned int v10 = hkgpConvexHull_build_f1130(v49, &u70.src, v9);
+    void* config = hkgpConvexHull_BuildConfig_ctor(&v48);
+    unsigned int v10 = hkgpConvexHull_build_f1130(v49, &u70.src, config);
 
     int cap50 = u50.arr.capacityAndFlags;
     u50.arr.size = 0;

@@ -20,12 +20,12 @@ struct TailClear {
 };
 }
 
-extern "C" void FixedString_Append_70500(unsigned long long* a1, const char* a2, unsigned long long a3);  // 141270500
+extern "C" void FixedString_Append_70500(unsigned long long* self, const char* text, unsigned long long length);  // 141270500
 
-extern "C" void* sub_1413f9700(void* a1, void* a2) {
-    TailClear g = {(unsigned long long*)a2};
-    Struct_1413f9700_d* d = (Struct_1413f9700_d*)a1;
-    unsigned long long* s = (unsigned long long*)a2;
+extern "C" void* sub_1413f9700(void* dst /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
+    TailClear g = {(unsigned long long*)src};
+    Struct_1413f9700_d* d = (Struct_1413f9700_d*)dst;
+    unsigned long long* s = (unsigned long long*)src;
     ((unsigned long long*)d)[0] = 0;
     ((unsigned long long*)d)[1] = 0;
     ((unsigned long long*)d)[2] = 0;
@@ -45,5 +45,5 @@ extern "C" void* sub_1413f9700(void* a1, void* a2) {
         }
         ((unsigned long long*)d)[3] = s[3];
     }
-    return a1;
+    return dst;
 }

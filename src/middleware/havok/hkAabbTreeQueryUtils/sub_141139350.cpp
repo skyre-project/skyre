@@ -9,9 +9,9 @@ struct Obj_sub_141139350 {
     void* __vftable;
 };
 }
-extern "C" void* sub_141139350(Obj_sub_141139350* a1, char a2) {
-    a1->__vftable = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_TreeTreeCollector_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_141139350(Obj_sub_141139350* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_TreeTreeCollector_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 8);
+    return self;
 }

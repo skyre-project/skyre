@@ -27,7 +27,7 @@ struct Struct_1414627a0_src {
 };
 static_assert(sizeof(Struct_1414627a0_src) == 0x28, "Struct_1414627a0_src layout");
 }
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 

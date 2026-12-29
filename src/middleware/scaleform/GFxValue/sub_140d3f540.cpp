@@ -43,7 +43,7 @@ struct Struct_140d3f540_v3 {
 static_assert(sizeof(Struct_140d3f540_v3) == 0x58, "Struct_140d3f540_v3 layout");
 }
 extern "C" long long GFxMovieRoot_ActionQueueIterator_getNext(void* p);  // 140d55490
-extern "C" __int64 GFxMovieRoot_ActionQueueType_AddToFreeList(char* a1, char* a2);  // 140d42df0
+extern "C" __int64 GFxMovieRoot_ActionQueueType_AddToFreeList(char* self, char* a2);  // 140d42df0
 extern "C" __int64 GArray_GASValue_2_GArrayDefaultPolicy_dtor(char* self);  // 140d3f180
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountNTSImpl_Release(char* self);  // 140cf3270

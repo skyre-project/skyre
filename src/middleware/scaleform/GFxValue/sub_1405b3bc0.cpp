@@ -36,9 +36,9 @@ extern "C" char* DAT_1432111c0;
 
 extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
-extern "C" long long ModManager_SaveLoadOrder(char a1);  // 1405b4af0
+extern "C" long long ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" void ModManager_GetDownloadPath(SrcObj* a1, void* a2, void* a3);  // 1406476e0
-extern "C" void LoadSaveGameMasterNames(char* a1, char* a2);  // 1406478f0
+extern "C" void LoadSaveGameMasterNames(char* stream, char* pluginNames);  // 1406478f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -76,9 +76,9 @@ struct ScopedValue {
 };
 }  // namespace
 
-extern "C" void sub_1405b3bc0(SrcObj* a1, bool a2) {
+extern "C" void sub_1405b3bc0(SrcObj* recs /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     ScopedString path;
-    ModManager_GetDownloadPath(a1, g_pszMods, &path.str);
+    ModManager_GetDownloadPath(recs, g_pszMods, &path.str);
 
     Storage st;
     BSSystemFileStorage_ctor(&st, path.str, 0, 0);
@@ -129,20 +129,20 @@ extern "C" void sub_1405b3bc0(SrcObj* a1, bool a2) {
     if (valid) {
         ScopedValue installVal;
         GFxValue_ObjectInterface_SetMember(
-            a1->self,
-            a1->slot2,
+            recs->self,
+            recs->slot2,
             str_installQueued,
             &installVal,
-            (a1->flags & 0x8F) == 8);
+            (recs->flags & 0x8F) == 8);
 
         {
             ScopedValue uninstallVal(true);
             GFxValue_ObjectInterface_SetMember(
-                a1->self,
-                a1->slot2,
+                recs->self,
+                recs->slot2,
                 str_uninstallQueued,
                 &uninstallVal,
-                (a1->flags & 0x8F) == 8);
+                (recs->flags & 0x8F) == 8);
         }
 
         GFxValue_ObjectInterface_Invoke(
@@ -150,11 +150,11 @@ extern "C" void sub_1405b3bc0(SrcObj* a1, bool a2) {
             g_ModManagerMenu_Call_ptr,
             0,
             str_onDataObjectChange,
-            (char*)a1,
+            (char*)recs,
             1,
             (g_ModManagerMenu_Call_int_2 & 0x8F) == 8);
 
-        if (a2)
+        if (flag)
             ModManager_SaveLoadOrder(1);
     }
 }

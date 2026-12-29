@@ -1,7 +1,7 @@
 // name: hkaRagdollUtils::reorderAndAlignForRagdoll  // src: LE_MAP (?reorderAndAlignForRagdoll@hkaRagdollUtils@@SA?AW4hkResult@@AAV?$hkArray@PAVhkpRigidBody@@UhkContainerHeapAllocator@@@@AAV?$hkArray@PAVhkpConstraintInstance@@UhkContainerHeapAllocator@@@@VhkBool@@@Z, matched by call graph: the one unmatched caller of a matched callee)
 extern "C" int hkaRagdollUtils_reorderForRagdoll(void* a1, void* a2);  // 1410c5b00
 extern "C" int AlignBodiesWithPivots(void* a2, unsigned char a3);  // 1410c7640
-extern "C" int alignConstraintSpacesToChildren(void* a2);  // 1410c7730
+extern "C" int alignConstraintSpacesToChildren(void* constraints);  // 1410c7730
 
 // Returns true if any of three predicates on (a1,a2,a3) holds.
 struct Opaque_1410c6280_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

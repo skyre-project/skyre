@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_140ac53c0_self) == 0x10, "Struct_140ac53c0_self layo
 }
 extern "C" int hkMapBase_void_const_findKey(void*, unsigned long long);  // 140ac4c00
 
-extern "C" bool* sub_140ac53c0(Struct_140ac53c0_self* self, bool* out, unsigned long long a3) {
-    *out = (hkMapBase_void_const_findKey(self, a3) <= self->unk0C);
+extern "C" bool* sub_140ac53c0(Struct_140ac53c0_self* self, bool* out, unsigned long long key /* src: GUESS (medium) */) {
+    *out = (hkMapBase_void_const_findKey(self, key) <= self->unk0C);
     return out;
 }

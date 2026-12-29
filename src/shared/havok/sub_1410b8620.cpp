@@ -84,7 +84,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" long long hkMalleableConstraintCinfo_CreateData(void* a1);  // 141090160
+extern "C" long long hkMalleableConstraintCinfo_CreateData(void* self);  // 141090160
 extern "C" void sub_1410902b0(char* a, void* wrapped);  // setWrappedConstraintData: retail passes rdx = fixedCinfo.data (dropped until 2026-11-12)
 extern "C" void sub_1410902d0(char* a, float b);
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250

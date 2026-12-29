@@ -6,13 +6,13 @@ struct Opaque_140d79d40_v;
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" long long sub_140d79d40(GVClass_141a2dab0* a1) {
-    GString_Clear((unsigned long long*)&a1->unk30);
-    Opaque_140d79d40_v* v = (Opaque_140d79d40_v*)a1->unk20;
+extern "C" long long sub_140d79d40(GVClass_141a2dab0* stream /* src: GUESS (low) */) {
+    GString_Clear((unsigned long long*)&stream->unk30);
+    Opaque_140d79d40_v* v = (Opaque_140d79d40_v*)stream->unk20;
     if (v)
         RefCountImpl_Release(v);
-    a1->unk20 = 0;
-    ((unsigned long long*)a1)[1] = 0;
-    ((unsigned long long*)a1)[2] = 0;
+    stream->unk20 = 0;
+    ((unsigned long long*)stream)[1] = 0;
+    ((unsigned long long*)stream)[2] = 0;
     return 0;
 }

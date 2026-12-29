@@ -33,6 +33,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_a2* a2) {
     char* v3 = a2->unk00;
     unsigned v14 = 2;
@@ -58,7 +59,7 @@ extern "C" unsigned sub_14132bbd0(Struct_14132bbd0_self* self, Struct_14132bbd0_
     lam.a = (char*)a2;
     lam.p = &v14;
     *(void**)((char*)&lam + 0x38) = &lam;  // frame_fix: std::function _Impl -> its own storage
-    unsigned long long v8 = (*(unsigned long long (**)(void*, void*))(*(char**)self + 0x20))(self, &lam);
-    BSPlatform_BSAsyncRequestMap_Wait(v8);
+    unsigned long long key = (*(unsigned long long (**)(void*, void*))(*(char**)self + 0x20))(self, &lam);
+    BSPlatform_BSAsyncRequestMap_Wait(key);
     return v14;
 }

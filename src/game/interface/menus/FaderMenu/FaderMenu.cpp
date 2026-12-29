@@ -57,7 +57,7 @@ struct Opaque_14092bfb0_taggedRef;
 extern "C" char DAT_141974c00[];
 extern "C" char DAT_141974c48[];
 extern "C" BSScaleformManager* DAT_14369b060;
-extern "C" void IMenu_AdvanceMovie(IMenu* self, double t, unsigned a3);  // 14116ee30
+extern "C" void IMenu_AdvanceMovie(IMenu* self, double t, unsigned currentTime);  // 14116ee30
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" float DAT_14327560c;
 namespace {
@@ -78,7 +78,7 @@ struct GFxValue {
 
 }
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void FaderMenu_FadeDone(char* a1);  // 14092c020
+extern "C" void FaderMenu_FadeDone(char* self);  // 14092c020
 extern "C" char DAT_141974a38[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80

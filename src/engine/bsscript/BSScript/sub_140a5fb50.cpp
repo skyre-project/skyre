@@ -12,9 +12,9 @@ struct Variant;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" unsigned int GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* g, int v9, unsigned char f, int a4, int a2, void* a1);  // 1409c7f50
-extern "C" long long GameScript_QuestCallbackMgr_WaitForQuestStage(void* g, int v9, unsigned int a4, unsigned int a2, void* a1);  // 1409c6480
-extern "C" void sub_1409c66c0(void* g, unsigned int v9, int a4, int a2);
+extern "C" unsigned int GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* g, int key, unsigned char f, int a4, int a2, void* refEntry);  // 1409c7f50
+extern "C" long long GameScript_QuestCallbackMgr_WaitForQuestStage(void* g, int key, unsigned int a4, unsigned int a2, void* a1);  // 1409c6480
+extern "C" void sub_1409c66c0(void* g, unsigned int key, int a4, int a2);
 extern "C" void* DAT_1432590b0;
 extern "C" int DAT_1420bccc0;
 extern "C" char DAT_141b58020[];

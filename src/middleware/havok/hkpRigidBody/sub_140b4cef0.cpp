@@ -5,8 +5,8 @@
 #include "types/hkpMotion.h"
 #include "types/hkpRigidBody.h"
 extern "C" void hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(void*);  // 140b4dcd0
-extern "C" void sub_140b4cef0(hkpRigidBody* a1, clib::hkVector4f* a2, void* a3) {
-    hkpMotion* motion = &a1->motion;
+extern "C" void sub_140b4cef0(hkpRigidBody* entity /* src: GUESS (medium) */, clib::hkVector4f* a2, void* a3) {
+    hkpMotion* motion = &entity->motion;
     motion->setPositionAndRotation(a2, a3);
-    hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(a1);
+    hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(entity);
 }

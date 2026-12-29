@@ -1,7 +1,7 @@
 // name: bnet_std::Functional::CopyableCallable::Copy_14125a660  // src: EXE (RTTI: vtable slot 2 of bnet_std::detail::FunctionImpl<>::CopyableCallable<<> >)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
-extern "C" long long* bnet_std_Functional_CopyableCallable_CopyInto_588d0(long long* out, long long** pp, void* a3, unsigned long long a4);  // 1412588d0
+extern "C" long long* bnet_std_Functional_CopyableCallable_CopyInto_588d0(long long* out, long long** pp, void* a3, unsigned long long room);  // 1412588d0
 namespace {
 struct Guard {
     long long v;
@@ -11,10 +11,10 @@ struct Guard {
     }
 };
 }
-extern "C" long long* sub_14125a660(void* unusedArg /* src: GUESS (low) */, long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" long long* sub_14125a660(void* unusedArg /* src: GUESS (low) */, long long* out /* src: GUESS (medium) */, void* a3, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     long long* p = out;
-    long long* copiedInto = bnet_std_Functional_CopyableCallable_CopyInto_588d0(&g.v, &p, a3, a4);
+    long long* copiedInto = bnet_std_Functional_CopyableCallable_CopyInto_588d0(&g.v, &p, a3, room);
     out[0] = copiedInto[0];
     out[1] = copiedInto[1];
     copiedInto[0] = 0;

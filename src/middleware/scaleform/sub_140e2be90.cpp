@@ -4,7 +4,7 @@
 #include "types/GFxMeshSet.h"
 #include "types/GFxDisplayContext.h"
 #include "types/GFxConstShapeWithStyles.h"
-extern "C" void GFxShapeBase_TessellateImpl_GFxSwfPathData(char* a1, void* a2, float a3, void* a4, char* a5, float a6);  // 140e23da0
+extern "C" void GFxShapeBase_TessellateImpl_GFxSwfPathData(char* self, void* meshSet, float tolerance, void* renderInfo, char* scale9GridInfo, float maxStrokeExtent);  // 140e23da0
 
 extern "C" void sub_140e2be90(GFxConstShapeWithStyles* self, GFxMeshSet* meshSet, float tolerance, GFxDisplayContext* renderInfo, GFxScale9GridInfo* scale9GridInfo) {
     float f = self->MaxStrokeExtent;

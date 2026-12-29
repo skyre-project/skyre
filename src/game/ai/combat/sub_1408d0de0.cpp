@@ -19,7 +19,7 @@ extern "C" __declspec(thread) char* tls_6a0;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
-extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* a1);  // 1408b4860
+extern "C" unsigned char CombatBehaviorContextMagic_CheckStartCast(CombatBehaviorTreeNodeObjectBase* self);  // 1408b4860
 
 namespace {
 struct HandlePair {

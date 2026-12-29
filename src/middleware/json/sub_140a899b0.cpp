@@ -31,11 +31,11 @@ extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" JsonNode* std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(void* self);  // 140a7e4d0
 extern "C" void* Json_Value_at_7d520(void* self, unsigned int index);  // 140a7d520
 extern "C" char* Deque_Back(void* self);  // 140a819c0
-extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* a2);  // 140a89100
+extern "C" long long std_deque_Json_Value_push_back(void* a1, long long* valuePtr);  // 140a89100
 extern "C" unsigned long long std_deque_Json_OurReader_ErrorInfo_push_back(void* a1p, void* a2p);  // 140a89830
 extern "C" char Json_OurReader_readToken(Struct_140a848d0* a1, char* a2);  // 140a8bb80
-extern "C" char Json_OurReader_readValue(void* a1);  // 140a8c4e0
-extern "C" char Json_OurReader_recoverFromError(char* a1, int a2);  // 140a8d0e0
+extern "C" char Json_OurReader_readValue(void* self);  // 140a8c4e0
+extern "C" char Json_OurReader_recoverFromError(char* self, int skipUntilToken);  // 140a8d0e0
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
@@ -123,12 +123,12 @@ struct ErrorInfo {
 
 }  // namespace
 
-extern "C" char sub_140a899b0(Struct_140a848d0* a1, Struct_140a899b0_a2* a2) {
+extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, Struct_140a899b0_a2* a2) {
     JsonValue initVal;
     unsigned int v4 = initVal.bits;
     void* v6 = initVal.value;
 
-    Struct_140a899b0_cur* cur = (Struct_140a899b0_cur*)Deque_Back(a1);
+    Struct_140a899b0_cur* cur = (Struct_140a899b0_cur*)Deque_Back(self);
     int v8 = (signed char)*(char*)&cur->unk08;
     *(char*)&cur->unk08 = initVal.bits;
     void* v9 = cur->unk00;
@@ -138,11 +138,11 @@ extern "C" char sub_140a899b0(Struct_140a848d0* a1, Struct_140a899b0_a2* a2) {
     cur->unk08 = v10 & 0xFFFFFEFFu;
     initVal.bits = ((v10 & 0x100u) | v4) ^ (unsigned char)(v8 ^ v4);
 
-    uint64_t offset = a2->unk08 - (uint64_t)a1->unk70;
-    *(uint64_t*)(Deque_Back(a1) + 0x18) = offset;
+    uint64_t offset = a2->unk08 - (uint64_t)self->unk70;
+    *(uint64_t*)(Deque_Back(self) + 0x18) = offset;
 
-    const unsigned char* p = (const unsigned char*)a1->unk80;
-    const unsigned char* end = (const unsigned char*)a1->unk78;
+    const unsigned char* p = (const unsigned char*)self->unk80;
+    const unsigned char* end = (const unsigned char*)self->unk78;
     if (p != end) {
         const unsigned char* r8 = p;
         uint64_t mask = 0x100002200ULL;
@@ -151,7 +151,7 @@ extern "C" char sub_140a899b0(Struct_140a848d0* a1, Struct_140a899b0_a2* a2) {
             if ((c > 0x20u || !_bittest64((const long long*)&mask, c)) && c != 0x0Au)
                 break;
             p = r8 + 1;
-            *(uint64_t*)&a1->unk80 = (uint64_t)p;
+            *(uint64_t*)&self->unk80 = (uint64_t)p;
             r8 = p;
         } while (p != end);
     }
@@ -159,28 +159,28 @@ extern "C" char sub_140a899b0(Struct_140a848d0* a1, Struct_140a899b0_a2* a2) {
     JsonToken tok;
     char result;
     if (*p == 0x5Du) {
-        Json_OurReader_readToken(a1, (char*)&tok);
+        Json_OurReader_readToken(self, (char*)&tok);
         result = 1;
     } else {
         unsigned int index = 0;
         for (;;) {
-            void* curVal = Deque_Back(a1);
+            void* curVal = Deque_Back(self);
             void* elem = Json_Value_at_7d520(curVal, index++);
             long long elemPtr = (long long)elem;
-            std_deque_Json_Value_push_back(a1, &elemPtr);
-            char ok = Json_OurReader_readValue(a1);
-            if (--a1->unk20 == 0)
-                a1->unk18 = 0;
+            std_deque_Json_Value_push_back(self, &elemPtr);
+            char ok = Json_OurReader_readValue(self);
+            if (--self->unk20 == 0)
+                self->unk18 = 0;
             if (!ok) {
-                result = Json_OurReader_recoverFromError((char*)a1, 4);
+                result = Json_OurReader_recoverFromError((char*)self, 4);
                 return result;
             }
-            char okTok = Json_OurReader_readToken(a1, (char*)&tok);
+            char okTok = Json_OurReader_readToken(self, (char*)&tok);
             int t = tok.type;
             while (t == 12) {
                 if (!okTok)
                     break;
-                okTok = Json_OurReader_readToken(a1, (char*)&tok);
+                okTok = Json_OurReader_readToken(self, (char*)&tok);
                 t = tok.type;
             }
             bool bad = (t != 10 && t != 4);
@@ -194,9 +194,9 @@ extern "C" char sub_140a899b0(Struct_140a848d0* a1, Struct_140a899b0_a2* a2) {
         StdString msg("Missing ',' or ']' in array declaration", 0x27);
         {
             ErrorInfo err(tok, msg);
-            std_deque_Json_OurReader_ErrorInfo_push_back(&a1->unk28, &err);
+            std_deque_Json_OurReader_ErrorInfo_push_back(&self->unk28, &err);
         }
-        result = Json_OurReader_recoverFromError((char*)a1, 4);
+        result = Json_OurReader_recoverFromError((char*)self, 4);
     }
     return result;
 }

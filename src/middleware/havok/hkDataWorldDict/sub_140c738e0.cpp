@@ -123,9 +123,9 @@ extern "C" void* hkDataWorldDict_renameClass(void* dict, void** h, const char* n
 extern "C" long long hkDataWorldDict_removeClass(void* dict, void** h);  // 140c5c580
 extern "C" void hkDataWorldDict_setClassVersion(void* dict, void** h, unsigned version);  // 140c5c5f0
 extern "C" long long hkDataWorldDict_setClassParent(void* dict, void** h, void** parent);  // 140c5c600
-extern "C" void hkDataWorldDict_addClassMember(void* dict, void** h, void* a3, int a4, void* a5, int a6, void* a7);  // 140c5c690
-extern "C" void hkDataWorldDict_renameClassMember(void* dict, void** h, void* a3, void* a4);  // 140c5c790
-extern "C" void hkDataWorldDict_removeClassMember(void* dict, void** h, void* a3);  // 140c5cb00
+extern "C" void hkDataWorldDict_addClassMember(void* dict, void** h, void* name, int type, void* typeName, int tupleCount, void* defaultValue);  // 140c5c690
+extern "C" void hkDataWorldDict_renameClassMember(void* dict, void** h, void* oldMember, void* newMember);  // 140c5c790
+extern "C" void hkDataWorldDict_removeClassMember(void* dict, void** h, void* memberName);  // 140c5cb00
 extern "C" const char* sub_140c73710(PatchManager* self, const char* name);
 extern "C" unsigned int sub_140c73720(PatchManager* self, const char* name);
 extern "C" unsigned long long hkVersionPatchManager_UidFromClassVersion_get(void* uidMap, const char* name, int version);  // 140c744a0

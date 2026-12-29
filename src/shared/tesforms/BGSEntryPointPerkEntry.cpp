@@ -50,9 +50,9 @@ struct Node;
 extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50
-extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
+extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" unsigned int Script_ClearCachedValues();  // 140340250
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" volatile long DAT_1431e0200;
 extern "C" char* DAT_1431e0208;
@@ -134,10 +134,10 @@ struct HelperObj {
 };
 
 }
-extern "C" void TESCondition_InitItem(void* slot, void* a2);  // 1404a6940
+extern "C" void TESCondition_InitItem(void* slot, void* apOwner);  // 1404a6940
 extern "C" long long BGSEntryPointFunctionData_CreateFunctionDataOfType(int a1, BGSPerk* a2, unsigned short a3);  // 14038e0f0
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
-extern "C" void TESCondition_Load(void** a1, TESFile* a2);  // 1404a6870
+extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
 extern "C" void __cdecl EHVectorConstructorIterator(
     void* ptr,
     unsigned long long size,

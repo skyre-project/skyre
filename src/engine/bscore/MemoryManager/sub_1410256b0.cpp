@@ -4,8 +4,8 @@
 #include <stddef.h>
 #include "skd_ints.h"
 
-extern "C" void DirectX_ComputePitch(int a1, unsigned long long a2, unsigned long long a3, void* a4, void* a5, unsigned int a6);  // 1410203a0
-extern "C" long long DirectX_SetAlphaChannelToOpaque(void* a1);  // 141025b60
+extern "C" void DirectX_ComputePitch(int format, unsigned long long width, unsigned long long height, void* rowBytes, void* totalBytes, unsigned int flags);  // 1410203a0
+extern "C" long long DirectX_SetAlphaChannelToOpaque(void* self);  // 141025b60
 
 namespace {
 struct Image {

@@ -64,8 +64,8 @@ extern "C" char DAT_141a10478[];
 extern "C" char DAT_141a104f8[];
 extern "C" char DAT_1420bce08[];
 
-extern "C" void hkpStorageExtendedMeshShape_addTrianglesSubpart(char* a1, char* a2);  // 140c29540
-extern "C" void hkpStorageExtendedMeshShape_addShapesSubpart(char* a1, char* a2);  // 140c29ed0
+extern "C" void hkpStorageExtendedMeshShape_addTrianglesSubpart(char* self, char* part);  // 140c29540
+extern "C" void hkpStorageExtendedMeshShape_addShapesSubpart(char* self, char* part);  // 140c29ed0
 extern "C" void hkpExtendedMeshShape_recalcAabbExtents(char* a1, long long a2, long long a3);  // 140c58460
 
 extern "C" hkpStorageExtendedMeshShape* sub_140c291e0(hkpStorageExtendedMeshShape* self, Struct_140c291e0_a2* object /* src: GUESS (low) */) {

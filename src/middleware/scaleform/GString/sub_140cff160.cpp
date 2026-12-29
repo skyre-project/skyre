@@ -12,7 +12,7 @@ struct Struct_140cff160_block {
 };
 }
 
-extern "C" char* GString_AllocDataCopy2(void* unused, void** alloc, unsigned long long len, unsigned long long flags, const void* p5, unsigned long long n5, const void* p7, unsigned long long n7);  // 140cfdad0
+extern "C" char* GString_AllocDataCopy2(void* unused, void** alloc, unsigned long long len, unsigned long long flags, const void* str1, unsigned long long n5, const void* str2, unsigned long long n7);  // 140cfdad0
 extern "C" long long Utf8Length(const unsigned char* s, long long maxBytes);  // 140d05b60
 extern "C" unsigned long long UTF8Util_GetByteIndex(unsigned long long a, const void* b, unsigned long long c);  // 140d05260
 extern "C" GMemoryHeap* DAT_143275ae0;

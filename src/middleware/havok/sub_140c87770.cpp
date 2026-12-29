@@ -10,9 +10,9 @@ struct Rec {
     bool b0, b1;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
-extern "C" void* hkpMultiSphereTriangleAgent_createTriangleMultiSphereAgent(void* a1, void* a2, void* a3, void* a4);  // 140c881f0
-extern "C" long long hkpSymmetricAgentLinearCast_staticGetPenetrations_888e0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4);  // 140c888e0
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_888a0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, long long a4);  // 140c888a0
+extern "C" void* hkpMultiSphereTriangleAgent_createTriangleMultiSphereAgent(void* bodyA, void* bodyB, void* input, void* contactMgr);  // 140c881f0
+extern "C" long long hkpSymmetricAgentLinearCast_staticGetPenetrations_888e0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c888e0
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_888a0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, long long collector);  // 140c888a0
 extern "C" void hkpSymmetricAgent_staticLinearCast_88920();  // 140c88920
 extern "C" hkpMultiSphereTriangleAgent* hkpMultiSphereTriangleAgent_createMultiSphereTriangleAgent(void* a1, void** a2, void* a3, void* a4);  // 140c88160
 extern "C" void hkpMultiSphereTriangleAgent_staticGetPenetrations();  // 140c879e0

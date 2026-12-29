@@ -4,8 +4,8 @@
 extern "C" void GFxLoader_InitLoader(void* self, void*);  // 140df2e60
 extern "C" char DAT_141a3bce0[];
 
-extern "C" void* sub_140df2400(void** self, void* a2) {
+extern "C" void* sub_140df2400(void** self, void* config /* src: GUESS (medium) */) {
     *self = GFxLoader_vftable;
-    GFxLoader_InitLoader(self, a2);
+    GFxLoader_InitLoader(self, config);
     return self;
 }

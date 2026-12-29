@@ -149,11 +149,11 @@ extern "C" char vtbl_14193f360[], vtbl_14193f978[], vtbl_14193f990[], vtbl_14193
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
 extern "C" float FlameProjectile_FindFlameConeAngle(void* self /* src: GUESS (high) */);  // 1407eaff0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
-extern "C" unsigned BGSProjectile_GetCollisionLayer(void* a1);  // 1402660b0
-extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(void* p1, void* p2, float p3);  // 1405535a0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
+extern "C" unsigned BGSProjectile_GetCollisionLayer(void* self);  // 1402660b0
+extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(void* self, void* graphVariableName, float value);  // 1405535a0
 extern "C" void Projectile_GetConeEndpoints(float* outPts, int count, float* origin, float p4, float p5, float p6, float p7, float p8);  // 1407fc470
-extern "C" void* Projectile_ProcessTargetPick(void* pick, Projectile* self, TESBoundObject* p3, void* p4, float p5);  // 1407fda30
+extern "C" void* Projectile_ProcessTargetPick(void* pick, Projectile* self, TESBoundObject* owner, void* p4, float maxFraction);  // 1407fda30
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2, float a3);  // 14120e310

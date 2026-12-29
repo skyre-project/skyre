@@ -69,12 +69,12 @@ struct Struct_140e08ce0_subData {
 static_assert(sizeof(Struct_140e08ce0_subData) == 0xB0, "Struct_140e08ce0_subData layout");
 }
 
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" void GRenderer_Cxform_Concatenate(float* a1, const float* a2);  // 140d6e3e0
-extern "C" char GFxDrawingContext_Display(char* a1, void* a2, __m128i* a3, __m128i* a4, int a5, unsigned char a6);  // 140e06f20
-extern "C" void GFxTextLineBuffer_Display(void* a1, void* a2, void* a3, void* a4, bool a5, void* a6, void* a7);  // 140e2fcd0
-extern "C" void sub_140e763a0(void* a1, void* a2, void* a3, void* a4, void* a5, float a6, float a7);
+extern "C" void GRenderer_Cxform_Concatenate(float* self, const float* a2);  // 140d6e3e0
+extern "C" char GFxDrawingContext_Display(char* self, void* a2, __m128i* a3, __m128i* a4, int a5, unsigned char a6);  // 140e06f20
+extern "C" void GFxTextLineBuffer_Display(void* self, void* ctx, void* matrixIn, void* cxform, bool nextFrame, void* tfParam, void* hl);  // 140e2fcd0
+extern "C" void sub_140e763a0(void* a1, void* drawTarget, void* lineContainer, void* boundsRect, void* a5, float offsetX, float offsetY);
 
 namespace {
 struct Mat2x3 {

@@ -14,7 +14,7 @@ extern "C" int crt_strcpy_s(char* dst, size_t cap, const char* src);  // 1415a98
 extern "C" void crt_sprintf_s_0aef0(char* dst, size_t cap, const char* fmt, ...);  // 140d0aef0
 extern "C" char* GASNumberUtil_IntToString_0af60(int v, char* dst, size_t cap);  // 140d0af60
 
-extern "C" char* sub_140d0b270(double a1, char* a2, size_t a3, int a4) {
+extern "C" char* sub_140d0b270(double a1, char* dst /* src: GUESS (medium) */, size_t sizeInBytes /* src: GUESS (medium) */, int a4) {
     const char* fmt = DAT_141a27b78;
     int radix = a4;
     if (a4 <= 0) {
@@ -29,39 +29,39 @@ extern "C" char* sub_140d0b270(double a1, char* a2, size_t a3, int a4) {
 #define BITS (*(unsigned long long*)&a1)
     if ((BITS & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL) {
         if ((BITS & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL && (BITS & 0xfffffffffffffULL) != 0) {
-            crt_strcpy_s(a2, a3, str_NaN);
-            return a2;
+            crt_strcpy_s(dst, sizeInBytes, str_NaN);
+            return dst;
         }
         if (BITS == 0x7ff0000000000000ULL) {
-            crt_strcpy_s(a2, a3, str_Infinity);
-            return a2;
+            crt_strcpy_s(dst, sizeInBytes, str_Infinity);
+            return dst;
         }
         if (BITS == 0xfff0000000000000ULL) {
-            crt_strcpy_s(a2, a3, str_Infinity_2);
-            return a2;
+            crt_strcpy_s(dst, sizeInBytes, str_Infinity_2);
+            return dst;
         }
-        return a2;
+        return dst;
     }
     unsigned int v11 = (unsigned int)(int)a1;
     if (radix == 10) {
         if ((double)(int)v11 == a1)
-            return GASNumberUtil_IntToString_0af60(v11, a2, a3);
-        crt_sprintf_s_0aef0(a2, a3, fmt, a1);
-        char* p = a2;
+            return GASNumberUtil_IntToString_0af60(v11, dst, sizeInBytes);
+        crt_sprintf_s_0aef0(dst, sizeInBytes, fmt, a1);
+        char* p = dst;
         char c = *p;
         if (c) {
             while (((c - 0x2c) & 0xfd) != 0) {
                 c = *++p;
                 if (!c)
-                    return a2;
+                    return dst;
             }
             *p = 0x2e;
         }
-        return a2;
+        return dst;
     }
-    unsigned long long cap1 = a3 - 1;
-    a2[cap1] = 0;
-    char* v15 = &a2[cap1];
+    unsigned long long cap1 = sizeInBytes - 1;
+    dst[cap1] = 0;
+    char* v15 = &dst[cap1];
     switch (radix) {
     case 2: {
         char* v21 = 0;
@@ -82,7 +82,7 @@ extern "C" char* sub_140d0b270(double a1, char* a2, size_t a3, int a4) {
                 mask = m2;
         } while (n < 0x20);
         if (!v21)
-            return &a2[a3 - 2];
+            return &dst[sizeInBytes - 2];
         return v21;
     }
     case 8: {
@@ -121,7 +121,7 @@ extern "C" char* sub_140d0b270(double a1, char* a2, size_t a3, int a4) {
         break;
     }
     default:
-        return GASNumberUtil_IntToString_0af60(v11, a2, a3);
+        return GASNumberUtil_IntToString_0af60(v11, dst, sizeInBytes);
     }
     return v15;
 }

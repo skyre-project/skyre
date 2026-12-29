@@ -24,9 +24,9 @@ struct SceneGraph;
 
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
 extern "C" void Actor_GetSex(char* a);  // 140675bc0
-extern "C" char* Actor_GetLookingAtLocation(char* a1, char* a2);  // 140692c20: Actor::GetLookingAtLocation
+extern "C" char* Actor_GetLookingAtLocation(char* self, char* a2);  // 140692c20: Actor::GetLookingAtLocation
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" long long IMovementState_GetDirectionVector(void* a1, long long a2, unsigned char a3);  // 1411d5f80
+extern "C" long long IMovementState_GetDirectionVector(void* self, long long a2, unsigned char a3);  // 1411d5f80
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 
 extern "C" char DAT_1417eab80[];  // 16-byte row {0,0,0,1}-style constant

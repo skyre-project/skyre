@@ -79,7 +79,7 @@ extern "C" unsigned int DAT_14219e55c;
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void sub_1406f4050(char* a, int b);
@@ -166,7 +166,7 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
-extern "C" long long TESObjectREFR_GetDisplayFullName(long long p1);  // 1402f08d0
+extern "C" long long TESObjectREFR_GetDisplayFullName(long long self);  // 1402f08d0
 extern "C" unsigned long long DialogueMenuUtils_ShowDialogueText(char* a1);  // 14098e280
 extern "C" char IsStringBlank(const unsigned char* p);  // 140ce7690
 extern "C" char DAT_141b58020[];
@@ -245,7 +245,7 @@ struct Struct_1409847c0_cur {
 };
 static_assert(sizeof(Struct_1409847c0_cur) == 0x20, "Struct_1409847c0_cur layout");
 }
-extern "C" float BGSWorldLocation_GetDistanceSquared(const void* a1, const void* a2);  // 1402a0ef0
+extern "C" float BGSWorldLocation_GetDistanceSquared(const void* self, const void* pos2);  // 1402a0ef0
 extern "C" char* DAT_143230778;
 namespace {
 

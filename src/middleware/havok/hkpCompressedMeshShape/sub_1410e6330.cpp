@@ -42,8 +42,8 @@ struct Struct_1410e6330_a2 {
 static_assert(sizeof(Struct_1410e6330_a2) == 0x58, "Struct_1410e6330_a2 layout");
 }
 
-extern "C" void UnpackQuantizedVertices(void* a1, float a2, void* a3, void* a4);  // 1410e6910
-extern "C" void ComputeAABBFromPoints(void* a1, int a2, __m128* a3);  // 140aa7bb0
+extern "C" void UnpackQuantizedVertices(void* src, float scale, void* xf, void* dst);  // 1410e6910
+extern "C" void ComputeAABBFromPoints(void* pts, int count, __m128* outAabb);  // 140aa7bb0
 extern "C" __m128 DAT_141829440;
 extern "C" __m128 DAT_1419ba510;
 extern "C" void* DAT_1420bce08;
@@ -62,8 +62,8 @@ struct Transform3x4 {
 };
 }
 
-extern "C" void sub_1410e6330(Struct_1410e6330_a1* a1, Struct_1410e6330_a2* a2, __m128* a3) {
-    uint16_t tIdx = a2->unk56;
+extern "C" void sub_1410e6330(Struct_1410e6330_a1* a1, Struct_1410e6330_a2* chunk /* src: GUESS (low) */, __m128* outAabb /* src: GUESS (medium) */) {
+    uint16_t tIdx = chunk->unk56;
     Transform3x4 xf;
     xf.row0 = _mm_setzero_ps();
     xf.row2 = kVec4_1;
@@ -78,18 +78,18 @@ extern "C" void sub_1410e6330(Struct_1410e6330_a1* a1, Struct_1410e6330_a2* a2, 
         xf.row2 = r2;
     }
 
-    uint16_t pIdx = a2->unk54;
+    uint16_t pIdx = chunk->unk54;
     TempArray arr;
     arr.data = nullptr;
     arr.size = 0;
     arr.capacityAndFlags = 0x80000000u;
 
     void* part = (pIdx == 0xFFFF)
-                     ? (void*)a2
+                     ? (void*)chunk
                      : (void*)&((Struct_1410e6330_xA8_el*)(*(uintptr_t*)&a1->unkA8[0]))[(uint64_t)pIdx];
 
     UnpackQuantizedVertices(part, a1->unkC8, &xf, &arr);
-    ComputeAABBFromPoints(arr.data, arr.size, a3);
+    ComputeAABBFromPoints(arr.data, arr.size, outAabb);
 
     int cap = arr.capacityAndFlags;
     arr.size = 0;

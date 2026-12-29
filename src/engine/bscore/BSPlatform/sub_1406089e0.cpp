@@ -40,11 +40,11 @@ extern "C" void* DAT_1421a36f8;
 extern "C" char DAT_141b58020[];
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" void InstalledContent_RemoveNamedEntry(InstalledContent* a1, void* a2);  // 14060a120
-extern "C" unsigned int InstalledContent_ProcessDataFileNames(InstalledContent* a1, void* a2);  // 14060a220
-extern "C" long long LoadBSAWithTextures(InstalledContent* a1, void* a2);  // 14060a720
+extern "C" void InstalledContent_RemoveNamedEntry(InstalledContent* self, void* a2);  // 14060a120
+extern "C" unsigned int InstalledContent_ProcessDataFileNames(InstalledContent* self, void* names);  // 14060a220
+extern "C" long long LoadBSAWithTextures(InstalledContent* owner, void* entry);  // 14060a720
 extern "C" unsigned int BSResource_EnumerateLooseFileNames(const void* a1, long long a2, void* a3);  // 140647fd0
-extern "C" void RemoveInstalledContent(void* a1, void* a2);  // 140a682f0
+extern "C" void RemoveInstalledContent(void* self, void* src);  // 140a682f0
 extern "C" unsigned int GetContentFiles(void* a1, void* a2, void* a3);  // 140a6a800
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

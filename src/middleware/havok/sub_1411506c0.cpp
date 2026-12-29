@@ -52,8 +52,8 @@ struct Table {
 
 extern "C" void* DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" Struct_1411506c0* hkGeometryProcessing_PoolAllocator_allocateNewPool_522e0(void** a1);  // 1411522e0
-extern "C" void sub_141152f70(void* a1);
+extern "C" Struct_1411506c0* hkGeometryProcessing_PoolAllocator_allocateNewPool_522e0(void** blocks);  // 1411522e0
+extern "C" void sub_141152f70(void* result);
 
 extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
     if (!a1[0])

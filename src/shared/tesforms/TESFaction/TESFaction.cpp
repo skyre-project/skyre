@@ -95,7 +95,7 @@ struct BaseDtorGuard {
 };
 }
 typedef void* (*Fn_1403b66a0)(void*, long long);
-extern "C" void* BSSimpleList_RANK_DATA_RemoveAll(void* a1, Fn_1403b66a0 a2, long long a3);
+extern "C" void* BSSimpleList_RANK_DATA_RemoveAll(void* list, Fn_1403b66a0 a2, long long a3);
 namespace {
 struct ChainNode {
     void* first;
@@ -112,7 +112,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
-extern "C" void TESReactionForm_InitComponent(char* a1, TESFaction* a2);  // 1401efb80
+extern "C" void TESReactionForm_InitComponent(char* self, TESFaction* a2);  // 1401efb80
 extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, ...);  // 14021fe70
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 extern "C" char desc_1420db9f8[];
@@ -130,8 +130,8 @@ extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(void*, char);  // 14
 extern "C" void* DAT_1421a05d0;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void TESReactionForm_SetFightReaction(void*, TESFaction*, int);  // 1401f03b0
-extern "C" void TESReactionForm_SaveGame(char* self, char* p2);  // 1401f0510
-extern "C" void AITimeStamp_SaveGame(char* self, char* p2);  // 140736f90
+extern "C" void TESReactionForm_SaveGame(char* self, char* apSaveGameBuffer);  // 1401f0510
+extern "C" void AITimeStamp_SaveGame(char* self, char* buf);  // 140736f90
 extern "C" void TESReactionForm_LoadGame(void* a, void* b);  // 1401f05e0
 extern "C" void AITimeStamp_LoadGame(void* a, void* b);  // 140736ff0
 extern "C" void TESForm_Revert();  // 1401e5850

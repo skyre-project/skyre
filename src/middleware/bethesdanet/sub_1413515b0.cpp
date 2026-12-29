@@ -88,9 +88,9 @@ extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" void sub_1413ff550(char* a, char* b, char* c);
 
-extern "C" void JSONParser_ProcessStringToken_51b60(void* a1, void* a2);  // 141351b60
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" void JSONParser_ProcessStringToken_51b60(void* client, void* reply);  // 141351b60
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -116,17 +116,18 @@ struct UniquePtr {
 
 }  // namespace
 
-extern "C" void** sub_1413515b0(Struct_1413515b0_a1* a1, void** a2, Struct_14134a900* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (medium) */, void** a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* respNode = a2;
-    JSONParser_ProcessStringToken_51b60(a1, a3);
-    long long v6 = bnet_Mods_MapError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void (**)(char*, void**, long long))(*(void***)a1 + 4))((char*)a1, a2, v6);
+    JSONParser_ProcessStringToken_51b60(client, reply);
+    long long v6 = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)reply)) {
+        (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, a2, v6);
     } else {
-        char* v7 = bnet_HttpResponse_GetJson((char*)a3);
-        int err = ((int (*)(char*, const char*, void*))FindJsonMemberDefault)(v7, "platform.response", &respNode);
+        char* json = bnet_HttpResponse_GetJson((char*)reply);
+        int err = ((int (*)(char*, const char*, void*))FindJsonMemberDefault)(json, "platform.response", &respNode);
         if (err) {
-            (*(void (**)(char*, const char*))(*(void***)a1 + 6))((char*)a1, "\"platform.response\" not found in Json");
+            (*(void (**)(char*, const char*))(*(void***)client + 6))((char*)client, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in CreateReleaseNotesRequest: \"platform.response\" not found");
@@ -135,69 +136,69 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* a1, void** a2, Struct_14134
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CreateReleaseNotesRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(char*, void**, long long))(*(void***)a1 + 4))((char*)a1, a2, 0x1000000010001LL);
+            (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, a2, 0x1000000010001LL);
         } else {
             ErrBuf errBuf;
             errBuf.len = 0;
             errBuf.str[0] = 0;
 
-            Struct_1413515b0_v8* v8 = (Struct_1413515b0_v8*)g_bnet_ModDetails_dtor_pItem(0x1C8);
-            memset(&v8->unk21, 0, 0x1A7);
+            Struct_1413515b0_v8* answer = (Struct_1413515b0_v8*)g_bnet_ModDetails_dtor_pItem(0x1C8);
+            memset(&answer->unk21, 0, 0x1A7);
             _ReadWriteBarrier();
-            v8->unk00 = 0;
-            v8->unk08 = 0;
-            v8->unk10 = 0;
-            v8->unk18 = 0;
-            v8->unk20 = 0;
+            answer->unk00 = 0;
+            answer->unk08 = 0;
+            answer->unk10 = 0;
+            answer->unk18 = 0;
+            answer->unk20 = 0;
             _ReadWriteBarrier();
-            v8->unk08 = v8->unk00;
+            answer->unk08 = answer->unk00;
 
-            v8->unk48 = 0;
-            v8->unk50 = 0;
-            v8->unk58 = 0;
-            v8->unk60 = 0;
-            v8->unk68 = 0;
+            answer->unk48 = 0;
+            answer->unk50 = 0;
+            answer->unk58 = 0;
+            answer->unk60 = 0;
+            answer->unk68 = 0;
             _ReadWriteBarrier();
-            v8->unk50 = v8->unk48;
+            answer->unk50 = answer->unk48;
 
-            v8->unk168 = 0;
-            v8->unk170 = 0;
-            v8->unk178 = 0;
-            v8->unk180 = 0;
-            v8->unk188 = 0;
+            answer->unk168 = 0;
+            answer->unk170 = 0;
+            answer->unk178 = 0;
+            answer->unk180 = 0;
+            answer->unk188 = 0;
             _ReadWriteBarrier();
-            v8->unk170 = v8->unk168;
+            answer->unk170 = answer->unk168;
 
-            v8->unk1A8 = 0;
-            v8->unk1B0 = 0;
-            v8->unk1B8 = 0;
-            v8->unk1C0 = 0x11;
+            answer->unk1A8 = 0;
+            answer->unk1B0 = 0;
+            answer->unk1B8 = 0;
+            answer->unk1C0 = 0x11;
 
-            UniquePtr uptr{(char*)v8, DeleteReleaseNotes};
+            UniquePtr uptr{(char*)answer, DeleteReleaseNotes};
             long long parseRes;
-            ((void (*)(void*, char*, long long*, ErrBuf*))sub_1413ff550)(respNode, (char*)v8, &parseRes, &errBuf);
+            ((void (*)(void*, char*, long long*, ErrBuf*))sub_1413ff550)(respNode, (char*)answer, &parseRes, &errBuf);
 
             if (parseRes) {
-                (*(void (**)(char*, char*))(*(void***)a1 + 6))((char*)a1, errBuf.str);
-                (*(void (**)(char*, void**, long long))(*(void***)a1 + 4))((char*)a1, a2, parseRes);
-                DeleteReleaseNotes(v8);
+                (*(void (**)(char*, char*))(*(void***)client + 6))((char*)client, errBuf.str);
+                (*(void (**)(char*, void**, long long))(*(void***)client + 4))((char*)client, a2, parseRes);
+                DeleteReleaseNotes(answer);
                 uptr.deleter = nullptr;
             } else {
-                Struct_1413515b0_v9* v9 = (Struct_1413515b0_v9*)a1->unk23028;
+                Struct_1413515b0_v9* v9 = (Struct_1413515b0_v9*)client->unk23028;
                 void* (*oldDel)(void*) = *(void* (**)(void*))((Struct_1413515b0_v9_2*)v9)->unk88;
                 *(void* (**)(void*))((Struct_1413515b0_v9_2*)v9)->unk88 = DeleteReleaseNotes;
                 uptr.deleter = oldDel;
                 void* oldPtr = v9->unk80;
-                v9->unk80 = v8;
+                v9->unk80 = answer;
                 uptr.ptr = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);
                 }
                 uptr.ptr = nullptr;
                 v9->unk4C8 = 1;
-                ((Struct_1413515b0_unk23028*)a1->unk23028)->unk90 = 0;
-                void* v12 = a1->unk23028;
-                a1->unk23028 = nullptr;
+                ((Struct_1413515b0_unk23028*)client->unk23028)->unk90 = 0;
+                void* v12 = client->unk23028;
+                client->unk23028 = nullptr;
                 a2[0] = v12;
                 a2[1] = (void*)bnet_DeleteObject_09e30;
             }

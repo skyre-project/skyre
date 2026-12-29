@@ -97,11 +97,11 @@ extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, char* key
 extern "C" void* Pathing_MakePathingLocation_d7410(void* a, void* b, void* c, TESObjectREFR* d);  // 1404d7410
 extern "C" float Actor_GetActorWidthOrRefDiameter(char* self);  // 140685970
 extern "C" float Actor_GetCachedScaledBoundExtent(char* self);  // 1406859f0
-extern "C" float CombatNavmeshSearchT_SquaredDistance2D(char* a1, void* a2, float* a3);  // 14086ba70
-extern "C" bool CombatNavmeshSearchT_ResolveMoveAlongSurface(char* a1, void* a2, void* a3, void* a4);  // 14086d1b0
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" float CombatNavmeshSearchT_SquaredDistance2D(char* rec, void* query_ctx, float* result_pt);  // 14086ba70
+extern "C" bool CombatNavmeshSearchT_ResolveMoveAlongSurface(char* a1, void* a2, void* out, void* a4);  // 14086d1b0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
-extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* point, long long param_3, long long param_4);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long long* out);  // 1411b6fc0
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0

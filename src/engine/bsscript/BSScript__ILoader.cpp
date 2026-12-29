@@ -25,7 +25,7 @@ struct Struct_1409eceb0_this {
 static_assert(sizeof(Struct_1409eceb0_this) == 0x20, "Struct_1409eceb0_this layout");
 }
 struct Tbl;
-extern "C" void CompiledScriptLoader_StringTable_dtor(void* a1);  // 1409ed3e0
+extern "C" void CompiledScriptLoader_StringTable_dtor(void* self);  // 1409ed3e0
 extern "C" char DAT_141990e48[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 

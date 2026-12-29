@@ -14,14 +14,14 @@ struct Pair {
 };
 }
 
-extern "C" char sub_141300ff0(char* self, const char* a2) {
+extern "C" char sub_141300ff0(char* self, const char* text /* src: GUESS (medium) */) {
     Pair p;
     JsonWriter_BeginMember(self);
     p.v = 0;
     p.c = 0;
     bnet_FixedVector_push_back_013c0(self + 0x1020, &p);
     bnet_FixedString_Append_00740(self, "\"");
-    bnet_FixedString_Append_00740(self, a2);
+    bnet_FixedString_Append_00740(self, text);
     bnet_FixedString_Append_00740(self, "\": ");
     return bnet_FixedString_Append_00740(self, "{ ");
 }

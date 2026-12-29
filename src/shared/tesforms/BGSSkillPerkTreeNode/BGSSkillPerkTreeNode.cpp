@@ -66,7 +66,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" void BSScatterTable_Insert_46780(void* a, unsigned long long* b, unsigned* c, char* d);  // 140446780
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned BGSSkillPerkTreeNode_ForEachNode_CollectPerkTreeNodesFunctor(BGSSkillPerkTreeNode*, char* walker /* src: GUESS (high) */);  // 140446550
-extern "C" long long BGSSkillPerkTreeNode_InitItem(char* a1, char* a2);  // 140645aa0
+extern "C" long long BGSSkillPerkTreeNode_InitItem(char* self, char* form);  // 140645aa0
 extern "C" unsigned int BGSSkillPerkTreeNode_TraverseTree(char* node /* src: GUESS (high) */, char* set /* src: GUESS (low) */);  // 1404466b0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -76,7 +76,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" char DAT_1418c2988[];
-extern "C" void sub_140645480(void* a1, BGSSkillPerkTreeNode* a2);
+extern "C" void sub_140645480(void* self, BGSSkillPerkTreeNode* a2);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00

@@ -39,7 +39,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" char GASObjectInterface_GetMember(char* a, char* b, const char*** c, unsigned char* d);  // 140d12890
 extern "C" void GASValue_SetInt(unsigned char* self, int v);  // 140d2e0d0
-extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
+extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 extern "C" void GASValue_SetUInt(unsigned char* self, int v);  // 140de4c70
 
 extern "C" char sub_140de3650(GVClass_141a3aaf0* a1, GASEnvironment* a2, const char*** a3, GASValue* a4) {

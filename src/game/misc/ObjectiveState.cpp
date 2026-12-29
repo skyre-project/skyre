@@ -22,13 +22,13 @@ extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void sub_14174b380(void);
 struct Opaque_14039b9a0_state;
-extern "C" void* ObjectiveState_GetEventSource(void* a1);
+extern "C" void* ObjectiveState_GetEventSource(void* self);
 extern "C" long long sub_14039c430(BSTEventSource* a, void* b);
 // sub_14039b9d0: calls sub_14039c340(a1), then tail-calls sub_14039c610(result, a1).
 struct Opaque_14039b9d0_eventSource;
 // Opaque_14039b9d0_objectiveState: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14039b9d0_objectiveState;
-extern "C" void* BSTEventSource_RemoveListener_9c610(void* a0, Opaque_14039b9d0_objectiveState* a1);
+extern "C" void* BSTEventSource_RemoveListener_9c610(void* self, Opaque_14039b9d0_objectiveState* a1);
 // sub_14039ba00: if (a1) { tmp = {a1,a2,a3}; r = sub_14039c340(a1,a2); sub_14039c100(r,&tmp); }
 struct Opaque_14039ba00_eventSource;
 // Opaque_14039ba00_objectiveState: an object the code only passes on; src: SHAPE (class not known)

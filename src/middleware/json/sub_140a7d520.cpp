@@ -8,8 +8,8 @@ namespace {
 struct Value;
 }
 
-extern "C" long long std_write_82b80(long long a1, const char* a2);  // 140382b80
-extern "C" Value* Json_Value_at_7d610(Value** a1, unsigned a2);  // 140a7d610
+extern "C" long long std_write_82b80(long long stream, const char* text);  // 140382b80
+extern "C" Value* Json_Value_at_7d610(Value** dst, unsigned a2);  // 140a7d610
 
 extern "C" char vtbl_141840168[];
 extern "C" char vtbl_1419b3e90[];
@@ -73,12 +73,12 @@ struct OStringStream {
 };
 }  // namespace
 
-extern "C" Value* sub_140a7d520(Value** a1, int a2) {
-    if (a2 < 0) {
+extern "C" Value* sub_140a7d520(Value** dst /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
+    if (index < 0) {
         OStringStream oss;
         std_write_82b80((long long)&oss, str_inJsonValueOperatorIntIndexIndexCannotBe);
         sub_1000000000000018a(wstr_falseOssStrCStr, wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0xCFDu);
         sub_10000000000000189();
     }
-    return Json_Value_at_7d610(a1, a2);
+    return Json_Value_at_7d610(dst, index);
 }

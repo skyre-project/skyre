@@ -261,8 +261,8 @@ extern "C" char* DAT_1432303b8;
 extern "C" void* DAT_143242650;
 extern "C" bool TESObjectREFR_GetEditorDead(TESForm* self);  // 1402e3c90
 extern "C" void ExtraDataList_RemoveSavedHavokData(char* a);  // 1401701b0
-extern "C" void sub_140171380(char* a1);
-extern "C" __int64 MagicTarget_DispelAllSpells(void* a1, char a2);  // 1405d1400
+extern "C" void sub_140171380(char* self);
+extern "C" __int64 MagicTarget_DispelAllSpells(void* self, char flag);  // 1405d1400
 extern "C" unsigned int sub_1406e1ab0(char* a, unsigned int b);
 extern "C" void ProcessLists_RemoveAllCrimesforAnActor(void* mgr, char* actor);  // 140782350
 extern "C" void ExtraDataList_RemovePlayerCrimeListExtra(void* self, Actor* actor);  // 14016eaf0
@@ -270,10 +270,10 @@ extern "C" void TaskQueueInterface_QueueHavokMotionChange(void* a, char* obj, un
 extern "C" void* AIProcess_ctor(void* self);  // 1406e66a0
 extern "C" unsigned char TES_IsCellLoaded(char* mgr, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" int TES_GetCellPriority(char* a, TESObjectCELL* b, float* c);  // 1401a3b50
-extern "C" void ModelLoader_QueueReference(Struct_140195980* param_1, TESObjectREFR* param_2, unsigned param_3, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(Struct_140195980* self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
 extern "C" void* TESObjectREFR_GetLocationRefType(char* a);  // 140301f50
 extern "C" void BGSLocation_SetRefMetaDataFlag(unsigned key, unsigned bit, bool set);  // 14029b1f0
-extern "C" unsigned char BGSLocation_CheckLocationCleared(char* self, unsigned int a2, bool a3);  // 14029a9c0
+extern "C" unsigned char BGSLocation_CheckLocationCleared(char* self, unsigned int checkKey, bool forceRecheck);  // 14029a9c0
 extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(void* self);  // 140169670
 extern "C" void TES_AddDeadCount(char* self, uint64_t key, uint64_t delta);  // 1401a4a30
 extern "C" void sub_1406f4800(char* a);
@@ -457,19 +457,19 @@ extern "C" float MovementUtils_ComputeHeadingFromVector(float* v);  // 14120e4a0
 extern "C" bool ActorMover_GetCurrentRequest(ActorMover* self, void** out);  // 140792040
 extern "C" float IMovementState_DenormalizeSpeed(void* obj, float scale);  // 1411d6ac0
 extern "C" float IMovementState_GetMaxSpeed(void* obj);  // 1411d67b0
-extern "C" float Actor_BlendMountedMovementDelta(void* a1, Actor* a2, float a3);  // 14075da50
+extern "C" float Actor_BlendMountedMovementDelta(void* self, Actor* mount, float a3);  // 14075da50
 extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0
 extern "C" int PathingRequestFlyHover_GetClassType(void);  // 1404f63c0
 extern "C" int PathingRequestFlyAction_GetClassType(void);  // 1404f5b00
-extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(IAnimationGraphManagerHolder* p1, void* p2, float p3);  // 1405535a0
-extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableBool(IAnimationGraphManagerHolder* p1, void* p2, unsigned char p3);  // 140553560
+extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(IAnimationGraphManagerHolder* self, void* graphVariableName, float value);  // 1405535a0
+extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableBool(IAnimationGraphManagerHolder* self, void* variableName, unsigned char value);  // 140553560
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* TESRace_GetBodyPartData(char* a);  // 1403e6250
 extern "C" char* TESObjectREFR_Get3D2(char* ref);  // 1402ebce0
 extern "C" unsigned long long BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void Actor_SetupGraphTweener(TESObjectREFR* self, void* pos, float* rot);  // 1406b6920
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
-extern "C" void Actor_SetHeading_740b0(Actor* self, float a2);  // 1406740b0
+extern "C" void Actor_SetHeading_740b0(Actor* self, float angle);  // 1406740b0
 extern "C" char Actor_GetMountedBy(Actor* s, void* p);  // 1406d33d0
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" void NiMatrix3_FromEulerAnglesZXY(float* out, float ax2, float ax3, float ax4);  // 140edf900
@@ -495,14 +495,14 @@ struct TESObjectREFR;
 struct TESNPC;
 struct Biped;
 struct Actor;
-extern "C" void* PlayerCharacter_GetItemCount(void* a1, TESBoundObject* a2);  // 1402e8630
+extern "C" void* PlayerCharacter_GetItemCount(void* self, TESBoundObject* a2);  // 1402e8630
 extern "C" char* Main_WorldRootCamera();  // 14065c480
 extern "C" void Actor_RemoveFarSkinObject(Actor* self);  // 140676030
 extern "C" unsigned char Actor_UpdateHavokTransforms(Actor* self);  // 14067da60
 extern "C" void* Actor_UpdateSceneGraph(Actor* self);  // 1406afef0
 extern "C" void AIProcess_SetFarGeometry(void* a, void* b);  // 140701e20
 extern "C" unsigned char AIProcess_QFarGeometry(AIProcess* a);  // 140701e40
-extern "C" void AIProcess_UpdateKnockState(AIProcess* a1, Actor* a2);  // 140723b60
+extern "C" void AIProcess_UpdateKnockState(AIProcess* self, Actor* actor);  // 140723b60
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600
 extern "C" float DAT_14209ff08;
 extern "C" float DAT_14209ff50;
@@ -530,15 +530,15 @@ static_assert(sizeof(Struct_14067e250_self) == 0x48, "Struct_14067e250_self layo
 }
 extern "C" float ExtraDataList_GetFavorCost(void* self);  // 140171e60
 extern "C" float AiFormulas_ApplySpeechCraftFavorModifier(float, float);  // 14041dce0
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" int BGSEquipType_GetEquipTypeID(TESBoundObject* p);  // 1401d74a0
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
-extern "C" void Actor_UpdateAnimGraphHandVariables(Actor* a1);  // 1406afca0
+extern "C" void Actor_UpdateAnimGraphHandVariables(Actor* self);  // 1406afca0
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" bool AIProcess_IsWeaponAnimationChangeNecessary(AIProcess* self, bool a2);  // 1406f2b20
-extern "C" void AIProcess_ClearUnusedWeaponAnimationSet(AIProcess* a1, bool a2);  // 1406f2ed0
-extern "C" void sub_1406ffef0(AIProcess* a1);
+extern "C" void AIProcess_ClearUnusedWeaponAnimationSet(AIProcess* self, bool resetSlots);  // 1406f2ed0
+extern "C" void sub_1406ffef0(AIProcess* self);
 extern "C" unsigned char sub_140700d60(char* a);
 extern "C" void AIProcess_MiddleHigh_Forward(char* a, void* b);  // 140728500
 extern "C" void SendHUDMessage_PopHUDMode(const char* a);  // 1409350a0
@@ -749,8 +749,8 @@ typedef void (*PushFn)(void*, void*, bool, bool);
 struct TESCustomPackageData;
 struct TESQuest;
 extern "C" void TESPackage_SetOwnerQuest(TESPackage* a, TESQuest* b);  // 140498830
-extern "C" long long TESCustomPackageData_BuildKeepAnEyeOnProcedureTree(TESCustomPackageData* a1);  // 14049f360
-extern "C" long long TESCustomPackageData_InitKeepAnEyeOnPackageData(TESCustomPackageData* a1, TESObjectREFR* a2, void* a3, void* a4);  // 14049f440
+extern "C" long long TESCustomPackageData_BuildKeepAnEyeOnProcedureTree(TESCustomPackageData* self);  // 14049f360
+extern "C" long long TESCustomPackageData_InitKeepAnEyeOnPackageData(TESCustomPackageData* self, TESObjectREFR* a2, void* a3, void* a4);  // 14049f440
 extern "C" void AIProcess_SetActionHeadtrackTarget(AIProcess* a, Actor* b);  // 1406fe6b0
 // 1406fe6b0
 namespace {
@@ -817,12 +817,12 @@ __forceinline bool HasDisabledBit9(Struct_140687450_HasDisabledBit9_p* p) {
 }
 // Opaque_14068b750_v8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14068b750_v8;
-extern "C" void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR* param_1, long long* param_2);  // 1402e87e0
+extern "C" void TESObjectREFR_DropAddOn3DReplacement(TESObjectREFR* self, long long* source);  // 1402e87e0
 extern "C" void TESObjectREFR_SetDroppedItemData(TESObjectREFR* a, TESObjectREFR* b);  // 140303a80
 extern "C" void sub_1406bf4b0(void* a, void* b);
 extern "C" BSTEventSource* DisarmedEvent_GetEventSource(void);  // 1406c0db0
-extern "C" unsigned long long ActorEquipManager_UnequipObject(void* param_1, Actor* param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
-extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long param_1, long long* param_2, unsigned char param_3, long long param_4);  // 140720740
+extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
+extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long self, long long* weaponEntry, unsigned char isLeftHand, long long param_4);  // 140720740
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, long long* p);  // 140721400
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(float* m, float* a, float* b, float* c);  // 140eddc30
@@ -1530,7 +1530,7 @@ extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 1403
 extern "C" float CombatFormulas_CalcBashSkillUse(float val, bool flag);  // 14041f410
 extern "C" unsigned char CombatController_IsTarget(char* a, void* b);  // 1405610d0
 extern "C" bool Actor_DoDamage(Actor* self, float amount, Actor* src, unsigned char flag);  // 1406797c0
-extern "C" void Actor_CheckCastWhenStrikesEnchantment(long long* param_1, void** param_2, unsigned char param_3, Actor* param_4);  // 1406d5ab0
+extern "C" void Actor_CheckCastWhenStrikesEnchantment(long long* self, void** handle, unsigned char param_3, Actor* param_4);  // 1406d5ab0
 extern "C" void Actor_ApplySpell(Actor* self, void** obj, void* aggr, void* weap);  // 1406d6c50
 extern "C" void** AIProcess_GetAttackData(AIProcess* a);  // 140700c60
 extern "C" unsigned char AIProcess_GetMiddleHigh_DoNoDamage(char* a);  // 140727d30
@@ -1538,7 +1538,7 @@ extern "C" void AIProcess_SetMiddleHigh_DoNoDamage(char* a, char* b);  // 140727
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void HitData_InitializeHitData_efca0(char* hd, char* aggr, Actor* tgt, char** weapon, bool dual);  // 1407efca0
-extern "C" void HitData_InitializeHitData_f0030(char* self, Actor* a2, Actor* a3, Projectile* a4);  // 1407f0030
+extern "C" void HitData_InitializeHitData_f0030(char* self, Actor* attacker, Actor* target, Projectile* a4);  // 1407f0030
 extern "C" unsigned int sub_1407f04c0(char* a);
 extern "C" float DAT_1420a7df0;
 extern "C" float DAT_1420a7e08;
@@ -1668,7 +1668,7 @@ struct Struct_1406d3f70_base {
 };
 static_assert(sizeof(Struct_1406d3f70_base) == 0x8, "Struct_1406d3f70_base layout");
 }
-extern "C" void MagicItem_Unload(MagicItem* param_1);  // 140150df0
+extern "C" void MagicItem_Unload(MagicItem* self);  // 140150df0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" char* BGSCureEvent_ctor(void* a, TESForm* b);  // 140530870
 extern "C" char* CombatController_SetInventoryDirty(void* a, void* b);  // 140561c00
@@ -1726,7 +1726,7 @@ struct IAllocatorFunctor {
     __forceinline ~IAllocatorFunctor() { vtbl = vtbl_1417e1408; }
 };
 }
-extern "C" char* AIProcess_GetLeveledSpells(AIProcess* a1, TESObjectREFR* a2, bool a3);  // 1406fdae0
+extern "C" char* AIProcess_GetLeveledSpells(AIProcess* self, TESObjectREFR* ref, bool a3);  // 1406fdae0
 extern "C" void AIProcess_SetIdleDoneOnce(char* a, char* b);  // 14071fe40
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
@@ -1946,12 +1946,12 @@ struct Obj140ccb320;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" InventoryEntryData* InventoryEntryData_ctor(char* self, void* a, unsigned b);  // 140227ef0
-extern "C" long long ItemChange_SetSoul(long long* a1, unsigned int a2);  // 14022a010
-extern "C" void InventoryChanges_AddItem_2c310(void** self, char* a2, void** a3, int a4, long long a5);  // 14022c310
+extern "C" long long ItemChange_SetSoul(long long* self, unsigned int a2);  // 14022a010
+extern "C" void InventoryChanges_AddItem_2c310(void** self, char* baseForm, void** extraList, int count, long long a5);  // 14022c310
 extern "C" void InventoryChanges_AddChangeItem(Changes* self, Entry* entry, bool deleteEntry);  // 14022cd20
-extern "C" _DWORD* InventoryChanges_RemoveItem(_QWORD* a1, _DWORD* a2, long long a3, long long a4, int a5, int a6, _QWORD* a7, long long a8, long long a9, long long a10);  // 14022da70
-extern "C" long long InventoryChanges_GetObjectInList(void** param_1, long long param_2, unsigned long long param_3, int param_4);  // 140234120
-extern "C" void InventoryChanges_VisitInventory(void** a1, void* a2);  // 1402372c0
+extern "C" _DWORD* InventoryChanges_RemoveItem(_QWORD* self, _DWORD* outHandle, long long ref, long long item, int count, int reason, _QWORD* extraList, long long moveToRef, long long dropLoc, long long rotate);  // 14022da70
+extern "C" long long InventoryChanges_GetObjectInList(void** self, long long key, unsigned long long param_3, int refKey);  // 140234120
+extern "C" void InventoryChanges_VisitInventory(void** self, void* visitor);  // 1402372c0
 extern "C" unsigned int TESSoulGem_GetSoulLevelValue(unsigned int a1);  // 14028ef80
 extern "C" unsigned int MagicFormulas_GetActorSoulLevel(unsigned int a1, unsigned char a2);  // 1404221e0
 extern "C" void Actor_GetLevel(char* a);  // 1406797a0

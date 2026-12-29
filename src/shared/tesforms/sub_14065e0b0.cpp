@@ -40,10 +40,10 @@ struct BGSStoryTeller;
 struct TESRace;
 extern "C" void TES_ResumeMasterFileLoads();  // 1401a46a0
 extern "C" TESRace* TESDataHandler_GetFormOfTypeAtIndex(void* container, unsigned char slotIndex, unsigned int entryIndex);  // 1401ba840
-extern "C" longlong TESDataHandler_GetExtCellDataFromFileByEditorID(longlong param_1, char* param_2, int* param_3, int* param_4);  // 1401bb0c0
+extern "C" longlong TESDataHandler_GetExtCellDataFromFileByEditorID(longlong self, char* editorID, int* cellX, int* cellY);  // 1401bb0c0
 extern "C" void* TESDataHandler_SetMasterFileLargeBuffer(TESDataHandler* self, unsigned int updateFlags);  // 1401c21e0
 extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);  // 1401e5a30
-extern "C" void GridCellArray_AttachAllLand3D(void* a1);  // 140227510
+extern "C" void GridCellArray_AttachAllLand3D(void* self);  // 140227510
 extern "C" void TESObjectCELL_GetWorldXandY(TESObjectCELL* cell, void* x, void* y);  // 1402bc6d0
 extern "C" void Main_DoBeforeNewOrLoad();  // 14065c000
 extern "C" void HUDMenu_ShowHUD();  // 140935710

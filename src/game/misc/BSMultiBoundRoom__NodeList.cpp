@@ -4,7 +4,7 @@
 // sub_140fce4e0: thunk that forwards its single argument to sub_140fce6e0 and returns the result.
 namespace {
 }
-extern "C" long long BSMultiBoundRoom_ClearNodeList(long long a1);
+extern "C" long long BSMultiBoundRoom_ClearNodeList(long long list);
 
 // sub_140fce4e0  name: BSMultiBoundRoom::NodeList::~NodeList  // src: GUESS (confidence: medium) (calls BSMultiBoundRoom::ClearNodeList)
 // locals: src: GUESS (confidence: high) (named from their use)

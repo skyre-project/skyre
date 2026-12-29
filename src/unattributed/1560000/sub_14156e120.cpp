@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" void NiString_Concatenate_6ca50(const char** a1, const char* a2);  // 14156ca50
+extern "C" void NiString_Concatenate_6ca50(const char** self, const char* src);  // 14156ca50
 
 extern "C" const char** sub_14156e120(const char** dst /* src: GUESS (medium) */, const char** src /* src: GUESS (medium) */, const char** arg /* src: GUESS (medium) */) {
     try {

@@ -39,9 +39,9 @@ extern "C" char* Scaleform_Render_Text_DocView_CreateHighlighterManager(void* p)
 extern "C" BSScaleformMovieLoadRecord* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(void* p, int idx);  // 140e76f30
 extern "C" void GFxTextDocView_InvalidateHighlighter(void* p);  // 140e503d0
 extern "C" void GParagraph_Clear(void* p);  // 140e3ce20
-extern "C" void GFxTextParagraph_SetText(GFxTextParagraph* self, GFxTextAllocator* p2, void* p3, unsigned long long p4);  // 140e45e90
-extern "C" void TextContainer_SetFormatForRange(void* self, void* p2, const void* p3, unsigned long long p4, unsigned long long p5);  // 140e46150
-extern "C" void GFxTextParagraph_AppendTermNull(void* self, void* p2, GFxTextFormat* p3);  // 140e3ca90
+extern "C" void GFxTextParagraph_SetText(GFxTextParagraph* self, GFxTextAllocator* p2, void* src, unsigned long long srcLen);  // 140e45e90
+extern "C" void TextContainer_SetFormatForRange(void* self, void* allocator, const void* format, unsigned long long start, unsigned long long end);  // 140e46150
+extern "C" void GFxTextParagraph_AppendTermNull(void* self, void* pallocator, GFxTextFormat* pdefTextFmt);  // 140e3ca90
 extern "C" void GFxTextCompositionString_Reformat(void* self);  // 140e53400
 
 extern "C" void sub_140e53920(Struct_140d90240* self /* src: GUESS (high) */, unsigned short* params /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */) {

@@ -13,10 +13,10 @@ extern "C" char DAT_141a37038[];
 extern "C" char DAT_141a370c0[];
 extern "C" char DAT_141a36d38[];
 
-extern "C" void** sub_140dc6840(GVClass_141a37038* a1, Opaque_140dc6840_a2** a2) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, (void*)GASAmpMarkerCtorFunction_GlobalCtor);
+extern "C" void** sub_140dc6840(GVClass_141a37038* a1, Opaque_140dc6840_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASAmpMarkerCtorFunction_GlobalCtor);
     *(void**)a1 = DAT_141a37038;
     a1->unk20 = DAT_141a370c0;
-    GASNameFunction_AddConstMembers(&a1->unk20, (long long*)a2, (long long*)DAT_141a36d38, 7);
+    GASNameFunction_AddConstMembers(&a1->unk20, (long long*)str, (long long*)DAT_141a36d38, 7);
     return (void**)a1;
 }

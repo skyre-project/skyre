@@ -7,7 +7,7 @@
 #include "types/TESObjectREFR.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char IsWeaponSkillType_Condition(TESObjectREFR* a1, long long a2, long long a3, long long* a4);  // 1403350c0
+extern "C" char IsWeaponSkillType_Condition(TESObjectREFR* self, long long a2, long long a3, long long* outFlag);  // 1403350c0
 
 extern "C" char sub_140358a80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     int outDword[6];  // src: GUESS (medium) out dword written by the parser call

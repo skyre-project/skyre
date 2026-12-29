@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" void hkVectorN_setSizeAndZeroLast(char* a1, int a2);  // 140c46d10
+extern "C" void hkVectorN_setSizeAndZeroLast(char* self, int size);  // 140c46d10
 
 namespace {
 struct Mat {

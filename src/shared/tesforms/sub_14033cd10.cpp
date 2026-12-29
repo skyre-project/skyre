@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14033cd10_tlsContext) == 0x650, "Struct_14033cd10_tl
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_141838ec8[];
-extern "C" IPackageData* BGSPackageDataList_GetByUID(void* p, char a2);  // 14044bcd0
+extern "C" IPackageData* BGSPackageDataList_GetByUID(void* p, char key);  // 14044bcd0
 extern "C" char* sub_14044d790(void* a, void* b, void* c);
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 

@@ -22,7 +22,7 @@ extern "C" BSPlatform__BSAsyncRequestBase* BSAsyncRequestBase_ctor(BSPlatform__B
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, void* b);  // 1412b2ab0
 extern "C" unsigned long long sub_1412b4b20();
 extern "C" void sub_1412b71c0();
-extern "C" void* sub_1412e1820(void* out, unsigned long long a2, const void* a3, const void* a4);
+extern "C" void* sub_1412e1820(void* out, unsigned long long user, const void* parameters, const void* source);
 extern "C" void DestroyObject_3b7c0(void*** a);  // 14133b7c0
 extern "C" char vtbl_141adfd28[];
 extern "C" char vtbl_141adfda8[];

@@ -79,10 +79,10 @@ struct Struct_14088d510_entry {
 }
 extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1431a42f8;
-extern "C" long long MagicSystem_GetMagicCastingSource(long long a1);  // 1401536e0
+extern "C" long long MagicSystem_GetMagicCastingSource(long long node);  // 1401536e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void ActorEquipManager_EquipSpellForSlot(void* a, void* b, SpellItem* c, int k);  // 1406dc560
-extern "C" void CombatInventory_Equip(void* a1, unsigned int a2, CombatInventoryItem* a3);  // 140824610
+extern "C" void CombatInventory_Equip(void* self, unsigned int slotIndex, CombatInventoryItem* newItem);  // 140824610
 namespace {
 struct HandleInput {
     unsigned int h;

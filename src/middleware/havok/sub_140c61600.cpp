@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140c61600_v8) == 0x10, "Struct_140c61600_v8 layout")
 
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long p, unsigned long long k);  // 140aa6960
 extern "C" int hkSerializeMultiMap_getFreeIndex_60b00(void* m);  // 140c60b00
-extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
 extern "C" int sub_140c61600(Struct_140c61600_a1* self, hkDataClassDict* dataClassDict, unsigned long long* a3) {

@@ -68,18 +68,18 @@ static_assert(sizeof(Struct_140d5da90_v10) == 0x48, "Struct_140d5da90_v10 layout
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void NiMatrix4_SetIdentity(void* p);  // 140d02350
-extern "C" GFxMovieRoot* GFxSprite_SetMask(GFxSprite* a1, char* a2);  // 140d66070
-extern "C" void GFxDisplayContext_PreDrawMask(GFxDisplayContext* a1, void* a2, void* a3, void* a4);  // 140df0d80
-extern "C" void GFxDisplayContext_PushAndDrawMask(void* a1, void* a2);  // 140df0e00
-extern "C" void GFxDisplayContext_PreDisplay(GFxDisplayContext* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 140df0aa0
+extern "C" GFxMovieRoot* GFxSprite_SetMask(GFxSprite* self, char* ch);  // 140d66070
+extern "C" void GFxDisplayContext_PreDrawMask(GFxDisplayContext* self, void* pmask, void* pmatrix, void* pmatrix3D);  // 140df0d80
+extern "C" void GFxDisplayContext_PushAndDrawMask(void* a1, void* pmask);  // 140df0e00
+extern "C" void GFxDisplayContext_PreDisplay(GFxDisplayContext* self, void* oldXform, void* pchar, void* pmatrix, void* pmatrix3D, void* pcxform);  // 140df0aa0
 extern "C" void sub_140deffa0(GFxDisplayContext* a1, void* a2, void* a3, void* a4, void* a5, int a6, int a7);
-extern "C" unsigned char GFxDisplayContext_BeginFilters(void* a1, void* a2, void* a3, void* a4);  // 140defa40
+extern "C" unsigned char GFxDisplayContext_BeginFilters(void* a1, void* state, void* a3, void* a4);  // 140defa40
 extern "C" int GFxCharacter_GetActiveBlendMode(void* a1);  // 140d33620
-extern "C" char GFxDrawingContext_Display(void* a1, void* a2, void* a3, void* a4, int a5, unsigned char a6);  // 140e06f20
+extern "C" char GFxDrawingContext_Display(void* self, void* a2, void* a3, void* a4, int a5, unsigned char a6);  // 140e06f20
 extern "C" void GFxDisplayList_Display(void* a1, GFxDisplayContext* a2);  // 140d3a7d0
-extern "C" void GFxDisplayContext_EndFilters(GFxDisplayContext* a1, void* a2, void* a3, void* a4, unsigned char a5);  // 140df00a0
+extern "C" void GFxDisplayContext_EndFilters(GFxDisplayContext* a1, void* state, void* a3, void* a4, unsigned char a5);  // 140df00a0
 extern "C" long long GFxDisplayContext_PostDisplay(GFxDisplayContext* a1, void* a2);  // 140df09f0
-extern "C" long long GFxDisplayContext_PopMask(GFxDisplayContext* a1);  // 140df09b0
+extern "C" long long GFxDisplayContext_PopMask(GFxDisplayContext* self);  // 140df09b0
 
 namespace {
 typedef unsigned char (*PFN_b)(void*);

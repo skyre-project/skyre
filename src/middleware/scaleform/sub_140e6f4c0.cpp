@@ -6,7 +6,7 @@
 #include "types/GFxShapeBase.h"
 #include <windows.h>
 
-extern "C" long long GFxFontCacheManagerImpl_GetGlyphShape_NoLock(void* self, unsigned long long, int a3, int a4, char a5, char a6, float a7, float a8, int a9, void* a10);  // 140e6f580
+extern "C" long long GFxFontCacheManagerImpl_GetGlyphShape_NoLock(void* self, unsigned long long, int a3, int a4, char fauxBold, char fauxItalic, float offx, float offy, int outline, void* a10);  // 140e6f580
 
 extern "C" GFxShapeBase* sub_140e6f4c0(GFxFontCacheManagerImpl* self, GFxFontResource* font, int index, int glyphSize, char fauxBold, char fauxItalic,
                                        float offx, float offy, int outline, GFxLog* log) {

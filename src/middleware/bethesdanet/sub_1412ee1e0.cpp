@@ -4,7 +4,7 @@
 extern "C" long long bnet_DownloadToFileRequest_ctor_78090(void* a0, void* a1, void* a2, void* a3, void* a4, void* a5);  // 141378090
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" long long sub_1412ee1e0(void* a1, void* a2, void* a3, void* unusedArg /* src: GUESS (low) */, void* progressCallback /* src: GUESS (medium) */, void* a6) {
+extern "C" long long sub_1412ee1e0(void* download /* src: GUESS (medium) */, void* a2, void* callback /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void* progressCallback /* src: GUESS (medium) */, void* a6) {
     void* v6 = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_DownloadToFileRequest_ctor_78090(v6, a1, a2, a3, progressCallback, a6);
+    return bnet_DownloadToFileRequest_ctor_78090(v6, download, a2, callback, progressCallback, a6);
 }

@@ -44,11 +44,11 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" void* Delete_VectorHolder_6ad20(void** a1);  // 14136ad20
-extern "C" void sub_14136b810(void* a1, void* a2);
+extern "C" void sub_14136b810(void* client, void* reply);
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char ConvertStartUploadResponse(const char* a1, __int64 a2, const char* a3, const char* a4);  // 141401660
+extern "C" char ConvertStartUploadResponse(const char* json, __int64 out, const char* error, const char* request);  // 141401660
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -75,12 +75,12 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_14136b210(void** a1, void** a2, Struct_14134a900* a3) {
+extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** a2, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* jsonNode = a2;
-    sub_14136b810(a1, a3);
+    sub_14136b810(client, reply);
 
-    long long status = bnet_Mods_MapError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (status == 0x10000000000003LL || !bnet_HttpResponse_HasError((char*)a3)) {
+    long long status = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    if (status == 0x10000000000003LL || !bnet_HttpResponse_HasError((char*)reply)) {
         Struct_14136b210_obj* obj = (Struct_14136b210_obj*)g_bnet_ModDetails_dtor_pItem(0x120);
         ((uint64_t*)obj)[0] = 0;
         ((uint64_t*)obj)[1] = 0;
@@ -95,10 +95,10 @@ extern "C" void** sub_14136b210(void** a1, void** a2, Struct_14134a900* a3) {
         errBuf.len = 0;
         errBuf.str[0] = 0;
 
-        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        char* root = bnet_HttpResponse_GetJson((char*)reply);
         int findRes = ((int (*)(char*, const char*, void*))FindJsonMemberDefault)(root, "platform.response", &jsonNode);
         if (findRes) {
-            (*(void (**)(void**, const char*))(*(char**)a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(void**, const char*))(*(char**)client + 0x30))(client, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in StartUploadRequest: \"platform.response\" not found");
@@ -107,18 +107,18 @@ extern "C" void** sub_14136b210(void** a1, void** a2, Struct_14134a900* a3) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in StartUploadRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, 0x1000000010001LL);
             Delete_VectorHolder_6ad20((void**)obj);
             guard.deleter = nullptr;
         } else {
             ConvertStartUploadResponse((const char*)jsonNode, (__int64)obj, (const char*)&errCode, (const char*)&errBuf);
             if (errCode) {
-                (*(void (**)(void**, char*))(*(char**)a1 + 0x30))(a1, errBuf.str);
-                (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, errCode);
+                (*(void (**)(void**, char*))(*(char**)client + 0x30))(client, errBuf.str);
+                (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, errCode);
                 Delete_VectorHolder_6ad20((void**)obj);
                 guard.deleter = nullptr;
             } else {
-                Struct_14136b210_state* state = (Struct_14136b210_state*)a1[0x4605];
+                Struct_14136b210_state* state = (Struct_14136b210_state*)client[0x4605];
                 void* (*oldDeleter)(void**) = *(void* (**)(void**))((Struct_14136b210_state_2*)state)->unk88;
                 *(void* (**)(void**))((Struct_14136b210_state_2*)state)->unk88 = &Delete_VectorHolder_6ad20;
                 guard.deleter = oldDeleter;
@@ -132,16 +132,16 @@ extern "C" void** sub_14136b210(void** a1, void** a2, Struct_14134a900* a3) {
                 }
 
                 state->unk4C8 = 1;
-                *(long long*)((char*)a1[0x4605] + 0x90) = status;
-                void* resPtr = a1[0x4605];
-                a1[0x4605] = nullptr;
+                *(long long*)((char*)client[0x4605] + 0x90) = status;
+                void* resPtr = client[0x4605];
+                client[0x4605] = nullptr;
                 a2[0] = resPtr;
                 a2[1] = (void*)&bnet_DeleteObject_09e30;
                 guard.ptr = nullptr;
             }
         }
     } else {
-        (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);
+        (*(void (**)(void**, void**, long long))(*(char**)client + 0x20))(client, a2, status);
     }
 
     return a2;

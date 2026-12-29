@@ -63,7 +63,7 @@ struct Struct_14067ea40_extraData {
 static_assert(sizeof(Struct_14067ea40_extraData) == 0x38, "Struct_14067ea40_extraData layout");
 }
 extern "C" char* ExtraDataList_GetFactionChangesExtra(void* p);  // 140171100
-extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* param_1, char param_2, long long param_3, long long param_4);  // 14069cf00
+extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* self, char updateActors, long long param_3, long long param_4);  // 14069cf00
 extern "C" long long BSExtraDataList_SetCrimeFaction(void* a, TESFaction* b);  // 140171180
 extern "C" void ExtraDataList_AddFactionChangesExtra(void* a);  // 140170f10
 extern "C" void TESActorBaseData_SetFactionRank(void* a, TESFaction* b, char c);  // 1401dd700
@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_14067f090_defaults) == 0xC60, "Struct_14067f090_defa
 extern "C" unsigned* ExtraDataList_GetForcedLandingMarker(void* list, unsigned* out);  // 1401722a0
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" char Actor_IsMountedBy(void* self, void* p);  // 1406abb90
-extern "C" __int64 TESWorldSpace_FindClosestLandingZones(void* p, unsigned* a2, void** a3, void** a4);  // 140310520
+extern "C" __int64 TESWorldSpace_FindClosestLandingZones(void* p, unsigned* vec, void** outP, void** outQ);  // 140310520
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void AIProcess_GetCurrentPackageLocation(AIProcess*, void*, void*);  // 1406e81d0
 extern "C" float DAT_14331c458;
@@ -234,8 +234,8 @@ struct Struct_1406812a0_defaultObjs {
 };
 static_assert(sizeof(Struct_1406812a0_defaultObjs) == 0xBE8, "Struct_1406812a0_defaultObjs layout");
 }
-extern "C" __int64 TESCustomPackageData_BuildWaitForDialogueProcedureTree(TESCustomPackageData* a1);  // 14049f730
-extern "C" long long TESCustomPackageData_InitWaitForDialoguePackageData(TESCustomPackageData* a1);  // 14049f880
+extern "C" __int64 TESCustomPackageData_BuildWaitForDialogueProcedureTree(TESCustomPackageData* self);  // 14049f730
+extern "C" long long TESCustomPackageData_InitWaitForDialoguePackageData(TESCustomPackageData* self);  // 14049f880
 extern "C" char* AIProcess_GetTarget(char* a, char* b);  // 1406e9700
 namespace {
 struct TagScope_1406812a0 {
@@ -252,9 +252,9 @@ struct TagScope_1406812a0 {
 };
 }
 extern "C" void TESPackage_SetOwnerQuest(char* a, unsigned long long b);  // 140498830
-extern "C" void TESCustomPackageData_BuildWarnToLeaveProcedureTree(TESCustomPackageData* a1);  // 14049f570
-extern "C" void TESCustomPackageData_InitWarnToLeavePackageData(TESCustomPackageData* a1, TESObjectREFR* a2, BGSPackageDataLocation* a3);  // 14049f640
-extern "C" void Actor_StopMoving(long long p1, float p2, void* p3, void* p4);  // 1406a6050
+extern "C" void TESCustomPackageData_BuildWarnToLeaveProcedureTree(TESCustomPackageData* self);  // 14049f570
+extern "C" void TESCustomPackageData_InitWarnToLeavePackageData(TESCustomPackageData* self, TESObjectREFR* src, BGSPackageDataLocation* other);  // 14049f640
+extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4);  // 1406a6050
 namespace {
 struct TagScope_140681420 {
     unsigned old;
@@ -318,7 +318,7 @@ struct Struct_14068c020_process {
 };
 static_assert(sizeof(Struct_14068c020_process) == 0x58, "Struct_14068c020_process layout");
 }
-extern "C" float Actor_CalculateCachedDPS(Actor* a1);  // 1406cc570
+extern "C" float Actor_CalculateCachedDPS(Actor* self);  // 1406cc570
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, bool b);  // 1406fe7a0
 extern "C" void sub_140755980(void* a);
 namespace {

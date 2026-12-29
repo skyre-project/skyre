@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void* BSString_Append_bacf0(void* p1, const char* p2);  // 1403bacf0
+extern "C" void* BSString_Append_bacf0(void* self, const char* src);  // 1403bacf0
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" char DAT_141b58020[];
 extern "C" __declspec(dllimport) int _access(const char* path, int mode);

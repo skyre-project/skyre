@@ -17,7 +17,7 @@ struct Struct_140d2bed0_a1 {
 static_assert(sizeof(Struct_140d2bed0_a1) == 0x20, "Struct_140d2bed0_a1 layout");
 }
 
-extern "C" long long G_Format(void* a1, const char* a2, long long a3, unsigned long long* a4);  // 140d1ad40
+extern "C" long long G_Format(void* src, const char* fmt, long long a3, unsigned long long* extra);  // 140d1ad40
 
 namespace {
 struct FormatBuffer {
@@ -32,24 +32,24 @@ struct StrView {
 };
 }
 
-extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* a2, ...) {
+extern "C" void sub_140d2bed0(Struct_140d2bed0_a1* a1, const char* format /* src: GUESS (low) */, ...) {
     va_list va;
-    va_start(va, a2);
+    va_start(va, format);
     void* logger = a1->pLog;
     if (logger) {
-        const char* msg = a2;
+        const char* msg = format;
         char buf[256];
         if (a1->UseSuffix) {
             unsigned long long len = -1;
             do {
                 ++len;
-            } while (a2[len]);
+            } while (format[len]);
             FormatBuffer fb;
             StrView sv;
             fb.buf = buf;
             unsigned long long adjLen = len - 1;
-            sv.ptr = a2;
-            if (a2[len - 1] != '\n')
+            sv.ptr = format;
+            if (format[len - 1] != '\n')
                 adjLen = len;
             fb.type = 2;
             sv.len = adjLen;

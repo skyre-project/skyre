@@ -70,7 +70,7 @@ extern "C" char* DAT_14219ded8;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" char TESCondition_LoadCompact(void** a1, TESFile* a2);  // 1404a6980
+extern "C" char TESCondition_LoadCompact(void** self, TESFile* file);  // 1404a6980
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {

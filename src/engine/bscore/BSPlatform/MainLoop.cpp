@@ -54,7 +54,7 @@ extern "C" void CreateEventSet(void* p, int a, int b);
 extern "C" void sub_1406e4b30(int a);
 extern "C" void BSThread_ctor(void* p);
 extern "C" void BSThread_Initialize(void* p, int a, const char* name);
-extern "C" long long CreateJobList(long long* holder, void* table, const char* name, char flag, int v4);
+extern "C" long long CreateJobList(long long* holder, void* table, const char* name, char flag, int priority);
 namespace {
 // Struct_14060d740_job: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060d740_job {

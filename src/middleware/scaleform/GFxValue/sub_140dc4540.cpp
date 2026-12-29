@@ -10,13 +10,14 @@ extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0ef
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
 extern "C" void GFxMovieRoot_TransferFocus(void* a, void* b, unsigned int c, int d);  // 140d53960
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dc4540(GASFnCall* fnCall) {
-    void* v2 = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
+    void* root = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
     char* v3 = (char*)GASFnCall_Arg((char*)fnCall, 1);
     int fmt = GASValue_ToNumber((Val*)v3, (char*)fnCall->Env);
     void* controllerArg = GASFnCall_Arg((char*)fnCall, 2);
     unsigned int controllerIdx = GASValue_ToUInt32((char*)controllerArg, (char*)fnCall->Env);
     void* targetArg = GASFnCall_Arg((char*)fnCall, 0);
     GFxASCharacter* newFocus = GASValue_ToASCharacter((char*)targetArg, fnCall->Env);
-    GFxMovieRoot_TransferFocus(v2, newFocus, controllerIdx, fmt);
+    GFxMovieRoot_TransferFocus(root, newFocus, controllerIdx, fmt);
 }

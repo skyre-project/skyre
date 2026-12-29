@@ -62,8 +62,8 @@ struct RefObj {
 }
 
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(volatile long long* slot, long long* newv, long long* expected);  // 140151e20
-extern "C" void BSResource_AssignResourceRef(void* a1, void* a2, const char* a3, void* a4, char* a5, ...);  // 14042c0e0
-extern "C" unsigned int BSResource_Entry_GetOrLoadResource(void* a1, char* a2, void* a3, Loader* a4, RefObj** a5);  // 14042ded0
+extern "C" void BSResource_AssignResourceRef(void* self, void* a2, const char* a3, void* resourceName, char* a5, ...);  // 14042c0e0
+extern "C" unsigned int BSResource_Entry_GetOrLoadResource(void* a1, char* self, void* a3, Loader* loader, RefObj** outRef);  // 14042ded0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 
 namespace {

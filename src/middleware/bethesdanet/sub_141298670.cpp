@@ -9,7 +9,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" char ContentRecord_Clear(char* a1);  // 1412985c0
+extern "C" char ContentRecord_Clear(char* self);  // 1412985c0
 
 namespace {
 

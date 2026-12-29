@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_1414115e0_a2) == 0x970, "Struct_1414115e0_a2 layout"
 
 extern "C" bool ReadJsonInt(void* ctx, const char* name, void* dst, int zero, bool flag);  // 1414481a0
 
-extern "C" bool sub_1414115e0(void* a1, Struct_1414115e0_a2* object /* src: GUESS (low) */, void* a3, void* a4) {
+extern "C" bool sub_1414115e0(void* json /* src: GUESS (low) */, Struct_1414115e0_a2* object /* src: GUESS (low) */, void* error /* src: GUESS (low) */, void* request /* src: GUESS (low) */) {
     void* v[4];
     v[0] = "ConvertEntryImageFileDetails";
-    v[1] = a1;
-    v[2] = a3;
-    v[3] = a4;
+    v[1] = json;
+    v[2] = error;
+    v[3] = request;
     return ReadJsonInt(v, "width", &object->unk968, 0, false) && ReadJsonInt(v, "height", &object->unk96C, 0, false);
 }

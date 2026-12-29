@@ -67,7 +67,7 @@ extern "C" char DAT_14195c818[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void CombatPathingRequest_ctor_87c50(void* self, void* other);  // 140887c50
 extern "C" char DAT_14195c7a8[];
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
 extern "C" void operator_delete_sized(void* self, unsigned int size);  // 1415a743c
 struct VObj;

@@ -118,7 +118,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(void* p, void* out);  // 140c938a0
-extern "C" int hkpCollideTriangleUtil_closestPointTriangle(void* a1, void* pts, void* a3, void* a4, char* a5);  // 140c93a60
+extern "C" int hkpCollideTriangleUtil_closestPointTriangle(void* point, void* pts, void* cache, void* result, char* featureOut);  // 140c93a60
 
 namespace {
 struct Out {
@@ -136,6 +136,7 @@ struct Loc {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c833e0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpClosestCdPointCollector* a4) {
     Struct_140c833e0_tls* tls = (Struct_140c833e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c833e0_cur* cur = (Struct_140c833e0_cur*)tls->unk08;
@@ -146,8 +147,8 @@ extern "C" void* sub_140c833e0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
         tls->unk08 = (unsigned long long)&cur->unk10;
     }
     Struct_140c833e0_A* A = (Struct_140c833e0_A*)a2->shape;
-    __m128 v38[1];
-    hkpCollideTriangleUtil_setupClosestPointTriangleCache(&A->unk30, v38);
+    __m128 cache[1];
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache(&A->unk30, cache);
     Struct_140c833e0_v14* v14 = (Struct_140c833e0_v14*)a1->motion;
     Loc loc;
     loc.v48 = (long long)a1->shape;
@@ -163,7 +164,7 @@ extern "C" void* sub_140c833e0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(x, x, 0xAA), m2), m3));
     }
     __m128 v39[2];
-    hkpCollideTriangleUtil_closestPointTriangle(&v14->unk30, &o, v38, v39, &loc.v46);
+    hkpCollideTriangleUtil_closestPointTriangle(&v14->unk30, &o, cache, v39, &loc.v46);
     float rA = A->unk20;
     float v23 = ((float*)&v39[1])[0];
     float v24 = rA + ((Struct_140c833e0_v48*)loc.v48)->unk20;

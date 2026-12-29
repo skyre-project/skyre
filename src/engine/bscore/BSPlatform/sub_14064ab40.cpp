@@ -2,7 +2,7 @@
 // Reconstruct sub_14064ab40: std::function-like copy assignment operator
 #include <stdint.h>
 
-extern "C" void CopyOrTransferOwnedChild(void* a1, void* a2);  // 14064afe0
+extern "C" void CopyOrTransferOwnedChild(void* dst, void* src);  // 14064afe0
 
 namespace {
 struct CallableBase {

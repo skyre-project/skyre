@@ -58,13 +58,13 @@ extern "C" char DAT_141b58020[];
 
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
 extern "C" bool BNETRequestList_Take(void* a, void* b, void* c);  // 1405f7950
-extern "C" unsigned long long* BNETRequester_UInt32ListRequestResponse_make_shared(void* out, const void* k, const void* name, const void* v, const void* a5);  // 1405fba10
+extern "C" unsigned long long* BNETRequester_UInt32ListRequestResponse_make_shared(void* out, const void* k, const void* name, const void* v, const void* srcArr);  // 1405fba10
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BNETRequester_QueueResponse(void* a, void* b);  // 1405f7ea0
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyName /* src: GUESS (low) */, Opaque_1405fa200_a3* a3 /* src: GUESS (low) */) {
+extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyName /* src: GUESS (low) */, Opaque_1405fa200_a3* srcArr /* src: GUESS (low) */) {
     // ONE 0x30 lookup record (retail rsp0-0x38): v17 (+0x0), string v18_s (+0x8), v20 (+0x18), string v21_s
     // (+0x20); sub_1405fbe40 initialises it, sub_1405f7950 fills it (they were separate locals)
     struct {
@@ -100,7 +100,7 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
         if (recordName)
             nameText = recordName;
         v14 = nameText;
-        BNETRequester_UInt32ListRequestResponse_make_shared(pair, &o, &v14, &id, a3);
+        BNETRequester_UInt32ListRequestResponse_make_shared(pair, &o, &v14, &id, srcArr);
         Struct_1405fa200_rec* rec = (Struct_1405fa200_rec*)pair[0];  // src: GUESS (low) new record
         rec->unk20 = nameLength;
         rec->unk24 = v20;

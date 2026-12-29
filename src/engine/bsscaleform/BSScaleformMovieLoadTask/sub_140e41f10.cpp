@@ -86,7 +86,7 @@ extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" unsigned long long GStringDH_CopyConstructHelper(void* out, void* in, void* p);  // 140cfe3d0
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* out, GMemoryHeap* ctx);  // 140cfcc30
-extern "C" char* GFxTextFormat_Intersection(GFxTextFormatRecord* a1, GFxTextFormat* a2, GFxTextFormatRecord* a3);  // 140dff1d0
+extern "C" char* GFxTextFormat_Intersection(GFxTextFormatRecord* firstFmt, GFxTextFormat* outFmt, GFxTextFormatRecord* secondFmt);  // 140dff1d0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" char DAT_143275ae0[];
 

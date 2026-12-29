@@ -16,11 +16,11 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void TESActorBaseData_SetLevel(char* a, char* b);  // 1401dd430
 extern "C" void Actor_GetLevel(char* a);  // 1406797a0
 extern "C" long long PlayerCharacter_PlayerSkills_AdvanceLevel(char* a, bool b);  // 14078e320
-extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(char* a1);  // 1401b7260
+extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(char* self);  // 1401b7260
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void sub_1406c5840(char* a);
-extern "C" void ProcessLists_InitActorLeveledItems(char* a1);  // 140785a00
+extern "C" void ProcessLists_InitActorLeveledItems(char* self);  // 140785a00
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
 extern "C" float DAT_1420a8cc0;
 extern "C" float DAT_1420a8cd8;

@@ -34,14 +34,14 @@ static_assert(sizeof(Struct_140d1ebe0_result) == 0x10, "Struct_140d1ebe0_result 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-// Releases table entries (refcount-decrement + sub_140cf6c80), resets slots to -2, calls global vfunc +0x60, clears *a1.
-extern "C" long long sub_140d1ebe0(long long* a1) {
-    Struct_140d1ebe0_result* result = (Struct_140d1ebe0_result*)(*a1);
+// Releases table entries (refcount-decrement + sub_140cf6c80), resets slots to -2, calls global vfunc +0x60, clears *table.
+extern "C" long long sub_140d1ebe0(long long* table /* src: GUESS (low) */) {
+    Struct_140d1ebe0_result* result = (Struct_140d1ebe0_result*)(*table);
     if (result) {
         long long i = 0;
         long long n = result->unk08 + 1;
         do {
-            char* base = (char*)*a1;
+            char* base = (char*)*table;
             if (((Struct_140d1ebe0_base*)((char*)base + i))->unk10 != -2LL) {
                 Struct_140d1ebe0_p* p = (Struct_140d1ebe0_p*)((Struct_140d1ebe0_base*)((char*)base + i))->unk20;
                 if (p) {
@@ -57,8 +57,8 @@ extern "C" long long sub_140d1ebe0(long long* a1) {
             --n;
         } while (n);
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        result = (Struct_140d1ebe0_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *a1));
-        *a1 = 0;
+        result = (Struct_140d1ebe0_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *table));
+        *table = 0;
     }
     return (long long)result;
 }

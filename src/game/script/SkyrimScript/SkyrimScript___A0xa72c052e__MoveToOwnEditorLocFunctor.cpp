@@ -61,7 +61,7 @@ struct HandleRel {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(TESObjectREFR* param_1, TESForm* param_2, char param_3);  // 1402dfbd0
+extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(TESObjectREFR* self, TESForm* param_2, char forceCommit);  // 1402dfbd0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" bool SkyrimScript_SaveObjectReferenceHandle(BSStorage* a1, void* a2);  // 1409d1ad0

@@ -30,9 +30,9 @@ extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* a1, unsigned long long* a2);  // 140d79810
-extern "C" void GArrayDataBase_Reserve_f66d0(long long* a1, long long a2, long long a3);  // 140df66d0
-extern "C" void GArrayData_Resize_f6770(unsigned long long* a1, unsigned long long a2);  // 140df6770
+extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* self, unsigned long long* string);  // 140d79810
+extern "C" void GArrayDataBase_Reserve_f66d0(long long* self, long long pheapAddr, long long newCapacity);  // 140df66d0
+extern "C" void GArrayData_Resize_f6770(unsigned long long* self, unsigned long long newSize);  // 140df6770
 
 extern "C" char str_141a3beb0[];
 extern "C" char DAT_141b58020[];
@@ -46,7 +46,8 @@ struct TempArray {
 };
 }
 
-extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, unsigned int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, unsigned int tag /* src: GUESS (low) */) {
     int availEnd = a2->unk50;
     a2->unk29 = 0;
     uint32_t pos = a2->unk4C;
@@ -164,7 +165,7 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, uns
     GFxLogBase_LogParse_634c0(
         a2,
         str_ExportInfoTagTypeToolVerImgfmtPrefix,
-        a3,
+        tag,
         (unsigned int)(ver >> 8),
         (unsigned int)(uint8_t)ver,
         combined,
@@ -176,8 +177,8 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, uns
     a1->unk18 = ver;
 
     uintptr_t p1 = (str1 & ~3ULL) + 0xC;
-    const char* arg1 = p1 ? (const char*)p1 : str_Empty_19;
-    BSFixedString_Set(&a1->Prefix, arg1);
+    const char* str = p1 ? (const char*)p1 : str_Empty_19;
+    BSFixedString_Set(&a1->Prefix, str);
 
     uintptr_t p2 = (str2 & ~3ULL) + 0xC;
     const char* arg2 = p2 ? (const char*)p2 : str_Empty_19;

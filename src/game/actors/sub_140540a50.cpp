@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" long long* BSTSmartPointer_ActorArrayRecord_assign(void* a1, void* a2);  // 140541300
-extern "C" void BSTScatterTable_Resize_42780(void* a1);  // 140542780
+extern "C" long long* BSTSmartPointer_ActorArrayRecord_assign(void* dstSlot, void* srcSlot);  // 140541300
+extern "C" void BSTScatterTable_Resize_42780(void* table);  // 140542780
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 

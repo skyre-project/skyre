@@ -412,7 +412,7 @@ struct Opaque_140337d20_unusedA2;
 struct Opaque_140337d20_unusedA3;
 // Opaque_140337f00_checkNotSearching: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140337f00_checkNotSearching;
-extern "C" unsigned char Actor_IsIgnoringCombat(char* p1);  // 1406c98c0
+extern "C" unsigned char Actor_IsIgnoringCombat(char* self);  // 1406c98c0
 extern "C" char str_141837ec0[];
 extern "C" char str_141837ed0[];
 // Opaque_1403383d0_ctx: an object the code only passes on; src: SHAPE (class not known)
@@ -519,7 +519,7 @@ struct Opaque_14033f8f0_a3;
 extern "C" char DAT_141839ab4[];
 extern "C" char DAT_141839abc[];
 extern "C" char DAT_141839ac8[];
-extern "C" unsigned char Actor_ShouldSkipFallOutBehavior(long long param_1, unsigned int param_2);  // 140674970
+extern "C" unsigned char Actor_ShouldSkipFallOutBehavior(long long self, unsigned int axis);  // 140674970
 extern "C" char str_141839af0[];
 // Opaque_1403508d0_actor: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403508d0_actor;

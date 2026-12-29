@@ -100,7 +100,7 @@ extern "C" Rec* Rec_ctor_e7ac0(Rec* self, const Rec* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" bool sub_140ce7d10(int* a1, int a2, char* a3);
 extern "C" bool IsVersionNewer(char* a, char* b);  // 140ce8260
-extern "C" unsigned BSTArray_AppendAndInitElement(char* a1, void* a2);  // 140585a50
+extern "C" unsigned BSTArray_AppendAndInitElement(char* array, void* a2);  // 140585a50
 extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int id, char* p, unsigned int v, bool b);  // 140587640
 namespace {
 // Struct_140594480_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

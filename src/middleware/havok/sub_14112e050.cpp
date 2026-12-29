@@ -31,47 +31,47 @@ struct Compiler {
 };
 }  // namespace
 
-extern "C" void sub_14112e050(Compiler* self /* src: GUESS (medium) */, int a2, int a3, int a4, int a5, int a6) {
+extern "C" void sub_14112e050(Compiler* self /* src: GUESS (medium) */, int leftMax /* src: GUESS (low) */, int rightMin /* src: GUESS (low) */, int direction /* src: GUESS (low) */, int leftAddress /* src: GUESS (low) */, int rightAddress /* src: GUESS (low) */) {
     RevStream* s = self->stream;
     int cur = s->pos;
-    int diff6 = cur - a6;
+    int diff6 = cur - rightAddress;
     char op;
 
-    if (a4 < 3) {
-        int diff5 = cur - a5;
+    if (direction < 3) {
+        int diff5 = cur - leftAddress;
         if ((diff5 > 0 || diff6 > 248) && diff5 < 0x10000 && diff6 < 0x10000) {
             s->Put(diff6);
             self->WriteByte(diff6 >> 8);
             self->WriteByte(diff5);
             self->WriteByte(diff5 >> 8);
-            self->WriteByte(a2);
-            self->WriteByte(a3);
-            op = a4 + 0x23;
+            self->WriteByte(leftMax);
+            self->WriteByte(rightMin);
+            op = direction + 0x23;
             self->WriteByte(op);
             return;
         }
-        if (a3 - a2 == 1) {
+        if (rightMin - leftMax == 1) {
             if (diff6 > 251) {
-                hkpMoppDefaultAssembler_addJump(self, a6);
-                a6 = self->stream->pos;
+                hkpMoppDefaultAssembler_addJump(self, rightAddress);
+                rightAddress = self->stream->pos;
             }
-            hkpMoppDefaultAssembler_addJump(self, a5);
-            self->WriteByte(self->stream->pos - a6);
-            self->WriteByte(a2);
-            op = a4 + 0x20;
+            hkpMoppDefaultAssembler_addJump(self, leftAddress);
+            self->WriteByte(self->stream->pos - rightAddress);
+            self->WriteByte(leftMax);
+            op = direction + 0x20;
             self->WriteByte(op);
             return;
         }
     }
 
     if (diff6 > 251) {
-        hkpMoppDefaultAssembler_addJump(self, a6);
-        a6 = self->stream->pos;
+        hkpMoppDefaultAssembler_addJump(self, rightAddress);
+        rightAddress = self->stream->pos;
     }
-    hkpMoppDefaultAssembler_addJump(self, a5);
-    self->WriteByte(self->stream->pos - a6);
-    self->WriteByte(a2);
-    self->WriteByte(a3);
-    op = a4 + 0x10;
+    hkpMoppDefaultAssembler_addJump(self, leftAddress);
+    self->WriteByte(self->stream->pos - rightAddress);
+    self->WriteByte(leftMax);
+    self->WriteByte(rightMin);
+    op = direction + 0x10;
     self->WriteByte(op);
 }

@@ -99,41 +99,41 @@ struct GASValue {
 
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
-extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
 extern "C" double GASValue_ToNumber(Val* v, GASEnvironment* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" char GASObject_SetMember(char* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d13d30
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* a3);  // 140d6d860
+extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
 extern "C" void GFxTextFormat_SetFontSize(char* self, float v);  // 140dc9660
 extern "C" int* GFxTextParagraphFormat_AllocTabStops(char* self, int a2);  // 140dfe070
 extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240
-extern "C" char* GFxTextFormat_SetFontList_003e0(char* a1, const char* a2, unsigned long long a3);  // 140e003e0
+extern "C" char* GFxTextFormat_SetFontList_003e0(char* self, const char* names, unsigned long long length);  // 140e003e0
 extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
 extern "C" void GFxTextFormat_SetKerning(char* self, unsigned char v);  // 140e007d0
 extern "C" void sub_140e00950(char* a, char* b, char* c);
 extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140e00970
-extern "C" int GFxTextFormat_SetUrl_009d0(char* a1, const char* a2, unsigned long long a3);  // 140e009d0
+extern "C" int GFxTextFormat_SetUrl_009d0(char* self, const char* str, unsigned long long maxLen);  // 140e009d0
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a2, GASString* a3, Struct_140dc96a0_a4* a4, GASPropFlags* a5) {
+extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* env /* src: GUESS (medium) */, GASString* a3, Struct_140dc96a0_a4* src /* src: GUESS (medium) */, GASPropFlags* a5) {
     GASValue v81;
     GASValue v83;
     Struct_140dc96a0_strObj* strObj;
 
-    GASValue_ctor_0b700((char*)&v81, (char*)a4);
+    GASValue_ctor_0b700((char*)&v81, (char*)src);
 
     const char* propName = *(const char**)a3->pNode;
 
     if (strcmp(propName, "align") == 0) {
-        GASValue_ToStringImpl((char*)a4, (long long*)&strObj, (long long)a2, -1, 0);
+        GASValue_ToStringImpl((char*)src, (long long*)&strObj, (long long)env, -1, 0);
         const char* alignStr = (const char*)strObj->unk00;
         if (strcmp(alignStr, "left") == 0) {
             a1->unkAA &= 0xF9FFu;
@@ -157,9 +157,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             GASStringNode_ReleaseNode((Obj*)strObj);
         }
     } else if (strcmp(propName, "blockIndent") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+            int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -178,9 +178,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "bold") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            bool b = GASValue_ToBool((char*)a4, (long long)a2);
+            bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&v81.type);
             v81.type = 2;
             v81.b = b;
@@ -191,9 +191,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "bullet") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            bool b = GASValue_ToBool((char*)a4, (long long)a2);
+            bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&v81.type);
             uint16_t flags = a1->unkAA;
             v81.type = 2;
@@ -207,9 +207,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "color") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+            int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -224,9 +224,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "font") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            GASValue_ToStringImpl((char*)a4, (long long*)&strObj, (long long)a2, -1, 0);
+            GASValue_ToStringImpl((char*)src, (long long*)&strObj, (long long)env, -1, 0);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -242,9 +242,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "indent") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+            int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -263,9 +263,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "italic") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            bool b = GASValue_ToBool((char*)a4, (long long)a2);
+            bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&v81.type);
             v81.type = 2;
             v81.b = b;
@@ -276,9 +276,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "leading") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+            int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -297,9 +297,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "leftMargin") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+            int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -318,9 +318,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "rightMargin") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+            int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -339,9 +339,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "size") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+            int val = GASValue_ToInt32((Val*)src, (char*)env);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -360,15 +360,15 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "tabStops") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t <= 1 || t == 10) {
             GFxTextParagraphFormat_FreeTabStops((char*)&a1->unk90);
             a1->unkAA &= 0xFFBFu;
             goto clear_v81_to_null;
         } else if (t == 6) {
-            Struct_140dc96a0_obj* obj = (Struct_140dc96a0_obj*)GASValue_ToObject((char*)a4, (long long*)a2);
+            Struct_140dc96a0_obj* obj = (Struct_140dc96a0_obj*)GASValue_ToObject((char*)src, (long long*)env);
             if ((*(unsigned int (**)(long long))(obj->unk20 + 0x10))((long long)&obj->unk20) == 7) {
-                Struct_140dc96a0_arrObj* arrObj = (Struct_140dc96a0_arrObj*)GASValue_ToObject((char*)a4, (long long*)a2);
+                Struct_140dc96a0_arrObj* arrObj = (Struct_140dc96a0_arrObj*)GASValue_ToObject((char*)src, (long long*)env);
                 char* tabStops = (char*)&a1->unk90;
                 GFxTextParagraphFormat_AllocTabStops(tabStops, arrObj->unk78);
                 a1->unkAA |= 0x40u;
@@ -377,23 +377,23 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
                 for (long long i = 0; i < count; ++i, ++idx) {
                     Val** elems = (Val**)arrObj->unk70;
                     v83.type = 3;
-                    int d = GASValue_ToNumber(elems[i], a2);
+                    int d = GASValue_ToNumber(elems[i], env);
                     v83.num = (double)(uint32_t)d;
                     GASArrayObject_SetElement((char*)arrObj, idx, &v83.type);
                     GASValue_dtor((char*)&v83);
                     sub_140e00950(tabStops, (char*)(uintptr_t)(unsigned int)idx, (char*)(uintptr_t)(unsigned int)d);
                 }
                 unsigned char* tmpVal = GASValue_ctor_0bb00(&v83.type, (char*)arrObj);
-                char res = GASObject_SetMember((char*)a1, (char*)a2, (long long*)a3, (char*)tmpVal, (char*)a5);
+                char res = GASObject_SetMember((char*)a1, (char*)env, (long long*)a3, (char*)tmpVal, (char*)a5);
                 GASValue_dtor((char*)&v83);
                 GASValue_dtor((char*)&v81);
                 return (unsigned int)(unsigned char)(res);
             }
         }
     } else if (strcmp(propName, "underline") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            bool b = GASValue_ToBool((char*)a4, (long long)a2);
+            bool b = GASValue_ToBool((char*)src, (long long)env);
             GASValue_DropRefs(&v81.type);
             v81.type = 2;
             v81.b = b;
@@ -404,9 +404,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else if (strcmp(propName, "url") == 0) {
-        uint8_t t = a4->unk00;
+        uint8_t t = src->unk00;
         if (t > 1 && t != 10) {
-            GASValue_ToStringImpl((char*)a4, (long long*)&strObj, (long long)a2, -1, 0);
+            GASValue_ToStringImpl((char*)src, (long long*)&strObj, (long long)env, -1, 0);
             if (v81.type >= 5) {
                 GASValue_DropRefs(&v81.type);
             }
@@ -423,11 +423,11 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
             goto clear_v81_to_null;
         }
     } else {
-        if (a2->StringContext_SWFVersion >= 8) {
+        if (env->StringContext_SWFVersion >= 8) {
             if (strcmp(propName, "letterSpacing") == 0) {
-                uint8_t t = a4->unk00;
+                uint8_t t = src->unk00;
                 if (t > 1 && t != 10) {
-                    int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+                    int val = GASValue_ToInt32((Val*)src, (char*)env);
                     if (v81.type >= 5) {
                         GASValue_DropRefs(&v81.type);
                     }
@@ -447,9 +447,9 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
                     v81.type = 1;
                 }
             } else if (strcmp(propName, "kerning") == 0) {
-                uint8_t t = a4->unk00;
+                uint8_t t = src->unk00;
                 if (t > 1 && t != 10) {
-                    bool b = GASValue_ToBool((char*)a4, (long long)a2);
+                    bool b = GASValue_ToBool((char*)src, (long long)env);
                     GASValue_DropRefs(&v81.type);
                     v81.type = 2;
                     v81.b = b;
@@ -462,11 +462,11 @@ extern "C" unsigned int sub_140dc96a0(Struct_140dc96a0_a1* a1, GASEnvironment* a
                 }
             }
         }
-        if (*(uint8_t*)&((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&a2->StringContext_pContext))->unk558 == 1) {
+        if (*(uint8_t*)&((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&env->StringContext_pContext))->unk558 == 1) {
             if (strcmp(*(const char**)a3->pNode, "alpha") == 0) {
-                uint8_t t = a4->unk00;
+                uint8_t t = src->unk00;
                 if (t > 1 && t != 10) {
-                    int val = GASValue_ToInt32((Val*)a4, (char*)a2);
+                    int val = GASValue_ToInt32((Val*)src, (char*)env);
                     if (v81.type >= 5) {
                         GASValue_DropRefs(&v81.type);
                     }
@@ -496,7 +496,7 @@ clear_v81_to_null:
     v81.type = 1;
 
 finish:
-    char res = GASObject_SetMember((char*)a1, (char*)a2, (long long*)a3, (char*)&v81, (char*)a5);
+    char res = GASObject_SetMember((char*)a1, (char*)env, (long long*)a3, (char*)&v81, (char*)a5);
     GASValue_dtor((char*)&v81);
     return (unsigned int)(unsigned char)(res);
 }

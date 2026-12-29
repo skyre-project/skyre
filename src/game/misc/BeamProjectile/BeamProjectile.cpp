@@ -148,7 +148,7 @@ extern "C" float Actor_GetAimLooking(char* self);  // 1406add70
 extern "C" void TESObjectREFR_SetAngleOnReferenceZ_Thunk(char* self, float a2);  // 1407fe3b0
 extern "C" void Projectile_SetLooking(char* self, float a2);  // 1407fe3c0
 extern "C" float* sub_1408fc120(void* self, float* out);
-extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* param_1, float param_2, float param_3, float param_4);  // 140ede800
+extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* self, float param_2, float param_3, float param_4);  // 140ede800
 extern "C" float DAT_141b5be6c;
 extern "C" Matrix33 DAT_1420ced98;
 extern "C" PlayerCamera* DAT_1431a5478;
@@ -183,7 +183,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_a0690();  // 1417a0690
-extern "C" int NiAVObject_VisitGeometry(NiObject* a1, void* a2);  // 1407e08a0
+extern "C" int NiAVObject_VisitGeometry(NiObject* self, void* a2);  // 1407e08a0
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" int DAT_143252920;
 extern "C" char* DAT_143252918;
@@ -425,8 +425,8 @@ long long BeamProjectile::AddImpact(TESObjectREFR* ref /* src: GUESS (medium) */
     float* targetLoc = (float*)targetLoc__p;
     long long velocity = (long long)a4__p;
     Struct_1408002d0* collidable = (Struct_1408002d0*)collidable__p;
-    int arg6 = arg6__p;
-    char arg7 = arg7__p;
+    int shapeKey = arg6__p;
+    char isSpellCast = arg7__p;
     // bail out if an impact is already recorded on this beam
     if (this->impacts.next || this->impacts.item)
         return 0;
@@ -438,7 +438,7 @@ long long BeamProjectile::AddImpact(TESObjectREFR* ref /* src: GUESS (medium) */
     pos.y = targetLoc[1];
     pos.p = (char*)this;
     BSTEventSource_SendEvent_e11c0((char*)&this->sinks, &pos);
-    long long added = Projectile_AddImpact(this, ref, targetLoc, (int*)velocity, (char*)collidable, arg6, arg7);  // src: GUESS (medium) - AddImpact result
+    long long added = Projectile_AddImpact(this, ref, targetLoc, (int*)velocity, (char*)collidable, shapeKey, isSpellCast);  // src: GUESS (medium) - AddImpact result
     if (added) {
         // Range is the distance from the owner's stored location to the impact point.
         float dx = targetLoc[0] - this->data.location.x;  // src: GUESS (medium)

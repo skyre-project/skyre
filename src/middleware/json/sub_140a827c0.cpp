@@ -25,8 +25,8 @@ struct Struct_140a827c0_a2 {
 static_assert(sizeof(Struct_140a827c0_a2) == 0x18, "Struct_140a827c0_a2 layout");
 }
 
-extern "C" unsigned char Json_Reader_decodeNumber_828b0(char* a1, char* a2, void* out);  // 140a828b0
-extern "C" char* GetLastSegmentedElement(Struct_140a88ca0* a1);  // 140a81a30
+extern "C" unsigned char Json_Reader_decodeNumber_828b0(char* parser, char* token, void* out);  // 140a828b0
+extern "C" char* GetLastSegmentedElement(Struct_140a88ca0* container);  // 140a81a30
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 
 namespace {

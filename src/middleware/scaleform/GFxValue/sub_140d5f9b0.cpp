@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140d5f9b0_a) == 0x14, "Struct_140d5f9b0_a layout");
 
 // GFxASCharacter in sub_140d5f9b0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* a3);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
+extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* environment);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
 extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
 extern "C" char GFxASCharacter_SetProtoToPrototypeOf(void* self, long long p);  // 140d38650
 extern "C" char* GASFnCall_Arg(char* self, int x);  // 140d0c7f0

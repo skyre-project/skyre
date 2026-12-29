@@ -15,10 +15,10 @@ struct Opaque_140891370_a1;
 struct Opaque_140891370_a4;
 
 extern "C" BSTArrayAllocatorFunctor* CopyScatterTable(void* dst, const void* src);  // 1408919f0
-extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(void* a1);  // 140891cd0
+extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(void* self);  // 140891cd0
 extern "C" CombatPath* CombatPath_ctor(CombatPath* self, Actor* src);  // 1408d8ba0
-extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a2);  // 1408d95e0
-extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char vtbl_14195b918[];

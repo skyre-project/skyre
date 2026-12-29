@@ -37,7 +37,7 @@ extern "C" bool CombatCoverEdge_CheckCover(void* a, void* b, void* c);  // 14081
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" float Actor_GetHeight(Actor* self);  // 140685a30
 extern "C" float Actor_GetSneakHeight(Actor* self, bool flag);  // 140685b30
-extern "C" bool Actor_CanSneak(Actor* a1);  // 140685bc0
+extern "C" bool Actor_CanSneak(Actor* self);  // 140685bc0
 extern "C" bool sub_140815cc0(void* a, void* b, void* c, float f);
 namespace {
 struct Rel {
@@ -85,12 +85,12 @@ struct Struct_1408154e0_holder {
 static_assert(sizeof(Struct_1408154e0_holder) == 0x20, "Struct_1408154e0_holder layout");
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" char sub_1408159b0(Struct_140812370* a1, char* a2, float a3, float* a4, float* a5);
+extern "C" char sub_1408159b0(Struct_140812370* a1, char* a2, float a3, float* outPos, float* outAlt);
 extern "C" bool CombatUtilities_CheckNavmeshLocation(char* a1, void* a2, char v6);  // 140869390
 extern "C" unsigned* BSPathingLocation_ctor_b6810(unsigned* self, unsigned* key, char** ref);  // 1411b6810
-extern "C" char BSPathingLocation_IsValidLocation(void* a1, float a2);  // 1411b8000
-extern "C" void BSPathingLocation_dtor_b6ab0(void* a1);  // 1411b6ab0
-extern "C" Struct_1408141f0* CombatCoverMap_ReserveCover(void* a1, Struct_140812370* a2, void* a3, float a4);
+extern "C" char BSPathingLocation_IsValidLocation(void* self, float radius);  // 1411b8000
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
+extern "C" Struct_1408141f0* CombatCoverMap_ReserveCover(void* self, Struct_140812370* edge, void* segment, float offset);
 extern "C" float DAT_1420a2560;
 extern "C" float DAT_141945b5c;
 extern "C" char* DAT_143254a78;

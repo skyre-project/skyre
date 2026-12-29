@@ -7,10 +7,10 @@ extern "C" void hkpGenericConstraintDataScheme_ctor(char* a, int b);  // 140b787
 extern "C" char DAT_1419f5cb8[];
 
 // hkpGenericConstraintData ctor: set vtable, conditional base init, member init, conditional self init
-extern "C" hkpGenericConstraintData* sub_140b796d0(hkpGenericConstraintData* self, int a2) {
-    int finishFlag = a2;
+extern "C" hkpGenericConstraintData* sub_140b796d0(hkpGenericConstraintData* self, int flag /* src: GUESS (low) */) {
+    int finishFlag = flag;
     *(char**)self = hkpGenericConstraintData_vftable;
-    if (a2) {
+    if (flag) {
         hkpBridgeConstraintAtom_init((char*)&self->atoms, (char*)self->atoms.bridgeAtom.constraintData);
     }
     hkpGenericConstraintDataScheme_ctor((char*)&self->scheme, finishFlag);

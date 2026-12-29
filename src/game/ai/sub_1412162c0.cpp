@@ -8,6 +8,6 @@ struct Opaque_1412162c0_context;
 struct Opaque_1412162c0_target;
 extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(void*, void*, int, int, unsigned int);  // 140ce2970
 
-extern "C" void sub_1412162c0(Opaque_1412162c0_target* target /* src: GUESS (low) */, Opaque_1412162c0_context* context /* src: GUESS (low) */, int arg3 /* src: GUESS (low) */, int arg4 /* src: GUESS (low) */) {
-    BSTSmallArrayHeapAllocatorCore_Adopt(target, context, arg3, arg4, 0x10u);
+extern "C" void sub_1412162c0(Opaque_1412162c0_target* target /* src: GUESS (low) */, Opaque_1412162c0_context* context /* src: GUESS (low) */, int newCount /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */) {
+    BSTSmallArrayHeapAllocatorCore_Adopt(target, context, newCount, elemSize, 0x10u);
 }

@@ -23,15 +23,15 @@ struct Table {
 };
 }
 
-extern "C" uint64_t sub_140d30130(Table** a1, const Key* a2) {
+extern "C" uint64_t sub_140d30130(Table** a1, const Key* event /* src: GUESS (medium) */) {
     Table* t = *a1;
     if (!t)
         return ~0ULL;
 
-    uint32_t v5 = a2->k0;
+    uint32_t v5 = event->k0;
     uint64_t h = v5;
     if (v5 & 0x20000)
-        h ^= (int64_t)a2->k1;
+        h ^= (int64_t)event->k1;
 
     uint64_t bucket = t->mask & h;
     uint64_t idx = bucket;
@@ -41,7 +41,7 @@ extern "C" uint64_t sub_140d30130(Table** a1, const Key* a2) {
         while (true) {
             if (e->hash == bucket) {
                 uint32_t ek0 = e->key.k0;
-                if (ek0 == v5 && (!(ek0 & 0x20000) || e->key.k1 == a2->k1))
+                if (ek0 == v5 && (!(ek0 & 0x20000) || e->key.k1 == event->k1))
                     return idx;
             }
             idx = e->next;

@@ -622,14 +622,14 @@ struct DSlot2 {
 namespace {
 struct RefObj_140bc9cf0;
 }
-extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" void hkbCharacter_dtor_d7500(char* self);  // 140ad7500
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
-extern "C" void BShkbAnimationGraph_KillNonTransControllers(char* a1);  // 140bcbea0
-extern "C" void BSTSmallArray_hkRefPtr_hkReferencedObject_1_dtor(int* a1);  // 140bd7e80
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
+extern "C" void BShkbAnimationGraph_KillNonTransControllers(char* self);  // 140bcbea0
+extern "C" void BSTSmallArray_hkRefPtr_hkReferencedObject_1_dtor(int* self);  // 140bd7e80
 extern "C" long long BSTEventSource_dtor(char* a1);  // 140bd7fd0
-extern "C" void ThreeArrays0x48_dtor(char* a1);  // 140bd8090
+extern "C" void ThreeArrays0x48_dtor(char* self);  // 140bd8090
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a1);  // 140ce0f30
@@ -862,9 +862,9 @@ struct Lifo {
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, char* ptr, int size);  // 140aa3430
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
-extern "C" void hkpRigidBody_setPosition_4cef0(hkpRigidBody* a1, clib::hkVector4f* a2, void* a3);  // 140b4cef0
-extern "C" void BShkbAnimationGraph_ResetRagdollState(BShkbAnimationGraph* a1);  // 140bcd150
-extern "C" int hkaRagdollInstance_InitRagdollInstance(hkaRagdollInstance* a1, ahkpWorld* a2, char a3);  // 140bf4c20
+extern "C" void hkpRigidBody_setPosition_4cef0(hkpRigidBody* entity, clib::hkVector4f* a2, void* a3);  // 140b4cef0
+extern "C" void BShkbAnimationGraph_ResetRagdollState(BShkbAnimationGraph* self);  // 140bcd150
+extern "C" int hkaRagdollInstance_InitRagdollInstance(hkaRagdollInstance* self, ahkpWorld* a2, char a3);  // 140bf4c20
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 namespace {
@@ -986,7 +986,7 @@ struct Lifo_140bd44a0 {
 }
 extern "C" void* off_1420bce08;
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, char* o);  // 140b54d10
-extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* a1, char* a2);  // 141053330
+extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* self, char* a2);  // 141053330
 namespace {
 struct ScrapArray_140bd44a0 {
     uint64_t* data;
@@ -1082,8 +1082,8 @@ extern "C" __int64 hkpConstraintInstance_setEnabled(hkpConstraintInstance* self,
 extern "C" void* hkpConstraintInstance_isEnabled(void* p1, unsigned char* p2);  // 140b642c0
 extern "C" void sub_140c40e30(char* a);
 extern "C" void hkpEaseConstraintsAction_restoreConstraints(char* a, float b);  // 140c40e50
-extern "C" void* hkpEasePenetrationAction_ctor(char* a1, char* a2, float a3);  // 140c42200
-extern "C" void* hkpSafeEaseConstraintsAction_ctor(void* a1, ArrData* a2, unsigned int a3);  // 1410a0350
+extern "C" void* hkpEasePenetrationAction_ctor(char* self, char* entity, float duration);  // 140c42200
+extern "C" void* hkpSafeEaseConstraintsAction_ctor(void* self, ArrData* a2, unsigned int a3);  // 1410a0350
 namespace {
 
 struct WorldLockGuard {
@@ -1313,18 +1313,18 @@ extern "C" unsigned long long* hkStringPtr_ctor_a76e0(unsigned long long* self, 
 extern "C" void* hkStringPtr_ctor_a7740(unsigned long long* out, unsigned long long* src, __int64 aw3);  // 140aa7740
 extern "C" void hkStringPtr_dtor(unsigned long long* self, unsigned long long a2, int a3);  // 140aa77d0
 extern "C" void hkbEventQueue_enqueueAll(char* a1, char* a2, long long a3);  // 140afdba0
-extern "C" void SaveGraphVariables(char* a1, void* a2);  // 140bd5300
+extern "C" void SaveGraphVariables(char* names, void* target);  // 140bd5300
 extern "C" void* AnimationSaveData_ctor(Container* a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned int a10, unsigned int a11, unsigned int a12, unsigned int a13);  // 140bd74b0
-extern "C" void* BSScrapArray_16_byte_named_items_dtor(char* a1);  // 140bd7950
+extern "C" void* BSScrapArray_16_byte_named_items_dtor(char* self);  // 140bd7950
 extern "C" void* BSScrapArray_NamedRecord0x48_dtor(char* a1);  // 140bd79d0
-extern "C" void* BSScrapArray_32_byte_named_items_dtor(ScrapArray_140bd0690* a1);  // 140bd7a60
+extern "C" void* BSScrapArray_32_byte_named_items_dtor(ScrapArray_140bd0690* self);  // 140bd7a60
 extern "C" void* BSScrapArray_NamePairRecord0x20_dtor(char* a1);  // 140bd7ae0
-extern "C" void* BSScrapArray_160_byte_named_items_dtor(char* a1);  // 140bd7b70
-extern "C" void* BSTArray_dtor_d7bf0(char* a1);  // 140bd7bf0
+extern "C" void* BSScrapArray_160_byte_named_items_dtor(char* self);  // 140bd7b70
+extern "C" void* BSTArray_dtor_d7bf0(char* self);  // 140bd7bf0
 extern "C" void BSScrapArray_NamedValue0x10_dtor(char* a1);  // 140bd7c70
 extern "C" void BSScrapArray_Record0x28_dtor(Cont23* s);  // 140bd7d50
-extern "C" void sub_140c3d8c0(char* a1, char a2, char* a3);
-extern "C" char BSTArrayBase_InitialReserve(void* a1, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
+extern "C" void sub_140c3d8c0(char* character, char includeTiming, char* output);
+extern "C" char BSTArrayBase_InitialReserve(void* self, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_140bd0690* arr);  // 140ce11f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -1482,7 +1482,7 @@ struct Lifo_140bd3fe0 {
 typedef Lifo_140bd3fe0 Arena;
 struct hkpRigidBody_140bd3fe0;
 }
-extern "C" __int64 hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
+extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
 extern "C" bool IsDynamicMotionType(int* a1);  // 14105a590
 extern "C" __m128 DAT_14326fb60;
 extern "C" float DAT_14326fb70;
@@ -2795,7 +2795,7 @@ BShkbAnimationGraph* BShkbAnimationGraph::DeletingDtor(unsigned int deleteFlags 
 // fkmwfix: in the last (e[11]) loop the 3rd visitor call used vtable slot `+0xc + off` (a garbage slot that
 // moves with the element index) instead of retail `call [r8+0x48]` on elem+0xc.
 // flags: /MD
-char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS (medium) */, uint8_t a3) {
+char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS (medium) */, uint8_t includeTiming /* src: GUESS (medium) */) {
     SKD_FN(140bd0690);
     int stateBits = 0;
     uint64_t tmp200 = 0;
@@ -2803,7 +2803,7 @@ char BShkbAnimationGraph::SaveImpl(AnimationStreamSaveGame* stream /* src: GUESS
     uint64_t tmp218;
 
     Container cont;
-    sub_140c3d8c0((char*)&((BShkbAnimationGraph*)((uint64_t*)this))->characterInstance, a3, (char*)&cont);
+    sub_140c3d8c0((char*)&((BShkbAnimationGraph*)((uint64_t*)this))->characterInstance, includeTiming, (char*)&cont);
 
     uint32_t count0 = cont.e[0].size;
     *(uint32_t*)&tmp208 = count0;

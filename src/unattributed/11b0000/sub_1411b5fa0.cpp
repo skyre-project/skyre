@@ -3,7 +3,7 @@
 // sub_1411b5fa0: bisection search along a cubic segment (control block a1) for the parameter where the curve
 // point is at distance a4 (+/- a8) from the point **a2. a5 selects the search direction. Writes the parameter to
 // *a6 and the point to a7[0..2]; returns true when a point within tolerance was found.
-extern "C" void PathCurve_EvaluateSegmentPoint(float* a1, float t, float* out);  // 1411b6510
+extern "C" void PathCurve_EvaluateSegmentPoint(float* coeffs, float t, float* out);  // 1411b6510
 
 extern "C" bool sub_1411b5fa0(float* curve /* src: GUESS (medium) */, float** targetPtr /* src: GUESS (medium) */,
                               float tIn /* src: GUESS (medium) */, float dist /* src: GUESS (medium) */,

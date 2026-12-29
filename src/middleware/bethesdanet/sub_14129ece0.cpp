@@ -21,10 +21,10 @@ struct Guard {
 
 extern "C" void* bnet_std_Functional_ctor_9d890(void*, void*, void*, unsigned long long);  // 14129d890
 
-extern "C" unsigned long long* sub_14129ece0(Struct_14129ece0_self* self, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_14129ece0(Struct_14129ece0_self* self, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void* unk08 = self->unk08;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_9d890(&g, &unk08, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_9d890(&g, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

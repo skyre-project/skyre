@@ -95,8 +95,8 @@ extern "C" __declspec(dllimport) unsigned long strtoul(const char* str, char** e
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" bool IsHandleEmpty(void* a1);  // 140545410
-extern "C" void sub_140545f80(void* a1, ScrapArray* a2);
+extern "C" bool IsHandleEmpty(void* handle);  // 140545410
+extern "C" void sub_140545f80(void* table, ScrapArray* scrapArray);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -110,7 +110,7 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 extern "C" float BSFixedString_Release(...);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char* BSResource_FileID_ctor_d3d40(char* a, char* b, char* c);  // 140ed3d40
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* a1, char* a2, int a3, int a4);  // 140f01720
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* self, char* dst, int maxLen, int terminator);  // 140f01720
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;

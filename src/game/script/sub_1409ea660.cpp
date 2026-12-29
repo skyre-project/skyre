@@ -44,7 +44,7 @@ struct Stream {
 };
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" bool GameScript_WriteFormIDToSave(BSStorage* a1, unsigned int a2);  // 1409cf9b0
+extern "C" bool GameScript_WriteFormIDToSave(BSStorage* self, unsigned int a2);  // 1409cf9b0
 
 namespace {
 struct Elem {

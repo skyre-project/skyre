@@ -4,9 +4,9 @@
 // Opaque_140daede0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140daede0_a1;
 
-extern "C" void* GASPointObject_delete(Opaque_140daede0_a1* a1, char a2);
+extern "C" void* GASPointObject_delete(Opaque_140daede0_a1* self, char flags);
 
-extern "C" void* sub_140daecc8(char* a1 /* src: GUESS (high) (object pointer; the callee sees it 0x20 bytes earlier) */,
-                               char a2 /* src: GUESS (high) (passed through unchanged) */) {
-    return GASPointObject_delete((Opaque_140daede0_a1*)(a1 - 0x20), a2);
+extern "C" void* sub_140daecc8(char* self /* src: GUESS (high) (object pointer; the callee sees it 0x20 bytes earlier) */,
+                               char flags /* src: GUESS (high) (passed through unchanged) */) {
+    return GASPointObject_delete((Opaque_140daede0_a1*)(self - 0x20), flags);
 }

@@ -38,7 +38,7 @@ struct Struct_140fd6790_memberArray {
 };
 static_assert(sizeof(Struct_140fd6790_memberArray) == 0x30, "Struct_140fd6790_memberArray layout");
 }
-extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c8380(void* self, unsigned char a2, QueuedFile* a3);  // 140fc8380
+extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c8380(void* self, unsigned char prio, QueuedFile* arg);  // 140fc8380
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSQueuedResourceCollectionBase_dtor(void*);  // 140152060
 extern "C" char vtbl_141a6b088[];
@@ -59,7 +59,7 @@ extern "C" void sub_14020c310();
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" bool BSResource_ConcurrentCache_FindOrCreateEntry(void* self, void* key, void* out, bool locked);  // 140fd4b60
-extern "C" void BSTextureDB_QueuedHandles_AddEntry(BSQueuedResourceCollectionBase* self, void* pp, bool flag, void* a4);  // 140fd7a40
+extern "C" void BSTextureDB_QueuedHandles_AddEntry(BSQueuedResourceCollectionBase* self, void* pp, bool flag, void* handleSrc);  // 140fd7a40
 extern "C" void* BSTextureDB_GetExtensionIDs(void);  // 140fd8670
 extern "C" unsigned int BSResource_EntryDB_BSTextureDB_DBTraits_RequestEntry(BSResourceLoaderContext* self, const char*, void* r8, void* r9, int s5, void* s6);  // 140fd53b0
 namespace {

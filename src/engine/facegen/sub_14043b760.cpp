@@ -5,9 +5,9 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" char* ResizeUInt32Vector(char** a1, unsigned long long a2);  // 14043dd90
+extern "C" char* ResizeUInt32Vector(char** vec, unsigned long long newCount);  // 14043dd90
 extern "C" float FR2MatrixVTC_float_lengthSqr(void* self);  // 14043e230
-extern "C" float* std_vector_float_Emplace_reallocate(void* a1, void* a2, const void* a3);  // 14043dc30
+extern "C" float* std_vector_float_Emplace_reallocate(void* self, void* place, const void* value);  // 14043dc30
 
 namespace {
 struct Mat {

@@ -92,8 +92,8 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
-extern "C" long long GASArrayObject_PushBack_6cd40(Struct_140cf42d0* a1, char* a2);  // 140d6cd40
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
+extern "C" long long GASArrayObject_PushBack_6cd40(Struct_140cf42d0* self, char* value);  // 140d6cd40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140dc4f80(GASFnCall* fnCall) {

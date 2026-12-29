@@ -15,11 +15,12 @@ static_assert(sizeof(Struct_140d33680_a2) == 0x10, "Struct_140d33680_a2 layout")
 extern "C" void GMatrix3D_EncloseTransform(void* a, void* b, void* c, bool d);  // 140d00cb0
 extern "C" char DAT_1420cce50[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d33680(GFxCharacter* self, Struct_140d33680_a2* out /* src: GUESS (medium) */, void* transform /* src: GUESS (medium) */, bool divideByW) {
     char rectStorage[24];
-    void* v7 = ((void* (*)(GFxCharacter*, char*, void*))self->vtbl->Unk_0D)(self, rectStorage, g_MapMenu_GetVisibleRect_vector);
+    void* rect = ((void* (*)(GFxCharacter*, char*, void*))self->vtbl->Unk_0D)(self, rectStorage, g_MapMenu_GetVisibleRect_vector);
     out->unk00 = 0;
     out->unk08 = 0;
-    GMatrix3D_EncloseTransform(transform, out, v7, divideByW);
+    GMatrix3D_EncloseTransform(transform, out, rect, divideByW);
     return out;
 }

@@ -56,9 +56,9 @@ struct Struct_140d24cb0_v18 {
 static_assert(sizeof(Struct_140d24cb0_v18) == 0x20, "Struct_140d24cb0_v18 layout");
 }
 struct Obj;
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASStringManager_CreateStringNode_09c80(long long p1, char* p2);  // 140d09c80
+extern "C" void* GASStringManager_CreateStringNode_09c80(long long self, char* str);  // 140d09c80
 extern "C" long long GFxLogBase_GASEnvironment_LogError(long long a1, const char* a2, ...);  // 140d2b860
 
 extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** a2, char a3, long long unusedArg /* src: GUESS (low) */) {

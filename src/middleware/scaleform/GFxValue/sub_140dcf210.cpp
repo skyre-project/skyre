@@ -29,9 +29,9 @@ struct Val {};
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
 extern "C" Val* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
-extern "C" long long* GFxStaticTextSnapshotData_GetSelectedText(long long* a1, long long* a2, unsigned char a3);  // 140e093e0
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" long long* GFxStaticTextSnapshotData_GetSelectedText(long long* segments, long long* out, unsigned char skipNewlines);  // 140e093e0
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 

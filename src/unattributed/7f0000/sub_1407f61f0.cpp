@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_1407f61f0_self) == 0x30, "Struct_1407f61f0_self layo
 extern "C" char DAT_143275608[];
 extern "C" char DAT_1420b6a48[];
 
-extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* param_1, TESObjectREFR* param_2, NiAVObject* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390
+extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* self, TESObjectREFR* ref, NiAVObject* parentNode, unsigned char param_4, char param_5, char param_6);  // 140274390
 
 extern "C" void sub_1407f61f0(Struct_1407f61f0_self* self /* src: GUESS (medium) object whose +0x20 slot caches the pointer */) {
     if (*(float*)appTimer_2 < *(float*)fHitEffectThresholdMod_Combat) {

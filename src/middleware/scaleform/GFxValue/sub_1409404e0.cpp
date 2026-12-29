@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned long long sub_140942700(char* a1, char* a2);
+extern "C" unsigned long long sub_140942700(char* container, char* element);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p) throw(...);  // 140cf6890
 
 extern "C" char* DAT_1420ad688;
@@ -49,47 +49,47 @@ __forceinline void PushBack(char* arr, const GFxValue& v) {
 }
 }
 
-extern "C" void sub_1409404e0(char* a1, const char* a2, bool a3) {
+extern "C" void sub_1409404e0(char* a1, const char* a2, bool flag /* src: GUESS (medium) */) {
     if (!a2 || !*a2)
         a2 = sAllItems;
 
     PushBack(a1, GFxValue(a2));
-    PushBack(a1, GFxValue((double)(a3 ? 0xFFC00 : 0x3FF)));
+    PushBack(a1, GFxValue((double)(flag ? 0xFFC00 : 0x3FF)));
     PushBack(a1, GFxValue(true));
 
     PushBack(a1, GFxValue((const char*)sWeapons));
-    PushBack(a1, GFxValue((double)(a3 ? 0x800 : 2)));
+    PushBack(a1, GFxValue((double)(flag ? 0x800 : 2)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sApparel));
-    PushBack(a1, GFxValue((double)(a3 ? 0x1000 : 4)));
+    PushBack(a1, GFxValue((double)(flag ? 0x1000 : 4)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sPotions));
-    PushBack(a1, GFxValue((double)(a3 ? 0x2000 : 8)));
+    PushBack(a1, GFxValue((double)(flag ? 0x2000 : 8)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sScrolls));
-    PushBack(a1, GFxValue((double)(a3 ? 0x4000 : 0x10)));
+    PushBack(a1, GFxValue((double)(flag ? 0x4000 : 0x10)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sFood));
-    PushBack(a1, GFxValue((double)(a3 ? 0x8000 : 0x20)));
+    PushBack(a1, GFxValue((double)(flag ? 0x8000 : 0x20)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sIngredients));
-    PushBack(a1, GFxValue((double)(a3 ? 0x10000 : 0x40)));
+    PushBack(a1, GFxValue((double)(flag ? 0x10000 : 0x40)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sBooks));
-    PushBack(a1, GFxValue((double)(a3 ? 0x20000 : 0x80)));
+    PushBack(a1, GFxValue((double)(flag ? 0x20000 : 0x80)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sKeys));
-    PushBack(a1, GFxValue((double)(a3 ? 0x40000 : 0x100)));
+    PushBack(a1, GFxValue((double)(flag ? 0x40000 : 0x100)));
     PushBack(a1, GFxValue(false));
 
     PushBack(a1, GFxValue((const char*)sMisc));
-    PushBack(a1, GFxValue((double)(a3 ? 0x80000 : 0x200)));
+    PushBack(a1, GFxValue((double)(flag ? 0x80000 : 0x200)));
     PushBack(a1, GFxValue(false));
 }

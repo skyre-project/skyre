@@ -6,15 +6,15 @@ extern "C" int hkClass_getNumMembers(char* self);  // 140ab1b50
 extern "C" void* hkClass_getMember_b19d0(char* self, int idx);  // 140ab19d0
 extern "C" int hkString_strCmp(const char* a, const char* b);  // 140aa58f0
 
-extern "C" int sub_140ab1ad0(hkClass* a1, const char* name /* name src: FO4_PDB */) {
+extern "C" int sub_140ab1ad0(hkClass* listHead /* src: GUESS (medium) */, const char* name /* name src: FO4_PDB */) {
     int idx = 0;
-    if (hkClass_getNumMembers((char*)a1) <= 0)
+    if (hkClass_getNumMembers((char*)listHead) <= 0)
         return -1;
     for (;;) {
-        hkClassMember* slot = (hkClassMember*)hkClass_getMember_b19d0((char*)a1, idx);
+        hkClassMember* slot = (hkClassMember*)hkClass_getMember_b19d0((char*)listHead, idx);
         if (!hkString_strCmp(slot->name, name))
             break;
-        if (++idx >= hkClass_getNumMembers((char*)a1))
+        if (++idx >= hkClass_getNumMembers((char*)listHead))
             return -1;
     }
     return idx;

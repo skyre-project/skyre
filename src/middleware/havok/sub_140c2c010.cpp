@@ -20,7 +20,7 @@ struct Struct_140c2c010_errorOut {
 static_assert(sizeof(Struct_140c2c010_errorOut) == 0x10, "Struct_140c2c010_errorOut layout");
 }
 extern "C" char DAT_1420bce00[];  // allocator object (free = vfunc +0x20)
-extern "C" void hkVersionPatchManager_recomputePatchDependencies(hkVersionPatchManager* a3);  // 140c72c70
+extern "C" void hkVersionPatchManager_recomputePatchDependencies(hkVersionPatchManager* self);  // 140c72c70
 extern "C" unsigned int hkClass_getDescribedVersion(char* a);  // 140ab2140
 extern "C" unsigned long long sub_140c73700(void* a3, long long name, unsigned int ver);
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960

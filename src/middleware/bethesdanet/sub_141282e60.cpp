@@ -3,8 +3,8 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141282e60(void* a1, char a2) {
-    Struct_1412817b0* p = (Struct_1412817b0*)a1;
+extern "C" void* sub_141282e60(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    Struct_1412817b0* p = (Struct_1412817b0*)self;
     try {
         void (*f1)(void*) = *(void (**)(void*))(&p->unk88);
         if (f1)
@@ -14,10 +14,10 @@ extern "C" void* sub_141282e60(void* a1, char a2) {
         if (f2)
             f2(p->unk08);
         p->unk08 = 0;
-        if (a2 & 1)
-            ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x4d0);
+        if (flags & 1)
+            ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x4d0);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

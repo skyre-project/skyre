@@ -7,13 +7,13 @@ struct Ent {
     int link;
     int pad;
 };
-extern "C" int sub_140c61b20(long long* self, unsigned long long a2, int index /* src: GUESS (medium) */) {
+extern "C" int sub_140c61b20(long long* self, unsigned long long key /* src: GUESS (medium) */, int index /* src: GUESS (medium) */) {
     long long nodes = *self;
     int link = ((Ent*)nodes)[index].link;
     Ent* ent = &((Ent*)nodes)[index];
     int reloadedLink = link;
     if (link == -1) {
-        Ent* headEntry = &((Ent*)self[2])[(int)hkMapBase_findKey(self + 2, a2)];
+        Ent* headEntry = &((Ent*)self[2])[(int)hkMapBase_findKey(self + 2, key)];
         reloadedLink = headEntry->link;
         if (reloadedLink == index) {
             *(long long*)&headEntry->link = -1;

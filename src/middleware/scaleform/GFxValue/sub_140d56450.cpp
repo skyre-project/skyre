@@ -191,27 +191,27 @@ static_assert(offsetof(DisplayDesc, f4c) == 0x4c, "DisplayDesc layout");
 static_assert(offsetof(DisplayDesc, f5c) == 0x5c, "DisplayDesc layout");
 }
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
-extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* a1, const char* a2, ...);  // 140cf67a0
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* self, const char* pfmt, ...);  // 140cf67a0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" char* GASFnCall_Arg(void* a1, unsigned int a2);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(void* self, unsigned int depth);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" void GFxASCharacter_AddToPlayList(void* a1, GFxMovieRoot* a2);  // 140d31170
+extern "C" void GFxASCharacter_AddToPlayList(void* self, GFxMovieRoot* proot);  // 140d31170
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 extern "C" void* GFxCharacter_GetVersion(void* self);  // 140d35710
-extern "C" __int64 GFxMovieRoot_CreateImageMovieDef(GFxMovieRoot* a1, __int64 a2, unsigned char a3, __int64 a4, __int64 a5);  // 140d458b0
-extern "C" char* GFxSprite_ctor(char* self, char* a2, long long a3, GFxMovieRoot* a4, char* a5, int* a6, bool a7);  // 140d5a340
-extern "C" void GFxSprite_AddDisplayObject(void* a1, void* a2, void* a3, unsigned int a4, void* a5, int a6, int a7, void* a8, void* a9);  // 140d5b9b0
+extern "C" __int64 GFxMovieRoot_CreateImageMovieDef(GFxMovieRoot* self, __int64 image, unsigned char isBilinear, __int64 url, __int64 states);  // 140d458b0
+extern "C" char* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, GFxMovieRoot* a4, char* pparent, int* a6, bool a7);  // 140d5a340
+extern "C" void GFxSprite_AddDisplayObject(void* self, void* position, void* name, unsigned int peventHandlers, void* pinitSource, int createFrame, int addFlags, void* pcharCreateOverride, void* origChar);  // 140d5b9b0
 extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
-extern "C" char GFxASCharacter_ModifyOptimizedPlayList_635f0(void* a1, void* a2);  // 140d635f0
-extern "C" GFxMovieRoot* GFxSprite_ReplaceDisplayObject_652c0(char* a1, __int64 a2, char* a3, char* a4);  // 140d652c0
+extern "C" char GFxASCharacter_ModifyOptimizedPlayList_635f0(void* self, void* movieRoot);  // 140d635f0
+extern "C" GFxMovieRoot* GFxSprite_ReplaceDisplayObject_652c0(char* self, __int64 position, char* character, char* name);  // 140d652c0
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 
 extern "C" char DAT_141b58020[];

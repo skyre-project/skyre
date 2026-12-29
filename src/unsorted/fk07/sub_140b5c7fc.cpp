@@ -3,7 +3,7 @@
 #include "types/hkpPhantomBroadPhaseListener.h"
 #include "skd_derived.h"
 
-extern "C" void* hkpPhantomBroadPhaseListener_dtor(hkpPhantomBroadPhaseListener* a1, char a2);  // 140b5cbe0
+extern "C" void* hkpPhantomBroadPhaseListener_dtor(hkpPhantomBroadPhaseListener* self, char flags);  // 140b5cbe0
 
 extern "C" void* sub_140b5c7fc(hkpBroadPhaseListener* self, char flags) {
     return hkpPhantomBroadPhaseListener_dtor(SKD_DERIVED(hkpPhantomBroadPhaseListener, self), flags);

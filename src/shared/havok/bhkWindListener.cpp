@@ -33,7 +33,7 @@ struct Struct_14105d860_owner {
 static_assert(sizeof(Struct_14105d860_owner) == 0x438, "Struct_14105d860_owner layout");
 }
 extern "C" char vtbl_141a7e478[];
-extern "C" void hkRotation_setAxisAngle(void* a, void* a2, float a3);  // 140aa3fe0
+extern "C" void hkRotation_setAxisAngle(void* a, void* axis, float angle);  // 140aa3fe0
 extern "C" void hkVector4_setRotatedDir(void* out, const void* m, const void* v);  // 140aa7180
 extern "C" void bhkWorld_LockForWrite(void* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void* a);  // 14104fd00

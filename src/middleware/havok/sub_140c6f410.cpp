@@ -36,24 +36,24 @@ extern "C" void* DAT_1420bce00[];
 extern "C" void* DAT_1420bce08[];
 
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" void* hkString_strDup_a5d70(unsigned char* a1, void** a2);  // 140aa5d70
+extern "C" void* hkString_strDup_a5d70(unsigned char* src, void** alloc);  // 140aa5d70
 extern "C" void* hkStringBuf_hkStringBuf_AssignArray(void* a1, void* a2);  // 140aad610
-extern "C" void* hkStringBuf_append(char* a1, const void* a2, int a3);  // 140aae3a0
+extern "C" void* hkStringBuf_append(char* self, const void* text, int length);  // 140aae3a0
 extern "C" unsigned long long hkCachedHashMap_findKey_b5750(char** t, const char* key);  // 140ab5750
 extern "C" char* hkCachedHashMap_getKey(char* a, char* b);  // 140ab59d0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
 extern "C" void sub_140ab5fe0(char* a, char* b, char* c);
-extern "C" char* hkSubString_equals_bb490(void* a1, char* a2, const char* a3);  // 140abb490
-extern "C" long long Reader_popBlock(void* a1);  // 140c6f700
-extern "C" void* Reader_pushBlock(void* a1);  // 140c6f770
-extern "C" int hkXmlStreamParser_advance_c0c70(void* a1);  // 140cc0c70
-extern "C" void* hkXmlStreamParser_getBlockName(void* a1, void* a2);  // 140cc0d30
+extern "C" char* hkSubString_equals_bb490(void* self, char* result, const char* other);  // 140abb490
+extern "C" long long Reader_popBlock(void* self);  // 140c6f700
+extern "C" void* Reader_pushBlock(void* self);  // 140c6f770
+extern "C" int hkXmlStreamParser_advance_c0c70(void* reader);  // 140cc0c70
+extern "C" void* hkXmlStreamParser_getBlockName(void* self, void* a2);  // 140cc0d30
 extern "C" char* hkXmlStreamParser_getLexeme(char* a, char* b);  // 140cc0f00
-extern "C" char* hkXmlStreamParser_needsDecode(char* a1, void* a2);  // 140cc1070
-extern "C" void* hkXmlStreamParser_decodeString(void* a1, void* a2);  // 140cc10b0
+extern "C" char* hkXmlStreamParser_needsDecode(char* result, void* text);  // 140cc1070
+extern "C" void* hkXmlStreamParser_decodeString(void* subString, void* dst);  // 140cc10b0
 
-extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* a1, void** a2) {
+extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* self /* src: GUESS (medium) */, void** a2) {
     SubString lexeme;
     char token[16];
     StringBuf buf;
@@ -61,18 +61,18 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* a1, void** a2) {
     char flag;
 
     *a2 = nullptr;
-    hkXmlStreamParser_getBlockName(a1, token);
+    hkXmlStreamParser_getBlockName(self, token);
     if (*hkSubString_equals_bb490(token, &flag, "null") != 0) {
-        hkXmlStreamParser_advance_c0c70(a1);
+        hkXmlStreamParser_advance_c0c70(self);
         return 0;
     }
     if (*hkSubString_equals_bb490(token, &flag, "string") == 0) {
         return 1;
     }
 
-    int state = a1->unkB0;
+    int state = self->unkB0;
     if (state == 2) {
-        hkXmlStreamParser_advance_c0c70(a1);
+        hkXmlStreamParser_advance_c0c70(self);
         *a2 = str_Empty_21;
         return 0;
     }
@@ -80,11 +80,11 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* a1, void** a2) {
         return 1;
     }
 
-    Reader_pushBlock(a1);
-    int tok = hkXmlStreamParser_advance_c0c70(a1);
+    Reader_pushBlock(self);
+    int tok = hkXmlStreamParser_advance_c0c70(self);
     if (tok == 3) {
         *a2 = str_Empty_21;
-        return (unsigned int)Reader_popBlock(a1);
+        return (unsigned int)Reader_popBlock(self);
     }
 
     buf.data = buf.storage;
@@ -93,9 +93,9 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* a1, void** a2) {
     buf.storage[0] = 0;
 
     while ((unsigned int)(tok - 4) <= 1) {
-        hkXmlStreamParser_getLexeme((char*)a1, (char*)&lexeme);
+        hkXmlStreamParser_getLexeme((char*)self, (char*)&lexeme);
         hkStringBuf_append((char*)&buf, lexeme.begin, (int)(uintptr_t)lexeme.end - (int)(uintptr_t)lexeme.begin);
-        tok = hkXmlStreamParser_advance_c0c70(a1);
+        tok = hkXmlStreamParser_advance_c0c70(self);
     }
 
     lexeme.begin = buf.data;
@@ -117,19 +117,19 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* a1, void** a2) {
     }
 
     char* str = buf.data;
-    unsigned long long idx = hkCachedHashMap_findKey_b5750((char**)&a1->unkE8, str);
-    hkCachedHashMap_isValid((char*)&a1->unkE8, &flag, (char*)idx);
+    unsigned long long idx = hkCachedHashMap_findKey_b5750((char**)&self->unkE8, str);
+    hkCachedHashMap_isValid((char*)&self->unkE8, &flag, (char*)idx);
     void* interned;
     if (flag != 0) {
-        interned = hkCachedHashMap_getKey((char*)&a1->unkE8, (char*)idx);
-        sub_140ab5fe0((char*)&a1->unkE8, (char*)idx, (char*)1);
+        interned = hkCachedHashMap_getKey((char*)&self->unkE8, (char*)idx);
+        sub_140ab5fe0((char*)&self->unkE8, (char*)idx, (char*)1);
     } else {
         interned = hkString_strDup_a5d70((unsigned char*)str, hkContainerHeapAllocator_s_alloc);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&a1->unkE8, (const char*)interned, (void*)1);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->unkE8, (const char*)interned, (void*)1);
     }
 
     *a2 = interned;
-    unsigned int res = Reader_popBlock(a1);
+    unsigned int res = Reader_popBlock(self);
     int cap = buf.cap;
     buf.size = 0;
     if (cap >= 0) {

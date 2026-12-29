@@ -2,7 +2,7 @@
 // Layout: types/NiFloatsExtraDataController.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with NiFloatsExtraDataController.cpp.
 #include "types/NiFloatsExtraDataController.h"
-extern "C" void NiExtraDataController_CopyMembers(void* a1, void* a2, void* a3);  // 140f96db0
+extern "C" void NiExtraDataController_CopyMembers(void* self, void* pkDest, void* kCloning);  // 140f96db0
 
 // sub_140f7c5c0  name: NiFloatsExtraDataController::CopyMembers  // src: FO4_PDB (NiFloatsExtraDataController::CopyMembers, obj order: same position between paired neighbours, sim 1.00)
 unsigned int NiFloatsExtraDataController::CopyMembers(NiFloatsExtraDataController* pkDest /* name src: FO4_PDB */, void* kCloning /* name src: FO4_PDB */) {

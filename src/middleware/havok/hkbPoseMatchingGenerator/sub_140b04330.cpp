@@ -114,17 +114,17 @@ extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* p);  // 140a
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" char* sub_140acadd0(char* a, char* b);
 extern "C" char* hkbBehaviorGraph_hkbBehaviorGraph_FromGenerator(char* a1, char* a2, char* a3);  // 140acb3d0
-extern "C" long long hkbBehaviorGraph_cloneShallow(hkbBehaviorGraph* a1, long long a2);  // 140accb40
-extern "C" void hkbBehaviorGraph_setRootGenerator(hkbBehaviorGraph* a1, char* a2);  // 140acd180
+extern "C" long long hkbBehaviorGraph_cloneShallow(hkbBehaviorGraph* self, long long optionalRootGenerator);  // 140accb40
+extern "C" void hkbBehaviorGraph_setRootGenerator(hkbBehaviorGraph* self, char* rootGenerator);  // 140acd180
 extern "C" long long hkbBehaviorGraph_generate(hkbBehaviorGraph* a1, long long a2, long long a3, char a4, int a5, unsigned char a6);  // 140acd1d0
 extern "C" void hkbBehaviorGraph_setData(hkbBehaviorGraph* self, void* p2);  // 140acd630
 extern "C" void hkbCharacter_setBehavior(hkbCharacter* self, void* p2);  // 140ad7fa0
 extern "C" void** hkbGeneratorOutput_hkbGeneratorOutput_ForSkeleton(void** self, unsigned a, unsigned b, unsigned c, unsigned d, int count, unsigned e);  // 140ad8310
-extern "C" void hkbPoseMatchingGenerator_updateInternal(char* a1, hkbContext* a2, float a3);  // 140b04d20
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* a1, void* a2, __int64 a3, void* a4, int a5);  // 140becaa0
-extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int a1, __int64 a2, __int64 a3, __int64 a4);  // 140bf1250
-extern "C" void* hkaPoseMatchingUtility_ctor(void* a1, int a2, int a3, int a4, __int64 a5);  // 140bf5460
-extern "C" int hkaPoseMatchingUtility_addCandidatePose(char* a1, void* a2, __int64 a3, float a4);  // 140bf5550
+extern "C" void hkbPoseMatchingGenerator_updateInternal(char* a1, hkbContext* context, float timestep);  // 140b04d20
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* a1, void* poseA, __int64 poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
+extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, __int64 parentIndices, __int64 poseLocal, __int64 poseWorldOut);  // 140bf1250
+extern "C" void* hkaPoseMatchingUtility_ctor(void* self, int firstIndex, int secondIndex, int thirdIndex, __int64 a5);  // 140bf5460
+extern "C" int hkaPoseMatchingUtility_addCandidatePose(char* self, void* poseModelSpace, __int64 binding, float time);  // 140bf5550
 
 namespace {
 struct BufferHolder {

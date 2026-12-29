@@ -15,7 +15,7 @@ struct SynchronizedPriorityQueue;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" SynchronizedPriorityQueue* SynchronizedPriorityQueue_Init(void* a1, unsigned int a2);
+extern "C" SynchronizedPriorityQueue* SynchronizedPriorityQueue_Init(void* self, unsigned int count);
 extern "C" void PrunePendingNodeList(long long* self);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;

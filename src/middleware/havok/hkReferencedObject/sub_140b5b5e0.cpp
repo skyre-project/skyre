@@ -52,9 +52,9 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" long long hkpWorld_removeAll(hkpWorld* a1);  // 140b5be80
+extern "C" long long hkpWorld_removeAll(hkpWorld* self);  // 140b5be80
 extern "C" void sub_140b61f30(char* a, char* b);
-extern "C" void hkpWorldCallbackUtil_fireWorldDeleted(hkpWorld* a1);  // 140b6c290
+extern "C" void hkpWorldCallbackUtil_fireWorldDeleted(hkpWorld* self);  // 140b6c290
 extern "C" void hkpWorldOperationQueue_dtor(char* self);  // 140b7f410
 extern "C" char* hkpBroadPhaseListener_dtor_03d60(char* a);  // 140c03d60
 

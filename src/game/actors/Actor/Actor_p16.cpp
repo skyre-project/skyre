@@ -107,8 +107,8 @@ extern "C" float* sub_1406f71d0(char* self, float* out);
 extern "C" void AIProcess_SetHigh_PCapVoiceFailsafeTimer(char* a, char* b);  // 1406f7220
 extern "C" void AIProcess_SetHigh_LightLevel(char* a, float b);  // 1406ff490
 extern "C" bool DetectionManager_CheckLightVisibility(void* mgr, BSLight* light, TESObjectREFR* actor, void* pos);  // 1407c5b90
-extern "C" float ShadowSceneNode_GetLuminanceAtPoint(ShadowSceneNode* a1, __int64 a2, int* a3, float* a4, float* a5, __int64 a6, int a7);  // 14150f930
-extern "C" float sub_141569070(char* a1, void* a2, void* a3, unsigned int a4);
+extern "C" float ShadowSceneNode_GetLuminanceAtPoint(ShadowSceneNode* self, __int64 a2, int* hitCount, float* outAvg, float* outTotal, __int64 a6, int shadowMask);  // 14150f930
+extern "C" float sub_141569070(char* self, void* a2, void* a3, unsigned int startIndex);
 extern "C" float DAT_141895364;
 extern "C" float DAT_141b5bf14;
 extern "C" float DAT_14209ed08;
@@ -218,7 +218,7 @@ extern "C" long long BSTEventSource_Event_SendEvent_6c8d0(void* p, char* out);  
 struct PlayerCharacter;
 extern "C" unsigned int DAT_143244a84;
 extern "C" char DAT_143244a81;
-extern "C" void Actor_EvaluatePackage(long long* param_1, char param_2, char param_3);  // 14067f7b0
+extern "C" void Actor_EvaluatePackage(long long* self, char immediate, char resetAI);  // 14067f7b0
 extern "C" bool Actor_GetMount(char* self, char** out);  // 1406d32c0
 extern "C" void sub_14075e250(void* self);
 namespace {
@@ -335,11 +335,11 @@ struct Struct_140763170_task {
 static_assert(sizeof(Struct_140763170_task) == 0x10, "Struct_140763170_task layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void CombatController_ShutdownCombat(char* a1);  // 140562710
+extern "C" void CombatController_ShutdownCombat(char* self);  // 140562710
 extern "C" void Actor_AttackAlarm_82e70(char* self, void* p, unsigned char flag);  // 140682e70
 extern "C" void Actor_ForceDetectEvent(char* self, char* p);  // 1406a2580
 extern "C" bool Actor_StartCombat(char* self, char* target, char* group);  // 1406c93b0
-extern "C" void* CombatTargetSelectorFixed_ctor(void* self, void* a2, void* a3, int a4);  // 140862a40
+extern "C" void* CombatTargetSelectorFixed_ctor(void* self, void* selectorBuf, void* reference, int a4);  // 140862a40
 extern "C" void* DAT_143244ca0;
 namespace {
 
@@ -397,7 +397,7 @@ extern "C" float Calendar_GetTimeScale(char* a);  // 140646160
 extern "C" void sub_140675490(char* a);
 extern "C" unsigned Actor_GetCurrentProcessType(Actor* a);  // 140675520
 extern "C" bool AIProcess_CheckCombatDelayTimer(char* a);  // 1406e98c0
-extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long param_1, Actor* param_2);  // 1407812e0
+extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long listOwner, Actor* actor);  // 1407812e0
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" char* DAT_1421a05d0;
 extern "C" unsigned int DAT_1421a4280[];
@@ -510,7 +510,7 @@ struct LockGuard {
 };
 }
 extern "C" char Actor_IsBlocking(char* self);  // 1406aef60
-extern "C" long long PlayerControls_DoAction(long long param_1, int param_2, unsigned param_3);  // 1407ae440
+extern "C" long long PlayerControls_DoAction(long long self, int action, unsigned priority);  // 1407ae440
 extern "C" long long DAT_1431a5698;
 namespace {
 struct Functor {
@@ -631,13 +631,13 @@ extern "C" float sub_14041fba0(float x);
 extern "C" float DAT_1417ed6a8;
 struct Actor;
 typedef void* P;
-extern "C" int BGSProjectile_GetCollisionLayer(void* a1);  // 1402660b0
-extern "C" bool sub_140266140(void* a1);
+extern "C" int BGSProjectile_GetCollisionLayer(void* self);  // 1402660b0
+extern "C" bool sub_140266140(void* self);
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
 extern "C" NiNode* CombatUtilities_CalculateProjectileLOS_68130(TESObjectREFR* a1, BGSProjectile* a2, char* a3);  // 140868130
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float asinf_a9900(float a0);  // 1415a9900
-extern "C" float crt_tanf(float a0);  // 1415a9942
+extern "C" float crt_tanf(float angle);  // 1415a9942
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417fde5c;
 extern "C" float DAT_14181ab90;
@@ -804,9 +804,9 @@ namespace {
 struct Obj1dd3b0;
 struct Obj_140688470;
 }
-extern "C" uint16_t TESActorBaseData_func(const Obj1dd3b0* a1);  // 1401dd3b0
+extern "C" uint16_t TESActorBaseData_func(const Obj1dd3b0* self);  // 1401dd3b0
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj_140688470* obj, ...);  // 14038cff0
-extern "C" float crt_powf(float a0, float a1);  // 1415a98ca
+extern "C" float crt_powf(float base, float exponent);  // 1415a98ca
 extern "C" float DAT_14209f650;
 extern "C" float DAT_14209f668;
 extern "C" float DAT_14209f680;

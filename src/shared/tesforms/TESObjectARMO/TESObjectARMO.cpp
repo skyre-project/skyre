@@ -169,7 +169,7 @@ extern "C" char DAT_1417df548[];
 extern "C" char DAT_1417e1430[];
 extern "C" void BaseFormComponent_dtor_d20c0(void** a);  // 1401d20c0
 extern "C" void BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
-extern "C" void** BGSKeywordForm_dtor_d8600(void** a1);  // 1401d8600
+extern "C" void** BGSKeywordForm_dtor_d8600(void** self);  // 1401d8600
 extern "C" void BaseFormComponent_dtor_db6d0(void** a);  // 1401db6d0
 extern "C" void** TESBipedModelForm_dtor_df2e0(void** self);  // 1401df2e0
 extern "C" void BaseFormComponent_dtor_f34a0(void** a);  // 1401f34a0
@@ -181,7 +181,7 @@ struct BSStringPool__Entry;
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char vtbl_1417e16e8[];
-extern "C" void TESForm_CopyAllComponents(TESForm* a1, TESForm* a2);  // 1401e6a10
+extern "C" void TESForm_CopyAllComponents(TESForm* self, TESForm* a2);  // 1401e6a10
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dfe70[];
 extern "C" char desc_1420e3b58[];
@@ -228,7 +228,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void DestroyDefaultObjectManagerAtExit(void);  // 14173c080
-extern "C" long long TESValueForm_SaveGame(long long a1, long long a2);  // 1401f3660
+extern "C" long long TESValueForm_SaveGame(long long self, long long a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {

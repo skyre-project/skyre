@@ -35,7 +35,7 @@ struct Opaque_14092bd10_buf;
 
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
-extern "C" void BSSoundCategoryHandle_FadeTo(void* a1, void* a2, unsigned short a3);  // 140cd4a70
+extern "C" void BSSoundCategoryHandle_FadeTo(void* holder, void* a2, unsigned short a3);  // 140cd4a70
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c

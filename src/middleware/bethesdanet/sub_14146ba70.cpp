@@ -112,9 +112,9 @@ const unsigned long long kSocketTerminated = 0x2000000000013ull;
 extern "C" void bnet_CriticalSection_Lock(void* lock);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* lock);  // 1412ed4a0
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" Struct_14146ba70_proxy* bnet_AsyncOperationProxy_ctor_b3440(Struct_14146ba70_proxy* self, Struct_14146ba70_proxy* other);  // 1412b3440

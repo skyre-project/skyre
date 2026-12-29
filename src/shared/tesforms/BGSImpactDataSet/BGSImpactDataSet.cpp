@@ -83,7 +83,7 @@ struct TagScope_14031e3c0 {
 };
 }
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" long long sub_14031edf0(char* a1, unsigned char a2, long long* a3);
+extern "C" long long sub_14031edf0(char* self, unsigned char slotIndex, long long* a3);
 extern "C" char* DAT_14219ded8;
 namespace {
 struct TagScope_14031e5f0 {
@@ -104,9 +104,9 @@ extern "C" char vtbl_1417e2ce8[];
 extern "C" char vtbl_1417e2dc8[];
 extern "C" char vtbl_1417e2e68[];
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
-extern "C" void TESModel_QueueChildData(void* self, void* a2, unsigned int a3);  // 1401eb580
-extern "C" void** BSScrapMap_BGSImpactData_bool_dtor(char* a1);  // 14031f1f0
-extern "C" void** BSScrapMap_BGSTextureSet_bool_dtor(char* a1);  // 14031f2b0
+extern "C" void TESModel_QueueChildData(void* self, void* ref, unsigned int a3);  // 1401eb580
+extern "C" void** BSScrapMap_BGSImpactData_bool_dtor(char* self);  // 14031f1f0
+extern "C" void** BSScrapMap_BGSTextureSet_bool_dtor(char* self);  // 14031f2b0
 extern "C" void BGSTextureSet_QueueTextureSet(char* self, unsigned id, void* extra);  // 14032dad0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -114,7 +114,7 @@ extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* onc
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned int a2, void* a3);  // 140fc8380
+extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned int prio, void* arg);  // 140fc8380
 namespace {
 
 struct TagScope_14031e890 {
@@ -140,7 +140,7 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dbd08[];
 extern "C" char DAT_141831b40[];
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* param_1, char* param_2);  // 1401b6a70
+extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* self, char* form);  // 1401b6a70
 namespace {
 struct TagScope_14031e1e0 {
     int* slot;

@@ -15,7 +15,7 @@ extern "C" int __declspec(dllimport) tolower(int c);
 extern "C" int __declspec(dllimport) _stricmp(const char* str1, const char* str2);
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" char* BSstristr(const char* a1, void* a2);  // 140226a70
+extern "C" char* BSstristr(const char* haystack, void* needle);  // 140226a70
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040

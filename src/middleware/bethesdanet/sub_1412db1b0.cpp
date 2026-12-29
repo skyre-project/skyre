@@ -16,19 +16,19 @@ struct Rec {
 };
 }
 
-extern "C" char* sub_1412db1b0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* a3) {
+extern "C" char* sub_1412db1b0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, long long a2, long long* callback /* src: GUESS (low) */) {
     volatile int st;
     try {
         st = 0;
         bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)self, (void*)a2);
         st = 1;
-        *(long long*)(*(char**)a3 + 0x90) = a2;
-        *(long long*)(*(char**)a3 + 0x78) = self->operation;
+        *(long long*)(*(char**)callback + 0x90) = a2;
+        *(long long*)(*(char**)callback + 0x78) = self->operation;
         Rec rec;
-        rec.obj = *a3;
-        rec.fn = (void (*)(long long))a3[1];
-        *a3 = 0;
-        a3[1] = 0;
+        rec.obj = *callback;
+        rec.fn = (void (*)(long long))callback[1];
+        *callback = 0;
+        callback[1] = 0;
         long long buf;
         bnet_JobQueueSet_Push_dd9e0(bnet_GetCallbackQueue(&buf), &rec);
         if (rec.fn)

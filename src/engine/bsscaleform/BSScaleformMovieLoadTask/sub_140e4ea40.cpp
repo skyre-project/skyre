@@ -27,7 +27,7 @@ extern "C" void GFxTextFormat_dtor(void* p);  // 140d403b0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
 extern "C" u64 GetWideStringLength_40870(void* p);  // 140e40870
-extern "C" void GFxParagraphFormatter_InitCustomWordWrapping(void* a1);  // 140e4e8c0
+extern "C" void GFxParagraphFormatter_InitCustomWordWrapping(void* self);  // 140e4e8c0
 extern "C" unsigned sub_140e2fcb0(unsigned a, unsigned b, int c);
 extern "C" void GFxTextLineBuffer_TextLineAllocator_FreeLine(void* pool, void* buf);  // 140e32fc0
 extern "C" void* sub_140e2f760(void* pool, unsigned size, int flag);

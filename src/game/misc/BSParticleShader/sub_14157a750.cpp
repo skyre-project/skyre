@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_14157a750_otherSub) == 0x198, "Struct_14157a750_othe
 extern "C" char* DAT_1420cff48;
 extern "C" char DAT_1420d0030[];
 extern "C" char DAT_1420d00b0[];
-extern "C" void NiTransform_ToCameraRelativeMatrix(void* out, const void* a5);  // 1415170c0
+extern "C" void NiTransform_ToCameraRelativeMatrix(void* out, const void* transform);  // 1415170c0
 extern "C" __int64 D3DXMatrixTranspose_a9c78(void* out, void* in);  // 1415a9c78
 extern "C" __int64 D3DXMatrixMultiplyTranspose(void* out, void* a, void* b);  // 1415a9c9c
 

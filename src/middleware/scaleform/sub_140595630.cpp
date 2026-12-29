@@ -4,8 +4,8 @@
 #include "global_names.h"  // global names
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" unsigned long long BNETRequester_StartRequest_f50c0(long long a1, unsigned int a2, char* a3, int a4);  // 1405f50c0
-extern "C" long long BSPlatform_BSBethesdaPlatform_QuerySubscribed_556f0(void* a1, void* a2);  // 1412556f0
+extern "C" unsigned long long BNETRequester_StartRequest_f50c0(long long a1, unsigned int requestCode, char* a3, int a4);  // 1405f50c0
+extern "C" long long BSPlatform_BSBethesdaPlatform_QuerySubscribed_556f0(void* self, void* a2);  // 1412556f0
 extern "C" void* DAT_1432049c0;
 
 extern "C" void sub_140595630(void* unusedArg /* src: GUESS (low) */, void** a2) {

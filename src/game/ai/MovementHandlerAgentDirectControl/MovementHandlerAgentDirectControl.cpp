@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_1407a2f40_self) == 0x68, "Struct_1407a2f40_self layo
 }
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
-extern "C" float crt_fmodf(float a0, float a1);
+extern "C" float crt_fmodf(float numerator, float denominator);
 // 1415a988e
 namespace {
 

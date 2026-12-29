@@ -18,7 +18,7 @@ extern "C" char DAT_1420ced68[];
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
-extern "C" unsigned char BSPathing_CheckLineOfSight_bae60(Pathing* a1, void* from, void* to, void* hit, Opaque_1411bae60_ctxRef* a5);
+extern "C" unsigned char BSPathing_CheckLineOfSight_bae60(Pathing* self, void* from, void* to, void* hit, Opaque_1411bae60_ctxRef* a5);
 extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* out, const float* pos, void* ref);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 

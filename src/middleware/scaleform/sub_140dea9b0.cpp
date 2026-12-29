@@ -52,8 +52,8 @@ extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void GArrayData_GPtr_FuncTreeItem_Resize(void* a1, void* a2, unsigned long long a3);  // 140deb590
-extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+extern "C" void GArrayData_GPtr_FuncTreeItem_Resize(void* self, void* heapOwner, unsigned long long size);  // 140deb590
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 
 extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsigned idLo, long long elapsed) {
     EnterCriticalSection(&self->unk70);

@@ -69,10 +69,10 @@ static_assert(sizeof(Struct_14080c820_lookupId) == 0xD8, "Struct_14080c820_looku
 }
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" float BGSExplosion_GetOuterRadius(const BGSExplosion* a1);  // 140261290
+extern "C" float BGSExplosion_GetOuterRadius(const BGSExplosion* self);  // 140261290
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void* CombatAimController_ctor_09ee0(void* a1, void* a2, int a3);  // 140809ee0
-extern "C" float CombatUtilities_CalculateProjectileSpeed(Actor* a1, BGSProjectile* a2);  // 140867610
+extern "C" void* CombatAimController_ctor_09ee0(void* self, void* a2, int a3);  // 140809ee0
+extern "C" float CombatUtilities_CalculateProjectileSpeed(Actor* self, BGSProjectile* a2);  // 140867610
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* vtbl_141943f48[];
 extern "C" float DAT_1420a1f48;
@@ -286,11 +286,11 @@ __forceinline void ReleaseObj(void* o) {
 }
 }
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" void CombatProjectileAimController_CalculateReleaseLocation(void* self, float* pos, float a3, float* out);  // 14080d060
+extern "C" void CombatProjectileAimController_CalculateReleaseLocation(void* self, float* pos, float angle, float* out);  // 14080d060
 extern "C" float* CombatUtilities_GetTargetAttackLocation(float* out, TESObjectREFR* obj, int mode);  // 140866d90
 extern "C" float CombatUtilities_FindAngleOfProjectile_67700(float p1, float p2, float p3, float p4, char p5);  // 140867700
 extern "C" float CombatUtilities_ComputeProjectileTime(float a, float b, float c);  // 140867870
-extern "C" float CombatUtilities_CalculateAnticipatedLocationAndHeading(float* a1, float a2, float* a3);  // 140869190
+extern "C" float CombatUtilities_CalculateAnticipatedLocationAndHeading(float* self, float dt, float* outRot);  // 140869190
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" unsigned int DAT_1420a3088;
 extern "C" float DAT_1420a30a0;

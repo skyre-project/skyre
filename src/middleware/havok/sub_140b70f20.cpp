@@ -14,11 +14,11 @@ static_assert(sizeof(Struct_140b70f20_a1) == 0x10, "Struct_140b70f20_a1 layout")
 extern "C" void ReserveHashCapacity(void* a, void* b, unsigned int c);  // 140b71680
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140b70f20(Struct_140b70f20_a1* a1, unsigned int a2) {
-    a1->unk0C = 0xFFFFFFFF;
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    if (a2)
-        ReserveHashCapacity(a1, hkContainerHeapAllocator_s_alloc, a2);
-    return a1;
+extern "C" void* sub_140b70f20(Struct_140b70f20_a1* filter /* src: GUESS (medium) */, unsigned int numElements /* src: GUESS (medium) */) {
+    filter->unk0C = 0xFFFFFFFF;
+    filter->unk00 = 0;
+    filter->unk08 = 0;
+    if (numElements)
+        ReserveHashCapacity(filter, hkContainerHeapAllocator_s_alloc, numElements);
+    return filter;
 }

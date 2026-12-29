@@ -108,7 +108,7 @@ extern "C" int DAT_143271428;
 extern "C" float DAT_141867468;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3);  // 140c05d80
+extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* entry, __int64 input, __int64 output);  // 140c05d80
 extern "C" void hkpContinuousSimulation_addToiEvent(char* a1, char* a2, char* a3);  // 1410d5be0
 
 namespace {
@@ -133,7 +133,7 @@ struct AgentTrack {
 };
 }  // namespace
 
-extern "C" void sub_1410d5280(hkpContinuousSimulation* a1, hkpSimulationIsland* a2, hkpProcessCollisionInput* a3) {
+extern "C" void sub_1410d5280(hkpContinuousSimulation* a1, hkpSimulationIsland* a2, hkpProcessCollisionInput* input /* src: GUESS (medium) */) {
     Struct_1410d5280_tls* tls = (Struct_1410d5280_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d5280_cursor* cursor = (Struct_1410d5280_cursor*)tls->unk08;
     if ((uint64_t)cursor < tls->unk18) {
@@ -174,21 +174,21 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* a1, hkpSimulationIsland* 
                         _mm_prefetch(entry->unk08, _MM_HINT_T0);
                         _mm_prefetch((const char*)&((Struct_1410d5280_entry_b*)entry)->unk80[0], _MM_HINT_T0);
 
-                        Struct_1410d5280_inputSlot* inputSlot = (Struct_1410d5280_inputSlot*)&((Struct_1410d5280_dispatcher_el*)&a3->dispatcher->collisionQualityInfo[0].keepContact)[(__int64)(entry->unk10)];
-                        *(long long*)&a3->collisionQualityInfo = (__int64)inputSlot;
-                        a3->createPredictiveAgents = inputSlot->unk10;
+                        Struct_1410d5280_inputSlot* inputSlot = (Struct_1410d5280_inputSlot*)&((Struct_1410d5280_dispatcher_el*)&input->dispatcher->collisionQualityInfo[0].keepContact)[(__int64)(entry->unk10)];
+                        *(long long*)&input->collisionQualityInfo = (__int64)inputSlot;
+                        input->createPredictiveAgents = inputSlot->unk10;
 
                         collector.cur = collector.buf;
                         collector.earlyOutDistance = *(float*)&initBits;
                         collector.field_3090 = 0;
 
-                        hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)a3, (__int64)&collector);
+                        hkAgentNnMachine_ProcessAgent((__m128*)entry, (__int64)input, (__int64)&collector);
                         if (hkOutOfMemoryState == 1) {
                             goto done;
                         }
                         if (collector.cur != collector.buf) {
                             hkpContactMgr* agent = (hkpContactMgr*)entry->unk08;
-                            agent->processContactImpl((void*)bodyA, (void*)bodyB, a3, &collector);
+                            agent->processContactImpl((void*)bodyA, (void*)bodyB, input, &collector);
                         }
                         if (collector.earlyOutDistance != maxDist) {
                             hkpContinuousSimulation_addToiEvent((char*)a1, (char*)&collector, (char*)entry);

@@ -3,8 +3,8 @@
 #include "types/hkpConstraintInstance.h"
 #include "types/ahkpWorld.h"
 #include "types/hkpWorld.h"
-extern "C" void hkpWorldCallbackUtil_fireConstraintRemoved(hkpWorld* param_1, void* param_2);  // 140b6ab00
-extern "C" void hkpConstraintCallbackUtil_fireConstraintRemoved(long long param_1);  // 140b822b0
+extern "C" void hkpWorldCallbackUtil_fireConstraintRemoved(hkpWorld* self, void* constraint);  // 140b6ab00
+extern "C" void hkpConstraintCallbackUtil_fireConstraintRemoved(long long constraint);  // 140b822b0
 extern "C" long long hkpWorldConstraintUtil_removeConstraint(char* self);  // 140b82cc0
 
 extern "C" long long sub_140b5e940(hkpWorld* self_, hkpConstraintInstance* constraint) {

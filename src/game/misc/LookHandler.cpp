@@ -87,9 +87,9 @@ extern "C" char* sub_1407b1790(char* self, char* other);
 extern "C" float* NiQuaternion_UnitInverse(float* out, const float* in);  // 140ef8d30
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" bool Actor_IsOnHorse(char* self);  // 140285a30
-extern "C" void Actor_AdjustLookPitch(char* a1, float v);  // 140693050
+extern "C" void Actor_AdjustLookPitch(char* self, float v);  // 140693050
 extern "C" void Actor_ModHeading(char* a, float f);  // 140674210
-extern "C" bool sub_1407b5200(void* a1, void* a2);
+extern "C" bool sub_1407b5200(void* self, void* entry);
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
 struct Actor;
 struct ActorState;

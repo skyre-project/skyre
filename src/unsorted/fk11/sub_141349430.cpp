@@ -44,8 +44,8 @@ struct Struct_141349430_strDst {
 static_assert(sizeof(Struct_141349430_strDst) == 0x18, "Struct_141349430_strDst layout");
 }
 
-extern "C" void* std_vector_Emplace_reallocate_44a70(void* a1, void* a2, const void* a3);  // 141344a70
-extern "C" void FixedString_Append_47460(void* a1, const char* a2, unsigned long long a3);  // 141347460
+extern "C" void* std_vector_Emplace_reallocate_44a70(void* self, void* place, const void* event);  // 141344a70
+extern "C" void FixedString_Append_47460(void* self, const char* text, unsigned long long length);  // 141347460
 
 extern "C" void sub_141349430(Struct_141349430_a1* list /* src: GUESS (low) */, Struct_141349430_a2* entry /* src: GUESS (low) */) {
     Struct_141349430_end* end = (Struct_141349430_end*)list->unk08;

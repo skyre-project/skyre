@@ -33,14 +33,14 @@ extern "C" void TESCondition_Load(void*, TESFile*);  // 1404a6870
 
 static inline void bsw4(void* q) { *(unsigned*)q = _byteswap_ulong(*(unsigned*)q); }
 
-extern "C" char sub_1401483b0(Effect* param_1, TESFile* param_2) {  // src: GUESS (confidence: low) (read off the code: param_1 -> Effect)
-    Struct_1401483b0_r* r   = (Struct_1401483b0_r*)param_1;
-    TESFile* ctx = param_2;
+extern "C" char sub_1401483b0(Effect* self /* src: GUESS (medium) */, TESFile* apFile /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: self -> Effect)
+    Struct_1401483b0_r* r   = (Struct_1401483b0_r*)self;
+    TESFile* ctx = apFile;
 
-    int tag = param_2->GetCurrentSubRecordType();
+    int tag = apFile->GetCurrentSubRecordType();
     switch (tag) {
     case 0x41445443: {                     // 'CTAD'
-        TESCondition_Load((char*)&r->conditions, param_2);
+        TESCondition_Load((char*)&r->conditions, apFile);
         return 1;
     }
     case 0x54494645: {                     // 'EFIT'
@@ -56,24 +56,24 @@ extern "C" char sub_1401483b0(Effect* param_1, TESFile* param_2) {  // src: GUES
             if (flag != 0 && ctx->actualChunkSize < 0xc) {
                 bsw4(&loc[0]); bsw4(&loc[1]); bsw4(&loc[2]);
             }
-            param_2->ReadData(loc, 0xc);
+            apFile->ReadData(loc, 0xc);
             if ((*(char*)&ctx->isBigEndian) != 0) {
                 bsw4(&loc[0]); bsw4(&loc[1]); bsw4(&loc[2]);
             }
             *(unsigned*)&((Struct_1401483b0_r_2*)r)->unk04 = loc[1];
             *(float*)r = (float)(int)loc[0];
             r->unk08 = loc[2];
-            EffectItem_RecalculateRawCost(param_1);
+            EffectItem_RecalculateRawCost(self);
             return 1;
         } else {
             if (flag != 0 && ctx->actualChunkSize < 0xc) {
                 bsw4(r); bsw4((char*)&((Struct_1401483b0_r_2*)r)->unk04); bsw4((char*)&r->unk08);
             }
-            param_2->ReadData(param_1, 0xc);
+            apFile->ReadData(self, 0xc);
             if ((*(char*)&ctx->isBigEndian) != 0) {
                 bsw4(r); bsw4((char*)&((Struct_1401483b0_r_2*)r)->unk04); bsw4((char*)&r->unk08);
             }
-            EffectItem_RecalculateRawCost(param_1);
+            EffectItem_RecalculateRawCost(self);
             return 1;
         }
     }

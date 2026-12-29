@@ -24,7 +24,7 @@ struct ArrData {
 }
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" char* hkbCharacter_activate(hkbCharacter* a1);  // 140ad7a00
+extern "C" char* hkbCharacter_activate(hkbCharacter* self);  // 140ad7a00
 extern "C" void** DAT_1420bce08;
 
 extern "C" void sub_140ad9590(Struct_140ad7a00* a1, hkbCharacter* a2, bool a3) {

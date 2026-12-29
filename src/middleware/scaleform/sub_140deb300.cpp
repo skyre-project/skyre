@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140deb300_self) == 0x18, "Struct_140deb300_self layo
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140deb300(Struct_140deb300_self* self, void* a2, unsigned long long n) {
+extern "C" void sub_140deb300(Struct_140deb300_self* self, void* val /* src: GUESS (low) */, unsigned long long n) {
     void** slot = (void**)self;
     void* v4 = *slot;
     unsigned long long v6 = 0;
@@ -33,7 +33,7 @@ extern "C" void sub_140deb300(Struct_140deb300_self* self, void* a2, unsigned lo
             return;
         }
         int flag = 2;
-        *slot = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, sz, &flag);
+        *slot = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, val, sz, &flag);
     }
     self->unk10 = v6;
 }

@@ -76,7 +76,7 @@ extern "C" void BSScript_IFunction_dtor_aa390(void* p);  // 1414aa390
 extern "C" void BSScript_ParameterArray_Init(void* p);  // 1414dcfd0
 extern "C" void BSScript_Internal_VDescTable_RemoveTable(s64* slot);  // 1414dd0d0
 extern "C" void sub_1414a3130(void* p);
-extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScript__ByteCode__PackedInstructionStream* a1);  // 1414a3150
+extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScript__ByteCode__PackedInstructionStream* self);  // 1414a3150
 extern "C" void BSScript_ByteCode_PackedInstructionStream_Adopt(void* dst, void* src);  // 1414a3170
 extern "C" void BSScript_Internal_VDescTable_Adopt(void* dst, void* src);  // 1414dd140
 extern "C" char vtbl_141b2e990[];
@@ -165,7 +165,7 @@ struct Tmp {
 };
 }
 extern "C" unsigned char BSScript_Internal_VirtualMachine_StartScriptExecution(void* owner /* src: GUESS (low) */, void* func /* src: GUESS (medium) */);  // 1414ba260
-extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* a1, unsigned int a2);  // 1414a3350
+extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* self, unsigned int targetOffset);  // 1414a3350
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

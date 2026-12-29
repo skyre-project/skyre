@@ -4,7 +4,7 @@
 #include "types/GVClass_141a2ddb8.h"
 #include <windows.h>
 
-extern "C" unsigned char GFxMovieDataDef_TranslateFrameString(void* self, void* a2, void* a3, bool a4);  // 140d82a30
+extern "C" unsigned char GFxMovieDataDef_TranslateFrameString(void* self, void* label, void* frame, bool canBeNumber);  // 140d82a30
 
 extern "C" unsigned char sub_140d80830(GVClass_141a2ddb8* self, void* label, void* frameNumber, bool translateNumbers) {
     GFxMovieDataDef__LoadTaskData* unk40 = (GFxMovieDataDef__LoadTaskData*)self->unk40;

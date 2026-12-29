@@ -52,13 +52,13 @@ extern "C" char DAT_141afa1e0[];
 extern "C" char DAT_141afa1f8[];
 extern "C" char DAT_141afa208[];
 
-extern "C" void* bnet_Request_AddAgentHeader_71570(char* a1);  // 141371570
+extern "C" void* bnet_Request_AddAgentHeader_71570(char* self);  // 141371570
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" char JsonWriter_BeginObject_Named(char* self, const char* a2);  // 141300ff0
+extern "C" char JsonWriter_BeginObject_Named(char* self, const char* text);  // 141300ff0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
@@ -67,14 +67,14 @@ extern "C" unsigned long long bnet_StringLength(void* s);  // 14128eb90
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 
-extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* a3, SP* a4) {
+extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* a3, SP* callback /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(result, 10, str_ugcmodsV1PartnerVerifiedCreator, 1, 0, 0);
     result->unk00 = bnet_Mods_VerifiedCreatorCheckRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&result->unk21FB8);
-    result->unk23028 = a4->p;
-    result->unk23030 = a4->c;
-    a4->p = 0;
-    a4->c = 0;
+    result->unk23028 = callback->p;
+    result->unk23030 = callback->c;
+    callback->p = 0;
+    callback->c = 0;
     result->unk23038 = 0;
     bnet_Request_AddAgentHeader_71570((char*)result);
     void* v15 = wstr_ApplicationJson;

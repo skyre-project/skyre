@@ -52,26 +52,27 @@ struct Struct_140dedb80_a1 {
 static_assert(sizeof(Struct_140dedb80_a1) == 0x158, "Struct_140dedb80_a1 layout");
 }
 
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GMatrix2D_SetInverse(unsigned long long* self, float* m);  // 140d03ac0
-extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
-extern "C" long long GMatrix2D_SetRectToParl(long long a1, float a2, float a3, float a4, float a5, float* a6);  // 140d03e50
+extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
+extern "C" long long GMatrix2D_SetRectToParl(long long self, float left, float top, float right, float bottom, float* parallelogram);  // 140d03e50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define F(o) (*(float*)(a1 + (o)))
 
 extern "C" long long sub_140dedb80(Struct_140dedb80_a1* self) {
     bool v2 = self->unk38 == 1.0f && self->unk3C == 0.0f && self->unk44 == 0.0f && self->unk48 == 1.0f;
     self->unk64 = v2;
-    unsigned long long v72[3];  // 0x18-byte matrix-like object
-    GFxMatrix2D_SetIdentity(v72);
-    GMatrix2D_SetInverse(v72, &self->unk20);
-    self->unk78 = v72[0];
-    self->unk80 = v72[1];
-    self->unk88 = ((unsigned int*)v72)[4];
-    self->unk8C = ((unsigned int*)v72)[5];
-    GFxMatrix2D_SetIdentity(v72);
-    GMatrix2D_SetInverse(v72, &self->unk38);
-    GMatrix2D_Append((float*)&self->unk78, (float*)v72);
+    unsigned long long matrix[3];  // 0x18-byte matrix-like object
+    GFxMatrix2D_SetIdentity(matrix);
+    GMatrix2D_SetInverse(matrix, &self->unk20);
+    self->unk78 = matrix[0];
+    self->unk80 = matrix[1];
+    self->unk88 = ((unsigned int*)matrix)[4];
+    self->unk8C = ((unsigned int*)matrix)[5];
+    GFxMatrix2D_SetIdentity(matrix);
+    GMatrix2D_SetInverse(matrix, &self->unk38);
+    GMatrix2D_Append((float*)&self->unk78, (float*)matrix);
 
     float unk10 = self->unk10;
     float unk14 = self->unk14;

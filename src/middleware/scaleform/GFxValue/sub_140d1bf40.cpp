@@ -64,8 +64,8 @@ static_assert(sizeof(Struct_140d1bf40_v9) == 0x10, "Struct_140d1bf40_v9 layout")
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
 
-extern "C" unsigned long long sub_140d1bf40(unsigned long long* a1, unsigned long long* a2) {
-    Struct_140d1bf40_v2* hashTable = (Struct_140d1bf40_v2*)*a1;
+extern "C" unsigned long long sub_140d1bf40(unsigned long long* table /* src: GUESS (low) */, unsigned long long* a2) {
+    Struct_140d1bf40_v2* hashTable = (Struct_140d1bf40_v2*)*table;
     if (!hashTable) return 0xFFFFFFFFFFFFFFFFull;
     unsigned long long unk08 = hashTable->unk08;
     unsigned long long homeSlot = (unsigned long long)((Struct_140d1bf40_a2*)(*(unsigned long long*)*a2))->unk14 & unk08;
@@ -88,7 +88,7 @@ extern "C" unsigned long long sub_140d1bf40(unsigned long long* a1, unsigned lon
         unk00 = entry->unk00;
         if (unk00 == 0xFFFFFFFFFFFFFFFFull)
             return 0xFFFFFFFFFFFFFFFFull;
-        hashTable = (Struct_140d1bf40_v2*)*a1;
+        hashTable = (Struct_140d1bf40_v2*)*table;
         entry = (Struct_140d1bf40_v9*)&((Struct_140d1bf40_unk10_el*)(&hashTable->unk10))[unk00];
     }
     return unk00;

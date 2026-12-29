@@ -19,6 +19,7 @@ extern "C" char* hkCachedHashMap_getValue(char* a, char* b);  // 140ab5aa0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140b2e960(hkTypeInfoRegistry* self, Struct_140b2e960_mergeFrom* mergeFrom /* name src: FO4_PDB */) {
     char* unk10 = (char*)&mergeFrom->unk10;
     char* v4 = hkCachedHashMap_getIterator_b59a0(unk10);
@@ -26,8 +27,8 @@ extern "C" bool* sub_140b2e960(hkTypeInfoRegistry* self, Struct_140b2e960_mergeF
     bool* result = (bool*)hkCachedHashMap_isValid(unk10, (char*)&v8, v4);
     while (v8) {
         char* typeInfo = hkCachedHashMap_getValue(unk10, v4);
-        char* v7 = hkCachedHashMap_getKey(unk10, v4);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->map, v7, typeInfo);
+        char* key = hkCachedHashMap_getKey(unk10, v4);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->map, key, typeInfo);
         v4 = hkCachedHashMap_hkStringMapOperations_getNext(unk10, v4);
         result = (bool*)hkCachedHashMap_isValid(unk10, (char*)&v8, v4);
     }

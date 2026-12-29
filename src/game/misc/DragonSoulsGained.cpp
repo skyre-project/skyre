@@ -28,7 +28,7 @@ extern "C" long long sub_1406c7770(BSTEventSource*, long long);
 struct Opaque_1406c44c0_eventSource;
 // Opaque_1406c44c0_event: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406c44c0_event;
-extern "C" long long BSTEventSource_RemoveListener_c7950(void* a1, Opaque_1406c44c0_event* a2);
+extern "C" long long BSTEventSource_RemoveListener_c7950(void* self, Opaque_1406c44c0_event* a2);
 
 // sub_1406c7680  name: DragonSoulsGained::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_1406c7680: thread-safe (magic static) lazy init getter; returns &DAT_143243c30

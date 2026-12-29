@@ -109,26 +109,26 @@ extern "C" float DAT_14331c458[3];
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" bool TESDataHandler_IsFormIDCreated(void* a, unsigned key);  // 1401c3680
 extern "C" char* TESDataHandler_CreateFormOfType(unsigned char idx);  // 1401c20f0
-extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fb910(char* self, char* p2, unsigned int p3, unsigned int p4);  // 1401fb910
+extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fb910(char* self, char* form, unsigned int p3, unsigned int p4);  // 1401fb910
 extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fba60(char* self, char* p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6);  // 1401fba60
-extern "C" bool BSTScatterTable_int_int_InsertOrAssign(char* a1, unsigned* a2, unsigned* a3, void* a4);  // 140293160
+extern "C" bool BSTScatterTable_int_int_InsertOrAssign(char* table, unsigned* key, unsigned* value, void* a4);  // 140293160
 extern "C" bool TESObjectREFR_IsReferenceFormType(unsigned type);  // 1402e3a80
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(char* a);  // 1402e4b10
 extern "C" char* TESWorldSpace_GetCellFromWorldCoord(char* ws, float* pos);  // 14030e8d0
 extern "C" unsigned* BGSChangeFlags_GetUnrevertibleChanges(unsigned* a1, unsigned a2, unsigned a3, int a4, bool a5);  // 140612e20
-extern "C" unsigned long long* BGSSaveLoadChangesMap_GetChangeBuffer(char* self, unsigned long long* a2, unsigned a3);  // 1406134a0
+extern "C" unsigned long long* BGSSaveLoadChangesMap_GetChangeBuffer(char* self, unsigned long long* outValue, unsigned key);  // 1406134a0
 extern "C" void SaveGameWarning(const char* fmt, ...);  // 140614100
-extern "C" void BGSSaveLoadFormIDMap_Swap(char* a1, char* a2);  // 140615110
+extern "C" void BGSSaveLoadFormIDMap_Swap(char* lhs, char* rhs);  // 140615110
 extern "C" void BGSSaveLoadGame_ClearForm(BGSSaveLoadGame* ctx, TESForm* form);  // 140617df0
-extern "C" void BGSSaveLoadGame_DeleteForm(long long a1, char* a2);  // 140617f50
-extern "C" unsigned char ReferenceInitialData_GetLocationCellAndWorld(char* a1, char** a2, char** a3);  // 140620360
-extern "C" unsigned char ReferenceInitialData_GetOriginalLocationCellAndWorld(char* a1, void** a2, void** a3);  // 140620450
+extern "C" void BGSSaveLoadGame_DeleteForm(long long a1, char* apForm);  // 140617f50
+extern "C" unsigned char ReferenceInitialData_GetLocationCellAndWorld(char* self, char** a2, char** a3);  // 140620360
+extern "C" unsigned char ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, void** a2, void** a3);  // 140620450
 extern "C" int BGSSaveLoadInitialData_GetInitialDataType(unsigned int a1, unsigned int a2, int a3);  // 1406205b0
 extern "C" unsigned int BGSSaveLoadInitialData_LoadInitialDataStruct_206b0(NiBinaryStream* a1, unsigned int a2, int a3, char* a4);  // 1406206b0
 extern "C" long long BGSSaveLoadInitialData_LoadInitialDataStruct_208f0(void* a1, int a2, void* a3);  // 1406208f0
 extern "C" char* BGSSaveLoadInitialData_CreateReference(unsigned a1, char* a2, char* a3);  // 1406218e0
 extern "C" void sub_1406314b0(char* self, int key, int val);
-extern "C" void BGSSaveLoadReferencesMap_AddReference(char* a1, unsigned a2, int a3, void* a4);  // 140631970
+extern "C" void BGSSaveLoadReferencesMap_AddReference(char* self, unsigned key, int value, void* a4);  // 140631970
 extern "C" unsigned int BGSSaveLoadFormInfo_GetFormType(char* a);  // 140632d80
 extern "C" char* BGSLoadFormData_GetForm(char* self);  // 140637490
 namespace {
@@ -201,15 +201,15 @@ static_assert(sizeof(Struct_140615690_old) == 0x30, "Struct_140615690_old layout
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_1417f63c0[];
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void BGSConstructFormsInAllFilesMap_Clear(char* a1);  // 1401fb720
-extern "C" void BGSConstructFormsInAllFilesMap_AddForm(char* a1, char* a2, int a3);  // 1401fb790
-extern "C" bool BGSChangeFlags_ReduceToForcedChanges(int* a1, char* a2);  // 140612d50
-extern "C" unsigned long long BGSReconstructFormsInAllFilesMap_ReconstructForms(void* a1, unsigned char a2);  // 140612e70
-extern "C" void* BGSSaveLoadChangesMap_ctor(void* a1);  // 140613000
-extern "C" long long BGSSaveLoadChangesMap_dtor(char* a1);  // 140613050
+extern "C" void BGSConstructFormsInAllFilesMap_Clear(char* self);  // 1401fb720
+extern "C" void BGSConstructFormsInAllFilesMap_AddForm(char* self, char* form, int a3);  // 1401fb790
+extern "C" bool BGSChangeFlags_ReduceToForcedChanges(int* self, char* form);  // 140612d50
+extern "C" unsigned long long BGSReconstructFormsInAllFilesMap_ReconstructForms(void* self, unsigned char a2);  // 140612e70
+extern "C" void* BGSSaveLoadChangesMap_ctor(void* self);  // 140613000
+extern "C" long long BGSSaveLoadChangesMap_dtor(char* self);  // 140613050
 extern "C" void BGSSaveLoadChangesMap_AddChangeFlags(char* self, int key, unsigned flags);  // 140613570
 extern "C" char BGSSaveLoadChangesMap_RemoveChanges(char* self, int key);  // 140613850
-extern "C" bool BGSSaveLoadGame_HandleUnrevertibleChanges(long long a1, char** a2, unsigned a3, bool a4);  // 14061a250
+extern "C" bool BGSSaveLoadGame_HandleUnrevertibleChanges(long long a1, char** refHandle, unsigned changeFlags, bool allowReport);  // 14061a250
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void* self);  // 140637850
@@ -438,10 +438,10 @@ struct Struct_1406167c0_tls {
 };
 static_assert(sizeof(Struct_1406167c0_tls) == 0x678, "Struct_1406167c0_tls layout");
 }
-extern "C" void* BGSReconstructFormsInAllFilesMap_ctor(void* a1);  // 140612e40
+extern "C" void* BGSReconstructFormsInAllFilesMap_ctor(void* self);  // 140612e40
 extern "C" void sub_140612e60(__int64 aw1);
-extern "C" char BGSSaveLoadGame_LoadForm(char* a1, TESForm* a2, char* a3);  // 140616160
-extern "C" void BGSSaveLoadReferencesMap_LoadReferencesForCell(char* a1, TESObjectCELL* a2, char* a3);  // 140631ce0
+extern "C" char BGSSaveLoadGame_LoadForm(char* self, TESForm* form, char* a3);  // 140616160
+extern "C" void BGSSaveLoadReferencesMap_LoadReferencesForCell(char* self, TESObjectCELL* cell, char* loaded);  // 140631ce0
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct SubArray {
@@ -576,10 +576,10 @@ extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e0
 extern "C" char BGSSaveLoadChangesMap_GetChanges(char* self, int key, void* arg);  // 1406132c0
 extern "C" void BGSSaveLoadChangesMap_SetChanges(char* self, int key, void* a3);  // 1406137b0
 extern "C" void BGSSaveLoadReferencesMap_RemoveMovedReference(char* self, unsigned int formId);  // 14061b640
-extern "C" long long sub_140621060(BGSLoadFormBuffer* a1, TESForm* a2, unsigned a3);
+extern "C" long long sub_140621060(BGSLoadFormBuffer* self, TESForm* a2, unsigned flags);
 extern "C" void KeyedIntArrayMap_RemoveValue(char* self, unsigned int id1, unsigned int id2);  // 1406315e0
 extern "C" void BGSSaveLoadReferencesMap_RemoveReference(char* self, unsigned int id1, unsigned int id2, void* pos);  // 140631b90
-extern "C" void BGSUnloadedFormBuffer_FillLoadFormBuffer(void* a1, BGSLoadFormBuffer* a2);  // 14063ad10
+extern "C" void BGSUnloadedFormBuffer_FillLoadFormBuffer(void* self, BGSLoadFormBuffer* loadState);  // 14063ad10
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 namespace {
 // Struct_1406170c0_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -783,18 +783,18 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 extern "C" unsigned int TESObjectCELL_GetDetachTime(char* a);  // 1402be600
-extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(long long* param_1, void* param_2, char param_3);  // 1402dfbd0
+extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(long long* self, void* param_2, char forceCommit);  // 1402dfbd0
 extern "C" bool BSTScatterTable_Insert_140613a40(Map* m, const unsigned* key, const Val* val, void* a4);
-extern "C" unsigned int LoadVariableSizedValueFromBuffer(void* a1, void* a2);  // 140614440
-extern "C" void BTreeNode_InsertRecursive_1a8f0(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, char a8);  // 14061a8f0
+extern "C" unsigned int LoadVariableSizedValueFromBuffer(void* src, void* out);  // 140614440
+extern "C" void BTreeNode_InsertRecursive_1a8f0(void* a1, void* node, void* splitPending, void* promoted, void* key, void* value, void* a7, char a8);  // 14061a8f0
 extern "C" char* BGSSaveLoadUtilities_ScrapBuffer_4096_ctor(char* self, unsigned int size);  // 14061ad20
-extern "C" void* sub_14061ae10(char* a1);
+extern "C" void* sub_14061ae10(char* self);
 extern "C" void sub_14061b120(char* self);
-extern "C" int BGSSaveLoadHistory_AddNote(__int64 a1, const char* a2, ...);  // 14061f980
+extern "C" int BGSSaveLoadHistory_AddNote(__int64 self, const char* fmt, ...);  // 14061f980
 extern "C" unsigned int BGSSaveLoadInitialData_GetInitialDataTypeDataSize(char* a);  // 140620690
-extern "C" void BGSUnloadedFormBuffer_CopyData(void* a1, void* a2, unsigned int a3);  // 14063ac50
-extern "C" unsigned char* BGSUnloadedFormBuffer_Initialize(void** a1, void* a2, unsigned a3, unsigned a4, char a5);  // 14063b0a0
-extern "C" unsigned int BGSUnloadedFormBuffer_GetUncompressedSize(unsigned char** a1);  // 14063b2a0
+extern "C" void BGSUnloadedFormBuffer_CopyData(void* self, void* dst, unsigned int dstCap);  // 14063ac50
+extern "C" unsigned char* BGSUnloadedFormBuffer_Initialize(void** self, void* a2, unsigned auiBufferSize, unsigned aeFormType, char aucVersion);  // 14063b0a0
+extern "C" unsigned int BGSUnloadedFormBuffer_GetUncompressedSize(unsigned char** self);  // 14063b2a0
 extern "C" unsigned long long Return0xFFFFFFFF_3b360(void* a1);  // 14063b360
 extern "C" long long Calendar_GetHoursPassed(char* self);  // 140646040
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -886,13 +886,13 @@ extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" BGSSaveLoadManager* DAT_143223e60;
 extern "C" unsigned DAT_141a41400;
-extern "C" int BGSSaveLoadManager_GetFullFileName(void* a1, const char* name, char* out);  // 14159aa60
+extern "C" int BGSSaveLoadManager_GetFullFileName(void* self, const char* name, char* out);  // 14159aa60
 extern "C" char BGSSaveLoadManager_GetMinorVersion(void* mgr);  // 140623460
 extern "C" int SaveGameDataToFileFunction(char* stream, void* p, unsigned n);  // 140614140
 extern "C" char* BGSSaveGameBuffer_ctor(char* a);  // 140639900
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned long long n, unsigned elem, int flag);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, int a3);  // 140639b90
-extern "C" long long BGSSaveGameBuffer_Save_39990(char* a1, char* a2);  // 140639990
+extern "C" long long BGSSaveGameBuffer_Save_39990(char* self, char* apFile);  // 140639990
 extern "C" void BGSSaveGameBuffer_dtor(char* self);  // 140639920
 extern "C" unsigned BGSSaveLoadGlobalData_SaveGlobalDataRange(char* a1, unsigned a2, unsigned a3);  // 14061b7e0
 extern "C" void* BGSSaveFormBuffer_ctor(char* self);  // 140639590
@@ -903,8 +903,8 @@ extern "C" void BGSSaveFormBuffer_SetHeader(char* self, unsigned key, unsigned f
 extern "C" void BGSSaveLoadChangesMap_SetChangeFlags(char* self, unsigned key, unsigned flags);  // 1406136a0
 extern "C" unsigned BGSSaveLoadInitialData_SaveInitialData(char* buf, char* form, unsigned flags);  // 140620bf0
 extern "C" void BGSSaveFormBuffer_Save(char* buf, char* stream);  // 1406395d0
-extern "C" long long sub_140614e70(char* a1, char* a2);
-extern "C" void BGSSaveLoadHistory_Save(char* a1, char* a2);  // 14061fbb0
+extern "C" long long sub_140614e70(char* self, char* a2);
+extern "C" void BGSSaveLoadHistory_Save(char* self, char* target);  // 14061fbb0
 namespace {
 // BSScrapArray as laid out in the retail frame: {alloc; data; cap; pad; size@0x18}.
 struct ScrapArr {

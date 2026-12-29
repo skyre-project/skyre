@@ -39,11 +39,11 @@ struct ScrapArray {
 };
 }
 
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool Actor_GetMount(char* self, char** out);  // 1406d32c0
 extern "C" unsigned int BinarySearchHandleByDistance(void* arr, unsigned* handle, float* pos, char* outFlag);  // 140764fd0
-extern "C" __int64 ProcessLists_GetActorsWithinRangeOfPointFilter_87c50(void* a1, void* a2, float a3, char* a4, __int64 a5, char a6);  // 140787c50
+extern "C" __int64 ProcessLists_GetActorsWithinRangeOfPointFilter_87c50(void* self, void* a2, float a3, char* a4, __int64 a5, char a6);  // 140787c50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0

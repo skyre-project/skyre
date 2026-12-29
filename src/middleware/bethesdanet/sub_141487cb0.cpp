@@ -36,10 +36,10 @@ extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, u
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
-extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* a2);  // 1413d4890
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
+extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* token);  // 1413d4890
 
-extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* a2, Struct_141487cb0_a3* object /* src: GUESS (low) */, void** a4) {
+extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, Struct_141487cb0_a3* object /* src: GUESS (low) */, void** a4) {
     void* unk10;
     const wchar_t* v10;
 
@@ -58,7 +58,7 @@ extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* a2, Struct_141487cb
     bnet_Request_AddMaskedField_d4330((long long)self, "token");
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
-    bnet_Request_AddHeader_d4890(self, a2);
+    bnet_Request_AddHeader_d4890(self, token);
     bnet_Request_AddHeader_d4050(self, "application/json");
     unk10 = object->unk10;
     if (object->unk20 == unk10)

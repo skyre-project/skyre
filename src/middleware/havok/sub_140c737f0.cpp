@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140c737f0_a1) == 0x28, "Struct_140c737f0_a1 layout")
 extern "C" DWORD DAT_14325a844;
 
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* map);  // 140aa6680
-extern "C" void hkVersionPatchManager_UidFromClassVersion_dtor(char* a1);  // 140c743a0
+extern "C" void hkVersionPatchManager_UidFromClassVersion_dtor(char* self);  // 140c743a0
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
 extern "C" void sub_140c737f0(hkVersionPatchManager* a1) {

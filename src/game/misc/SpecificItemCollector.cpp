@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1404043a0_tls) == 0x60, "Struct_1404043a0_tls layout
 }
 extern "C" char vtbl_141867650[];
 extern "C" bhkCollisionFilter* DAT_1421a3e00;  // class: bhkCollisionFilter (te: heap scan)
-extern "C" long long hkpClosestRayHitCollector_addRayHit(char* a1, char* a2, char* a3);  // 140b3a200
+extern "C" long long hkpClosestRayHitCollector_addRayHit(char* self, char* body, char* castCollectorOutput);  // 140b3a200
 extern "C" char DAT_1417fde30[];
 extern "C" DWORD DAT_14325a844;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80

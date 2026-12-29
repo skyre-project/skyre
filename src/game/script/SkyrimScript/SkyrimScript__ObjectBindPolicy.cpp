@@ -179,7 +179,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
 extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" void SkyrimScript_ObjectBindPolicy_InitScriptsImpl(SkyrimScript__ObjectBindPolicy* a1, unsigned long long a2, char* a3);  // 1409bd960
+extern "C" void SkyrimScript_ObjectBindPolicy_InitScriptsImpl(SkyrimScript__ObjectBindPolicy* self, unsigned long long thing, char* a3);  // 1409bd960
 namespace {
 struct SA {
     void* heap;
@@ -438,7 +438,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool BSScript_ObjectBindPolicy_ReadString(BSMemStorage* self, uint64_t* outString);  // 14148aba0
-extern "C" void sub_1409b2b40(char* a1, unsigned a2, unsigned a3, unsigned a4, void* const* a5, void* const* a6);
+extern "C" void sub_1409b2b40(char* table, unsigned keyA, unsigned keyB, unsigned keyC, void* const* srcA, void* const* srcB);
 namespace {
 inline void ReadNameInto(char* stream /* src: GUESS (high) */, char** dst /* src: GUESS (high) */) {
     unsigned long long raw = 0;  // src: GUESS (medium) raw read buffer
@@ -451,7 +451,7 @@ inline void ReadNameInto(char* stream /* src: GUESS (high) */, char** dst /* src
 }
 }
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void sub_1409b3140(char* a1, unsigned int a2, volatile signed __int32** a3, char** a4, char** a5);
+extern "C" void sub_1409b3140(char* self, unsigned int key, volatile signed __int32** newRef, char** a4, char** a5);
 namespace {
 // read one BSFixedString via sub_14148aba0 into a temporary, copy it, assign it into dst
 inline void ReadNameInto_1409be250(char* stream /* src: GUESS (high) */, char** dst /* src: GUESS (medium) */) {
@@ -464,11 +464,11 @@ inline void ReadNameInto_1409be250(char* stream /* src: GUESS (high) */, char** 
     BSFixedString_Release((clib::BSFixedString*)&raw);
 }
 }
-extern "C" unsigned sub_1409b3640(char* a1, unsigned a2, void* a3, void* a4);
-extern "C" unsigned sub_1409b37f0(char* a1, unsigned a2, void* const* a3, void* const* a4);
-extern "C" void sub_1409b3b60(char* a1, unsigned int a2, unsigned int a3, void* const* a4, void* const* a5);
-extern "C" void sub_1409b3e00(char* a1, unsigned int a2, unsigned int a3, void* const* a4, void* const* a5);
-extern "C" unsigned sub_1409b39a0(char* a1, unsigned a2, int a3, void* a4, void* a5);
+extern "C" unsigned sub_1409b3640(char* self, unsigned a2, void* a3, void* a4);
+extern "C" unsigned sub_1409b37f0(char* self, unsigned a2, void* const* a3, void* const* a4);
+extern "C" void sub_1409b3b60(char* a1, unsigned int a2, unsigned int key, void* const* str1Src, void* const* str2Src);
+extern "C" void sub_1409b3e00(char* map, unsigned int a2, unsigned int key, void* const* str1Src, void* const* str2Src);
+extern "C" unsigned sub_1409b39a0(char* self, unsigned id, int a3, void* a4, void* a5);
 namespace {
 // Reads one name from the stream and stores the resulting string into *dst.
 inline void ReadNameInto_1409be660(char* stream /* src: GUESS (medium) */, char** dst /* src: GUESS (medium) */) {
@@ -481,9 +481,9 @@ inline void ReadNameInto_1409be660(char* stream /* src: GUESS (medium) */, char*
     BSFixedString_Release((clib::BSFixedString*)&raw);
 }
 }
-extern "C" unsigned int sub_1409b48c0(char* a1, unsigned a2, void* const* a3, void* const* a4);
-extern "C" unsigned int sub_1409b4a70(char* a1, unsigned a2, void* const* a3, void* const* a4);
-extern "C" unsigned int sub_1409b4c20(char* a1, unsigned a2, void* const* a3, void* const* a4);
+extern "C" unsigned int sub_1409b48c0(char* self, unsigned a2, void* const* a3, void* const* a4);
+extern "C" unsigned int sub_1409b4a70(char* self, unsigned a2, void* const* a3, void* const* a4);
+extern "C" unsigned int sub_1409b4c20(char* self, unsigned a2, void* const* a3, void* const* a4);
 namespace {
 
 struct TagScope_1409beb10 {
@@ -529,7 +529,7 @@ __forceinline void ReadStreamString(void* stream, FixedStr& target) {
 }
 
 }
-extern "C" void sub_1409b51f0(char* self, int a2, unsigned a3, void* const* a4, void* const* a5);
+extern "C" void sub_1409b51f0(char* self, int tableKey, unsigned subKey, void* const* valueA, void* const* valueB);
 namespace {
 struct TagScope_1409beea0 {
     unsigned* p;
@@ -568,16 +568,16 @@ struct IAllocatorFunctor;
 struct Struct_1409bd960_scriptList;
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void sub_1409bf350(void* a1, void* a2, void* a3);
-extern "C" void sub_1409bf630(void* a1, void* a2, unsigned a3, void* a4, void* a5);
-extern "C" char BSScatterTable_Insert_bfad0(clib::BSTScatterTableBody* a1, unsigned long long* a2, Opaque_1409bfad0_value* a3);
+extern "C" void sub_1409bf350(void* array, void* head, void* tail);
+extern "C" void sub_1409bf630(void* self, void* entries, unsigned hash, void* key, void* outVal);
+extern "C" char BSScatterTable_Insert_bfad0(clib::BSTScatterTableBody* self, unsigned long long* key, Opaque_1409bfad0_value* value);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSScript_Object_Dtor(Rec* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(char* self);  // 14148ef60
 extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void** a);  // 141496d90
 extern "C" void** sub_141498b60(void** a1);
-extern "C" unsigned BSScript_MergedBoundScript_GetDiffType(void* a1);  // 141498c10
-extern "C" unsigned BSScript_MergedBoundScript_GetPropertyCount(void* a1);  // 141498c90
+extern "C" unsigned BSScript_MergedBoundScript_GetDiffType(void* self);  // 141498c10
+extern "C" unsigned BSScript_MergedBoundScript_GetPropertyCount(void* self);  // 141498c90
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_14198b890[];

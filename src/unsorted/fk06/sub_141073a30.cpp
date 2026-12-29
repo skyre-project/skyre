@@ -99,7 +99,7 @@ struct IAllocatorFunctor {
 
 typedef unsigned long long u64;
 
-extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* a1);  // 140aa0150
+extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* self);  // 140aa0150
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
@@ -113,7 +113,7 @@ extern "C" void ScrapHeapAllocator_Dtor(void* a);  // 140ce3f60
 extern "C" void DeallocateFromScrapHeap(char* a, __int64 aw2);  // 140ce3f90
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void bhkRagdollController_ClearAndFreeEntries(char* self);  // 14107a760
-extern "C" void bhkRagdollController_CollectBoneNodes(char* a1, void* a2, void* a3, void* a4, void* a5);  // 141074450
+extern "C" void bhkRagdollController_CollectBoneNodes(char* self, void* node, void* newBones, void* bones, void* nodes);  // 141074450
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];

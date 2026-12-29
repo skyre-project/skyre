@@ -72,10 +72,10 @@ extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" void GArrayDataBase_GASValue_Reserve_17520(void** a1, void* a2, unsigned long long a3);  // 140d17520
-extern "C" void GArrayData_GPtr_Resize_177d0(char* a1, long long a2, unsigned long long a3);  // 140d177d0
+extern "C" void GArrayDataBase_GASValue_Reserve_17520(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d17520
+extern "C" void GArrayData_GPtr_Resize_177d0(char* self, long long heapOwner, unsigned long long size);  // 140d177d0
 extern "C" void PagedStack_PopPage(void* a);  // 140d17220
-extern "C" void GArrayData_Resize_2dc40(long long* a1, unsigned long long a2);  // 140d2dc40
+extern "C" void GArrayData_Resize_2dc40(long long* self, unsigned long long size);  // 140d2dc40
 extern "C" char* DAT_143275ae0;
 
 extern "C" char sub_140d2da00(Struct_140d2da00_a1* environment /* src: GUESS (medium) */) {

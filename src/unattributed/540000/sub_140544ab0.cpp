@@ -84,8 +84,8 @@ extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" unsigned find_record_match(long long* param_1, long long* param_2, unsigned param_3, long long* param_4);  // 140544050
-extern "C" bool sub_140544ec0(char* a1, char* a2);
+extern "C" unsigned find_record_match(long long* records, long long* key, unsigned startIdx, long long* ctx);  // 140544050
+extern "C" bool sub_140544ec0(char* table, char* scrap);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

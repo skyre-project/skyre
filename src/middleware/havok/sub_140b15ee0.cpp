@@ -40,7 +40,7 @@ struct __declspec(align(16)) KeyframeInfo {
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
-extern "C" char* hkbBoneIndexArray_ctor(hkbBoneIndexArray* a1, hkbBoneIndexArray* a2);  // 140b16830
+extern "C" char* hkbBoneIndexArray_ctor(hkbBoneIndexArray* self, hkbBoneIndexArray* boneIndexArray);  // 140b16830
 
 extern "C" char vtbl_1419de6c8[];
 extern "C" char vtbl_1419e1648[];

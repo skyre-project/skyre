@@ -3,7 +3,7 @@
 #include "types/hkpConstrainedSystemFilter.h"
 #include "skd_derived.h"
 
-extern "C" void* hkpConstrainedSystemFilter_dtor_9bfc0(hkpConstrainedSystemFilter* a1, char a2);  // 140b9bfc0
+extern "C" void* hkpConstrainedSystemFilter_dtor_9bfc0(hkpConstrainedSystemFilter* self, char flags);  // 140b9bfc0
 
 extern "C" void* sub_140b9bc60(hkpShapeCollectionFilter* self, char flags) {
     return hkpConstrainedSystemFilter_dtor_9bfc0(SKD_DERIVED(hkpConstrainedSystemFilter, self), flags);

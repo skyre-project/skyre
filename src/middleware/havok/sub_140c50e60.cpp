@@ -45,7 +45,7 @@ extern "C" void* hkOstream_write_af170(void* a1, float f);  // 140aaf170
 extern "C" void hkaDefaultAnimatedReferenceFrame_extractMotion(const ExtractionInfo* info, const QsTransform* transform, __m128* prevOut, __m128* out);  // 140c51bc0
 extern "C" void hkaDefaultAnimatedReferenceFrame_sample(QsTransform* out, float time, const __m128* transforms, int numTransforms, float duration);  // 140c51d50
 
-extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedReferenceFrame* a1, const ExtractionInfo* a2) {
+extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedReferenceFrame* a1, const ExtractionInfo* options /* src: GUESS (medium) */) {
     int i = 0;
     *(unsigned int*)&a1->memSizeAndFlags = 0x1FFFF;
     (*(void**)a1) = vtbl_141a0c048;
@@ -53,16 +53,16 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
     a1->referenceFrameSamples.size = 0;
     a1->referenceFrameSamples.capacityAndFlags = 0x80000000u;
 
-    int numSamples = a2->numSamples;
+    int numSamples = options->numSamples;
     if (numSamples == -1)
-        numSamples = a2->numReferenceFrameTransforms;
+        numSamples = options->numReferenceFrameTransforms;
 
-    (*(__m128*)&a1->up.x) = a2->up;
-    (*(__m128*)&a1->forward.x) = a2->forward;
-    float duration = a2->duration;
+    (*(__m128*)&a1->up.x) = options->up;
+    (*(__m128*)&a1->forward.x) = options->forward;
+    float duration = options->duration;
     a1->duration = duration;
 
-    const __m128* transforms = a2->referenceFrameTransforms;
+    const __m128* transforms = options->referenceFrameTransforms;
     __m128 firstTrans = transforms[0];
     __m128 firstRot = transforms[1];
 
@@ -70,14 +70,14 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
 
     alignas(16) void* ostream[4];
     __m128 prevVec = _mm_setzero_ps();
-    hkaDefaultAnimatedReferenceFrame_extractMotion(a2, &hkQsTransformIdentity, &prevVec, (__m128*)ostream);
+    hkaDefaultAnimatedReferenceFrame_extractMotion(options, &hkQsTransformIdentity, &prevVec, (__m128*)ostream);
     __m128 curVec = *(__m128*)ostream;
     prevVec = curVec;
 
     char buf[520];
-    if (a2->allowTurning[3] != 0) {
-        __m128 up = a2->up;
-        __m128 fwd = a2->forward;
+    if (options->allowTurning[3] != 0) {
+        __m128 up = options->up;
+        __m128 fwd = options->forward;
         __m128 d0 = _mm_mul_ps(fwd, curVec);
         float dotFwd = _mm_cvtss_f32(
             _mm_add_ss(_mm_shuffle_ps(d0, d0, 0xAA),
@@ -142,7 +142,7 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
         do {
             QsTransform sampled;
             float t = _mm_cvtss_f32(_mm_cvtepi32_ps(_mm_cvtsi32_si128(i))) * step;
-            hkaDefaultAnimatedReferenceFrame_sample(&sampled, t, a2->referenceFrameTransforms, a2->numReferenceFrameTransforms, a2->duration);
+            hkaDefaultAnimatedReferenceFrame_sample(&sampled, t, options->referenceFrameTransforms, options->numReferenceFrameTransforms, options->duration);
 
             __m128 r = sampled.rotation;
             sampled.scale = oneScale;
@@ -165,7 +165,7 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
             relTransform.translation = _mm_sub_ps(sampled.translation, firstTrans);
             relTransform.rotation = _mm_shuffle_ps(vpart, _mm_unpackhi_ps(vpart, wpart), 0xC4);
 
-            hkaDefaultAnimatedReferenceFrame_extractMotion(a2, &relTransform, &prevVec, (__m128*)ostream);
+            hkaDefaultAnimatedReferenceFrame_extractMotion(options, &relTransform, &prevVec, (__m128*)ostream);
             __m128 res = *(__m128*)ostream;
             ++i;
             char* dataPtr = (char*)a1->referenceFrameSamples.data;

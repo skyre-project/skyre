@@ -152,20 +152,21 @@ static_assert(sizeof(Struct_140d4b770_v18) == 0x40, "Struct_140d4b770_v18 layout
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
-extern "C" void GFxASCharacter_AddToPlayList(void* a1, void* a2);  // 140d31170
+extern "C" void GFxASCharacter_AddToPlayList(void* self, void* proot);  // 140d31170
 extern "C" long long GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" char* sub_140d33260(char* a, char* b);
 extern "C" __int64 GFxMovieRoot_DoActions(char* a1);  // 140d46b60
-extern "C" char* GFxMovieRoot_GetLevelMovie(char* a1, unsigned int a2);  // 140d48630
-extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* a1, unsigned int a2);  // 140d4fc80
-extern "C" long long GFxMovieRoot_ResolveStickyVariables(long long a1, long long* a2);  // 140d510a0
-extern "C" char GFxMovieRoot_SetLevelMovie(char* a1, unsigned int a2, int* a3);  // 140d52090
-extern "C" GFxSprite* GFxSprite_ctor(char* self, char* a2, long long a3, char* a4, char* a5, int* a6, bool a7);  // 140d5a340
+extern "C" char* GFxMovieRoot_GetLevelMovie(char* self, unsigned int key);  // 140d48630
+extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* self, unsigned int level);  // 140d4fc80
+extern "C" long long GFxMovieRoot_ResolveStickyVariables(long long self, long long* character);  // 140d510a0
+extern "C" char GFxMovieRoot_SetLevelMovie(char* self, unsigned int level, int* psprite);  // 140d52090
+extern "C" GFxSprite* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, char* a4, char* pparent, int* a6, bool a7);  // 140d5a340
 extern "C" __int64 GFxSprite_ExecuteFrame0Events(GFxSprite* a1);  // 140d5df40
 extern "C" unsigned long long GFxSprite_SetLevel(GFxSprite* a1, unsigned int a2);  // 140d65cc0
 extern "C" void sub_140d66be0(char* a, char* b, char* c);
-extern "C" __int64* GFxMovieDefImpl_GetCharacterCreateInfo(char* a1, __int64* a2, int* a3);  // 140d7f720
+extern "C" __int64* GFxMovieDefImpl_GetCharacterCreateInfo(char* self, __int64* result, int* characterId);  // 140d7f720
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
     int* statePtr = (int*)&self->pPreloadTask->Done;
     Struct_140d3db60* queueEntry = (Struct_140d3db60*)self->pQueueEntry;
@@ -208,9 +209,9 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
     if (levelRoot == nullptr)
         return 1;
 
-    long long* v15 = (*(long long* (**)(char*))(*(char**)levelRoot + 0xE0))(levelRoot);
-    char* listenerObject = (char*)GASValue_ToObject((char*)&self->pQueueEntry->MovieClipLoaderHolder_T, v15);
-    unsigned char ch = ((Struct_140d4b770_x1E*)v15[0x1E])->unk558;
+    long long* environment = (*(long long* (**)(char*))(*(char**)levelRoot + 0xE0))(levelRoot);
+    char* listenerObject = (char*)GASValue_ToObject((char*)&self->pQueueEntry->MovieClipLoaderHolder_T, environment);
+    unsigned char ch = ((Struct_140d4b770_x1E*)environment[0x1E])->unk558;
     GFxMovieDefImpl* pdefImpl = self->pPreloadTask->pDefImpl;
 
     if (pdefImpl == nullptr) {

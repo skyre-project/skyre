@@ -201,25 +201,25 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 1
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, void* key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* p2);  // 140ace3f0
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* key);  // 140ace3f0
 extern "C" void hkbBehaviorGraph_addSelfClone(char* self, void* x);  // 140ace570
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
 
 extern "C" __int64 sub_140af10b0(
-    char* a1,
+    char* key /* src: GUESS (medium) */,
     uint64_t* a2,
     Struct_140af10b0_a3* a3,
     ArrData* a4,
     uint64_t* nodeInfos /* src: GUESS (medium) */,
     Map* object /* src: GUESS (low) */,
     ArrData* a7,
-    Map* a8,
+    Map* table /* src: GUESS (medium) */,
     bool a9) {
-    char* unk58 = a1;
-    char* v10 = a1;
-    hkReferencedObject* v11 = (hkReferencedObject*)a1;
-    __int64 oldNodeIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(object, a1, 0xFFFFFFFFFFFFFFFFULL);
+    char* unk58 = key;
+    char* v10 = key;
+    hkReferencedObject* v11 = (hkReferencedObject*)key;
+    __int64 oldNodeIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(object, key, 0xFFFFFFFFFFFFFFFFULL);
     __int64 savedOldIndex = oldNodeIndex;
 
     if ((unsigned char)((char*)v11)[0x42] == 2) {
@@ -364,10 +364,10 @@ extern "C" __int64 sub_140af10b0(
             do {
                 char* childNode = *(char**)(localArr.data + offset);
                 if (childNode) {
-                    int childIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a8, childNode, 0xFFFFFFFFFFFFFFFFULL);
+                    int childIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, childNode, 0xFFFFFFFFFFFFFFFFULL);
                     if (childIndex == -1) {
                         bool isSet = a9 || (childInfo.f1 && ((Struct_140af10b0_data*)((char*)localArr.data + offset))->unk09);
-                        childIndex = sub_140af10b0(childNode, a2, (Struct_140af10b0_a3*)unk60, a4, nodeInfos, object, a7, a8, isSet);
+                        childIndex = sub_140af10b0(childNode, a2, (Struct_140af10b0_a3*)unk60, a4, nodeInfos, object, a7, table, isSet);
                     }
                     v80[index] = childIndex;
                     ++((Struct_140af10b0_data_el*)a7->data)[childIndex].unk6C;
@@ -384,7 +384,7 @@ extern "C" __int64 sub_140af10b0(
             } while (index < savedSize);
         }
         v11 = (hkReferencedObject*)unk58;
-        v10 = a1;
+        v10 = key;
     }
 
     _mm_prefetch((char*)v11, _MM_HINT_T0);
@@ -421,7 +421,7 @@ extern "C" __int64 sub_140af10b0(
         v59->unk88 = ((Struct_140af10b0_nodeInfos_el*)(*nodeInfos))[reloadedOldIndex].unk88;
     }
 
-    hkMapBase_insert_a6a60(a8, hkContainerHeapAllocator_s_alloc, (unsigned long long)v10, (unsigned long long)(int)(a7->size - 1));
+    hkMapBase_insert_a6a60(table, hkContainerHeapAllocator_s_alloc, (unsigned long long)v10, (unsigned long long)(int)(a7->size - 1));
 
     __int64 childOffset = 0;
     int v62 = a7->size - 1;

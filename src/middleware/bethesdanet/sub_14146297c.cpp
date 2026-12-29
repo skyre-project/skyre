@@ -3,6 +3,6 @@
 
 extern "C" char* bnet_Task_delete_63410(void* a1 /* src: SHAPE (no class identity) */, char a2 /* src: GUESS (high) */);  // 141463410
 
-extern "C" char* sub_14146297c(void* a1 /* src: GUESS (high) (the sub-object pointer, 0x18 past the object base) */, char a2 /* src: GUESS (high) */) {
-    return bnet_Task_delete_63410((char*)a1 - 0x18, a2);
+extern "C" char* sub_14146297c(void* a1 /* src: GUESS (high) (the sub-object pointer, 0x18 past the object base) */, char flags /* src: GUESS (high) */) {
+    return bnet_Task_delete_63410((char*)a1 - 0x18, flags);
 }

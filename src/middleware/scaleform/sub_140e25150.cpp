@@ -13,8 +13,8 @@ struct Struct_140e25150_self {
 static_assert(sizeof(Struct_140e25150_self) == 0x10, "Struct_140e25150_self layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140e25150(Struct_140e25150_self* a1) {
-    Struct_140e25150_self* self = a1;
+extern "C" long long sub_140e25150(Struct_140e25150_self* lineStyles /* src: GUESS (low) */) {
+    Struct_140e25150_self* self = lineStyles;
     long long n = self->unk08;
     char* i = (char*)self->unk00 + n * 0x20 - 0x20;
     for (; n; --n) {

@@ -16,8 +16,8 @@ struct IAllocatorFunctor {
 };
 }  // namespace
 
-extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
-extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" unsigned BSTArray_Add_a2010(unsigned* array, char* element);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* array, void* const* elem);  // 1407a20d0
 extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);  // 1407a5b20
 extern "C" void* MovementHandlerAgentStairsHelper_GetAgentType_a6680(void);  // 1407a6680
 extern "C" void* MovementPlannerAgentWarp_GetAgentType_a9340(void);  // 1407a9340
@@ -29,7 +29,7 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 extern "C" float BSFixedString_Release(...);  // 140eb1100
 extern "C" unsigned long long* MovementAgentActorState_GetStateName();  // 1411ca860
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);  // 1411ebaf0
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* self, char** text);  // 1411ebaf0
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
 extern "C" char** MovementPathManagerAgentStaticAvoider_GetStaticAvoiderString();  // 14121c660
 extern "C" char** GetActorAvoiderSingleton(void);  // 14121dc80

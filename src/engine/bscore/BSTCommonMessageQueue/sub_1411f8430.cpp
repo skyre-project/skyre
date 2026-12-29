@@ -10,7 +10,7 @@ struct ScrapArr {
 };
 
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
-extern "C" void sub_1411f7c60(void* a, unsigned int v8, unsigned int n);
+extern "C" void sub_1411f7c60(void* a, unsigned int startIndex, unsigned int n);
 extern "C" long long sub_1411f7d20(void* a, unsigned int count, unsigned int n);
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0

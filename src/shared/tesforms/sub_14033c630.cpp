@@ -11,7 +11,7 @@ struct BGSRelationship;
 struct TESNPC;
 // Checks association between two objects (a1->a2, a3 target), sets *a4 to 1.0 on match, logs via TLS-gated logger.
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
-extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void* p1, const TESNPC* p2);  // 1403a5290
+extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void* self, const TESNPC* otherForm);  // 1403a5290
 extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" char DAT_141838d60[];
 extern "C" char DAT_141838d80[];

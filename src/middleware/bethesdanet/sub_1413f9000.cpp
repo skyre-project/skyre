@@ -23,19 +23,19 @@ static_assert(sizeof(Struct_1413f9000_a2) == 0xAC78, "Struct_1413f9000_a2 layout
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" void bnet_Mods_BundleInfo_ctor(void*);  // 141353c00
 extern "C" void bnet_Mods_MediaInfo_ctor(void*);  // 14134ddb0
-extern "C" long long sub_1413f9000(void* a1, Struct_1413f9000_a2* a2) {
-    crt_memset(a2, 0, 0xac78u);
-    bnet_Mods_BundleInfo_ctor(a2);
-    crt_memset(&a2->unk59A8, 0, 0x5a8u);
-    bnet_Mods_MediaInfo_ctor(&a2->unk59A8);
-    a2->unk5F50 = 0;
-    a2->unk5F58 = 0;
-    a2->unk5F60 = 0;
-    a2->unk5F68 = 0;
-    a2->unkA350 = 0;
-    a2->unkA358 = 0;
-    a2->unkA360 = 0;
-    a2->unkA368 = 0;
-    a2->unkAC70 = 0;
+extern "C" long long sub_1413f9000(void* a1, Struct_1413f9000_a2* dest /* src: GUESS (medium) */) {
+    crt_memset(dest, 0, 0xac78u);
+    bnet_Mods_BundleInfo_ctor(dest);
+    crt_memset(&dest->unk59A8, 0, 0x5a8u);
+    bnet_Mods_MediaInfo_ctor(&dest->unk59A8);
+    dest->unk5F50 = 0;
+    dest->unk5F58 = 0;
+    dest->unk5F60 = 0;
+    dest->unk5F68 = 0;
+    dest->unkA350 = 0;
+    dest->unkA358 = 0;
+    dest->unkA360 = 0;
+    dest->unkA368 = 0;
+    dest->unkAC70 = 0;
     return 0;
 }

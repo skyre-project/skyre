@@ -9,8 +9,8 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" unsigned int sub_140430370(void* a1, void* a2, int* a3);
-extern "C" void BSResource_Entry_DecRef(void* a1);  // 14042f1b0
+extern "C" unsigned int sub_140430370(void* a1, void* lockObj, int* outFlag);
+extern "C" void BSResource_Entry_DecRef(void* entry);  // 14042f1b0
 extern "C" void MergeSortLinkedListByKey_29ce0(void* queue, void* first, void* unk);  // 140429ce0
 extern "C" void BSResource_ReleaseEntry_2eb70(char* a1, char* a2);  // 14042eb70
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90

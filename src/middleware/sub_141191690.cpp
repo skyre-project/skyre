@@ -2,11 +2,11 @@
 // sub_141191690: aligns pointer with mask, advancing by (mask + 1) until padding is 0 or >= 0x20
 #include <stdint.h>
 
-extern "C" uint64_t sub_141191690(uint64_t a1, uint64_t a2) {
-    uint64_t aligned = (a1 + a2) & ~a2;
-    uint64_t diff = aligned - a1;
+extern "C" uint64_t sub_141191690(uint64_t block /* src: GUESS (low) */, uint64_t alignMask /* src: GUESS (low) */) {
+    uint64_t aligned = (block + alignMask) & ~alignMask;
+    uint64_t diff = aligned - block;
     if (diff != 0) {
-        uint64_t step = a2 + 1;
+        uint64_t step = alignMask + 1;
         while (diff < 0x20) {
             aligned += step;
             diff += step;

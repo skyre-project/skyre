@@ -7,7 +7,7 @@
 
 // Opaque_14015f920_block: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14015f920_block;
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct BSExtraData;

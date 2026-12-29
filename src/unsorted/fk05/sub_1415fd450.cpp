@@ -17,8 +17,8 @@ struct Opaque_1415c1cc0_extraArg;
 
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* a1, int a2, long long a3, char a4);  // 1415ee420
-extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned int a2, void* p1, void* p2);  // 1415f12d0
-extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
+extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned int a2, void* firstValue, void* secondValue);  // 1415f12d0
+extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* self);  // 1415f1da0
 
 extern "C" void* vtbl_141b5b570[];
 

@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1405f6940_sub) == 0x40, "Struct_1405f6940_sub layout
 }
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" char BNETRequestList_CancelRequest(int a1, const char* a2, long long* a3, int* a4, long long* a5);  // 1405fd110
+extern "C" char BNETRequestList_CancelRequest(int key, const char* name, long long* head, int* a4, long long* a5);  // 1405fd110
 
 namespace {
 struct TempHolder {
@@ -48,14 +48,14 @@ struct CsLock {
 };
 }  // namespace
 
-extern "C" bool sub_1405f6940(Struct_1405f6940_a1* self /* src: GUESS (medium) */, int a2, const char* a3) {
+extern "C" bool sub_1405f6940(Struct_1405f6940_a1* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, const char* a3) {
     Struct_1405f6940_sub* sub = (Struct_1405f6940_sub*)&self->unk08;
     TempHolder tmp;
     bool res;
     {
         CsLock lock((LPCRITICAL_SECTION)&self->unk18);
         --sub->unk38;
-        res = BNETRequestList_CancelRequest(a2, a3, (long long*)sub, &tmp.tag, &sub->unk08) != 0;
+        res = BNETRequestList_CancelRequest(key, a3, (long long*)sub, &tmp.tag, &sub->unk08) != 0;
     }
     return res;
 }

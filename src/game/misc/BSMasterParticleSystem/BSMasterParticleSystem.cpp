@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_140ffb0e0_dst) == 0x164, "Struct_140ffb0e0_dst layou
 }
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" BSMasterParticleSystem* BSMasterParticleSystem_ctor(BSMasterParticleSystem* a1);  // 140ffb520
+extern "C" BSMasterParticleSystem* BSMasterParticleSystem_ctor(BSMasterParticleSystem* self);  // 140ffb520
 // 140ffb520
 namespace {
 
@@ -138,7 +138,7 @@ struct TagScope_140ffb480 {
 }
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-extern "C" unsigned int BSMasterParticleSystem_RegisterParticleNodesRecursive(BSMasterParticleSystem* a1, void* pslot);  // 140ffc290
+extern "C" unsigned int BSMasterParticleSystem_RegisterParticleNodesRecursive(BSMasterParticleSystem* self, void* pslot);  // 140ffc290
 // Opaque_140ffba30_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ffba30_extra;
 namespace {

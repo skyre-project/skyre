@@ -335,7 +335,7 @@ extern "C" char vtbl_1417e2c48[];
 extern "C" char vtbl_1417e2ce8[];
 extern "C" char vtbl_1417e32f8[];
 extern "C" char vtbl_1417e3398[];
-extern "C" long long TES_GetLODMult(char* a1);  // 1401aa120
+extern "C" long long TES_GetLODMult(char* self);  // 1401aa120
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned prio, QueuedFile* arg);  // 140fc8380
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
@@ -454,7 +454,7 @@ struct Opaque_1402e0660_soundList;
 extern "C" void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* self, int* out, TESTopic* p3, long long p4, long long p5);  // 1402dfef0
 extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" long long AIProcess_ProcessGreet_e9d90(long long param_1, long long* param_2, long long param_3, long long param_4, char param_5);  // 1406e9d90
-extern "C" void AIProcess_CreateFollownoEscort(char* a1, char* a2, bool a3, bool a4);  // 1406f3370
+extern "C" void AIProcess_CreateFollownoEscort(char* process, char* a2, bool a3, bool a4);  // 1406f3370
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
 extern "C" void SubtitleManager_ShowSubtitle(char* self, Actor* ref, const DialogueSoundQueueNode* name, bool flag);  // 140983e80
 extern "C" void DialogueItem_FirstResponse(DialogueItem* self);  // 1405ec750
@@ -508,7 +508,7 @@ static_assert(sizeof(Struct_1402e3f90_flagsBase) == 0xC1, "Struct_1402e3f90_flag
 }
 // Opaque_1402e4040_decalGroup: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402e4040_decalGroup;
-extern "C" void TESObjectREFR_SetExtraDecalGroup(void* self, long long param_2);  // 140166b20
+extern "C" void TESObjectREFR_SetExtraDecalGroup(void* self, long long groupPtr);  // 140166b20
 extern "C" void BGSDecalGroup_RemoveAllDecals(unsigned char* p);  // 1402015f0
 extern "C" long long TESObjectREFR_ApplyDecal(TESObjectREFR* self);  // 1402e40c0
 // Opaque_1402e4080_child: an object the code only passes on; src: SHAPE (class not known)
@@ -530,8 +530,8 @@ struct TagScope_1402e7200 {
     ~TagScope_1402e7200() { cellaudit_tls768 = old; }
 };
 }
-extern "C" BGSLocation* ExtraDataList_GetLocation(void* p1);  // 14016a1f0
-extern "C" unsigned int* ExtraDataList_SetStartingLocation(void* p1, TESObjectREFR* p2, float* p3, void* p4, void* p5);  // 140170660
+extern "C" BGSLocation* ExtraDataList_GetLocation(void* self);  // 14016a1f0
+extern "C" unsigned int* ExtraDataList_SetStartingLocation(void* self, TESObjectREFR* newEntry, float* pos, void* rot, void* location);  // 140170660
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -571,7 +571,7 @@ struct Struct_1402e7700_node {
 };
 static_assert(sizeof(Struct_1402e7700_node) == 0x10, "Struct_1402e7700_node layout");
 }
-extern "C" void* ExtraDataList_SetSpellEffectLightPtr(void* self, long long param_2);  // 140169df0
+extern "C" void* ExtraDataList_SetSpellEffectLightPtr(void* self, long long lightRef);  // 140169df0
 namespace {
 struct TagScope_1402e7700 {
     char* p;  // src: GUESS (medium)

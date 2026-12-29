@@ -7,10 +7,10 @@ extern "C" char DAT_141a2b938[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140d5b350(GVClass_141a2b938* self /* src: EXE (the objects of vtable 141a2b938 this stores) */, unsigned char a2) {
+extern "C" void* sub_140d5b350(GVClass_141a2b938* self /* src: EXE (the objects of vtable 141a2b938 this stores) */, unsigned char flags /* src: GUESS (medium) */) {
     self->__vftable = GFxResource_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             mm->vtbl->Free(mm, self);
             return self;

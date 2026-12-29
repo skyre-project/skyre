@@ -18,12 +18,12 @@
 
 struct IAllocatorFunctor;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void* TESRegionDataList_Find(void* a1, int a2);  // 140251400
+extern "C" void* TESRegionDataList_Find(void* self, int key);  // 140251400
 extern "C" char* sub_1402591e0(char* a, char* b);
 extern "C" char* TESRegionPoint_ctor(char* a, float b, float c);  // 140259200
 extern "C" bool TESRegionPointList_IsInsideRegion(long long* self, float* pt);  // 14025ad80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void TESObjectCELL_GetWorldXandY(void* a1, float* a2, float* a3);  // 1402bc6d0
+extern "C" void TESObjectCELL_GetWorldXandY(void* self, float* a2, float* a3);  // 1402bc6d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0

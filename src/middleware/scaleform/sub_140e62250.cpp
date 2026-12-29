@@ -34,19 +34,19 @@ struct Struct_140e62250_ent {
 static_assert(sizeof(Struct_140e62250_ent) == 0x30, "Struct_140e62250_ent layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void* sub_140e5b1a0(Struct_140e5b0c0* a1);
-extern "C" void GHashSetBase_GHashNode_unsigned_int64_GPtr_GFxAmpHeapInfo_Add(long long* pp, long long a2, void* p, unsigned long long h);  // 140e57200
+extern "C" void* sub_140e5b1a0(Struct_140e5b0c0* recordBlock);
+extern "C" void GHashSetBase_GHashNode_unsigned_int64_GPtr_GFxAmpHeapInfo_Add(long long* pp, long long heapOwner, void* p, unsigned long long h);  // 140e57200
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" float crt_logf(float x);  // 1415a993c
 
-extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */, long long a2, unsigned long long a3) {
-    if (!a3)
+extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */, long long heapOwner /* src: GUESS (medium) */, unsigned long long newsize /* src: GUESS (low) */) {
+    if (!newsize)
         return sub_140e5b1a0(self);
 
     unsigned long long roundedSize;
-    if (a3 >= 8) {
-        float v7 = (int)a3 - 1;
-        if ((long long)(a3 - 1) < 0)
+    if (newsize >= 8) {
+        float v7 = (int)newsize - 1;
+        if ((long long)(newsize - 1) < 0)
             v7 = v7 + 1.8446744e19f;
         roundedSize = 1ULL << (int)((float)(crt_logf(v7) / 0.69314718f) + 1.0f);
     } else {
@@ -55,7 +55,7 @@ extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */,
 
     int tag = 2;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
-    Struct_140e5b1a0* object = (Struct_140e5b1a0*)mm->vtbl->AllocAutoHeap_E(mm, (const void*)a2, 0x20 * roundedSize + 0x10, &tag);
+    Struct_140e5b1a0* object = (Struct_140e5b1a0*)mm->vtbl->AllocAutoHeap_E(mm, (const void*)heapOwner, 0x20 * roundedSize + 0x10, &tag);
     long long offset = 0;
     object->unk00 = 0;
     object->unk08 = roundedSize - 1;
@@ -77,7 +77,7 @@ extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */,
             if (ent->unk10 != -2) {
                 unsigned long long h = (unsigned long long)(unsigned char)ent->unk20 + 0x5D02F409D62AEE81ULL * (unsigned char)ent->unk26 + 0x9B302C28162C613FULL * (unsigned char)ent->unk25 + 0xFC5D1543EC5F01ULL * (unsigned char)ent->unk24 + 0x1003FULL * ((unsigned char)ent->unk21 + 0x1003FULL * ((unsigned char)ent->unk22 + 0x1003FULL * (unsigned char)ent->unk23)) - 0x283C1B695CEE4E41ULL * (unsigned char)ent->unk27 - 0x514D9AFBC3E934FBULL;
                 r8 = &ent->unk20;
-                GHashSetBase_GHashNode_unsigned_int64_GPtr_GFxAmpHeapInfo_Add((long long*)&object, a2, &ent->unk20, h);
+                GHashSetBase_GHashNode_unsigned_int64_GPtr_GFxAmpHeapInfo_Add((long long*)&object, heapOwner, &ent->unk20, h);
                 long long unk28 = ent->unk28;
                 if (unk28)
                     RefCountImpl_Release((void*)unk28);

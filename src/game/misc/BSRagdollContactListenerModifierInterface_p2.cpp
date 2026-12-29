@@ -21,7 +21,7 @@ extern "C" void hkReferencedObject_AddReference(hkReferencedObject* self);  // 1
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 extern "C" char* sub_140acadd0(char* a, char* b);
-extern "C" long long hkbContext_getWorld(long long* a1);  // 140acae70
+extern "C" long long hkbContext_getWorld(long long* self);  // 140acae70
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char vtbl_1417e1408[];

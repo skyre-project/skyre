@@ -24,11 +24,11 @@ static_assert(sizeof(Struct_1405f4680_a3) == 0x10, "Struct_1405f4680_a3 layout")
 extern "C" long long DAT_1431e0138;
 extern "C" char DAT_1418efa58[];
 extern "C" void sub_1405f9f20(int a1, long long a2, int a3);
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 
-extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medium) */, unsigned a2, Struct_1405f4680_a3* object /* src: GUESS (low) */, unsigned char* a4) {
+extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405f4680_a3* object /* src: GUESS (low) */, unsigned char* srcName /* src: GUESS (medium) */) {
     char* r = (char*)((void* (*)(char*))BSWin32SystemUtility_func)((char*)self);
     if (r[0x11f]) {
         void* callbackStorage[9];
@@ -38,13 +38,13 @@ extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medi
         callbackStorage[7] = callbackStorage;
         long long result = ((long long (*)(long long, void*))(object->unk00))(platformObject, callbackStorage);
         if (result == -1) {
-            BNETRequester_QueueRequestResponse((long long)self, a2, a4, 2);
+            BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, a2, a4, (void*)result);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)result);
         }
         return result;
     } else {
-        BNETRequester_QueueRequestResponse((long long)self, a2, a4, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
         return -1;
     }
 }

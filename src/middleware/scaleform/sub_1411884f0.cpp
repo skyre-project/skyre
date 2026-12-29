@@ -64,7 +64,7 @@ extern "C" void GRenderer_Adjust3DMatrixForRT(void* a1, M* a, M* b, void* c, voi
 extern "C" long long Matrix4x4_TransposeInPlace(M* m);  // 140d02390
 extern "C" void GMatrix2D_Prepend(float* v, const float* a2);  // 140d039e0
 
-extern "C" long long sub_1411884f0(Struct_1411884f0_a1* a1, const float* a2) {
+extern "C" long long sub_1411884f0(Struct_1411884f0_a1* a1, const float* matrix /* src: GUESS (low) */) {
     if (a1->unk618) {
         M* m5d8 = (M*)((Struct_1411884f0_a1_2*)a1)->unk5D8;
         M* m598 = (M*)((Struct_1411884f0_a1_2*)a1)->unk598;
@@ -80,7 +80,7 @@ extern "C" long long sub_1411884f0(Struct_1411884f0_a1* a1, const float* a2) {
                 GRenderer_Adjust3DMatrixForRT(a1, m5d8, m598, a1->unk748 + 8, &a1->unk4D0);
         }
         M v31;
-        sub_140d008a0(&v31, a2);
+        sub_140d008a0(&v31, matrix);
         MultiplyMatrix4x4(&v31, v31, (M*)a1->unk618);
         MultiplyMatrix4x4(&v31, v31, m5d8);
         long long result = Matrix4x4_TransposeInPlace(&v31);
@@ -91,7 +91,7 @@ extern "C" long long sub_1411884f0(Struct_1411884f0_a1* a1, const float* a2) {
         *(__m128*)v.f = *(__m128*)a1->unk4D0;
         v.f[4] = a1->unk4E0;
         v.f[5] = a1->unk4E4;
-        GMatrix2D_Prepend(v.f, a2);
+        GMatrix2D_Prepend(v.f, matrix);
         a1->unk1C0 = v.f[0];
         a1->unk1C4 = v.f[1];
         a1->unk1CC = v.f[2];

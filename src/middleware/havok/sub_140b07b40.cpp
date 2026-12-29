@@ -86,13 +86,13 @@ struct Struct_140b07b40_v14 {
 static_assert(sizeof(Struct_140b07b40_v14) == 0x38, "Struct_140b07b40_v14 layout");
 }
 
-extern "C" void* hkbCharacter_getRaycastInterface(void* a1);  // 140ad7f70
+extern "C" void* hkbCharacter_getRaycastInterface(void* self);  // 140ad7f70
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" void hkbGeneratorOutputUtils_calcBoneModelSpace(int a1, void* a2, void* a3, __m128* a4);  // 140ad8a40
-extern "C" void hkVector4_setTransformedPos_a7390(__m128* a1, __m128* a2, __m128* a3);  // 140aa7390
-extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
-extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
-extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" void hkbGeneratorOutputUtils_calcBoneModelSpace(int bone, void* output, void* skeleton, __m128* modelFromBone);  // 140ad8a40
+extern "C" void hkVector4_setTransformedPos_a7390(__m128* result, __m128* transform, __m128* point);  // 140aa7390
+extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
+extern "C" char* hkbContext_getWorld(void* self);  // 140acae70
+extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
 extern "C" float DAT_141867468;

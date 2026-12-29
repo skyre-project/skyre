@@ -34,15 +34,15 @@ struct Struct_1406e08a0_refObj {
 };
 static_assert(sizeof(Struct_1406e08a0_refObj) == 0x1B, "Struct_1406e08a0_refObj layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void TESPackage_SetPackType(TESPackage* a1, int a2);  // 140497810
-extern "C" bool BGSSaveLoadGame_AddChangedFormID(long long a1, unsigned int a2, unsigned int a3);  // 140618000
+extern "C" void TESPackage_SetPackType(TESPackage* self, int packType);  // 140497810
+extern "C" bool BGSSaveLoadGame_AddChangedFormID(long long self, unsigned int oldFormId, unsigned int newFormId);  // 140618000
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n);  // 140637e70
 extern "C" void ActorPackage_NullOut(Struct_1406e01d0* self);  // 1406e0300
 extern "C" void ActorPackage_SetPackageData(Struct_1406e01d0* self, void** n);  // 1406e0f50
-extern "C" void* ActorPackageData_CreateActorPackageData(char* a1);  // 1406e1000
+extern "C" void* ActorPackageData_CreateActorPackageData(char* self);  // 1406e1000
 extern "C" void* ActorPackageData_CreateActorPackageDataFromType(int a1);  // 1406e1210
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
 extern "C" char desc_1420db9f8[];
@@ -71,8 +71,8 @@ struct Struct_1406e0b40_v8 {
 };
 static_assert(sizeof(Struct_1406e0b40_v8) == 0x8, "Struct_1406e0b40_v8 layout");
 }
-extern "C" void TESPackage_CalculateProcedureType(long long* param_1, long long param_2);  // 14049c530
-extern "C" unsigned int BGSSaveLoadGame_GetChangedFormID(char* a1, unsigned long long a2);  // 1406180b0
+extern "C" void TESPackage_CalculateProcedureType(long long* self, long long apLinkedRef);  // 14049c530
+extern "C" unsigned int BGSSaveLoadGame_GetChangedFormID(char* self, unsigned long long key);  // 1406180b0
 extern "C" char* sub_1406e13b0(char* a, char* b, char* c);
 extern "C" int TESPackage_GetProcedureCountForType(unsigned a);  // 140779d70
 namespace {

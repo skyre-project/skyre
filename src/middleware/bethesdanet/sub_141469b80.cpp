@@ -19,9 +19,9 @@ struct Tmp {
     }
 };
 }
-extern "C" void* sub_141469b80(Struct_141469b80_self* self, void* out, void** a3, unsigned long long a4) {
+extern "C" void* sub_141469b80(Struct_141469b80_self* self, void* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
-    long long* s = (long long*)bnet_std_Functional_ctor_5d800(&t, &self->unk08, a3, a4);
+    long long* s = (long long*)bnet_std_Functional_ctor_5d800(&t, &self->unk08, buffer, room);
     ((long long*)out)[0] = s[0];
     ((long long*)out)[1] = s[1];
     s[0] = 0;

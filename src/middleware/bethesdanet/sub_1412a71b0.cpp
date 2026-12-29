@@ -21,7 +21,7 @@ struct Array64 {
 };
 }
 
-extern "C" void sub_1412a71b0(void* a1, void* a2, unsigned lo, unsigned hi) {
+extern "C" void sub_1412a71b0(void* a1, void* cmp /* src: GUESS (medium) */, unsigned lo, unsigned hi) {
     char tmp1[64];
     char tmp2[64];
     Array64* arr = static_cast<Array64*>(a1);
@@ -52,7 +52,7 @@ extern "C" void sub_1412a71b0(void* a1, void* a2, unsigned lo, unsigned hi) {
         partition_done:
             MemSwapViaTemp(&base[lo], &base[j], tmp2, 0x40u);
             if (j)
-                sub_1412a71b0(arr, a2, lo, j - 1);
+                sub_1412a71b0(arr, cmp, lo, j - 1);
             if (j >= arr->size - 1)
                 break;
             lo = j + 1;

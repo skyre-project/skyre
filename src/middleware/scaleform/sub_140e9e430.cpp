@@ -49,29 +49,29 @@ struct Struct_140e9e430_v12 {
 static_assert(sizeof(Struct_140e9e430_v12) == 0x10, "Struct_140e9e430_v12 layout");
 }
 
-extern "C" void* GFxGlyphSlotQueue_findSpaceInSlots(unsigned int* a1, unsigned int a3, unsigned int a4);  // 140ea02a0
-extern "C" GFxGlyphNode* GFxGlyphSlotQueue_allocateNewSlot(unsigned int* a1, unsigned int a3, unsigned int a4);  // 140e9fc80
-extern "C" void* GFxGlyphSlotQueue_extrudeOldSlot(unsigned int* a1, unsigned int a3, unsigned int a4);  // 140e9ff40
-extern "C" void* GFxGlyphRasterCache_GlyphTable_Get(void* a1, void* a2);  // 140e9efb0
-extern "C" void GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* a1, void* a2, void* a3, unsigned long long h);  // 140e9d440
+extern "C" void* GFxGlyphSlotQueue_findSpaceInSlots(unsigned int* self, unsigned int glyphWidth, unsigned int glyphHeight);  // 140ea02a0
+extern "C" GFxGlyphNode* GFxGlyphSlotQueue_allocateNewSlot(unsigned int* self, unsigned int glyphWidth, unsigned int slot);  // 140e9fc80
+extern "C" void* GFxGlyphSlotQueue_extrudeOldSlot(unsigned int* self, unsigned int glyphWidth, unsigned int glyphHeight);  // 140e9ff40
+extern "C" void* GFxGlyphRasterCache_GlyphTable_Get(void* self, void* glyph);  // 140e9efb0
+extern "C" void GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_add(void* self, void* pheapAddr, void* a3, unsigned long long h);  // 140e9d440
 
-// Allocates/links a record from pool a1 for key a2 with size bounds a3/a4.
-extern "C" GFxGlyphNode* sub_140e9e430(unsigned int* self, GFxGlyphParam* glyphParam, unsigned int width /* src: GUESS (medium) */, unsigned int a4) {
+// Allocates/links a record from pool a1 for key a2 with size bounds a3/glyphHeight.
+extern "C" GFxGlyphNode* sub_140e9e430(unsigned int* self, GFxGlyphParam* glyphParam, unsigned int width /* src: GUESS (medium) */, unsigned int glyphHeight /* src: GUESS (medium) */) {
     void* result;
-    if (a4 > self[5] || !width || !a4)
+    if (glyphHeight > self[5] || !width || !glyphHeight)
         return nullptr;
     unsigned int copy = *self;
-    if (a4 < copy) {
-        *self = a4;
-        copy = a4;
+    if (glyphHeight < copy) {
+        *self = glyphHeight;
+        copy = glyphHeight;
     }
     if (width < copy)
         *self = width;
-    result = GFxGlyphSlotQueue_findSpaceInSlots(self, width, a4);
+    result = GFxGlyphSlotQueue_findSpaceInSlots(self, width, glyphHeight);
     if (!result) {
-        result = GFxGlyphSlotQueue_allocateNewSlot(self, width, a4);
+        result = GFxGlyphSlotQueue_allocateNewSlot(self, width, glyphHeight);
         if (!result)
-            result = GFxGlyphSlotQueue_extrudeOldSlot(self, width, a4);
+            result = GFxGlyphSlotQueue_extrudeOldSlot(self, width, glyphHeight);
     }
     if (result) {
         GFxGlyphNode* r = (GFxGlyphNode*)result;

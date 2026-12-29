@@ -37,7 +37,7 @@ extern "C" void BSReadWriteLock_LockForRead(void* lock);
 // 140ce3250
 struct BSNavmesh;
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, void* p3, void* p4);
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, void* query, void* outHeight);
 extern "C" char DAT_1431ecc68[];
 namespace {
 struct LockGuard {

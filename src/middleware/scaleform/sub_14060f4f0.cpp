@@ -1,7 +1,7 @@
 // name: BNetLogin_StartWithoutCallback_14060f4f0  // src: GUESS (confidence: medium) (sub_14060f560 with an empty callback)
 // Zero-initialises a local out-struct and forwards to sub_14060f560(buf, 0).
 #include "skd_ints.h"
-extern "C" void BNetLogin_Start(void* a1, void* a2);  // 14060f560
+extern "C" void BNetLogin_Start(void* callback, void* a2);  // 14060f560
 
 extern "C" void sub_14060f4f0() {
     struct Local {

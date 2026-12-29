@@ -16,12 +16,12 @@ extern "C" void libpadGiantUnlock();  // 140ea4a30
 extern "C" char DAT_143276910[];
 extern "C" char DAT_14327f7f0[];
 
-extern "C" int sub_140ea4000(int a1) {
+extern "C" int sub_140ea4000(int handle /* src: GUESS (medium) */) {
     int v = libpadGiantLock();
     if (v)
         return v;
     Struct_140ea4000_p* p = (Struct_140ea4000_p*)g_scePad_StoreInputState_data;
-    while (!*(char*)p || p->unk08 != a1) {
+    while (!*(char*)p || p->unk08 != handle) {
         ++p;
         if ((char*)p >= g_scePad_CreateHandle_flag) {
             libpadGiantUnlock();

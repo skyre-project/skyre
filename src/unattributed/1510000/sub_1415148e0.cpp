@@ -10,9 +10,9 @@
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" unsigned int BSSystemDir_MakeDir(const void* a);  // 140ec0d80
-extern "C" long long BSResource_LooseFileLocation_DeleteFileA(void* a1, const char* a2);  // 140ed4940
+extern "C" long long BSResource_LooseFileLocation_DeleteFileA(void* self, const char* suffix);  // 140ed4940
 extern "C" long long BSIOStreamTraits_Write(void* self, void* a2, unsigned int a3);  // 140fe4600
-extern "C" BSOStream* BSOStream_ctor_e4900(void* a1, const char* a2, void* a3);  // 140fe4900
+extern "C" BSOStream* BSOStream_ctor_e4900(void* self, const char* name, void* a3);  // 140fe4900
 extern "C" long long BSOStream_dtor(void* self);  // 140fe4af0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac

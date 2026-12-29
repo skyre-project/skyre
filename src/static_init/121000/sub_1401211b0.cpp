@@ -6,7 +6,7 @@
 struct Opaque_1401211b0_p1;
 struct Opaque_1401211b0_p2;
 extern "C" long long MemoryManager_func_de4a0(void*, void*, void*, int, char);  // 140cde4a0
-extern "C" long long sub_1401211b0(Opaque_1401211b0_p1* p1, Opaque_1401211b0_p2* p2) {
+extern "C" long long sub_1401211b0(Opaque_1401211b0_p1* oldPtr /* src: GUESS (medium) */, Opaque_1401211b0_p2* newSize /* src: GUESS (medium) */) {
   if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-  return MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, p1, p2, 0, 0);
+  return MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, oldPtr, newSize, 0, 0);
 }

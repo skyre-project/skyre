@@ -15,7 +15,7 @@ struct Struct_14093b930_cursor {
 static_assert(sizeof(Struct_14093b930_cursor) == 0x18, "Struct_14093b930_cursor layout");
 }
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* p0, void* rec, void* p2);  // 140cf6890
+extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* rec, void* p2);  // 140cf6890
 extern "C" void BSTArrayBase_dtor_e0ca0(void* count);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* self);  // 140ce0ed0
 

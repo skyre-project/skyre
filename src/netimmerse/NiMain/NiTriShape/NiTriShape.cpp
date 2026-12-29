@@ -30,7 +30,7 @@ struct NiTriBasedGeom;
 extern "C" char DAT_141a4ee60[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiGeometry_CopyMembers_Thunk(void*, void*, void*);  // 140f1f360
-extern "C" NiTriShapeData* NiTriShapeData_ctor(void* p, unsigned short a2, NiPoint3* a3, NiPoint3* a4, long long a5, long long a6, int a7, unsigned int a8, long long a9);  // 140f17410
+extern "C" NiTriShapeData* NiTriShapeData_ctor(void* p, unsigned short a2, NiPoint3* a3, NiPoint3* a4, long long a5, long long geoData, int a7, unsigned int vertexCount, long long triList);  // 140f17410
 extern "C" NiTriBasedGeom* NiTriBasedGeom_ctor_1f420(void* self, void* p);  // 140f1f420
 extern "C" NiTriShapeData* NiTriShapeData_ctor_17780(void* p /* src: GUESS (low) */, unsigned short a2 /* src: GUESS (low) */, NiPoint3* a3 /* src: GUESS (low) */, unsigned int a4 /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */);  // 140f17780
 extern "C" void NiTriBasedGeom_dtor(void* self /* src: GUESS (high) */);  // 140f1f3c0

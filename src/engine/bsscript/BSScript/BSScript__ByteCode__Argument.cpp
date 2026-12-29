@@ -52,7 +52,7 @@ struct Struct_1414a25e0_buffer {
 };
 static_assert(sizeof(Struct_1414a25e0_buffer) == 0x10, "Struct_1414a25e0_buffer layout");
 }
-extern "C" unsigned long long BitWriter_WriteBits(void* a1, unsigned long long a2, unsigned long long a3);  // 1414a3b10
+extern "C" unsigned long long BitWriter_WriteBits(void* bits, unsigned long long value, unsigned long long count);  // 1414a3b10
 // sub_1414a2730: bit-stream reader step; decodes a 3-bit tag and advances the cursor (a1: buf ptr +0, bit off +8).
 namespace {
 // Struct_1414a2730_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -85,9 +85,9 @@ struct Stream {
 };
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" unsigned long long BSStorage_Write_unsigned_char(void* a1, char a2);  // 1409ebe00
-extern "C" unsigned char BSScript_Internal_WritableStringTable_WriteString_ab620(void* a1, void* a2, void* a3);  // 1414ab620
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* a3);  // 1414ab680
+extern "C" unsigned long long BSStorage_Write_unsigned_char(void* self, char ch);  // 1409ebe00
+extern "C" unsigned char BSScript_Internal_WritableStringTable_WriteString_ab620(void* self, void* a2, void* src);  // 1414ab620
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* source);  // 1414ab680
 // 1414ab680
 namespace {
 

@@ -220,7 +220,7 @@ struct TagScope_14100dcc0 {
     ~TagScope_14100dcc0() { *slot = old; }
 };
 }
-extern "C" unsigned int LoadDDSFromStream(void* obj, NiBinaryStream* a2, void* out, void* buf, unsigned int x, int y);  // 14101ee90
+extern "C" unsigned int LoadDDSFromStream(void* obj, NiBinaryStream* stream, void* out, void* buf, unsigned int x, int y);  // 14101ee90
 namespace {
 // Struct_14100f7e0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100f7e0_self_h {

@@ -24,15 +24,15 @@ struct Rng {
     float lo;
     float hi;
 };
-extern "C" void sub_140e62d40(Struct_140e62d40_a1* a1, float* a2, float* a3, float* a4, float* a5) {
-    for (unsigned i = 0; i < a1->unk08; ++i) {
-        unsigned idx = a1->unk0C + i;
+extern "C" void sub_140e62d40(Struct_140e62d40_a1* path /* src: GUESS (low) */, float* minX /* src: GUESS (low) */, float* minY /* src: GUESS (low) */, float* maxX /* src: GUESS (low) */, float* maxY /* src: GUESS (low) */) {
+    for (unsigned i = 0; i < path->unk08; ++i) {
+        unsigned idx = path->unk0C + i;
         unsigned char ent = idx;
-        Rng* blk = ((Rng**)(((Struct_140e62d40_a1_b*)(*(char**)a1))->unk20))[(size_t)(idx >> 8)];
+        Rng* blk = ((Rng**)(((Struct_140e62d40_a1_b*)(*(char**)path))->unk20))[(size_t)(idx >> 8)];
         Rng* e = blk + ent;
-        if (*a2 > e->lo) *a2 = e->lo;
-        if (*a3 > e->hi) *a3 = e->hi;
-        if (e->lo > *a4) *a4 = e->lo;
-        if (e->hi > *a5) *a5 = e->hi;
+        if (*minX > e->lo) *minX = e->lo;
+        if (*minY > e->hi) *minY = e->hi;
+        if (e->lo > *maxX) *maxX = e->lo;
+        if (e->hi > *maxY) *maxY = e->hi;
     }
 }

@@ -25,11 +25,11 @@ struct Struct_14089bbd0_searchSrc {
 static_assert(sizeof(Struct_14089bbd0_searchSrc) == 0x58, "Struct_14089bbd0_searchSrc layout");
 }
 
-extern "C" char* CombatPathingSearchPolicyFlank_ctor(char* a1, char* a2);  // 14089c4b0
+extern "C" char* CombatPathingSearchPolicyFlank_ctor(char* dst, char* other);  // 14089c4b0
 extern "C" void CombatPathingSearchPolicyFlank_dtor(char* self);  // 14089c980
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
-extern "C" void CombatPath_SetSpeed_d95e0(void* self, unsigned int a2);  // 1408d95e0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, unsigned int speedIndex);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 
 extern "C" MemoryManager DAT_14369a810;

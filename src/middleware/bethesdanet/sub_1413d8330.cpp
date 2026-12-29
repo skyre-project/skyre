@@ -5,7 +5,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int size);
 extern "C" void* bnet_Catalog_ListCategoryPathRequest_ctor_3d850(void* a, void* b, long long c);  // 14143d850
 
-extern "C" void* sub_1413d8330(void** a1, long long a2) {
+extern "C" void* sub_1413d8330(void** a1, long long callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Catalog_ListCategoryPathRequest_ctor_3d850(memory, *a1, a2);
+    return bnet_Catalog_ListCategoryPathRequest_ctor_3d850(memory, *a1, callback);
 }

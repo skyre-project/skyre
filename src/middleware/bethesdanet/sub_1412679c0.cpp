@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" __int64 std_Adjust_heap_67e50(__int64 a1, __int64 a2, __int64 a3, __int64* a4);  // 141267e50
+extern "C" __int64 std_Adjust_heap_67e50(__int64 a1, __int64 a2, __int64 a3, __int64* valuePtr);  // 141267e50
 
 namespace {
 

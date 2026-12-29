@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415e8b20_nameSrc) == 0x20, "Struct_1415e8b20_nameSr
 // sub_1415e85f0: float getter selecting one of two inline-or-heap buffers, calls sub_141182970 (MeasureTextExtent), returns out[1].
 struct TC;
 extern "C" char* DAT_14369ade0;
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" long long PopMenuViewport();  // 1415d3220
 extern "C" void PushMenuViewport(void* p);  // 1415d3280

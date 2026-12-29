@@ -8,10 +8,10 @@ extern "C" void sub_1411a1750(char* a);
 extern "C" char DAT_141ab8d78[];
 extern "C" char DAT_141ab8db0[];
 
-extern "C" void sub_1411a17d0(void* a1, void* a2, void* writeDataFn /* src: GUESS (medium) */, void* outputFlushFn /* src: GUESS (medium) */) {
-    if (!a1)
+extern "C" void sub_1411a17d0(void* readContext /* src: GUESS (medium) */, void* a2, void* writeDataFn /* src: GUESS (medium) */, void* outputFlushFn /* src: GUESS (medium) */) {
+    if (!readContext)
         return;
-    Struct_14119ad00* p = (Struct_14119ad00*)a1;
+    Struct_14119ad00* p = (Struct_14119ad00*)readContext;
     p->unk128 = a2;
     void* rw = (void*)png_default_write_data;
     if (writeDataFn)
@@ -24,7 +24,7 @@ extern "C" void sub_1411a17d0(void* a1, void* a2, void* writeDataFn /* src: GUES
     p->unk280 = fl;
     if (!zf) {
         p->unk120 = 0;
-        png_warning_a16f0(a1, str_AttemptedToSetBothReadDataFnAndWriteData);
-        png_warning_a16f0(a1, str_theSameStructureResettingReadDataFnTo);
+        png_warning_a16f0(readContext, str_AttemptedToSetBothReadDataFnAndWriteData);
+        png_warning_a16f0(readContext, str_theSameStructureResettingReadDataFnTo);
     }
 }

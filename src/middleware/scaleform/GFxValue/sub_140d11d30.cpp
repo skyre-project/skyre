@@ -4,9 +4,9 @@ extern "C" void GASObjectInterface_dtor(void* p);  // 140d117b0
 struct Opaque_140d11d30_a1;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140d11d30(Opaque_140d11d30_a1* a1, char a2) {
-    GASObjectInterface_dtor(a1);
-    if (a2 & 1)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 0x18);
-    return a1;
+extern "C" void* sub_140d11d30(Opaque_140d11d30_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    GASObjectInterface_dtor(self);
+    if (flags & 1)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x18);
+    return self;
 }

@@ -52,7 +52,7 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(unsigned long long);
 extern "C" char* bnet_Url_ctor(void* self, const char* key, void* r8, void* r9, int flag);  // 1413e5980
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
-extern "C" void* FixedString_FixedString_Format_9deb0(void* a1, const char* a2, ...);  // 14139deb0
+extern "C" void* FixedString_FixedString_Format_9deb0(void* self, const char* format, ...);  // 14139deb0
 
 namespace {
 struct StrBuf {
@@ -66,27 +66,27 @@ struct StrBuf {
 };
 }
 
-extern "C" void* sub_14143f230(void* unusedArg /* src: GUESS (low) */, void* urlOut /* src: GUESS (medium) */, Struct_14143f230_a3* a3) {
+extern "C" void* sub_14143f230(void* unusedArg /* src: GUESS (low) */, void* urlOut /* src: GUESS (medium) */, Struct_14143f230_a3* options /* src: GUESS (low) */) {
     (void)unusedArg;
     int flag = 0;
     bnet_Url_ctor(urlOut, str_catalogCategoryChildren, 0, 0, flag);
     flag = 1;
-    if (a3->unk70) {
-        char* unk10 = a3->unk10;
-        if (a3->unk20 == unk10)
-            unk10 = (char*)&a3->unk30;
+    if (options->unk70) {
+        char* unk10 = options->unk10;
+        if (options->unk20 == unk10)
+            unk10 = (char*)&options->unk30;
         bnet_Url_AppendParameter(urlOut, str_categoryAlias, unk10);
-    } else if (a3->unk08) {
+    } else if (options->unk08) {
         StrBuf g;
-        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%llu", a3->unk00);
+        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%llu", options->unk00);
         char* unk20 = *(char**)r;
         if (r->unk10 == *(unsigned long long*)r)
             unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;
         bnet_Url_AppendParameter(urlOut, str_categoryId, unk20);
     }
-    if (a3->unk7C) {
+    if (options->unk7C) {
         StrBuf g;
-        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%d", a3->unk78);
+        Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%d", options->unk78);
         char* unk20 = *(char**)r;
         if (r->unk10 == *(unsigned long long*)r)
             unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;

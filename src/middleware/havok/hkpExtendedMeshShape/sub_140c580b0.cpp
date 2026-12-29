@@ -9,7 +9,7 @@ struct Struct_140c580b0_p {
 };
 static_assert(sizeof(Struct_140c580b0_p) == 0x138, "Struct_140c580b0_p layout");
 }
-extern "C" void* sub_140c57aa0(void* p, int a2);
+extern "C" void* sub_140c57aa0(void* p, int handle);
 
 extern "C" unsigned int sub_140c580b0(char* self, int key) {
     Struct_140c580b0_p* p = (Struct_140c580b0_p*)(self - 0x20);

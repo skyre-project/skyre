@@ -3,7 +3,7 @@
 #include "types/MiscStatIncrementer.h"
 #include "types/BSTEventSource.h"
 extern "C" __int64 TimesBartered_QEventSource(__int64 a1);  // 140905840
-extern "C" __int64 sub_140905990(BSTEventSource* a1, __int64 a2);
+extern "C" __int64 sub_140905990(BSTEventSource* self, __int64 item);
 
 extern "C" __int64 sub_1409002f0(MiscStatIncrementer* input /* src: GUESS (low) */) {
     BSTEventSource* intermediate = (BSTEventSource*)TimesBartered_QEventSource((__int64)input);  // src: GUESS (low) value returned by sub_140905840

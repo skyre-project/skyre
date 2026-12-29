@@ -49,7 +49,7 @@ struct Struct_1408176a0_base {
 };
 static_assert(sizeof(Struct_1408176a0_base) == 0xA8, "Struct_1408176a0_base layout");
 }
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);
 extern "C" float DAT_1420a37f0;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_14331c458;

@@ -80,13 +80,13 @@ extern "C" char DAT_1420ceed0[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void BSShaderProperty_RenderPassArray_Clear(long long* list);  // 1414e77f0
-extern "C" char* BSShaderProperty_RenderPassArray_Add(char* list, void* a2, BSShaderProperty* shaderProp, BSGeometry* a4, int technique, char a6, void* a7, void* a8, void* a9, void* a10);  // 1414e78e0
+extern "C" char* BSShaderProperty_RenderPassArray_Add(char* list, void* a2, BSShaderProperty* shaderProp, BSGeometry* a4, int technique, char a6, void* extraArg0, void* extraArg1, void* extraArg2, void* extraArg3);  // 1414e78e0
 extern "C" BSSkyShader* DAT_1434364f0;
 extern "C" void* DAT_143336440;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSShaderProperty;
 struct NiCloningProcess;
-extern "C" unsigned int BSShaderProperty_CopyMembers(BSShaderProperty* a1, BSShaderProperty* a2, NiCloningProcess* a3);
+extern "C" unsigned int BSShaderProperty_CopyMembers(BSShaderProperty* self, BSShaderProperty* pDest, NiCloningProcess* arCloneData);
 extern "C" unsigned int DAT_14369a278;
 struct MemoryManager;
 // 140cde250

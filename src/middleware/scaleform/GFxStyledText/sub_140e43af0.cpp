@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long GUTF8Util_DecodeString(void* dst, char* src, unsigned long long n);  // 140d04c20
-extern "C" unsigned char Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(char* a1, unsigned short* buf, long long len, Struct_140e44c20* a4, char a5, char a6, long long a7, long long a8, long long a9);  // 140e38050
+extern "C" unsigned char Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(char* self, unsigned short* buf, long long len, Struct_140e44c20* imageList, char insertNewlines, char collapseSpaces, long long styleSheet, long long defaultFormat, long long defaultParagraph);  // 140e38050
 
 extern "C" unsigned char sub_140e43af0(GFxStyledText* self /* src: GUESS (low) */, char* src /* src: GUESS (medium) */, unsigned long long charCount /* src: GUESS (medium) */, Struct_140e44c20* opt4 /* src: GUESS (low) */, char flag5 /* src: GUESS (low) */, char flag6 /* src: GUESS (low) */, GFxTextStyleManager* ctx7 /* src: GUESS (low) */, GFxTextFormat* ctx8 /* src: GUESS (low) */, GFxTextParagraphFormat* ctx9 /* src: GUESS (low) */) {
     // buffer holds charCount wide chars plus a terminator

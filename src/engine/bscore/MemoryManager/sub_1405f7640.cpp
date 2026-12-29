@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1405f7640_self) == 0x3C, "Struct_1405f7640_self layo
 }
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" char BNETRequestList_CancelRequest(int a1, const char* a2, void* a3, void* a4, void* a5);  // 1405fd110
+extern "C" char BNETRequestList_CancelRequest(int key, const char* name, void* head, void* a4, void* a5);  // 1405fd110
 
 namespace {
 struct TempHolder {

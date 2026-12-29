@@ -90,7 +90,7 @@ struct ScrapArray {
 
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void TaskQueueInterface_QueueHavokCollisionFilterChange(void* a1, long long obj, unsigned v);  // 140668580
+extern "C" void TaskQueueInterface_QueueHavokCollisionFilterChange(void* self, long long obj, unsigned v);  // 140668580
 extern "C" char* Actor_GetCharController(char* a);  // 140675310
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -147,7 +147,7 @@ struct TESObjectREFR;
 struct IAllocatorFunctor_14054e170;
 struct ScrapArray_14054e170;
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
-extern "C" unsigned char BSSynchronizedClipGenerator_computeStartMarkMS(char* a1, char* a2, long long a3);  // 140bb1300
+extern "C" unsigned char BSSynchronizedClipGenerator_computeStartMarkMS(char* self, char* context, long long a3);  // 140bb1300
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" bool bhkCharacterController_CheckGoodPos(Actor* self, void* arg, const char* flags, bool doSecond);  // 141063e80
 extern "C" __m128 DAT_141864da0;

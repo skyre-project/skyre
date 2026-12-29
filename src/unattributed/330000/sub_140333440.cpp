@@ -7,7 +7,7 @@ struct Actor;
 
 // Opaque_140333440_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140333440_ctx;
-extern "C" bool Actor_GetShouldHelp(Actor* a1, Actor* a2);  // 14068c6b0
+extern "C" bool Actor_GetShouldHelp(Actor* viewer, Actor* target);  // 14068c6b0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;

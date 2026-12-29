@@ -2,7 +2,7 @@
 // sub_1413f2b80: calls sub_1413faa70(a1) and returns a1 unchanged.
 extern "C" void bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(void* p, char*);  // 1413faa70
 
-extern "C" void* sub_1413f2b80(void* a1, char* a2) {
-    bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(a1, a2);
-    return a1;
+extern "C" void* sub_1413f2b80(void* dst /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
+    bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(dst, src);
+    return dst;
 }

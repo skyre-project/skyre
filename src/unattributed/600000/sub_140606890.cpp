@@ -10,7 +10,7 @@
 extern "C" char DAT_141905180[];
 extern "C" void* DAT_1432207b0;
 extern "C" void* DAT_143220818;
-extern "C" Struct_140352f10* MessageBoxMenu_ShowMessage_06750(long long a1, long long a2, int a3);  // 140606750
+extern "C" Struct_140352f10* MessageBoxMenu_ShowMessage_06750(long long a1, long long a2, int doInit);  // 140606750
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData*);  // 140963370
 extern "C" int sub_140605880(void*, void*, void*);
 extern "C" Struct_140352f10* CreationsMenu_OnDownloadsFinished(int, bool);  // 140607700

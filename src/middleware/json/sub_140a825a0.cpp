@@ -32,7 +32,7 @@ struct Struct_140a825a0_a2 {
 };
 static_assert(sizeof(Struct_140a825a0_a2) == 0x18, "Struct_140a825a0_a2 layout");
 }
-extern "C" unsigned char Json_Reader_decodeNumber_82690(char* a1, char* a2, void* out);  // 140a82690
+extern "C" unsigned char Json_Reader_decodeNumber_82690(char* self, char* token, void* out);  // 140a82690
 extern "C" char* Deque_Back(char* p);  // 140a819c0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 

@@ -104,13 +104,13 @@ struct ScrapArray {
     unsigned int pad1C;
 };
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" float BGSWorldLocation_GetDistanceSquared(void* a1, void* a2);  // 1402a0ef0
+extern "C" float BGSWorldLocation_GetDistanceSquared(void* self, void* pos2);  // 1402a0ef0
 extern "C" unsigned char Actor_Request360LOS(Actor* self, Actor* a, unsigned b);  // 1406a2460
 extern "C" float BGSWorldLocation_GetDistanceSquared_Thunk(void* a1, void* a2);  // 14086a7a0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void* CombatPathUtilities_CreatePath_ece50(void* a1, void* a2, int a3);  // 1408ece50
+extern "C" void* CombatPathUtilities_CreatePath_ece50(void* self, void* a2, int a3);  // 1408ece50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

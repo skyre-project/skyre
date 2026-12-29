@@ -149,6 +149,7 @@ __forceinline __m128 NormVec(__m128 v5) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* object /* src: GUESS (low) */) {
     __int64* unk50 = (long long*)object->unk50;
     Struct_140acdd80_v4* trackHeader = (Struct_140acdd80_v4*)*unk50;
@@ -156,16 +157,16 @@ extern "C" __int64 sub_140acdd80(hkbBehaviorGraph* self, Struct_140acdd80_a2* ob
     __m128 v6 = *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0];
     *(__m128*)&((Struct_140acdd80_trackHeader*)((char*)trackHeader + unk14))->unk10[0] = NormVec(v6);
 
-    long long* v15 = (long long*)object->unk50;
+    long long* output = (long long*)object->unk50;
     int numBones;
-    if (((Struct_140acdd80_v15*)(*v15))->unk04 <= 2)
+    if (((Struct_140acdd80_v15*)(*output))->unk04 <= 2)
         numBones = 0;
     else
-        numBones = ((Struct_140acdd80_v15*)(*v15))->unk32;
+        numBones = ((Struct_140acdd80_v15*)(*output))->unk32;
     Struct_140acdd80_v17* skeleton = (Struct_140acdd80_v17*)*(__int64*)&((Struct_140acdd80_x50*)(*(__int64*)&((Struct_140acdd80_unk48*)(*(__int64*)object->unk48))->unk50))->unk20;
 
     if (numBones > 0) {
-        hkbGeneratorOutput_FillMissingBones((char*)v15, (char*)skeleton->unk38);
+        hkbGeneratorOutput_FillMissingBones((char*)output, (char*)skeleton->unk38);
         int cnt = numBones;
         char* p = (char*)(*(long long*)object->unk50) + ((Struct_140acdd80_unk50*)(*(long long*)object->unk50))->unk34 + 0x10;
         do {

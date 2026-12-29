@@ -12,8 +12,8 @@ static_assert(sizeof(Struct_14014c910_self) == 0x18, "Struct_14014c910_self layo
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-// Remove a_count elements at index a2 from a 16-byte-element array (helper at +0x10).
-extern "C" long long sub_14014c910(Struct_14014c910_self* self, int a2, int a3) {
+// Remove a_count elements at index dstIdx from a 16-byte-element array (helper at +0x10).
+extern "C" long long sub_14014c910(Struct_14014c910_self* self, int dstIdx /* src: GUESS (medium) */, int a3) {
   unsigned int cnt = (unsigned int)self->unk10;
   char* base = self->unk00;
   if (a3 == (int)cnt) {
@@ -21,7 +21,7 @@ extern "C" long long sub_14014c910(Struct_14014c910_self* self, int a2, int a3) 
       self->unk10 = 0;
     return cnt;
   }
-  BSTArrayBase_MoveItems((char*)&self->unk10, base, a2, a2 + a3, (int)cnt - a2 - a3, 0x10);
+  BSTArrayBase_MoveItems((char*)&self->unk10, base, dstIdx, dstIdx + a3, (int)cnt - dstIdx - a3, 0x10);
   self->unk10 -= a3;
   return cnt;
 }

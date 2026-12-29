@@ -10,7 +10,7 @@
 struct NiCloningProcess;
 struct NiPSysData;
 
-extern "C" long long NiPSysData_CopyMembers(NiPSysData* a1, NiPSysData* a2, NiCloningProcess* a3);  // 140faa990
+extern "C" long long NiPSysData_CopyMembers(NiPSysData* self, NiPSysData* pkDest, NiCloningProcess* kCloning);  // 140faa990
 
 // sub_140fa2c80  name: NiMeshPSysData::CopyMembers  // src: FO4_PDB (order: between 140fa2b20 and 140fa30f0; bytes alike, no other candidate close, callees or strings agree; FO4 size 122, here 131)
 // Refresh a2's ref-counted slot from a1's vfunc result and copy the flag byte at +0xb0.

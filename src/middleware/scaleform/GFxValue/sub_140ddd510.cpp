@@ -8,8 +8,8 @@ extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void**
 extern "C" char DAT_141a39c88[];
 extern "C" char DAT_141a39d10[];
 
-extern "C" void** sub_140ddd510(GASBitmapFilterCtorFunction* a1, Opaque_140ddd510_a2** a2) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, 0);
+extern "C" void** sub_140ddd510(GASBitmapFilterCtorFunction* a1, Opaque_140ddd510_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, 0);
     *(void**)a1 = DAT_141a39c88;
     a1->unk20 = DAT_141a39d10;
     return (void**)a1;

@@ -74,13 +74,13 @@ extern "C" char* DAT_1431a42f8;
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
-extern "C" void ActorEquipManager_ToggleEquipItem(char* a1, long long a2, long long* a3, long long a4, bool a5);  // 1406dd100
-extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* a1);  // 140905370
-extern "C" void BookMenu_OpenBookMenu(const char** a1, BaseExtraList* a2, char* a3, char* a4, const float* a5, const ::Matrix3x4* a6, float a7, bool a8);  // 140907290
-extern "C" const float* Inventory3DManager_GetModelTranslate(Inventory3DManager* a1, void* a2);  // 14093e360
-extern "C" const Matrix3x4* Inventory3DManager_GetModelRotation(void* a1, void* a2);  // 14093e3d0
-extern "C" float Inventory3DManager_GetModelScale(Inventory3DManager* a1);  // 14093e430
+extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
+extern "C" void ActorEquipManager_ToggleEquipItem(char* self, long long a2, long long* ev, long long a4, bool a5);  // 1406dd100
+extern "C" InventoryEntryData* ItemList_GetSelectedEntry(ItemList* self);  // 140905370
+extern "C" void BookMenu_OpenBookMenu(const char** a1, BaseExtraList* a2, char* form, char* a4, const float* a5, const ::Matrix3x4* a6, float a7, bool a8);  // 140907290
+extern "C" const float* Inventory3DManager_GetModelTranslate(Inventory3DManager* self, void* out);  // 14093e360
+extern "C" const Matrix3x4* Inventory3DManager_GetModelRotation(void* self, void* a2);  // 14093e3d0
+extern "C" float Inventory3DManager_GetModelScale(Inventory3DManager* self);  // 14093e430
 namespace {
 struct TagScope {
     unsigned* ptr;

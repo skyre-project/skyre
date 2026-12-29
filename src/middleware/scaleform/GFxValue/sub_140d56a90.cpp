@@ -46,7 +46,7 @@ extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" double GASValue_ToNumber(void* v, char* env);  // 140d0e090
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" void GASValue_SetAsCharacter(unsigned char* a1, long long* a2);  // 140d0d5c0
+extern "C" void GASValue_SetAsCharacter(unsigned char* self, long long* character);  // 140d0d5c0
 extern "C" void* GASFnCall_Arg(char* self, int i);  // 140d0c7f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" long long GFxSprite_AddDisplayObject(long long a1, void* a2, void* a3, long long a4, long long a5, long long a6,

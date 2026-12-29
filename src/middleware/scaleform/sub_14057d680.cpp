@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
 extern "C" void BNetAccountMenu_OnSteamLoginAnswer(unsigned int a1);  // 14057c650
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160

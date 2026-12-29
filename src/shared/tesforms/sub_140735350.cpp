@@ -16,13 +16,13 @@ extern "C" char* DAT_1421a05f0;
 
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(char* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" int sub_14026f100(char* a1, char* a2, int a3);
+extern "C" int sub_14026f100(char* self, char* form, int key);
 extern "C" __m128 sincosf_a8050(float x, float unused1, float unused2);  // retail only reads xmm0 (xmm2 is scratch);  // 1415a8050 padded to satisfy arity_audit
 extern "C" void BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* unused, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void sub_1403b9b40(void* unused, void* b, void* c, void* d, void* e);
 extern "C" unsigned long long TESIdleManager_GetIdleEndpoint(void* self, TESIdleForm* rec, float* vec, void* a4, float* outF, unsigned flags);  // 1403b92f0
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20

@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140c8fa30_v9) == 0x10, "Struct_140c8fa30_v9 layout")
 
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141a1b060[];
-extern "C" void* hkpMultiSphereAgent_ctor(void* self, void* a2, void* a3, void* a4, long long a5);  // 140c8f700
+extern "C" void* hkpMultiSphereAgent_ctor(void* self, void* bodyA, void* bodyB, void* input, long long contactMgr);  // 140c8f700
 
 struct Opaque_140c8fa30_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c8fa30_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

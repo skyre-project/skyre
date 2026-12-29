@@ -34,7 +34,7 @@ struct Struct_140defa40_entry {
 static_assert(sizeof(Struct_140defa40_entry) == 0x24, "Struct_140defa40_entry layout");
 }
 
-extern "C" unsigned int GFxDisplayContextFilters_CopyFilterStateFrom(void* a1, void* a2);  // 140defef0
+extern "C" unsigned int GFxDisplayContextFilters_CopyFilterStateFrom(void* self, void* state);  // 140defef0
 extern "C" double GMatrix2D_GetXScale(void* a1);  // 140d03910
 extern "C" double GMatrix2D_GetYScale(void* a1);  // 140d03940
 
@@ -53,8 +53,8 @@ struct RefObj {
 };
 }
 
-extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* a2, GFxCharacter* a3, ArrayArg* a4) {
-    uint64_t count = a4->size;
+extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* state /* src: GUESS (medium) */, GFxCharacter* a3, ArrayArg* rec /* src: GUESS (low) */) {
+    uint64_t count = rec->size;
     if (!count)
         return false;
 
@@ -66,7 +66,7 @@ extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* a
     if (!count)
         return false;
 
-    uintptr_t base = a4->data;
+    uintptr_t base = rec->data;
     for (uint64_t i = 0; i < count; i = ++idx) {
         Struct_140defa40_entry* entry = (Struct_140defa40_entry*)&((Struct_140defa40_base_el*)base)[i];
         float blurX = entry->unk0C;
@@ -103,7 +103,7 @@ extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* a
     if (!hasEffect)
         return false;
 
-    GFxDisplayContextFilters_CopyFilterStateFrom(a2, &a1->IsInPrePass);
+    GFxDisplayContextFilters_CopyFilterStateFrom(state, &a1->IsInPrePass);
     a1->scrXScale = GMatrix2D_GetXScale(&a1->ViewportMatrix_M_);
     a1->scrYScale = GMatrix2D_GetYScale(&a1->ViewportMatrix_M_);
 
@@ -151,7 +151,7 @@ extern "C" bool sub_140defa40(GFxDisplayContext* a1, GFxDisplayContextFilters* a
     a1->pFilterRTT = newSurf;
 
     if (!newSurf) {
-        GFxDisplayContextFilters_CopyFilterStateFrom(&a1->IsInPrePass, a2);
+        GFxDisplayContextFilters_CopyFilterStateFrom(&a1->IsInPrePass, state);
         return false;
     }
 

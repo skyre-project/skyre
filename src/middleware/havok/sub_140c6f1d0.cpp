@@ -7,28 +7,28 @@ extern "C" char* hkSubString_equals_bb490(char* a, char* b, void* c);  // 140abb
 extern "C" void hkXmlStreamParser_advance_c0c70(Struct_140c6d970* a);  // 140cc0c70
 extern "C" void Reader_pushBlock(char* a);  // 140c6f770
 extern "C" int Reader_skipWhiteSpace(Struct_140c6d970* a);  // 140c6f8b0
-extern "C" long long Reader_popBlock(void* a1);  // 140c6f700
+extern "C" long long Reader_popBlock(void* self);  // 140c6f700
 extern "C" int ParseFloatFromStringSpan(char* a, void* b);  // 140cc13d0
 
 struct Opaque_140c6f1d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c6f1d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140c6f1d0(Struct_140c6d970* a1, Opaque_140c6f1d0_a2* a2, Opaque_140c6f1d0_a3* a3) {
+extern "C" int sub_140c6f1d0(Struct_140c6d970* reader /* src: GUESS (low) */, Opaque_140c6f1d0_a2* other /* src: GUESS (medium) */, Opaque_140c6f1d0_a3* floatOut /* src: GUESS (medium) */) {
     char buf1[24];
     char buf2[8];
-    if (a1->unkB0 != 1)
+    if (reader->unkB0 != 1)
         return 1;
-    char* p = hkXmlStreamParser_getBlockName((char*)a1, buf1);
-    if (!*hkSubString_equals_bb490(p, buf2, a2))
+    char* p = hkXmlStreamParser_getBlockName((char*)reader, buf1);
+    if (!*hkSubString_equals_bb490(p, buf2, other))
         return 1;
-    Reader_pushBlock((char*)a1);
-    hkXmlStreamParser_advance_c0c70(a1);
-    if (Reader_skipWhiteSpace(a1) != 4)
+    Reader_pushBlock((char*)reader);
+    hkXmlStreamParser_advance_c0c70(reader);
+    if (Reader_skipWhiteSpace(reader) != 4)
         return 1;
-    char* q = hkXmlStreamParser_getLexeme((char*)a1, buf1);
-    int r = ParseFloatFromStringSpan(q, a3);
+    char* q = hkXmlStreamParser_getLexeme((char*)reader, buf1);
+    int r = ParseFloatFromStringSpan(q, floatOut);
     if (!r) {
-        hkXmlStreamParser_advance_c0c70(a1);
-        return Reader_popBlock(a1);
+        hkXmlStreamParser_advance_c0c70(reader);
+        return Reader_popBlock(reader);
     }
     return r;
 }

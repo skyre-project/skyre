@@ -10,7 +10,7 @@ struct Struct_140d65980_result {
 };
 static_assert(sizeof(Struct_140d65980_result) == 0x78, "Struct_140d65980_result layout");
 }
-extern "C" void* GFxSprite_GetMovieClipASObject(void* a1);  // 140d61be0
+extern "C" void* GFxSprite_GetMovieClipASObject(void* self);  // 140d61be0
 
 extern "C" void* sub_140d65980(GFxSprite* self, char has) {
     Struct_140d65980_result* result = (Struct_140d65980_result*)GFxSprite_GetMovieClipASObject(self);

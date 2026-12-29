@@ -9,7 +9,7 @@
 struct TESObjectREFR;
 struct TESQuest;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" void sub_1403cffd0(TESQuest* a1);
+extern "C" void sub_1403cffd0(TESQuest* self);
 
 extern "C" char sub_140362170(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptPtr /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg /* src: GUESS (low) */, int* outOffset /* src: GUESS (medium) */) {
     ScriptParseSlots outSlot;  // src: GUESS (medium) (out-slot filled by ParseParameters)

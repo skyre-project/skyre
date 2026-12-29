@@ -50,9 +50,9 @@ static_assert(sizeof(Struct_140b8ac70_a7) == 0x18, "Struct_140b8ac70_a7 layout")
 }
 
 extern "C" void hkMatrix3_Transpose(void* a1);  // 140aaadd0
-extern "C" void hkMatrix3_setMul(void* a1, void* a2, void* a3);  // 140aaae50
+extern "C" void hkMatrix3_setMul(void* dst, void* a2, void* a3);  // 140aaae50
 extern "C" void hkSimpleConstraintUtilInitInfo(void* a1, void* a2, void* a3, void* a4);  // 140c27690
-extern "C" float hkSimpleConstraintUtil_Collide(void* a1, void* a2, void* a3, void* a4);  // 140c27ce0
+extern "C" float hkSimpleConstraintUtil_Collide(void* info, void* params, void* velocityA, void* velocityB);  // 140c27ce0
 
 extern "C" __m128 DAT_1419ba680;
 extern "C" __m128 DAT_1419ba7e0;
@@ -78,6 +78,7 @@ struct alignas(16) BodyEntry {
 }  // namespace
 
 struct Opaque_140b8ac70_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b8ac70(
     void* a1,
     __m128* a2,
@@ -92,7 +93,7 @@ extern "C" void sub_140b8ac70(
     Mat3 v57;
     Mat3 v58;
     BodyEntry entries[2];
-    alignas(16) char v64[456];
+    alignas(16) char info[456];
 
     Struct_140b8ac70_body* body = (Struct_140b8ac70_body*)a6;
     PairVec* outPair = &v51[0];
@@ -194,8 +195,8 @@ extern "C" void sub_140b8ac70(
     typedef void (*VFunc98)(void*, void*, void*, void*, void*, void*);
     (*(VFunc98*)(*(char**)a1 + 0x98))(a1, a2, &entries[0], &v51[0], &entries[1], &v51[1]);
 
-    hkSimpleConstraintUtilInitInfo(&entries[0], &entries[1], &v58, v64);
-    float res = hkSimpleConstraintUtil_Collide(v64, a3, &v51[0], &v51[1]);
+    hkSimpleConstraintUtilInitInfo(&entries[0], &entries[1], &v58, info);
+    float res = hkSimpleConstraintUtil_Collide(info, a3, &v51[0], &v51[1]);
     *a8 = res;
 
     typedef void (*VFuncA0)(void*, void*, float, void*, void*, void*, void*);

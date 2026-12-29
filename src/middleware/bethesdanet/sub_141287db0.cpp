@@ -5,7 +5,7 @@
 
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 14010ec50
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a750();
-extern "C" void std_vector_Change_array_89890(void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141289890
+extern "C" void std_vector_Change_array_89890(void* self, unsigned long long new_vec, unsigned long long new_size, unsigned long long new_capacity);  // 141289890
 
 namespace {
 struct Elem32 {

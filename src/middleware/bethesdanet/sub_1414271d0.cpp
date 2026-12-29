@@ -5,7 +5,7 @@
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
-extern "C" __int64* bnet_OwnedPointer_assign_289c0(__int64* a1, __int64* a2);  // 1414289c0
+extern "C" __int64* bnet_OwnedPointer_assign_289c0(__int64* self, __int64* other);  // 1414289c0
 
 namespace {
 struct ScopedItem {

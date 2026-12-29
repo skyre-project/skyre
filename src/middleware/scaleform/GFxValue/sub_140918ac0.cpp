@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140918ac0_a2) == 0x14, "Struct_140918ac0_a2 layout")
 }
 
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* a4);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
 extern "C" void CraftingAlchemyItem_WriteToMovie(void* a1, char* a2, void* a3);  // 140926f90
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
@@ -45,23 +45,23 @@ struct GFxVal {
 };
 }
 
-extern "C" void sub_140918ac0(CraftingSubMenus__AlchemyMenu* a1, Struct_140918ac0_a2* a2, uint8_t a3) {
+extern "C" void sub_140918ac0(CraftingSubMenus__AlchemyMenu* a1, Struct_140918ac0_a2* arr /* src: GUESS (low) */, uint8_t flag /* src: GUESS (medium) */) {
     if (((a1->itemList.type & 0x8Fu) - 6) <= 2 && (a1->entryList.type & 0x8F) == 7) {
         uint32_t i = 0;
         if (GFxValue_ObjectInterface_GetArraySize((char*)a1->entryList.objectInterface, (char*)a1->entryList.value) != 0) {
             do {
-                if (i >= a2->unk10)
+                if (i >= arr->unk10)
                     break;
                 {
                     GFxVal elem;
                     GFxValue_ObjectInterface_GetElement((void**)a1->entryList.objectInterface, (void*)a1->entryList.value, i, &elem);
-                    CraftingAlchemyItem_WriteToMovie(&elem, (char*)&((Struct_140918ac0_a2_el*)(*(char**)a2))[i], a1);
+                    CraftingAlchemyItem_WriteToMovie(&elem, (char*)&((Struct_140918ac0_a2_el*)(*(char**)arr))[i], a1);
                 }
                 ++i;
             } while (i < GFxValue_ObjectInterface_GetArraySize((char*)a1->entryList.objectInterface, (char*)a1->entryList.value));
         }
     }
-    GFxVal arg(a3);
+    GFxVal arg(flag);
     char resolve = (a1->craftingMenu.type & 0x8F) == 8;
     GFxValue_ObjectInterface_Invoke((void**)a1->craftingMenu.objectInterface, (char*)a1->craftingMenu.value, 0, "UpdateItemList", (char*)&arg, 1, resolve);
 }

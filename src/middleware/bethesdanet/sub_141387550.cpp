@@ -11,7 +11,7 @@ struct Struct_141387550_a1 {
 static_assert(sizeof(Struct_141387550_a1) == 0x10, "Struct_141387550_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_86340(void* out, void* pp, void* a3, void* a4);  // 141386340
+extern "C" void* bnet_std_Functional_ctor_86340(void* out, void* pp, void* buffer, void* room);  // 141386340
 
 namespace {
 struct Rel {
@@ -23,10 +23,10 @@ struct Rel {
 };
 }
 
-extern "C" unsigned long long* sub_141387550(Struct_141387550_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" unsigned long long* sub_141387550(Struct_141387550_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Rel r;
     unsigned long long* unk08 = (unsigned long long*)self->unk08;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_86340(&r, &unk08, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_86340(&r, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

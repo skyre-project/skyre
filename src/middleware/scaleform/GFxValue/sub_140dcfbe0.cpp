@@ -8,8 +8,8 @@ extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void**
 extern "C" char DAT_141a38010[];
 extern "C" char DAT_141a38098[];
 
-extern "C" void** sub_140dcfbe0(GASStyleSheetCtorFunction* self, Opaque_140dcfbe0_a2** a2) {
-    GASCFunctionObject_ctor_16080((void**)self, (void**)a2, 0);
+extern "C" void** sub_140dcfbe0(GASStyleSheetCtorFunction* self, Opaque_140dcfbe0_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)self, (void**)str, 0);
     *(void**)self = DAT_141a38010;
     self->unk20 = DAT_141a38098;
     return (void**)self;

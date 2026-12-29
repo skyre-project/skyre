@@ -30,7 +30,7 @@ struct Struct_14130abf0_v {
 };
 static_assert(sizeof(Struct_14130abf0_v) == 0x18, "Struct_14130abf0_v layout");
 }
-extern "C" unsigned __int64 std_vector_Emplace_reallocate_f8870(__int64* a1, char* a2, unsigned __int64* a3);  // 1412f8870
+extern "C" unsigned __int64 std_vector_Emplace_reallocate_f8870(__int64* self, char* place, unsigned __int64* item);  // 1412f8870
 
 extern "C" void sub_14130abf0(Struct_14130abf0_self* self, unsigned long long* src) {
     Struct_14130abf0_v* v = (Struct_14130abf0_v*)((Struct_14130abf0_self_el*)self)[(long long)self->unk08].unk10;

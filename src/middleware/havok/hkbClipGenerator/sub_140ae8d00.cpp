@@ -101,9 +101,9 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419e35f8[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" __int64 hkbGeneratorSyncInfo_mirrorSyncInfo(char* a1, void** a2);  // 140adcb40
-extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* a1);  // 140ae9710
-extern "C" float hkbClipGenerator_computeStartTime(char* a1);  // 140aea620
+extern "C" __int64 hkbGeneratorSyncInfo_mirrorSyncInfo(char* self, void** context);  // 140adcb40
+extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* self);  // 140ae9710
+extern "C" float hkbClipGenerator_computeStartTime(char* self_);  // 140aea620
 
 extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* a2, Struct_140ae8d00_a3* a3) {
     Struct_140ae8d00_tls* tls = (Struct_140ae8d00_tls*)TlsGetValue(hkMonitorStream_m_instance);

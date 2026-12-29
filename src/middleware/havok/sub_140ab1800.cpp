@@ -25,11 +25,11 @@ struct Struct_140ab1800_v3 {
 static_assert(sizeof(Struct_140ab1800_v3) == 0x28, "Struct_140ab1800_v3 layout");
 }
 
-extern "C" int hkClass_getNumEnums(void* a1);  // 140ab18f0
+extern "C" int hkClass_getNumEnums(void* firstNode);  // 140ab18f0
 
-extern "C" void* sub_140ab1800(Struct_140ab1800_v3* self, int a2) {
+extern "C" void* sub_140ab1800(Struct_140ab1800_v3* self, int idx /* src: GUESS (low) */) {
     Struct_140ab1800_v3* unk08 = self;
-    int sum = a2 - hkClass_getNumEnums(self);
+    int sum = idx - hkClass_getNumEnums(self);
     if (!unk08)
         return self->unk18;
     for (;;) {

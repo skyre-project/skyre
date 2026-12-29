@@ -20,7 +20,7 @@ extern "C" char DAT_141a56b08[];
 extern "C" char DAT_14331ec90[];
 extern "C" char DAT_141a52964[];
 extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendInterpolator* self);  // 140f5c720
-extern "C" bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolator* self, float f, NiObjectNET* a3, void* a4);  // 140f74a20
+extern "C" bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolator* self, float f, NiObjectNET* target, void* a4);  // 140f74a20
 // Opaque_140f6cfe0_cloning: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f6cfe0_cloning;
 struct MemoryManager;

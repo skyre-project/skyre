@@ -49,13 +49,13 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" char* BSPlatform_BSUserContent_ctor_5cf90(char* a1, char* a2);  // 14125cf90
+extern "C" char* BSPlatform_BSUserContent_ctor_5cf90(char* self, char* src);  // 14125cf90
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(UserContent* self);  // 14125d0f0
 extern "C" void BSPlatform_LogOperationResult_Stripped(unsigned long long a1, unsigned long long a2, void* a3);  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" char bnet_IsForThisPlatform(void* a1);  // 1412b4760
-extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long a1);  // 1412b4840
+extern "C" char bnet_IsForThisPlatform(void* platforms);  // 1412b4760
+extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 1412b4840
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, void* src);  // 140584ba0
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isRef);  // 1415a97da
 

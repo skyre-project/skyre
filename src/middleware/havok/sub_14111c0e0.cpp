@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"
 
-extern "C" void hkGeomConvexHullBuilder_getPlaneEquationZaxis(__m128* a1, __m128* a2, __m128* a3);  // 14111c2c0
+extern "C" void hkGeomConvexHullBuilder_getPlaneEquationZaxis(__m128* a1, __m128* a2, __m128* direction);  // 14111c2c0
 extern "C" float DAT_1419f6ab8;
 
 namespace {
@@ -23,7 +23,7 @@ struct OutPair {
 };
 }  // namespace
 
-extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4) {
+extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* direction /* src: GUESS (medium) */) {
     char* verts = a1->verts;
     int iter = 0;
     uint16_t* e0 = a1->edges;
@@ -36,7 +36,7 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
 
     __m128* v1 = &((__m128*)verts)[e1[0]];
     __m128* v0 = &((__m128*)verts)[e0[0]];
-    hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, v1, a4);
+    hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, v1, direction);
 
     int maxIter = 2 * (a2->count + a1->count);
     if (maxIter > 0) {
@@ -46,7 +46,7 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
             for (int64_t i = a1->count - 1; i >= 0; --i) {
                 uint16_t* candEdge = (uint16_t*)(&((unsigned long long*)a1->edges)[i]);
                 __m128* candVert = &((__m128*)verts)[candEdge[0]];
-                __m128 d = _mm_mul_ps(_mm_sub_ps(*candVert, *v0), *a4);
+                __m128 d = _mm_mul_ps(_mm_sub_ps(*candVert, *v0), *direction);
                 __m128 s1 = _mm_add_ss(_mm_shuffle_ps(d, d, 0x55), d);
                 __m128 s2 = _mm_add_ss(_mm_shuffle_ps(d, d, 0xAA), s1);
                 volatile float dot;
@@ -54,14 +54,14 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
                 if (dot > eps) {
                     a3->e0 = candEdge;
                     v0 = candVert;
-                    hkGeomConvexHullBuilder_getPlaneEquationZaxis(candVert, v1, a4);
+                    hkGeomConvexHullBuilder_getPlaneEquationZaxis(candVert, v1, direction);
                     changed = true;
                 }
             }
             for (int64_t j = a2->count - 1; j >= 0; --j) {
                 uint16_t* candEdge = (uint16_t*)(&((unsigned long long*)a2->edges)[j]);
                 __m128* candVert = &((__m128*)verts)[candEdge[0]];
-                __m128 d = _mm_mul_ps(_mm_sub_ps(*candVert, *v1), *a4);
+                __m128 d = _mm_mul_ps(_mm_sub_ps(*candVert, *v1), *direction);
                 __m128 s1 = _mm_add_ss(_mm_shuffle_ps(d, d, 0x55), d);
                 __m128 s2 = _mm_add_ss(_mm_shuffle_ps(d, d, 0xAA), s1);
                 volatile float dot;
@@ -69,13 +69,13 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
                 if (dot > eps) {
                     a3->e1 = candEdge;
                     v1 = candVert;
-                    hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, candVert, a4);
+                    hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, candVert, direction);
                     changed = true;
                 }
             }
             if (!changed)
                 break;
-            hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, v1, a4);
+            hkGeomConvexHullBuilder_getPlaneEquationZaxis(v0, v1, direction);
             ++iter;
         } while (iter < maxIter);
     }

@@ -68,8 +68,8 @@ extern "C" const __m128 DAT_141b5c730;
 extern "C" char DAT_1419c09c0[];
 
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
-extern "C" __int64 hkpGskCache_init(char* a1, __int64* a2, __int64* a3, __m128* a4);  // 140c95760
-extern "C" int hkpGskCache_initTriangle(char* a1, long long* a2, __m128* a3, __m128* a4);  // 140c95900
+extern "C" __int64 hkpGskCache_init(char* self, __int64* shapeA, __int64* shapeB, __m128* bToA);  // 140c95760
+extern "C" int hkpGskCache_initTriangle(char* a1, long long* shapeA, __m128* shapeB, __m128* bToA);  // 140c95900
 extern "C" int hkpGsk_getClosestFeature(void* ctx, void* shapeA, void* shapeB, __m128* transform, __m128* sepOut);  // 140c95a90
 extern "C" void GetClosestPoint(void* ctx, __m128* sep, void* out);  // 140c968b0
 extern "C" void hkVector4_setRotatedDir(__m128* out, const __m128* transform, const void* in);  // 140aa7180

@@ -52,20 +52,20 @@ typedef void (*Fn1)(void*);
 typedef void (*Fn2)(void*, unsigned int);
 __forceinline void callCtor(void* p) { ((Fn1)BSFixedString_Release)(p); }
 }
-extern "C" char AttackBlockHandler_HandleMagicEvent(AttackBlockHandler* a1, ButtonEvent* a2, unsigned int z);  // 1407b3fe0
+extern "C" char AttackBlockHandler_HandleMagicEvent(AttackBlockHandler* self, ButtonEvent* buttonEvent, unsigned int z);  // 1407b3fe0
 extern "C" void AttackBlockHandler_HandlePowerAttacks(AttackBlockHandler* self, float value);  // 1407b41f0
-extern "C" long long AttackBlockHandler_CastSpell(AttackBlockHandler* a1, MagicCaster* p, bool b);  // 1407b1fb0
-extern "C" long long PlayerControls_DoAction(PlayerControls* self, int param_2, unsigned param_3);  // 1407ae440
+extern "C" long long AttackBlockHandler_CastSpell(AttackBlockHandler* self, MagicCaster* p, bool b);  // 1407b1fb0
+extern "C" long long PlayerControls_DoAction(PlayerControls* self, int action, unsigned priority);  // 1407ae440
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" PlayerControls* DAT_1431a5698;
 extern "C" char DAT_1420b8380[];
 extern "C" char DAT_1420b8398[];
 extern "C" int BGSEquipType_GetEquipTypeID(char* p);  // 1401d74a0
-extern "C" char Actor_GetCanDualCast(void** a1);  // 1406d6b50
+extern "C" char Actor_GetCanDualCast(void** self);  // 1406d6b50
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
-extern "C" void AttackBlockHandler_CheckForDualAttackInput(void* a1, void* a2, void* a3);  // 1407b20d0
-extern "C" ButtonEvent* ButtonEvent_ctor_fafe0(char* a1, unsigned* a2);  // 140cfafe0
+extern "C" void AttackBlockHandler_CheckForDualAttackInput(void* self, void* a2, void* a3);  // 1407b20d0
+extern "C" ButtonEvent* ButtonEvent_ctor_fafe0(char* self, unsigned* a2);  // 140cfafe0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* vtbl_141935110[];
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
@@ -111,11 +111,11 @@ extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" char Actor_IsBlocking(Actor* self);  // 1406aef60
 extern "C" void* Actor_GetCurrentShield(void* self);  // 1406ca230
 extern "C" bool Character_IsRangedAttackState(char* a);  // 1406cb9f0
-extern "C" InventoryEntryData* AIProcess_GetEquippedSlotIfType0x1f(char* a1, bool a2);  // 1407206c0
+extern "C" InventoryEntryData* AIProcess_GetEquippedSlotIfType0x1f(char* self, bool which);  // 1407206c0
 extern "C" long long sub_1407513d0(PlayerCharacter* self);
-extern "C" void sub_1407b2320(char* a1, char* a2, char* a3);
-extern "C" char sub_1407b3e20(char* a1, float* a2);
-extern "C" MotionGestureEvent* MotionGestureEvent_ctor(char* a1, char* a2);  // 140cfb230
+extern "C" void sub_1407b2320(char* state, char* record, char* out);
+extern "C" char sub_1407b3e20(char* self, float* a2);
+extern "C" MotionGestureEvent* MotionGestureEvent_ctor(char* self, char* src);  // 140cfb230
 extern "C" char DAT_1420b8940;
 extern "C" char DAT_1420b8958;
 extern "C" char DAT_1420b8970;

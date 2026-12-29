@@ -5,6 +5,6 @@ struct GVClass_141a347b0;  // src: LE_MAP (type name as used by sub_140db8ba0's 
 
 extern "C" GVClass_141a347b0* GASPrototype_GASAsBroadcaster_GASEnvironment_delete(GVClass_141a347b0* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140db8ba0
 
-extern "C" GVClass_141a347b0* sub_140db8b58(GVClass_141a347b0* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASPrototype_GASAsBroadcaster_GASEnvironment_delete((GVClass_141a347b0*)((char*)self - 0x68), a2);
+extern "C" GVClass_141a347b0* sub_140db8b58(GVClass_141a347b0* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASPrototype_GASAsBroadcaster_GASEnvironment_delete((GVClass_141a347b0*)((char*)self - 0x68), flags);
 }

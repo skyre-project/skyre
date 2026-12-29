@@ -17,15 +17,15 @@ struct Struct_141377440_a1 {
 static_assert(sizeof(Struct_141377440_a1) == 0x23040, "Struct_141377440_a1 layout");
 }
 
-extern "C" void bnet_Request_ctor_d3800(char* self, void* a2, int a3, void* a4, int a5, char a7, char a8, char a9);  // 1413d3800
+extern "C" void bnet_Request_ctor_d3800(char* self, void* a2, int a3, void* path, int a5, char a7, char a8, char a9);  // 1413d3800
 extern "C" void JsonWriter_ctor_ffec0(char* p);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" char DAT_141afb810[];
 extern "C" char str_141b0d650[];
 extern "C" char str_141af2028[];
 
-extern "C" void* sub_141377440(Struct_141377440_a1* self, long long a2, int a3, long long a4, int a5, void* a6, char a7, char a8, char a9) {
-    bnet_Request_ctor_d3800((char*)self, (void*)a2, a3, (void*)a4, a5, a7, a8, a9);
+extern "C" void* sub_141377440(Struct_141377440_a1* self, long long a2, int a3, long long path /* src: GUESS (medium) */, int a5, void* a6, char a7, char a8, char a9) {
+    bnet_Request_ctor_d3800((char*)self, (void*)a2, a3, (void*)path, a5, a7, a8, a9);
     self->unk00 = bnet_DownloadRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = *(void**)a6;

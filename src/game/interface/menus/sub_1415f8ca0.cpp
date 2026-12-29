@@ -21,12 +21,12 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void sub_1415f8c90(char* a);
-extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);  // 141607460
+extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* self, int index);  // 141607460
 // Retail: slot 5 is unused, the label is slot 6 and the closure slot 7.
-extern "C" int UI_Dialog_AddButton(UI_Dialog* a1, float x, float y, float w, long long unused5, const char* label, void* fn);  // 141607770
-extern "C" void UI_panel_Init(void* a1, const void* a2);  // 1416079a0
-extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* a2p);  // 141608810
-extern "C" void UI_Text2_SetText_08c20(UI_Text2* a1, const char* a2);  // 141608c20
+extern "C" int UI_Dialog_AddButton(UI_Dialog* menu, float x, float y, float w, long long unused5, const char* label, void* fn);  // 141607770
+extern "C" void UI_panel_Init(void* panel, const void* srcRect);  // 1416079a0
+extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* other);  // 141608810
+extern "C" void UI_Text2_SetText_08c20(UI_Text2* a1, const char* text);  // 141608c20
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char DAT_141b58020[];

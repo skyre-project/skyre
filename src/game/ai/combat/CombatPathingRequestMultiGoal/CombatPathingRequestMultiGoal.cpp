@@ -157,7 +157,7 @@ extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70
 extern "C" void CombatPathingRequestMultiGoal_ResetEntryRange(void* arr, unsigned start, unsigned count);  // 1408e78d0
 extern "C" void BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" bool CombatPathBuilder_FindCloseLocation(uint64_t a1, void* a2, float a3, void* a4);  // 1408df2b0
+extern "C" bool CombatPathBuilder_FindCloseLocation(uint64_t self, void* target, float radius, void* a4);  // 1408df2b0
 namespace {
 struct Entry32 {
     uint64_t unk00;

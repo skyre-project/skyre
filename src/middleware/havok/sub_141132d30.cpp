@@ -87,29 +87,29 @@ extern "C" __m128 DAT_1419ba670;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(void* a1, void* a2, void* a3, int a4, long long a5, void* a6, char a7);  // 141133940
-extern "C" void hkAabbTree_collectNodePointers(char* a1, char* a2);  // 141134a70
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(void* a1, long long a2, unsigned int a3, unsigned int a4);  // 141135aa0
-extern "C" long long hkAabbTreeNodeManager_allocNode_36180(void* a1, void* a2, void* a3, int* a4);  // 141136180
-extern "C" long long hkAabbTreeNodeManager_reserve_37e90(char* a1, int a2, long long* a3, int* a4);  // 141137e90
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(void* self, void* boxes, void* userData, int count, long long node, void* leaves, char usesOldLeaves);  // 141133940
+extern "C" void hkAabbTree_collectNodePointers(char* self, char* rootNode);  // 141134a70
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(void* self, long long node, unsigned int index, unsigned int next);  // 141135aa0
+extern "C" long long hkAabbTreeNodeManager_allocNode_36180(void* nodeManager, void* rootNode, void* rootIndex, int* nodeIndexOut);  // 141136180
+extern "C" long long hkAabbTreeNodeManager_reserve_37e90(char* self, int size, long long* rootNode, int* rootIndex);  // 141137e90
 
-extern "C" void sub_141132d30(Struct_141132d30_a1* a1, const __m128* a2, int64_t* a3, int a4, ArrData* a5) {
+extern "C" void sub_141132d30(Struct_141132d30_a1* a1, const __m128* a2, int64_t* userData /* src: GUESS (medium) */, int a4, ArrData* leaves /* src: GUESS (medium) */) {
     int64_t count = a4;
     a1->unk1C = a4;
     if (!a4) {
         return;
     }
 
-    int cap = a5->capAndFlags & 0x3FFFFFFF;
+    int cap = leaves->capAndFlags & 0x3FFFFFFF;
     if (cap < a4) {
         int newCap = cap * 2;
         int req = a4;
         if (a4 < newCap) {
             req = newCap;
         }
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, a5, req, 4);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, leaves, req, 4);
     }
-    a5->size = count;
+    leaves->size = count;
 
     hkAabbTreeNodeManager_reserve_37e90((char*)&a1->unk20, count * 2 - 1, (long long*)&a1->unk10, &a1->unk18);
     Struct_141132d30_root* root = (Struct_141132d30_root*)hkAabbTreeNodeManager_allocNode_36180(&a1->unk20, &a1->unk10, &a1->unk18, &a1->unk18);
@@ -176,16 +176,16 @@ extern "C" void sub_141132d30(Struct_141132d30_a1* a1, const __m128* a2, int64_t
 
     if ((int)count == 1) {
         Struct_141132d30_node* node = (Struct_141132d30_node*)a1->unk10;
-        int64_t val = *a3;
+        int64_t val = *userData;
         node->unk18 |= 0x80000000u;
         node->unk10 = val;
         a1->unk10->unk1C = 0x7FFFFFFFu;
 
         const QuantizedBox* box = (const QuantizedBox*)localArr.data;
         *(QuantizedBox*)(a1->unk10) = *box;
-        *(int*)(a5->data) = a1->unk18;
+        *(int*)(leaves->data) = a1->unk18;
     } else {
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(a1, localArr.data, a3, count, (long long)a1->unk10, a5, 0);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch(a1, localArr.data, userData, count, (long long)a1->unk10, leaves, 0);
     }
 
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_refitNode(a1, (long long)a1->unk10, a1->unk18, 0x7FFFFFFFu);

@@ -6,7 +6,7 @@
 // Opaque_1412a2c30_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1412a2c30_a3;
 
-extern "C" void* bnet_std_Functional_ctor_a07e0(void* a1, void* a2, void* a3, unsigned long long a4);  // 1412a07e0
+extern "C" void* bnet_std_Functional_ctor_a07e0(void* self, void* lambda, void* buffer, unsigned long long room);  // 1412a07e0
 
 namespace {
 
@@ -65,10 +65,10 @@ struct ScopedResult {
 
 }  // namespace
 
-extern "C" void** sub_1412a2c30(const HolderOwner* self, void** outPair /* src: GUESS (low) */, Opaque_1412a2c30_a3* callback /* src: GUESS (low) */, u64 a4) {
+extern "C" void** sub_1412a2c30(const HolderOwner* self, void** outPair /* src: GUESS (low) */, Opaque_1412a2c30_a3* callback /* src: GUESS (low) */, u64 room /* src: GUESS (medium) */) {
     Holder copy(self->holder);  // retail copies from self+0x8; ours copied from self+0x0
     ScopedResult tmp;
-    void** res = (void**)bnet_std_Functional_ctor_a07e0(&tmp, &copy, callback, a4);
+    void** res = (void**)bnet_std_Functional_ctor_a07e0(&tmp, &copy, callback, room);
     outPair[0] = res[0];
     outPair[1] = res[1];
     res[0] = nullptr;

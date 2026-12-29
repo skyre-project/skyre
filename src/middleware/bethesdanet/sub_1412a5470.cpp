@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1412a5470_a3) == 0x40, "Struct_1412a5470_a3 layout")
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab5f0(void** self, void* unused, void** src);  // 1412ab5f0
-extern "C" void* bnet_Legal_MakeFormatName(void* a1, unsigned int a2);  // 1412abdc0
+extern "C" void* bnet_Legal_MakeFormatName(void* self, unsigned int format);  // 1412abdc0
 extern "C" void DestroyObject_b1110(void*** a);  // 1412b1110
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
@@ -75,7 +75,7 @@ struct CallbackObj {
 };
 }
 
-extern "C" unsigned long long sub_1412a5470(void** a1, unsigned char a2, Struct_1412a5470_a3* object /* src: GUESS (low) */) {
+extern "C" unsigned long long sub_1412a5470(void** a1, unsigned char flag /* src: GUESS (low) */, Struct_1412a5470_a3* object /* src: GUESS (low) */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
     if (*a1 && *((unsigned char*)*a1 + 0xA)) {
         CallbackObj cb;
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_1412a5470(void** a1, unsigned char a2, Struct_
         bnet_Legal_MakeFormatName(&vec, 1);
 
         ResultObj res;
-        bnet_Legal_StartListLegalDocuments(&res, g_BSPlatform_BNetUser, &vec, a2, &cb);
+        bnet_Legal_StartListLegalDocuments(&res, g_BSPlatform_BNetUser, &vec, flag, &cb);
 
         if (vec.ptr) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

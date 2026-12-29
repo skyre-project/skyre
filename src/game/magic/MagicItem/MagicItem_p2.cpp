@@ -43,7 +43,7 @@ inline R vcall(void* o /* src: GUESS (medium) */, A... a /* src: GUESS (low) */)
     return reinterpret_cast<R (*)(void*, A...)>((*static_cast<void***>(o))[Off / 8])(o, a...);
 }
 }
-extern "C" float EffectItem_GetCost(Effect* param_1, PlayerCharacter* param_2);  // 140148a60
+extern "C" float EffectItem_GetCost(Effect* self, PlayerCharacter* playerCharacter);  // 140148a60
 extern "C" void BGSEntryPoint_HandleEntryPoint(int, void*, void*, void*);  // 14038cff0
 
 // sub_140150aa0  name: MagicItem::GetAVEffect  // src: COMMONLIB (CommonLibSSE-po3)

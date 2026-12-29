@@ -93,7 +93,7 @@ extern "C" void BSFixedString_Release(char** self);
 extern "C" void* NiNode_Ctor(void* self, unsigned short n);
 extern "C" void NiObjectNET_SetName(void* a, char** name);
 extern "C" int BSModelDB_Demand_c92c0(void* a, void** out, void* params);
-extern "C" BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape_ctor_e2410(void* a1, void* a2, unsigned int a3);
+extern "C" BSMultiStreamInstanceTriShape* BSMultiStreamInstanceTriShape_ctor_e2410(void* self, void* a2, unsigned int a3);
 extern "C" unsigned long long BSShaderProperty_SetFlags(BSShaderProperty* self, unsigned int bit, bool on);
 // 1414e7ef0
 namespace {

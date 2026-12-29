@@ -11,7 +11,7 @@ struct Struct_140e70040_self {
 };
 static_assert(sizeof(Struct_140e70040_self) == 0x10, "Struct_140e70040_self layout");
 }
-extern "C" void GFxFontCacheManagerImpl_CleanUpFont(char* a1, uint64_t a2);  // 140e6e460
+extern "C" void GFxFontCacheManagerImpl_CleanUpFont(char* self, uint64_t font);  // 140e6e460
 
 extern "C" void sub_140e70040(Struct_140e70040_self* self, uint64_t extra /* src: GUESS (low) */) {
     GFxFontCacheManagerImpl_CleanUpFont((char*)self->unk08, extra);

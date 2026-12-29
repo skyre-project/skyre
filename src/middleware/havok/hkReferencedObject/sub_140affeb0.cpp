@@ -17,8 +17,8 @@ struct RefObj;
 extern "C" DWORD DAT_14325a844;
 extern "C" float DAT_141b5bde4;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" hkaMirroredSkeleton* hkaMirroredSkeleton_ctor(void* a1, void* a2);  // 140bfbdd0
-extern "C" long long hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose(void* a1, void* a2, float a3);  // 140bfc170
+extern "C" hkaMirroredSkeleton* hkaMirroredSkeleton_ctor(void* self, void* skeleton);  // 140bfbdd0
+extern "C" long long hkaMirroredSkeleton_setAllBoneInvariantsFromReferencePose(void* self, void* worldAxis, float tolerance);  // 140bfc170
 extern "C" void hkaMirroredSkeleton_setBonePairMap(char* a, char* b, char* c);  // 140bfc6e0
 extern "C" void* sub_140affeb0(hkbCharacterSetup* self) {
     if (self->mirroredSkeleton) return self->mirroredSkeleton;

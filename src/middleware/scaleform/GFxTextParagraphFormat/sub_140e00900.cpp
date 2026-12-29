@@ -4,7 +4,7 @@
 #include "skd_ints.h"
 #include "types/GMemoryHeap.h"
 #include "global_names.h"  // global names
-extern "C" void GFxTextParagraphFormat_CopyTabStops(char* param_1, unsigned int* param_2);  // 140dfe500
+extern "C" void GFxTextParagraphFormat_CopyTabStops(char* self, unsigned int* payload);  // 140dfe500
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e00900(GFxTextParagraphFormat* task /* src: GUESS (low) */, unsigned int* flagsPtr /* src: GUESS (low) */) {

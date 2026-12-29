@@ -17,9 +17,9 @@ extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" char DAT_141af1010[];
 extern "C" char DAT_141af10c0[];
 
-extern "C" void* sub_141342850(void* self, long long a2, unsigned short a3, void* a4, void* a5, void* a6, void* callback /* src: GUESS (medium) */, char a8, char a9) {
+extern "C" void* sub_141342850(void* self, long long a2, unsigned short a3, void* path /* src: GUESS (medium) */, void* a5, void* a6, void* callback /* src: GUESS (medium) */, char a8, char a9) {
     Struct_141342850_p* p = (Struct_141342850_p*)self;
-    bnet_HttpTransportBase_ctor_dba50(self, 2, (void*)a2, a3, a4, a6, a8);
+    bnet_HttpTransportBase_ctor_dba50(self, 2, (void*)a2, a3, path, a6, a8);
     p->unk00 = bnet_UploadChunkRequest_vftable;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &p->unk21FC0);
     p->unk21FD0 = a5;

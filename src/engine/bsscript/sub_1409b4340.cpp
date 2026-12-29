@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1409b4340_node) == 0x18, "Struct_1409b4340_node layo
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" bool BSTHashMap_Lookup_b7600(char* a1, unsigned* a2, volatile long** a3);  // 1409b7600
+extern "C" bool BSTHashMap_Lookup_b7600(char* table, unsigned* key, volatile long** out_value);  // 1409b7600
 struct BSStringPool__Entry;
 #include "types/_nested.h"
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570

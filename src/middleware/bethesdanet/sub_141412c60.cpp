@@ -2,7 +2,7 @@
 // std::vector<0x18C0>::reserve
 #include <stdint.h>
 
-extern "C" void std_vector_Reallocate_7e790(__int64* a1, unsigned __int64 a2);  // 14137e790
+extern "C" void std_vector_Reallocate_7e790(__int64* list, unsigned __int64 capacity);  // 14137e790
 extern "C" __declspec(noreturn) void std_vector_Xlen_7e9a0();
 
 namespace {
@@ -16,10 +16,10 @@ struct Vec18C0 {
 };
 }
 
-extern "C" void sub_141412c60(Vec18C0* a1, unsigned __int64 a2) {
-    if (a2 > (unsigned __int64)(a1->end - a1->first)) {
-        if (a2 > 0xA57EB50295FADULL)
+extern "C" void sub_141412c60(Vec18C0* list /* src: GUESS (medium) */, unsigned __int64 capacity /* src: GUESS (medium) */) {
+    if (capacity > (unsigned __int64)(list->end - list->first)) {
+        if (capacity > 0xA57EB50295FADULL)
             std_vector_Xlen_7e9a0();
-        std_vector_Reallocate_7e790((__int64*)a1, a2);
+        std_vector_Reallocate_7e790((__int64*)list, capacity);
     }
 }

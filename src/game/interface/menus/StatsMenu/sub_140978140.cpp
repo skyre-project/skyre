@@ -8,7 +8,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_143258650;
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
-extern "C" bool UIMessageQueue_HasMessage(char* self, void* p2, int flag);  // 14116e0d0
+extern "C" bool UIMessageQueue_HasMessage(char* self, void* key, int flag);  // 14116e0d0
 
 extern "C" void sub_140978140(char state /* src: GUESS (low) */) {
     // Bail out if either gate check blocks the message.

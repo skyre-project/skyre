@@ -17,7 +17,7 @@ struct Struct_140eed350_pkDest {
 };
 static_assert(sizeof(Struct_140eed350_pkDest) == 0x130, "Struct_140eed350_pkDest layout");
 }
-extern "C" long long NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void* self, unsigned int a2);  // 140eee3f0
+extern "C" long long NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(void* self, unsigned int newSize);  // 140eee3f0
 namespace {
 // Struct_140eed630_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eed630_arr {

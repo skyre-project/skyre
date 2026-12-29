@@ -110,7 +110,7 @@ struct Val {
 };
 }
 
-extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src: GUESS (medium) */, long long a3, GASEnvironment* environment, char* a5, long long a6, long long a7) {
+extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src: GUESS (medium) */, long long a3, GASEnvironment* environment, char* a5, long long a6, long long methodName /* src: GUESS (medium) */) {
     int v7 = 0;
     if (a5) {
         int stackPages = *(uint64_t*)&environment->Stack_Pages_Size;
@@ -205,7 +205,7 @@ extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src
                     }
                 }
                 if (errorFormat)
-                    GASEnvironment_LogScriptError((long long)environment, errorFormat, a7, a5, v18);
+                    GASEnvironment_LogScriptError((long long)environment, errorFormat, methodName, a5, v18);
                 {
                     unsigned char separatorChar = *(unsigned char*)cursor;
                     if (separatorChar) {
@@ -254,7 +254,7 @@ extern "C" long long sub_140d26aa0(long long a1, unsigned char* resultOut /* src
     long long* v40 = (long long*)&environment->Stack;
     unsigned char i = GAS_Invoke_26750(a1, resultOut, a3, (long long)environment, v7,
                                        0x20 * *(uint64_t*)&environment->Stack_Pages_Size - 0x20 + (unsigned)(((long long)(*(void**)&environment->Stack) - (long long)environment->Stack_pPageStart) >> 5),
-                                       a7);
+                                       methodName);
     for (; v7; --v7) {
         GASValue_dtor((void*)*v40);
         *v40 -= 0x20;

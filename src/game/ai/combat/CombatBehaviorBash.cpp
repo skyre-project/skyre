@@ -92,10 +92,10 @@ extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1432543f0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_CanBash(char* self);  // 1406cbb70
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* self, CombatController* request, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" char sub_1408b7d60(char* a1);
+extern "C" char sub_1408b7d60(char* self);
 namespace {
 struct HandleOrPtr {
     unsigned int handle;

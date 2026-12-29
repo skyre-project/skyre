@@ -79,24 +79,24 @@ struct Provider;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool TESObjectREFR_GetInterior(char* s);  // 1402f3da0
 extern "C" unsigned long long TESWorldSpace_GetParentWorldSimple(char* a);  // 14030e090
-extern "C" bool TESWorldSpace_GetHideMapMarkers(void* a1);  // 14030e100
-extern "C" void TESWorldSpace_AdjustMapMarkerCoord(void* a1, float* a2, bool a3);  // 14030e1b0
-extern "C" bool TESCamera_GetCameraRoot(char* a1, void** a2);  // 140558e10
+extern "C" bool TESWorldSpace_GetHideMapMarkers(void* self);  // 14030e100
+extern "C" void TESWorldSpace_AdjustMapMarkerCoord(void* self, float* point, bool inverse);  // 14030e1b0
+extern "C" bool TESCamera_GetCameraRoot(char* self, void** aspRoot);  // 140558e10
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);  // 1406abb10
-extern "C" void BSTArray_GFxValue_Resize(void* a1, unsigned a2);  // 14093ce70
+extern "C" void BSTArray_GFxValue_Resize(void* arrayBase, unsigned want);  // 14093ce70
 extern "C" void LocalMapMenu_GetPinMarkerExtents(float* a1, float* a2, float* a3, float* a4);  // 1409946a0
-extern "C" void MapMarker_SetMarkerDescription(void* a1, void* a2, int a3, void* a4);  // 140999d20
-extern "C" unsigned MapMenuMarker_GetFrame(char* a1);  // 14099a3b0
-extern "C" char IsMarkerOfActiveQuest(char* a1, char* a2);  // 14099a4f0
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
+extern "C" void MapMarker_SetMarkerDescription(void* a1, void* a2, int a3, void* movieView);  // 140999d20
+extern "C" unsigned MapMenuMarker_GetFrame(char* self);  // 14099a3b0
+extern "C" char IsMarkerOfActiveQuest(char* marker, char* markers);  // 14099a4f0
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" void GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf7330
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long param_1, float* param_2, float* param_3, float* param_4, float* param_5, float param_6);  // 140ef0fb0
+extern "C" void GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, char* info);  // 140cf7330
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long self, float* worldPoint, float* screenX, float* screenY, float* depth, float minAbsW);  // 140ef0fb0
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4

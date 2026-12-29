@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_1405702f0_p) == 0xB0, "Struct_1405702f0_p layout");
 }
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 
-extern "C" bool sub_1405702f0(Struct_1405702f0_p* movieObject /* src: GUESS (medium) */, Opaque_1405702f0_a2* a2, Opaque_1405702f0_a3* a3) {
+extern "C" bool sub_1405702f0(Struct_1405702f0_p* movieObject /* src: GUESS (medium) */, Opaque_1405702f0_a2* key /* src: GUESS (medium) */, Opaque_1405702f0_a3* a3) {
     Struct_1405702f0_p* p = movieObject;
     unsigned flags = p->unkA0;
     char resolve = ((unsigned char)flags & 0x8f) == 8;
-    return GFxValue_ObjectInterface_SetMember((void**)p->unk98, (char*)p->unkA8, a2, a3, resolve);
+    return GFxValue_ObjectInterface_SetMember((void**)p->unk98, (char*)p->unkA8, key, a3, resolve);
 }

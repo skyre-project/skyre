@@ -20,7 +20,7 @@ extern "C" char DAT_1419ba510[];  // identity quaternion
 extern "C" char DAT_1419ba520[];  // (-0.5,-0.5,-0.5,-0.5)
 
 extern "C" void hkaSkeletonMapper_GetTriangleFrame(void* a, void* b, void* c);  // 140bf57d0
-extern "C" void hkQuaternion_ComputeRelativeRotationAngle(__m128* a1, __m128* a2, __m128* a3, float* a4);  // 140aa4d50
+extern "C" void hkQuaternion_ComputeRelativeRotationAngle(__m128* srcQuat, __m128* stepQuat, __m128* outQuat, float* outAngle);  // 140aa4d50
 extern "C" void hkQuaternion_setAxisAngle(void*, void*, float);  // 140aa46d0
 
 extern "C" void sub_140bf55d0(Struct_140bf55d0_self* self, __m128* poseA, __m128* poseB, __m128* out, __m128* scratch) {

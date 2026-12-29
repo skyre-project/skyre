@@ -14,7 +14,7 @@ struct Opaque_14033bfc0_arg2;
 // Opaque_14033bfc0_arg3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14033bfc0_arg3;
 
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(char* p1);  // 140672e00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(char* self);  // 140672e00
 
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" void* DAT_1431dfb70;

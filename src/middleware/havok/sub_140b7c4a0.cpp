@@ -14,6 +14,7 @@ extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);  // 140b58b00
 extern "C" void SetHkOutOfMemoryState(unsigned int a);  // 140c1eca0
 extern "C" void sub_140b7c510(char* a);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140b7c4a0(hkpWorld* a1) {
     Struct_140b7c4a0_result* result = (Struct_140b7c4a0_result*)hkpWorld_GetMemoryWatchDog((char*)a1);
     if (result) {
@@ -23,8 +24,8 @@ extern "C" unsigned long long sub_140b7c4a0(hkpWorld* a1) {
             i--;
             if (t <= 0)
                 break;
-            char* v4 = (char*)hkpWorld_GetMemoryWatchDog((char*)a1);
-            (*(void (**)(void*, void*))(*(char**)v4 + 0x20))(v4, a1);
+            char* memoryWatchDog = (char*)hkpWorld_GetMemoryWatchDog((char*)a1);
+            (*(void (**)(void*, void*))(*(char**)memoryWatchDog + 0x20))(memoryWatchDog, a1);
             SetHkOutOfMemoryState(0);
             sub_140b7c510((char*)a1);
         }

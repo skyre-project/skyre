@@ -7,7 +7,7 @@
 #include "types/NiRefObject.h"
 #include "types/BGSSaveGameBuffer.h"
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
-extern "C" void* AITimeStamp_LoadGame(float* p, BGSLoadGameBuffer* a2);  // 140736ff0
+extern "C" void* AITimeStamp_LoadGame(float* p, BGSLoadGameBuffer* apLoadGameBuffer);  // 140736ff0
 struct BGSSaveGameBuffer;
 struct VObj;
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0

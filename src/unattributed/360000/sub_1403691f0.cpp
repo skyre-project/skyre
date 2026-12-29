@@ -12,7 +12,7 @@ struct TESObjectREFR;
 // Opaque_1403691f0_resolved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403691f0_resolved;
 extern "C" int DAT_14219e55c;
-extern "C" long long Actor_SetCart(Actor* a1, void* a2);  // 1406abc00
+extern "C" long long Actor_SetCart(Actor* self, void* id);  // 1406abc00
 extern "C" void ExtraDataList_SetHorse(void* list, void* p);  // 140172010
 extern "C" unsigned int* BSPointerHandleManagerInterface_GetHandle(void* out, TESObjectREFR* obj);  // 140240f50
 extern "C" unsigned int* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* src, void* out);  // 1402f60c0

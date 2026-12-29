@@ -55,17 +55,17 @@ extern "C" char* bnet_Url_ctor(char* self, const char* s);  // 1413e5980
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" void* bnet_Wallet_BalanceRequest_Base_ctor(void* self, int id, void* v, int zero, const wchar_t* a5, bool b6, bool b7);  // 14139d050
 
-extern "C" void* sub_14139d100(void* self, void** a2, void* a3, unsigned char* a4, const wchar_t* contentType /* src: GUESS (medium) */) {
+extern "C" void* sub_14139d100(void* self, void** a2, void* key /* src: GUESS (low) */, unsigned char* loc /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     unsigned long long v23[506];
     SP v17;
     char urlStorage;
     char hasFlag;
-    hasFlag = a4[1];
+    hasFlag = loc[1];
     if (hasFlag)
-        urlStorage = a4[0];
+        urlStorage = loc[0];
     v17.p = &urlStorage;
     Struct_14139d100_v9* url = (Struct_14139d100_v9*)bnet_Url_ctor((char*)v23, str_walletBalance);
-    bnet_Url_AppendParameter(v23, str_currencyExternalId, a3);
+    bnet_Url_AppendParameter(v23, str_currencyExternalId, key);
     if (hasFlag) {
         const char* v10 = str_false;
         if (urlStorage)
@@ -108,7 +108,7 @@ extern "C" void* sub_14139d100(void* self, void** a2, void* a3, unsigned char* a
             }
         }
     }
-    if (a4[1])
-        a4[1] = 0;
+    if (loc[1])
+        loc[1] = 0;
     return self;
 }

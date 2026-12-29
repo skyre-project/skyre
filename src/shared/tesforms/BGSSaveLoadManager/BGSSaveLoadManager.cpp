@@ -206,7 +206,7 @@ struct EventSource;
 }
 extern "C" void BSTEventSource_AddEventSink(EventSource* self, void* sink);  // 1401b5440
 extern "C" void BSScaleformTranslator_TranslateString(void* self, const char* name, void* outStr);  // 140629c20
-extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(char* a1, void* a2);  // 14062f900
+extern "C" void BSTEventSource_BSSaveDataEvent_RegisterSink(char* self, void* item);  // 14062f900
 extern "C" void* sub_140967650(void* a1);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -244,18 +244,18 @@ extern "C" char DAT_14322ff90[];
 extern "C" char DAT_14322ffa0[];
 extern "C" char DAT_14322ffb0[];
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void BGSDynamicPersistenceManager_DemoteQueuedActors(unsigned long long a1);  // 140204dd0
+extern "C" void BGSDynamicPersistenceManager_DemoteQueuedActors(unsigned long long self);  // 140204dd0
 extern "C" void* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(char* s, int* key);  // 1405503f0
-extern "C" void sub_140619400(void* a1, void* a2);
+extern "C" void sub_140619400(void* self, void* stream);
 extern "C" int BGSSaveLoadHeader_SaveHeader(void* a1);  // 14061e9e0
-extern "C" void BGSSaveLoadManager_VerifySaveHeaderAndLoad(void* a1, void* a2);  // 14061f310
-extern "C" void BGSSaveLoadHistory_Rewind(void* a1, unsigned int a2);  // 14061fd90
-extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* a1, void* a2);  // 14062a160
+extern "C" void BGSSaveLoadManager_VerifySaveHeaderAndLoad(void* saveStream, void* loadBuffer);  // 14061f310
+extern "C" void BGSSaveLoadHistory_Rewind(void* self, unsigned int idx);  // 14061fd90
+extern "C" void BGSSaveLoadManager_Thread_RequestTask(void* self, void* a2);  // 14062a160
 extern "C" char BSTHashMap_uint_BSFixedString_Insert(char* a1, unsigned* a2, void** a3, ...);  // 14062b200
-extern "C" bgs__saveload__SaveOperationRequest* bgs_saveload_SaveOperationRequest_dtor(void* a1, char a2);  // 14062e240
+extern "C" bgs__saveload__SaveOperationRequest* bgs_saveload_SaveOperationRequest_dtor(void* self, char a2);  // 14062e240
 extern "C" int BSTEventSource_BGSSaveLoadManagerEvent_Notify(BGSSaveLoadManager* self, short* context);  // 14062f290
-extern "C" void* BGSSaveLoadRequest_ctor(void* a1, int a2, int a3);  // 140632b30
+extern "C" void* BGSSaveLoadRequest_ctor(void* self, int flags, int id);  // 140632b30
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
 extern "C" void Actor_FadeIn(char* a);  // 140691a10
@@ -264,8 +264,8 @@ extern "C" void* BGSSaveLoadManager_ShowSaveHUDMessage();  // 140935aa0
 extern "C" void sub_14098cad0(char* a);
 extern "C" void sub_14098cae0(char* a);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" long long SkyrimVM_StartSaveLoad(char* a1);  // 1409e19e0
-extern "C" unsigned int SkyrimVM_EndSaveLoad(void* a1);  // 1409e1ac0
+extern "C" long long SkyrimVM_StartSaveLoad(char* self);  // 1409e19e0
+extern "C" unsigned int SkyrimVM_EndSaveLoad(void* self);  // 1409e1ac0
 extern "C" bool ReturnTrue_66a40(...);  // 140a66a40
 extern "C" void EmptyFunction_66a90(...);  // 140a66a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -278,9 +278,9 @@ extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" bool BSFixedString_NotEqual(const char** self, const char* other);  // 140eb12c0
 extern "C" void IOManager_Pause(char* self);  // 140fc7090
 extern "C" void IOManager_Resume(char* self);  // 140fc70d0
-extern "C" bool sub_141169700(char* a1);
-extern "C" void BSPathManager_Pause(void* a1);  // 1411f3a00
-extern "C" bool BSPathManager_Resume(char** a1);  // 1411f3b30
+extern "C" bool sub_141169700(char* self);
+extern "C" void BSPathManager_Pause(void* objRef);  // 1411f3a00
+extern "C" bool BSPathManager_Resume(char** objHandle);  // 1411f3b30
 extern "C" bool BSSaveDataSystemUtility_GetCanSave(void*** a);  // 14159ab20
 extern "C" char* BSSaveDataRequest_Ctor(char* a, char* b, char* c, char* d);  // 14159b3b0
 extern "C" void BSSaveDataRequest_SetField8(char* a, unsigned int b);  // 14159b420
@@ -338,7 +338,7 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src,
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" char TESDataHandler_CheckModsLoaded(void* a1, char a2);  // 1401bfa00
+extern "C" char TESDataHandler_CheckModsLoaded(void* self, char checkFlag);  // 1401bfa00
 extern "C" const char* TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* self);  // 1402f3e00
 extern "C" BOOL BGSSaveLoadHeader_GetFileCreationDate(LPFILETIME lpFileTime);  // 14061f430
@@ -366,7 +366,7 @@ extern "C" int DAT_14219f1dc;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" __declspec(thread) int core1_tlsAllocTag;
-extern "C" unsigned char sub_14062ea10(char* a1, unsigned long long* a2, char* a3);
+extern "C" unsigned char sub_14062ea10(char* self, unsigned long long* key, char* out);
 extern "C" void BGSSaveLoadManager_GenerateCharacterID(void* p);  // 140624840
 namespace {
 struct Slot12 {
@@ -470,18 +470,18 @@ extern "C" BGSLocation* TESObjectREFR_GetCurrentLocation(char* self);  // 1402f3
 extern "C" BGSTerrainManager* TESWorldSpace_GetTerrainManager(TESWorldSpace* p);  // 14030db20
 extern "C" char TESQuest_CalcKeepInstance(char* self);  // 1403d04d0
 extern "C" BGSZoneTargetListener* TESTrapListener_GetListener_07aa0(char* o);  // 140407aa0
-extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(void* p1);  // 1404ca020
+extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(void* self);  // 1404ca020
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_UpdateCameraInWater();  // 140525200
-extern "C" void* BGSStoryTeller_StartUpQuests(void* p1);  // 14053bcf0
+extern "C" void* BGSStoryTeller_StartUpQuests(void* self);  // 14053bcf0
 extern "C" void LoadGameCleanUp();  // 14062eb90
-extern "C" void BSTEventSource_Event_SendEvent_2f530(void* p1, int* p2);  // 14062f530
-extern "C" unsigned long GarbageCollector_ClearAll(long long param_1, char param_2);  // 14064eb80
+extern "C" void BSTEventSource_Event_SendEvent_2f530(void* src, int* evt);  // 14062f530
+extern "C" unsigned long GarbageCollector_ClearAll(long long self, char onlyIfFree);  // 14064eb80
 extern "C" void EmptyFunction_6f6b0(char flag);  // 14066f6b0
-extern "C" long long ProcessLists_RebuildActorsCloseToPlayer(char* a1);  // 14077e220
-extern "C" void VATS_ClearCommandList(char* p1);  // 140808760
+extern "C" long long ProcessLists_RebuildActorsCloseToPlayer(char* self);  // 14077e220
+extern "C" void VATS_ClearCommandList(char* self);  // 140808760
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
 extern "C" void FlushDeferredReleaseQueue(char flag);  // 140eec730
-extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long param_1, long long param_2);  // 14150d410
+extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long self, long long camera);  // 14150d410
 extern "C" void AtExit_EventSourceHolder();  // 14173f650
 namespace {
 struct InitGuard {

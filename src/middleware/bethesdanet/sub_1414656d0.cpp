@@ -9,7 +9,7 @@ struct Struct_1414656d0_a1 {
 };
 static_assert(sizeof(Struct_1414656d0_a1) == 0x10, "Struct_1414656d0_a1 layout");
 }
-extern "C" void** bnet_std_Functional_ctor_5d400(void* buf, void* key, void* a3, void* a4);  // 14145d400
+extern "C" void** bnet_std_Functional_ctor_5d400(void* buf, void* key, void* buffer, void* room);  // 14145d400
 namespace {
 struct Pending {
     void* ctx;
@@ -19,10 +19,10 @@ struct Pending {
     }
 };
 }
-extern "C" void** sub_1414656d0(Struct_1414656d0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_1414656d0(Struct_1414656d0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     void* key = self->unk08;
     Pending p;
-    void** v = bnet_std_Functional_ctor_5d400(&p, &key, a3, a4);
+    void** v = bnet_std_Functional_ctor_5d400(&p, &key, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

@@ -20,9 +20,9 @@ struct StrView {
 };
 
 extern "C" void* GStackMemPool_512_8_GMemPoolImmediateFree_Alloc(size_t size, void* heap);  // 140d6fa40
-extern "C" int G_ReadInteger(StrView* a1, int a2, char a3);  // 140d72690
+extern "C" int G_ReadInteger(StrView* text, int defaultValue, char separator);  // 140d72690
 extern "C" void GNumericBase_ReadPrintFormat(void* a1, const StrView* a2);  // 140d73eb0
-extern "C" char GMsgFormat_ReplaceFormatter(char* a1, unsigned long long a2, unsigned long long a3, unsigned char a4);  // 140d74140
+extern "C" char GMsgFormat_ReplaceFormatter(char* self, unsigned long long oldf, unsigned long long newf, unsigned char allocated);  // 140d74140
 extern "C" int isdigit(int c);
 
 extern "C" void* vtbl_141a2d290[];

@@ -33,20 +33,20 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BSTArray_BSString_dtor(void* self);  // 140144690
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
-extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(void* a1);  // 1404469c0
-extern "C" long long ActorValueInfo_FreeEntryArray(void* a1);  // 140446b20
-extern "C" void sub_14078e200(void* a1, int a2);
-extern "C" unsigned char MessageBoxMenu_Create_62940(MessageBoxMenu* p1, void* p2, bool p3, unsigned int p4, int p5, void* p6);  // 140962940
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(void* table);  // 1404469c0
+extern "C" long long ActorValueInfo_FreeEntryArray(void* self);  // 140446b20
+extern "C" void sub_14078e200(void* a1, int slot);
+extern "C" unsigned char MessageBoxMenu_Create_62940(MessageBoxMenu* self, void* p2, bool p3, unsigned int messageType, int p5, void* p6);  // 140962940
 extern "C" bool BSSoundHandle_Play(void* self);  // 140cc95d0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
-extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" unsigned int sub_1409813b0(BGSSkillPerkTreeNode* a1, void* a2);
-extern "C" void StatsMenu_UpdateDescriptionCard(StatsMenu* a1);  // 14097a2e0
-extern "C" void StatsMenu_InitSkills(void* a1);  // 140979790
+extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int idx);  // 1404432f0
+extern "C" unsigned int sub_1409813b0(BGSSkillPerkTreeNode* node, void* graph);
+extern "C" void StatsMenu_UpdateDescriptionCard(StatsMenu* self);  // 14097a2e0
+extern "C" void StatsMenu_InitSkills(void* self);  // 140979790
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" const char* DAT_1420aebe8;

@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_1413c5930_vtbl) == 0x38, "Struct_1413c5930_vtbl layo
 
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, char* buf, __int64 aw4);  // 141349ca0
-extern "C" int crt_memcpy_s_c5c20(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 1413c5c20
+extern "C" int crt_memcpy_s_c5c20(void* to, unsigned long long room, const void* from, unsigned long long size);  // 1413c5c20
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
 
 namespace {

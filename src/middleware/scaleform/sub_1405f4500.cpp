@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1405f4500_a5) == 0x10, "Struct_1405f4500_a5 layout")
 struct BSStr;
 
 extern "C" char DAT_1418efac8[];
-extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
+extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
 extern "C" char DAT_141b58020[];
 extern "C" long long DAT_1431e0138;
 
@@ -46,7 +46,7 @@ extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 
 namespace {
@@ -56,13 +56,13 @@ struct Guard {
 };
 }
 
-extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GUESS (medium) */, unsigned a2, long long a3, unsigned a4, Struct_1405f4500_a5* requestFunction /* src: GUESS (medium) */) {
+extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, long long srcName /* src: GUESS (medium) */, unsigned a4, Struct_1405f4500_a5* requestFunction /* src: GUESS (medium) */) {
     if (((unsigned char*)BSWin32SystemUtility_func())[0x11f]) {
         union {
             char tmp[0x20];
             char tmp_room[0x30];
         };  // stackobj: retail rsp0-0xa0 next 0x40 room 0x88; sub_14125ac30 touches 0x24 through it
-        BSPlatform_ContentId_ContentId_FromPath(tmp, (void*)a3);
+        BSPlatform_ContentId_ContentId_FromPath(tmp, (void*)srcName);
         {
             Guard g{tmp};
             void* fobj[9];
@@ -98,12 +98,12 @@ extern "C" unsigned long long sub_1405f4500(Struct_1405f4500_a1* self /* src: GU
                 (char*)(g_pBSPlatform_BSBethesdaPlatform + requestFunction->unk08), &requestCopy, a4, fobj);
             long long result = r;
             if (r == -1)
-                BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a3, 2);
+                BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
             else
-                BNETRequestList_Add((char*)&self->unk08, a2, (void*)a3, (void*)r);
+                BNETRequestList_Add((char*)&self->unk08, requestCode, (void*)srcName, (void*)r);
             return result;
         }
     }
-    BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a3, 0x30);
+    BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 0x30);
     return 0xFFFFFFFFFFFFFFFFull;
 }

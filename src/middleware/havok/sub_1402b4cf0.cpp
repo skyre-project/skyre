@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1402b4cf0_a1) == 0x49C8, "Struct_1402b4cf0_a1 layout
 }
 // sub_1402b4cf0: ctor for hkpMoppCode holder at this+0x4860 (array helper, slot release loop, MOPP init)
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" long long NiPointerRelease_b5fc0(void** a1);  // 1402b5fc0
+extern "C" long long NiPointerRelease_b5fc0(void** smartPtr);  // 1402b5fc0
 extern "C" long long sub_1402b5ed0(void** a1);
 extern "C" char DAT_141820be0[];
 extern "C" void* DAT_1431def00;

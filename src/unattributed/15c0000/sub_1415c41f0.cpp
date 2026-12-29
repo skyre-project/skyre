@@ -84,10 +84,10 @@ static_assert(sizeof(Struct_1415c41f0_listData) == 0x120, "Struct_1415c41f0_list
 }
 
 extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
-extern "C" long long UI_image_SetTexture(void* a1, void* a2);  // 1415f5aa0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
+extern "C" long long UI_image_SetTexture(void* self, void* a2);  // 1415f5aa0
 extern "C" void sub_1415c40a0(void* a1, int a2);
-extern "C" void sub_1415c4ed0(Struct_1415c41f0* a1, void* a2);
+extern "C" void sub_1415c4ed0(Struct_1415c41f0* settings, void* panel);
 
 extern "C" char vtbl_141b58190[];
 extern "C" char vtbl_141b59880[];

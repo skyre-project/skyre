@@ -51,17 +51,17 @@ struct SubCopy {
 };
 }
 
-extern "C" void* sub_141378800(Struct_141378800_a1* a1, Struct_141378800_a2* a2) {
-    a1->unk00 = a2->unk00;
-    a1->unk08 = a2->unk08;
-    a1->unk10 = a2->unk10;
-    a1->unk18 = a2->unk18;
+extern "C" void* sub_141378800(Struct_141378800_a1* a1, Struct_141378800_a2* other /* src: GUESS (medium) */) {
+    a1->unk00 = other->unk00;
+    a1->unk08 = other->unk08;
+    a1->unk10 = other->unk10;
+    a1->unk18 = other->unk18;
     {
-        HdrCopy h((char*)&a1->unk20, (char*)&a2->unk20);
-        SubCopy c0((char*)&a1->unk20440, (char*)&a2->unk20440);
-        SubCopy c1((char*)&a1->unk20628, (char*)&a2->unk20628);
-        SubCopy c2((char*)&a1->unk20810, (char*)&a2->unk20810);
-        SubCopy c3((char*)&a1->unk209F8, (char*)&a2->unk209F8);
+        HdrCopy h((char*)&a1->unk20, (char*)&other->unk20);
+        SubCopy c0((char*)&a1->unk20440, (char*)&other->unk20440);
+        SubCopy c1((char*)&a1->unk20628, (char*)&other->unk20628);
+        SubCopy c2((char*)&a1->unk20810, (char*)&other->unk20810);
+        SubCopy c3((char*)&a1->unk209F8, (char*)&other->unk209F8);
     }
     return a1;
 }

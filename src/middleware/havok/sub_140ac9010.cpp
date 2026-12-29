@@ -6,10 +6,10 @@ extern "C" void hkString_memCpy(void*, void*, unsigned long long);  // 140aa5f70
 extern "C" void hkaSampleAndCombineUtils_scaleTranslations(float, void*, int);  // 140bf06e0
 extern "C" float DAT_14325bb84;
 extern "C" float DAT_1420be160;
-extern "C" void sub_140ac9010(unsigned char param_1, int param_2, void* param_3, void* param_4, float value /* src: GUESS (low) */) {
-    if (param_4 != 0 && param_3 != 0) {
+extern "C" void sub_140ac9010(unsigned char param_1, int count /* src: GUESS (medium) */, void* param_3, void* arr /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
+    if (arr != 0 && param_3 != 0) {
         float unitScale = (param_1 != 0) ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
-        hkString_memCpy(param_4, param_3, (unsigned long long)(unsigned int)(param_2 * 0x30));
-        hkaSampleAndCombineUtils_scaleTranslations(unitScale * value, param_4, param_2);
+        hkString_memCpy(arr, param_3, (unsigned long long)(unsigned int)(count * 0x30));
+        hkaSampleAndCombineUtils_scaleTranslations(unitScale * value, arr, count);
     }
 }

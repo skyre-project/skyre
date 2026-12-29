@@ -11,17 +11,17 @@ struct Struct_140d63c50_unk98 {
 };
 static_assert(sizeof(Struct_140d63c50_unk98) == 0x70, "Struct_140d63c50_unk98 layout");
 }
-extern "C" void GFxSprite_SetHitArea(void* a1, char*);  // 140d659a0
+extern "C" void GFxSprite_SetHitArea(void* self, char*);  // 140d659a0
 extern "C" void GFxDisplayList_Clear(void* a1);  // 140d3a740
 extern "C" void GFxASCharacter_OnEventUnload(void* a1);  // 140d36330
 
-extern "C" long long sub_140d63c50(GFxSprite* a1) {
-    GFxSprite* p = a1;
+extern "C" long long sub_140d63c50(GFxSprite* self /* src: GUESS (medium) */) {
+    GFxSprite* p = self;
     p->Flags |= 0x100;
     if (p->pHitAreaHandle)
-        GFxSprite_SetHitArea(a1, 0);
+        GFxSprite_SetHitArea(self, 0);
     p->pRoot->Flags |= 0x400;
     GFxDisplayList_Clear(&p->DisplayList_DisplayObjectArray);
-    GFxASCharacter_OnEventUnload(a1);
+    GFxASCharacter_OnEventUnload(self);
     return (*(long long (**)(void*, void*, unsigned int))((Struct_140d63c50_unk98*)p->unk98)->unk68)(&p->unk98, &p->ASEnvironment_StringContext_pContext, 0);
 }

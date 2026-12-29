@@ -63,7 +63,7 @@ struct hkpMultiThreadedSimulation : public hkpContinuousSimulation {
     // flat union member was: const hkpMultiThreadedSimulation_vtbl* vtbl;  // classhdr: vtable access
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD void sub_1410dc390(void* a2, char* a3);  // sub_1410dc390
+    SKD_METHOD void sub_1410dc390(void* a2, char* map /* src: GUESS (medium) */);  // sub_1410dc390
     SKD_METHOD long long addCollisionPair(long long* newPair); // sub_1410dcb20
     SKD_METHOD void* removeCollisionPair(void** pair);  // sub_1410dcc30
     SKD_METHOD long long addCollisionPair_1410dcd10(long long* a2); // sub_1410dcd10

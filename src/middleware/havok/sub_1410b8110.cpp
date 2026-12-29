@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 
 extern "C" hkpGenericConstraintData* hkpGenericConstraintData_ctor_78760(hkpGenericConstraintData* self);  // 140b78760
-extern "C" __int64 hkGenericConstraintCinfo_CloneData(__int64 a1, __int64 a2, __int64 a3);  // 1410c3600
+extern "C" __int64 hkGenericConstraintCinfo_CloneData(__int64 self, __int64 oldData, __int64 a3);  // 1410c3600
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 

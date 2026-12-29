@@ -4,7 +4,7 @@
 #include "types/NiTLargeObjectArray.h"
 #include "stream_small_array_alloc.h"
 extern "C" char vtbl_141a470a8[];
-extern "C" void NiPointer_Release_9aef0(void** a1);  // 14019aef0
+extern "C" void NiPointer_Release_9aef0(void** smartPtr);  // 14019aef0
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char vtbl_141a470e8[];

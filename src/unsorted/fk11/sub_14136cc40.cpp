@@ -91,13 +91,13 @@ typedef void Client;
 
 extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
-extern "C" void* bnet_Request_AddAgentHeader_4e500(char* a1);  // 14134e500
+extern "C" void* bnet_Request_AddAgentHeader_4e500(char* self);  // 14134e500
 extern "C" void ContentMetadata_WriteManifest(void* self, void* a2);  // 14136d180
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
-extern "C" char* bnet_Url_ctor(char* self, void* a2);  // 1413e5980
+extern "C" char* bnet_Url_ctor(char* self, void* text);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 
 extern "C" char vtbl_141af2bd8[];

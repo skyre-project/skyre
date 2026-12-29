@@ -96,7 +96,7 @@ struct Struct_1408d5af0_self {
 static_assert(sizeof(Struct_1408d5af0_self) == 0x48, "Struct_1408d5af0_self layout");
 }
 struct PathingRequest;
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

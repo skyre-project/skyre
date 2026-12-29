@@ -36,21 +36,21 @@ struct Struct_140e9d440_e {
 static_assert(sizeof(Struct_140e9d440_e) == 0x38, "Struct_140e9d440_e layout");
 }
 
-extern "C" long long GHashSetBase_setRawCapacity_a2540(Struct_140e9e790* a1, void* a2, unsigned long long a3);  // 140ea2540
+extern "C" long long GHashSetBase_setRawCapacity_a2540(Struct_140e9e790* self, void* pheapAddr, unsigned long long newSize);  // 140ea2540
 
-extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* a1, void* a2, Struct_140e9d440_a3* a3, unsigned long long a4) {
-    Struct_140e9ebb0* t = a1->unk00;
+extern "C" Struct_140e9ebb0* sub_140e9d440(Struct_140e9e790* self /* src: GUESS (medium) */, void* pheapAddr /* src: GUESS (medium) */, Struct_140e9d440_a3* a3, unsigned long long a4) {
+    Struct_140e9ebb0* t = self->unk00;
     if (!t) {
-        GHashSetBase_setRawCapacity_a2540(a1, a2, 8);
+        GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 8);
     } else {
         unsigned long long mask = t->unk08;
         unsigned long long cap = t->unk00;
         if (5 * cap > 4 * mask + 4)
-            GHashSetBase_setRawCapacity_a2540(a1, a2, 2 * mask + 2);
+            GHashSetBase_setRawCapacity_a2540(self, pheapAddr, 2 * mask + 2);
     }
-    unsigned long long v10 = a4 & a1->unk00->unk08;
-    ++*(unsigned long long*)a1->unk00;
-    Struct_140e9ebb0* base = a1->unk00;
+    unsigned long long v10 = a4 & self->unk00->unk08;
+    ++*(unsigned long long*)self->unk00;
+    Struct_140e9ebb0* base = self->unk00;
     long long v12 = ((Struct_140e9d440_base_el*)base)[v10].unk10;
     Struct_140e9d440_e* e = (Struct_140e9d440_e*)((Struct_140e9d440_base_el*)base)[v10].unk00;
     Struct_140e9ebb0* result;

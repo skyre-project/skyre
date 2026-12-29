@@ -48,12 +48,12 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" Val* GASFnCall_Arg(char* a1, unsigned int a2);  // 140d0c7f0
+extern "C" Val* GASFnCall_Arg(char* self, unsigned int depth);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
 extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
-extern "C" char GFxTextDocView_GetLineMetrics(long long a1, unsigned int a2, int* a3);  // 140e4d7a0
+extern "C" char GFxTextDocView_GetLineMetrics(long long self, unsigned int index, int* out);  // 140e4d7a0
 
 namespace {
 __forceinline void SetMetricProp(

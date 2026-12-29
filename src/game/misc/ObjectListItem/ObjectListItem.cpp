@@ -112,7 +112,7 @@ struct Holder {
 
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" bool sub_140449940(float* a1, long long* a2, float a3);
+extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 namespace {
 struct TagScope_140450f40 {
     unsigned old;
@@ -158,7 +158,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BGSLoadGameBuffer_LoadFormID_37ab0(BGSLoadGameBuffer* s, int* out);  // 140637ab0
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n);  // 140637e70

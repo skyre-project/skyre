@@ -47,7 +47,7 @@ struct NilTag {
 extern "C" bool std_less_std_string(void* a1, const void* a2, const void* a3);  // 140110bf0
 extern "C" TreeIter* std_Tree_Insert_at_8e330(Tree* self, TreeIter* result, bool addLeft, TreeNode* where, TreeNode* newNode, NilTag);  // 14058e330
 extern "C" void DestroyStringTreeNode(void* self, void* node);  // 14058f300
-extern "C" int crt_memcmp(const void* a0, const void* a1, unsigned long long a2);  // 1415a9804
+extern "C" int crt_memcmp(const void* lhs, const void* rhs, unsigned long long count);  // 1415a9804
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" InsertResult* sub_14058e5b0(Tree* self, InsertResult* result, bool leftish, StdString* keyval, TreeNode* newNode) {

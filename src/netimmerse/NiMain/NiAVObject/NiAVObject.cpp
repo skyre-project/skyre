@@ -495,7 +495,7 @@ struct AllocF { void* vt; void** arr; };
 }
 struct Node1402fa190;
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void** self);  // 140404ff0
 extern "C" BGSCollisionLayer* BGSCollisionLayer_LookupByFormID(unsigned int formID);  // 14031aa90
 extern "C" void** BSTSmartPointer_bhkRigidBody_assign(void* slot, bhkRigidBody* newObj);  // 1404d31c0
@@ -659,7 +659,7 @@ struct IAllocatorFunctor_141052e20 {
     void* allocator;
 };
 }
-extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* a1, void* a2);  // 140b87570
+extern "C" unsigned long long* hkpResponseModifier_enableConstraint(void* instance, void* constraintOwner);  // 140b87570
 extern "C" void bhkRigidBody_RemoveActCon(char* self, long long value);  // 141059170
 extern "C" void bhkUtilFunctions_RemoveSpringConstraints(NiAVObject*);  // 141052e20
 namespace {
@@ -727,9 +727,9 @@ extern "C" void ShadowSceneNode_UpdateQueuedObjectLighting_0ee90(long long*, Sha
 extern "C" int ShadowSceneNode_CompareLightPriority(const void*, const void*);  // 141512370
 extern "C" void sub_141518220(void* self /* src: GUESS (medium) */, void* msg /* src: GUESS (medium) */);
 extern "C" void BSLightingShaderProperty_SetRefractionRecurse(NiObject* self, unsigned char a2, float a3, unsigned char a4);  // 141519b70
-extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int a2, unsigned char a3);  // 1414e7ef0
+extern "C" void BSShaderProperty_SetFlags(BSShaderProperty* self, int bit, unsigned char on);  // 1414e7ef0
 extern "C" char DAT_1433d49d8[];
-extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long param_1, float* param_2, float* param_3, float* param_4, float* param_5, float param_6);  // 140ef0fb0
+extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(long long self, float* worldPoint, float* screenX, float* screenY, float* depth, float minAbsW);  // 140ef0fb0
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" unsigned int DAT_143435c30;
 extern "C" char DAT_143435c34[];

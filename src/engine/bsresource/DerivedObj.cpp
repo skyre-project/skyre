@@ -4,8 +4,8 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-extern "C" long long sub_14050d3d0(void* a1);
-extern "C" long long BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(void* a1, unsigned long long a2);  // 14050e210
+extern "C" long long sub_14050d3d0(void* self);
+extern "C" long long BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(void* arenaBase, unsigned long long blockAddr);  // 14050e210
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void EmptyFunction_0d890(void*);  // 14050d890

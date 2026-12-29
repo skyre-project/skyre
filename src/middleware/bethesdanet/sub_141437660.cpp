@@ -45,24 +45,24 @@ __forceinline void release_ref(void* blk) {
 }
 }
 
-extern "C" char* sub_141437660(Struct_141437660_a1* self, unsigned long long* a2, unsigned long long* a3,
-                               unsigned long long* a4, unsigned long long a5) {
-    SessionTokenRequest_ctor((char*)self, str_gameAccountExternalLinkResolve, true, (void*)a5, 0x10);
+extern "C" char* sub_141437660(Struct_141437660_a1* self, unsigned long long* session /* src: GUESS (medium) */, unsigned long long* gameSession /* src: GUESS (low) */,
+                               unsigned long long* otherSession /* src: GUESS (low) */, unsigned long long callback /* src: GUESS (medium) */) {
+    SessionTokenRequest_ctor((char*)self, str_gameAccountExternalLinkResolve, true, (void*)callback, 0x10);
     self->unk00 = DAT_141b16b68;
-    unsigned long long r9 = bnet_UserRegistry_FindKey(*a3);
+    unsigned long long r9 = bnet_UserRegistry_FindKey(*gameSession);
     sub_1413d70e0((char*)self, r9);
-    unsigned long long r10 = bnet_UserRegistry_FindKey(*a4);
+    unsigned long long r10 = bnet_UserRegistry_FindKey(*otherSession);
     sub_1413d70d0((char*)self, r10);
-    unsigned long long r11 = bnet_UserRegistry_FindKey(*a2);
+    unsigned long long r11 = bnet_UserRegistry_FindKey(*session);
     sub_1413d70c0((char*)self, r11);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    const char* s1 = bnet_User_GetText_Locked_05590(*a3);
+    const char* s1 = bnet_User_GetText_Locked_05590(*gameSession);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_selectedToken, (void*)s1);
-    const char* s2 = bnet_User_GetText_Locked_05590(*a4);
+    const char* s2 = bnet_User_GetText_Locked_05590(*otherSession);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_rejectedToken, (void*)s2);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
-    release_ref(((void**)a2)[1]);
-    release_ref(((void**)a3)[1]);
-    release_ref(((void**)a4)[1]);
+    release_ref(((void**)session)[1]);
+    release_ref(((void**)gameSession)[1]);
+    release_ref(((void**)otherSession)[1]);
     return (char*)self;
 }

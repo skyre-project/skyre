@@ -32,7 +32,7 @@ extern "C" char DAT_142079514[];
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(void* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(void* self);  // 14020aea0
 extern "C" unsigned int BSModelDB_DemandEntry(void* self, void* a2, void* obj, void* out, BSResourceOpenContext* a5);  // 14020b970
-extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* param_1, void* param_2, void* param_3, char param_4);  // 14020bd20
+extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(void* cacheBase, void* key, void* outEntry, char skipLock);  // 14020bd20
 extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" unsigned int BSTerrainEffect_AddBones(NiAVObject* self, void* pair);  // 1404b8120
 extern "C" NiObject* NiObject_Clone_dc920(NiObject* self, NiCloningProcess* x);  // 140edc920

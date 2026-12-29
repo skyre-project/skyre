@@ -675,7 +675,7 @@ struct Struct_1402d9100_obj {
 static_assert(sizeof(Struct_1402d9100_obj) == 0x48, "Struct_1402d9100_obj layout");
 }
 struct ProcessLists;
-extern "C" unsigned long long PrepareRefrForSettlePassFunctor_call(long long* param_1, long long* param_2);  // 1401b3d80
+extern "C" unsigned long long PrepareRefrForSettlePassFunctor_call(long long* collector, long long* ref);  // 1401b3d80
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 namespace {
 struct LockRelease {
@@ -730,10 +730,10 @@ struct BufGuard {
 extern "C" bhkWorld* ExtraDataList_GetbhkWorld(BaseExtraList* self);  // 14016f140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void sub_140274bc0(char* a, char* b, char* c);
-extern "C" int QueueParticleUpdate_d55d0(NiAVObject* a1);  // 1402d55d0
+extern "C" int QueueParticleUpdate_d55d0(NiAVObject* self);  // 1402d55d0
 extern "C" void sub_1402e7560(char* a);
-extern "C" void TaskQueueInterface_QueueCellTransformChildTask(char* a1, NiAVObject* a2, int a3);  // 1406676f0
-extern "C" void sub_140667a50(char* a1, char* a2);
+extern "C" void TaskQueueInterface_QueueCellTransformChildTask(char* self, NiAVObject* queuedNode, int useAltSet);  // 1406676f0
+extern "C" void sub_140667a50(char* self, char* a2);
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" int BSThreadStagesManager_SetThreadStage(unsigned idx);  // 140ec1d30
 extern "C" unsigned BSThreadStagesManager_QLocalStageIndex();  // 140ec1e40
@@ -779,7 +779,7 @@ extern "C" float DAT_141b5be28;
 extern "C" char DAT_1417efb40[];
 struct BSExtraData;
 extern "C" char DAT_1417e1408[];
-extern "C" u64 ExtraRefrPath_ComputeNextPosition(long long self, float* param_2, float param_3, float* param_4, float* param_5, unsigned char* param_6);  // 14018b650
+extern "C" u64 ExtraRefrPath_ComputeNextPosition(long long self, float* aimPose, float limit, float* outVec, float* outTarget, unsigned char* param_6);  // 14018b650
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTEventSource_Notify(void* self, void* a2);  // 1402d5130
@@ -909,14 +909,14 @@ extern "C" char* DAT_1421a05a8;
 extern "C" void* DAT_1421a05e0;
 extern "C" unsigned int DAT_143275610;
 extern "C" void BGSLargeRefData_HandleCellAttachDetach(HMap* map, TESObjectCELL* cell, bool attach);  // 1402911a0
-extern "C" void TESObjectCELL_AttachToPortalGraph(TESObjectCELL* p1);  // 1402bd290
+extern "C" void TESObjectCELL_AttachToPortalGraph(TESObjectCELL* self);  // 1402bd290
 extern "C" char* TESObjectCELL_SetupCellHfCollision(TESObjectCELL* self);  // 1402be9d0
 extern "C" void TESObjectCELL_SetWaterObjectsDisabled(char* self, unsigned char flag);  // 1402c1330
 extern "C" void TESObjectCELL_AttachToWorldRefHelper(TESObjectCELL* self, void* ref);  // 1402cb870
 extern "C" void BSTEventSource_CellAttachDetachEvent_Notify(Obj* o, void* arg);  // 1402d49e0
 extern "C" unsigned long long TESWorldSpace_GetPortalGraph(char* a);  // 14030f610
 extern "C" void NavMeshObstacleManager_QueueUpdateAllObstacle(char* a);  // 1404c9e40
-extern "C" void BGSAutoWater_LoadCellFlowMap(void* mgr, TESObjectCELL* cell, BSGeometry* arg3);  // 1405212f0
+extern "C" void BGSAutoWater_LoadCellFlowMap(void* mgr, TESObjectCELL* cell, BSGeometry* geometry);  // 1405212f0
 extern "C" void ShadowSceneNode_SetPortalGraph(char* self, char* ctx);  // 141511980
 namespace {
 
@@ -992,10 +992,10 @@ extern "C" int DAT_1431df1b0;
 extern "C" char* DAT_1431df1a8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 struct Node;
-extern "C" void TESObjectCELL_CreateLoadedData(char* a1);  // 1402cbf50
+extern "C" void TESObjectCELL_CreateLoadedData(char* self);  // 1402cbf50
 extern "C" void NiTArray_NiPointer_NiTNewInterface_SetSize(char* self, unsigned int newCount);  // 1402d6180
-extern "C" void TESObjectCELL_AttachMultiBoundNodes(TESObjectCELL* a1);  // 1402dac90
-extern "C" void TESWorldSpace_CreatePortalGraph(void* a1);  // 14030f620
+extern "C" void TESObjectCELL_AttachMultiBoundNodes(TESObjectCELL* self);  // 1402dac90
+extern "C" void TESWorldSpace_CreatePortalGraph(void* self);  // 14030f620
 extern "C" void BGSSaveLoadGame_InitForms(char* self, bool flag);  // 140615af0
 struct MemoryManager;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -1048,7 +1048,7 @@ __forceinline void* AllocMM(size_t sz) {
 extern "C" void FOIslandActivationListener_RemoveFromWorld(void* mgr, ahkpWorld* v);  // 1403fccc0
 extern "C" void TESObjectCELL_UnloadCellMopp(TESObjectCELL* self);  // 1402be380
 extern "C" void BSRagdollContactListenerModifierInterface_ProcessQueue(void* p);  // 1407dc990
-extern "C" void ExtraDataList_SetbhkWorld(void* self, long long* param_2);  // 14016f000
+extern "C" void ExtraDataList_SetbhkWorld(void* self, long long* newRef);  // 14016f000
 extern "C" void* DAT_1431def30;
 extern "C" void* DAT_1421a05d8;
 namespace {
@@ -1268,14 +1268,14 @@ extern "C" unsigned long long ExtraDataList_GetOcclusionPlaneLinkedRefData(void*
 extern "C" unsigned int TESDataHandler_GetClearingData(char* a);  // 1401c2280
 extern "C" unsigned char TESForm_IsCreated(char* a);  // 1401e6010
 extern "C" void BGSLoadedReferenceCollection_RemoveReference(char* self, TESObjectREFR* obj);  // 140296720
-extern "C" unsigned char BSTScatterTable_Remove_d5e60(clib::BSTScatterTable* a1, unsigned long long* a2);  // 1402d5e60
+extern "C" unsigned char BSTScatterTable_Remove_d5e60(clib::BSTScatterTable* table, unsigned long long* keyIn);  // 1402d5e60
 extern "C" void TESObjectCELL_RemoveMovingRef(TESObjectCELL* self, int* key);  // 1402d9010
 extern "C" void TESObjectCELL_RemoveEmittanceRef(TESObjectCELL* self, int* key);  // 1402d9280
 extern "C" void TESObjectCELL_RemoveSkyActorRef(TESObjectCELL* self, TESObjectREFR* key);  // 1402d9b30
 extern "C" void TESObjectCELL_RemoveDecalRef(TESObjectCELL* self, int* key);  // 1402da1f0
 extern "C" bool TESObjectREFR_IsDecalRef(TESObjectREFR* a);  // 1402e3fd0
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
-extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* param_1);  // 140302bc0
+extern "C" bool TESObjectREFR_IsActivatingChildren(TESObjectREFR* self);  // 140302bc0
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" char* DAT_1431a5730;
 extern "C" long long DAT_1431df248;
@@ -1428,7 +1428,7 @@ struct ScrapArray {
 };
 }
 extern "C" void sub_1402ce680(void* table, void* ctx);
-extern "C" void TESObjectREFR_UpdateReference3D(char* a1);  // 1402ee6d0
+extern "C" void TESObjectREFR_UpdateReference3D(char* self);  // 1402ee6d0
 extern "C" void* TESWorldSpace_GetTerrainManager(char* p);  // 14030db20
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -1625,7 +1625,7 @@ struct TagScope_1402c4fe0 {
     ~TagScope_1402c4fe0() { *(unsigned*)(blk + 0x768) = old; }
 };
 }
-extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
+extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" void TESObjectCELL_FillLootBag(char* self, void* arg);  // 1402cf200
 extern "C" long long DAT_1421a3690;
 extern "C" void TESFile_Seek(void* file, unsigned offset);  // 1401cd860
@@ -1678,7 +1678,7 @@ struct TagScope_1402c8330 {
 };
 }
 extern "C" float ExtraDataList_GetNorthRotation(void* self);  // 14016e440
-extern "C" bool SeenData_UpdateSeenData(char* a1, float* a2, float* a3);  // 140666480
+extern "C" bool SeenData_UpdateSeenData(char* self, float* aCoord, float* aSeenStart);  // 140666480
 extern "C" float DAT_14207b9e0;
 namespace {
 struct TagScope_1402c89c0 {
@@ -1693,12 +1693,12 @@ struct Obj_1402cb870;
 }
 extern "C" void** BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
 extern "C" void ExtraDataList_AddEnableStateChild(char* xlist, const unsigned* handle);  // 140165940
-extern "C" void BaseExtraList_AddChildPair(void* self, unsigned* param_2, long long param_3);  // 140167cf0
-extern "C" void ExtraDataList_AddActivateRefChild(void* self, long long* param_2);  // 140168b30
-extern "C" void* ExtraDataList_GetOcclusionShape(void* p1);  // 14016aa20
+extern "C" void BaseExtraList_AddChildPair(void* self, unsigned* refHandle, long long childKey);  // 140167cf0
+extern "C" void ExtraDataList_AddActivateRefChild(void* self, long long* reference);  // 140168b30
+extern "C" void* ExtraDataList_GetOcclusionShape(void* self);  // 14016aa20
 extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
-extern "C" void TES_PreloadInterior(void* self, void* p2);  // 1401a73c0
-extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* a1);  // 1401da110
+extern "C" void TES_PreloadInterior(void* self, void* form);  // 1401a73c0
+extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* self);  // 1401da110
 extern "C" bool TESObjectDOOR_TestFlagsBit4(char* a);  // 1402831c0
 extern "C" void BGSLoadedReferenceCollection_AddReference(char* self, TESObjectREFR* obj);  // 140296650
 extern "C" void BSTEventSource_SendEvent_d4c90(Obj_1402cb870* o, void* arg);  // 1402d4c90
@@ -1760,8 +1760,8 @@ namespace {
 struct ScrapArray_1402cbf50;
 }
 extern "C" unsigned DAT_14219e55c;
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
-extern "C" int sub_1402cefd0(char* a1, char* a2);
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
+extern "C" int sub_1402cefd0(char* container, char* owner);
 extern "C" void* LOADED_CELL_DATA_ctor(void* self);  // 1402d06c0
 extern "C" void BSTArray_NiPointer_T_push_back(char* self, long long* src);  // 1402d3d80
 extern "C" char* TESObjectREFR_GetMultiBoundRef(char* a);  // 140301da0
@@ -1851,7 +1851,7 @@ struct NodeIter {
 };
 
 }
-extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* p1);  // 1402057e0
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* lockHolder);  // 1402057e0
 extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();  // 140205810
 extern "C" void TESObjectCELL_Lock(char* a);  // 1402cbed0
 extern "C" void EmptyFunction_d49d0();  // 1402d49d0
@@ -1974,7 +1974,7 @@ struct ScrapArray_1402dbec0 {
     uint32_t pad1C;
 };
 }
-extern "C" __int64 TESObjectCELL_ClearReferenceParentCellsIterate(char* a1, __int64* a2);  // 1402db8a0
+extern "C" __int64 TESObjectCELL_ClearReferenceParentCellsIterate(char* self, __int64* a2);  // 1402db8a0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 namespace {
 

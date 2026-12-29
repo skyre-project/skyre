@@ -199,7 +199,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct Opaque_1405057e0_payloadPtr;
 extern "C" char* DAT_1431eeb80;
 extern "C" char BSResource_DrainDeferredQueue_083f0(char* obj, char drain);  // 1405083f0
-extern "C" long long sub_140506700(char* a1, void** a2);
+extern "C" long long sub_140506700(char* list, void** a2);
 struct MemoryManager;
 namespace {
 struct TagScope_140eef900 {

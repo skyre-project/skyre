@@ -17,7 +17,7 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" std::istream* std_getline(std::istream* is, std::string* str, char delim);  // 14013d680
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
-extern "C" unsigned char Json_Reader_parse_88ca0(long long* self, char* begin, char* end, long long a3, char a4);  // 140a88ca0
+extern "C" unsigned char Json_Reader_parse_88ca0(long long* self, char* begin, char* end, long long root, char collectComments);  // 140a88ca0
 
 namespace {
 struct Str {
@@ -45,7 +45,7 @@ struct Str {
 }
 
 #pragma strict_gs_check(on)
-extern "C" unsigned char sub_140a88b10(long long* object /* src: GUESS (low) */, std::istream* stream /* src: GUESS (medium) */, long long a3, char a4) {
+extern "C" unsigned char sub_140a88b10(long long* object /* src: GUESS (low) */, std::istream* stream /* src: GUESS (medium) */, long long root /* src: GUESS (medium) */, char collectComments /* src: GUESS (medium) */) {
     Str s;
     *(__m128i*)&s.size = _mm_load_si128((const __m128i*)kInt4_0_0_f_0);
     s.buf[0] = 0;
@@ -57,7 +57,7 @@ extern "C" unsigned char sub_140a88b10(long long* object /* src: GUESS (low) */,
     char* v7 = (char*)(object + 0xA);
     if ((unsigned long long)object[0xD] >= 0x10)
         v7 = *(char**)v7;
-    unsigned char result = Json_Reader_parse_88ca0(object, v7, v7 + object[0xC], a3, a4);
+    unsigned char result = Json_Reader_parse_88ca0(object, v7, v7 + object[0xC], root, collectComments);
     return result;
 }
 #pragma strict_gs_check(off)

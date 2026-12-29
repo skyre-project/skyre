@@ -86,9 +86,9 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* vtbl_1419c0528[];
 extern "C" void** DAT_1420bce08;
 
-extern "C" const char* hkSubString_equals_bb490(void* a1, void* a2, const char* a3);  // 140abb490
-extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(hkTrackerLayoutCalculator* a1, void* a2, const hkTrackerTypeTreeNode* a3);  // 140ac3330
-extern "C" hkTrackerTypeTreeNode* hkTrackerTypeTreeCache_newNode(hkTrackerTypeTreeCache* a1, int a2);  // 140abe170
+extern "C" const char* hkSubString_equals_bb490(void* self, void* result, const char* other);  // 140abb490
+extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(hkTrackerLayoutCalculator* self, void* type, const hkTrackerTypeTreeNode* typeInfo);  // 140ac3330
+extern "C" hkTrackerTypeTreeNode* hkTrackerTypeTreeCache_newNode(hkTrackerTypeTreeCache* cache, int type);  // 140abe170
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 
 extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, Struct_140ac5d70_a2* typeDesc /* src: GUESS (low) */, hkTrackerLayoutCalculator* layoutCtx /* src: GUESS (low) */) {

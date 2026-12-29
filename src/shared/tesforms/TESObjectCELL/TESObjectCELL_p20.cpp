@@ -48,7 +48,7 @@ struct Struct_1402be760_self {
 };
 static_assert(sizeof(Struct_1402be760_self) == 0x130, "Struct_1402be760_self layout");
 }
-extern "C" BGSEncounterZone* ExtraDataList_GetEncounterZone(void* p1);
+extern "C" BGSEncounterZone* ExtraDataList_GetEncounterZone(void* self);
 struct TESWorldSpace;
 namespace {
 // Struct_1402bf430_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

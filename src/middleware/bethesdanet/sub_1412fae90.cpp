@@ -32,7 +32,7 @@ struct Struct_1412fae90_a1 {
 static_assert(sizeof(Struct_1412fae90_a1) == 0xB7C8, "Struct_1412fae90_a1 layout");
 }
 // sub_1412fae90: copy-shared-ptr into member at a1+0xB7C0 via sub_141386f00, then release source control block.
-extern "C" void sub_141386f00(void* self, long long a2, void* sp);
+extern "C" void sub_141386f00(void* self, long long result, void* sp);
 
 extern "C" long long sub_1412fae90(Struct_1412fae90_a1* self /* src: GUESS (medium) */, long long out /* src: GUESS (low) */, void** a3) {
     try {

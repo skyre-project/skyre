@@ -48,11 +48,11 @@ static_assert(sizeof(Struct_140d42820_unk10) == 0x20, "Struct_140d42820_unk10 la
 }
 
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
+extern "C" void* GString_Substring(unsigned long long* str, void** out, unsigned long long start, unsigned long long end);  // 140cff530
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
 extern "C" int strcmp(const char* a, const char* b);
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(GFxMovieRoot* a1, Struct_140d3db60* a2);  // 140d42390
+extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(GFxMovieRoot* pmovieRoot, Struct_140d3db60* pqueueEntry);  // 140d42390
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {

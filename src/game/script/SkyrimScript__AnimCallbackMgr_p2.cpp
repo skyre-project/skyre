@@ -46,7 +46,7 @@ struct SkyrimScript__Internal__AnimationCallbacks;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
-extern "C" bool RegisterAnimationCallbackSink(void* a1, unsigned int a2, void* a3);
+extern "C" bool RegisterAnimationCallbackSink(void* self, unsigned int a2, void* slot);
 extern "C" long long SkyrimScript_Internal_AnimationCallbacks_AddLatent(SkyrimScript__Internal__AnimationCallbacks* self, void* p, void* out);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768

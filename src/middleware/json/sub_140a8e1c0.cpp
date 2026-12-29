@@ -24,13 +24,13 @@ struct Struct_140a8e1c0_a1 {
 };
 static_assert(sizeof(Struct_140a8e1c0_a1) == 0x10, "Struct_140a8e1c0_a1 layout");
 }
-extern "C" JsonValueNode* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
+extern "C" JsonValueNode* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
 extern "C" unsigned int Json_Value_size(char* p);  // 140a8ef90
 extern "C" void* Json_Value_at_7da10(char* p, unsigned int idx);  // 140a7da10
 extern "C" void* Json_Value_find(char* p, const char* begin, const char* end);  // 140a844e0
 extern "C" void* DAT_14325a7f0;
 
-extern "C" unsigned long long* sub_140a8e1c0(Struct_140a8e1c0_a1* a1, unsigned long long* a2, Struct_140a87520* a3, unsigned long long* a4) {
+extern "C" unsigned long long* sub_140a8e1c0(Struct_140a8e1c0_a1* a1, unsigned long long* a2, Struct_140a87520* a3, unsigned long long* other /* src: GUESS (medium) */) {
     Struct_140a8e1c0_i* i = (Struct_140a8e1c0_i*)a1->unk00;
     while ((char*)i != (char*)a1->unk08) {
         unsigned int t = i->unk24;
@@ -57,6 +57,6 @@ extern "C" unsigned long long* sub_140a8e1c0(Struct_140a8e1c0_a1* a1, unsigned l
     Json_Value_ctor_7bad0(a2, (unsigned long long*)a3);
     return a2;
 fail:
-    Json_Value_ctor_7bad0(a2, a4);
+    Json_Value_ctor_7bad0(a2, other);
     return a2;
 }

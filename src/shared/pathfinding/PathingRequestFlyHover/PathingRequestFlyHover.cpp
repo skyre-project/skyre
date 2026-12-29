@@ -26,7 +26,7 @@ extern "C" unsigned DAT_1431ee978;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" long long BSPathingGoal_Write(void* record /* src: GUESS (medium) */, PathingStreamSaveGame* visitor /* src: GUESS (medium) */);  // 1411cb460
 extern "C" long long BSTArray_BSPathingGoal_BSTArrayHeapAllocator_SetSize(void* arr, unsigned count);  // 1404f6a20
-extern "C" long long BSPathingGoal_Read(void* elem, void* a2);  // 1411cb4f0
+extern "C" long long BSPathingGoal_Read(void* elem, void* arStream);  // 1411cb4f0
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* a);  // 1404f6700

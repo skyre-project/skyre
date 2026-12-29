@@ -24,8 +24,8 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void** sub_140d7d1f0(void** a1, char a2) {
-    Struct_140d7d1f0_p* p = (Struct_140d7d1f0_p*)a1;
+extern "C" void** sub_140d7d1f0(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    Struct_140d7d1f0_p* p = (Struct_140d7d1f0_p*)self;
     void* v = p->unk30;
     if (v)
         RefCountImpl_Release(v);
@@ -38,13 +38,13 @@ extern "C" void** sub_140d7d1f0(void** a1, char a2) {
     volatile long* rc = (volatile long*)(((uintptr_t)p->unk10 & ~(uintptr_t)3) + 8);
     if (_InterlockedExchangeAdd(rc, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)rc - 8);
-    GRefCountImplCore_dtor_f3100(a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+    GRefCountImplCore_dtor_f3100(self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x38);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x38);
     }
-    return a1;
+    return self;
 }

@@ -5,7 +5,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long SessionOperation_ctor_b36a0(void*, long long, long long, long long);  // 1413b36a0
 
-extern "C" long long sub_141388fb0(long long a1, long long a2, long long a3) {
+extern "C" long long sub_141388fb0(long long operation /* src: GUESS (medium) */, long long a2, long long callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x168);
-    return SessionOperation_ctor_b36a0(memory, a1, a2, a3);
+    return SessionOperation_ctor_b36a0(memory, operation, a2, callback);
 }

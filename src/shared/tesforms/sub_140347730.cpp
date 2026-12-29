@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140347730_head) == 0x10, "Struct_140347730_head layo
 }
 extern "C" unsigned char sub_14034c680(void* a);
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void* sub_14034c6a0(void* a1, void* a2, long long a3);
+extern "C" void* sub_14034c6a0(void* list, void* fn, long long arg);
 
 typedef void (*FreeSizedFn)(void*, unsigned);
 

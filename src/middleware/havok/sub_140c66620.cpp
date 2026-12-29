@@ -11,7 +11,7 @@ struct Struct_140c66620_p {
 };
 static_assert(sizeof(Struct_140c66620_p) == 0x10, "Struct_140c66620_p layout");
 }
-extern "C" void BSTScatterTable_ClearEntries_66560(void* a1);  // 140c66560
+extern "C" void BSTScatterTable_ClearEntries_66560(void* self);  // 140c66560
 
 extern "C" long long sub_140c66620(Struct_140c66620_p* self, hkContainerHeapAllocator__Allocator* allocator /* src: GUESS (medium) */) {
     Struct_140c66620_p* p = self;

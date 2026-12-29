@@ -39,7 +39,7 @@ struct Struct_140dd1710_v8 {
 };
 static_assert(sizeof(Struct_140dd1710_v8) == 0x500, "Struct_140dd1710_v8 layout");
 }
-extern "C" void GASObjectProto_GlobalCtor(char* a1);  // 140d12ea0
+extern "C" void GASObjectProto_GlobalCtor(char* fnCall);  // 140d12ea0
 extern "C" char DAT_141a387c0[];
 extern "C" char DAT_141a38850[];
 extern "C" char DAT_141a382e0[];

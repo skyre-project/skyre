@@ -11,8 +11,8 @@ struct Rec {
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
 extern "C" void* hkpSphereCapsuleAgent_createCapsuleSphereAgent(void* a1, void* a2, void* a3, void* a4);  // 140c825b0
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_82f80(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpSymmetricAgentFlipBodyCollector* a4);  // 140c82f80
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_82f40(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdPointCollector* a4);  // 140c82f40
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_82f80(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpSymmetricAgentFlipBodyCollector* collector);  // 140c82f80
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_82f40(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 140c82f40
 extern "C" void hkpSymmetricAgent_staticLinearCast_82fc0();  // 140c82fc0
 extern "C" void* hkpSphereCapsuleAgent_createSphereCapsuleAgent(void* a1, void* a2, void* a3, void* a4);  // 140c82560
 extern "C" void hkpSphereCapsuleAgent_staticGetPenetrations();  // 140c82390

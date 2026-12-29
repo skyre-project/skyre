@@ -4,7 +4,7 @@
 extern "C" char DAT_143270030[];
 extern "C" char DAT_141a0a8e8[];
 extern "C" char str_141a0bee8[];
-extern "C" long long hkClass_ctor(void* a1, const char* a2, void*, int a4, long long a5, int a6, long long a7, int a8, void* a9, int a10, long long a11, long long a12, int a13, int a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void*, int size, long long a5, int a6, long long a7, int a8, void* a9, int a10, long long a11, long long a12, int a13, int a14);  // 140ab1660
 
 extern "C" long long sub_1400df280(void) {
     return hkClass_ctor(hkaMeshBindingMappingClass, str_hkaMeshBindingMapping, 0, 0x10, 0, 0, 0, 0, DAT_141a0a8e8, 1, 0, 0, 0, 0);

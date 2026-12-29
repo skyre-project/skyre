@@ -14,15 +14,15 @@ extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
 // Null-guarded call of sub_1413c51d0(this+0x10), then optional indirect call via DAT_143356370(this).
-extern "C" void* sub_1413c4e90(Struct_1413c4e90_a1* a1) {
+extern "C" void* sub_1413c4e90(Struct_1413c4e90_a1* decisions /* src: GUESS (low) */) {
     void* result;
-    if (a1) {
-        result = bnet_FixedVector_dtor_c51d0(&a1->unk10);
+    if (decisions) {
+        result = bnet_FixedVector_dtor_c51d0(&decisions->unk10);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             result = f;
             if (f)
-                return ((void* (*)(void*))f)(a1);
+                return ((void* (*)(void*))f)(decisions);
         }
     }
     return result;

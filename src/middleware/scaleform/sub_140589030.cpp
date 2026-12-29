@@ -5,8 +5,8 @@
 
 extern "C" void* FindMarketplaceContent(char* obj);  // 1405869a0
 
-extern "C" void* sub_140589030(char* a1, unsigned char a2) {
-    void* r = FindMarketplaceContent(a1);
+extern "C" void* sub_140589030(char* content /* src: GUESS (medium) */, unsigned char a2) {
+    void* r = FindMarketplaceContent(content);
     if (r)
         return (*(void* (**)(void*, unsigned char))(*(char**)r + 0x50))(r, a2);
     return r;

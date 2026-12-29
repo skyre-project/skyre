@@ -176,7 +176,7 @@ struct Struct_140cdd2f0_self {
 static_assert(sizeof(Struct_140cdd2f0_self) == 0x440, "Struct_140cdd2f0_self layout");
 }
 extern "C" unsigned DAT_14369a278;
-extern "C" unsigned char CompactingStore_Store_Allocate(char* self, int z1, int z2, long long a2, __int64 a3, int a4, __int64 a5, char a6, char a7);  // 140ce4c40
+extern "C" unsigned char CompactingStore_Store_Allocate(char* self, int z1, int z2, long long result, __int64 bytes, int alignment, __int64 kept, char canGrow, char canCommit);  // 140ce4c40
 extern "C" unsigned int MemoryManager_ProcessMemoryProblem(MemoryManager* a, IMemoryHeap* b, unsigned int c, void* d);  // 140cdde40
 extern "C" void CompactingStore_Store_FlushBatchDeallocates(void* self);  // 140ce5450
 extern "C" void CompactingStore_Store_RequestCompactForSize(CompactingStore__Store* self, unsigned long long p);  // 140ce5840
@@ -195,7 +195,7 @@ struct Opaque_140ce5570_a3;
 // Opaque_140ce5570_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ce5570_a2;
 extern "C" __int64 CompactingStore_Compact(Struct_140ce4c40* p, Opaque_140ce5570_a2* a, Opaque_140ce5570_a3* b, __int64 c, unsigned int d);
-extern "C" int MemoryManager_ProcessMemoryProblemImpl(Struct_14063b4b0* param_1, IMemoryStoreBase* param_2, unsigned int param_3, char* param_4);
+extern "C" int MemoryManager_ProcessMemoryProblemImpl(Struct_14063b4b0* self, IMemoryStoreBase* param_2, unsigned int curState, char* param_4);
 extern "C" void BSTEventSource_SendEvent_dec60(void* o, void* arg);  // 140cdec60
 extern "C" void* GetPairs3Instance(void);  // 140cdeea0
 extern "C" void CompactingStore_Store_RequestDecommit(void* p, unsigned char a);  // 140ce5710
@@ -500,7 +500,7 @@ void MemoryManager::Destruct_140cdd180() {
 
 // sub_140cdd2f0  name: MemoryManager::AllocateCompactable  // src: FO4_PDB (MemoryManager::AllocateCompactable, callerprop (fixpoint) sim 0.87)
 // sub_140cdd2f0: TLS-guarded retry loop over sub_140ce4c40 (size 437)
-unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (low) */, ptrdiff_t offsetBase /* src: GUESS (low) */, ptrdiff_t offsetDelta /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */) {
+unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (low) */, ptrdiff_t offsetBase /* src: GUESS (low) */, ptrdiff_t offsetDelta /* src: GUESS (low) */, __int64 kept /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */) {
     SKD_FN(140cdd2f0);
     Struct_140cdd2f0_self* self /* src: GUESS (high) */ = (Struct_140cdd2f0_self*)this;
     char* handle = (char*)self->compactingStore;  // src: GUESS (medium)
@@ -512,7 +512,7 @@ unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (l
     unsigned acc = 0;  // src: GUESS (low)
     char outFlag = 0;  // src: GUESS (low)
     // first attempt; the loop below only runs if this fails
-    unsigned char result = CompactingStore_Store_Allocate(handle, 0, 0, arg2, offsetBase, offsetDelta, arg5, flagA, flagB);
+    unsigned char result = CompactingStore_Store_Allocate(handle, 0, 0, arg2, offsetBase, offsetDelta, kept, flagA, flagB);
     if (result)
         return result;
     Struct_140cdd2f0_tlsSlots* tlsSlots = (Struct_140cdd2f0_tlsSlots*)((char*)__readgsqword(0x58) + 8 * g_tls_index);  // src: GUESS (medium)
@@ -535,7 +535,7 @@ unsigned char MemoryManager::AllocateCompactable(long long arg2 /* src: GUESS (l
             isRetry = nextRetryFlag;
             nextRetryFlag = 1;
         }
-        result = CompactingStore_Store_Allocate((char*)self->compactingStore, 0, 0, arg2, offsetBase, offsetDelta, arg5, retryAllowed, nextRetryFlag);
+        result = CompactingStore_Store_Allocate((char*)self->compactingStore, 0, 0, arg2, offsetBase, offsetDelta, kept, retryAllowed, nextRetryFlag);
     } while (result == 0);
     return result;
 }

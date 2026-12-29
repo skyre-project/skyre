@@ -3,7 +3,7 @@
 
 extern "C" void* bnet_Task_delete_b2940(void* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 1413b2940
 
-extern "C" void* sub_1413b2848(void* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    // retail does `sub rcx, 0x18` then jumps; rdx (a2) is forwarded untouched
-    return bnet_Task_delete_b2940((char*)a1 - 0x18, a2);
+extern "C" void* sub_1413b2848(void* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    // retail does `sub rcx, 0x18` then jumps; rdx (flags) is forwarded untouched
+    return bnet_Task_delete_b2940((char*)a1 - 0x18, flags);
 }

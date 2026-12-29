@@ -22,7 +22,7 @@ struct Struct_141339850_a1 {
 static_assert(sizeof(Struct_141339850_a1) == 0x18, "Struct_141339850_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_328c0(void* tmp, void* src, void* a3, unsigned long long a4);  // 1413328c0
+extern "C" void* bnet_std_Functional_ctor_328c0(void* tmp, void* src, void* buffer, unsigned long long room);  // 1413328c0
 
 namespace {
 struct SnapTmp {
@@ -32,7 +32,7 @@ struct SnapTmp {
 }
 
 // Copies a shared-pointer-like handle at a1 into a2 via helper sub_1413328c0, then releases the temp control block.
-extern "C" void** sub_141339850(Struct_141339850_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_141339850(Struct_141339850_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Struct_141339850_ctrl* ctrl = (Struct_141339850_ctrl*)self->unk10;
     if (ctrl) {
         _InterlockedIncrement((volatile long*)&ctrl->unk08);
@@ -43,7 +43,7 @@ extern "C" void** sub_141339850(Struct_141339850_a1* self /* src: GUESS (medium)
     src[1] = ctrl;
 
     SnapTmp tmp;
-    void** functional = (void**)bnet_std_Functional_ctor_328c0(&tmp, src, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_328c0(&tmp, src, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

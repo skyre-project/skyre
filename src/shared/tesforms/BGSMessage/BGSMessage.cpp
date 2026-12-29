@@ -87,7 +87,7 @@ struct Node;
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct Struct_1403241f0;
-extern "C" void* ClearNodeListRecursive(void** a1);  // 1403244a0
+extern "C" void* ClearNodeListRecursive(void** node);  // 1403244a0
 extern "C" void TESCondition_dtor(void** list);  // 1404a6810
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -112,7 +112,7 @@ extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, char* rec);  // 1401e83d0
 extern "C" long long BGSLocalizedString_LoadChunk(char** out, TESFile* file);  // 14020d450
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
-extern "C" void TESCondition_Load(void** a1, char* a2);  // 1404a6870
+extern "C" void TESCondition_Load(void** self, char* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

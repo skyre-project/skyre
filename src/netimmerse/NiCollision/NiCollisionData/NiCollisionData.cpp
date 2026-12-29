@@ -85,7 +85,7 @@ struct NiCollisionData;
 struct Opaque_140f23290_res;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" NiCollisionData* NiCollisionData_ctor_242c0(void* a1);  // 140f242c0
+extern "C" NiCollisionData* NiCollisionData_ctor_242c0(void* self);  // 140f242c0
 extern "C" long long NiCollisionObject_CopyMembers(void* aw1, void* aw2, void* aw3);  // 14156ad60
 // 14156ad60
 namespace {

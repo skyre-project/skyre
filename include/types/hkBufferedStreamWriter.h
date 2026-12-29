@@ -52,7 +52,7 @@ struct hkBufferedStreamWriter : public hkStreamWriter {
     unsigned char _pad_29[0x7];
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* ctor(char* a2, int a3);   // sub_140aac8c0
+    SKD_METHOD char* ctor(char* a2, int nbytes /* src: GUESS (medium) */);   // sub_140aac8c0
     SKD_METHOD long long calcContentStatistics_140aacc80(void* a2); // sub_140aacc80
     SKD_METHOD int flushBuffer();                     // sub_140aaccf0
 };

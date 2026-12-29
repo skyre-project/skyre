@@ -8,7 +8,7 @@
 struct MemoryManager;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" char* NiEulerRotKey_ctor(void* a1);  // 140f60860
+extern "C" char* NiEulerRotKey_ctor(void* self);  // 140f60860
 extern "C" void EmptyFunction_608c0(void* a1);  // 140f608c0
 
 extern "C" MemoryManager DAT_14369a810;

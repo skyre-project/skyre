@@ -303,7 +303,7 @@ __forceinline void release_ref(NiRefObject* o) {
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void BSGeometry_SetShaderProperty(char* self, char* obj);  // 140226a00
-extern "C" char* BGSTextureSet_GetAsShaderTextureSet(BGSTextureSet* a1);  // 14032d700
+extern "C" char* BGSTextureSet_GetAsShaderTextureSet(BGSTextureSet* self);  // 14032d700
 extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void** self);  // 140404ff0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -313,20 +313,20 @@ extern "C" void NiObjectNET_SetName(char* a, void* b);  // 140eeac80
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, int bit, bool on);  // 1414e7ef0
 extern "C" void BSShaderProperty_SetMaterial(char* self, char* a, bool force);  // 1414e8000
-extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* a1);  // 141518dd0
+extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* self);  // 141518dd0
 extern "C" BSLightingShaderMaterialBase* BSLightingShaderMaterialBase_ctor(char* self);  // 1415235f0
 extern "C" void BSLightingShaderMaterialBase_dtor_23680(void** a);  // 141523680
 extern "C" BSLightingShaderMaterialEnvmap* BSLightingShaderMaterialEnvmap_ctor(char* self);  // 141524a60
-extern "C" void BSLightingShaderMaterialEnvmap_dtor_24ab0(void* a1);  // 141524ab0
+extern "C" void BSLightingShaderMaterialEnvmap_dtor_24ab0(void* self);  // 141524ab0
 extern "C" BSLightingShaderMaterialGlowmap* BSLightingShaderMaterialGlowmap_ctor(char* self);  // 141525870
-extern "C" void BSLightingShaderMaterialGlowmap_dtor_258b0(void* a1);  // 1415258b0
+extern "C" void BSLightingShaderMaterialGlowmap_dtor_258b0(void* self);  // 1415258b0
 extern "C" BSLightingShaderMaterialParallax* BSLightingShaderMaterialParallax_ctor(char* self);  // 141525cf0
-extern "C" void BSLightingShaderMaterialParallax_dtor_25d30(void** a1);  // 141525d30
+extern "C" void BSLightingShaderMaterialParallax_dtor_25d30(void** self);  // 141525d30
 extern "C" BSLightingShaderMaterialParallaxOcc* BSLightingShaderMaterialParallaxOcc_ctor(char* self);  // 141526170
-extern "C" void BSLightingShaderMaterialParallaxOcc_dtor_261b0(void* a1);  // 1415261b0
+extern "C" void BSLightingShaderMaterialParallaxOcc_dtor_261b0(void* self);  // 1415261b0
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(char* self);  // 141529a00
-extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* a1);  // 1415560a0
-extern "C" void BSEffectShaderMaterial_dtor_56130(void** a1);  // 141556130
+extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* self);  // 1415560a0
+extern "C" void BSEffectShaderMaterial_dtor_56130(void** self);  // 141556130
 extern "C" char vtbl_1417ff478[];
 extern "C" char vtbl_1418d7ba8[];
 extern "C" float DAT_141b5be28;
@@ -454,7 +454,7 @@ struct TempFixedStr {
 }
 extern "C" unsigned long long GetGlobal_b2640();  // 1402b2640
 extern "C" unsigned int sub_1404b2960(BSTempEffectSimpleDecal* self, __m128* dir, void* a3, void* a4, void* a5);
-extern "C" bool BSTempEffectSimpleDecal_AddPolygon(BSTempEffectSimpleDecal* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1404b2b90
+extern "C" bool BSTempEffectSimpleDecal_AddPolygon(BSTempEffectSimpleDecal* self, unsigned int vertCount, void* idxs, void* a4, void* normals);  // 1404b2b90
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void* vtbl_1417e16e8[];
@@ -476,7 +476,7 @@ extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsign
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" unsigned long long TESObjectLAND_GetGeometry_b0fc0(char* a, char* b);  // 1402b0fc0
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" void* BGSSaveGameBuffer_SaveData(char* a1, __int64 aw2);  // 140639f80
+extern "C" void* BGSSaveGameBuffer_SaveData(char* self, __int64 aw2);  // 140639f80
 extern "C" unsigned int dword_1420B2F14;
 namespace {
 struct RefGuard {
@@ -538,8 +538,8 @@ extern "C" unsigned DAT_1431eca88;
 extern "C" void** DAT_1431eca90;
 extern "C" unsigned DAT_1431eca98;
 extern "C" unsigned DAT_1431ecaa0;
-extern "C" BGSDecalNode* BGSDecalManager_CreateDecalNode(char* a1, void** a2, unsigned char a3);  // 1401ff7e0
-extern "C" unsigned BSTArray_AppendAddRef_b4880(char* a1, BSTempEffectSimpleDecal* a2);  // 1404b4880
+extern "C" BGSDecalNode* BGSDecalManager_CreateDecalNode(char* self, void** parent, unsigned char a3);  // 1401ff7e0
+extern "C" unsigned BSTArray_AppendAddRef_b4880(char* array, BSTempEffectSimpleDecal* obj);  // 1404b4880
 extern "C" void ProcessLists_AddTempEffect(void* a, BSTempEffect* b);  // 140784ad0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -640,11 +640,11 @@ struct Opaque_1404b3650_outA;
 struct Opaque_1404b3650_outB;
 // Opaque_1404b3650_outC: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404b3650_outC;
-extern "C" int ClipPolygonToPlane(void* self, int a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8);  // 1404b3820
+extern "C" int ClipPolygonToPlane(void* self, int vertexCount, void* vertexIds, void* positions, void* attributes, void* outIds, void* outPositions, void* outAttributes);  // 1404b3820
 struct TESForm;
 struct TESObjectLAND;
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
@@ -694,7 +694,7 @@ extern "C" __m128 DAT_141835a30;
 extern "C" void* vtbl_1417e1408;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
-extern "C" void* crt_memset(void* a1, int Val, unsigned long long Size);  // 1415a97f8
+extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);  // 1415a97f8
 // 1415a97f8
 namespace {
 struct Functor {

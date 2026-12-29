@@ -189,7 +189,7 @@ static_assert(sizeof(Struct_140c9d1d0_q) == 0x28, "Struct_140c9d1d0_q layout");
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
-extern "C" void hkCalcMultiPenetrationDepth(void* a1, void* a2, void* pairs, int n, void* a5, void* points);  // 140cc4de0
+extern "C" void hkCalcMultiPenetrationDepth(void* transformA, void* shapeA, void* pairs, int n, void* bInA, void* points);  // 140cc4de0
 
 namespace {
 struct Entry {  // 0x18

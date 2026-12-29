@@ -30,11 +30,11 @@ extern "C" char DAT_141afb810[];
 extern "C" char str_141af2028[];
 extern "C" char DAT_141afb898[];
 extern "C" char str_141b0d650[];
-extern "C" void bnet_Request_ctor_d3800(void* self, void* p1, unsigned short p2, void* p3, unsigned int p4, bool p5, bool p6, bool p7);  // 1413d3800
+extern "C" void bnet_Request_ctor_d3800(void* self, void* p1, unsigned short p2, void* path, unsigned int p4, bool p5, bool p6, bool p7);  // 1413d3800
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* unused, void** src);  // 141349740
 extern "C" void bnet_Request_AddHeaders(void* self, void* p);  // 1413d3d60
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
 extern "C" void bnet_Request_AddMaskedField(void* self, void* p);  // 1413d41d0
 extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* p);  // 1413d45f0
 extern "C" void bnet_AddMaskedField(void* self, void* p);  // 1413d4490

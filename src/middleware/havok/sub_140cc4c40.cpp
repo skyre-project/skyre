@@ -55,7 +55,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a1ef70[];
 extern "C" char DAT_1419c09c0[];
 extern "C" unsigned int hkGskPenetration_Solve(void* a, long long b, void* c, void* d);  // 140cc5310
-extern "C" void sub_140cc8ea0(long long a1, long long a2, void* a3, long long a5, long long a6, long long a9);
+extern "C" void sub_140cc8ea0(long long shapeA, long long shapeB, void* bToA, long long a5, long long a6, long long a9);
 
 extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */, long long shapeB /* src: GUESS (medium) */, void* transform /* src: GUESS (medium) */, float tolerance /* src: GUESS (medium) */, long long cacheA /* src: GUESS (medium) */, long long cacheB /* src: GUESS (medium) */, long long collisionOut /* src: GUESS (medium) */, int a8, long long resultOut /* src: GUESS (medium) */) {
     Struct_140cc4c40_Value* Value;

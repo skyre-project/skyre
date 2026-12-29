@@ -159,8 +159,8 @@ extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3
 extern "C" void* AllocateFromScrapHeap(void*, unsigned long long);  // 140ce3f70
 extern "C" int BSScript_Internal_VirtualMachine_RegisterReloadEntries(char* a1, char** a2);  // 1414c3f20
 extern "C" void BSScript_Internal_VirtualMachine_CollectReloadDependencies(void** a1, unsigned long long* a2);  // 1414cac60
-extern "C" void BSTScatterTableBase_KillTable_void_cdecl_c7680(char* a1);  // 1414c7680
-extern "C" void BSTBTree_dtor_99650(char* a1);  // 141499650
+extern "C" void BSTScatterTableBase_KillTable_void_cdecl_c7680(char* self);  // 1414c7680
+extern "C" void BSTBTree_dtor_99650(char* self);  // 141499650
 namespace {
 
 __forceinline void UnlockSpinLock(unsigned* lock) noexcept {
@@ -279,7 +279,7 @@ struct Rec_1414b2de0;
 extern "C" void BSScript_Object_Dtor(BSScript__Object* self);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
-extern "C" void BSScript_Variable_FromObject_908f0(long long* a1, long long* a2, long long* a3);  // 1414908f0
+extern "C" void BSScript_Variable_FromObject_908f0(long long* self, long long* src, long long* srcPtr);  // 1414908f0
 namespace {
 struct Variant_1414b2de0;
 }
@@ -481,11 +481,11 @@ static_assert(sizeof(ScrapArray) == 0x20, "BSScrapArray");
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350
-extern "C" unsigned char BSScript_Internal_VirtualMachine_GetMethod(BSScript__Internal__VirtualMachine* a1, volatile long** a2, void* a3, void** a4, volatile long** a5, void** a6);  // 1414b9750
-extern "C" bool BSScript_Internal_VirtualMachine_QueueFunctionCall(char* a1, char* a2, char** a3);  // 1414b98f0
-extern "C" void BSScript_Internal_VirtualMachine_CreateStack_bcb20(char* a1, int a2, void* a3, void* a4);  // 1414bcb20
-extern "C" void BSScript_Internal_VirtualMachine_CleanUpStack(char* a1, char* a2);  // 1414bcf80
-extern "C" char* RawFuncCallQuery_ctor(char* a1, int a2, volatile long** a3, void* const* a4, unsigned long long* a5, char* a6);  // 1414c65a0
+extern "C" unsigned char BSScript_Internal_VirtualMachine_GetMethod(BSScript__Internal__VirtualMachine* self, volatile long** srcSlot, void* a3, void** a4, volatile long** globalSlot, void** a6);  // 1414b9750
+extern "C" bool BSScript_Internal_VirtualMachine_QueueFunctionCall(char* self, char* block, char** ctlSlot);  // 1414b98f0
+extern "C" void BSScript_Internal_VirtualMachine_CreateStack_bcb20(char* self, int stackType, void* callbackFunctor, void* stackRef);  // 1414bcb20
+extern "C" void BSScript_Internal_VirtualMachine_CleanUpStack(char* self, char* cleanupReq);  // 1414bcf80
+extern "C" char* RawFuncCallQuery_ctor(char* self, int a2, volatile long** sharedRef, void* const* a4, unsigned long long* a5, char* inArray);  // 1414c65a0
 extern "C" char* BSScript_Value_ctor(char* self, long long* src, void* a3);  // 1414c9aa0
 namespace {
 struct TypeInfoPtr {
@@ -567,7 +567,7 @@ struct ScrapVariantArray : ScrapArray {
     }
 };
 }
-extern "C" void sub_1414cb210(char* a1, void* a2);
+extern "C" void sub_1414cb210(char* self, void* item);
 namespace {
 struct TagScope_1414b4d10 {
     unsigned* slot;
@@ -586,7 +586,7 @@ extern "C" bool BSTHashMap_Erase_ccd70(void* m, unsigned long long* k);  // 1414
 extern "C" char BSScatterTable_Insert_c5c50(void* m, unsigned long long* k, void* o, char* flag);  // 1414c5c50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" void BSScript_Object_SetHandle(unsigned long long a1, unsigned long long a2);  // 14148fb60
+extern "C" void BSScript_Object_SetHandle(unsigned long long self, unsigned long long a2);  // 14148fb60
 namespace {
 // small vector: count, capacity, then one inline element or a pointer to the array when count > 1
 struct SmallVec {
@@ -641,7 +641,7 @@ struct Rec_1414b5fc0 {
 extern "C" void* vtbl_1417efb40;
 extern "C" void* vtbl_1417e1408;
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
-extern "C" void BSScript_Internal_VirtualMachine_CallOnInit(char* a1, void* a2);  // 1414bd180
+extern "C" void BSScript_Internal_VirtualMachine_CallOnInit(char* self, void* src);  // 1414bd180
 namespace {
 struct DummyEH {
     ~DummyEH() {}

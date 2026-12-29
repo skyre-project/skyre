@@ -5,7 +5,7 @@ struct Opaque_1404da700_a1;
 struct Opaque_1404da700_a2;
 struct Opaque_1404da700_a4;
 
-extern "C" uint64_t Pathing_FindPotentialNavmeshes(void* a1, float a2, void* a3, uint32_t a4);  // 1404dc740
+extern "C" uint64_t Pathing_FindPotentialNavmeshes(void* location, float radius, void* navmeshes, uint32_t onlyOwnNavmesh);  // 1404dc740
 
 extern "C" uint64_t sub_1404da700(Opaque_1404da700_a1* unusedArg /* src: GUESS (low) */, Opaque_1404da700_a2* object /* src: GUESS (low) */, float value /* src: GUESS (low) */, Opaque_1404da700_a4* output /* src: GUESS (medium) */) {
     (void)unusedArg;

@@ -110,7 +110,7 @@ extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned kind);  // 141499d90
 extern "C" void BSScript_FormatError_9ab10(long long param_1, const char* param_2, unsigned param_3, char* param_4, unsigned param_5);  // 14149ab10
 extern "C" unsigned long long BSScript_ByteCode_Argument_ReadBitStream(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4);  // 1414a23a0
-extern "C" unsigned long long BSScript_Internal_CodeTasklet_ConvertArgument(BSScript__Internal__CodeTasklet* param_1, unsigned* param_2, unsigned long long param_3);  // 1414d54c0
+extern "C" unsigned long long BSScript_Internal_CodeTasklet_ConvertArgument(BSScript__Internal__CodeTasklet* self, unsigned* arg, unsigned long long jsonOut);  // 1414d54c0
 namespace {
 
 #pragma pack(push, 4)
@@ -703,7 +703,7 @@ __forceinline bool HasType(const ScopedVariant& v, unsigned int t) {
 
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* BSScript_Variable_FromArray(char* a1, void** a2);  // 141490a30
+extern "C" void* BSScript_Variable_FromArray(char* self, void** src);  // 141490a30
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_Array_dtor(Struct_14149bce0* self);
 namespace {
@@ -970,10 +970,10 @@ struct Variant_1414d4cc0;
 extern "C" char DAT_141b2c3f8[];
 extern "C" __declspec(dllimport) long strtol(const char*, char**, int);
 extern "C" __declspec(dllimport) double strtod(const char*, char**);
-extern "C" void BSScript_Variable_FromObject_908f0(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3);  // 1414908f0
+extern "C" void BSScript_Variable_FromObject_908f0(unsigned long long* self, unsigned long long* src, unsigned long long* srcPtr);  // 1414908f0
 extern "C" void BSScript_ObjectTypeInfo_dtor(void* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void BSScript_Variable_CastToString(void* a1, char* a2, unsigned a3, char a4, unsigned char a5);  // 1414915c0
+extern "C" void BSScript_Variable_CastToString(void* self, char* buf, unsigned bufSize, char quoteStr, unsigned char nameOnly);  // 1414915c0
 extern "C" bool BSScript_TypeAsString(void* a1, void* a2);  // 1414acfb0
 extern "C" unsigned char BSScript_Internal_IsVariantTrue(void* v, void* mgr);  // 1414d65b0
 extern "C" float BSScript_Internal_VMValue_GetFloat(void* v, void* mgr);  // 1414d6570

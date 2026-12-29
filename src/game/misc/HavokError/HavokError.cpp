@@ -42,12 +42,12 @@ struct Struct_1403fdfb0_suppressSet {
 };
 static_assert(sizeof(Struct_1403fdfb0_suppressSet) == 0x10, "Struct_1403fdfb0_suppressSet layout");
 }
-extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_141866d98[];
 extern "C" char DAT_1420bce08[];
 extern "C" long long DAT_1431e0b30;
 struct Alloc140aa66b0;
-extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80

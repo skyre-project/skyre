@@ -19,7 +19,7 @@ extern "C" void ScrapHeap_Deallocate(void* self, unsigned long long p);  // 140c
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void* alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" char BSTArrayBase_InitialReserve(void* sizep, void* functor, unsigned n, unsigned elem);  // 140ce09f0
-extern "C" bool BSNavmesh_GetEdgeVertices_df6e0(BSNavmesh* a1, unsigned a2, unsigned long long a3, unsigned short* o1, unsigned short* o2);  // 1411df6e0
+extern "C" bool BSNavmesh_GetEdgeVertices_df6e0(BSNavmesh* self, unsigned triangleIndex, unsigned long long cornerIndex, unsigned short* o1, unsigned short* o2);  // 1411df6e0
 extern "C" bool BSNavmeshMath_IsPointLeft(float* a, float* b, float* c);  // 1411f8bc0
 extern "C" char vtbl_1417efb40[];
 extern "C" MemoryManager DAT_14369a810;

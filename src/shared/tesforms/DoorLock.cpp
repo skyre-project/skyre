@@ -147,8 +147,8 @@ struct Struct_140267d70_self {
 };
 static_assert(sizeof(Struct_140267d70_self) == 0x38, "Struct_140267d70_self layout");
 }
-extern "C" unsigned char TESObjectCELL_IsActorBaseCellOwner(TESObjectCELL* a1, void* a2);  // 1402bb860
-extern "C" unsigned long long DoorLock_IsAnOwner_68000(void* p1, void* p2, bool p3);  // 140268000
+extern "C" unsigned char TESObjectCELL_IsActorBaseCellOwner(TESObjectCELL* self, void* form);  // 1402bb860
+extern "C" unsigned long long DoorLock_IsAnOwner_68000(void* self, void* p2, bool p3);  // 140268000
 struct REFR_LOCK;
 extern "C" int REFR_LOCK_GetLockLevel(REFR_LOCK* a, TESObjectREFR* b);  // 140180c10
 

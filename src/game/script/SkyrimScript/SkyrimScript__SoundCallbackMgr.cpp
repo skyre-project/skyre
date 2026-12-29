@@ -94,7 +94,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417e16e8[];
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void ReleaseAllEntries(void* self);  // 1409cad00
-extern "C" bool BSTHashMap_Lookup_ce370(void* a1, void* a2, void* a3);  // 1409ce370
+extern "C" bool BSTHashMap_Lookup_ce370(void* map, void* key, void* outPtr);  // 1409ce370
 extern "C" char BSTHashMap_InsertOrUpdate_ce0d0(void* a1, void* a2, void* a3, void* a4);  // 1409ce0d0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_SetCompletionCallback(BSAudioManager* a, int b, void* c, int d);  // 140ccc6c0
@@ -199,7 +199,7 @@ static_assert(sizeof(Struct_1409cd610_s) == 0x20, "Struct_1409cd610_s layout");
 }
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" int sub_1409cde70(void* a1, void* a2);
+extern "C" int sub_1409cde70(void* table, void* writer);
 namespace {
 
 struct SpinLock {

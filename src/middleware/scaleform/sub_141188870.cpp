@@ -31,13 +31,13 @@ struct Struct_141188870_a1 {
 static_assert(sizeof(Struct_141188870_a1) == 0x520, "Struct_141188870_a1 layout");
 }
 
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
 extern "C" void GArrayDataBase_GRenderer_BlendType_Resize(void* rcx, unsigned long long rdx);  // 14118f960
-extern "C" char GPrimitiveBufferD3D1x_Initialize(long long* a1);  // 141189850
-extern "C" long long GRendererD3D1xImpl_ApplyColor(GVClass_141ab7768* a1, unsigned char* a2);  // 141188340
+extern "C" char GPrimitiveBufferD3D1x_Initialize(long long* self);  // 141189850
+extern "C" long long GRendererD3D1xImpl_ApplyColor(GVClass_141ab7768* self, unsigned char* color);  // 141188340
 extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* a1, const float* a2);  // 1411884f0
-extern "C" void* D3D1xRenderer_LockVertices(char* a1, int a2, int a3);  // 14118d6b0
+extern "C" void* D3D1xRenderer_LockVertices(char* self, int count, int vertexSize);  // 14118d6b0
 extern "C" char DAT_141829440[];
 extern "C" char DAT_1420cce50[];
 extern "C" int DAT_141aafc58[];

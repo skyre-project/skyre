@@ -15,7 +15,7 @@ struct Struct_141457f40_src_off {
 static_assert(sizeof(Struct_141457f40_src_off) == 0x50, "Struct_141457f40_src_off layout");
 }
 
-extern "C" void FixedString_Append_ae090(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412ae090
+extern "C" void FixedString_Append_ae090(unsigned long long* self, const char* text, unsigned long long length);  // 1412ae090
 
 namespace {
 struct ScopedClone {

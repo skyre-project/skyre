@@ -83,7 +83,7 @@ struct Struct_140c2a360_v9 {
 };
 static_assert(sizeof(Struct_140c2a360_v9) == 0x88, "Struct_140c2a360_v9 layout");
 }
-extern "C" void hkpExtendedMeshShape_ctor_58660(void* self, unsigned int a2);  // 140c58660: retail forwards edx (2026-11-12)
+extern "C" void hkpExtendedMeshShape_ctor_58660(void* self, unsigned int finishLoading);  // 140c58660: retail forwards edx (2026-11-12)
 extern "C" void** hkpStorageExtendedMeshShape_MeshSubpartStorage_ctor(void** a);  // 140c2a520
 extern "C" void** hkpStorageExtendedMeshShape_ShapeSubpartStorage_ctor(void** a);  // 140c2a540
 extern "C" char DAT_141a10478[];

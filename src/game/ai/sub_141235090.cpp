@@ -13,11 +13,11 @@ struct MovementAgentPathFollowerStandard;
 struct Opaque_141234f40_cdata;
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void* a1);  // 1411d25d0
+extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void* self);  // 1411d25d0
 extern "C" char* ZeroInit_0x78(void* a);  // 141218830
 extern "C" void EmptyDtor(void* self);  // 141218890
 extern "C" unsigned int sub_141218bc0(void* a, void* b, void* c, void* d);
-extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(void* a1, void* a2);  // 1412365f0
+extern "C" char MovementSelectIdleUtils_LargeDeltaIdleSelectorWorld_BuildSelectionData(void* shape, void* rec);  // 1412365f0
 extern "C" long long* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
 
 extern "C" char* DAT_143350a00;

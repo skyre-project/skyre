@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1401eaf50_valueCount) == 0x8, "Struct_1401eaf50_valu
 // Opaque_1401eaf50_oldValueBlock: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401eaf50_oldValueBlock;
 extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);
-extern "C" void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(void* a1, void* a2, TESFile* file);
+extern "C" void LoadModelChildDataChunkIntoArrays_Helper_BSScrapArrayAllocator(void* resolved, void* values, TESFile* file);
 // 1401ebac0
 namespace {
 // 8-byte element with the retail ctor (zero) and an empty dtor; heap-allocated through the

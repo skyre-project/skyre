@@ -65,7 +65,7 @@ struct Struct_140d15060_arr {
 };
 static_assert(sizeof(Struct_140d15060_arr) == 0x80, "Struct_140d15060_arr layout");
 }
-extern "C" void GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" GFxASCharacter* GASObjectInterface_ToASCharacter_14730(void* self);  // 140d14730
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0

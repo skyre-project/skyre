@@ -23,7 +23,7 @@ struct Struct_140c67410_a1 {
 static_assert(sizeof(Struct_140c67410_a1) == 0x10, "Struct_140c67410_a1 layout");
 }
 
-extern "C" void hkMapBase_hkDataObject_Handle_resizeTable(void* a1, void* a2, unsigned int cap);  // 140c67ee0
+extern "C" void hkMapBase_hkDataObject_Handle_resizeTable(void* self, void* allocator, unsigned int cap);  // 140c67ee0
 
 namespace {
 struct HEnt {
@@ -31,7 +31,7 @@ struct HEnt {
 };
 }
 
-extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* a1, __int64 a2, unsigned long long* a3, unsigned long long* a4) {
+extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* a1, __int64 allocator /* src: GUESS (medium) */, unsigned long long* key /* src: GUESS (low) */, unsigned long long* a4) {
     unsigned int v8;
     int cap, c2, mask;
     unsigned int idx;
@@ -40,14 +40,14 @@ extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* a1, __int64 a2, unsig
     cap = a1->unk0C;
     c2 = (a1->unk08 & 0x7fffffffu) * 2u;
     if (c2 > cap)
-        hkMapBase_hkDataObject_Handle_resizeTable(a1, (void*)a2, 2 * cap + 2);
+        hkMapBase_hkDataObject_Handle_resizeTable(a1, (void*)allocator, 2 * cap + 2);
     v8 = 1;
     mask = a1->unk0C;
     ent = (HEnt*)((__int64*)a1)[0];
-    idx = (unsigned int)mask & (0x9E3779B1u * (unsigned int)(a3[0] >> 4));
+    idx = (unsigned int)mask & (0x9E3779B1u * (unsigned int)(key[0] >> 4));
     e = &ent[idx];
     if (e->k0 != 0xFFFFFFFFFFFFFFFFull) {
-        while (e->k0 != a3[0] || e->k1 != a3[1]) {
+        while (e->k0 != key[0] || e->k1 != key[1]) {
             idx = (unsigned int)mask & (idx + 1);
             e = &ent[idx];
             if (e->k0 == 0xFFFFFFFFFFFFFFFFull)
@@ -59,7 +59,7 @@ LABEL_9:
     a1->unk08 += v8;
     {
         HEnt* dst = (HEnt*)((__int64*)a1)[0];
-        __m128i k = _mm_loadu_si128((const __m128i*)a3);
+        __m128i k = _mm_loadu_si128((const __m128i*)key);
         __m128i v = _mm_loadu_si128((const __m128i*)a4);
         _mm_storeu_si128((__m128i*)&ent[idx], k);
         _mm_storeu_si128((__m128i*)&((Struct_140c67410_idx*)(&dst[idx]))->unk10[0], v);

@@ -43,25 +43,25 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void sub_14125b1b0(char* a, char* b);
-extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 141280b30
-extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
-extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
+extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* self, unsigned long long place, unsigned long long* item);  // 141280b30
+extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
+extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" long long std_vector_Reallocate_85760(long long* a1, long long a2);  // 141285760
+extern "C" long long std_vector_Reallocate_85760(long long* self, long long capacity);  // 141285760
 extern "C" __declspec(noreturn) void std_vector_Xlen_85a20();
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 struct BSPlatform__BSAsyncRequestBase;
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
-extern "C" void std_vector_unsigned_long_long_assign_37440(void* a1, void* a2);  // 141337440
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long key, long long filter, char** a4);  // 1412e6950
+extern "C" void std_vector_unsigned_long_long_assign_37440(void* self, void* right);  // 141337440
 extern "C" void DestroyObject_3b830(void*** a);  // 14133b830
-extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d920
 
 extern "C" char vtbl_141ad1848[];
 extern "C" char vtbl_141ad18c8[];

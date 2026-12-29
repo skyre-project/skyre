@@ -68,7 +68,7 @@ struct TagScope_1410b1540 {
     ~TagScope_1410b1540() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void* bhkShape_LoadBinary(void* a1, NiStream* a2);  // 141082cf0
+extern "C" void* bhkShape_LoadBinary(void* self, NiStream* stream);  // 141082cf0
 extern "C" char DAT_141867590[];
 extern "C" __int64 bhkShape_SaveBinary(bhkShape* self /* src: GUESS (medium) */, NiStream* stream /* src: GUESS (medium) */);  // 141082d70
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -133,7 +133,7 @@ struct RefObj {
 };
 }
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);
-extern "C" RefObj* hkpPlaneShape_ctor(void* mem, const __m128* a2, const __m128* a3, const __m128* a4);
+extern "C" RefObj* hkpPlaneShape_ctor(void* mem, const __m128* plane, const __m128* aabbCenter, const __m128* aabbHalfExtents);
 // 140b3a2f0
 namespace {
 struct TagScope_1410b15f0 {

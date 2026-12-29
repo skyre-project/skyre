@@ -20,16 +20,16 @@ struct Struct_14100e750_dstImg {
 static_assert(sizeof(Struct_14100e750_dstImg) == 0x18, "Struct_14100e750_dstImg layout");
 }
 
-extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6);  // 141020e20
+extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int kind, void* a3, void* a4, void* a5, unsigned long long size);  // 141020e20
 extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
 extern "C" int DirectX_SaveToDDSFile(const void* a1, unsigned long long a2, void* a3, int a4, const void* a5);  // 141022a10
 extern "C" unsigned int DirectX_SaveToWICFile_26a80(void* a1, unsigned int a2, void* a3, void* a4);  // 141026a80
 
 extern "C" void* DirectX_GetWICCodec(int a1);  // 1410207e0
-extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
-extern "C" long long DirectX_SaveToTGAFile(void* a1, const void* a2);  // 141025300
-extern "C" unsigned int DirectX_CopyRectangle(const void* a1, const void* a2, const void* a3, unsigned int a4, unsigned long long a5, unsigned long long a6);  // 141028de0
-extern "C" int DirectX_CaptureTexture(void* a1, void* a2, void* a3, void* a4);  // 141029fd0
+extern "C" void* DirectX_ScratchImage_GetImage(const void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
+extern "C" long long DirectX_SaveToTGAFile(void* img, const void* szFile);  // 141025300
+extern "C" unsigned int DirectX_CopyRectangle(const void* srcImage, const void* srcRect, const void* dstImage, unsigned int filter, unsigned long long xOffset, unsigned long long yOffset);  // 141028de0
+extern "C" int DirectX_CaptureTexture(void* device, void* context, void* srcResource, void* outImage);  // 141029fd0
 
 extern "C" __declspec(dllimport) size_t mbstowcs(wchar_t* dst, const char* src, size_t maxCount);
 

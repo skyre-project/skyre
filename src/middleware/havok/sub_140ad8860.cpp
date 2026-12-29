@@ -59,31 +59,32 @@ struct BitFieldStorage {
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" void hkbLodUtils_initPoseFromPartialPoseLocal(const void* a1, int a2, hkaSkeleton* a3, char* a4, char* a5);  // 140ad8720
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* a1, void* a2, char* a3, void* a4, int a5);  // 140becaa0
+extern "C" void hkbLodUtils_initPoseFromPartialPoseLocal(const void* a1, int a2, hkaSkeleton* skeleton, char* filled, char* transforms);  // 140ad8720
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(hkaSkeletonMapper* a1, void* poseA, char* poseBLocal, void* poseOut, int constraintSource);  // 140becaa0
 
 extern "C" uint32_t DAT_14325a844;
 extern "C" void** DAT_1420bce08;
 
 struct Opaque_140ad8860_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ad8860_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ad8860(Opaque_140ad8860_a1* a1, Struct_140ad84b0** a2, hkaSkeletonMapper* a3, Opaque_140ad8860_a4* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140ad8860(Opaque_140ad8860_a1* poseA /* src: GUESS (medium) */, Struct_140ad84b0** a2, hkaSkeletonMapper* a3, Opaque_140ad8860_a4* poseOut /* src: GUESS (medium) */) {
     Struct_140ad84b0* v7 = *a2;
     int v8 = (v7->unk04 > 2) ? (int16_t)(unsigned short)v7->unk32 : 0;
-    hkaSkeleton* v9 = a3->mapping.skeletonB;
-    char* v10 = (char*)v7 + (int16_t)v7->unk34;
+    hkaSkeleton* skeleton = a3->mapping.skeletonB;
+    char* poseBLocal = (char*)v7 + (int16_t)v7->unk34;
 
     BitFieldStorage bf;
     int words = (v8 + 1 + 0x1F) >> 5;
     bf.numWords = words;
     bf.capAndFlags = words | 0x80000000;
     bf.numBits = v8 + 1;
-    char* bitPtr = (char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)v10)[(int64_t)v8];
+    char* bitPtr = (char*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseBLocal)[(int64_t)v8];
     bf.words = bitPtr;
 
-    int v11 = v9->bones.size;
+    int v11 = skeleton->bones.size;
     if (v11 == v8 && ((((uint32_t*)bitPtr)[((int64_t)v8 >> 5)] >> (v8 & 0x1F)) & 1) != 0) {
-        hkaSkeletonMapper_mapPose_ecaa0(a3, a1, v10, a4, 2);
+        hkaSkeletonMapper_mapPose_ecaa0(a3, poseA, poseBLocal, poseOut, 2);
     } else {
         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocSize = (0x30 * v11 + 0x7F) & ~0x7F;
@@ -95,8 +96,8 @@ extern "C" void sub_140ad8860(Opaque_140ad8860_a1* a1, Struct_140ad84b0** a2, hk
             lifo->stack.cur = next;
         }
 
-        hkbLodUtils_initPoseFromPartialPoseLocal(v10, v8, v9, (char*)&bf, p);
-        hkaSkeletonMapper_mapPose_ecaa0(a3, a1, p, a4, 2);
+        hkbLodUtils_initPoseFromPartialPoseLocal(poseBLocal, v8, skeleton, (char*)&bf, p);
+        hkaSkeletonMapper_mapPose_ecaa0(a3, poseA, p, poseOut, 2);
 
         hkMemoryRouter* lifo2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int freeSize = (allocSize + 0xF) & ~0xF;

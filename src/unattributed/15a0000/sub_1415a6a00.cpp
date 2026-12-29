@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1415a6a00_p) == 0xC, "Struct_1415a6a00_p layout");
 // sub_1415a6a00: cloned from sub_141593c70 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1415a6a00: BSTArray<12-byte elem>::resize(newSize): grow capacity if needed, zero-fill new tail, set size; returns success.
 extern "C" bool BSScrapArrayAllocator_Allocate(void* arr, int cap, int elemSize);  // 140ce1010
-extern "C" bool BSScrapArrayAllocator_Reallocate(void* arr, unsigned int cap, unsigned int oldSize, unsigned int a4, unsigned int a5, unsigned int elemSize);  // 140ce10a0
+extern "C" bool BSScrapArrayAllocator_Reallocate(void* arr, unsigned int cap, unsigned int oldSize, unsigned int gap, unsigned int copyBackCount, unsigned int elemSize);  // 140ce10a0
 extern "C" void ZeroElem12Range(void* arr, unsigned from, unsigned count);  // 1415a6600
 
 namespace {

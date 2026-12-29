@@ -3,7 +3,7 @@
 #include "types/MapCameraStates__World.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" double* sub_1402591c0(void* a1, const void* a2);
+extern "C" double* sub_1402591c0(void* dst, const void* src);
 extern "C" bool TESRegionPointList_IsInsideRegion(void* self, void* pt);  // 14025ad80
 extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;

@@ -74,7 +74,7 @@ static_assert(sizeof(Struct_140552120_entries) == 0x10, "Struct_140552120_entrie
 }
 extern "C" void* GetGlobal_afd50();  // 140bafd50
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* p2);  // 140ace3f0
+extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* key);  // 140ace3f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" long long* GraphTraverser_ctor(void* self, int id, long long key);  // 140be07d0
 extern "C" char* GraphTraverser_Next(char* self);  // 140be0960

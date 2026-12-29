@@ -13,10 +13,10 @@ struct Backout {
 };
 }  // namespace
 
-extern "C" char* sub_1412f4a20(__int64 a1, char* a2, char* a3, char* dest /* src: GUESS (medium) */) {
-    Backout b{dest, dest, a1};
+extern "C" char* sub_1412f4a20(__int64 allocator /* src: GUESS (low) */, char* a2, char* a3, char* dest /* src: GUESS (medium) */) {
+    Backout b{dest, dest, allocator};
     for (char* i = a2; i != a3; i += 0x78) {
-        BSPlatform_CatalogPrice_ctor(a1, b.cur, i);
+        BSPlatform_CatalogPrice_ctor(allocator, b.cur, i);
         b.cur += 0x78;
     }
     return b.cur;

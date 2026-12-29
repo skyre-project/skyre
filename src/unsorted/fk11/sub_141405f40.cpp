@@ -3,7 +3,7 @@
 #include <stddef.h>
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_74280();
-extern "C" void std_vector_Reallocate_03d80(void* a1, unsigned long long a2);  // 141403d80
+extern "C" void std_vector_Reallocate_03d80(void* self, unsigned long long capacity);  // 141403d80
 
 namespace {
 struct Elem {

@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1401b55b0_list) == 0x10, "Struct_1401b55b0_list layo
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_1401b55b0(Struct_1401b55b0_list* a1, void* (*a2)(void*, void*), Opaque_1401b55b0_callbackArg* a3);
+extern "C" void* sub_1401b55b0(Struct_1401b55b0_list* list, void* (*callback)(void*, void*), Opaque_1401b55b0_callbackArg* callbackArg);
 
 extern "C" void* sub_1401b55b0(Struct_1401b55b0_list* list /* src: GUESS (medium) */, void* (*callback)(void*, void*)/* src: GUESS (medium) */, Opaque_1401b55b0_callbackArg* callbackArg /* src: GUESS (medium) */) {
     Struct_1401b55b0_node* node = (Struct_1401b55b0_node*)list->unk08;  // src: GUESS (medium) current list node

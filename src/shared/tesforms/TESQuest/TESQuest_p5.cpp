@@ -276,10 +276,10 @@ extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* TESObjectREFR_ctor(void* mem);  // 1402dd7d0
-extern "C" char* Character_ctor_39280(void* mem, int a2);  // 140739280
+extern "C" char* Character_ctor_39280(void* mem, int tag);  // 140739280
 extern "C" void TESForm_SetTemporary(char* self);  // 1401e6260
 extern "C" void ExtraDataList_SetLocation(char* self, BGSLocation* p);  // 14016a220
-extern "C" long long BGSRefAlias_QForcedRefType(BGSRefAlias* a1);  // 1403e0030
+extern "C" long long BGSRefAlias_QForcedRefType(BGSRefAlias* self);  // 1403e0030
 extern "C" void ExtraDataList_SetLocationRefType(char* list, long long val);  // 140166d20
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
@@ -287,25 +287,25 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* holder);  // 140ce0f30
 extern "C" unsigned* BGSStoryEvent_QRef(char* a, unsigned* out, unsigned key);  // 1405329f0
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
-extern "C" void TESLeveledList_CalculateCurrentFormList(char* p1, unsigned short p2, unsigned short p3, void* p4, int p5, unsigned char p6);  // 1401e90f0
+extern "C" void TESLeveledList_CalculateCurrentFormList(char* self, unsigned short reqLevel, unsigned short count, void* outList, int p5, unsigned char p6);  // 1401e90f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void ExtraDataList_SetLinkedRef(void* self, long long p2, long long p3);  // 1401675c0
-extern "C" long long sub_1403dc700(char* a1, unsigned char a2, char** a3);
+extern "C" void ExtraDataList_SetLinkedRef(void* self, long long value, long long key);  // 1401675c0
+extern "C" long long sub_1403dc700(char* self, unsigned char entryIndex, char** a3);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock);  // 140ce3510
 extern "C" char* BaseExtraList_GetComponentByTypeId(char* self, int id);  // 1401571c0
-extern "C" unsigned CheckRefAgainstConditionsFunc_operator(char* a1, char* a2);  // 1403deaf0
+extern "C" unsigned CheckRefAgainstConditionsFunc_operator(char* self, char* form);  // 1403deaf0
 extern "C" char TESCondition_Compare(TESCondition* a, char* b);  // 1404a6ba0
-extern "C" char BGSLocation_FinishLoadingLocation_9bd10(char* a1, char* a2);  // 14029bd10
-extern "C" char BSTArray_QuestAliasRecord_Assign(char* a1, char* a2);  // 1403db740
+extern "C" char BGSLocation_FinishLoadingLocation_9bd10(char* self, char* dst);  // 14029bd10
+extern "C" char BSTArray_QuestAliasRecord_Assign(char* src, char* dstArr);  // 1403db740
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(char* self);  // 1402f3e00
 extern "C" bool TESWorldSpace_IsFixedRef(char* ref);  // 14030fe40
 extern "C" unsigned TESWorldSpace_GetKeyForWorldCoord(float* pos);  // 14030e860
 extern "C" unsigned TESObjectCELL_VisitReferences_db3d0(char** ctx, TESObjectCELL* obj);  // 1403db3d0
-extern "C" unsigned sub_1403dbcf0(char* a1, char** ctx, char* cell);
-extern "C" long long TESDataHandler_ResumeWorldSpaceRefSearch(char* a1, unsigned char a2, char* a3);  // 1403dc110
-extern "C" void TESDataHandler_ProcessFormBucketWithTimeBudget(char* a1, unsigned char a2, char** a3);  // 1403dc300
+extern "C" unsigned sub_1403dbcf0(char* self, char** ctx, char* cell);
+extern "C" long long TESDataHandler_ResumeWorldSpaceRefSearch(char* self, unsigned char formType, char* a3);  // 1403dc110
+extern "C" void TESDataHandler_ProcessFormBucketWithTimeBudget(char* self, unsigned char bucketIndex, char** a3);  // 1403dc300
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_1403daa10_DAT_14209ce50_el.h"
@@ -326,8 +326,8 @@ struct Struct_1403d5ef0_f_b {
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" float TESObjectREFR_GetDistanceSqFromReference(char* a, char* b, bool allowFlag11, bool skipCheck);  // 1402f41e0
-extern "C" void sub_1403e09e0(char* a1);
-extern "C" void sub_1403e0980(char* self, int a2, unsigned int a3);
+extern "C" void sub_1403e09e0(char* self);
+extern "C" void sub_1403e0980(char* self, int dstIndex, unsigned int count);
 namespace {
 
 #define INVALID_HANDLE (*(unsigned*)BSUntypedPointerHandle_16_10_hNull)
@@ -491,8 +491,8 @@ __forceinline void ResetState(TESTopic* f, char* alias, char* quest) {
 struct Opaque_1403e0760_context;
 // Opaque_1403e0760_callback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403e0760_callback;
-extern "C" void ClearLinkedList_e0760(void* a1, Opaque_1403e0760_callback* a2, Opaque_1403e0760_context* a3);
-extern "C" void* TESQuestStage_dtor(char* a1);  // 1403e1560
+extern "C" void ClearLinkedList_e0760(void* head, Opaque_1403e0760_callback* callback, Opaque_1403e0760_context* context);
+extern "C" void* TESQuestStage_dtor(char* self);  // 1403e1560
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 // Local list node view over the BSSimpleList-style chain  // src: GUESS (medium)
@@ -607,7 +607,7 @@ extern "C" char DAT_14209cc50[];
 extern "C" char DAT_14209cc34[];
 extern "C" char DAT_14209cc38[];
 extern "C" char DAT_14209cc3c[];
-extern "C" void BGSQuestInstanceText_dtor(void* a1);  // 140398e80
+extern "C" void BGSQuestInstanceText_dtor(void* self);  // 140398e80
 namespace {
 struct Elem40 {
     uint32_t id;
@@ -737,8 +737,8 @@ struct Struct_1403daa10_self_el {
 };
 static_assert(sizeof(Struct_1403daa10_self_el) == 0x30, "Struct_1403daa10_self_el layout");
 }
-extern "C" Struct_14038ce30* TESQuest_GetTopicArray(TESQuest* a1, int a2, BGSDialogueBranch* a3);  // 1403daea0
-extern "C" void* sub_1403ddc50(void* a1);
+extern "C" Struct_14038ce30* TESQuest_GetTopicArray(TESQuest* self, int index, BGSDialogueBranch* key);  // 1403daea0
+extern "C" void* sub_1403ddc50(void* self);
 extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_dd510(void* a1, void* a2, void* a3, void* a4);  // 1403dd510
 extern "C" char DAT_14209ce50[];
 extern "C" char DAT_1417e16e8[];
@@ -774,13 +774,13 @@ struct Node;
 }
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
-extern "C" void BSTArray_ClearAndFree_97aa0(void* a1);  // 140297aa0
-extern "C" void sub_140314430(void* a1);
-extern "C" void TESQuest_ClearData(char* a1);  // 1403ce450
+extern "C" void BSTArray_ClearAndFree_97aa0(void* self);  // 140297aa0
+extern "C" void sub_140314430(void* self);
+extern "C" void TESQuest_ClearData(char* self);  // 1403ce450
 extern "C" long long sub_1403dd070(void*, void*);
-extern "C" void* sub_1403de100(void* a1);
+extern "C" void* sub_1403de100(void* list);
 extern "C" void* sub_1403de180(void* a1arg);
-extern "C" void sub_1403de380(void* a1);
+extern "C" void sub_1403de380(void* self);
 extern "C" void sub_1403de570(void* a);
 extern "C" void EmptyFunction_dfa10(void*, void*);  // 1403dfa10
 extern "C" void TESCondition_dtor(void* list);  // 1404a6810
@@ -1009,7 +1009,7 @@ struct Struct_1403d0f00_entry {
 };
 static_assert(sizeof(Struct_1403d0f00_entry) == 0x20, "Struct_1403d0f00_entry layout");
 }
-extern "C" void* BSSimpleList_TESQuestStageItem_RemoveAll(void** a1, void* (*a2)(void*, unsigned long long), unsigned long long a3);  // 140385470
+extern "C" void* BSSimpleList_TESQuestStageItem_RemoveAll(void** list, void* (*callback)(void*, unsigned long long), unsigned long long a3);  // 140385470
 extern "C" void* BSSimpleList_TESQuest_dtor(void* a1);  // 140395320
 namespace {
 
@@ -1065,9 +1065,9 @@ static_assert(sizeof(Struct_1403d1b30_a2) == 0x20, "Struct_1403d1b30_a2 layout")
 // Opaque_1403d1b30_elem: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403d1b30_elem;
 struct BGSSaveGameBuffer;
-extern "C" void BGSQuestInstanceText_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 140398f10
-extern "C" void TESQuest_SaveAliasReferenceMap(void* a1, void* a2);  // 1403dc880
-extern "C" void BGSStoryEvent_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 140532a80
+extern "C" void BGSQuestInstanceText_SaveGame(char* self, BGSSaveGameBuffer* saveBuf);  // 140398f10
+extern "C" void TESQuest_SaveAliasReferenceMap(void* refTable, void* saveBuffer);  // 1403dc880
+extern "C" void BGSStoryEvent_SaveGame(void* self, BGSSaveGameBuffer* saveBuffer);  // 140532a80
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* self, unsigned v, void* a3, void* a4);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned v, unsigned off, __int64 aw4);  // 140639de0

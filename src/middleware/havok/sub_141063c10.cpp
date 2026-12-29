@@ -13,9 +13,9 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpCharacterContext_dtor_97840(void** a1);  // 140b97840
 extern "C" void NiExtraData_dtor_f9b00(void** self);  // 140ef9b00
-extern "C" __int64 SmartPointerRelease(char** a1);  // 141054e00
-extern "C" void ReleaseSlotArray_687e0(char* a1, void (*a2)(void*, void*), bool a3);  // 1410687e0
-extern "C" void sub_141068e50(char* a1);
+extern "C" __int64 SmartPointerRelease(char** objSlot);  // 141054e00
+extern "C" void ReleaseSlotArray_687e0(char* a1, void (*releaseFn)(void*, void*), bool freeBlock);  // 1410687e0
+extern "C" void sub_141068e50(char* self);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void EmptyFunction_6a700(void* a, void* b);  // 14106a700
 extern "C" char DAT_141a7f7a0[];

@@ -452,7 +452,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* obj /* src: GUESS (low) */);  
 extern "C" __int64 CombatBehaviorFindWeapon_Enter(__int64 node /* src: GUESS (low) */);  // 1408762f0
 extern "C" __int64 CombatBehaviorSequence_Enter(unsigned int* target /* src: GUESS (low) dword pointer forwarded to callee */);  // 14086f890
 extern "C" uint32_t DAT_14369a278;
-extern "C" unsigned int ValueChildSelector_SelectChild(void* a1, void* a2, unsigned int a3);  // 14086ffe0
+extern "C" unsigned int ValueChildSelector_SelectChild(void* self, void* apNode, unsigned int auiCurrentChild);  // 14086ffe0
 extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void CombatBehaviorThread_Ascend(char* self);  // 140872fa0

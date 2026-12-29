@@ -52,8 +52,8 @@ struct Struct_140476a00_parent {
 };
 static_assert(sizeof(Struct_140476a00_parent) == 0x10, "Struct_140476a00_parent layout");
 }
-extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(char* a1, char* a2);  // 1404964b0
-extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* a1, unsigned a2, void* a3);  // 14045c380
+extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(char* self, char* source);  // 1404964b0
+extern "C" void* BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, void* a3);  // 14045c380
 extern "C" long long BGSProcedureLockUnlockExecState_Process(void* holder /* src: GUESS (low) */, void* event /* src: GUESS (low) */);  // 140476fd0
 typedef unsigned long long u64;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
@@ -62,7 +62,7 @@ extern "C" char DAT_1431ec898[];
 extern "C" void** BGSProcedureLock_delete(BGSProcedureLock*, char flags /* src: GUESS (medium) */);  // 140477900
 extern "C" char DAT_1418cdb78[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3);  // 14045c9f0
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

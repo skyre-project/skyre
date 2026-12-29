@@ -16,7 +16,7 @@ struct Struct_14094c420_arr {
 static_assert(sizeof(Struct_14094c420_arr) == 0x18, "Struct_14094c420_arr layout");
 }
 extern "C" bool TESLoadScreen_IsDefaultLoadScreen(char* a);  // 140341670
-extern "C" void sub_14094c420(Struct_14094c420_arr* a1, Opaque_14094c420_ctx* a2, unsigned a3, unsigned a4);
+extern "C" void sub_14094c420(Struct_14094c420_arr* arr, Opaque_14094c420_ctx* a2, unsigned lo, unsigned hi);
 
 extern "C" void sub_14094c420(Struct_14094c420_arr* arr /* src: GUESS (medium) */, Opaque_14094c420_ctx* ctx /* src: GUESS (low) */,
                               unsigned lo /* src: GUESS (medium) */, unsigned hi /* src: GUESS (medium) */) {

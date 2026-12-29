@@ -6,12 +6,12 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" int DAT_14369ae88;
 extern "C" char* DAT_14369ae78;
 
-extern "C" void sub_14012ab60(s64 a1, int a2) {
+extern "C" void sub_14012ab60(s64 a1, int dstIdx /* src: GUESS (medium) */) {
     if (g_TESFileContainer_KillAll_BSTArrayBase == 1) {
         if (g_pEntry_3 != 0)
             g_TESFileContainer_KillAll_BSTArrayBase = 0;
         return;
     }
-    BSTArrayBase_MoveItems(&g_TESFileContainer_KillAll_BSTArrayBase, g_pEntry_3, a2, a2 + 1, g_TESFileContainer_KillAll_BSTArrayBase - a2 - 1, 8);
+    BSTArrayBase_MoveItems(&g_TESFileContainer_KillAll_BSTArrayBase, g_pEntry_3, dstIdx, dstIdx + 1, g_TESFileContainer_KillAll_BSTArrayBase - dstIdx - 1, 8);
     --g_TESFileContainer_KillAll_BSTArrayBase;
 }

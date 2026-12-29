@@ -25,7 +25,7 @@ struct Struct_1416264e0_item {
 static_assert(sizeof(Struct_1416264e0_item) == 0x68, "Struct_1416264e0_item layout");
 }
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager* a1);  // 141181bb0
-extern "C" float UIText_MeasureSelectedString_f50e0(UI_Text* a1);  // 1415f50e0
+extern "C" float UIText_MeasureSelectedString_f50e0(UI_Text* self);  // 1415f50e0
 extern "C" char vtbl_141b5b998[];
 extern "C" char DAT_1420cce50[];
 extern "C" int DAT_14369acb0;

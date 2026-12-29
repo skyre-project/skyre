@@ -31,18 +31,18 @@ struct Struct_1413d2c80_a2 {
 static_assert(sizeof(Struct_1413d2c80_a2) == 0x18, "Struct_1413d2c80_a2 layout");
 }
 
-extern "C" void* sub_1413d2c80(Struct_1413d2c80_a1* a1, Struct_1413d2c80_a2* a2) {
-    a1->unk00 = a2->unk00;
-    a1->unk08 = a2->unk08;
-    a1->unk10 = a2->unk10;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
-    a1->unk28 = 0;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
+extern "C" void* sub_1413d2c80(Struct_1413d2c80_a1* extension /* src: GUESS (low) */, Struct_1413d2c80_a2* other /* src: GUESS (medium) */) {
+    extension->unk00 = other->unk00;
+    extension->unk08 = other->unk08;
+    extension->unk10 = other->unk10;
+    extension->unk18 = 0;
+    extension->unk20 = 0;
+    extension->unk28 = 0;
+    extension->unk30 = 0;
+    extension->unk38 = 0;
     _ReadWriteBarrier();
-    a1->unk20 = a1->unk18;
-    a2->unk00 = 0;
-    a2->unk08 = 0;
-    return a1;
+    extension->unk20 = extension->unk18;
+    other->unk00 = 0;
+    other->unk08 = 0;
+    return extension;
 }

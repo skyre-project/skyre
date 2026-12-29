@@ -16,7 +16,7 @@ struct Struct_1405d9520_refArray_el {
 }
 struct TESObjectREFR;
 struct IAllocatorFunctor;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned DAT_14219e55c;

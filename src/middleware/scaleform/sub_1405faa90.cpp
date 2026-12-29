@@ -96,7 +96,7 @@ struct alignas(16) P16 {
 }
 
 extern "C" void BSStringRecord_InitEmpty(int* out);  // 1405fbe40
-extern "C" bool BNETRequestList_Take(char* a1, long long a2, unsigned int* a3);  // 1405f7950
+extern "C" bool BNETRequestList_Take(char* a1, long long key, unsigned int* out);  // 1405f7950
 extern "C" void BNETRequester_QueueResponse(char* self, void* sp);  // 1405f7ea0
 extern "C" void BNETRequester_CreateImageRequestResponse(void* out, int* id, const char** name, int* a1, void* p, void* q);  // 1405fb510
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0

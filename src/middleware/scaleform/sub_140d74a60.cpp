@@ -10,10 +10,10 @@ extern "C" void Scaleform_Waitable_RemoveWaitHandler(void*, void*, void*);  // 1
 extern "C" void sub_140d75f10(char* a);
 extern "C" long long GWaitable_dtor(GWaitable*);  // 140d74ab0
 
-extern "C" long long sub_140d74a60(GVClass_141a2d440* a1) {
-    ((void**)a1)[0] = GSemaphoreWaitableIncrement_vftable;
-    a1->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
-    Scaleform_Waitable_RemoveWaitHandler(a1->unk20, (void*)sub_140d75f10, a1);
-    a1->unk18 = GAcquireInterface_vftable;
-    return GWaitable_dtor(a1);
+extern "C" long long sub_140d74a60(GVClass_141a2d440* userData /* src: GUESS (medium) */) {
+    ((void**)userData)[0] = GSemaphoreWaitableIncrement_vftable;
+    userData->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
+    Scaleform_Waitable_RemoveWaitHandler(userData->unk20, (void*)sub_140d75f10, userData);
+    userData->unk18 = GAcquireInterface_vftable;
+    return GWaitable_dtor(userData);
 }

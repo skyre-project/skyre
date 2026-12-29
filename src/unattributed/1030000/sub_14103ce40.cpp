@@ -8,7 +8,7 @@
 // Opaque_14103b290_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14103b290_self;
 
-extern "C" void DirectX_D3DX_BC6H_GeneratePaletteQuantized(void* a1, const uint8_t* a2, const int32_t* a3, int32_t* a4);  // 14103b990
+extern "C" void DirectX_D3DX_BC6H_GeneratePaletteQuantized(void* a1, const uint8_t* a2, const int32_t* endpoints, int32_t* out);  // 14103b990
 
 extern "C" uint8_t DAT_1420d1511[];
 extern "C" uint8_t DAT_1420d1513[];

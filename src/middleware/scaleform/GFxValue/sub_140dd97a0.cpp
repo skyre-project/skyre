@@ -27,11 +27,12 @@ static_assert(sizeof(Struct_140dd97a0_v8) == 0xF0, "Struct_140dd97a0_v8 layout")
 extern "C" char GFxASCharacter_RemoveFromOptimizedPlayList(void* self, void* p);  // 140d36b00
 extern "C" char GFxASCharacter_AddToOptimizedPlayList(GFxSprite* self, void* p);  // 140d310b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dd97a0(GFxButtonCharacter* a1) {
     bool r14 = ((*(unsigned int*)&a1->unkE8 >> 3) & 1) != 0;
-    void* v4 = ((void* (*)(void*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)(a1);
-    char ret = (char)(unsigned long long)v4;
-    if (v4) {
+    void* movieRoot = ((void* (*)(void*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)(a1);
+    char ret = (char)(unsigned long long)movieRoot;
+    if (movieRoot) {
         unsigned int v5 = 0;
         if (a1->unk128) {
             do {
@@ -48,9 +49,9 @@ extern "C" char sub_140dd97a0(GFxButtonCharacter* a1) {
                         int r = ((int (*)(GFxSprite*, unsigned char))v8->vtbl->vf49)(v8, bitv);
                         ret = r;
                         if (r == -1) {
-                            GFxASCharacter_RemoveFromOptimizedPlayList(v8, v4);
+                            GFxASCharacter_RemoveFromOptimizedPlayList(v8, movieRoot);
                         } else if (r == 1) {
-                            GFxASCharacter_AddToOptimizedPlayList(v8, v4);
+                            GFxASCharacter_AddToOptimizedPlayList(v8, movieRoot);
                         }
                     }
                 }

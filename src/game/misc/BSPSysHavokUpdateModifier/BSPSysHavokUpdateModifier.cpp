@@ -117,7 +117,7 @@ extern "C" unsigned int DAT_1420cedb8;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* a1, void* a2);  // 140fa2080
+extern "C" void* NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, void* kCloning);  // 140fa2080
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {

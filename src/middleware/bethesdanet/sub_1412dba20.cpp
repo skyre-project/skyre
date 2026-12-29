@@ -5,8 +5,8 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void* bnet_HeaderPair_HeaderPair_Move(void* a1v, void* a2v);  // 1412dbfa0
-extern "C" __int64 std_vector_Change_array_ea160(char* a1, __int64 a2, __int64 a3, __int64 a4);  // 1412ea160
+extern "C" void* bnet_HeaderPair_HeaderPair_Move(void* a1v, void* other);  // 1412dbfa0
+extern "C" __int64 std_vector_Change_array_ea160(char* self, __int64 items, __int64 size, __int64 capacity);  // 1412ea160
 extern "C" __declspec(noreturn) void std_vector_Xlen_ea390();
 
 namespace {
@@ -21,7 +21,7 @@ struct Vec2040 {
 };
 }
 
-extern "C" Elem2040* sub_1412dba20(Vec2040* a1, Elem2040* a2, void* a3) {
+extern "C" Elem2040* sub_1412dba20(Vec2040* a1, Elem2040* a2, void* other /* src: GUESS (medium) */) {
     try {
         Elem2040* first = a1->first;
         ptrdiff_t off = a2 - first;
@@ -46,7 +46,7 @@ extern "C" Elem2040* sub_1412dba20(Vec2040* a1, Elem2040* a2, void* a3) {
         size_t byte_off = static_cast<size_t>(off) * sizeof(Elem2040);
         Elem2040* ins_ptr = reinterpret_cast<Elem2040*>(reinterpret_cast<char*>(new_vec) + byte_off);
 
-        bnet_HeaderPair_HeaderPair_Move(ins_ptr, a3);
+        bnet_HeaderPair_HeaderPair_Move(ins_ptr, other);
 
         Elem2040* last = a1->last;
         if (a2 == last) {

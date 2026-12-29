@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140427f00_p) == 0x30, "Struct_140427f00_p layout");
 }
 
 extern "C" void* BSResource_EntryDB_GetOrCreateEntry_2bbb0(void* tbl, const void* key);  // 14042bbb0
-extern "C" unsigned int BSResourceManager_AcquireResourceSlot(void* a1, void* a2, void* a3, void* out, void* a5);  // 14042cd50
-extern "C" unsigned BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(void* a1, void* name, void* entry, void* out, int one, void* a3);  // 14042fe60
+extern "C" unsigned int BSResourceManager_AcquireResourceSlot(void* mgr, void* a2, void* slot, void* out, void* a5);  // 14042cd50
+extern "C" unsigned BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_RequestEntry(void* db, void* name, void* entry, void* out, int one, void* options);  // 14042fe60
 extern "C" unsigned BSResource_WaitForEntryState(void* g, void* pp, int z);  // 1404306a0
 extern "C" void BSFaceGenDB_TRI_TriData_Release(BSResourceEntryRecord* old);  // 14042f0b0
 extern "C" void BSResource_EntryQueue_Push_2ee60(void* tbl, void* ent, unsigned int n);  // 14042ee60

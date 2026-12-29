@@ -83,7 +83,7 @@ struct ScrapArray {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long param_1, Actor* param_2, char param_3);  // 1402ff700
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long self, Actor* targetRef, char param_3);  // 1402ff700
 extern "C" void* TESObjectREFR_GetOwner(char* self);  // 140300440
 extern "C" char* TESObjectREFR_GetLinkedRef(char* a, unsigned int b);  // 140302050
 extern "C" char* BGSListForm_GetItemAtFormListIndex(char* self, int idx);  // 1403202d0
@@ -95,7 +95,7 @@ extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
 extern "C" unsigned* PackageTarget_GetTargReference(char* a, unsigned* out);  // 1404a6610
 extern "C" void Actor_FindASpellToUse(Actor* a, int b, int c, void* d);  // 1406d4650
-extern "C" void AIProcess_BuildMultiTargetObjectList(AIProcess* self, Actor* a2, char* a3, unsigned int a4);  // 1406eb9f0
+extern "C" void AIProcess_BuildMultiTargetObjectList(AIProcess* self, Actor* actor, char* container, unsigned int itemType);  // 1406eb9f0
 extern "C" void AIProcessPriv_EvaluateReferenceforAcquire(void* a, void* b);  // 1406ef320
 extern "C" void AIProcess_EvaluateOrderAcquireList_MiddleHigh(AIProcess* self, void* data);  // 140729df0
 extern "C" void* BSSimpleList_delete_35990(long long* self, unsigned flags);  // 140735990

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <new>
 
-extern "C" void FixedString_Append_71380(unsigned long long* a1, const char* src, unsigned long long n);  // 141271380
+extern "C" void FixedString_Append_71380(unsigned long long* self, const char* src, unsigned long long n);  // 141271380
 
 namespace {
 struct BaseVec {

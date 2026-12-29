@@ -3,6 +3,6 @@
 
 extern "C" char* GASPointCtorFunction_delete(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140daed80
 
-extern "C" char* sub_140daecbc(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASPointCtorFunction_delete(a1 - 0x20, a2);
+extern "C" char* sub_140daecbc(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASPointCtorFunction_delete(self - 0x20, flags);
 }

@@ -10,7 +10,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned char BShkbAnimationGraph_SetVariableImpl_d32e0(BShkbAnimationGraph* a1, void* a2, float* a3);  // 140bd32e0
+extern "C" unsigned char BShkbAnimationGraph_SetVariableImpl_d32e0(BShkbAnimationGraph* self, void* a2, float* quat);  // 140bd32e0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 

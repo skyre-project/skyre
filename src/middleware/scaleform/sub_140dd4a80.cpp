@@ -13,7 +13,7 @@ struct Struct_140dd4a80_a1 {
 static_assert(sizeof(Struct_140dd4a80_a1) == 0x20, "Struct_140dd4a80_a1 layout");
 }
 extern "C" char GFxIMEManager_IsCandidateListLoaded(void* a1, void* a2);  // 140dd5140
-extern "C" void GFxMovieRoot_GetIMECandidateListStyle(void* a1, void* a2);  // 140d48580
+extern "C" void GFxMovieRoot_GetIMECandidateListStyle(void* self, void* out);  // 140d48580
 
 extern "C" char sub_140dd4a80(GFxIMEManager* self, GFxIMECandidateListStyle* pst) {
     if (GFxIMEManager_IsCandidateListLoaded(self, pst)) {

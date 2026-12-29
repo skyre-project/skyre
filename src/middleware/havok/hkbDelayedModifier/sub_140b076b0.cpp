@@ -16,13 +16,13 @@ static_assert(sizeof(Struct_140b076b0_obj) == 0xA, "Struct_140b076b0_obj layout"
 
 extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" void* hkbDelayedModifier_ctor_07530(void* obj, void* a1);  // 140b07530
+extern "C" void* hkbDelayedModifier_ctor_07530(void* obj, void* mod);  // 140b07530
 
 struct Opaque_140b076b0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140b076b0(Opaque_140b076b0_a1* a1) {
+extern "C" void* sub_140b076b0(Opaque_140b076b0_a1* mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140b076b0_obj* obj = (Struct_140b076b0_obj*)mm->blockAlloc(0x68);
     obj->unk08 = 0x68;
-    return hkbDelayedModifier_ctor_07530(obj, a1);
+    return hkbDelayedModifier_ctor_07530(obj, mod);
 }

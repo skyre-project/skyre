@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1413c5d30_c3) == 0xC, "Struct_1413c5d30_c3 layout");
 }
 
 extern "C" char DAT_143356368[];
-extern "C" void DeleteRequest_c5ee0(void** a1);  // 1413c5ee0
+extern "C" void DeleteRequest_c5ee0(void** self);  // 1413c5ee0
 extern "C" void* bnet_Session_GameAccountLinkRequest_ctor(void* a, void* b, void* c, long long d, long long e);  // 141437200
 
 namespace {
@@ -33,7 +33,7 @@ struct SP {
 };
 }
 
-extern "C" void* sub_1413c5d30(void** a1, void** a2, void** a3, long long* a4, long long a5) {
+extern "C" void* sub_1413c5d30(void** a1, void** a2, void** a3, long long* a4, long long callback /* src: GUESS (medium) */) {
     void* r = (*(void* (**)(unsigned)) & g_bnet_ModDetails_dtor_pItem)(0x23048);
     SP gameSession;
     gameSession.p = 0;
@@ -56,7 +56,7 @@ extern "C" void* sub_1413c5d30(void** a1, void** a2, void** a3, long long* a4, l
     long long v12 = *a4;
     copy.p = a2[0];
     copy.ctrl = c2;
-    a1[0] = bnet_Session_GameAccountLinkRequest_ctor(r, &copy, &gameSession, v12, a5);
+    a1[0] = bnet_Session_GameAccountLinkRequest_ctor(r, &copy, &gameSession, v12, callback);
     a1[1] = reinterpret_cast<void*>(&DeleteRequest_c5ee0);
     return a1;
 }

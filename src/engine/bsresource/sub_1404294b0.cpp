@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1404294b0_outSlot) == 0x8, "Struct_1404294b0_outSlot
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void FanFgFileDataS_dtor(void* self);  // 14042b240
 extern "C" void BSResource_RetireQueue_Push(void* base, void* node, unsigned int idx);  // 14042edf0
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, const void* a2);  // 140eae250
+extern "C" unsigned int NiBinaryStream_PutS(void* self, const void* pBuffer);  // 140eae250
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 

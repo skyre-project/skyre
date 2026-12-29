@@ -19,11 +19,11 @@ static_assert(sizeof(Struct_140b21150_a3) == 0x8, "Struct_140b21150_a3 layout");
 }
 
 extern "C" char* hkString_strStr(const char* haystack, const char* needle);  // 140aa5af0
-extern "C" bool hkbCompiledExpressionSet_getNextOperatorToken(void* a1, const char** a2, char* a3, int* a4, const char* a5);  // 140b21490
-extern "C" char hkbCompiledExpressionSet_getNextNumberToken(void* a1, Struct_140b21150* a2, void* a3, int* a4);  // 140b217f0
-extern "C" char hkbCompiledExpressionSet_getNextFunctionOperatorToken(void* a1, Struct_140b21150* a2, char* a3, int* a4);  // 140b21700
+extern "C" bool hkbCompiledExpressionSet_getNextOperatorToken(void* self, const char** expression, char* token, int* currIndex, const char* previousToken);  // 140b21490
+extern "C" char hkbCompiledExpressionSet_getNextNumberToken(void* self, Struct_140b21150* expression, void* token, int* currIndex);  // 140b217f0
+extern "C" char hkbCompiledExpressionSet_getNextFunctionOperatorToken(void* self, Struct_140b21150* expression, char* token, int* currIndex);  // 140b21700
 extern "C" bool hkbCompiledExpressionSet_isNextCharacterOperand(void* a1, Struct_140b21150* a2, int a3);  // 140b21940
-extern "C" char* hkStringBuf_ctor_ad4d0(char* a1, const void* a2, int a3);  // 140aad4d0
+extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* a2, int length);  // 140aad4d0
 extern "C" int hkCachedHashMap_getWithDefault(void* a, const char* s, unsigned long long n);  // 140ab5ab0
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 

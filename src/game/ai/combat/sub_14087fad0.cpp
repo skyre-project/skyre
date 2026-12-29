@@ -69,7 +69,7 @@ extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 struct Actor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* Actor_GetCurrentAttackData(char* a);  // 1406ca270
-extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
+extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* self, int formIndex);  // 14080e4c0
 extern "C" float CombatUtilities_GetWeaponReach(char* a1, TESObjectWEAP* a2);  // 140866b20
 extern "C" float CombatUtilities_CalculateAnticipatedDistanceSquared(char* a1, char* a2, float t);  // 14086a530
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730

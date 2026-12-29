@@ -53,8 +53,8 @@ struct RectF {
 }  // namespace
 
 extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* self);  // 140e332c0
-extern "C" long long GFxTextDocView_GetViewRect(void* a1);  // 140e4df10
-extern "C" bool sub_140e50e80(BSTask* a1, unsigned long long a2, void* a3, void* a4, void* a5, bool a6, void* a7);
+extern "C" long long GFxTextDocView_GetViewRect(void* self);  // 140e4df10
+extern "C" bool sub_140e50e80(BSTask* textCtx, unsigned long long targetPos, void* outRect, void* outLineIdx, void* outGlyphIdx, bool a6, void* outFlags);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140e511a0(BSTask* taskHost /* src: GUESS (medium) */, uint64_t keyId /* src: GUESS (medium) */, float* rectOut /* src: GUESS (medium) */, uint32_t* offsetXOut /* src: GUESS (medium) */, uint32_t* offsetYOut /* src: GUESS (medium) */, bool isFinal /* src: GUESS (medium) */, uint32_t* flagsOut /* src: GUESS (medium) */) {

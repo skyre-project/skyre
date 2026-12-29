@@ -61,10 +61,10 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" int FindAnimationGraphChannel(void* a, void* b, unsigned int c, void* d);  // 140bc21e0
-extern "C" void BShkbAnimationGraph_SetVariables(char* a1, char* a2);  // 140bcf570
-extern "C" void sub_140bcedb0(char* a1, char* a2, char* a3);
+extern "C" void BShkbAnimationGraph_SetVariables(char* self, char* a2);  // 140bcf570
+extern "C" void sub_140bcedb0(char* self, char* a2, char* cameraPosition);
 extern "C" long long sub_140bcf360(void* a1, void* a2);
-extern "C" long long BShkbAnimationGraph_GenerateImpl(char* a1, char* a2);  // 140bcf480
+extern "C" long long BShkbAnimationGraph_GenerateImpl(char* self, char* updateData);  // 140bcf480
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void BSTArrayBase_dtor_e0ca0(void* arr);  // 140ce0ca0
 

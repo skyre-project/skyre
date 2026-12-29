@@ -13,8 +13,8 @@ extern "C" void sub_140b88120(char* a, void* b);
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 // Calls sub_140b88120(a2,a1), then releases the three non-null pointers at a2+0xE0.
 struct Opaque_140bada00_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140bada00(Opaque_140bada00_a1* a1, Struct_140bada00_a2* object /* src: GUESS (low) */) {
-    sub_140b88120((char*)object, a1);
+extern "C" void sub_140bada00(Opaque_140bada00_a1* src /* src: GUESS (medium) */, Struct_140bada00_a2* object /* src: GUESS (low) */) {
+    sub_140b88120((char*)object, src);
     char** unkE0 = (char**)&object->unkE0;
     long long remaining = 3;
     do {

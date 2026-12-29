@@ -197,7 +197,7 @@ extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
 extern "C" void bhkWorld_LockForWrite(char* lockObj /* src: GUESS (low) */);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* lockObj /* src: GUESS (low) */);  // 14104fd00
 extern "C" void hkpRigidBody_enableDeactivation(char* a /* src: GUESS (low) */, int b /* src: GUESS (low) */);  // 140b4d2f0
-extern "C" __int64 hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
+extern "C" __int64 hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
 namespace {
 struct ScopeGuard {
     char* obj; // src: GUESS (medium)
@@ -355,11 +355,11 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
-extern "C" void* hkaSkeletonMapper_ctor(char* self, void* a2);  // 140beca00
+extern "C" void* hkaSkeletonMapper_ctor(char* self, void* mapping);  // 140beca00
 extern "C" void* hkaRagdollRigidBodyController_ctor(void* self, void* a2);  // 140bf0bb0
 extern "C" int hkaSkeletonUtils_findBoneWithName(Struct_140bf2450* self, const char* item, int (*predicate)(void*, void*));
-extern "C" void hkaSkeletonMapperData_ctor(char* a1);  // 140c45020
-extern "C" void hkaSkeletonMapperData_dtor(char* a1);  // 140c45090
+extern "C" void hkaSkeletonMapperData_ctor(char* self);  // 140c45020
+extern "C" void hkaSkeletonMapperData_dtor(char* self);  // 140c45090
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -370,12 +370,12 @@ extern "C" NiObject* NiObject_ctor(void** self);  // 140edcbc0
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
 extern "C" void sub_141073a30(char* self);
 extern "C" void BSTStringHashMap_Insert(void* map, void* key, void* val, void* out);  // 141079e20
-extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_7a030(NiObject* a1, char* a2);  // 14107a030
+extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_7a030(NiObject* self, char* a2);  // 14107a030
 extern "C" unsigned char CheckMapperForWarnings(void* a1, void* a2);  // 14107b650
 extern "C" unsigned int hkaRagdollUtils_reorderForRagdoll(void* a1, void* a2);  // 1410c5b00
-extern "C" void* hkaRagdollUtils_constructSkeletonForRagdoll(void* a1, void* a2);  // 1410c62d0
-extern "C" Struct_14106df60* hkaRagdollUtils_createRagdollInstanceFromSkeleton(hkaSkeleton* self, void* a2, void* a3);  // 1410c68d0
-extern "C" void hkaSkeletonMapperUtils_createMapping(void* a1, void* a2, void* a3);  // 1410cacf0
+extern "C" void* hkaRagdollUtils_constructSkeletonForRagdoll(void* rigidBodies, void* constraints);  // 1410c62d0
+extern "C" Struct_14106df60* hkaRagdollUtils_createRagdollInstanceFromSkeleton(hkaSkeleton* self, void* rigidBodies, void* constraints);  // 1410c68d0
+extern "C" void hkaSkeletonMapperUtils_createMapping(void* wanted, void* aToB, void* bToA);  // 1410cacf0
 extern "C" unsigned long long hkpMalleableConstraintData_getWrappedConstraintData(char* a);  // 140b79bc0
 extern "C" void hkpLimitedHingeConstraintData_setMotorEnabled(char* a, char* b, char* c);  // 140b64c60
 extern "C" void hkpRagdollConstraintData_setMotorsEnabled(char* a, char* b, char* c);  // 140b65880
@@ -549,8 +549,8 @@ extern "C" void* hkaFootPlacementIkSolver_ctor(void* mem, const void* info);  //
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
-extern "C" bool bhkRagdollController_ExtractBipedSetupData(char* a1, void* info, void* a3);  // 141071270
-extern "C" long long bhkRagdollController_GetCapsuleBoneShapeInfo(char* a1, NiNode* a2);  // 141079410
+extern "C" bool bhkRagdollController_ExtractBipedSetupData(char* self, void* info, void* thighName);  // 141071270
+extern "C" long long bhkRagdollController_GetCapsuleBoneShapeInfo(char* unusedArg, NiNode* refr);  // 141079410
 namespace {
 __forceinline FixedStrTemp::FixedStrTemp(const char* s) {
     BSFixedString_ctor_b0f90(&data, s);
@@ -764,10 +764,10 @@ extern "C" char DAT_1420d1e70[];
 extern "C" unsigned long long hkpRagdollConstraintData_getTwistMotor(char* a);  // 140b657e0
 extern "C" unsigned long long hkpRagdollConstraintData_getPlaneMotor(char* a);  // 140b65800
 extern "C" unsigned long long hkpRagdollConstraintData_getConeMotor(char* a);  // 140b65830
-extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int a1, long long a2, __int64 a3, __int64 a4);  // 140bf1250
-extern "C" void* hkaPoseMatchingUtility_ctor(void* self, short a2, short a3, short a4, void* a5);  // 140bf5460
-extern "C" int hkaPoseMatchingUtility_addCandidatePose(char* a1, void* a2, __int64 a3, float a4);  // 140bf5550
-extern "C" void BSTHashMap_BSFixedString_NiPointer_Find(void* a1, const char** a2, void* a3);  // 14107b880
+extern "C" __int64 hkaSkeletonUtils_transformLocalPoseToModelPose(int numTransforms, long long parentIndices, __int64 poseLocal, __int64 poseWorldOut);  // 140bf1250
+extern "C" void* hkaPoseMatchingUtility_ctor(void* self, short firstIndex, short secondIndex, short thirdIndex, void* a5);  // 140bf5460
+extern "C" int hkaPoseMatchingUtility_addCandidatePose(char* self, void* poseModelSpace, __int64 binding, float time);  // 140bf5550
+extern "C" void BSTHashMap_BSFixedString_NiPointer_Find(void* self, const char** name, void* object);  // 14107b880
 // 14107b880
 namespace {
 struct TagScope_1410723d0 {
@@ -916,9 +916,9 @@ extern "C" float DAT_1420d1f20;
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" bool IsDynamicMotionType(void* a);  // 14105a590
-extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(char* a1);  // 141073500
-extern "C" void bhkRagdollController_SetKeyframedWithoutCollisions(char* a1);  // 1410735a0
-extern "C" void bhkRagdollController_UpdateConstraintsWorld(char* a1, char a2);  // 141076180
+extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(char* self);  // 141073500
+extern "C" void bhkRagdollController_SetKeyframedWithoutCollisions(char* self);  // 1410735a0
+extern "C" void bhkRagdollController_UpdateConstraintsWorld(char* self, char enable);  // 141076180
 // 141076180
 namespace {
 
@@ -1060,13 +1060,13 @@ extern "C" float DAT_1420d174c;
 extern "C" float DAT_1419ba8c0[];
 extern "C" void* hkaPose_getSyncedPoseModelSpace(void* a1);  // 140a9f100
 extern "C" void hkpRagdollConstraintData_setTarget(char* a, char* b);  // 140b65780
-extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, long long a2, long long a3, char* a4, int a5);  // 140becaa0
-extern "C" void hkaRagdollRigidBodyController_driveToPose(void* a1, float a2, char* a3, void* a4, char* a5);  // 140bf0fe0
+extern "C" void hkaSkeletonMapper_mapPose_ecaa0(void* a1, long long poseA, long long poseBLocal, char* poseOut, int constraintSource);  // 140becaa0
+extern "C" void hkaRagdollRigidBodyController_driveToPose(void* self, float a2, char* poseLocalSpace, void* worldFromModel, char* stressOut);  // 140bf0fe0
 extern "C" void sub_140bf1210(char* a);
-extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int a1, long long a2, long long a3, long long a4);  // 140bf1410
-extern "C" void hkaRagdollInstance_setPoseModelSpace(void* a1, char* a2, void* a3);  // 140bf4310
-extern "C" void bhkRagdollController_SetMotorTargets(void* a1, char* a2);  // 141077590
-extern "C" void bhkRagdollController_ResetConstraintMotors(char* a1);  // 1410778d0
+extern "C" long long hkaSkeletonUtils_transformModelPoseToLocalPose(int numTransforms, long long parentIndices, long long poseWorld, long long poseLocalOut);  // 140bf1410
+extern "C" void hkaRagdollInstance_setPoseModelSpace(void* a1, char* a2, void* parent);  // 140bf4310
+extern "C" void bhkRagdollController_SetMotorTargets(void* self, char* pose);  // 141077590
+extern "C" void bhkRagdollController_ResetConstraintMotors(char* self);  // 1410778d0
 // 1410778d0
 namespace {
 struct LifoBuf48 {

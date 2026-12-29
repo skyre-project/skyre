@@ -2,7 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkVariant.h"
 #include "types/hkObjectResource.h"
-extern "C" hkObjectResource* sub_140cc0120(hkObjectResource* a1, hkVariant* a2);
+extern "C" hkObjectResource* sub_140cc0120(hkObjectResource* self, hkVariant* a2);
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" char DAT_141a1b9f8[];
 extern "C" void* DAT_143260f70;

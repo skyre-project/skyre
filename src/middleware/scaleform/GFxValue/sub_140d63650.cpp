@@ -3,7 +3,7 @@
 #include "skd_ints.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxSprite.h"
-extern "C" void GFxDisplayList_MoveDisplayObject(void* p, unsigned long long a2);  // 140d3b010
+extern "C" void GFxDisplayList_MoveDisplayObject(void* p, unsigned long long position);  // 140d3b010
 
 extern "C" GFxMovieRoot* sub_140d63650(GFxSprite* self, u64 position) {
     GFxDisplayList_MoveDisplayObject(&self->DisplayList_DisplayObjectArray, position);

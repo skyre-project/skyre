@@ -12,7 +12,7 @@ extern "C" void* BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance(); 
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
 extern "C" void NiNode_ReleaseChildren(NiNode* self);  // 14024dce0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
-extern "C" long long NiPointer_Release_b29d0(void* a1);  // 1401b29d0
+extern "C" long long NiPointer_Release_b29d0(void* refSlot);  // 1401b29d0
 extern "C" long long DAT_1431a5000;
 
 extern "C" void sub_14024c890(ScreenSplatter* self /* src: GUESS (medium) */) {

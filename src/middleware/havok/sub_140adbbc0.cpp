@@ -51,7 +51,7 @@ struct ArrData;
 
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkbVariableBindingSet_initMemberOffsets_ffaf0(hkbVariableBindingSet* param_1, void* param_2);  // 140affaf0
+extern "C" void hkbVariableBindingSet_initMemberOffsets_ffaf0(hkbVariableBindingSet* self, void* bindable);  // 140affaf0
 
 extern "C" void sub_140adbbc0(hkbBindable__CacheBindablesCollector* self, hkbBindable* bindable /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     if ((char*)bindable == ((Struct_140adbbc0_a1*)self)->unk08) return;

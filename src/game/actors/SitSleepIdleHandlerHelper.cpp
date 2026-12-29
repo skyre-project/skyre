@@ -180,13 +180,13 @@ extern "C" void* DAT_1431e0b60;
 extern "C" char DAT_1420d1769;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" NiNode* TESObjectREFR_Get3D2(void* ref);  // 1402ebce0
-extern "C" bool TESObjectREFR_SetMarkerUsed(long long* param_1, unsigned param_2, void** param_3, char param_4, char param_5);  // 1402ff270
+extern "C" bool TESObjectREFR_SetMarkerUsed(long long* self, unsigned param_2, void** expectedOwner, char create, char skipOwnerCheck);  // 1402ff270
 extern "C" unsigned char Actor_IsHandleValid(Actor* actor);  // 1407361e0
 extern "C" void sub_140736480(void* self, void* a2);
 extern "C" void Actor_HideShield(Actor* self, unsigned char flag);  // 140691fe0
 extern "C" void* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" float sub_1401649b0(void* self);
-extern "C" void Actor_StartFurnitureScaleAnim(Actor* self, float p2);  // 140679670
+extern "C" void Actor_StartFurnitureScaleAnim(Actor* self, float magnitude);  // 140679670
 extern "C" float sub_1401649e0(void* self);
 extern "C" void ExtraDataList_SetCachedScale(void* list, float a, float b);  // 140160b20
 extern "C" void Actor_ApplySpell(Actor* self, TESForm* obj, void* a3);  // 1406d6c50
@@ -198,15 +198,15 @@ extern "C" bool RefrInteraction_GetActor(void* self, void* out);  // 14078c980
 extern "C" bool RefrInteraction_GetTargetAsActor(RefrInteraction* self, void* out);  // 14078c890
 extern "C" void Actor_SetMountDismount(Actor* self, char flag);  // 140686420
 extern "C" bhkWorld* TESObjectCELL_GetbhkWorld(TESObjectCELL* self);  // 1402be9b0
-extern "C" void TaskQueueInterface_QueueHavokCollisionFilterChange(void* a1, long long obj, unsigned v);  // 140668580
+extern "C" void TaskQueueInterface_QueueHavokCollisionFilterChange(void* self, long long obj, unsigned v);  // 140668580
 extern "C" void sub_140403de0(void* a, BSFadeNode* b);
 extern "C" void TaskQueueInterface_QueueHavokRemove(void* target, BSFadeNode* obj);  // 140668480
 extern "C" void TaskQueueInterface_QueueHavokCollisionLayerGroupChange(void* a, BSFadeNode* obj, int p3, int p4);  // 1406685c0
-extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* p1, bhkWorld* p2, unsigned d);  // 1406683f0
+extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, BSFadeNode* target, bhkWorld* extra, unsigned d);  // 1406683f0
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned long long sub_140556050(void* flag, void* in);
 extern "C" void IAnimationGraphManagerHolder_SetRagdollPhysicsWorld(IAnimationGraphManagerHolder* self, void* arg);  // 1406b7e60
-extern "C" void AIProcess_SetupCharacterControllerForSitSleep(AIProcess* self, TESObjectREFR* p2, char* p3, unsigned p4);  // 14072b3f0
+extern "C" void AIProcess_SetupCharacterControllerForSitSleep(AIProcess* self, TESObjectREFR* obj, char* form, unsigned p4);  // 14072b3f0
 extern "C" void sub_1402fa990(void* self, void* a2);
 namespace {
 // BSHandleRefObject-style ref: count at +0x28 (low 10 bits = refs), released through vtbl slot 1 of the

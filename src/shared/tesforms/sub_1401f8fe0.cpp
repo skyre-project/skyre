@@ -66,7 +66,7 @@ extern "C" char DAT_142079200[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" char BSTScatterTable_Insert_fcf80(void* p, void* k, void* v, void* i);  // 1401fcf80
-extern "C" long long BGSConstructFormsMap_AddForm(void* self, TESForm* a5, int a6, int a7);  // 1401f8d60
+extern "C" long long BGSConstructFormsMap_AddForm(void* self, TESForm* form, int a6, int a7);  // 1401f8d60
 
 extern "C" long long sub_1401f8fe0(clib::BSTScatterTable* self /* src: GUESS (medium) */, Opaque_1401f8fe0_extra* extra /* src: GUESS (low) */, short keyHi /* src: GUESS (medium) */, unsigned short keyLo /* src: GUESS (medium) */, TESForm* ctx /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
     clib::BSTScatterTableBody* mapCore = (clib::BSTScatterTableBody*)((Struct_1401f8fe0_self*)self)->unk08;  // src: GUESS (low) [retyped mapCore -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]

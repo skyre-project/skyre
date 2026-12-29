@@ -25,7 +25,7 @@ struct Struct_1404bf0f0_k {
 static_assert(sizeof(Struct_1404bf0f0_k) == 0x10, "Struct_1404bf0f0_k layout");
 }
 
-extern "C" void ReleaseRefEntryRange(void** a1, unsigned int a2, unsigned int a3);  // 1404c0800
+extern "C" void ReleaseRefEntryRange(void** entryArray, unsigned int start, unsigned int count);  // 1404c0800
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10

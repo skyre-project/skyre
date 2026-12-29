@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141a19ad8[];
 extern "C" float DAT_141867468;
-extern "C" void* hkpCapsuleTriangleAgent_getClosestPoints(void* a1, void* a2, void* a3, float* a4, void* a5);  // 140c84f40
+extern "C" void* hkpCapsuleTriangleAgent_getClosestPoints(void* self, void* bodyA, void* bodyB, float* input, void* collector);  // 140c84f40
 
 namespace {
 struct FlipBlk {

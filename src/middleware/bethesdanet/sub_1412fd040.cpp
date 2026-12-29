@@ -15,7 +15,7 @@ struct Struct_1412fd040_self {
 static_assert(sizeof(Struct_1412fd040_self) == 0x10, "Struct_1412fd040_self layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_f8590(void** a1, void** a2, void** a3, unsigned long long a4);  // 1412f8590
+extern "C" void** bnet_std_Functional_ctor_f8590(void** self, void** lambda, void** buffer, unsigned long long room);  // 1412f8590
 
 namespace {
 struct Guard {
@@ -27,9 +27,9 @@ struct Guard {
 };
 }
 
-extern "C" void** sub_1412fd040(Struct_1412fd040_self* self, void** out, void** a3, unsigned long long a4) {
+extern "C" void** sub_1412fd040(Struct_1412fd040_self* self, void** out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    void** v = bnet_std_Functional_ctor_f8590(&g.obj, (void**)&self->unk08, a3, a4);
+    void** v = bnet_std_Functional_ctor_f8590(&g.obj, (void**)&self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

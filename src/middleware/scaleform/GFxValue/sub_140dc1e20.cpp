@@ -42,6 +42,7 @@ extern "C" void GFxMovieRoot_AddInvokeAlias(void* a, long long* b, int* c, GASOb
 extern "C" void GRefCountNTSImpl_Release(char* p);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
     unsigned char result = 0;
     GASValue* v1 = fnCall->Result;
@@ -50,7 +51,7 @@ extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
     if (fnCall->NArgs >= 3) {
         Out out;
         Struct_140dc1e20_v29* alias;
-        void* v6 = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
+        void* movieRoot = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
         GASEnvironment* environment = fnCall->Env;
         GASValue_ToStringImpl(GASFnCall_Arg((char*)fnCall, 0), (long long*)&alias, (long long)environment, -1, 0);
         GASValue_ToFunction(GASFnCall_Arg((char*)fnCall, 2), (long long*)&out, (char*)fnCall->Env);
@@ -74,7 +75,7 @@ extern "C" char sub_140dc1e20(GASFnCall* fnCall) {
             if (pthisObj)
                 pthisObj->RefCount = ((unsigned int)pthisObj->RefCount + 1) & 0x8FFFFFFF;
         }
-        GFxMovieRoot_AddInvokeAlias(v6, (long long*)&alias, characterHandle, pthisObj, &out);
+        GFxMovieRoot_AddInvokeAlias(movieRoot, (long long*)&alias, characterHandle, pthisObj, &out);
         GASValue* resultValue = fnCall->Result;
         GASValue_DropRefs((unsigned char*)resultValue);
         resultValue->T = 2;

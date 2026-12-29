@@ -187,7 +187,7 @@ struct Struct_1401e8370_self {
 };
 static_assert(sizeof(Struct_1401e8370_self) == 0x18, "Struct_1401e8370_self layout");
 }
-extern "C" bool BGSLocalizedString_GetEquals(void* p1, void* p2);  // 14020d3d0
+extern "C" bool BGSLocalizedString_GetEquals(void* self, void* target);  // 14020d3d0
 
 // sub_1401e81f0  name: TESFullName::InitializeDataComponent  // src: COMMONLIB (vtable slot 0x1: void InitializeDataComponent() override)
 // sub_1401e81f0: with the allocation tag set to 0x65, forwards to sub_140eb11e0(self+8, &DAT_14219e550) after the

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_141608350_strData) == 0x20, "Struct_141608350_strDat
 
 struct TC;
 
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" char* DAT_14369ade0;
 
 extern "C" float sub_141608350(Struct_141608350_self* self /* src: GUESS (medium) */) {

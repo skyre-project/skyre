@@ -4,7 +4,7 @@
 // GVClass_141a36e48: opaque placeholder for the GFx value class that sub_140dc6a30 works on; src: SHAPE (opaque placeholder, class not known)
 struct GVClass_141a36e48;
 
-extern "C" GVClass_141a36e48* GASPrototype_GASAmpMarker_GASEnvironment_delete(GVClass_141a36e48* a1, char a2);  // 140dc6a30
+extern "C" GVClass_141a36e48* GASPrototype_GASAmpMarker_GASEnvironment_delete(GVClass_141a36e48* self, char flags);  // 140dc6a30
 
 extern "C" GVClass_141a36e48* sub_140dc69e4(void* object /* src: GUESS (high) (the pointer the caller holds, pointing 0x20 past the primary object) */,
                                             char flag /* src: GUESS (high) (passed through in dl, untouched by this function) */) {

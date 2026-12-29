@@ -52,9 +52,9 @@ struct Fn {
     void* data;
 };
 }
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
-extern "C" void sub_140beae10(char* a1);
-extern "C" long long AnimationFileManagerSingleton_ReleaseAllEntries(char* a1);  // 140beaf00
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
+extern "C" void sub_140beae10(char* animations);
+extern "C" long long AnimationFileManagerSingleton_ReleaseAllEntries(char* queue);  // 140beaf00
 extern "C" long long sub_140beafd0(void** a1);
 extern "C" void BSTSmartPointerIntrusiveRefCount_BSAnimationSetRequest_Release(char* p);  // 140bebc80
 extern "C" void BSTArrayBase_dtor_e0ca0(char* p);  // 140ce0ca0

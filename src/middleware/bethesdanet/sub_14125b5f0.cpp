@@ -19,7 +19,7 @@ struct TmpStr {
 };
 }
 
-extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int a2, unsigned int a3, void* a4) {
+extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int kind /* src: GUESS (medium) */, unsigned int hasInnerFolder /* src: GUESS (medium) */, void* a4) {
     BSPlatform_ContentId_ctor_5ac80(self);
     TmpStr t;
     t.p = nullptr;
@@ -29,7 +29,7 @@ extern "C" unsigned int* sub_14125b5f0(unsigned int* self, unsigned int a2, unsi
     void* v9 = t.p;
     if (t.p)
         v8 = (const char*)t.p;
-    BSPlatform_ContentId_Set(self, a2, a3, v8);
+    BSPlatform_ContentId_Set(self, kind, hasInnerFolder, v8);
     if (v9) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

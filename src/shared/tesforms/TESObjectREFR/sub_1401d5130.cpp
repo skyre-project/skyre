@@ -117,7 +117,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void* crt_NiMalloc(unsigned long long size);  // 140eac790
 extern "C" void sub_1417408e0();
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void TaskQueueInterface_QueueUpdateDestructibleObject(char* a1, void* a2, float a3, char a4, void* a5);  // 140667f90
+extern "C" void TaskQueueInterface_QueueUpdateDestructibleObject(char* self, void* ref, float amount, char flag, void* a5);  // 140667f90
 
 namespace {
 typedef unsigned (*HashF)(void* map, void* key);

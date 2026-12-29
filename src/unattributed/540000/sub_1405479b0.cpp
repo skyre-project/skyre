@@ -23,7 +23,7 @@ struct Struct_1405479b0_self {
 static_assert(sizeof(Struct_1405479b0_self) == 0x40, "Struct_1405479b0_self layout");
 }
 
-extern "C" char AnimationSystemUtils_GetClipInfoFromEvent(void* a1, int a2, void* a3, void* a4);  // 140547a50
+extern "C" char AnimationSystemUtils_GetClipInfoFromEvent(void* self, int a2, void* a3, void* outArr);  // 140547a50
 
 extern "C" unsigned char sub_1405479b0(Struct_1405479b0_self* self /* src: GUESS (medium) */, long long event /* src: GUESS (medium) */, Struct_140547a50* clipInfo /* src: GUESS (medium) */) {
     unsigned char result = 0;  // src: GUESS (medium)

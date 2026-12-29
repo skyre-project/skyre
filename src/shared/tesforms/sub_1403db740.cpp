@@ -72,7 +72,7 @@ struct BArr {
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
-extern "C" unsigned BSTArray_AppendCopy32(char* a1, __m128* a2);  // 1403deed0
+extern "C" unsigned BSTArray_AppendCopy32(char* array, __m128* src);  // 1403deed0
 extern "C" char vtbl_1417e16e8[];
 
 extern "C" char sub_1403db740(BArr* src /* src: GUESS (high) source array header */, Struct_1403db740_dstArr* dstArr /* src: GUESS (high) */) {

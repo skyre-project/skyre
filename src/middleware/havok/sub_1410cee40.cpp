@@ -22,16 +22,16 @@ static_assert(sizeof(Struct_1410cee40_a1) == 0x20, "Struct_1410cee40_a1 layout")
 
 extern "C" __m128 DAT_1419ba520;
 
-extern "C" void sub_1410cee40(Struct_1410cee40_a1* a1, __int64 a2, short a3, short a4, float* a5, __m128* a6) {
-    *a5 = 0.0f;
-    *a6 = _mm_setzero_ps();
-    if (a4 > a3) {
+extern "C" void sub_1410cee40(Struct_1410cee40_a1* skeleton /* src: GUESS (low) */, __int64 pose /* src: GUESS (low) */, short start /* src: GUESS (low) */, short end /* src: GUESS (low) */, float* length /* src: GUESS (low) */, __m128* offset /* src: GUESS (low) */) {
+    *length = 0.0f;
+    *offset = _mm_setzero_ps();
+    if (end > start) {
         do {
-            __m128 v = *a6;
-            __int64 idx = a4;
+            __m128 v = *offset;
+            __int64 idx = end;
             __m128 v_c9 = _mm_shuffle_ps(v, v, 0xC9);
             __m128 v_d2 = _mm_shuffle_ps(v, v, 0xD2);
-            __m128* bone = (__m128*)&((Struct_1410cee40_a2_el*)a2)[idx];
+            __m128* bone = (__m128*)&((Struct_1410cee40_a2_el*)pose)[idx];
             __m128 q = bone[1];
             __m128 prod = _mm_mul_ps(q, v);
             __m128 q_w = _mm_shuffle_ps(q, q, 0xFF);
@@ -45,17 +45,17 @@ extern "C" void sub_1410cee40(Struct_1410cee40_a1* a1, __int64 a2, short a3, sho
                 _mm_mul_ps(cross, q_w),
                 _mm_add_ps(_mm_mul_ps(_mm_add_ps(_mm_mul_ps(q_w, q_w), kVec4_Neg0p5), v), dot));
             __m128 rot2 = _mm_add_ps(rot, rot);
-            *a6 = rot2;
-            *a6 = _mm_add_ps(rot2, bone[0]);
+            *offset = rot2;
+            *offset = _mm_add_ps(rot2, bone[0]);
 
             __m128 t = bone[0];
-            int16_t* parents = (int16_t*)a1->unk18;
+            int16_t* parents = (int16_t*)skeleton->unk18;
             __m128 sq = _mm_mul_ps(t, t);
             __m128 lenSq_y = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
             __m128 lenSq_z = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), lenSq_y);
             volatile float segLen = _mm_cvtss_f32(_mm_sqrt_ss(_mm_shuffle_ps(lenSq_z, lenSq_z, 0x00)));
-            *a5 = segLen + *a5;
-            a4 = parents[idx];
-        } while (a4 > a3);
+            *length = segLen + *length;
+            end = parents[idx];
+        } while (end > start);
     }
 }

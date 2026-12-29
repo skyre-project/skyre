@@ -4,7 +4,7 @@
 // (vfunc 0x60) for a handler array, run each handler's vfunc 8, mark the flag, then sub_140cf3270(a1).
 #include "types/GFxTimelineDef.h"
 #include "types/GFxSprite.h"
-extern "C" long long GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" long long GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
 namespace {
 struct HandlerArray {

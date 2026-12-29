@@ -134,7 +134,7 @@ static_assert(sizeof(Struct_14107c720_shapeB) == 0x18, "Struct_14107c720_shapeB 
 }
 extern "C" unsigned char DAT_1433376c8_dummy_unused_guard;
 extern "C" unsigned int DAT_1433376c8;
-extern "C" unsigned char bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter* self, unsigned int a2, unsigned int a3);  // 14107c870
+extern "C" unsigned char bhkCollisionFilter_CompareFilterInfo(bhkCollisionFilter* self, unsigned int infoA, unsigned int infoB);  // 14107c870
 extern "C" int dword_1433376C8;
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void crt_global_delete(void* self, unsigned size);  // 141177a80

@@ -8,12 +8,12 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be14;
 
 // Scales vector by 1/a2, then rounds lanes 0..2 through sub_140aabd30 and rescales by a2.
-extern "C" void sub_1410e95c0(__m128* a1, float a2) {
+extern "C" void sub_1410e95c0(__m128* elem /* src: GUESS (low) */, float a2) {
     float r = kFloat_1_copy10 / a2;
     __m128 v = _mm_set_ss(r);
     v = _mm_shuffle_ps(v, v, 0);
-    *a1 = _mm_mul_ps(*a1, v);
-    float* p = (float*)a1;
+    *elem = _mm_mul_ps(*elem, v);
+    float* p = (float*)elem;
     for (int i = 0; i < 3; i++) {
         p[i] = (float)hkMath_hkFloatToInt(p[i] + kFloat_0p5_copy3) * a2;
     }

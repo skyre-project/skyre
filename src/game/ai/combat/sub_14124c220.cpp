@@ -192,14 +192,14 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned FindFirstMatchingEntryIndex(const void* a1, const void* a2);  // 141250010
-extern "C" void QuickSortUInt32Array(char* a1);  // 141250090
+extern "C" unsigned FindFirstMatchingEntryIndex(const void* arr, const void* key);  // 141250010
+extern "C" void QuickSortUInt32Array(char* self);  // 141250090
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" bool BSTScatterTable_Insert_bfd30(void* self, unsigned short* key, void* val);  // 1404bfd30
-extern "C" void sub_1411df610(char* a1);
+extern "C" void sub_1411df610(char* self);
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 

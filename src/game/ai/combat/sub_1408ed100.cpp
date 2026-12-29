@@ -37,7 +37,7 @@ extern "C" char DAT_14369ac98[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141969cf8[];
 
-extern "C" long long CombatPathUtilities_CreatePath_ecad0(Actor* a1, void* a2, float a3, int a4);  // 1408ecad0
+extern "C" long long CombatPathUtilities_CreatePath_ecad0(Actor* self, void* posIn, float a3, int a4);  // 1408ecad0
 extern "C" CombatPath* CombatPath_ctor(CombatPath* self, Actor* src);  // 1408d8ba0
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -45,7 +45,7 @@ struct Actor;
 struct CombatPath;
 struct CombatPathRequestDescriptor;
 struct MemoryManager;
-extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0

@@ -79,7 +79,7 @@ extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
 extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
-extern "C" long long CombatPath_GetPathDestination(void* a1, void* a2);  // 1408d9290
+extern "C" long long CombatPath_GetPathDestination(void* self, void* a2);  // 1408d9290
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" char DAT_14369a278[];
 extern "C" char DAT_14324430c[];

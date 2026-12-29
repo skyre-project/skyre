@@ -49,8 +49,8 @@ struct Key {
     unsigned long long lo, hi;
 };
 
-extern "C" long long sub_140c67bd0(Struct_140c67bd0_a1* self /* src: GUESS (medium) */, Key* a2) {
-    Key copy = *a2;
+extern "C" long long sub_140c67bd0(Struct_140c67bd0_a1* self /* src: GUESS (medium) */, Key* key /* src: GUESS (low) */) {
+    Key copy = *key;
     int iterator = hkMapBase_hkDataObject_Handle_int_findKey_669b0(&self->unk10, &copy);
     int unk10 = self->unk10[iterator].unk10;
     long long result = hkMapBase_remove_67960(&self->unk10, iterator);

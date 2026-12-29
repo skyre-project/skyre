@@ -56,9 +56,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" void GHashSetBase_Add(void* a1, void* a2, void* a3, uint64_t a4);  // 140de6c70
-extern "C" void GArrayData_Resize_5f940(unsigned long long* a1, unsigned long long a2);  // 140e5f940
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
+extern "C" void GHashSetBase_Add(void* map, void* a2, void* pair, uint64_t hash);  // 140de6c70
+extern "C" void GArrayData_Resize_5f940(unsigned long long* self, unsigned long long size);  // 140e5f940
 
 namespace {
 struct Stream {
@@ -70,29 +70,29 @@ __forceinline void StreamRead(Stream* s, void* dst, uint64_t sz) {
 }
 }  // namespace
 
-extern "C" void sub_140e5f040(Struct_140e5f040_a1* a1, Stream* a2, unsigned int a3) {
-    if (a3 < 9)
+extern "C" void sub_140e5f040(Struct_140e5f040_a1* stats /* src: GUESS (low) */, Stream* a2, unsigned int version /* src: GUESS (low) */) {
+    if (version < 9)
         return;
 
     unsigned int count1 = 0;
     StreamRead(a2, &count1, 4);
     unsigned int n1 = count1;
     uint64_t rem1 = count1;
-    GArrayData_Resize_5f940((unsigned long long*)&a1->unk10, count1);
+    GArrayData_Resize_5f940((unsigned long long*)&stats->unk10, count1);
     if (n1) {
         uint64_t off = 0;
         do {
             uint64_t f0 = 0;
             StreamRead(a2, &f0, 8);
-            char* base = (char*)a1->unk10;
+            char* base = (char*)stats->unk10;
             int f1 = 0;
             *(uint64_t*)(base + off) = f0;
             StreamRead(a2, &f1, 4);
-            base = (char*)a1->unk10;
+            base = (char*)stats->unk10;
             uint64_t f2 = 0;
             ((Struct_140e5f040_base*)((char*)base + off))->unk08 = f1;
             StreamRead(a2, &f2, 8);
-            base = (char*)a1->unk10;
+            base = (char*)stats->unk10;
             off += 0x18;
             *(uint64_t*)(base + off - 8) = f2;
             --rem1;
@@ -133,7 +133,7 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* a1, Stream* a2, unsigned int 
             uint64_t h3 = h2 * 0x1003FULL + (uint64_t)kb[4] * 0x00FC5D1543EC5F01ULL + (uint64_t)kb[5] * 0x9B302C28162C613FULL + (uint64_t)kb[7] * 0xD7C3E496A311B1BFULL + (uint64_t)kb[6] * 0x5D02F409D62AEE81ULL;
             uint64_t hash = 0xAEB265043C16CB05ULL + h3 + (uint64_t)(unsigned char)k;
 
-            Struct_140e5f040_tbl* tbl = (Struct_140e5f040_tbl*)a1->unk28;
+            Struct_140e5f040_tbl* tbl = (Struct_140e5f040_tbl*)stats->unk28;
             if (!tbl)
                 goto insert_new;
             {
@@ -156,7 +156,7 @@ extern "C" void sub_140e5f040(Struct_140e5f040_a1* a1, Stream* a2, unsigned int 
                 goto release_val;
             }
         insert_new:
-            GHashSetBase_Add(&a1->unk28, &a1->unk28, pair, hash);
+            GHashSetBase_Add(&stats->unk28, &stats->unk28, pair, hash);
 
         release_val:
             GString__DataDesc* ptr = (GString__DataDesc*)(val & ~3ULL);

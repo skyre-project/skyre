@@ -31,7 +31,7 @@ struct Struct_140e4d7a0_entry {
 };
 static_assert(sizeof(Struct_140e4d7a0_entry) == 0x2C, "Struct_140e4d7a0_entry layout");
 }
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);
 
 extern "C" char sub_140e4d7a0(GFxTextDocView* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
     if (!out)

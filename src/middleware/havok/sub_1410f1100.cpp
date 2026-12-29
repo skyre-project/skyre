@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" long long hkgpConvexHullImpl_build(void* p, void* a2, int a3, int a4, long long a5);  // 1410fa090
+extern "C" long long hkgpConvexHullImpl_build(void* p, void* points, int cmpLess, int isFlat, long long source);  // 1410fa090
 
 // fwdwidth fix: retail forwards rdx untouched (no 32-bit op) into sub_1410fa090 (mov [rsp+0x10],rdx; test dl,0xf alignment check), which uses it as a 64-bit pointer -- widened from int.
 struct Opaque_1410f1100_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

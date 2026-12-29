@@ -26,54 +26,54 @@ struct Map {
 };
 }
 
-extern "C" char sub_140be2ad0(Map* a1, long long* a2, int* a3) {
+extern "C" char sub_140be2ad0(Map* table /* src: GUESS (medium) */, long long* src /* src: GUESS (medium) */, int* index /* src: GUESS (low) */) {
     unsigned h0;
-    BSCRC32_CRC_8Bytes(&h0, *a2);
+    BSCRC32_CRC_8Bytes(&h0, *src);
     unsigned h = h0;
 
     Entry* base;
     for (;;) {
-        base = a1->entries;
+        base = table->entries;
         if (base)
             break;
     rehash:
-        HashTable_Rehash_e6c10(a1);
+        HashTable_Rehash_e6c10(table);
     }
     {
-        unsigned mask = a1->capacity - 1;
+        unsigned mask = table->capacity - 1;
         Entry* home = &base[mask & (unsigned long long)h];
         if (home->next) {
             Entry* e = home;
             do {
-                if (e->key == *a2) {
-                    e->val = *a3;
+                if (e->key == *src) {
+                    e->val = *index;
                     return 1;
                 }
                 e = e->next;
-            } while (e != a1->sentinel);
+            } while (e != table->sentinel);
 
-            unsigned fc = a1->freeCount;
+            unsigned fc = table->freeCount;
             Entry* slot = 0;
             if (!fc)
                 goto rehash;
-            unsigned idx = a1->freeIdx;
+            unsigned idx = table->freeIdx;
             do {
                 idx = mask & (idx - 1);
-                a1->freeIdx = idx;
+                table->freeIdx = idx;
                 Entry* c = &base[idx];
                 if (c->next)
                     c = slot;
                 slot = c;
             } while (!slot);
-            a1->freeCount = fc - 1;
+            table->freeCount = fc - 1;
 
             unsigned h2;
             BSCRC32_CRC_8Bytes(&h2, home->key);
-            Entry* homeOfHome = &base[h2 & (unsigned long long)(a1->capacity - 1)];
+            Entry* homeOfHome = &base[h2 & (unsigned long long)(table->capacity - 1)];
             if (home == homeOfHome) {
                 Entry* nx = home->next;
-                BSFixedString_ctor_b1040(slot, a2);
-                slot->val = *a3;
+                BSFixedString_ctor_b1040(slot, src);
+                slot->val = *index;
                 slot->next = nx;
                 home->next = slot;
             } else {
@@ -83,17 +83,17 @@ extern "C" char sub_140be2ad0(Map* a1, long long* a2, int* a3) {
                 *slot = *home;
                 slot->next = home->next;
                 prev->next = slot;
-                Entry* sent = a1->sentinel;
-                BSFixedString_ctor_b1040(home, a2);
-                home->val = *a3;
+                Entry* sent = table->sentinel;
+                BSFixedString_ctor_b1040(home, src);
+                home->val = *index;
                 home->next = sent;
             }
         } else {
-            Entry* sent = a1->sentinel;
-            BSFixedString_ctor_b1040(home, a2);
-            home->val = *a3;
+            Entry* sent = table->sentinel;
+            BSFixedString_ctor_b1040(home, src);
+            home->val = *index;
             home->next = sent;
-            a1->freeCount--;
+            table->freeCount--;
         }
         return 1;
     }

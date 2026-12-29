@@ -24,9 +24,9 @@ struct Struct_140e86560_pg_el {
     unsigned char unk00[0x10];  // 00
 };
 }
-extern "C" void* GArrayPagedBase_GRasterizer_Cell_PushBack(void* a1, const void* a2);  // 140e85a70
+extern "C" void* GArrayPagedBase_GRasterizer_Cell_PushBack(void* self, const void* value);  // 140e85a70
 extern "C" void* GArrayPagedBase_allocatePage_86200(void* a1, unsigned long long a2);  // 140e86200
-extern "C" long long GRasterizer_horLine(Struct_140e862b0* a1, int ey, int x1, int fy1, int x2, int fy2);
+extern "C" long long GRasterizer_horLine(Struct_140e862b0* self, int ey, int x1, int fy1, int x2, int fy2);
 
 namespace {
 struct Cell {
@@ -47,17 +47,17 @@ inline void SetCurCell(char* a1, int x, int y) {
 }
 }  // namespace
 
-extern "C" long long sub_140e86560(Struct_140e862b0* self, int a2, int a3, int a4, int a5) {
-    int copy = a2;
-    int v7 = (unsigned char)a3;
-    int startSubY = (unsigned char)a3;
-    int shiftedBits = a2 >> 8;
-    int deltaX = a4 - a2;
-    int endCellY = a5 >> 8;
-    int startCellY = a3 >> 8;
-    int deltaY = a5 - a3;
-    int endCellX = a4 >> 8;
-    int v66 = (unsigned char)a5;
+extern "C" long long sub_140e86560(Struct_140e862b0* self, int oldX /* src: GUESS (low) */, int oldY /* src: GUESS (low) */, int newX /* src: GUESS (low) */, int newY /* src: GUESS (low) */) {
+    int copy = oldX;
+    int v7 = (unsigned char)oldY;
+    int startSubY = (unsigned char)oldY;
+    int shiftedBits = oldX >> 8;
+    int deltaX = newX - oldX;
+    int endCellY = newY >> 8;
+    int startCellY = oldY >> 8;
+    int deltaY = newY - oldY;
+    int endCellX = newX >> 8;
+    int v66 = (unsigned char)newY;
 
     int unk80 = self->unk80;
     if (shiftedBits < unk80) {
@@ -94,7 +94,7 @@ extern "C" long long sub_140e86560(Struct_140e862b0* self, int a2, int a3, int a
         unk74 = startCellY;
         *(unsigned long long*)&self->unk78 = 0;
     }
-    if (startCellY == endCellY) return GRasterizer_horLine(self, startCellY, copy, v7, a4, v66);
+    if (startCellY == endCellY) return GRasterizer_horLine(self, startCellY, copy, v7, newX, v66);
 
     if (deltaX) {
         int scaledDelta = deltaX * (0x100 - v7);
@@ -134,7 +134,7 @@ extern "C" long long sub_140e86560(Struct_140e862b0* self, int a2, int a3, int a
                 SetCurCell((char*)self, x_from >> 8, ey);
             } while (ey != endCellY);
         }
-        return GRasterizer_horLine(self, ey, x_from, 0x100 - first, a4, v66);
+        return GRasterizer_horLine(self, ey, x_from, 0x100 - first, newX, v66);
     }
 
     // vertical run

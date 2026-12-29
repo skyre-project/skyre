@@ -15,7 +15,7 @@ struct MemoryManager;
 extern "C" __declspec(dllimport) int BinkPause(void* h, int pause);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_1411b2460(void* a);
-extern "C" unsigned char sub_1411b1be0(void* self, __int64 a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7, char a9, char a10);
+extern "C" unsigned char sub_1411b1be0(void* self, __int64 a2, unsigned char a3, unsigned char a4, unsigned char a5, unsigned char a6, unsigned char a7, char hookPre, char hookPost);
 extern "C" long long MoviePlayer_Stop(BGSMoviePlayer* self);  // 1411b3e80
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -31,7 +31,7 @@ struct TagScope {
 
 // sub_1411b3b50  name: MoviePlayer::Play  // src: LE_MAP (?Play@MoviePlayer@@QAE_NPBD_N1111111@Z, matched within its source file (tools: small pool), confidence: medium: score 12.7, gap 12.7)
 // sub_1411b3b50: TLS-tagged (0x49) wrapper that releases/refills a[+0x18] handle, then calls sub_1411b1be0 and sub_1411b3e80.
-bool BGSMoviePlayer::PlayMovie(__int64 movieName /* src: GUESS (low) */, unsigned char a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */, unsigned char a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */, unsigned char a7 /* src: GUESS (low) */, char skipMovieLoad /* src: GUESS (medium) */, char arg9 /* src: GUESS (low) */, char arg10 /* src: GUESS (low) */) {
+bool BGSMoviePlayer::PlayMovie(__int64 movieName /* src: GUESS (low) */, unsigned char a3 /* src: GUESS (low) */, unsigned char a4 /* src: GUESS (low) */, unsigned char a5 /* src: GUESS (low) */, unsigned char a6 /* src: GUESS (low) */, unsigned char a7 /* src: GUESS (low) */, char skipMovieLoad /* src: GUESS (medium) */, char hookPre /* src: GUESS (low) */, char hookPost /* src: GUESS (low) */) {
     SKD_FN(1411b3b50);
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     int* tag = (int*)&tlsBase->allocTag;  // src: GUESS (medium)
@@ -60,7 +60,7 @@ bool BGSMoviePlayer::PlayMovie(__int64 movieName /* src: GUESS (low) */, unsigne
             *(void**)&this->currentMovie = newHandle;
         }
     }
-    ret = sub_1411b1be0(this->currentMovie, movieName, a3, a4, a5, a6, a7, arg9, arg10);  // src: GUESS (low)
+    ret = sub_1411b1be0(this->currentMovie, movieName, a3, a4, a5, a6, a7, hookPre, hookPost);  // src: GUESS (low)
     MoviePlayer_Stop(this);
     return ret != 0;
 }

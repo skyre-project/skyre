@@ -24,23 +24,23 @@ extern "C" char DAT_141a2cf50[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" GVClass_141a2d290* sub_140d70a40(GVClass_141a2d290* a1, char a2) {
-    Struct_140d70a40_arr* arr = (Struct_140d70a40_arr*)a1->unk20;
+extern "C" GVClass_141a2d290* sub_140d70a40(GVClass_141a2d290* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    Struct_140d70a40_arr* arr = (Struct_140d70a40_arr*)self->unk20;
     if (arr) {
         long long n = arr->unk08 + 1;
         long long off = 0;
         do {
-            char* p = (char*)a1->unk20;
+            char* p = (char*)self->unk20;
             if (((Struct_140d70a40_p*)((char*)p + off))->unk10 != -2)
                 *(long long*)(p + off + 0x10) = -2;
             off += 0x28;
             --n;
         } while (n);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1->unk20);
-        a1->unk20 = 0;
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk20);
+        self->unk20 = 0;
     }
-    ((void**)a1)[0] = GFmtResource_vftable;
-    if (a2 & 1)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x48);
-    return a1;
+    ((void**)self)[0] = GFmtResource_vftable;
+    if (flags & 1)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x48);
+    return self;
 }

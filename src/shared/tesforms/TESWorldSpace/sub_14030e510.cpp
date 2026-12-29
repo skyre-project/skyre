@@ -85,10 +85,10 @@ extern "C" void* DAT_1431df510;
 
 extern "C" TESObjectCELL* TESDataHandler_GetCellFromWorldCoord(TESDataHandler* mgr, float x, float y, TESWorldSpace* zone, char flag);  // 1401bb480
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
-extern "C" void UpdateTaggedString(const char** a1, const char* str);  // 14020d150
-extern "C" long long BGSLocalizedString_QLength(char* const* a1);  // 14020d280
-extern "C" TESRegionData* TESRegionDataList_Find(void* a1, int a2);  // 140251400
-extern "C" long long TESRegionList_GetDerivedData_55840(TESRegionList* a1, unsigned int a2, float* a3, long long a4);  // 140255840
+extern "C" void UpdateTaggedString(const char** fixedStr, const char* str);  // 14020d150
+extern "C" long long BGSLocalizedString_QLength(char* const* _byteswap_ulong);  // 14020d280
+extern "C" TESRegionData* TESRegionDataList_Find(void* self, int key);  // 140251400
+extern "C" long long TESRegionList_GetDerivedData_55840(TESRegionList* self, unsigned int a2, float* a3, long long a4);  // 140255840
 extern "C" char* sub_1402591e0(char* a, char* b);
 extern "C" bool TESRegionPointList_IsInsideRegion(long long* self, float* pt);  // 14025ad80
 extern "C" char** sub_140314a60();

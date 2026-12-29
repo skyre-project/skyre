@@ -47,11 +47,11 @@ struct Struct_140db4ea0_v12 {
 static_assert(sizeof(Struct_140db4ea0_v12) == 0x298, "Struct_140db4ea0_v12 layout");
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
-extern "C" char GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, unsigned char* param_4);  // 140d12990
+extern "C" char GASObject_GetMemberRaw(long long objectInterface, long long* strings, long long* name, unsigned char* value);  // 140d12990
 extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long a1, long long a2, long long a3, long long* a4, unsigned char* a5,
                                                                   char a6);
 
-extern "C" char sub_140db4ea0(long long a1, GASStringContext* stringContext, GASString* name, GASValue* value) {
+extern "C" char sub_140db4ea0(long long objectInterface /* src: GUESS (medium) */, GASStringContext* stringContext, GASString* name, GASValue* value) {
     Struct_140db4ea0_v12* context = (Struct_140db4ea0_v12*)stringContext->pContext;
     GASStringNode* node = name->pNode;
     bool matchesConstructor;
@@ -67,7 +67,7 @@ extern "C" char sub_140db4ea0(long long a1, GASStringContext* stringContext, GAS
     }
     isConstructor2 = matchesConstructor;
     if (matchesConstructor)
-        return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x58, a1 - 0x20, (long long)stringContext, (long long*)name, (unsigned char*)value, isConstructor2);
+        return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x58, objectInterface - 0x20, (long long)stringContext, (long long*)name, (unsigned char*)value, isConstructor2);
     Struct_140db4ea0_v12* reloadedContext = (Struct_140db4ea0_v12*)stringContext->pContext;
     bool matchesProto;
     if ((unsigned char)(char)stringContext->SWFVersion > 6) {
@@ -80,6 +80,6 @@ extern "C" char sub_140db4ea0(long long a1, GASStringContext* stringContext, GAS
         matchesProto = ((Struct_140db4ea0_unk290*)reloadedContext->unk288)->unk08 == (long long)node->pLower;
     }
     if (matchesProto)
-        return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x58, a1 - 0x20, (long long)stringContext, (long long*)name, (unsigned char*)value, isConstructor2);
-    return GASObject_GetMemberRaw(a1, (long long*)stringContext, (long long*)name, (unsigned char*)value);
+        return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x58, objectInterface - 0x20, (long long)stringContext, (long long*)name, (unsigned char*)value, isConstructor2);
+    return GASObject_GetMemberRaw(objectInterface, (long long*)stringContext, (long long*)name, (unsigned char*)value);
 }

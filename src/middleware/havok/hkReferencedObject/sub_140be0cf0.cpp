@@ -59,7 +59,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
 
 extern "C" char DAT_141b58020;
@@ -110,12 +110,12 @@ struct ScrapArrayGuard {
 }
 
 struct Opaque_140be0cf0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140be0cf0(long long a1, long long* out /* src: GUESS (medium) */, void* a3, Opaque_140be0cf0_a4* a4) {
+extern "C" bool sub_140be0cf0(long long path /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3, Opaque_140be0cf0_a4* a4) {
     PathBuf p27;
     PathBuf p24;
     PathBuf p31;
 
-    SplitPathAtLastSeparator(a1, p27.buf, p24.buf);
+    SplitPathAtLastSeparator(path, p27.buf, p24.buf);
 
     const char* def = &str_Empty_19;
     const char* projectPath = p27.ptr ? p27.ptr : def;

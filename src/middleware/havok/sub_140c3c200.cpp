@@ -5,6 +5,6 @@ extern "C" __int64 hkArrayBase_hkVector4f_spliceInto(void*, void*, int, int, __i
 
 // fwdwidth fix: retail forwards rcx/rdx untouched (no 32-bit op) into sub_140c3c220 (mov r14,rcx; mov r10,rdx; [rcx+8]/[rcx+0xc] array size/cap), which uses it as a 64-bit pointer -- widened from int.
 struct Opaque_140c3c200_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_140c3c200(Opaque_140c3c200_a1* self, hkMemoryAllocator* alloc, int a3, clib::hkVector4f* a4, int numElems) {
-    return hkArrayBase_hkVector4f_spliceInto(self, alloc, a3, 0, (__int64)a4, numElems);
+extern "C" __int64 sub_140c3c200(Opaque_140c3c200_a1* self, hkMemoryAllocator* alloc, int index /* src: GUESS (medium) */, clib::hkVector4f* src /* src: GUESS (medium) */, int numElems) {
+    return hkArrayBase_hkVector4f_spliceInto(self, alloc, index, 0, (__int64)src, numElems);
 }

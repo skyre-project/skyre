@@ -11,7 +11,7 @@ extern "C" void FutBinaryFileC_dtor(void* self);  // 140427820
 extern "C" FutBinaryFileC* FutBinaryFileC_ctor(FutBinaryFileC* self, void* src);  // 14159fbf0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char FutBinaryFileC_openForOverwrite(FutBinaryFileC* self, const void* s);  // 1415a0260
-extern "C" bool writeCoordData(void* self, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, void* a6, void* a7, void* a8, void* a9);  // 1415a4a70
+extern "C" bool writeCoordData(void* self, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, void* arr1, void* arr2, void* arr3, void* arr4);  // 1415a4a70
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 extern "C" char DAT_141b5c0d0[];
 

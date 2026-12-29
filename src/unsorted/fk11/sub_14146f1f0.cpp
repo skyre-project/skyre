@@ -2,7 +2,7 @@
 // sub_14146f1f0: range-copy 0x68-byte elements from [first, last) to dst
 #include <stdint.h>
 
-extern "C" void* FixedVector_assign_6f5d0(void* a1, const void* a2);  // 14146f5d0
+extern "C" void* FixedVector_assign_6f5d0(void* self, const void* other);  // 14146f5d0
 
 namespace {
 struct SubElem {

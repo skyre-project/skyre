@@ -120,7 +120,7 @@ extern "C" void* DAT_1420bce08;
 extern "C" void hkReferencedObject_AddReference(hkReferencedObject* self);  // 140aa26b0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" int hkpSaveContactPointsUtil_serializeEntry(void* a1, bool a2, void* a3, int* a4, int* a5, void* a6, void* a7);  // 140baa520
+extern "C" int hkpSaveContactPointsUtil_serializeEntry(void* entry, bool isNnEntry, void* input, int* entrySizeOut, int* agentKindOut, void* childTrackOut, void* serializedTrack);  // 140baa520
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low) */, Struct_140ba9a60_a2* pairSource /* src: GUESS (low) */, Opaque_140ba9a60_a3* stream /* src: GUESS (low) */, Struct_140ba9a60_a4* outRecord /* src: GUESS (low) */) {

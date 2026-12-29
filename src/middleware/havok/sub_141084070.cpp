@@ -26,8 +26,8 @@ struct Struct_141084070_data {
 static_assert(sizeof(Struct_141084070_data) == 0x30, "Struct_141084070_data layout");
 }
 
-extern "C" bool* hkTransform_isApproximatelyEqual(__m128* a1, bool* a2, __m128* a3, float a4);  // 140aa42b0
-extern "C" void hkVector4_setTransformedPos_a71c0(__m128* a1, __m128* a2, __m128* a3);  // 140aa71c0
+extern "C" bool* hkTransform_isApproximatelyEqual(__m128* self, bool* out, __m128* a3, float epsilon);  // 140aa42b0
+extern "C" void hkVector4_setTransformedPos_a71c0(__m128* dst, __m128* mat, __m128* vec);  // 140aa71c0
 
 extern "C" float DAT_141867468;
 extern "C" float DAT_141b5bdc4;
@@ -35,10 +35,10 @@ extern "C" float DAT_1417fde5c;
 extern "C" __m128 DAT_141a04870;
 extern "C" __m128 DAT_141a04880;
 
-extern "C" void sub_141084070(__m128* a1, __m128* a2, float a3, __m128* a4) {
+extern "C" void sub_141084070(__m128* a1, __m128* mat /* src: GUESS (medium) */, float a3, __m128* a4) {
     float v22 = _mm_cvtss_f32(a1[7]);
     __m128 minB;
-    if (v22 != kFloat_3p40282e38 && *hkTransform_isApproximatelyEqual(a1 + 3, reinterpret_cast<bool*>(&v22), a2, kFloat_0p001)) {
+    if (v22 != kFloat_3p40282e38 && *hkTransform_isApproximatelyEqual(a1 + 3, reinterpret_cast<bool*>(&v22), mat, kFloat_0p001)) {
         minB = a1[7];
         a4[0] = minB;
         a4[1] = a1[8];
@@ -70,7 +70,7 @@ extern "C" void sub_141084070(__m128* a1, __m128* a2, float a3, __m128* a4) {
                         __m128 tmp = _mm_shuffle_ps(v20, v20, 0xD2);
                         tmp = _mm_move_ss(tmp, _mm_set_ss(z * scale));
                         v20 = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), a1[9]);
-                        hkVector4_setTransformedPos_a71c0(&v21, a2, &v20);
+                        hkVector4_setTransformedPos_a71c0(&v21, mat, &v20);
                         p += 3;
                         minB = _mm_min_ps(a4[0], v21);
                         __m128 mx = _mm_max_ps(a4[1], v21);

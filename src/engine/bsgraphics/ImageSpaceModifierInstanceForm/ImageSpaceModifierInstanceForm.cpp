@@ -123,13 +123,13 @@ struct Node {
 };
 }
 extern "C" float DAT_1431a5810;
-extern "C" void TESImageSpaceModifier_Apply(TESImageSpaceModifier* a1, float a2, float a3, NiAVObject* a4);
+extern "C" void TESImageSpaceModifier_Apply(TESImageSpaceModifier* self, float startTime, float intensity, NiAVObject* targetNode);
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);
 extern "C" TESDataHandler* DAT_14219ded8;
 struct ImageSpaceModifierInstanceForm;
 struct NiAVObject;
 extern "C" float DAT_141b5be28;
-extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger_a3940(void* param_1, float param_2, NiAVObject* param_3);
+extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_Trigger_a3940(void* self, float param_2, NiAVObject* param_3);
 // 1402a3940
 namespace {
 struct Array880 {

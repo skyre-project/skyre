@@ -5,6 +5,6 @@ struct GVClass_141a3b0e8;
 
 extern "C" GVClass_141a3b0e8* GASColorMatrixFilterProto_delete(GVClass_141a3b0e8* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140de5450
 
-extern "C" GVClass_141a3b0e8* sub_140de52c8(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (medium) (passed through in dl) */) {
-    return GASColorMatrixFilterProto_delete((GVClass_141a3b0e8*)(a1 - 0x20), a2);
+extern "C" GVClass_141a3b0e8* sub_140de52c8(char* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) (passed through in dl) */) {
+    return GASColorMatrixFilterProto_delete((GVClass_141a3b0e8*)(self - 0x20), flags);
 }

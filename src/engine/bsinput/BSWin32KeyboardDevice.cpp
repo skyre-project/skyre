@@ -46,7 +46,7 @@ extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" BSDirectInputManager* DAT_1432309d0;
 extern "C" char DAT_14190f2a0[];
 extern "C" char DAT_141a40330[];
-extern "C" void BSInputEventQueue_EnqueueCharEvent(void* a1, unsigned int ch);  // 140cfb3f0
+extern "C" void BSInputEventQueue_EnqueueCharEvent(void* self, unsigned int ch);  // 140cfb3f0
 extern "C" void* DAT_14325a7d8;
 extern "C" unsigned char DAT_143276710[];
 namespace {

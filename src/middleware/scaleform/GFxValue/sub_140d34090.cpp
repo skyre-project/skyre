@@ -36,11 +36,11 @@ struct Struct_140d34090_self {
 static_assert(sizeof(Struct_140d34090_self) == 0x88, "Struct_140d34090_self layout");
 }
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" void MultiplyMatrix4x4(void* dst, const void* m1, const void* m2);  // 140d015b0
-extern "C" GMatrix3D* GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
-extern "C" GMatrix3D* GFxCharacter_GetView3D(char* a1, char a2);  // 140d35730
-extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* a2);  // 140d35810
+extern "C" GMatrix3D* GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
+extern "C" GMatrix3D* GFxCharacter_GetView3D(char* self, char checkAncestors);  // 140d35730
+extern "C" void GFxCharacter_GetWorldMatrix3D(void* a1, void* product);  // 140d35810
 
 namespace {
 

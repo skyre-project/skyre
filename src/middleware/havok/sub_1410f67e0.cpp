@@ -65,7 +65,7 @@ extern "C" void hkMatrix3_setCrossSkewSymmetric(__m128* out3, const __m128* v); 
 extern "C" void hkMatrix3_setMul(void* out, void* a, void* b);  // 140aaae50
 extern "C" void hkMatrix3_Transpose(void* m);  // 140aaadd0
 extern "C" void hkMatrix3_sub(void* self, void* m);  // 140aab170
-extern "C" void hkMatrix3f_addMul(__m128* a1, const __m128* a2, const __m128* a3);  // 140aab0b0
+extern "C" void hkMatrix3f_addMul(__m128* self, const __m128* a2, const __m128* a3);  // 140aab0b0
 extern "C" int hkMatrix3_diagonalizeSymmetric(__m128* m, __m128* eigenVectors, __m128* eigenValues, int maxIter, float eps);  // 140aab320
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000

@@ -38,7 +38,7 @@ struct Container {
 extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" char* hkGeometryUtils_Node_Edge_assign(char* a1, char* a2);  // 141110980
-extern "C" void* hkGeometryUtils_Node_Edge_ctor_10b30(void* a1p, void* a2p);  // 141110b30
+extern "C" void* hkGeometryUtils_Node_Edge_ctor_10b30(void* self, void* src);  // 141110b30
 
 extern "C" Container* sub_1411104e0(Container* a1, const Container* a2) {
     a1->arr.cap = 0x80000000;

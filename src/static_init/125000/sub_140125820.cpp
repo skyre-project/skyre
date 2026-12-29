@@ -18,14 +18,14 @@ extern "C" char* sub_140125d90(char* a);
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" void sub_140125d80(char* a, char* b);
 
-extern "C" char* sub_140125820(char* a1, void* unusedArg /* src: GUESS (low) */, u64* a3) {
-  Struct_140125820_v* v = (Struct_140125820_v*)sub_140125d90(a1);
+extern "C" char* sub_140125820(char* items /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, u64* key /* src: GUESS (medium) */) {
+  Struct_140125820_v* v = (Struct_140125820_v*)sub_140125d90(items);
   v->unk18 = 0;
   try {
-    std_string_ctor_0cbc0((u64*)&v->unk20, (u64*)*a3);
+    std_string_ctor_0cbc0((u64*)&v->unk20, (u64*)*key);
     v->unk40 = 0;
   } catch (...) {
-    sub_140125d80(a1, (char*)v);
+    sub_140125d80(items, (char*)v);
     throw;
   }
   return (char*)v;

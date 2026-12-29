@@ -126,6 +126,7 @@ __forceinline void lifoFree(char* p, int sz) {
 }
 
 struct Opaque_140c69c20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */, Opaque_140c69c20_a2* objectOut /* src: GUESS (medium) */, int tagType /* src: GUESS (medium) */, char* className /* src: GUESS (medium) */) {
     int currentTag = tagType;
     if (!tagType)
@@ -144,17 +145,17 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
     long long v54[2];
     hkDataClass_ctor(v54, className);
     long long allocSz = (int)hkDataClass_getNumMembers(v54);
-    long long v48[2];
+    long long argPair[2];
     {
         char* o = (char*)self->unk28;
         void* v10 = (*(void* (**)(char*, void*))(*(char**)o + 0x20))(o, v54);
-        hkRefPtr_ctor(v48, v10);
+        hkRefPtr_ctor(argPair, v10);
     }
     int tagOffset = currentTag - 3;
     if (tagOffset) {
         if (tagOffset == 1) {
             long long unk68 = self->unk68;
-            long long objectHandle = v48[0];
+            long long objectHandle = argPair[0];
             if (self->unk68 == (int)(self->unk6C & 0x3fffffff))
                 hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->unk60, 8);
             int idx = self->unk68;
@@ -167,11 +168,11 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
                 Struct_140c68b00* object = (Struct_140c68b00*)ARRAY_ELEMENT(Struct_140c69c20_unk70_el, self->unk70, (int)index)->unk08;
                 if (object->unk08 > 0) {
                     do {
-                        hkDataArray_Value_assign((char*)&((Struct_140c69c20_a0_el*)object->unk00)[innerIndex++], v48);
+                        hkDataArray_Value_assign((char*)&((Struct_140c69c20_a0_el*)object->unk00)[innerIndex++], argPair);
                     } while (innerIndex < object->unk08);
                 }
                 for (int i = 0; i < object->unk18; ++i)
-                    hkDataObject_Value_assign_const_hkDataObject(((Struct_140c69c20_unk10_el*)object->unk10)[i].unk00, v48);
+                    hkDataObject_Value_assign_const_hkDataObject(((Struct_140c69c20_unk10_el*)object->unk10)[i].unk00, argPair);
                 Reader_ForwardReferences_dtor(object);
                 hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 char* r = (char*)t->heap;
@@ -243,11 +244,11 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
     for (long long memberIndex = 0; memberIndex < savedAllocSz; ++memberIndex) {
         char* memberInfo = (char*)&((Struct_140c69c20_data_el*)r.data)[memberIndex];
         if (f.data[memberIndex]) {
-            __m128 memberValue = *(__m128*)hkDataObject_at_5ad50(v48, memberStorage, *(void**)memberInfo);
+            __m128 memberValue = *(__m128*)hkDataObject_at_5ad50(argPair, memberStorage, *(void**)memberInfo);
             sub_140c69610(self, &memberValue, memberInfo);
         }
     }
-    hkDataObject_ctor_5a910(objectOut, v48);
+    hkDataObject_ctor_5a910(objectOut, argPair);
     int size = r.size;
     char* mem = r.mem;
     if (mem == r.data)
@@ -274,7 +275,7 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
     }
     f.data = 0;
     f.capFlags = 0x80000000;
-    hkRefPtr_Release(v48);
+    hkRefPtr_Release(argPair);
     hkDataClass_dtor(v54);
     return objectOut;
 }

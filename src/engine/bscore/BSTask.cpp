@@ -17,7 +17,7 @@ extern "C" void BSTask_dtor_c26b0(BSTask* p);  // 140fc26b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" long long DAT_14331f570;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue* param_1);  // 14019cdb0
+extern "C" void* SynchronizedQueue_GetThreadInterface_9cdb0(SynchronizedQueue* self);  // 14019cdb0
 extern "C" void sub_14019d530(void* a, void* b);
 namespace {
 struct Unl {

@@ -132,7 +132,7 @@ static_assert(sizeof(Struct_140b289d0_v21) == 0x70, "Struct_140b289d0_v21 layout
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
-extern "C" void* hkbGeneratorOutputUtils_overlayPaletteTrack(short** a1, void* a2);  // 140aec1b0
+extern "C" void* hkbGeneratorOutputUtils_overlayPaletteTrack(short** trackIn, void* trackInOut);  // 140aec1b0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;
@@ -146,6 +146,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /* name src: FO4_PDB */) {
     Struct_140b289d0_v3* trackHeader = (Struct_140b289d0_v3*)*inOut;
     if (trackHeader->unk04 > 4) {
@@ -198,9 +199,9 @@ extern "C" void sub_140b289d0(char* mod /* name src: FO4_PDB */, char** inOut /*
             hkbGeneratorOutputUtils_overlayPaletteTrack(trackIn, trackInOut);
             ((Struct_140b289d0_trackInOut*)trackInOut[0])->unk08 = 0x3F800000;
             hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            int v20 = (v13 + 0xF) & 0xFFFFFFF0;
-            if (v13 > memoryRouter->stack.slabSize || (char*)current + v20 != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == (char*)current)
-                hkLifoAllocator_slowBlockFree(memoryRouter, current, v20);
+            int size = (v13 + 0xF) & 0xFFFFFFF0;
+            if (v13 > memoryRouter->stack.slabSize || (char*)current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == (char*)current)
+                hkLifoAllocator_slowBlockFree(memoryRouter, current, size);
             else
                 memoryRouter->stack.cur = current;
         }

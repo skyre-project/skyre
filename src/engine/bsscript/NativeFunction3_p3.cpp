@@ -37,8 +37,8 @@ struct Variant {
     __forceinline ~Variant();
 };
 }
-extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* a2);  // 14149e7f0
-extern "C" long long BSScript_TypeTraits_TESForm_GetFromStackFrame(char* a1, unsigned a2, unsigned a3);  // 140a0dee0
+extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0
+extern "C" long long BSScript_TypeTraits_TESForm_GetFromStackFrame(char* self, unsigned index, unsigned a3);  // 140a0dee0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(unsigned* self);  // 140a56b20
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00

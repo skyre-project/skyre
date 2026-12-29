@@ -105,7 +105,7 @@ extern "C" void BSLight_AddObjectCullVis(BSLight* self, long long* a, long long*
 extern "C" void BSLight_AddAffectedGeometry(BSLight* self);  // 141577100
 extern "C" void BSLight_RemoveStaleGeometry(BSLight* self);  // 141577170
 extern "C" void* BSParabolicCullingProcess_ctor(char* self, void*);  // 1415868e0
-extern "C" void sub_141586c90(BSParabolicCullingProcess* self, char* a, float p3, char flag);
+extern "C" void sub_141586c90(BSParabolicCullingProcess* self, char* a, float radius, char flag);
 
 namespace {
 

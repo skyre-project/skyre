@@ -14,16 +14,16 @@ struct Obj_sub_141151860 {
     void* __vftable;
 };
 }
-extern "C" void* sub_141151860(Obj_sub_141151860* a1, char a2) {
-    a1->__vftable = hkgpMesh_IConvexOverlap_IConvexShape_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+extern "C" void* sub_141151860(Obj_sub_141151860* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = hkgpMesh_IConvexOverlap_IConvexShape_vftable;
+    if (flags & 1) {
+        if (!(flags & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tls->heap;
-            obj->blockFree(a1, 0x10);
-            return a1;
+            obj->blockFree(self, 0x10);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x10);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x10);
     }
-    return a1;
+    return self;
 }

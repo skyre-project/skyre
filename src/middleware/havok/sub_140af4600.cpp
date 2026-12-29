@@ -52,9 +52,9 @@ struct TempArr {
 };
 }
 
-extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* a1, char* a2, unsigned int a3, unsigned int a4, unsigned int a5, bool a6, bool a7, void* a8, void* a9, TempArr* a10);  // 140af5a90
-extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* a1, void* a2, TempArr* a3, unsigned int a4, bool a5, bool a6);  // 140af6700
-extern "C" void hkbStateMachine_endTransition(hkbStateMachine* a1, unsigned int a2, void* a3);  // 140af7730
+extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, char* a2, unsigned int a3, unsigned int a4, unsigned int toStateId, bool ignoreEvents, bool ignoreToState, void* a8, void* a9, TempArr* a10);  // 140af5a90
+extern "C" void hkbStateMachine_requestTransitions(hkbStateMachine* self, void* a2, TempArr* a3, unsigned int a4, bool a5, bool a6);  // 140af6700
+extern "C" void hkbStateMachine_endTransition(hkbStateMachine* self, unsigned int idx, void* ctx);  // 140af7730
 extern "C" void hkbStateMachine_setStateInternal(char* self, unsigned int stateId, unsigned long long keepPrev, void** ctx, bool recurse);  // 140af7e60
 extern "C" void* DAT_1420bce08;
 

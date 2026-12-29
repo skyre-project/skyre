@@ -22,7 +22,7 @@ struct RefObj {
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* a1);  // 140eec430: known name: RefHandleTable::BindSlotRef
+extern "C" unsigned long QueueNiRefObjectForDeferredRelease(void* slotRef);  // 140eec430: known name: RefHandleTable::BindSlotRef
 
 namespace {
 struct TagScope {

@@ -68,13 +68,13 @@ struct ParseContext {
 
 extern "C" bool sub_1413e82a0(
     ParseContext* a1,
-    const char* a2,
+    const char* path /* src: GUESS (medium) */,
     void (*a3)(void*, unsigned long long, uint64_t*, char*),
     TargetVec* a4,
     bool a5,
     bool a6) {
     FixedVec vec;
-    unsigned err = bnet_Json_CollectElements_4(a1->json, (void*)a2, &vec);
+    unsigned err = bnet_Json_CollectElements_4(a1->json, (void*)path, &vec);
     if (!err) {
         size_t cap = (a4->begin == a4->end) ? 4 : static_cast<size_t>(a4->cap - a4->begin);
         if (vec.size > cap) {
@@ -101,7 +101,7 @@ extern "C" bool sub_1413e82a0(
 
     if (err == 0x22) {
         if (!a6) {
-            FixedText512_Format(a1->err_buf, "%s: \"%s\" was null in JSON", a1->name, a2);
+            FixedText512_Format(a1->err_buf, "%s: \"%s\" was null in JSON", a1->name, path);
             *a1->err = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
@@ -114,14 +114,14 @@ extern "C" bool sub_1413e82a0(
         }
     } else {
         if (!a5) {
-            FixedText512_Format(a1->err_buf, "%s: \"%s\" not found in JSON", a1->name, a2);
+            FixedText512_Format(a1->err_buf, "%s: \"%s\" not found in JSON", a1->name, path);
             *a1->err = 0x1000000010001ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, a2);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, path);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, a2);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, path);
                 }
             }
         }

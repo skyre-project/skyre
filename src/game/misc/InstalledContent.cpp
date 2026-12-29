@@ -107,9 +107,9 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" unsigned int BSTArray_BSPlatform_ContentId_push_back(void* self, void* rec);  // 14058f0e0
-extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
-extern "C" char sub_140a68d10(void* a1, void* a2);
-extern "C" long long IsContentEnabled(void* a1, void* a2);  // 140a69070
+extern "C" void* GetCreationClubContentId(void* self, const char* path);  // 1406041b0
+extern "C" char sub_140a68d10(void* self, void* a2);
+extern "C" long long IsContentEnabled(void* self, void* rec);  // 140a69070
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
 extern "C" long long sub_141256d90(void* self, void* arr1, void* arr2, char flag, void* cb);

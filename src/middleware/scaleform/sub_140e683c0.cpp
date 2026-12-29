@@ -19,20 +19,21 @@ static_assert(sizeof(Struct_140e683c0_a1) == 0xA0, "Struct_140e683c0_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* crt_memcpy(void*, const void*, size_t);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e683c0(GFxMeshSet* self, char keyCat, const void* keyData, unsigned int length, GFxCharacter* inst) {
     self->pInstance = inst;
     int unk99 = ((Struct_140e683c0_a1*)self)->unk99;
-    unsigned int v8 = length;
+    unsigned int size = length;
     *(char*)&self->unk98 = keyCat;
     if (length != (unsigned int)unk99) {
         if ((unsigned char)unk99 > 0xE)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkA0);
-        if (v8 > 0xE)
-            self->unkA0 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)self, v8, nullptr);
-        ((Struct_140e683c0_a1*)self)->unk99 = (char)v8;
+        if (size > 0xE)
+            self->unkA0 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (char*)self, size, nullptr);
+        ((Struct_140e683c0_a1*)self)->unk99 = (char)size;
     }
     void* unk9A = ((Struct_140e683c0_a1*)self)->unk9A;
-    if (v8 > 0xE)
+    if (size > 0xE)
         unk9A = self->unkA0;
-    return crt_memcpy(unk9A, keyData, v8);
+    return crt_memcpy(unk9A, keyData, size);
 }

@@ -43,17 +43,17 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
-extern "C" char* bnet_FixedString_assign_4b6e0(char* a1, char* a2);  // 14134b6e0
+extern "C" char* bnet_FixedString_assign_4b6e0(char* self, char* other);  // 14134b6e0
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" void ConvertCollectionMediaUploadStatusResponse(const char* a1, long long a2, char* a3, char* a4);  // 1413fe710
+extern "C" void ConvertCollectionMediaUploadStatusResponse(const char* json, long long media, char* error, char* request);  // 1413fe710
 
-extern "C" void bnet_Request_KeepResponse_4c0c0(void* a1, void* a2);  // 14134c0c0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_Request_KeepResponse_4c0c0(void* self, void* response);  // 14134c0c0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void* fk11_ctor(void* self);  // 14134b500
-extern "C" void* sub_14134b7b0(void* a1, void* a2);
+extern "C" void* sub_14134b7b0(void* self, void* other);
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" long long DAT_143356368;

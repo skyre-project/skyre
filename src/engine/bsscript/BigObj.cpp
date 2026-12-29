@@ -16,9 +16,9 @@ extern "C" __int64 EmptyFunction_b7ae0(__int64, __int64);  // 1409b7ae0
 extern "C" void EmptyFunction_b7af0(void*, void*);  // 1409b7af0
 extern "C" void EmptyFunction_b7b00(void*, void*);  // 1409b7b00
 extern "C" void EmptyFunction_b7b20(void*, void*);  // 1409b7b20
-extern "C" __int64 BSScriptEntryArray_Clear(char* a1, __int64 (*a2)(__int64, __int64), bool a3);  // 1409eb380
-extern "C" __int64 sub_1409eb540(char* self, void (*a2)(void*, void*), bool a3);
-extern "C" void BSTScatterTable_Clear_ec8a0(void* a1);  // 1409ec8a0
+extern "C" __int64 BSScriptEntryArray_Clear(char* self, __int64 (*destroyEntry)(__int64, __int64), bool freeStorage);  // 1409eb380
+extern "C" __int64 sub_1409eb540(char* self, void (*releaseEntry)(void*, void*), bool freeArray);
+extern "C" void BSTScatterTable_Clear_ec8a0(void* self);  // 1409ec8a0
 extern "C" void MainObj_dtor(void* self);  // 1409ed5d0
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 140cde810

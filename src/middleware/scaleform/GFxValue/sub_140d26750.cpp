@@ -7,7 +7,7 @@
 #include "global_names.h"
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long a4);  // 140d0df40
+extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long environment);  // 140d0df40
 extern "C" char DAT_141a23588[];
 
 namespace {
@@ -38,10 +38,10 @@ __forceinline void rel(char* p) {
 }
 }
 
-extern "C" unsigned char sub_140d26750(char* object /* src: GUESS (low) */, unsigned char* out /* src: GUESS (medium) */, long long a3, long long a4, int a5, int a6, long long methodName /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_140d26750(char* object /* src: GUESS (low) */, unsigned char* out /* src: GUESS (medium) */, long long target /* src: GUESS (low) */, long long environment /* src: GUESS (medium) */, int a5, int stackTop /* src: GUESS (low) */, long long methodName /* src: GUESS (medium) */) {
     Out o;
     unsigned char r = 0;
-    GASValue_ToFunction(object, (long long*)&o, a4);
+    GASValue_ToFunction(object, (long long*)&o, environment);
     if (out) {
         GASValue_DropRefs(out);
         *out = 0;
@@ -49,13 +49,13 @@ extern "C" unsigned char sub_140d26750(char* object /* src: GUESS (low) */, unsi
     if (o.a) {
         Obj obj;
         obj.i1 = a5;
-        obj.i2 = a6;
+        obj.i2 = stackTop;
         obj.p1 = (char*)out;
-        obj.p2 = a3;
+        obj.p2 = target;
         obj.flags = 0;
         obj.lo = 0;
         obj.hi = 0;
-        obj.p4 = a4;
+        obj.p4 = environment;
         obj.vt = GASFnCall_vftable;
         (*(void (**)(char*, void*, long long, long long))(*(char**)o.a + 0x50))((char*)o.a, &obj, o.b, methodName);
         obj.vt = GASFnCall_vftable;

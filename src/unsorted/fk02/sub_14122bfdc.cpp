@@ -3,7 +3,7 @@
 #include "types/MovementHandlerAgentSpeedPassThrough.h"
 struct MovementHandlerAgentSpeedPassThrough;
 struct Opaque_14122bfdc_a1;
-extern "C" MovementHandlerAgentSpeedPassThrough* MovementHandlerAgentSpeedPassThrough_dtor(void* a1, char a2);  // 14122bff0
+extern "C" MovementHandlerAgentSpeedPassThrough* MovementHandlerAgentSpeedPassThrough_dtor(void* self, char flags);  // 14122bff0
 
 extern "C" MovementHandlerAgentSpeedPassThrough* sub_14122bfdc(Opaque_14122bfdc_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return MovementHandlerAgentSpeedPassThrough_dtor((char*)subobject - 0x18, deleteFlags);

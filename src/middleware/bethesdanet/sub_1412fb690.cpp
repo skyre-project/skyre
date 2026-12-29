@@ -21,10 +21,10 @@ struct Hold {
 };
 }
 
-extern "C" void* sub_1412fb690(Struct_1412fb690_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412fb690(Struct_1412fb690_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Hold h;
     void* unk08 = self->unk08;
-    long long* r = (long long*)bnet_std_Functional_ctor_f82d0(&h, &unk08, a3, a4);
+    long long* r = (long long*)bnet_std_Functional_ctor_f82d0(&h, &unk08, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

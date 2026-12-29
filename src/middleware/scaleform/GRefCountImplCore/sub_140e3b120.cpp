@@ -21,12 +21,12 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(void*);  // 140dfeaf0
 extern "C" void* GFxTextAllocator_AllocateTextFormat(void*, void*);  // 140dfe290
 extern "C" void GFxTextFormat_dtor(void*);  // 140d403b0
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void** sub_140e3b120(GFxStyledText* t, Struct_140e3b120_p2* p2) {
+extern "C" void** sub_140e3b120(GFxStyledText* t, Struct_140e3b120_p2* table /* src: GUESS (medium) */) {
     *(void* volatile*)t = vtbl_1418ef390;
     *(void**)t = vtbl_141a3ed20;
     t->RefCount = 1;
-    if (p2) (*(volatile unsigned int*)&p2->unk08)++;
-    ((void**)t)[2] = p2;
+    if (table) (*(volatile unsigned int*)&table->unk08)++;
+    ((void**)t)[2] = table;
     ((void**)t)[3] = 0;
     ((void**)t)[4] = 0;
     ((void**)t)[5] = 0;
@@ -43,7 +43,7 @@ extern "C" void** sub_140e3b120(GFxStyledText* t, Struct_140e3b120_p2* p2) {
     loc.b = 0;
     loc.c = 0;
     loc.d = 0;
-    void* r = GFxTextAllocator_AllocateParagraphFormat(p2, &loc);
+    void* r = GFxTextAllocator_AllocateParagraphFormat(table, &loc);
     unsigned* old = (unsigned*)((void**)t)[6];
     if (old && (*old += -1, *old == 0)) {
         GFxTextParagraphFormat_FreeTabStops(old);
@@ -51,7 +51,7 @@ extern "C" void** sub_140e3b120(GFxStyledText* t, Struct_140e3b120_p2* p2) {
     }
     ((void**)t)[6] = r;
     GFxTextParagraphFormat_FreeTabStops(&loc);
-    void* r2 = GFxTextAllocator_AllocateTextFormat(p2, &p2->unk38);
+    void* r2 = GFxTextAllocator_AllocateTextFormat(table, &table->unk38);
     old = (unsigned*)((void**)t)[7];
     if (old && (*old += -1, *old == 0)) {
         GFxTextFormat_dtor(old);

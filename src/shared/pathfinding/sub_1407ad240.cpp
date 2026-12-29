@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_1407ad240_entry) == 0x10, "Struct_1407ad240_entry la
 
 struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
-extern "C" long long* BSTSmartPointer_assign_aca60(void* a1, void* a2);  // 1407aca60
+extern "C" long long* BSTSmartPointer_assign_aca60(void* dst, void* src);  // 1407aca60
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 namespace {

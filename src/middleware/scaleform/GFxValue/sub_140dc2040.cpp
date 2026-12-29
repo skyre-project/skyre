@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140dc2040_name) == 0x20, "Struct_140dc2040_name layo
 }
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* ScopeFunctionTimer_ctor(char* a1, void* a2, unsigned int a3, unsigned int a4, unsigned int a5);  // 140de72c0
-extern "C" char* GFxLogBase_GASFnCall_LogScriptWarning(char* a1, __int64 a2, ...);  // 140dc2d80
+extern "C" char* GFxLogBase_GASFnCall_LogScriptWarning(char* self, __int64 format, ...);  // 140dc2d80
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
@@ -64,7 +64,7 @@ extern "C" void ScopeFunctionTimer_dtor(void* a1);  // 140de7760
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
-extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* a2, const unsigned char* a3, char* a4);  // 140cf3700
+extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a1, void* env, const unsigned char* a3, char* tag);  // 140cf3700
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {

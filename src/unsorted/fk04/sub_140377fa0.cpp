@@ -5,9 +5,9 @@
 struct PlayerCharacter;
 struct ProcessLists;
 
-extern "C" int sub_140382b20(void* a1);
+extern "C" int sub_140382b20(void* self);
 extern "C" void sub_14074c2f0(PlayerCharacter* a);
-extern "C" void* ProcessLists_IterateMobs(ProcessLists* a1, void* a2);  // 14077ece0
+extern "C" void* ProcessLists_IterateMobs(ProcessLists* self, void* a2);  // 14077ece0
 
 extern "C" char vtbl_141841b38[];
 extern "C" char* DAT_14219ded8;

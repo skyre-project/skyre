@@ -3,7 +3,7 @@
 extern "C" void InitHashTableBuckets(void*, long long, long long);  // 140c67200
 
 struct Opaque_140c66240_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c66240(Opaque_140c66240_a1* a1, long long a2, long long a3) {
-    InitHashTableBuckets(a1, a2, a3);
+extern "C" void* sub_140c66240(Opaque_140c66240_a1* a1, long long buffer /* src: GUESS (medium) */, long long byteSize /* src: GUESS (medium) */) {
+    InitHashTableBuckets(a1, buffer, byteSize);
     return a1;
 }

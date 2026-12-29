@@ -9,13 +9,13 @@ struct Opaque_14103b290_self;
 
 extern "C" unsigned char DAT_1420d1510[];
 
-extern "C" void BC6H_QuantizeEndPts(void* a1, void* a2, int* a3);  // 14103d3d0
-extern "C" void BC7EncodePartitionIndices(void* a1, void* a2, int* a3, void* a4, float* a5);  // 14103ce40: BC7EncodePartitionIndices
-extern "C" void FixupBC7SubsetEndpoints(void* a1, int* a2, void* a3);  // 14103cad0
-extern "C" bool ValidateCompressedBlockEndpointBits(void* a1, int* a2);  // 14103b670: ValidateCompressedBlockEndpointBits
-extern "C" void DirectX_TransformInverse(int* a1, const void* a2, unsigned int a3);  // 141047520
-extern "C" void sub_14103c730(void* a1, void* a2, void* a3, long long a4, long long a5);  // ProcessSlotRecords
-extern "C" void BC6H_EmitBlock(void* a1, void* a2, int* a3, void* a4);  // 14103d6f0
+extern "C" void BC6H_QuantizeEndPts(void* a1, void* params, int* quantized);  // 14103d3d0
+extern "C" void BC7EncodePartitionIndices(void* a1, void* block, int* colors, void* indices, float* errors);  // 14103ce40: BC7EncodePartitionIndices
+extern "C" void FixupBC7SubsetEndpoints(void* modeInfo, int* endpoints, void* indices);  // 14103cad0
+extern "C" bool ValidateCompressedBlockEndpointBits(void* fmt, int* comps);  // 14103b670: ValidateCompressedBlockEndpointBits
+extern "C" void DirectX_TransformInverse(int* ends, const void* precision, unsigned int isSigned);  // 141047520
+extern "C" void sub_14103c730(void* a1, void* src, void* floats, long long a4, long long a5);  // ProcessSlotRecords
+extern "C" void BC6H_EmitBlock(void* block, void* params, int* ends, void* indices);  // 14103d6f0
 
 extern "C" void sub_14103db30(Opaque_14103b290_self* ctx /* src: GUESS (low) */, float* state /* src: GUESS (low) */) {
     unsigned char mode = ((unsigned char*)state)[5];  // src: GUESS (medium) byte selects table row

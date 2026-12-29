@@ -44,8 +44,8 @@ struct LookupPair {
     long long b;
 };
 
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
-extern "C" void GFxStyledText_GetParagraphByIndex(long long p1, LookupPair* out, unsigned long long, long long* out2);  // 140e41280
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);
+extern "C" void GFxStyledText_GetParagraphByIndex(long long self, LookupPair* out, unsigned long long, long long* out2);  // 140e41280
 
 extern "C" long long sub_140e4d950(GFxTextDocView* self /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, unsigned long long* outType /* src: GUESS (medium) */) {
     unsigned long long index64 = index;  // src: GUESS (medium)

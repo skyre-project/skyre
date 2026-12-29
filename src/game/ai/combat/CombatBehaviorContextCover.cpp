@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1408d3180_tlsObj) == 0x160, "Struct_1408d3180_tlsObj
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" bool Actor_IsPointInViewCone(Actor* self, void* p, float a3);  // 1406a3290
 extern "C" bool CombatCoverUtilities_CheckCoverSafe(void* a1, void* a2);  // 140815060
-extern "C" void sub_1408f2180(void* a1, void* outMin, void* outMax);
+extern "C" void sub_1408f2180(void* self, void* outMin, void* outMax);
 extern "C" __declspec(thread) char* tls_6a0;
 namespace {
 

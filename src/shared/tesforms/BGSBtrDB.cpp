@@ -49,10 +49,10 @@ struct Struct_1405108c0_unk00 {
 static_assert(sizeof(Struct_1405108c0_unk00) == 0x10, "Struct_1405108c0_unk00 layout");
 }
 extern "C" int BGSTerrainUtils_BuildMeshFileName(void* buf, unsigned int size, const char* p, short a4, short a5, int a3);
-extern "C" void* BGSBtrDB_DBTraits_ArgsType_ctor(void* out, BGSTerrainNode* a2, int a3, short a4, short a5);
+extern "C" void* BGSBtrDB_DBTraits_ArgsType_ctor(void* out, BGSTerrainNode* owner, int a3, short a4, short a5);
 extern "C" void* BSResource_ID_ctor(void* self, const void* arg);
 extern "C" bool BSResource_EntryDB_GetEntry(void* self, void* p, void* out, bool flag);
-extern "C" int sub_1405152e0(void* self, const char* buf, void* v, void* a1, int zero, const void* v11);
+extern "C" int sub_1405152e0(void* self, const char* buf, void* v, void* holderRef, int zero, const void* taskHandle);
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);
 extern "C" void BSResource_ReleaseEntryRef_14e00(QueuedTerrainDowngradeLink* entry);
 extern "C" void* DAT_142079500;

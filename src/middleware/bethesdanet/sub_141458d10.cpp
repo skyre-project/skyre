@@ -16,11 +16,11 @@ extern "C" void std_vector_dtor_59ba0(void*);  // 141459ba0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b10480[];
 
-extern "C" void* sub_141458d10(Struct_141458d10_a1* a1, int a2) {
-    bnet_FixedVector_clear_59c40(&a1->unk10);
-    std_vector_dtor_59ba0(&a1->unk10);
-    a1->unk00 = bnet_CustomData_Value_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x2830);
-    return a1;
+extern "C" void* sub_141458d10(Struct_141458d10_a1* self /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
+    bnet_FixedVector_clear_59c40(&self->unk10);
+    std_vector_dtor_59ba0(&self->unk10);
+    self->unk00 = bnet_CustomData_Value_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x2830);
+    return self;
 }

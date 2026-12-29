@@ -17,8 +17,8 @@ extern "C" void bnet_SharedMutex_lock_shared(void* lock);  // 141382200: Acquire
 extern "C" void bnet_SharedMutex_unlock_shared(void* lock);  // 141382260: ReleaseSRWLockShared
 extern "C" void* bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void* self);  // 1412ed570
 extern "C" void bnet_Connection_Touch(char* self);  // 14139adf0
-extern "C" long long bnet_Connection_ReportDisconnected(long long a1, char** a2, char* a3);  // 141397980
-extern "C" void sub_141420850(void* p, void* a2, unsigned short a3, unsigned short a4, long long a5, void* a6, void* a7, long long a8);
+extern "C" long long bnet_Connection_ReportDisconnected(long long a1, char** a2, char* callback);  // 141397980
+extern "C" void sub_141420850(void* p, void* result, unsigned short localPort, unsigned short remotePort, long long sessionId, void* body, void* payload, long long payloadSize);
 
 namespace {
 struct SharedLock {
@@ -38,14 +38,14 @@ struct alignas(16) V128 {
 };
 }
 
-extern "C" void* sub_14139acf0(Struct_14139acf0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short a3, unsigned short a4, long long a5, V128* a6, void* a7, long long a8) {
+extern "C" void* sub_14139acf0(Struct_14139acf0_a1* self /* src: GUESS (medium) */, void* proxyOut /* src: GUESS (medium) */, unsigned short localPort /* src: GUESS (medium) */, unsigned short remotePort /* src: GUESS (medium) */, long long sessionId /* src: GUESS (medium) */, V128* a6, void* payload /* src: GUESS (medium) */, long long payloadSize /* src: GUESS (medium) */) {
     SharedLock g((char*)&self->unk40);
     if (*(char*)&self->unk48) {
         bnet_Connection_Touch((char*)self);
         V128 v15 = *a6;
-        sub_141420850(self->unk30, proxyOut, a3, a4, a5, &v15, a7, a8);
+        sub_141420850(self->unk30, proxyOut, localPort, remotePort, sessionId, &v15, payload, payloadSize);
     } else {
-        bnet_Connection_ReportDisconnected((long long)self, (char**)a7, (char*)a8);
+        bnet_Connection_ReportDisconnected((long long)self, (char**)payload, (char*)payloadSize);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(proxyOut);
     }
     return proxyOut;

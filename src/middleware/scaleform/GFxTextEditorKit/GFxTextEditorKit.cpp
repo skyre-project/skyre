@@ -28,11 +28,11 @@ struct Struct_140e50d20_r2 {
 };
 static_assert(sizeof(Struct_140e50d20_r2) == 0x10, "Struct_140e50d20_r2 layout");
 }
-extern "C" unsigned int GFxTextDocView_GetBottomVScroll(GFxTextDocView* a1);  // 140e4c7b0
-extern "C" long long GFxTextDocView_GetCursorPosInLine(void* a1, unsigned int a2, float a3);  // 140e4cec0
-extern "C" unsigned int GFxTextDocView_GetLinesCount(GFxTextDocView* a1);  // 140e4da50
-extern "C" long long GFxTextDocView_GetViewRect(void* a1);  // 140e4df10
-extern "C" char GFxTextEditorKit_SetCursorPos(ScaleformTextEditState* a1, unsigned long long a2, bool a3);  // 140e536d0
+extern "C" unsigned int GFxTextDocView_GetBottomVScroll(GFxTextDocView* self);  // 140e4c7b0
+extern "C" long long GFxTextDocView_GetCursorPosInLine(void* self, unsigned int index, float a3);  // 140e4cec0
+extern "C" unsigned int GFxTextDocView_GetLinesCount(GFxTextDocView* self);  // 140e4da50
+extern "C" long long GFxTextDocView_GetViewRect(void* self);  // 140e4df10
+extern "C" char GFxTextEditorKit_SetCursorPos(ScaleformTextEditState* self, unsigned long long cursor, bool notify);  // 140e536d0
 // 140e536d0
 namespace {
 __forceinline bool bit_u8(unsigned char v, int n) {
@@ -119,10 +119,10 @@ struct Struct_140e52cb0_para {
 static_assert(sizeof(Struct_140e52cb0_para) == 0x40, "Struct_140e52cb0_para layout");
 }
 extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
-extern "C" unsigned long long GetWideStringLength_40870(const void* a1);  // 140e40870
+extern "C" unsigned long long GetWideStringLength_40870(const void* self);  // 140e40870
 extern "C" void* GFxStyledText_GetParagraphByIndex(GFxStyledText* self, void* out, unsigned long long key, void* outOff);  // 140e41280
-extern "C" long long GFxTextDocView_GetCursorPosAtPoint(void* a1, float f1, float f2);  // 140e4cd90
-extern "C" char* GFxTextDocView_SetSelection(void* a1, unsigned long long a2, unsigned long long a3);  // 140e4fe30
+extern "C" long long GFxTextDocView_GetCursorPosAtPoint(void* self, float f1, float f2);  // 140e4cd90
+extern "C" char* GFxTextDocView_SetSelection(void* self, unsigned long long a2, unsigned long long a3);  // 140e4fe30
 extern "C" int sub_140e51b90(unsigned short c);
 extern "C" int IsUnicodeWordChar(unsigned short c);  // 140e51be0
 extern "C" uint16_t DAT_141a24260[];

@@ -4,7 +4,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" char DAT_141b5a298[];
 
 // body: MUDCRAB (unmapped/support/Obja1f520.cpp)

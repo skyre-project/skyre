@@ -81,10 +81,10 @@ struct Struct_140281c10_lock {
 static_assert(sizeof(Struct_140281c10_lock) == 0x18, "Struct_140281c10_lock layout");
 }
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
-extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
+extern "C" bool ContainerItemExtra_Load(char* self, TESFile* file);  // 140155d30
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
-extern "C" char* TESContainer_AddObject(void* a1, void* a2);  // 1401e0610
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" char* TESContainer_AddObject(void* self, void* record);  // 1401e0610
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -145,20 +145,20 @@ struct ExtraData {
 };
 
 }
-extern "C" void TESContainer_InitItem(char* p1, TESBoundObject* p2);  // 1401e01d0
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
+extern "C" void TESContainer_InitItem(char* self, TESBoundObject* p2);  // 1401e01d0
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned int id);  // 140559a10
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" unsigned char REFR_LOCK_SetLocked(char* self, char on);  // 140180d30
 extern "C" void BGSOpenCloseForm_HandleActivate(char* a1, char* a2);  // 1401d9590
-extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* a1);  // 1401da110
-extern "C" void TESObjectREFR_ActivateRef(char* a1, char* a2, unsigned int a3, unsigned int a4, int a5, bool a6);  // 1402f11b0
-extern "C" char Actor_StealAlarm(char* a1, TESObjectREFR* a2, char* a3, int a4, int a5, char* a6, char a7);  // 140681de0
+extern "C" unsigned int BGSOpenCloseForm_GetOpenState(TESObjectREFR* self);  // 1401da110
+extern "C" void TESObjectREFR_ActivateRef(char* self, char* activator, unsigned int unk10, unsigned int object, int count, bool defaultProcessingOnly);  // 1402f11b0
+extern "C" char Actor_StealAlarm(char* self, TESObjectREFR* stolenRef, char* weapon, int itemCount, int fallbackValue, char* owner, char isWarningAllowed);  // 140681de0
 extern "C" unsigned char Actor_HasObjects(char* self, TESKey* a, unsigned b, unsigned c, unsigned d, void* e);  // 14068be80
-extern "C" long long LockpickingMenu_OpenLockpickingMenu(char* a1);  // 14094dc60
+extern "C" long long LockpickingMenu_OpenLockpickingMenu(char* self);  // 14094dc60
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" const char* DAT_1420ac1b8;
 extern "C" char* DAT_1431a5600;
@@ -178,7 +178,7 @@ extern "C" char* PTR_PTR_142077190[];
 extern "C" void* DAT_1431df2b0;
 extern "C" unsigned char sub_14068be80_ret(char* self, void* a, unsigned b, unsigned c, unsigned d, void* e);
 #pragma comment(linker, "/alternatename:sub_14068be80_ret=sub_14068be80")
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" char DAT_141817558[];
 extern "C" char DAT_1418177f8[];
 extern "C" char DAT_141817820[];
@@ -215,7 +215,7 @@ typedef unsigned char (*fn68be80_t)(char*, void*, unsigned, unsigned, unsigned, 
 }
 struct TESObjectCONT;
 struct Opaque_140282354_a1;
-extern "C" TESObjectCONT* TESObjectCONT_dtor_82370(TESObjectCONT* a1, char a2);  // 140282370
+extern "C" TESObjectCONT* TESObjectCONT_dtor_82370(TESObjectCONT* self, char freeFlag);  // 140282370
 struct Opaque_140282360_a1;
 
 // sub_140281550  name: TESObjectCONT::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)

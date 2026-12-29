@@ -39,9 +39,9 @@ struct Struct_140e92360_rec {
 };
 static_assert(sizeof(Struct_140e92360_rec) == 0x10, "Struct_140e92360_rec layout");
 }
-extern "C" void GArrayUnsafeBase_Reserve_8e020(void** a1, unsigned long long a2, unsigned long long a3);  // 140e8e020
+extern "C" void GArrayUnsafeBase_Reserve_8e020(void** self, unsigned long long capacity, unsigned long long extraTail);  // 140e8e020
 extern "C" void G_QuickSortSliced_8bf80(void* arr, unsigned long long lo, unsigned long long hi, void* verts);  // 140e8bf80
-extern "C" void GTessellator_decomposePath(char* a1, void* rec);  // 140e90d90
+extern "C" void GTessellator_decomposePath(char* self, void* rec);  // 140e90d90
 extern "C" void G_QuickSortSliced_GArrayUnsafeLH_POD_GTessellator_MonoChainType(void* arr, unsigned long long lo, unsigned long long hi, void* cmp);  // 140e8c970
 extern "C" unsigned char GTessellator_CmpMonoChains(void* a, void* b);  // 140e91580
 

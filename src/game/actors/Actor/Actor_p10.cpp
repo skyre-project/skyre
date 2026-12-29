@@ -146,11 +146,11 @@ extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void TESFaction_SetPCAnEnemy(char* s, char on);  // 1403b4b40
 extern "C" long long* BGSAssualtActorEvent_ctor(long long* out, char* a, char* b, long long c, unsigned char flag);  // 14052fd80
 extern "C" float Calendar_GetHour(char* self);  // 140645fe0
-extern "C" char Actor_GetIgnoreCrime(long long* param_1, int param_2, long long param_3, long long* param_4, unsigned int param_5);  // 140676930
-extern "C" void Actor_SayCrimeDialogue(char* self, int a, char* p3, char* p4, unsigned p5);  // 14067e0c0
+extern "C" char Actor_GetIgnoreCrime(long long* self, int param_2, long long volume, long long* filterRef, unsigned int baseLevel);  // 140676930
+extern "C" void Actor_SayCrimeDialogue(char* self, int a, char* countedRef, char* sourceForm, unsigned p5);  // 14067e0c0
 extern "C" void* Actor_GetCrimeTrackingFaction(char* self);  // 14067ea40
 extern "C" void Actor_SetAngryAtPlayer(char* self, unsigned char on);  // 1406864b0
-extern "C" bool Actor_GetShouldAttackActor(char* self, char* target, int a3, int a4);  // 14068c170
+extern "C" bool Actor_GetShouldAttackActor(char* self, char* target, int mode, int cacheMode);  // 14068c170
 extern "C" void Actor_AddFactionMinorCrime(long long self, unsigned a2);  // 14069c810
 extern "C" void Actor_AddFactionMajorCrime(long long self, unsigned a2);  // 14069c930
 extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(void* self, char* crime);  // 14069d730
@@ -333,7 +333,7 @@ struct Functor {
 };
 }
 struct ScrapArray_1406851b0;
-extern "C" bool Actor_CollectFollowers(Actor* a1, char* a2);  // 140684f20
+extern "C" bool Actor_CollectFollowers(Actor* self, char* a2);  // 140684f20
 extern "C" float Actor_ComputeOffsetForFollowers_85290(Actor* self, char* a2, float pad);  // 140685290
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char DAT_1417efb40[];
@@ -422,8 +422,8 @@ static_assert(sizeof(Struct_140686260_p) == 0x100, "Struct_140686260_p layout");
 }
 struct PlayerCharacter;
 extern "C" float DAT_141b5be90;
-extern "C" float* AIProcess_GetActorMountEntryPosition(void* a1);  // 140725be0
-extern "C" bhkCharacterController* AIProcess_GetCharController(void* a1);  // 140722110
+extern "C" float* AIProcess_GetActorMountEntryPosition(void* self);  // 140725be0
+extern "C" bhkCharacterController* AIProcess_GetCharController(void* self);  // 140722110
 extern "C" bool bhkCharacterController_CheckGoodPos(Actor* self, void* arg, const char* flags, bool doSecond);  // 141063e80
 extern "C" void NiPoint3_Unitize(void* v);  // 1402b6540
 namespace {
@@ -452,7 +452,7 @@ extern "C" void sub_140728730(void* p);
 extern "C" void Actor_StartDeferredKill(void* self, int a);  // 1406cc910
 extern "C" void Actor_EndDeferredKill(void* self, int a);  // 1406cc950
 extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(void*, bool);  // 14069cf00
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" char AIProcess_GetGreetingFlag(void*);  // 1406f5250
 extern "C" char TESPackage_IsInterruptPackage(TESPackage*);  // 14049c4d0
 extern "C" float AIProcess_GetAwarePlayerTimer(void*);  // 1406f35b0
@@ -469,7 +469,7 @@ extern "C" void BaseExtraList_GetExtraByType_0x54(char* a);  // 1401702b0
 extern "C" char* ExtraDataList_GetPackageStartLocation(void* self);  // 140164c50
 extern "C" void ExtraDataList_AddBadPositionExtra(char* self);  // 140169a90
 extern "C" void TESObjectREFR_SetPackageStartLocation(Actor* self, TESWorldSpace* a, TESObjectCELL* b, long long c, float f);  // 140303ba0
-extern "C" void Actor_WarpActorAndFollowers_845f0(Actor* a1, void* a2, float a3, float a4, long long a5, long long a6, unsigned char a7, unsigned char a8, unsigned char a9);  // 1406845f0
+extern "C" void Actor_WarpActorAndFollowers_845f0(Actor* self, void* a2, float a3, float a4, long long target1, long long target2, unsigned char a7, unsigned char a8, unsigned char a9);  // 1406845f0
 namespace {
 struct RelGuard {
     char* p;  // src: GUESS (medium)
@@ -754,7 +754,7 @@ struct Struct_1406b5b00_record {
 };
 static_assert(sizeof(Struct_1406b5b00_record) == 0x30, "Struct_1406b5b00_record layout");
 }
-extern "C" float Actor_CalculateCachedRadius(char* a1);  // 1406a7910
+extern "C" float Actor_CalculateCachedRadius(char* self);  // 1406a7910
 // sub_1406b5b40 -- secondary-base thunk (this = obj+0xc0): record (+0x38)->+0x50 flag bit 1 -> float at +4; else sub_1406a79d0(this-0xc0).
 namespace {
 // Struct_1406b5b40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -828,7 +828,7 @@ struct Struct_1406859f0_v2 {
 };
 static_assert(sizeof(Struct_1406859f0_v2) == 0x10, "Struct_1406859f0_v2 layout");
 }
-extern "C" float Actor_CalculateCachedForwardLength(Actor* a1);  // 1406a7b30
+extern "C" float Actor_CalculateCachedForwardLength(Actor* self);  // 1406a7b30
 // 1406a7b30
 namespace {
 __forceinline unsigned char IsBit15Clear(Struct_1406859f0_IsBit15Clear_p* p) {
@@ -852,7 +852,7 @@ extern "C" char* DAT_1421a3e00;
 extern "C" char* DAT_143242650;
 extern "C" __declspec(thread) unsigned boot_tls2a08;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" void crt_atexit(void (*fn)());  // 1415a7930
 extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -868,8 +868,8 @@ extern "C" bool TESObjectREFR_GetInteraction(Actor* self, long long* p);  // 140
 extern "C" bool RefrInteraction_GetTargetAsActor(char* self, char** out);  // 14078c890
 extern "C" void Actor_SetMountDismount(Actor* self, char flag);  // 140686420
 extern "C" void RefrInteraction_ClearInteraction(TESObjectREFR* self);  // 14078d0d0
-extern "C" void Actor_ForceUpdateCachedMovementType(Actor* a1);  // 1406ae230
-extern "C" void PlayerCharacter_Reset(long long a1);  // 14075e030
+extern "C" void Actor_ForceUpdateCachedMovementType(Actor* self);  // 1406ae230
+extern "C" void PlayerCharacter_Reset(long long self);  // 14075e030
 // 14075e030
 namespace {
 // ray-cast query object, laid out at the retail stack offsets (rbp-0x80 .. rbp+0x4f)
@@ -1140,12 +1140,12 @@ unsigned char Actor::IsArrestingActor() {
 
 // sub_1406845f0  name: Actor::WarpActorAndFollowers  // src: FO4_PDB (order: between 140684520 and 140685930; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 194, here 180)
 // sub_1406845f0 -- forwarding wrapper: when either target (p5/p6) is set, run the pre-step sub_140677370 and forward all 8 arguments to sub_140684740.
-void Actor::WarpActorAndFollowers(void* position /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, TESObjectCELL* target1 /* src: GUESS (medium) */, TESWorldSpace* target2 /* src: GUESS (medium) */, unsigned char flag7 /* src: GUESS (low) */, unsigned char flag8 /* src: GUESS (low) */, unsigned char flag9 /* src: GUESS (low) */) {
+void Actor::WarpActorAndFollowers(void* position /* src: GUESS (low) */, float heading /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, TESObjectCELL* target1 /* src: GUESS (medium) */, TESWorldSpace* target2 /* src: GUESS (medium) */, unsigned char flag7 /* src: GUESS (low) */, unsigned char flag8 /* src: GUESS (low) */, unsigned char flag9 /* src: GUESS (low) */) {
     SKD_FN(1406845f0);
     // Pre-step runs only when a target is set; it takes flag9 in place of flag7/flag8.
     if (target1 != 0 || target2 != 0) {
-        Actor_WarpTo(this, position, arg3, arg4, (long long)target1, (long long)target2, flag9);
-        this->WarpFollowers((float*)position, arg3, arg4, target1, target2, flag7, flag8);
+        Actor_WarpTo(this, position, heading, arg4, (long long)target1, (long long)target2, flag9);
+        this->WarpFollowers((float*)position, heading, arg4, target1, target2, flag7, flag8);
     }
 }
 

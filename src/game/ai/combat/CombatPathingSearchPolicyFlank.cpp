@@ -238,13 +238,13 @@ extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
-extern "C" bool CombatTargetLocationSearch_ReserveGoalLocation(char* a1, unsigned int a2);  // 140859e80
-extern "C" unsigned CombatNavmeshSearchT_AddNode_5efd0(char* a1, char* a2, char* a3);  // 14085efd0
+extern "C" bool CombatTargetLocationSearch_ReserveGoalLocation(char* self, unsigned int nodeIndex);  // 140859e80
+extern "C" unsigned CombatNavmeshSearchT_AddNode_5efd0(char* array, char* srcRecord, char* a3);  // 14085efd0
 extern "C" unsigned char CombatUtilities_CheckPathingLineOfSight(char* a1, long long a2, long long a3);  // 140869400
 extern "C" void BSTScatterTable_Insert_9c160(void* a1, void* a2, void* a3, void* a4);  // 14089c160
 extern "C" int CombatPathingGoalPolicyFlank_GetClassType();  // 14089d8a0
-extern "C" unsigned char CombatPathBuilder_CheckNavmeshPath(void* a1, void* a2, void* a3);  // 1408df400
-extern "C" bool CombatNavmeshSearch_HasReachableNavmeshPath(void* a1, long long a2, void* a3);  // 1408df670
+extern "C" unsigned char CombatPathBuilder_CheckNavmeshPath(void* self, void* startPos, void* endPos);  // 1408df400
+extern "C" bool CombatNavmeshSearch_HasReachableNavmeshPath(void* self, long long a2, void* a3);  // 1408df670
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
@@ -253,7 +253,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
@@ -261,7 +261,7 @@ extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(unsigned* self, long
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" void* crt_memset(void* a1, int Val, size_t Size);  // 1415a97f8
+extern "C" void* crt_memset(void* dest, int Val, size_t Size);  // 1415a97f8
 // 1415a97f8
 namespace {
 struct GuardAb0 {
@@ -379,7 +379,7 @@ struct Struct_14089b040_v9 {
 };
 static_assert(sizeof(Struct_14089b040_v9) == 0x5C, "Struct_14089b040_v9 layout");
 }
-extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* a1, const CombatNavmeshSearchT* a2);  // 1408e4420
+extern "C" void CombatPathingSearchPolicyStandard_InitFromActor(CombatNavmeshSearchState* self, const CombatNavmeshSearchT* combatNavmeshSearchT);  // 1408e4420
 extern "C" float MapRangeClamped(float a1, float a2, float a3, float a4, float a5);  // 1408f1b90
 extern "C" unsigned int DAT_1420a2188;
 extern "C" float DAT_1420a21d0;

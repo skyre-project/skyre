@@ -20,22 +20,22 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a27c18[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* a1, char a2) {
-    unsigned char f = a1->SetterMethod_Flags;
+extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    unsigned char f = self->SetterMethod_Flags;
     if ((f & 2) == 0) {
-        Struct_140d0c220_p* p = (Struct_140d0c220_p*)a1->SetterMethod_Function;
+        Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->SetterMethod_Function;
         if (p) {
             int rc = p->unk10;
             if ((rc & 0x3ffffff) != 0) {
                 p->unk10 = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                f = a1->SetterMethod_Flags;
+                f = self->SetterMethod_Flags;
             }
         }
     }
-    a1->SetterMethod_Function = 0;
+    self->SetterMethod_Function = 0;
     if ((f & 1) == 0) {
-        Struct_140d0c220_p* p = (Struct_140d0c220_p*)a1->SetterMethod_LocalFrame;
+        Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->SetterMethod_LocalFrame;
         if (p) {
             int rc = p->unk10;
             if ((rc & 0x3ffffff) != 0) {
@@ -44,22 +44,22 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* a1, char a2) {
             }
         }
     }
-    a1->SetterMethod_LocalFrame = 0;
-    unsigned char g = a1->GetterMethod_Flags;
+    self->SetterMethod_LocalFrame = 0;
+    unsigned char g = self->GetterMethod_Flags;
     if ((g & 2) == 0) {
-        Struct_140d0c220_p* p = (Struct_140d0c220_p*)a1->GetterMethod_Function;
+        Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->GetterMethod_Function;
         if (p) {
             int rc = p->unk10;
             if ((rc & 0x3ffffff) != 0) {
                 p->unk10 = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                g = a1->GetterMethod_Flags;
+                g = self->GetterMethod_Flags;
             }
         }
     }
-    a1->GetterMethod_Function = 0;
+    self->GetterMethod_Function = 0;
     if ((g & 1) == 0) {
-        Struct_140d0c220_p* p = (Struct_140d0c220_p*)a1->GetterMethod_LocalFrame;
+        Struct_140d0c220_p* p = (Struct_140d0c220_p*)self->GetterMethod_LocalFrame;
         if (p) {
             int rc = p->unk10;
             if ((rc & 0x3ffffff) != 0) {
@@ -68,14 +68,14 @@ extern "C" GASValueProperty* sub_140d0c220(GASValueProperty* a1, char a2) {
             }
         }
     }
-    a1->GetterMethod_LocalFrame = 0;
-    *(void**)a1 = GRefCountBaseGC_323_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+    self->GetterMethod_LocalFrame = 0;
+    *(void**)self = GRefCountBaseGC_323_vftable;
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(char*, int))crt_global_delete)((char*)a1, 0x50);
+        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x50);
     }
-    return a1;
+    return self;
 }

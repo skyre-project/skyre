@@ -27,7 +27,7 @@ struct Struct_140ec8360_owner {
 static_assert(sizeof(Struct_140ec8360_owner) == 0xB8, "Struct_140ec8360_owner layout");
 }
 extern "C" void BSResource_Table_FindOrCreateRecord(void*, void*, void*);  // 140ec83d0
-extern "C" void sub_140ec8080(void* a1, void* a2, void* a3, unsigned int a4, unsigned int a5, void* a6, unsigned char a7, char a8);
+extern "C" void sub_140ec8080(void* self, void* a2, void* a3, unsigned int a4, unsigned int a5, void* a6, unsigned char a7, char a8);
 extern "C" void sub_140ec8360(Struct_140ec8360_owner* owner /* src: GUESS (low) */, Struct_140ec9c20* key /* src: GUESS (low) */, Struct_140ec8360_record* record /* src: GUESS (medium) */) {
     // flags word at +0xc; sign bit selects the stream-info path
     int flags = record->unk0C;  // src: GUESS (medium)

@@ -20,9 +20,9 @@ extern "C" int DAT_143271428;
 extern "C" char DAT_1419f5888[];
 extern "C" char DAT_1419f5898[];
 extern "C" char DAT_1419c09c0[];
-extern "C" unsigned int hkpSimulation_reCollideAfterStepFailure(void* a1);  // 140b6dcb0
-extern "C" void hkpWorld_checkConstraintsViolated(void* a1);  // 140b5c350
-extern "C" void hkpWorldCallbackUtil_firePostCollideCallback(void* a1, float* a2);  // 140b6b7c0
+extern "C" unsigned int hkpSimulation_reCollideAfterStepFailure(void* self);  // 140b6dcb0
+extern "C" void hkpWorld_checkConstraintsViolated(void* self);  // 140b5c350
+extern "C" void hkpWorldCallbackUtil_firePostCollideCallback(void* world, float* stepInfo);  // 140b6b7c0
 
 namespace {
 __forceinline unsigned long long* Tls() {

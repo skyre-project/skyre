@@ -3,7 +3,7 @@
 #include "types/MovementTweenerAgent.h"
 struct MovementTweenerAgent;
 struct Opaque_141232ce0_a1;
-extern "C" MovementTweenerAgent* MovementTweenerAgent_dtor_32e30(MovementTweenerAgent* a1, char a2);  // 141232e30
+extern "C" MovementTweenerAgent* MovementTweenerAgent_dtor_32e30(MovementTweenerAgent* self, char deleteFlags);  // 141232e30
 
 extern "C" MovementTweenerAgent* sub_141232ce0(Opaque_141232ce0_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return MovementTweenerAgent_dtor_32e30((MovementTweenerAgent*)((char*)subobject - 0x18), deleteFlags);

@@ -2,7 +2,7 @@
 // Calls sub_1413d22f0 and returns its argument unchanged.
 extern "C" void bnet_Url_AppendSearchParams(void*, void*, void*);  // 1413d22f0
 
-extern "C" void* sub_1413d1ff0(void* object /* src: GUESS (low) */, void* a2, void* a3) {
-    bnet_Url_AppendSearchParams(object, a2, a3);
+extern "C" void* sub_1413d1ff0(void* object /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, void* query /* src: GUESS (medium) */) {
+    bnet_Url_AppendSearchParams(object, path, query);
     return object;
 }

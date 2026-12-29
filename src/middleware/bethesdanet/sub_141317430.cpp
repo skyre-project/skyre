@@ -240,8 +240,8 @@ extern "C" char DAT_141ae9d18[];
 extern "C" char DAT_141ae9d1c[];
 extern "C" char DAT_141ae9d20[];
 
-extern "C" const char* sub_141317430(int a1) {
-    switch (a1) {
+extern "C" const char* sub_141317430(int country /* src: GUESS (medium) */) {
+    switch (country) {
     case 1: return str_AF;
     case 2: return str_AX;
     case 3: return str_AL;

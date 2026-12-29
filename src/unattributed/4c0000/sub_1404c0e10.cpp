@@ -25,7 +25,7 @@ struct Struct_1404c0e10_elem {
 static_assert(sizeof(Struct_1404c0e10_elem) == 0xC, "Struct_1404c0e10_elem layout");
 }
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int n, int elemSize);  // 140ce0cd0
-extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int n, unsigned int size, unsigned int a4, unsigned int a5, unsigned int elemSize);  // 140ce0d50
+extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int n, unsigned int size, unsigned int gap, unsigned int tail, unsigned int elemSize);  // 140ce0d50
 extern "C" char* BSTArray_InitEdgeLinkRange(char** arr, unsigned from, unsigned count);  // 1404c0780
 extern "C" bool sub_1404c0e10(clib::BSTArray<void>* arr /* src: GUESS (medium) */, unsigned newSize /* src: GUESS (high) */) {
     bool ok = true;  // src: GUESS (high)

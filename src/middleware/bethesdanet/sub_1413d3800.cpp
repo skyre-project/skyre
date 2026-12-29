@@ -92,7 +92,7 @@ struct EhGuard {
 };
 }
 
-extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* a2, short a3, void* path /* src: GUESS (medium) */, int a5, char a6, char a7, char a8) {
+extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* host /* src: GUESS (low) */, short port /* src: GUESS (low) */, void* path /* src: GUESS (medium) */, int method /* src: GUESS (low) */, char a6, char hasLogTexts /* src: GUESS (low) */, char a8) {
     EhGuard g;
     self->unk00 = DAT_141aed450;
     *(char*)&self->unk0C = 0;
@@ -104,15 +104,15 @@ extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* a2, short a3, vo
     unk10->unk18 = 0;
     *(char*)&unk10->unk20 = 0;
     unk10->unk08 = unk10->unk00;
-    FixedString_Assign_OrWarn_d4f30(unk10, a2);
-    self->unkB8 = a3;
+    FixedString_Assign_OrWarn_d4f30(unk10, host);
+    self->unkB8 = port;
     *(char*)&self->unk160 = 0;
     self->unk168 = 0;
     Struct_1413d3800_r* r = (Struct_1413d3800_r*)bnet_GetGlobalContext();
     char* userAgentSource = r->unk1A70->unkB488 + 0x180;
     (*(void (**)(void*))(*(char**)userAgentSource + 0x10))(userAgentSource);
     bnet_RequestBuffers_ctor(&self->unk178);
-    self->unk3B0 = a5;
+    self->unk3B0 = method;
     self->unk3B8 = 0;
     self->unk3C0 = 0;
     self->unk3C8 = 0;
@@ -128,7 +128,7 @@ extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* a2, short a3, vo
     *(char*)&self->unk21798 = a6;
     *(char*)&self->unk217A8 = 0;
     bnet_RetryDelay_ctor(&self->unk217B0);
-    *(char*)&self->unk217C0 = a7;
+    *(char*)&self->unk217C0 = hasLogTexts;
     self->unk217D0 = 0;
     *(char*)&self->unk217D8 = 0;
     self->unk217F8 = 0;

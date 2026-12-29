@@ -55,12 +55,12 @@ struct Struct_14059cc40_a2 {
 };
 static_assert(sizeof(Struct_14059cc40_a2) == 0x40, "Struct_14059cc40_a2 layout");
 }
-extern "C" long long stbi_load_and_postprocess_8bit(char* a1, int* a2, int* a3, int* a4, unsigned int a5);  // 1405a43e0
+extern "C" long long stbi_load_and_postprocess_8bit(char* self, int* outWidth, int* outHeight, int* a4, unsigned int reqComp);  // 1405a43e0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void CreateImageOnBlurredBackground(unsigned long long* a1, void* p, unsigned int a3, int a4, unsigned int a5, int a6);  // 14059ca00
-extern "C" long long* BSScaleformImageLoader_CreateImageFromPixels(long long a1, long long* a2, long long a3, int a4, int a5);  // 141173510
+extern "C" void CreateImageOnBlurredBackground(unsigned long long* result, void* p, unsigned int width, int height, unsigned int frameWidth, int frameHeight);  // 14059ca00
+extern "C" long long* BSScaleformImageLoader_CreateImageFromPixels(long long self, long long* outPtr, long long a3, int a4, int a5);  // 141173510
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" char* DAT_14369b060;

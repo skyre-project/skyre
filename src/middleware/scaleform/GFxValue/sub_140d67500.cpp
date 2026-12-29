@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_140d67500_self) == 0x138, "Struct_140d67500_self lay
 }
 extern "C" long long GFxCharacter_UpdateViewAndPerspective(void* p);  // 140d39e90
 
-extern "C" long long sub_140d67500(GFxSprite* a1) {
-    GFxSprite* self = a1;
-    char* result = (char*)GFxCharacter_UpdateViewAndPerspective(a1);
+extern "C" long long sub_140d67500(GFxSprite* character /* src: GUESS (medium) */) {
+    GFxSprite* self = character;
+    char* result = (char*)GFxCharacter_UpdateViewAndPerspective(character);
     unsigned long long n = self->DisplayList_DisplayObjectArray_Size;
     for (unsigned long long i = 0; i < n; ++i) {
         result = (char*)(((long long*)self->DisplayList_DisplayObjectArray)[i]);

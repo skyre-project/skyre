@@ -70,10 +70,10 @@ static_assert(sizeof(Struct_140b0f910_tbl) == 0x38, "Struct_140b0f910_tbl layout
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" char* hkbContext_getWorld(void* a);  // 140acae70
-extern "C" void hkbClosestLocalFrameCollector_ctor(void* a1, const char* a2);  // 140b279a0
-extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void* a1, void* a2);  // 140b27b50
-extern "C" void hkbClosestLocalFrameCollector_setCharacterAndBone(void* a1, void* a2, uint16_t a3);  // 140b27b70
-extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" void hkbClosestLocalFrameCollector_ctor(void* self, const char* frameName);  // 140b279a0
+extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void* self, void* a2);  // 140b27b50
+extern "C" void hkbClosestLocalFrameCollector_setCharacterAndBone(void* self, void* a2, uint16_t a3);  // 140b27b70
+extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
 extern "C" float DAT_141867468;

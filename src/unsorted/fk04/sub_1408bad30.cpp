@@ -57,7 +57,7 @@ extern "C" __declspec(thread) char* tls_slot_tls6a0;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
-extern "C" void CombatBehaviorContextMelee_FinishedAttack(void* a1);  // 1408b8b40
+extern "C" void CombatBehaviorContextMelee_FinishedAttack(void* self);  // 1408b8b40
 
 namespace {
 

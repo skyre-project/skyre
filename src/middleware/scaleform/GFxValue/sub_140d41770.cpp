@@ -28,9 +28,9 @@ struct Req {
 };
 }
 
-extern "C" __int64 sub_140d41770(Opaque_140d41770_a1* a1, unsigned char a2) {
+extern "C" __int64 sub_140d41770(Opaque_140d41770_a1* self /* src: GUESS (medium) */, unsigned char idx /* src: GUESS (low) */) {
     Req f;
-    f.a2 = a2;
+    f.a2 = idx;
     f.v11 = 0;
     f.v12 = 0;
     f.v9 = 0xFFFFFFFFu;
@@ -38,8 +38,8 @@ extern "C" __int64 sub_140d41770(Opaque_140d41770_a1* a1, unsigned char a2) {
     f.v6 = 0;
     f.v8 = _mm_setzero_si128();
     _mm_storeu_si128((__m128i*)f.v10, _mm_setzero_si128());
-    GFxMovieRoot_ProcessFocusKey(a1, 5, f.v4, &f.v8);
-    s64 result = GFxMovieRoot_FinalizeProcessFocusKey(a1, &f.v8);
+    GFxMovieRoot_ProcessFocusKey(self, 5, f.v4, &f.v8);
+    s64 result = GFxMovieRoot_FinalizeProcessFocusKey(self, &f.v8);
     if (*((long long*)&f.v8 + 1))
         return GRefCountNTSImpl_Release(*((long long*)&f.v8 + 1));
     return result;

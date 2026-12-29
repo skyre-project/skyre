@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_140d66a20_v3) == 0x70, "Struct_140d66a20_v3 layout")
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, unsigned int b);  // 140d09c80
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec
 
-extern "C" void* sub_140d66a20(Struct_140d66a20_self* sprite /* src: GUESS (medium) */, const void* a2, unsigned int a3) {
+extern "C" void* sub_140d66a20(Struct_140d66a20_self* sprite /* src: GUESS (medium) */, const void* src /* src: GUESS (medium) */, unsigned int a3) {
     Struct_140d66a20_self* self = sprite;
     Struct_140d66a20_v3* unk340 = (Struct_140d66a20_v3*)self->unk340;
     if (!unk340) {
@@ -116,7 +116,7 @@ extern "C" void* sub_140d66a20(Struct_140d66a20_self* sprite /* src: GUESS (medi
         self->unk340 = unk340;
     }
     ((Struct_140d66a20_unk340*)self->unk340)->unk6C |= 3;
-    crt_memcpy(((Struct_140d66a20_unk340*)self->unk340)->unk0C, a2, (size_t)a3 * 4);
+    crt_memcpy(((Struct_140d66a20_unk340*)self->unk340)->unk0C, src, (size_t)a3 * 4);
     Struct_140d66a20_rcx* rcx = (Struct_140d66a20_rcx*)self->unk340;
     rcx->unk60 = (char*)&rcx->unk0C;
     Struct_140d66a20_r* r = (Struct_140d66a20_r*)self->unk340;

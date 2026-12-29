@@ -29,7 +29,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" long long BSScript_Variable_FromString(void* a1, void* a2);  // 1414906d0
+extern "C" long long BSScript_Variable_FromString(void* self, void* src);  // 1414906d0
 
 namespace {
 struct TagScope {

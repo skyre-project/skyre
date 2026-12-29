@@ -8,7 +8,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESForm.h"
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
-extern "C" unsigned long long* Actor_InitiateUseWeaponPackage(unsigned long long* a1, char* a2, char* a3, char* a4, short a5, void* a6, char a7, char a8, char a9, char a10);  // 14067fd10
+extern "C" unsigned long long* Actor_InitiateUseWeaponPackage(unsigned long long* self, char* a2, char* a3, char* a4, short a5, void* a6, char a7, char a8, char a9, char a10);  // 14067fd10
 
 extern "C" bool sub_1403612e0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* reserved7 /* src: GUESS (low) */, unsigned* auiOffset /* name src: FO4_PDB */) {
     Actor* actor = nullptr;  // src: GUESS (medium) object the command acts on [retyped actor -> Actor: GUESS (confidence: low), read off the code]

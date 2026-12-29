@@ -18,10 +18,10 @@ struct Str1401143a0 {
 
 extern "C" void std_string_push_back(void* s, char ch);  // 1401143a0
 extern "C" void std_String_base_Xran(void);  // 140114ab0
-extern "C" void* std_string_insert_size_type_const_string(void* a1, unsigned long long a2, const void* a3);  // 14013fc40
+extern "C" void* std_string_insert_size_type_const_string(void* self, unsigned long long position, const void* other);  // 14013fc40
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10
-extern "C" int UI_textField_CursorX(const void* a1);  // 141610fb0
+extern "C" int UI_textField_CursorX(const void* field);  // 141610fb0
 extern "C" void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" __m128i DAT_141b5c0d0;

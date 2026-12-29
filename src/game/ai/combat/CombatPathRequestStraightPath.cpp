@@ -20,7 +20,7 @@ struct Struct_RelRef_p {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);
-extern "C" unsigned int BSTArray_Add_f9830(void* a1, void* a2, void* a3);
+extern "C" unsigned int BSTArray_Add_f9830(void* self, void* a2, void* vec3);
 struct Actor;
 struct MemoryManager;
 struct MovementControllerAI;

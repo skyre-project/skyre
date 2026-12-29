@@ -94,10 +94,10 @@ extern "C" char* hkCachedHashMap_getIterator_b59a0(char* a);  // 140ab59a0
 extern "C" char* hkCachedHashMap_hkStringMapOperations_getNext(char* a, char* b);  // 140ab59e0
 extern "C" char* hkCachedHashMap_getValue(char* a, char* b);  // 140ab5aa0
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
-extern "C" void* hkSerializeMultiMap_clear(void* a1);  // 140c603a0
+extern "C" void* hkSerializeMultiMap_clear(void* self);  // 140c603a0
 extern "C" int sub_140c60af0(char* a, char* b);
-extern "C" long long hkSerializeMultiMap_removeKey_621a0(long long* a1, unsigned long long a2);  // 140c621a0
-extern "C" __int64 hkDataObjectDict_selfDestruct(char* a1);  // 140c62ae0
+extern "C" long long hkSerializeMultiMap_removeKey_621a0(long long* self, unsigned long long key);  // 140c621a0
+extern "C" __int64 hkDataObjectDict_selfDestruct(char* self);  // 140c62ae0
 
 extern "C" void sub_140c5cfd0(Struct_140c5bc50* a1) {
     Struct_140c5bc50* v3 = a1;

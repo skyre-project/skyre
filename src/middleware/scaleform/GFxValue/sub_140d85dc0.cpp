@@ -89,7 +89,7 @@ extern "C" void GASValue_ctor_0bc90(void* p, void* a);  // 140d0bc90
 extern "C" void GASAsBroadcaster_BroadcastMessage(void* self, void* base, void* pp, int flags, int n);  // 140db8f50
 extern "C" long long GASPagedStack_GASValue_32_Pop3(long long* p);  // 140d2c850
 
-extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* environment, GFxASCharacter* asCharacter, const char* a4, int a5) {
+extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* environment, GFxASCharacter* asCharacter, const char* str /* src: GUESS (medium) */, int a5) {
     *(unsigned long long*)&environment->Stack += 0x20;
     GFxTaggedValueSlot* stack = environment->Stack;
     if ((unsigned long long)stack >= environment->Stack_pPageEnd) {
@@ -101,8 +101,8 @@ extern "C" long long sub_140d85dc0(GASMovieClipLoader* self, GASEnvironment* env
     stack->valueType = 4;
     do {
         ++position;
-    } while (a4[position]);
-    Struct_140d85dc0_v11* constStringNode = (Struct_140d85dc0_v11*)GASStringManager_CreateConstStringNode((char*)environment->StringContext_pContext->StringManager, a4, position, 0);
+    } while (str[position]);
+    Struct_140d85dc0_v11* constStringNode = (Struct_140d85dc0_v11*)GASStringManager_CreateConstStringNode((char*)environment->StringContext_pContext->StringManager, str, position, 0);
     ++constStringNode->unk10;
     *(unsigned long long*)&environment->Stack += 0x20;
     GFxTaggedValueSlot* reloadedStack = environment->Stack;

@@ -11,12 +11,12 @@ struct CleanupGuard {
 };
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_a98a0(void* out, void* pp, void* a3, unsigned long long a4);  // 1412a98a0
+extern "C" unsigned long long* bnet_std_Functional_ctor_a98a0(void* out, void* pp, void* buffer, unsigned long long room);  // 1412a98a0
 
-extern "C" unsigned long long* sub_1412af260(void* unusedArg /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1412af260(void* unusedArg /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CleanupGuard g;
     unsigned long long* savedOut = out;
-    unsigned long long* functional = bnet_std_Functional_ctor_a98a0(&g.arg, &savedOut, a3, a4);
+    unsigned long long* functional = bnet_std_Functional_ctor_a98a0(&g.arg, &savedOut, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

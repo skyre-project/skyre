@@ -55,8 +55,9 @@ extern "C" void GFxASCharacter_MoveNameHandle(Struct_140d31c00* a, void* b);  //
 extern "C" void GFxDisplayList_ReplaceDisplayObjectAtIndex(void* self, unsigned long long idx, Struct_140d31c00* a3);  // 140d3b6c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d64fa0(GFxSprite* self, GFxSprite* poldChar, Struct_140d31c00* pnewChar) {
-    long long v18[3];
+    long long pheapAddr[3];
     long long handlerCopy[6];
     unsigned char ch;
     unsigned char unk348;
@@ -77,12 +78,12 @@ extern "C" char sub_140d64fa0(GFxSprite* self, GFxSprite* poldChar, Struct_140d3
         Struct_140d64fa0_v10* oldHandlers = (Struct_140d64fa0_v10*)((Struct_140d64fa0_unk98_b*)(GASObjectInterface_ToSprite_14810(&poldChar->unk98)))->unkF8;
         if (oldHandlers) {
             if (oldHandlers->unk19) {
-                GArray_GFxFilterDesc_ctor(v18, oldHandlers);
-                GArrayData_Resize_36ed0(v18, v18[1] - 1);
+                GArray_GFxFilterDesc_ctor(pheapAddr, oldHandlers);
+                GArrayData_Resize_36ed0(pheapAddr, pheapAddr[1] - 1);
                 Struct_140d64fa0* unk00 = (Struct_140d64fa0*)pnewChar->unk00;
-                void* copiedHandlers = GArray_GFxFilterDesc_ctor(handlerCopy, v18);
+                void* copiedHandlers = GArray_GFxFilterDesc_ctor(handlerCopy, pheapAddr);
                 (((void (*)(void*, void*))unk00->unk60))(pnewChar, copiedHandlers);
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v18[0]));
+                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(pheapAddr[0]));
             } else {
                 Struct_140d64fa0* unk00 = (Struct_140d64fa0*)pnewChar->unk00;
                 void* directHandlers = GArray_GFxFilterDesc_ctor(handlerCopy, oldHandlers);

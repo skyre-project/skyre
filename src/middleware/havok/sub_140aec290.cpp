@@ -41,6 +41,7 @@ extern "C" void sub_140aee3b0(void* a, float w, void* c, long long d, bool e);
 extern "C" float DAT_141b5be28;
 extern "C" void* hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140aec290(short** trackIn /* name src: FO4_PDB */, __m128i* trackInOut /* name src: FO4_PDB */) {
     int boneCount = **trackIn;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -55,9 +56,9 @@ extern "C" void* sub_140aec290(short** trackIn /* name src: FO4_PDB */, __m128i*
     __m128i trackCopy = *trackInOut;
     sub_140aee3b0(trackIn, kFloat_1_copy10, &trackCopy, current, true);  // xmm1 = [0x141b5be28]
     hkMemoryRouter* r = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v11 = (v7 + 0xF) & 0xFFFFFFF0;
-    if (v7 > r->stack.slabSize || current + (long long)v11 != (long long)r->stack.cur || (long long)r->stack.firstNonLifoEnd == current) {
-        return hkLifoAllocator_slowBlockFree(r, (void*)current, v11);
+    int size = (v7 + 0xF) & 0xFFFFFFF0;
+    if (v7 > r->stack.slabSize || current + (long long)size != (long long)r->stack.cur || (long long)r->stack.firstNonLifoEnd == current) {
+        return hkLifoAllocator_slowBlockFree(r, (void*)current, size);
     }
     *(long long*)&r->stack.cur = current;
     return r;

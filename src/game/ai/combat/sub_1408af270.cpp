@@ -10,7 +10,7 @@ struct Struct_1408af270_self {
 };
 static_assert(sizeof(Struct_1408af270_self) == 0x10, "Struct_1408af270_self layout");
 }
-extern "C" void CombatBehaviorThread_dtor(void* param_1);  // 140872c20
+extern "C" void CombatBehaviorThread_dtor(void* self);  // 140872c20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void sub_1408af270(Struct_1408af270_self* self /* src: GUESS (medium) */) {

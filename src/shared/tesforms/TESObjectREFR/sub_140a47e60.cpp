@@ -23,7 +23,7 @@ struct TrapArgs {
 }
 
 extern "C" int DAT_14219e55c;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 
 extern "C" long long sub_140a47e60(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */,
                                    unsigned errorSourceId /* src: GUESS (low) */, TESObjectREFR* dispatcher /* src: GUESS (medium) */,

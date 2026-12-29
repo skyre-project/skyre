@@ -178,6 +178,7 @@ ActiveEffect* ActiveEffectFactory::Activate(TESObjectREFR* ctx /* src: GUESS (lo
 }
 
 // sub_1405d3ec0  name: ActiveEffectFactory::ReportAddTargetFailure  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405d3ec0: guarded vtable chain -> sprintf_s into 1 KiB buffer -> conditional sub_140991a30 dispatch.
 // static
 long long ActiveEffectFactory::ReportAddTargetFailure(void* object) {
@@ -201,8 +202,8 @@ long long ActiveEffectFactory::ReportAddTargetFailure(void* object) {
                             if ((int)result) {
                                 char* fmt = sMagicEffectResisted;  // src: GUESS (medium) format string
                                 long long arg = (*(long long (**)(void*))(((Struct_1405d3ec0_unk20*)arArgs->spell)->unk30 + 0x28))((char*)(arArgs->spell + 0x30));  // src: GUESS (low)
-                                void* arg2 = TESObjectREFR_GetBaseFullName((char*)target);  // src: GUESS (low)
-                                result = (unsigned int)crt_sprintf_s_18990(message, 0x400, fmt, arg2, arg);
+                                void* baseFullName = TESObjectREFR_GetBaseFullName((char*)target);  // src: GUESS (low)
+                                result = (unsigned int)crt_sprintf_s_18990(message, 0x400, fmt, baseFullName, arg);
                             }
                         }
                     }

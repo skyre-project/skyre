@@ -3,7 +3,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 
-extern "C" long long NiPointer_Release_b29d0(void* a1);  // 1401b29d0: NiPointer_Release
+extern "C" long long NiPointer_Release_b29d0(void* refSlot);  // 1401b29d0: NiPointer_Release
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c: CRT_EHVectorDestructorIterator
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50

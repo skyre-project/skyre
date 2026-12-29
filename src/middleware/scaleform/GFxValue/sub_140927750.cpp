@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140927750_v7) == 0x20, "Struct_140927750_v7 layout")
 }
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, void* args, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* obj, void* self, long long data);  // 140cf6890
-extern "C" int InventoryEntryData_GetSoulLevel(void* a1);  // 140228bc0
+extern "C" int InventoryEntryData_GetSoulLevel(void* self);  // 140228bc0
 extern "C" unsigned char CraftingSubMenus_EnchantConstructMenu_CanSelectEntry(CraftingSubMenus__EnchantConstructMenu* self, unsigned int idx, int flag);  // 140928d50
 
 namespace {

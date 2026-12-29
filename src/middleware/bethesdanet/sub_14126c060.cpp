@@ -11,11 +11,11 @@ extern "C" void std_vector_Xlen_74180(void* self);  // 141274180
 extern "C" void* std_vector_Ucopy_688d0(void* self, void* first, void* last, void* dest);  // 1412688d0
 extern "C" void* (*DAT_143356368)(size_t n);
 
-extern "C" __int64* sub_14126c060(__int64* object /* src: GUESS (low) */, __int64* a2) {
+extern "C" __int64* sub_14126c060(__int64* object /* src: GUESS (low) */, __int64* other /* src: GUESS (medium) */) {
     object[0] = 0;
     object[1] = 0;
     object[2] = 0;
-    long long n = (a2[1] - a2[0]) / 0x60;
+    long long n = (other[1] - other[0]) / 0x60;
     if (n) {
         if ((unsigned long long)n > 0x2AAAAAAAAAAAAAAull)
             std_vector_Xlen_74180(object);
@@ -26,7 +26,7 @@ extern "C" __int64* sub_14126c060(__int64* object /* src: GUESS (low) */, __int6
             object[1] = newBuffer;
             __int64 destBegin = object[0];
             object[2] = bytes + object[0];
-            object[1] = (__int64)std_vector_Ucopy_688d0(object, (void*)a2[0], (void*)a2[1], (void*)destBegin);
+            object[1] = (__int64)std_vector_Ucopy_688d0(object, (void*)other[0], (void*)other[1], (void*)destBegin);
         } catch (...) {
             std_vector_dtor_73ba0((void**)object);
             throw;

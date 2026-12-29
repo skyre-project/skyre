@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14014b5b0_a1) == 0x170, "Struct_14014b5b0_a1 layout"
 // Keyed find-or-insert/update in BSTArray<{int key; void* val}> at a1+0x168; erase (tail call sub_14014c910) when a3 is null.
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" long long BSTArray_RemoveRange_4c910(char* self, int a2, int a3);  // 14014c910
+extern "C" long long BSTArray_RemoveRange_4c910(char* self, int dstIdx, int a3);  // 14014c910
 
 namespace {
 struct Arr { char* data; unsigned cap; unsigned pad; unsigned count; };

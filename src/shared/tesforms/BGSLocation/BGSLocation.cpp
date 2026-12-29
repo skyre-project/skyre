@@ -269,7 +269,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void TESForm_dtor_e3350(void** self);  // 1401e3350
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" void BGSKeywordForm_dtor_d8600(void** a1);  // 1401d8600
+extern "C" void BGSKeywordForm_dtor_d8600(void** self);  // 1401d8600
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_14181cfd8[];
@@ -376,9 +376,9 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" char* OverrideData_ctor(char* a1);  // 14029c6e0
+extern "C" char* OverrideData_ctor(char* self);  // 14029c6e0
 extern "C" char BSTHashSet_Insert(char* a1, unsigned* key, unsigned* val, char* extra);  // 14029c0b0
-extern "C" void TESWorldSpace_SetLocationForCellKey(char* a1, unsigned int a2, unsigned long long a3);  // 140311120
+extern "C" void TESWorldSpace_SetLocationForCellKey(char* self, unsigned int key, unsigned long long value);  // 140311120
 extern "C" void TESFullName_LoadFullNameChunk(char* self, char* rec);  // 1401e83d0
 extern "C" void BSTScatterTable_Insert_9c200(char* map, char* key, void* val, char* extra);  // 14029c200
 extern "C" void BSTScatterTable_Insert_c5ad0(char* map, unsigned* key, char* val);  // 1401c5ad0
@@ -484,7 +484,7 @@ inline unsigned pushSlot(char* arrArg, int elem) {
 extern "C" char desc_1420de250[];
 extern "C" char desc_1420de380[];
 extern "C" char desc_1420e4318[];
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" void BGSKeywordForm_InitComponent(void* rcx, void* rdx);  // 1401d89d0
 extern "C" void* TESObjectREFR_GetLocationRefType(char* a);  // 140301f50
 namespace {
@@ -572,7 +572,7 @@ struct IAllocatorFunctor {
 };
 }
 extern "C" TES* DAT_1432303b8;
-extern "C" uint16_t TES_GetDeadCount(void* a1, TESNPC* a2);  // 1401a49f0
+extern "C" uint16_t TES_GetDeadCount(void* self, TESNPC* key);  // 1401a49f0
 extern "C" unsigned int Script_ClearCachedValues();  // 140340250
 extern "C" bool TESQuest_IsFormReserved(unsigned a1);  // 1403d5810
 namespace {

@@ -84,6 +84,7 @@ extern "C" void GFxActionLogger_LogScriptError(void* log, const char* fmt, ...);
 
 typedef unsigned char (*EnabledFn)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringContext, int startPc, unsigned stopPc, GFxActionLogger* logger) {
     unsigned index = 0;
     GASActionBufferData* unk10 = (GASActionBufferData*)(void*)self->pBufferData;
@@ -98,14 +99,14 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
             Struct_140d2cdd0_v14* unk18 = (Struct_140d2cdd0_v14*)&self->Dictionary;
             unsigned position = startPc + 2;
             unsigned wordCount = bytecode[startPc + 3] | ((unsigned)bytecode[startPc + 4] << 8);
-            unsigned long long v17 = wordCount;
-            if (v17 >= unk20) {
-                if (v17 >= unk18->unk10)
-                    GArrayDataBase_GASString_Reserve(unk18, unk18, v17 + (v17 >> 2));
+            unsigned long long newCapacity = wordCount;
+            if (newCapacity >= unk20) {
+                if (newCapacity >= unk18->unk10)
+                    GArrayDataBase_GASString_Reserve(unk18, unk18, newCapacity + (newCapacity >> 2));
             } else {
                 long long* trailingSlot = (long long*)(&((unsigned long long*)unk18->unk00)[unk20 - 1]);
-                unsigned long long remaining = unk20 - v17;
-                if (unk20 != v17) {
+                unsigned long long remaining = unk20 - newCapacity;
+                if (unk20 != newCapacity) {
                     do {
                         Struct_140d2cdd0_v20* v20 = (Struct_140d2cdd0_v20*)*trailingSlot;
                         if (--v20->unk10 == 0)
@@ -114,13 +115,13 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
                         --remaining;
                     } while (remaining);
                 }
-                if (v17 < (unk18->unk10 >> 1))
-                    GArrayDataBase_GASString_Reserve(unk18, unk18, v17);
+                if (newCapacity < (unk18->unk10 >> 1))
+                    GArrayDataBase_GASString_Reserve(unk18, unk18, newCapacity);
             }
-            unk18->unk08 = v17;
-            if (v17 > unk20) {
+            unk18->unk08 = newCapacity;
+            if (newCapacity > unk20) {
                 long long* cursor = (long long*)(&((unsigned long long*)unk18->unk00)[unk20]);
-                for (unsigned long long i = v17 - unk20; i; --i) {
+                for (unsigned long long i = newCapacity - unk20; i; --i) {
                     Struct_140d2cdd0_v24* v24 = (Struct_140d2cdd0_v24*)unk18->unk18;
                     *cursor++ = (long long)v24;
                     ++v24->unk10;
@@ -128,8 +129,8 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
             }
             if (wordCount) {
                 for (unsigned long long j = 0;; ++j) {
-                    unsigned char* v35 = &bytecode[position + 3];
-                    Struct_140d2cdd0_v26* stringNode = (Struct_140d2cdd0_v26*)GASStringManager_CreateStringNode_09c80(stringContext->pContext->StringManager, (const char*)v35);
+                    unsigned char* str = &bytecode[position + 3];
+                    Struct_140d2cdd0_v26* stringNode = (Struct_140d2cdd0_v26*)GASStringManager_CreateStringNode_09c80(stringContext->pContext->StringManager, (const char*)str);
                     ++stringNode->unk10;
                     long long* dictionarySlot = (long long*)(&((unsigned long long*)unk18->unk00)[j]);
                     ++stringNode->unk10;
@@ -139,7 +140,7 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
                     *dictionarySlot = (long long)stringNode;
                     if (--stringNode->unk10 == 0)
                         GASStringNode_ReleaseNode(stringNode);
-                    if (*v35) {
+                    if (*str) {
                         for (;;) {
                             if (!(position < stopPc)) {
                                 if ((*(EnabledFn*)(*(char**)logger + 8))(logger))

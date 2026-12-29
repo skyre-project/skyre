@@ -2,7 +2,7 @@
 // sub_1411a16f0: strips optional '#... ' prefix when flags at +0x150 match and dispatches via callback at +0x108 (or sub_1411a1320 if null self)
 #include "types/PngReadContext.h"
 #include "skd_ints.h"
-extern "C" int png_default_warning(PngReadContext* a1, const char* a2);  // 1411a1320
+extern "C" int png_default_warning(PngReadContext* png, const char* message);  // 1411a1320
 
 extern "C" int sub_1411a16f0(PngReadContext* readContext /* src: GUESS (medium) */, const char* message /* src: GUESS (medium) */) {
     int offset = 0;

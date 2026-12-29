@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14131ef00_v7) == 0xC, "Struct_14131ef00_v7 layout");
 }
 extern "C" long long LinkRequest_ctor(void*, void*, long long, long long);  // 1413be580
 extern "C" char DAT_143356368[];
-extern "C" long long sub_14131ef00(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_14131ef00(long long* a1, long long service /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = ((void* (*)(unsigned))(*(void**)g_bnet_ModDetails_dtor_pItem))(0x23048);
     Struct_14131ef00_v7* controlBlock = (Struct_14131ef00_v7*)a1[1];
     unsigned long long v[2] = {0, 0};
@@ -26,5 +26,5 @@ extern "C" long long sub_14131ef00(long long* a1, long long a2, long long a3) {
     long long sessionObject = *a1;
     v[1] = (unsigned long long)controlBlock;
     v[0] = sessionObject;
-    return LinkRequest_ctor(obj, v, a2, a3);
+    return LinkRequest_ctor(obj, v, service, callback);
 }

@@ -31,7 +31,7 @@ struct RefCounted {
     volatile long rc;
 };
 }
-extern "C" long long NiTimeController_ProcessClone(NiTimeController* self, long long a2);  // 140ef8900
+extern "C" long long NiTimeController_ProcessClone(NiTimeController* self, long long kCloning);  // 140ef8900
 namespace {
 // Struct_140f983f0_outC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f983f0_outC {

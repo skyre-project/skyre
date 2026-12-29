@@ -56,7 +56,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420bc9f8[];
 
-extern "C" unsigned char BSTHashMapBase_GetAt_b7860(void* a1, void* a2, void* a3);  // 1409b7860
+extern "C" unsigned char BSTHashMapBase_GetAt_b7860(void* self, void* key, void* outRef);  // 1409b7860
 extern "C" void ReleaseEntryArray_b7200(void* p);  // 1409b7200
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c

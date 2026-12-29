@@ -28,7 +28,7 @@ extern "C" char DAT_1420b32b8[];
 extern "C" unsigned DAT_14369a278;
 extern "C" void sub_14178dd40(void);
 extern "C" void sub_1417b5d30(void);
-extern "C" unsigned long long BSTScatterTable_int_InsertOrAssign(long long param_1, int* param_2, unsigned long long* param_3);  // 1404e33a0
+extern "C" unsigned long long BSTScatterTable_int_InsertOrAssign(long long self, int* key, unsigned long long* value);  // 1404e33a0
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

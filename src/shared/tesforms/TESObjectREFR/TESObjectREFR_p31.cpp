@@ -252,9 +252,9 @@ struct M3 {
 }
 extern "C" void ExtraDataList_SetSoundHandle(char* list, const SoundHandle* p);  // 140160da0
 extern "C" void ExtraDataList_GetSound(void* list, int* out);  // 140164a40
-extern "C" BGSPrimitiveBox* ExtraDataList_GetPrimitive(void* p1);  // 14016d850
-extern "C" void BaseExtraList_RemoveExtraByType(long long param_1, unsigned long long param_2);  // 14017f8b0
-extern "C" void TESObjectREFR_UpdateAddonNodeSoundsRecursive(TESObjectREFR* a1, char* a2, bool a3);  // 1402f52b0
+extern "C" BGSPrimitiveBox* ExtraDataList_GetPrimitive(void* self);  // 14016d850
+extern "C" void BaseExtraList_RemoveExtraByType(long long self, unsigned long long type);  // 14017f8b0
+extern "C" void TESObjectREFR_UpdateAddonNodeSoundsRecursive(TESObjectREFR* self, char* a2, bool inheritedRemove);  // 1402f52b0
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
 extern "C" bool BSSoundHandle_IsValid(int* self);  // 140cc9730
@@ -263,7 +263,7 @@ extern "C" bool BSSoundHandle_SetPosition_c9a30(int* self, float a, float b, flo
 extern "C" bool BSSoundHandle_NonForwardingRelease(int* self);  // 140cc9dd0
 extern "C" bool BSSoundHandle_FadeOutAndRelease(int* p, unsigned short v);  // 140cc9ee0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -342,13 +342,13 @@ struct UpdateCtx {
 extern "C" float ExtraDataList_GetLightShadowDepthBias(long long extraList /* src: GUESS (medium) */);  // 14016c9c0
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" Struct_1402ddd00* ExtraDataList_GetLight(BaseExtraList* self);  // 140164450
-extern "C" void TESObjectREFR_SetLightScale(TESObjectREFR* self, float param_2, long long param_3, long long param_4);  // 14016c830
+extern "C" void TESObjectREFR_SetLightScale(TESObjectREFR* self, float scale, long long param_3, long long param_4);  // 14016c830
 extern "C" unsigned char sub_14016cb90(void* self);
 extern "C" void* vtbl_14182a558[];
-extern "C" unsigned* ExtraDataList_GetEnableStateParent(BaseExtraList* a1, unsigned* a2);  // 140165560
+extern "C" unsigned* ExtraDataList_GetEnableStateParent(BaseExtraList* self, unsigned* out);  // 140165560
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void** BSScrapMap_TESObjectREFR_bool_dtor(char* a1);  // 140304110
+extern "C" void** BSScrapMap_TESObjectREFR_bool_dtor(char* self);  // 140304110
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 namespace {
 struct MapNode {
@@ -410,7 +410,7 @@ extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* src, unsigned*
 extern "C" char DAT_141838b88[];
 extern "C" char DAT_141838b70[];
 extern "C" void TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
-extern "C" BGSRelationship* BGSRelationship_GetRelationship(char* p1, char* p2);  // 1403a5290
+extern "C" BGSRelationship* BGSRelationship_GetRelationship(char* self, char* otherForm);  // 1403a5290
 extern "C" char DAT_141838d60[];
 extern "C" char DAT_141838d80[];
 typedef char* (*StrFn)(char*);
@@ -423,7 +423,7 @@ __forceinline const char* GetRefName(char* ref) {
     return reinterpret_cast<const char* (*)(char*)>(&TESObjectREFR_GetBaseFullName)(ref);
 }
 }
-extern "C" char* BGSLocation_FindLocationWithKeyword(char* p1, BGSKeyword* p2);  // 140299bd0
+extern "C" char* BGSLocation_FindLocationWithKeyword(char* head, BGSKeyword* apKeyword);  // 140299bd0
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, float* v);  // 1402f0ef0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" void* Actor_GetCharController(void* actor);  // 140675310

@@ -48,11 +48,11 @@ static_assert(sizeof(Struct_141293420_v15) == 0x48, "Struct_141293420_v15 layout
 
 extern "C" void std_shared_ptr_dtor_81be0(void* a1);  // 141281be0
 extern "C" void std_function_call_94300(const void*, int, void*, int, void*, void*);  // 141294300
-extern "C" void BSPlatform_BSBNETFile_OnStreamComplete(unsigned long long a1, int a2, void* a3, int a4);  // 141295d40
+extern "C" void BSPlatform_BSBNETFile_OnStreamComplete(unsigned long long key, int a2, void* a3, int a4);  // 141295d40
 extern "C" BSAsyncRequest* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
-extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* a1);  // 1412b4840
-extern "C" long long bnet_FileChunk_GetNextChunk(void* a1, void* a2, unsigned long long a3);  // 1412ed9c0
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* key);  // 1412b4840
+extern "C" long long bnet_FileChunk_GetNextChunk(void* self, void* buffer, unsigned long long size);  // 1412ed9c0
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 
 extern "C" long long DAT_141ae4400;
 extern "C" char desc_14217baf8[];

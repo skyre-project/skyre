@@ -37,14 +37,14 @@ static_assert(sizeof(Struct_1413b7e30_task) == 0x4D0, "Struct_1413b7e30_task lay
 extern "C" char DAT_1420d5040[];
 extern "C" char DAT_143356368[];
 extern "C" void sub_1413b81f0(void* self, Struct_1413b81f0* resp);
-extern "C" unsigned long long bnet_ResultFromCoreError(int a1, long long a2, long long a3);  // 1413401a0
+extern "C" unsigned long long bnet_ResultFromCoreError(int status, long long code, long long errorBody);  // 1413401a0
 extern "C" unsigned char bnet_HttpResponse_HasError(void* a);  // 1413e0e90
 extern "C" char* bnet_HttpResponse_GetJson(void* self);  // 1413e05f0
-extern "C" int bnet_JsonNode_ReadBool(void* a1, void* a2, unsigned char* a3);  // 1413e6660
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" int bnet_JsonNode_ReadBool(void* json, void* str, unsigned char* a3);  // 1413e6660
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void BethesdaNet_FreeHook(Opaque_1413b7990_mem* p);

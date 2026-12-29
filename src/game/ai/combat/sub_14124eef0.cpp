@@ -82,8 +82,8 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" long long AddUniqueEntryIndex(void* a1, void* a2, void* a3);  // 141250490
-extern "C" unsigned FindFirstMatchingEntryIndex(const void* a1, const void* a2);  // 141250010
-extern "C" void QuickSortUInt32Array(char* a1);  // 141250090
+extern "C" unsigned FindFirstMatchingEntryIndex(const void* arr, const void* key);  // 141250010
+extern "C" void QuickSortUInt32Array(char* self);  // 141250090
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0

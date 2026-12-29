@@ -126,9 +126,9 @@ struct RefPtr {
 };
 
 }
-extern "C" int NavMeshSearch_AddNode(long long a1, unsigned long long a2, float a3, void* a4, void** a5);
-extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* a1, void* a2);
-extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, NavMeshSearchNode* param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);
+extern "C" int NavMeshSearch_AddNode(long long self, unsigned long long key, float cost, void* creator, void** result);
+extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* table, void* node);
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long self, NavMeshSearchNode* hitList, NavmeshPathResult* hitArray, Struct_1404f01e0* contactArray);
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(NavMeshSearchContext* self);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);

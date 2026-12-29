@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <new>
 
-extern "C" unsigned int sub_1406036b0(void* a1, void* a2);
+extern "C" unsigned int sub_1406036b0(void* arr, void* rec);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0

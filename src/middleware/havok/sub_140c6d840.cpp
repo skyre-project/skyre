@@ -15,20 +15,20 @@ static_assert(sizeof(Struct_140c6d840_a1) == 0x2C, "Struct_140c6d840_a1 layout")
 
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" long long hkCachedHashMap_insert_b5b10(void* t, void* key, void* val);  // 140ab5b10
-extern "C" long long hkOArchive_write8u(char* a1, char a2);  // 140ab7940
+extern "C" long long hkOArchive_write8u(char* self, char byteValue);  // 140ab7940
 extern "C" void hkOArchive_writeRaw(char* a, void* b, int c);  // 140ab7e30
 extern "C" long long Writer_writeInt(char* a1, long long a2);  // 140c6d4a0
 extern "C" int hkString_strLen(void* a);  // 140aa5a90
 
-extern "C" long long sub_140c6d840(Struct_140c6d840_a1* self /* src: GUESS (medium) */, long long a2) {
-    if (!a2)
+extern "C" long long sub_140c6d840(Struct_140c6d840_a1* self /* src: GUESS (medium) */, long long key /* src: GUESS (medium) */) {
+    if (!key)
         return hkOArchive_write8u((char*)self, 3);
-    int stringIndex = (int)(intptr_t)hkCachedHashMap_getWithDefault(&self->unk20, (void*)a2, (void*)(intptr_t)-1);
+    int stringIndex = (int)(intptr_t)hkCachedHashMap_getWithDefault(&self->unk20, (void*)key, (void*)(intptr_t)-1);
     if (stringIndex != -1)
         return Writer_writeInt((char*)self, -stringIndex);
-    int v5 = hkString_strLen((void*)a2);
+    int v5 = hkString_strLen((void*)key);
     Writer_writeInt((char*)self, v5);
-    hkOArchive_writeRaw((char*)self, (void*)a2, v5);
-    return hkCachedHashMap_insert_b5b10(&self->unk20, (void*)a2,
+    hkOArchive_writeRaw((char*)self, (void*)key, v5);
+    return hkCachedHashMap_insert_b5b10(&self->unk20, (void*)key,
                                         (void*)(intptr_t)(self->unk28 + 1));
 }

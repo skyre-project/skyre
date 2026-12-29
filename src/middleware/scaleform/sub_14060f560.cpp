@@ -48,7 +48,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" void BSSystemUtility_CallVirtualSlot8(void*** a);  // 1415993d0
 extern "C" void BSSystemUtility_CallVirtualSlot17(void*** a);  // 141599430
-extern "C" void sub_14060fa80(unsigned int a1);
+extern "C" void sub_14060fa80(unsigned int state);
 
 namespace {
 struct LockGuard {
@@ -58,8 +58,8 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_14060f560(Struct_14060f560_self* a1, void* a2) {
-    Struct_14060f560_self* self = a1;
+extern "C" void sub_14060f560(Struct_14060f560_self* callback /* src: GUESS (medium) */, void* a2) {
+    Struct_14060f560_self* self = callback;
     if (!((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         char* unk38 = (char*)self->unk38;
         if (unk38) {
@@ -69,8 +69,8 @@ extern "C" void sub_14060f560(Struct_14060f560_self* a1, void* a2) {
             unk38 = (char*)self->unk38;
         }
         if (unk38) {
-            void* d = a1;
-            *(unsigned char*)&d = unk38 != (char*)a1;
+            void* d = callback;
+            *(unsigned char*)&d = unk38 != (char*)callback;
             (*(void (**)(void*, void*))(*(char**)unk38 + 0x20))(unk38, d);
             self->unk38 = nullptr;
         }
@@ -136,8 +136,8 @@ extern "C" void sub_14060f560(Struct_14060f560_self* a1, void* a2) {
         }
         char* ownCallable = (char*)self->unk38;
         if (ownCallable) {
-            void* d = a1;
-            *(unsigned char*)&d = ownCallable != (char*)a1;
+            void* d = callback;
+            *(unsigned char*)&d = ownCallable != (char*)callback;
             (*(void (**)(void*, void*))(*(char**)ownCallable + 0x20))(ownCallable, d);
             self->unk38 = nullptr;
         }

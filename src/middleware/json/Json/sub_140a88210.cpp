@@ -15,8 +15,8 @@ extern "C" long long* std_string_ctor_0cb60(long long* self, const char* s);  //
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" char Json_Value_asBool(char* a1);  // 140a80060
-extern "C" long long* Json_Value_asString(char* a1, long long* a2);  // 140a80c60
-extern "C" long long* Json_Value_find(long long** a1, const char* a2, const char* a3);  // 140a844e0
+extern "C" long long* Json_Value_asString(char* self, long long* result);  // 140a80c60
+extern "C" long long* Json_Value_find(long long** self, const char* key, const char* end);  // 140a844e0
 extern "C" __declspec(noreturn) void Json_throwLogicError(void* a1);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);

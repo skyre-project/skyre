@@ -11,6 +11,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d781d0(GFxStream* self, GFile* pinput, GFxLog* plog, GFxParseControl* pparseControl) {
     if (pinput)
         RefCountImpl_AddRef(pinput);
@@ -28,8 +29,8 @@ extern "C" void sub_140d781d0(GFxStream* self, GFile* pinput, GFxLog* plog, GFxP
     (self->ParseFlags) = parseFlags;
     (self->CurrentByte) = 0;
     if (pinput) {
-        const char* v10 = (const char*)(*(void* (**)(void*))(*(char**)pinput + 8))(pinput);
-        BSFixedString_Set((unsigned long long*)&self->FileName_pData, v10);
+        const char* str = (const char*)(*(void* (**)(void*))(*(char**)pinput + 8))(pinput);
+        BSFixedString_Set((unsigned long long*)&self->FileName_pData, str);
     } else {
         GString_Clear((unsigned long long*)&self->FileName_pData);
     }

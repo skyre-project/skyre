@@ -21,8 +21,8 @@ struct TagScope {
 }
 
 struct Opaque_1410910a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_1410910a0(Opaque_1410910a0_a1* object /* src: GUESS (low) */, char* a2) {
+extern "C" void sub_1410910a0(Opaque_1410910a0_a1* object /* src: GUESS (low) */, char* newChild /* src: GUESS (medium) */) {
     TagScope g(&core1_tlsAllocTag, 0x32);
-    hkConstraintCinfo_SetData(object, a2);
-    hkReferencedObject_RemoveReference((RefObj*)a2);
+    hkConstraintCinfo_SetData(object, newChild);
+    hkReferencedObject_RemoveReference((RefObj*)newChild);
 }

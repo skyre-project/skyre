@@ -7,13 +7,14 @@
 // Opaque_140db5780_v3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140db5780_v3;
 
-extern "C" char* GASNumberUtil_ToString(double a1, char* a2, unsigned long long a3, int a4);  // 140d0b270
+extern "C" char* GASNumberUtil_ToString(double a1, char* dst, unsigned long long sizeInBytes, int a4);  // 140d0b270
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140db5780(GASNumberObject* self, int a2) {
     char buf[0x40];
-    Opaque_140db5780_v3* v3 = (Opaque_140db5780_v3*)(GASNumberUtil_ToString(self->Value, buf, 0x40u, a2));
-    BSFixedString_Set((unsigned long long*)&self->StringValue, (char*)v3);
+    Opaque_140db5780_v3* str = (Opaque_140db5780_v3*)(GASNumberUtil_ToString(self->Value, buf, 0x40u, a2));
+    BSFixedString_Set((unsigned long long*)&self->StringValue, (char*)str);
     s64 r = ((unsigned long long)self->StringValue & 0xFFFFFFFFFFFFFFFCULL) + 0xC;
     return r;
 }

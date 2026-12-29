@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140d4c9c0_a1) == 0x8, "Struct_140d4c9c0_a1 layout");
 #pragma comment(linker, "/alternatename:sub_1415a998a=strtol")
 extern "C" long crt_strtol(char* s, char** endp, int base);  // 1415a998a
 
-extern "C" int sub_140d4c9c0(Struct_140d4c9c0_a1* a1, char** a2, char a3) {
+extern "C" int sub_140d4c9c0(Struct_140d4c9c0_a1* a1, char** a2, char isCaseSensitive /* src: GUESS (medium) */) {
     unsigned char c0 = a1->unk00;
     if ((unsigned char)(c0 - 0x30) <= 9) {
         char* EndPtr = 0;
@@ -28,7 +28,7 @@ extern "C" int sub_140d4c9c0(Struct_140d4c9c0_a1* a1, char** a2, char a3) {
     if (c0 != 0x5F)
         return -1;
     char v5 = a1->unk01;
-    if (a3) {
+    if (isCaseSensitive) {
         if (v5 != 0x6C || a1->unk02 != 0x65 || a1->unk03 != 0x76 || a1->unk04 != 0x65 || a1->unk05 != v5)
             return -1;
     } else {

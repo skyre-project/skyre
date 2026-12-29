@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 
 extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
-extern "C" __int64 sub_14148fc20(Struct_14148fc20*, u64* a2, __int64 a3, unsigned char a4);
+extern "C" __int64 sub_14148fc20(Struct_14148fc20*, u64* slot, __int64 a3, unsigned char destroy);
 
 extern "C" __int64 sub_14148fc20(Struct_14148fc20* self /* src: GUESS (low) */, u64* slot /* src: GUESS (medium) */, __int64 a3, unsigned char destroy /* src: GUESS (medium) */) {
     ScriptReferenceListNode* node = (ScriptReferenceListNode*)(*slot);  // src: GUESS (medium)

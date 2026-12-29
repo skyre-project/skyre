@@ -29,8 +29,8 @@ extern "C" void FixedString_FixedString_Move_4aca0(void* a, void* b);  // 14144a
 extern "C" void FixedString_ctor_52650(void* a, void* b);  // 141452650
 extern "C" void move_constructor_72d10(void* a, void*);  // 141472d10
 
-extern "C" void* sub_141472c40(Struct_141472c40_self* self, void* a2) {
-    Struct_141472c40_src* src = (Struct_141472c40_src*)a2;
+extern "C" void* sub_141472c40(Struct_141472c40_self* self, void* other /* src: GUESS (medium) */) {
+    Struct_141472c40_src* src = (Struct_141472c40_src*)other;
     int v = src->unk238;
     self->unk238 = v;
     if (v != 0x7fffffff) {
@@ -43,7 +43,7 @@ extern "C" void* sub_141472c40(Struct_141472c40_self* self, void* a2) {
                 return self;
             }
         } else {
-            move_constructor_72d10(self, a2);
+            move_constructor_72d10(self, other);
         }
     }
     return self;

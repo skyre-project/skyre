@@ -41,12 +41,12 @@ struct Struct_14133a7a0_v3 {
 };
 static_assert(sizeof(Struct_14133a7a0_v3) == 0x28, "Struct_14133a7a0_v3 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* a2);  // 141281040
+extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* other);  // 141281040
 extern "C" void BSPlatform_OnUserContentListed_Filtered(unsigned char a, bool b, void* c, void* d, void* e, void* f, void* g);  // 14133d630
 
-extern "C" void* sub_14133a7a0(Struct_14133a7a0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_14133a7a0(Struct_14133a7a0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char buf[0x460];
-    Struct_14133a7a0_v3* callbackParams = (Struct_14133a7a0_v3*)bnet_CallbackParams_ctor_81040(buf, a2);
+    Struct_14133a7a0_v3* callbackParams = (Struct_14133a7a0_v3*)bnet_CallbackParams_ctor_81040(buf, other);
     BSPlatform_OnUserContentListed_Filtered(((Struct_14133a7a0_unk08_2*)self->unk08->unk08)->unk0B,
                                             true,
                                             callbackParams->unk00,

@@ -26,7 +26,7 @@ static_assert(offsetof(Struct_141361870_state, unk2B8) == 0x2B8, "Struct_1413618
 static_assert(offsetof(Struct_141361870_state, unk2C0) == 0x2C0, "Struct_141361870_state unk2C0");
 }
 
-extern "C" void FixedString_Append_28a50(char* a1, const char* a2);  // 141328a50
+extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141361870(Struct_141361870_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
     Struct_141361870_state* state = (Struct_141361870_state*)self->unk23028;

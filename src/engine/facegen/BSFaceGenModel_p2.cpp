@@ -79,7 +79,7 @@ extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned long long BSFaceGenDB_TRI_Demand(const char* path, long long* pout, long long p3);  // 140427dc0
 extern "C" void BSResource_EntryQueue_Push_2ee60(char* base, char* val, unsigned int param3);  // 14042ee60
 extern "C" void BSResource_Entry_DecRef(char* p);  // 14042f1b0
-extern "C" volatile signed __int32** BSTSmartPointer_assign_35c70(volatile signed __int32** a1, volatile signed __int32* a2);  // 140435c70
+extern "C" volatile signed __int32** BSTSmartPointer_assign_35c70(volatile signed __int32** smartPtr, volatile signed __int32* newObj);  // 140435c70
 extern "C" void BSFaceGenModelMeshData_Release(char* p);  // 140435d30
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930

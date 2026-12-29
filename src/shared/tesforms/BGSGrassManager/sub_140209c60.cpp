@@ -251,7 +251,7 @@ extern "C" void BSTScatterTable_u64_u64_InsertOrAssign_0a5a0(void* table, void* 
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned int BSModelDB_DemandEntry(char* self, void* a2, char* obj, char** out, void* a5);  // 14020b970
-extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(long long param_1, long long* param_2, void** param_3, char param_4);  // 14020bd20
+extern "C" bool BSResource_EntryDB_GetOrCreateEntry_0bd20(long long cacheBase, long long* key, void** outEntry, char skipLock);  // 14020bd20
 extern "C" void sub_14020c310();
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" int MeshRequestQueue_QueueRequest(char* self, void* src, char* entry, char** owner, int bucket, Desc* desc);  // 14020ca20

@@ -111,7 +111,7 @@ struct RefSlot {
 }
 namespace {
 }
-extern "C" unsigned char BSTHashMapBase_GetAt_dda00(void* a1, void* a2, void* a3);  // 1408dda00
+extern "C" unsigned char BSTHashMapBase_GetAt_dda00(void* map, void* key, void* refs);  // 1408dda00
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 // 1415a743c

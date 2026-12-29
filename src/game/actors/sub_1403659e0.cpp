@@ -48,7 +48,7 @@ struct Struct_1403659e0_entry {
 static_assert(sizeof(Struct_1403659e0_entry) == 0x40, "Struct_1403659e0_entry layout");
 }
 extern "C" void ExtraDataList_GetFactionChangesExtra(void* a);  // 140171100
-extern "C" void ExtraFactionChanges_ExpelFromAllFactions(ExtraFactionChanges* param_1, TESNPC* param_2);  // 140185ce0
+extern "C" void ExtraFactionChanges_ExpelFromAllFactions(ExtraFactionChanges* self, TESNPC* src);  // 140185ce0
 extern "C" void FactionUtil_CopyFactionArray(void* self, void* src);  // 1401dc3e0
 extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970

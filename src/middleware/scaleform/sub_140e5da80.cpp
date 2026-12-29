@@ -86,9 +86,9 @@ struct RefObj;
 
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" void GStringLH_ctor_fd1b0(void* a1);  // 140cfd1b0
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" long long GHashSet_Add_e6a70(long long* a1, long long a2, unsigned long long** a3, unsigned long long a4);  // 140de6a70
+extern "C" void GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
+extern "C" long long GHashSet_Add_e6a70(long long* table, long long a2, unsigned long long** entry, unsigned long long hash);  // 140de6a70
 extern "C" void sub_140e5f840(void* self, unsigned long long n);
 
 extern "C" char vtbl_1418ef390[];
@@ -104,30 +104,30 @@ struct Stream {
 };
 }
 
-extern "C" void sub_140e5da80(Struct_140e5da80_a1* a1, Stream* a2, unsigned int a3) {
+extern "C" void sub_140e5da80(Struct_140e5da80_a1* stats /* src: GUESS (low) */, Stream* a2, unsigned int version /* src: GUESS (low) */) {
     unsigned int count1 = 0;
     a2->Read(&count1, 4);
     unsigned int n1 = count1;
     uint64_t loop1 = count1;
-    sub_140e5f840(&a1->unk10, count1);
+    sub_140e5f840(&stats->unk10, count1);
     if (n1) {
         uint64_t offset = 0;
         do {
             uint64_t v45 = 0;
             a2->Read(&v45, 8);
-            char* base1 = (char*)a1->unk10;
+            char* base1 = (char*)stats->unk10;
             uint64_t v46 = 0;
             *(uint64_t*)(base1 + offset) = v45;
             a2->Read(&v46, 8);
-            char* base2 = (char*)a1->unk10;
+            char* base2 = (char*)stats->unk10;
             int v37 = 0;
             *(uint64_t*)&((Struct_140e5da80_base2*)((char*)base2 + offset))->unk08 = v46;
             a2->Read(&v37, 4);
-            char* base3 = (char*)a1->unk10;
+            char* base3 = (char*)stats->unk10;
             uint64_t v47 = 0;
             ((Struct_140e5da80_base3*)((char*)base3 + offset))->unk10 = v37;
             a2->Read(&v47, 8);
-            char* base4 = (char*)a1->unk10;
+            char* base4 = (char*)stats->unk10;
             offset += 0x20;
             *(uint64_t*)(base4 + offset - 8) = v47;
             --loop1;
@@ -137,9 +137,9 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* a1, Stream* a2, unsigned int 
     unsigned int count2 = 0;
     a2->Read(&count2, 4);
     if (count2) {
-        char* self = (char*)a1;
+        char* self = (char*)stats;
         uint64_t loop2 = count2;
-        long long* mapPtr = &a1->unk28;
+        long long* mapPtr = &stats->unk28;
         do {
             uint64_t v48 = 0;
             a2->Read(&v48, 8);
@@ -177,14 +177,14 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* a1, Stream* a2, unsigned int 
             a2->Read(&v40, 4);
             obj->unk18 = v40;
 
-            if (a3 >= 9) {
+            if (version >= 9) {
                 uint64_t v49 = 0;
                 a2->Read(&v49, 8);
                 ((uint64_t*)obj)[4] = v49;
                 int v41 = 0;
                 a2->Read(&v41, 4);
                 obj->unk28 = v41;
-                if (a3 >= 0xD) {
+                if (version >= 0xD) {
                     int v42 = 0;
                     a2->Read(&v42, 4);
                     obj->unk2C = v42;
@@ -237,7 +237,7 @@ extern "C" void sub_140e5da80(Struct_140e5da80_a1* a1, Stream* a2, unsigned int 
         after_insert:
             if (val)
                 RefCountImpl_Release((RefObj*)val);
-            self = (char*)a1;
+            self = (char*)stats;
             --loop2;
         } while (loop2);
     }

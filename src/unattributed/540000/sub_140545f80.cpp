@@ -127,8 +127,8 @@ extern "C" bool BSTSmallArrayHeapAllocatorCore_Reallocate(unsigned* arr, unsigne
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Allocate(unsigned* self, unsigned a, unsigned b, unsigned c);  // 140ce26c0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
-extern "C" long long sub_140545180(char* a1, unsigned int a2, unsigned int a3);
-extern "C" void sub_140545120(char* a1, unsigned int a2, unsigned int a3);
+extern "C" long long sub_140545180(char* container, unsigned int startIndex, unsigned int count);
+extern "C" void sub_140545120(char* a1, unsigned int index, unsigned int count);
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0

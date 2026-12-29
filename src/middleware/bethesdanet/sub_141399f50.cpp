@@ -29,7 +29,7 @@ extern "C" void crt_Unlock_shared_ptr_spin_lock(void);  // 1415a6efc
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void** bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(void** self);  // 1412ed570
 extern "C" void bnet_MakeSocketTerminatedError(void* self, void* out, void* a7, void* a8);  // 1413977f0
-extern "C" void bnet_Connection_SendTo(void* obj, void** a2, long long a3, unsigned short a4, void* a5, void* p, void* a7, void* a8);  // 14139a790
+extern "C" void bnet_Connection_SendTo(void* obj, void** result, long long name, unsigned short kind, void* target, void* p, void* unk1, void* callback);  // 14139a790
 
 namespace {
 struct alignas(16) V128 {
@@ -50,7 +50,7 @@ struct RelGuard {
 };
 }
 
-extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, long long a3, unsigned short a4, void* a5, V128* a6, void* a7, void* a8) {
+extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, long long a3, unsigned short kind /* src: GUESS (medium) */, void* target /* src: GUESS (medium) */, V128* a6, void* a7, void* callback /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock();
     volatile Struct_141399f50_cb* cb = (Struct_141399f50_cb*)self->unk28;
     if (cb) {
@@ -62,11 +62,11 @@ extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium)
     crt_Unlock_shared_ptr_spin_lock();
     if (obj) {
         V128 copy = *a6;
-        bnet_Connection_SendTo(obj, proxyOut, a3, a4, a5, &copy, a7, a8);
+        bnet_Connection_SendTo(obj, proxyOut, a3, kind, target, &copy, a7, callback);
     } else {
         void* v19;
         void* errorHolder[4];
-        bnet_MakeSocketTerminatedError(self, &v19, a7, a8);
+        bnet_MakeSocketTerminatedError(self, &v19, a7, callback);
         std_shared_ptr_dtor_84e80(errorHolder);
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(proxyOut);
     }

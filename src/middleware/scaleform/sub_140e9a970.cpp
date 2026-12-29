@@ -10,7 +10,7 @@ struct Struct_rec_key_id_el {
     int unk08;  // 08
 };
 }
-extern "C" unsigned long long* G_QuickSortSliced_GArrayPagedLH_POD_GEdgeAA_TriangleType(char* a1, unsigned long long a2, unsigned long long a3, Struct_140e98530* a4);
+extern "C" unsigned long long* G_QuickSortSliced_GArrayPagedLH_POD_GEdgeAA_TriangleType(char* self, unsigned long long a2, unsigned long long a3, Struct_140e98530* comparator);
 
 // The key compares are SIGNED (retail +0x93 / +0xdc / +0x120 `cmp [key b], key a; jge`): a vertex whose key has bit
 // 31 set sorts FIRST, so the last index of a triple is the 0x40000000|style vertex that sub_140e97080 takes the

@@ -3,7 +3,7 @@
 #include "types/GCompoundShape__SPath.h"
 #include "types/GCompoundShape.h"
 #include <stdint.h>
-extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long a2);
+extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);
 // 140e2bf20
 namespace {
 struct Point2f {

@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" unsigned long long BSTArray_Push_d3c30(void* a1, void* a2);  // 1402d3c30
+extern "C" unsigned long long BSTArray_Push_d3c30(void* array, void* value);  // 1402d3c30
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

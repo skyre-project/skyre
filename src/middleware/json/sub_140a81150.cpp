@@ -4,7 +4,7 @@
 #include <new>
 #include "global_names.h"  // global names
 
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 extern "C" bool Json_Value_isUInt(void* self);  // 140a877b0
 
 extern "C" char DAT_1419b3e98[];

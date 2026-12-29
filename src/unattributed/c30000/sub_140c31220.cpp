@@ -12,9 +12,9 @@ static_assert(sizeof(Struct_140c31220_owner) == 0x10, "Struct_140c31220_owner la
 
 // Opaque_140c31220_args: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c31220_args;
-extern "C" __int64 hkAgent1nMachine_WarpTime(unsigned int*** a1, float a2, float a3, __int64* a4);  // 140c9cf10
+extern "C" __int64 hkAgent1nMachine_WarpTime(unsigned int*** track, float oldTime, float newTime, __int64* input);  // 140c9cf10
 
-extern "C" __int64 sub_140c31220(void* /*self*/, Struct_140c31220_owner* owner /* src: GUESS (low) */, float arg1 /* src: GUESS (low) */, float arg2 /* src: GUESS (low) */, Opaque_140c31220_args* args /* src: GUESS (low) */) {
+extern "C" __int64 sub_140c31220(void* /*self*/, Struct_140c31220_owner* owner /* src: GUESS (low) */, float oldTime /* src: GUESS (low) */, float newTime /* src: GUESS (low) */, Opaque_140c31220_args* args /* src: GUESS (low) */) {
     // Forwards to the callee with owner offset by 8 to reach the inner pointer field.
-    return hkAgent1nMachine_WarpTime((unsigned int***)&owner->unk08, arg1, arg2, (__int64*)args);
+    return hkAgent1nMachine_WarpTime((unsigned int***)&owner->unk08, oldTime, newTime, (__int64*)args);
 }

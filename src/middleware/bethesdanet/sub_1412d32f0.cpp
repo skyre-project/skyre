@@ -11,8 +11,8 @@ struct Struct_1412d32f0_p {
 static_assert(sizeof(Struct_1412d32f0_p) == 0x20, "Struct_1412d32f0_p layout");
 }
 
-extern "C" char* bnet_CallbackParams_ctor_d1760(char* a1, char* a2);  // 1412d1760
-extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long a1);  // 1412b4840
+extern "C" char* bnet_CallbackParams_ctor_d1760(char* self, char* other);  // 1412d1760
+extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 1412b4840
 extern "C" long long BSPlatform_OnUploadStarted(unsigned long long a1, int a2, char* a3);  // 1412d3900
 extern "C" long long BSPlatform_BSUploadRequest_OnChunkUploaded(char* a1, void* a2);  // 1412d3e60
 

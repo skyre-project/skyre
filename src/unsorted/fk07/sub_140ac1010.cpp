@@ -16,7 +16,7 @@ struct Struct_140ac1010_a1 {
 static_assert(sizeof(Struct_140ac1010_a1) == 0x18, "Struct_140ac1010_a1 layout");
 }
 
-extern "C" int* hkTrackerTypeTreeCache_newNamedNode_be2d0(char* a1, int a2, char* a3, bool a4);  // 140abe2d0
+extern "C" int* hkTrackerTypeTreeCache_newNamedNode_be2d0(char* a1, int type, char* name, bool allocName);  // 140abe2d0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_140ac1010(Struct_140ac1010_a1* typeInfo /* src: GUESS (medium) */, Opaque_140ac1010_a2* typeCache /* src: GUESS (medium) */) {

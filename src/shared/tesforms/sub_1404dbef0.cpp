@@ -155,13 +155,13 @@ extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70
 extern "C" bool BSPathingLocation_GetNavMesh(char* self, void** pp);  // 1411b6e50
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" char* BSNavmesh_QParentCell(char* a);  // 1411dee90
-extern "C" unsigned BSScrapArray_Insert_df180(char* a1, void** a2);  // 1404df180
+extern "C" unsigned BSScrapArray_Insert_df180(char* self, void** src);  // 1404df180
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(unsigned* size, void* functor, unsigned n, unsigned a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned TESObjectCELL_GetDataXandY(char* a, int* outX, int* outY);  // 1402bc660
-extern "C" bool BSPathing_DoAABBsOverlap(void* a1, float* mn, float* mx, float* a4, float* a5);  // 1411bc2c0
-extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* a1);  // 140294230
+extern "C" bool BSPathing_DoAABBsOverlap(void* self, float* mn, float* mx, float* boxBMin, float* boxBMax);  // 1411bc2c0
+extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* self);  // 140294230
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570

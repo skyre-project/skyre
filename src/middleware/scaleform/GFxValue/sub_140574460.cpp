@@ -47,22 +47,22 @@ struct RC {
 };
 }
 
-extern "C" long long sub_140574460(Struct_140574460_a1* a1, Struct_140574460_a2* a2, unsigned char* a3) {
+extern "C" long long sub_140574460(Struct_140574460_a1* menu /* src: GUESS (medium) */, Struct_140574460_a2* a2, unsigned char* a3) {
     long long result = (long long)a2->unk00;
     unsigned ecx = a2->unk00->unk18;
     if (ecx == 0) {
-        if (!((char*)a1)[0xf8] && ((char*)a1)[0xfa]) {
-            ((char*)a1)[0xfa] = 0;
-            g_pMenu = a1;
+        if (!((char*)menu)[0xf8] && ((char*)menu)[0xfa]) {
+            ((char*)menu)[0xfa] = 0;
+            g_pMenu = menu;
             BSWin32SystemUtility* p = (BSWin32SystemUtility*)BSWin32SystemUtility_func();
             *(void**)&p->unk060[20] = (void*)LoginMenu_OnLinkToSteamFailed;
             void* q = BSWin32SystemUtility_func();
             BSSystemUtility_CallVirtualSlot17((void***)q);
         }
-        result = ContentMenu_OnLoginSuccess(a1);
+        result = ContentMenu_OnLoginSuccess(menu);
     } else if (ecx == 0x59) {
-        *(unsigned short*)a1->unkFB = 0x100;
-        result = ContentMenu_ShowEULA(a1, 0);
+        *(unsigned short*)menu->unkFB = 0x100;
+        result = ContentMenu_ShowEULA(menu, 0);
         *a3 = 0;
     }
     RC* rc = (RC*)a2->unk08;

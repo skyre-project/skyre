@@ -23,17 +23,17 @@ struct Struct_140cf63c0_v5 {
 };
 static_assert(sizeof(Struct_140cf63c0_v5) == 0x78, "Struct_140cf63c0_v5 layout");
 }
-extern "C" char GASValue_SetAsObjectInterface(char* a1, char* a2);  // 140d0d810
+extern "C" char GASValue_SetAsObjectInterface(char* self, char* a2);  // 140d0d810
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" void GFxMovieRoot_ASValue2GFxValue(char* a1, void* a2, const unsigned char* a3, char* a4);  // 140cf3700
-extern "C" void GArrayDataBase_GFxValue_Reserve(long long* a1, long long a2, unsigned long long a3);  // 140cf70c0
+extern "C" void GFxMovieRoot_ASValue2GFxValue(char* a1, void* env, const unsigned char* a3, char* tag);  // 140cf3700
+extern "C" void GArrayDataBase_GFxValue_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140cf70c0
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void* GASObjectInterface_ToASObject_14790(void* self);  // 140d14790
-extern "C" void GFxValue_ReleaseManagedValue(char* a1);  // 140cf6e60
-extern "C" void GFxMovieRoot_GFxValue2ASValue(char* a1, char* a2, unsigned char* a3);  // 140cf4ee0
+extern "C" void GFxValue_ReleaseManagedValue(char* self);  // 140cf6e60
+extern "C" void GFxMovieRoot_GFxValue2ASValue(char* root, char* a2, unsigned char* scratch);  // 140cf4ee0
 extern "C" void GASValue_dtor(unsigned char* a);  // 140d0be30
-extern "C" long long GArrayDataBase_dtor_f3300(void** a1);  // 140cf3300
+extern "C" long long GArrayDataBase_dtor_f3300(void** self);  // 140cf3300
 extern "C" long long GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 
 namespace {
@@ -77,6 +77,7 @@ inline void addRef(Val* e, const Val& v) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140cf63c0(char* a1, GASFnCall* fnCall) {
     char* environment = (char*)fnCall->Env;
     char* const savedEnvironment = environment;
@@ -119,15 +120,15 @@ extern "C" long long sub_140cf63c0(char* a1, GASFnCall* fnCall) {
             v37.type = 0;
             unsigned char* argument = (unsigned char*)GASFnCall_Arg(fnCall, innerIndex);
             GFxMovieRoot_ASValue2GFxValue((char*)GASEnvironment_GetMovieRoot(environment), environment, argument, (char*)&v37);
-            unsigned long long v16 = index + 1;
+            unsigned long long newCapacity = index + 1;
             if (index + 1 >= index) {
-                if (v16 >= arr.cap) {
-                    GArrayDataBase_GFxValue_Reserve((long long*)&arr, (long long)&arr, v16 + (v16 >> 2));
+                if (newCapacity >= arr.cap) {
+                    GArrayDataBase_GFxValue_Reserve((long long*)&arr, (long long)&arr, newCapacity + (newCapacity >> 2));
                     data = arr.data;
                 }
             } else {
                 Val* releasedElement = &data[index - 1];
-                unsigned long long remaining = index - v16;
+                unsigned long long remaining = index - newCapacity;
                 if (remaining) {
                     do {
                         if (releasedElement->type & 0x40)
@@ -136,13 +137,13 @@ extern "C" long long sub_140cf63c0(char* a1, GASFnCall* fnCall) {
                         --remaining;
                     } while (remaining);
                 }
-                if (v16 < (arr.cap >> 1)) {
-                    GArrayDataBase_GFxValue_Reserve((long long*)&arr, (long long)&arr, v16);
+                if (newCapacity < (arr.cap >> 1)) {
+                    GArrayDataBase_GFxValue_Reserve((long long*)&arr, (long long)&arr, newCapacity);
                     data = arr.data;
                 }
                 environment = savedEnvironment;
             }
-            Val* newElementEnd = &data[v16];
+            Val* newElementEnd = &data[newCapacity];
             arr.size = index + 1;
             ++index;
             newElementEnd[-1].type = v37.type;

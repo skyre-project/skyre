@@ -57,8 +57,8 @@ extern "C" MenuControls* DAT_1431dfd78;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" void IAnimationGraphManagerHolder_SetGraphVariableBool(void* p1, void* p2, unsigned char p3);  // 140553560
-extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(void* p1, void* p2, float p3);  // 1405535a0
+extern "C" void IAnimationGraphManagerHolder_SetGraphVariableBool(void* self, void* variableName, unsigned char value);  // 140553560
+extern "C" bool IAnimationGraphManagerHolder_SetGraphVariable(void* self, void* graphVariableName, float value);  // 1405535a0
 extern "C" __int64 RaceSexMenu_ReleasePreloadedAssets();  // 14096ada0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

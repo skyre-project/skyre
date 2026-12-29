@@ -7,7 +7,7 @@
 struct BSGraphics__State;
 extern "C" __declspec(dllimport) int atoi(const char*);
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
-extern "C" long long sub_1415409a0(void* a1, int a2, int a3, char a4);
+extern "C" long long sub_1415409a0(void* unused, int boundsIndex, int recordIndex, char scaled);
 extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* p, unsigned int a, int b);  // 14100f7e0
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* p, unsigned int a, int b);  // 14100f8b0

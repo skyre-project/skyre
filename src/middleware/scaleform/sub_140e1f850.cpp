@@ -27,7 +27,7 @@ struct Struct_140e1f850_a1 {
 };
 static_assert(sizeof(Struct_140e1f850_a1) == 0x30, "Struct_140e1f850_a1 layout");
 }
-extern "C" long long GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30(char* a1, unsigned a2, int* a3);  // 140e1e960
+extern "C" long long GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30(char* self, unsigned position, int* out);  // 140e1e960
 
 extern "C" void sub_140e1f850(Struct_140e1f850_a1* self) {
     if (self->unk1C) {

@@ -63,13 +63,13 @@ extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, TE
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 extern "C" void PackageLocation_SetLocCell(char* a, char* b);  // 1404a3710
-extern "C" void Actor_InitiateAggroRadiusGuardPackage(Actor* a1, unsigned* a2);  // 1406801d0
-extern "C" void Actor_InitiateWarnToLeavePackage(Actor* a1, TESObjectREFR* a2, void* a3);  // 140681420
-extern "C" int Actor_GetActorAggression(char* p1);  // 14069d160
+extern "C" void Actor_InitiateAggroRadiusGuardPackage(Actor* self, unsigned* handle);  // 1406801d0
+extern "C" void Actor_InitiateWarnToLeavePackage(Actor* self, TESObjectREFR* a2, void* a3);  // 140681420
+extern "C" int Actor_GetActorAggression(char* self);  // 14069d160
 extern "C" int Actor_GetActorConfidence(Actor* self);  // 14069d1c0
 extern "C" TESPackage* AIProcess_GetPackageThatIsRunning(char* self);  // 1406e9a80
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, Actor* p3, Struct_140818d00* p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, Struct_140818d00* p4);  // 1406f5520
 extern "C" bool CheckShouldAggro(Actor* A, Actor* B);  // 14071d540
 extern "C" bool CheckShouldAvoid(Actor* A, Actor* B);  // 14071d790
 extern "C" bool CheckShouldCallTrespassAlarm(Actor* A, Actor* B);  // 14071d8c0
@@ -78,9 +78,9 @@ extern "C" bool CheckShouldReactToDeadBody(Actor* A, Actor* B);  // 14071d9d0
 extern "C" bool CheckShouldSpectate(Actor* A, Actor* B);  // 14071dad0
 extern "C" char CheckShouldWarnToLeave(Actor* A, Actor* B);  // 14071db80
 extern "C" char* AIProcess_GetRunOncePackage(char* self);  // 140721f50
-extern "C" __int64 AIProcess_AddActorToDeadBodyArray(AIProcess* a1, unsigned int* a2);  // 140727c70
+extern "C" __int64 AIProcess_AddActorToDeadBodyArray(AIProcess* self, unsigned int* value);  // 140727c70
 extern "C" void Actor_AddUniqueToFormArray(char* self, int* val);  // 1407baad0
-extern "C" void CombatManager_AddSpectatorForCombatGroup(char* a1, Actor* a2, Actor* a3);  // 1408524d0
+extern "C" void CombatManager_AddSpectatorForCombatGroup(char* self, Actor* actor, Actor* target);  // 1408524d0
 struct BSStringPool__Entry;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

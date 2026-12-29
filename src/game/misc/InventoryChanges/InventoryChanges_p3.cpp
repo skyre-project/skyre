@@ -92,7 +92,7 @@ struct Struct_14023f770_list {
 };
 static_assert(sizeof(Struct_14023f770_list) == 0x10, "Struct_14023f770_list layout");
 }
-extern "C" unsigned char InventoryChanges_RemoveWorn(InventoryChanges* a1, char* a4, void* a2v, int v10, void* v4, void* zero, bool r14);  // 140232330
+extern "C" unsigned char InventoryChanges_RemoveWorn(InventoryChanges* self, char* isEntryGone, void* object, int count, void* actor, void* zero, bool r14);  // 140232330
 namespace {
 // Struct_140235ab0_formType_f: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140235ab0_formType_f {

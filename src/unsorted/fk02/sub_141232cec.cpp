@@ -3,7 +3,7 @@
 #include "types/MovementTweenerArbiter.h"
 struct MovementTweenerArbiter;
 struct Opaque_141232cec_a1;
-extern "C" MovementTweenerArbiter* MovementTweenerArbiter_dtor_32e90(void* a1, char a2);  // 141232e90
+extern "C" MovementTweenerArbiter* MovementTweenerArbiter_dtor_32e90(void* self, char deleteFlags);  // 141232e90
 
 extern "C" MovementTweenerArbiter* sub_141232cec(Opaque_141232cec_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return MovementTweenerArbiter_dtor_32e90((char*)subobject - 0x18, deleteFlags);

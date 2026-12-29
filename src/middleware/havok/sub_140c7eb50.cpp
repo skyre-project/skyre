@@ -16,10 +16,10 @@ extern "C" void* hkpBvTreeAgent_staticGetClosestPoints(void* a, void* b, void* c
 struct Opaque_140c7eb50_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c7eb50_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c7eb50_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c7eb50(Opaque_140c7eb50_a1* a1, Opaque_140c7eb50_a2* bodyA /* src: GUESS (medium) */, Opaque_140c7eb50_a3* input /* src: GUESS (medium) */, void* a4) {
+extern "C" void* sub_140c7eb50(Opaque_140c7eb50_a1* bodyB /* src: GUESS (medium) */, Opaque_140c7eb50_a2* bodyA /* src: GUESS (medium) */, Opaque_140c7eb50_a3* input /* src: GUESS (medium) */, void* a4) {
     SymFlipArgs o;
     o.extra = a4;
     o.vt = hkpSymmetricAgentFlipCollector_vftable;
     o.f = kFloat_3p40282e38;
-    return hkpBvTreeAgent_staticGetClosestPoints(bodyA, a1, input, &o);
+    return hkpBvTreeAgent_staticGetClosestPoints(bodyA, bodyB, input, &o);
 }

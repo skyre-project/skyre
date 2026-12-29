@@ -35,13 +35,13 @@ struct Struct_140e8b1c0_a1 {
 static_assert(sizeof(Struct_140e8b1c0_a1) == 0xA8, "Struct_140e8b1c0_a1 layout");
 }
 
-extern "C" void GStrokerAA_calcBevelJoin(char* a1, float* a2, void* a3, void* a4, int a5);  // 140e87db0
-extern "C" void sub_140e887f0(char* a1, float* a2, float* a3, float a4, void* a5, char a6);
-extern "C" int GStrokerAA_calcButtJoin(char* a1, float* a2, float* a3, float a4, char* a5);  // 140e88c40
-extern "C" void GStrokerAA_calcJoinParam(char* a1, float* a2, float* a3, float* a4, void* a5, void* a6);  // 140e89060
-extern "C" void GStrokerAA_calcMiterJoin(char* a1, float* a2, void* a3, void* a4, int a5);  // 140e89ca0
-extern "C" void GStrokerAA_calcRoundCap(char* a1, float* a2, float* a3, float a4, void* a5, char a6);  // 140e8a0f0
-extern "C" void GStrokerAA_calcRoundJoin(char* a1, float* a2, void* a3, void* a4);  // 140e8a7f0
+extern "C" void GStrokerAA_calcBevelJoin(char* self, float* a2, void* a3, void* a4, int a5);  // 140e87db0
+extern "C" void sub_140e887f0(char* self, float* firstVertex, float* secondVertex, float length, void* widths, char endFlag);
+extern "C" int GStrokerAA_calcButtJoin(char* self, float* firstVertex, float* secondVertex, float length, char* strokerAAWidthsType);  // 140e88c40
+extern "C" void GStrokerAA_calcJoinParam(char* a1, float* prev, float* corner, float* next, void* widths, void* join);  // 140e89060
+extern "C" void GStrokerAA_calcMiterJoin(char* self, float* vertex, void* strokerAAWidthsType, void* joinParamType, int lineJoin);  // 140e89ca0
+extern "C" void GStrokerAA_calcRoundCap(char* self, float* a2, float* a3, float a4, void* a5, char a6);  // 140e8a0f0
+extern "C" void GStrokerAA_calcRoundJoin(char* self, float* vertex, void* strokerAAWidthsType, void* joinParamType);  // 140e8a7f0
 
 namespace {
 
@@ -75,31 +75,32 @@ struct SegState {
 
 }  // namespace
 
-extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
-    float v1 = a1->WidthLeft;
-    a1->SolidL = 0xFFFFFFFC;
-    a1->SolidR = 0xFFFFFFFD;
-    *(uint64_t*)&a1->TotalL = 0xFFFFFFFFFFFFFFFEULL;
-    float v3 = a1->WidthRight;
-    float v4 = v1;
-    float v5 = v3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* self /* src: GUESS (medium) */) {
+    float widthLeft = self->WidthLeft;
+    self->SolidL = 0xFFFFFFFC;
+    self->SolidR = 0xFFFFFFFD;
+    *(uint64_t*)&self->TotalL = 0xFFFFFFFFFFFFFFFEULL;
+    float widthRight = self->WidthRight;
+    float v4 = widthLeft;
+    float v5 = widthRight;
 
     StrokeParams sp;
-    sp.f00 = v1;
-    sp.f04 = v3;
-    if (0.0f > v1) {
+    sp.f00 = widthLeft;
+    sp.f04 = widthRight;
+    if (0.0f > widthLeft) {
         v4 = 0.0f;
         sp.f00 = 0.0f;
     }
-    if (0.0f > v3) {
+    if (0.0f > widthRight) {
         v5 = 0.0f;
         sp.f04 = 0.0f;
     }
 
-    float v6 = a1->AaWidthLeft;
-    float v7 = a1->AaWidthRight;
-    float v8 = v6 + v4;
-    float v9 = v7 + v5;
+    float aaWidthLeft = self->AaWidthLeft;
+    float aaWidthRight = self->AaWidthRight;
+    float v8 = aaWidthLeft + v4;
+    float v9 = aaWidthRight + v5;
     sp.f0C = v8;
     sp.f10 = v9;
 
@@ -113,21 +114,21 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
     else
         sp.f20 = v5 / v9;
 
-    float v10 = a1->MiterLimit;
+    float miterLimit = self->MiterLimit;
     bool b0 = v4 > 0.0f;
     sp.b34 = b0;
-    sp.f24 = v10 * v4;
-    sp.f2C = v10 * v8;
+    sp.f24 = miterLimit * v4;
+    sp.f2C = miterLimit * v8;
     bool b1 = v5 > 0.0f;
-    sp.f28 = v10 * v5;
+    sp.f28 = miterLimit * v5;
     sp.b35 = b1;
-    sp.f30 = v10 * v9;
-    sp.b36 = v6 > 0.0f;
+    sp.f30 = miterLimit * v9;
+    sp.b36 = aaWidthLeft > 0.0f;
     sp.f14 = (v9 + v8) * 0.5f;
-    sp.b37 = v7 > 0.0f;
+    sp.b37 = aaWidthRight > 0.0f;
     sp.f08 = (v4 + v5) * 0.5f;
 
-    if (b0 || b1 || (sp.b38 = b1, a1->StyleLeft != a1->StyleRight))
+    if (b0 || b1 || (sp.b38 = b1, self->StyleLeft != self->StyleRight))
         sp.b38 = true;
 
     bool b5 = v9 > v8;
@@ -138,8 +139,8 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
     else
         v13 = v9 / v8;
 
-    bool isOpen = a1->unk50 == 0;
-    uint64_t count = a1->unk30;
+    bool isOpen = self->unk50 == 0;
+    uint64_t count = self->unk30;
     sp.f18 = v13;
 
     SegState st;
@@ -147,136 +148,136 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
 
     if (!isOpen) {
         if (count >= 3) {
-            float** pages = (float**)a1->unk48;
+            float** pages = (float**)self->unk48;
             uint64_t idx2 = count - 2;
             uint64_t idx1 = count - 1;
             GStrokerAA_calcJoinParam(
-                (char*)a1,
+                (char*)self,
                 pages[idx2 >> 6] + 3 * (idx2 & 0x3F),
                 pages[idx1 >> 6] + 3 * (idx1 & 0x3F),
                 pages[0],
                 &sp,
                 &st);
 
-            pages = (float**)a1->unk48;
-            idx1 = a1->unk30 - 1;
+            pages = (float**)self->unk48;
+            idx1 = self->unk30 - 1;
             GStrokerAA_calcJoinParam(
-                (char*)a1,
+                (char*)self,
                 pages[idx1 >> 6] + 3 * (idx1 & 0x3F),
                 pages[0],
                 pages[0] + 3,
                 &sp,
                 &st);
 
-            uint64_t n = a1->unk30;
-            uint64_t startTri = a1->unk78;
+            uint64_t n = self->unk30;
+            uint64_t startTri = self->unk78;
             if (n != 0) {
                 uint64_t i = 2;
                 do {
-                    float** p = (float**)a1->unk48;
+                    float** p = (float**)self->unk48;
                     uint64_t prev = i - 1;
                     uint64_t i_mod = (i < n) ? i : (i - n);
                     uint64_t prev_mod = (prev < n) ? prev : (prev - n);
                     uint64_t cur = i - 2;
                     float* ptCur = p[cur >> 6] + 3 * (cur & 0x3F);
                     GStrokerAA_calcJoinParam(
-                        (char*)a1,
+                        (char*)self,
                         ptCur,
                         p[prev_mod >> 6] + 3 * (prev_mod & 0x3F),
                         p[i_mod >> 6] + 3 * (i_mod & 0x3F),
                         &sp,
                         &st);
 
-                    int mode = a1->LineJoin;
+                    int mode = self->LineJoin;
                     if (mode >= 0) {
                         if (mode <= 2) {
-                            GStrokerAA_calcMiterJoin((char*)a1, ptCur, &sp, &st, mode);
+                            GStrokerAA_calcMiterJoin((char*)self, ptCur, &sp, &st, mode);
                         } else if (mode == 3) {
-                            GStrokerAA_calcRoundJoin((char*)a1, ptCur, &sp, &st);
+                            GStrokerAA_calcRoundJoin((char*)self, ptCur, &sp, &st);
                         } else if (mode == 4) {
-                            GStrokerAA_calcBevelJoin((char*)a1, ptCur, &sp, &st, mode);
+                            GStrokerAA_calcBevelJoin((char*)self, ptCur, &sp, &st, mode);
                         }
                     }
-                    n = a1->unk30;
+                    n = self->unk30;
                     ++i;
                 } while (i - 2 < n);
             }
 
             uint64_t t = startTri;
             do {
-                if (t >= a1->unk78)
+                if (t >= self->unk78)
                     break;
-                uint32_t** triPages = (uint32_t**)a1->unk90;
+                uint32_t** triPages = (uint32_t**)self->unk90;
                 uint32_t* tri = triPages[t >> 8] + 3 * (uint8_t)t;
 
                 uint32_t c0 = tri[0];
                 if (c0 == 0xFFFFFFFC) {
-                    c0 = a1->SolidL;
+                    c0 = self->SolidL;
                     tri[0] = c0;
                 }
                 if (c0 == 0xFFFFFFFD) {
-                    c0 = a1->SolidR;
+                    c0 = self->SolidR;
                     tri[0] = c0;
                 }
                 if (c0 == 0xFFFFFFFE) {
-                    c0 = a1->TotalL;
+                    c0 = self->TotalL;
                     tri[0] = c0;
                 }
                 if (c0 == 0xFFFFFFFF) {
-                    tri[0] = a1->TotalR;
+                    tri[0] = self->TotalR;
                 }
 
                 uint32_t c1 = tri[1];
                 if (c1 == 0xFFFFFFFC) {
-                    c1 = a1->SolidL;
+                    c1 = self->SolidL;
                     tri[1] = c1;
                 }
                 if (c1 == 0xFFFFFFFD) {
-                    c1 = a1->SolidR;
+                    c1 = self->SolidR;
                     tri[1] = c1;
                 }
                 if (c1 == 0xFFFFFFFE) {
-                    c1 = a1->TotalL;
+                    c1 = self->TotalL;
                     tri[1] = c1;
                 }
                 if (c1 == 0xFFFFFFFF) {
-                    tri[1] = a1->TotalR;
+                    tri[1] = self->TotalR;
                 }
 
                 uint32_t c2 = tri[2];
                 if (c2 == 0xFFFFFFFC) {
-                    c2 = a1->SolidL;
+                    c2 = self->SolidL;
                     tri[2] = c2;
                 }
                 if (c2 == 0xFFFFFFFD) {
-                    c2 = a1->SolidR;
+                    c2 = self->SolidR;
                     tri[2] = c2;
                 }
                 if (c2 == 0xFFFFFFFE) {
-                    c2 = a1->TotalL;
+                    c2 = self->TotalL;
                     tri[2] = c2;
                 }
                 if (c2 == 0xFFFFFFFF) {
-                    tri[2] = a1->TotalR;
+                    tri[2] = self->TotalR;
                 }
 
                 ++t;
             } while (t - startTri < 6);
         }
     } else if (count >= 2) {
-        float halfW = (v3 + v1) * 0.5f;
-        if (a1->StartLineCap == 1) {
-            float* p0 = *(float**)a1->unk48;
+        float halfW = (widthRight + widthLeft) * 0.5f;
+        if (self->StartLineCap == 1) {
+            float* p0 = *(float**)self->unk48;
             float len = p0[2];
             p0[0] = p0[0] - ((p0[3] - p0[0]) * halfW) / len;
             float y0 = p0[1];
             float dy = ((p0[4] - y0) * halfW) / len;
             p0[2] = len + halfW;
             p0[1] = y0 - dy;
-            count = a1->unk30;
+            count = self->unk30;
         }
-        if (a1->EndLineCap == 1) {
-            float** pages = (float**)a1->unk48;
+        if (self->EndLineCap == 1) {
+            float** pages = (float**)self->unk48;
             uint64_t idxPrev = count - 2;
             float* pPrev = pages[idxPrev >> 6] + 3 * (idxPrev & 0x3F);
             uint64_t idxLast = count - 1;
@@ -288,20 +289,20 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
             pPrev[2] = halfW + pPrev[2];
         }
         {
-            float* p0 = *(float**)a1->unk48;
-            int capStart = a1->StartLineCap;
+            float* p0 = *(float**)self->unk48;
+            int capStart = self->StartLineCap;
             float len0 = p0[2];
             float* p1 = p0 + 3;
             if (capStart >= 0) {
                 if (capStart <= 1) {
-                    sub_140e887f0((char*)a1, p0, p1, len0, &sp, 0);
+                    sub_140e887f0((char*)self, p0, p1, len0, &sp, 0);
                 } else if (capStart == 2) {
-                    GStrokerAA_calcRoundCap((char*)a1, p0, p1, len0, &sp, 0);
+                    GStrokerAA_calcRoundCap((char*)self, p0, p1, len0, &sp, 0);
                 }
             }
         }
-        if (a1->unk30 > 2) {
-            float* p0 = *(float**)a1->unk48;
+        if (self->unk30 > 2) {
+            float* p0 = *(float**)self->unk48;
             st.f[44] = v8;
             st.f[45] = v9;
             float* p1 = p0 + 3;
@@ -322,31 +323,31 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
             st.f[40] = x0 - (v8 * dy);
             st.f[42] = (v9 * dy) + x0;
             st.f[43] = (v9 * dx) + y0;
-            GStrokerAA_calcJoinParam((char*)a1, p0, p1, p2, &sp, &st);
+            GStrokerAA_calcJoinParam((char*)self, p0, p1, p2, &sp, &st);
 
-            uint64_t nMinus2 = a1->unk30 - 2;
+            uint64_t nMinus2 = self->unk30 - 2;
             uint64_t i = 1;
             if (i < nMinus2) {
                 uint64_t j = i + 1;
                 do {
-                    float** pages = (float**)a1->unk48;
+                    float** pages = (float**)self->unk48;
                     float* ptI = pages[i >> 6] + 3 * (i & 0x3F);
                     uint64_t k = j + 1;
                     GStrokerAA_calcJoinParam(
-                        (char*)a1,
+                        (char*)self,
                         ptI,
                         pages[j >> 6] + 3 * (j & 0x3F),
                         pages[k >> 6] + 3 * (k & 0x3F),
                         &sp,
                         &st);
-                    int mode = a1->LineJoin;
+                    int mode = self->LineJoin;
                     if (mode >= 0) {
                         if (mode <= 2) {
-                            GStrokerAA_calcMiterJoin((char*)a1, ptI, &sp, &st, mode);
+                            GStrokerAA_calcMiterJoin((char*)self, ptI, &sp, &st, mode);
                         } else if (mode == 3) {
-                            GStrokerAA_calcRoundJoin((char*)a1, ptI, &sp, &st);
+                            GStrokerAA_calcRoundJoin((char*)self, ptI, &sp, &st);
                         } else if (mode == 4) {
-                            GStrokerAA_calcBevelJoin((char*)a1, ptI, &sp, &st, mode);
+                            GStrokerAA_calcBevelJoin((char*)self, ptI, &sp, &st, mode);
                         }
                     }
                     ++i;
@@ -354,7 +355,7 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
                 } while (i < nMinus2);
             }
 
-            float** pages = (float**)a1->unk48;
+            float** pages = (float**)self->unk48;
             float* ptA = pages[nMinus2 >> 6] + 3 * (nMinus2 & 0x3F);
             uint64_t idxB = nMinus2 + 1;
             float* ptB = pages[idxB >> 6] + 3 * (idxB & 0x3F);
@@ -369,47 +370,47 @@ extern "C" void sub_140e8b1c0(Struct_140e8b1c0_a1* a1) {
             dummy[1] = (yB + yB) - ptA[1];
             dummy[2] = lenA;
             GStrokerAA_calcJoinParam(
-                (char*)a1,
+                (char*)self,
                 ptI,
                 pages[iNext >> 6] + 3 * (iNext & 0x3F),
                 dummy,
                 &sp,
                 &st);
 
-            int mode = a1->LineJoin;
+            int mode = self->LineJoin;
             if (mode >= 0) {
                 if (mode <= 2) {
-                    GStrokerAA_calcMiterJoin((char*)a1, ptI, &sp, &st, mode);
+                    GStrokerAA_calcMiterJoin((char*)self, ptI, &sp, &st, mode);
                 } else if (mode == 3) {
-                    GStrokerAA_calcRoundJoin((char*)a1, ptI, &sp, &st);
+                    GStrokerAA_calcRoundJoin((char*)self, ptI, &sp, &st);
                 } else if (mode == 4) {
-                    GStrokerAA_calcBevelJoin((char*)a1, ptI, &sp, &st, mode);
+                    GStrokerAA_calcBevelJoin((char*)self, ptI, &sp, &st, mode);
                 }
             }
         }
         {
-            uint64_t c = a1->unk30;
-            float** pages = (float**)a1->unk48;
+            uint64_t c = self->unk30;
+            float** pages = (float**)self->unk48;
             uint64_t idxLast = c - 1;
             uint64_t idxPrev = c - 2;
             float* ptPrev = pages[idxPrev >> 6] + 3 * (idxPrev & 0x3F);
             float* ptLast = pages[idxLast >> 6] + 3 * (idxLast & 0x3F);
-            GStrokerAA_calcButtJoin((char*)a1, ptPrev, ptLast, ptPrev[2], (char*)&sp);
+            GStrokerAA_calcButtJoin((char*)self, ptPrev, ptLast, ptPrev[2], (char*)&sp);
         }
         {
-            uint64_t c = a1->unk30;
-            float** pages = (float**)a1->unk48;
+            uint64_t c = self->unk30;
+            float** pages = (float**)self->unk48;
             uint64_t idxLast = c - 1;
             uint64_t idxPrev = c - 2;
             float* ptPrev = pages[idxPrev >> 6] + 3 * (idxPrev & 0x3F);
             float lenPrev = ptPrev[2];
             float* ptLast = pages[idxLast >> 6] + 3 * (idxLast & 0x3F);
-            int capEnd = a1->EndLineCap;
+            int capEnd = self->EndLineCap;
             if (capEnd >= 0) {
                 if (capEnd <= 1) {
-                    sub_140e887f0((char*)a1, ptLast, ptPrev, lenPrev, &sp, 1);
+                    sub_140e887f0((char*)self, ptLast, ptPrev, lenPrev, &sp, 1);
                 } else if (capEnd == 2) {
-                    GStrokerAA_calcRoundCap((char*)a1, ptLast, ptPrev, lenPrev, &sp, 1);
+                    GStrokerAA_calcRoundCap((char*)self, ptLast, ptPrev, lenPrev, &sp, 1);
                 }
             }
         }

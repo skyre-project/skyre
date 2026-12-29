@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_140c806c0_tlsEnd) == 0x20, "Struct_140c806c0_tlsEnd 
 }
 
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
-extern "C" __int64 hkpMoppAabbCastVirtualMachine_aabbCast(__int64 a1, __int64 a2, __int64 a3, __int64 a4);  // 140cc3a80
+extern "C" __int64 hkpMoppAabbCastVirtualMachine_aabbCast(__int64 self, __int64 input, __int64 castCollector, __int64 startCollector);  // 140cc3a80
 
 extern "C" uint32_t DAT_14325a8e0;
 extern "C" __m128 DAT_14183dd50;

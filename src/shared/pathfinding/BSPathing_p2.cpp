@@ -89,10 +89,10 @@ struct TagScope_1411b94c0 {
     ~TagScope_1411b94c0() { ((ModuleTls*)p)->allocTag = old; }
 };
 }
-extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* a1, float* a2, float* a3, long long a4, void* a5, void* a6);  // 1411ba150
+extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* self, float* startPos, float* endPos, long long a4, void* outDist, void* a6);  // 1411ba150
 struct Struct_1411b6f20;
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(Struct_1411b6f20* self, void* ctx, unsigned short* outId);
-extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" bool BSNavmesh_ComputeTriangleZForLocation(long long self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 namespace {
 struct TlsTag {
     int* slot;  // src: GUESS (medium)
@@ -105,10 +105,10 @@ struct TlsTag {
 struct Opaque_1411bae60_ctxRef;
 extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
 extern "C" float NiPoint3_Normalize_c2d40(float* v);  // 1406c2d40
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void* BSPathingLocation_ctor_b6600(void* dst, const void* src);  // 1411b6600
-extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
-extern "C" unsigned int BSPathing_CheckLineOfSight_bae60(Pathing* a1, float* a2, void* a3, void* a4, Opaque_1411bae60_ctxRef* a5);
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* point, long long param_3, long long param_4);  // 1411b6950
+extern "C" unsigned int BSPathing_CheckLineOfSight_bae60(Pathing* self, float* key, void* context, void* outItem, Opaque_1411bae60_ctxRef* a5);
 extern "C" __m128 sincosf_a8050(float x, float unused1, float xmm2_in);  // 1415a8050
 extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;
@@ -224,10 +224,10 @@ extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, 
 extern "C" bool BSNavmeshMath_Find2DIntersection_facd0(float* a, float* b, float* c, float* d);  // 1411facd0
 extern "C" bool BSNavmeshMath_LineSegmentToLine2DIntersection_fb1a0(V3_1411df7f0* a, V3_1411df7f0* b, V3_1411df7f0* c, V3_1411df7f0* d, V3_1411df7f0* out);  // 1411fb1a0
 extern "C" void INavmeshSearchFilterSet_dtor(void** a);  // 1411fede0
-extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* a1, char* a2, void* a3, void* a4);  // 1411fee00
-extern "C" char* BSNavmeshSearch_ctor(char* a1);  // 1411ff670
+extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* self, char* request, void* navmesh, void* a4);  // 1411fee00
+extern "C" char* BSNavmeshSearch_ctor(char* self);  // 1411ff670
 extern "C" void BSNavmeshSearch_dtor(void** a);  // 1411ff770
-extern "C" bool BSNavmeshSearch_BuildNodePath(char* a1, char* a2, char* a3, long long a4, long long a5, long long a6);  // 1411ff790
+extern "C" bool BSNavmeshSearch_BuildNodePath(char* self, char* start, char* goal, long long triangles, long long edges, long long filters);  // 1411ff790
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 // 1415a743c
 namespace {
@@ -342,7 +342,7 @@ extern "C" PathSmootherRayCastUsePreferredTris* PathSmootherRayCastUsePreferredT
 extern "C" void IPathSmootherRayCast_dtor_0aaa0(void* a);  // 14120aaa0
 extern "C" char* sub_141241940(void* a);
 extern "C" void* TrianglePathWaterAndLedgeSplitter_dtor(TrianglePathWaterAndLedgeSplitter* self);  // 1411c0890
-extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(void* a1, BSPathingRequest* a2, void* a3, IPathSmootherRayCast* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10);  // 1411bf0c0
+extern "C" unsigned char BSPathing_PiecewiseSmoothPath_bf0c0(void* self, BSPathingRequest* a2, void* a3, IPathSmootherRayCast* a4, void* a5, void* a6, void* a7, void* a8, void* a9, void* a10);  // 1411bf0c0
 namespace {
 struct ScrapArray_1411becf0 {
     void* allocator;

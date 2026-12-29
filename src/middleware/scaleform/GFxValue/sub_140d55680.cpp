@@ -55,11 +55,11 @@ struct Obj;
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GHashSetBase_Clear_45370(void** a1);  // 140d45370
-extern "C" void GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add(void** table, void* a2, void* slot, unsigned hash);  // 140d3cfc0
+extern "C" void GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add(void** table, void* pmemAddr, void* slot, unsigned hash);  // 140d3cfc0
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d55680(Struct_140d45060* a1, void* a2, unsigned long long a3) {
+extern "C" void* sub_140d55680(Struct_140d45060* a1, void* pmemAddr /* src: GUESS (medium) */, unsigned long long a3) {
     if (!a3)
         return GHashSetBase_Clear_45370((void**)a1);
 
@@ -73,7 +73,7 @@ extern "C" void* sub_140d55680(Struct_140d45060* a1, void* a2, unsigned long lon
 
     int tag = 0x143;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
-    Struct_140d45370* tbl = (Struct_140d45370*)mm->vtbl->AllocAutoHeap_E(mm, a2, n * 0x18 + 0x10, &tag);
+    Struct_140d45370* tbl = (Struct_140d45370*)mm->vtbl->AllocAutoHeap_E(mm, pmemAddr, n * 0x18 + 0x10, &tag);
     Struct_140d45370* nt = tbl;
     nt->unk00 = 0;
     nt->unk08 = n - 1;
@@ -92,7 +92,7 @@ extern "C" void* sub_140d55680(Struct_140d45060* a1, void* a2, unsigned long lon
             char* old = (char*)a1->unk00;
             if (((Struct_140d55680_old*)((char*)old + i))->unk10 != -2) {
                 Struct_140d55680_e* e = (Struct_140d55680_e*)(old + i);
-                GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add((void**)&nt, a2, &e->unk18, e->unk18->unk14);
+                GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add((void**)&nt, pmemAddr, &e->unk18, e->unk18->unk14);
                 Obj* v = (Obj*)e->unk18;
                 if (--((Struct_140d55680_v*)v)->unk10 == 0)
                     GASStringNode_ReleaseNode(v);

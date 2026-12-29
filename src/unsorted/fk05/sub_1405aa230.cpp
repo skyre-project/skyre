@@ -12,8 +12,8 @@ struct Struct_1405aa230_ptr {
 static_assert(sizeof(Struct_1405aa230_ptr) == 0x1C, "Struct_1405aa230_ptr layout");
 }
 
-extern "C" bool BSPlatform_IsErrorResult(int a1);  // 140591b80
-extern "C" void MarketplaceContentCollection_AddOrUpdateContent(void* a1);  // 140588720
+extern "C" bool BSPlatform_IsErrorResult(int id);  // 140591b80
+extern "C" void MarketplaceContentCollection_AddOrUpdateContent(void* self);  // 140588720
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);

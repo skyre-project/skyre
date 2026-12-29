@@ -441,14 +441,14 @@ extern "C" char DAT_1433376e0[];
 extern "C" unsigned hkpCharacterContext_getState(char* a);  // 140b97880
 extern "C" char* hkpCharacterStateManager_getState(char* a, unsigned state);  // 140b98550
 extern "C" void NiMatrix3_FromEulerAnglesZXY(float* out, float ax2, float ax3, float ax4);  // 140edf900
-extern "C" long long bhkCharacterController_ClearHurtfulHits(char* a1);  // 1410667c0
+extern "C" long long bhkCharacterController_ClearHurtfulHits(char* self);  // 1410667c0
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" __m128 sincosf_a8050(float x, float unusedY, float unusedZ);  // 1415a8050
-extern "C" float bhkCharacterController_ApplyRotationModifier(char* a1, float base, float dt);  // 1410660b0
+extern "C" float bhkCharacterController_ApplyRotationModifier(char* self, float base, float dt);  // 1410660b0
 extern "C" void hkQuaternion_setAxisAngle(float* out, const void* axis, float angle);  // 140aa46d0
-extern "C" void* bhkCharacterController_ApplyRotation(char* a1, const float* q);  // 141066290
-extern "C" void bhkCharacterController_ChangeSize(char* a1, float a2);  // 141065d20
-extern "C" void bhkRefObject_UpdateTransformFromNode(char* a1);  // 1410c9330
+extern "C" void* bhkCharacterController_ApplyRotation(char* self, const float* q);  // 141066290
+extern "C" void bhkCharacterController_ChangeSize(char* self, float stepScale);  // 141065d20
+extern "C" void bhkRefObject_UpdateTransformFromNode(char* self);  // 1410c9330
 namespace {
 
 struct alignas(16) Frame {
@@ -515,11 +515,11 @@ inline float dot3(__m128 a) {
 }
 extern "C" long long bhkCharacterController_Move(char* a, char* b);  // 141064d20
 extern "C" char DAT_1419ba670[];
-extern "C" void bhkCharacterController_SetShapeType(char* self, int a2);  // 1410647b0
+extern "C" void bhkCharacterController_SetShapeType(char* self, int index);  // 1410647b0
 struct RefObj;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
-extern "C" void hkRotation_setAxisAngle(void* a, void* a2, float a3);  // 140aa3fe0
+extern "C" void hkRotation_setAxisAngle(void* a, void* axis, float angle);  // 140aa3fe0
 extern "C" void hkMatrix3_mul_ab1a0(__m128* self, void* x);  // 140aab1a0
 extern "C" char DAT_141921700[];
 extern "C" char DAT_141a75390[];
@@ -595,8 +595,8 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, uintptr_t p, int n);  
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
-extern "C" void hkpCollideTriangleUtil_setupPointTriangleDistanceCache(__m128* a1, long long a2);  // 140c93f60
-extern "C" void hkCollideCapsuleUtilCapsVsTri(const __m128* a1, float a2, const __m128* a3, float a4, const __m128* a5, float a6, int a7, void* a8, void* a9);  // 140c94b90
+extern "C" void hkpCollideTriangleUtil_setupPointTriangleDistanceCache(__m128* vertices, long long cache);  // 140c93f60
+extern "C" void hkCollideCapsuleUtilCapsVsTri(const __m128* seg, float segRadius, const __m128* tri, float triRadius, const __m128* plane, float tolerance, int edgeMode, void* out, void* feat);  // 140c94b90
 extern "C" void* bhkUtilFunctions_GetTriCollectionFromShape(void* a1);  // 141051d10
 extern "C" bool bhkCharacterController_IsShapeConsideredPenetrating(void* a1, bool a2, bool a3, unsigned int a4);  // 141068740
 extern "C" unsigned int bhkShape_func(void*** self, int idx);  // 141082f40
@@ -721,13 +721,13 @@ struct Struct_141063880_self {
 };
 static_assert(sizeof(Struct_141063880_self) == 0x1C4, "Struct_141063880_self layout");
 }
-extern "C" char* hkpCharacterContext_ctor(char* self, char* a2, int a3);  // 140b977e0
+extern "C" char* hkpCharacterContext_ctor(char* self, char* manager, int initialState);  // 140b977e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* sub_141068be0(char* a);
 extern "C" BSBound* BSBound_ctor(char* self);  // 141068bf0
-extern "C" float crt_cosf(float a0);  // 1415a98e8
-extern "C" float crt_sinf(float a0);  // 1415a98ee
+extern "C" float crt_cosf(float angle);  // 1415a98e8
+extern "C" float crt_sinf(float angle);  // 1415a98ee
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_141a7f7a0[];
 extern "C" volatile long DAT_14331c620;

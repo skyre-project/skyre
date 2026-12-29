@@ -11,8 +11,8 @@ extern "C" char vtbl_141ad1698[];
 extern "C" char vtbl_141ad16b8[];
 
 extern "C" void* bnet_DeleteObject_7f100(void* p);  // 14127f100
-extern "C" char* bnet_CallbackParams_ctor_80f40(char* a1, char* a2);  // 141280f40
-extern "C" long long* bnet_OwnedPointer_assign_82540(long long* a1, long long* a2);  // 141282540
+extern "C" char* bnet_CallbackParams_ctor_80f40(char* self, char* other);  // 141280f40
+extern "C" long long* bnet_OwnedPointer_assign_82540(long long* self, long long* other);  // 141282540
 
 namespace {
 struct TempPtr {

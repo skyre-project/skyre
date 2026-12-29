@@ -32,11 +32,11 @@ struct Rec {
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int a1, void* a2, unsigned int a3, bool a4);  // 140587640
-extern "C" long long BNETRequester_StartRequest_f4ee0(void* a1, unsigned int a2, const void* a3, bool a4);  // 1405f4ee0
-extern "C" void sub_1405f5f70(void* a1, long long a2, int a3);
-extern "C" void BNETRequester_SetRequestText(void* a1, long long a2, const char* a3);  // 1405f5fe0
-extern "C" unsigned int sub_140a6a130(void* a1, void* a2);
+extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int event, void* contents, unsigned int id, bool onlyValid);  // 140587640
+extern "C" long long BNETRequester_StartRequest_f4ee0(void* self, unsigned int requestCode, const void* srcName, bool flag);  // 1405f4ee0
+extern "C" void sub_1405f5f70(void* self, long long id, int state);
+extern "C" void BNETRequester_SetRequestText(void* self, long long a2, const char* src);  // 1405f5fe0
+extern "C" unsigned int sub_140a6a130(void* source, void* output);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0

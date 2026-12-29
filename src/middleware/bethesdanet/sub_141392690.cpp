@@ -16,7 +16,7 @@ extern "C" char DAT_141b006c0[];
 extern "C" char DAT_141afd3e0[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141392690(Struct_141392690_p* p, char a2) {
+extern "C" void* sub_141392690(Struct_141392690_p* p, char flags /* src: GUESS (medium) */) {
     try {
         *(void**)p = bnet_BaseCallbackJob_Job_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&p->unk30);
@@ -24,7 +24,7 @@ extern "C" void* sub_141392690(Struct_141392690_p* p, char a2) {
             fn(p->unk28);
         p->unk28 = nullptr;
         *(void**)p = bnet_Job_vftable;
-        if (a2 & 1)
+        if (flags & 1)
             ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x40);
     } catch (...) {
         throw;

@@ -184,7 +184,7 @@ static_assert(sizeof(Struct_140af9070_v32) == 0x8, "Struct_140af9070_v32 layout"
 }
 extern "C" void hkbStateMachine_EventPropertyArray_dtor_e0180(void*);  // 140ae0180
 extern "C" void crt_global_delete();  // 141177a80
-extern "C" void** hkbStateMachine_StateInfo_dtor_f3a50(char* a1, void* a2, void* a3, void* a4);  // 140af3a50
+extern "C" void** hkbStateMachine_StateInfo_dtor_f3a50(char* self, void* a2, void* a3, void* a4);  // 140af3a50
 extern "C" void hkbStateMachine_TransitionInfoArray_dtor_f37c0(__int64);  // 140af37c0
 namespace {
 struct RefObj;
@@ -219,9 +219,9 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 1
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void* hkbBehaviorGraph_getOrCreateStateListenerClone(char* a1, char* a2);  // 140ace490
+extern "C" void* hkbBehaviorGraph_getOrCreateStateListenerClone(char* self, char* stateListener);  // 140ace490
 extern "C" void* hkbNode_ctor(void** self, char* src);  // 140adbd30
-extern "C" hkbStateMachine__StateInfo* hkbStateMachine_StateInfo_ctor(char* a1, char* a2, char* a3);  // 140af3880
+extern "C" hkbStateMachine__StateInfo* hkbStateMachine_StateInfo_ctor(char* a1, char* stateInfo, char* clonedListeners);  // 140af3880
 extern "C" unsigned int hkbStateMachine_finish(char* a1);  // 140af9290
 struct ArrData_140af2950;
 extern "C" void hkbStateMachine_endTransition(hkbStateMachine* self, unsigned int idx, void* p);  // 140af7730
@@ -765,16 +765,17 @@ bool hkbStateMachine::canTransition(char* rdx) {
 }
 
 // sub_140af7c00  name: hkbStateMachine::echoState  // src: GUESS (confidence: low) (when an echo is asked for, goes to the start state again or repeats the current transition; Update calls it)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140af7c00: flush pending state on object (+0x101), then find first record needing update and dispatch to sub_140af71c0.
 void hkbStateMachine::sub_140af7c00(void* a2, bool a3) {
     SKD_FN(140af7c00);
     hkbStateMachine* const self_ = this;
     if (this->echoNextUpdate) {
-        unsigned int v6 = hkbStateMachine_getStartStateId((char*)this, a2, a3);
-        if (v6 != (unsigned int)self_->currentStateID) {
+        unsigned int stateId = hkbStateMachine_getStartStateId((char*)this, a2, a3);
+        if (stateId != (unsigned int)self_->currentStateID) {
             unsigned char v7 = self_->selfTransitionMode;
             if (v7)
-                hkbStateMachine_setState((char*)this, v6, a2, 0, v7 == 2, false);
+                hkbStateMachine_setState((char*)this, stateId, a2, 0, v7 == 2, false);
         }
         this->echoNextUpdate = 0;
     }
@@ -878,9 +879,9 @@ int hkbStateMachine::getRandomState(int* a2, int a3, char* a4) {
         }
     }
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
-    int v38 = (v11 + 0xF) & 0xFFFFFFF0;
-    if (v11 > memoryRouter->stack.slabSize || current + v38 != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
-        ((void (*)(void*, void*, int))hkLifoAllocator_slowBlockFree)(memoryRouter, current, v38);
+    int size = (v11 + 0xF) & 0xFFFFFFF0;
+    if (v11 > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
+        ((void (*)(void*, void*, int))hkLifoAllocator_slowBlockFree)(memoryRouter, current, size);
     else
         memoryRouter->stack.cur = current;
     return result;

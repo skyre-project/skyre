@@ -53,7 +53,7 @@ extern "C" char DAT_141ad4928[];
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4a90_a3* a3) {
+extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4a90_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
     void* preferenceInfo[5];
     long long v15[2];
@@ -93,7 +93,7 @@ extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medi
             void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
             void** asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)a3);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)src);
             else
                 asyncRequest = 0;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
@@ -102,10 +102,10 @@ extern "C" long long sub_1412c4a90(Struct_1412c4a90_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    void* unk38 = a3->unk38;
+    void* unk38 = src->unk38;
     if (unk38) {
-        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (void*)a3);
-        a3->unk38 = 0;
+        (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (void*)src);
+        src->unk38 = 0;
     }
     return result;
 }

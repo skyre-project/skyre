@@ -31,7 +31,7 @@ struct Variant {
     unsigned long long d1;
 };
 }
-extern "C" long long BSScript_TypeTraits_TESLevCharacter_ExtractFromVariable(int* a1);  // 140a3b460
+extern "C" long long BSScript_TypeTraits_TESLevCharacter_ExtractFromVariable(int* value);  // 140a3b460
 extern "C" unsigned int* BSScript_Variable_AsObjectReference(void* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00

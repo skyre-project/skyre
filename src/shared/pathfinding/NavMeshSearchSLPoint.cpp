@@ -51,7 +51,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSPathingRequest_dtor_ee600(BSNavmeshSearchFilters* p);  // 1404ee600
 extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(void* p, BSPathingRequest* a, void* b, void* c);  // 1411fee00
-extern "C" bool BSNavmeshSearch_BuildNodePath(BSNavmeshSearch* a1, void* a2, void* a3, void* a4, long long a5, void* a6);  // 1411ff790
+extern "C" bool BSNavmeshSearch_BuildNodePath(BSNavmeshSearch* self, void* start, void* goal, void* triangles, long long edges, void* filters);  // 1411ff790
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 namespace {
@@ -84,12 +84,12 @@ struct NiPoint3;
 // Opaque_1411bae00_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411bae00_ctx;
 extern "C" char* BSPathingLocation_ctor_b68b0(void* self, void* p, void* arg3);  // 1411b68b0
-extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* param_1, void* param_2, void* param_3, long long param_4);  // 1411b6950
+extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* self, void* point, void* param_3, long long param_4);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(void* self, void* unused, void* out);  // 1411b6f20
-extern "C" long long BSPathing_CheckLineOfSight_bae00(void* a1, void* a2, void* a3, void* a4, BSPathing__CheckLineOfSightFilter* a5);  // 1411bae00
+extern "C" long long BSPathing_CheckLineOfSight_bae00(void* self, void* a2, void* a3, void* a4, BSPathing__CheckLineOfSightFilter* a5);  // 1411bae00
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" void BSNavmesh_IsPointInsideTriangle(BSNavmesh* a1, unsigned short a2, const NiPoint3* a3, void* a4);  // 1411e38a0
+extern "C" void BSNavmesh_IsPointInsideTriangle(BSNavmesh* self, unsigned short a2, const NiPoint3* a3, void* a4);  // 1411e38a0
 extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;
@@ -325,12 +325,12 @@ unsigned char NavMeshSearchSLPoint::FindStraightLinePath(Struct_1404f1250* pathA
 
 // sub_1404f13f0  name: NavMeshSearchSLPoint::BuildPathToSafeStraightLine  // src: LE_MAP (?BuildPathToSafeStraightLine@NavMeshSearchSLPoint@@QAE_NAAUBSFastNavmeshTriLocation@@0AAV?$BSScrapArray@UBSFastNavmeshTriLocation@@@@AAV?$BSScrapArray@UBSFastNavmeshEdgeHandle@@@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1404f13f0: builds a 448-byte scratch object from self's fields, calls sub_1411ff790 with it, then destroys it via sub_1404ee600 and returns the bool result.
-unsigned char NavMeshSearchSLPoint::BuildPathToSafeStraightLine(Struct_1404f1250* pathOutput /* src: GUESS (low) */, Struct_1404f13f0* edgeOutput /* src: GUESS (low) */, NavmeshPathResult* navmeshPathResult, long long a5) {
+unsigned char NavMeshSearchSLPoint::BuildPathToSafeStraightLine(Struct_1404f1250* pathOutput /* src: GUESS (low) */, Struct_1404f13f0* edgeOutput /* src: GUESS (low) */, NavmeshPathResult* navmeshPathResult, long long edges /* src: GUESS (medium) */) {
     SKD_FN(1404f13f0);
     Scratch scratch;  // src: GUESS (medium) (448-byte scratch whose destructor runs on return)
     // Fill the scratch buffer from three pointer fields of this (offsets 0x1d8, 0x1e0, 0x1e8).
     BSNavmeshSearchFilters_ctor(scratch.buf, (BSPathingRequest*)this->currentRequest, (void*)this->highLevelSolution, (void*)this->badNodes);
-    unsigned char result = BSNavmeshSearch_BuildNodePath(this, pathOutput, edgeOutput, navmeshPathResult, a5, scratch.buf);  // src: GUESS (high)
+    unsigned char result = BSNavmeshSearch_BuildNodePath(this, pathOutput, edgeOutput, navmeshPathResult, edges, scratch.buf);  // src: GUESS (high)
     return result;
 }
 

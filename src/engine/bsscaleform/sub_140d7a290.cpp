@@ -50,7 +50,7 @@ struct Struct_140d7a290_bucket {
 };
 static_assert(sizeof(Struct_140d7a290_bucket) == 0x38, "Struct_140d7a290_bucket layout");
 }
-extern "C" long long GHashSetBase_CheckExpand_7e9d0(void* a1, void* a2);  // 140d7e9d0
+extern "C" long long GHashSetBase_CheckExpand_7e9d0(void* table, void* a2);  // 140d7e9d0
 extern "C" void* GHashsetCachedNodeEntry_ctor_7af60(void* a, void* b);  // 140d7af60
 extern "C" unsigned long long GStringLH_HashNode_assign_7ca80(void* self, Struct_140d7a290* src);  // 140d7ca80
 extern "C" unsigned long long GFxResource_AddRef_077d0(void* p);  // 140d077d0

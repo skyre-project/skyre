@@ -3,7 +3,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" char DAT_1432049c0[];
-extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(char* a1, unsigned int a2, char* a3);  // 141253e00
+extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(char* self, unsigned int document, char* onResult);  // 141253e00
 extern "C" long long BNETRequester_StartRequest_f4170(void* a, int b, int c, void* d, void* e);  // 1405f4170
 
 extern "C" long long sub_140572020(s64 a1, int a2) {

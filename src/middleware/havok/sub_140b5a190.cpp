@@ -127,13 +127,13 @@ struct HkInplaceArray128 {
 
 }  // namespace
 
-extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* a2, hkpCollisionInput* a3, hkpCdPointCollector* a4) {
+extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* collidable /* src: GUESS (low) */, hkpCollisionInput* castInput /* src: GUESS (low) */, hkpCdPointCollector* collector /* src: GUESS (low) */) {
     void* world = a1;
     char aabb[32];
 
-    float tol = a3->tolerance - (a1->collisionInput->tolerance * kFloat_0p5_copy3);
-    hkpShape* shape = a2->shape;
-    shape->getAabbImpl(a2->motion, tol, aabb);
+    float tol = castInput->tolerance - (a1->collisionInput->tolerance * kFloat_0p5_copy3);
+    hkpShape* shape = collidable->shape;
+    shape->getAabbImpl(collidable->motion, tol, aabb);
 
     hkpTreeWorldManager* treeMgr = a1->kdTreeManager;
     if (treeMgr && (*(unsigned char(__fastcall**)(void*))(*(char**)treeMgr + 0x20))(treeMgr)) {
@@ -169,21 +169,21 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* a2, hkpCollisionInput
             int i = 0;
             if (hits.size > 0) {
                 int64_t offset = 0;
-                int64_t typeA = *(int*)&a2->shape->type;
+                int64_t typeA = *(int*)&collidable->shape->type;
                 do {
                     void* colB = *(void**)((char*)hits.data + offset);
-                    if (a2 != colB) {
+                    if (collidable != colB) {
                         void* filter = ((Struct_140b5a190_collisionFilter*)a1->collisionFilter)->unk10;
                         unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
-                            filter, &world, a2, colB);
+                            filter, &world, collidable, colB);
                         if (*allow) {
                             Struct_140b5a190_shapeB* shapeB = (Struct_140b5a190_shapeB*)*(void**)colB;
                             if (shapeB) {
                                 int64_t typeB = shapeB->unk18;
-                                char* disp = (char*)a3->dispatcher;
+                                char* disp = (char*)castInput->dispatcher;
                                 unsigned char idx = *(unsigned char*)((typeA << 5) + disp + typeB + 0x2B0);
                                 (*(void(__fastcall**)(void*, void*, void*, void*))(disp + (uint64_t)idx * 0x28 + 0xAC0))(
-                                    a2, colB, a3, a4);
+                                    collidable, colB, castInput, collector);
                             }
                         }
                     }
@@ -225,21 +225,21 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* a2, hkpCollisionInput
             int i = 0;
             if (kdHits.size > 0) {
                 int64_t offset = 0;
-                int64_t typeA = *(int*)&a2->shape->type;
+                int64_t typeA = *(int*)&collidable->shape->type;
                 do {
                     void* colB = *(void**)((char*)kdHits.data + offset);
-                    if (a2 != colB) {
+                    if (collidable != colB) {
                         void* filter = ((Struct_140b5a190_collisionFilter*)a1->collisionFilter)->unk10;
                         unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
-                            filter, &world, a2, colB);
+                            filter, &world, collidable, colB);
                         if (*allow) {
                             Struct_140b5a190_shapeB* shapeB = (Struct_140b5a190_shapeB*)*(void**)colB;
                             if (shapeB) {
                                 int64_t typeB = shapeB->unk18;
-                                char* disp = (char*)a3->dispatcher;
+                                char* disp = (char*)castInput->dispatcher;
                                 unsigned char idx = *(unsigned char*)((typeA << 5) + disp + typeB + 0x2B0);
                                 (*(void(__fastcall**)(void*, void*, void*, void*))(disp + (uint64_t)idx * 0x28 + 0xAC0))(
-                                    a2, colB, a3, a4);
+                                    collidable, colB, castInput, collector);
                             }
                         }
                     }
@@ -280,7 +280,7 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* a2, hkpCollisionInput
         bp->querySingleAabb(aabb, &pairs);
 
         Struct_140b5a190_pairPtr* pairPtr = (Struct_140b5a190_pairPtr*)pairs.data;
-        int64_t typeA = *(int*)&a2->shape->type;
+        int64_t typeA = *(int*)&collidable->shape->type;
 
         uint64_t* tls2 = (uint64_t*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b5a190_cur2* cur2 = (Struct_140b5a190_cur2*)tls2[1];
@@ -297,18 +297,18 @@ extern "C" void sub_140b5a190(hkpWorld* a1, hkpCollidable* a2, hkpCollisionInput
             do {
                 Struct_140b5a190_bh* bh = (Struct_140b5a190_bh*)*(char**)p;
                 void* colB = (char*)bh + bh->unk05;
-                if (a2 != colB) {
+                if (collidable != colB) {
                     void* filter = ((Struct_140b5a190_collisionFilter*)w->collisionFilter)->unk10;
                     unsigned char* allow = (*(unsigned char*(__fastcall**)(void*, void**, void*, void*))(*(char**)filter + 0x8))(
-                        filter, &world, a2, colB);
+                        filter, &world, collidable, colB);
                     if (*allow) {
                         Struct_140b5a190_shapeB* shapeB = (Struct_140b5a190_shapeB*)*(void**)colB;
                         if (shapeB) {
                             int64_t typeB = shapeB->unk18;
-                            char* disp = (char*)a3->dispatcher;
+                            char* disp = (char*)castInput->dispatcher;
                             unsigned char idx = *(unsigned char*)((typeA << 5) + disp + typeB + 0x2B0);
                             (*(void(__fastcall**)(void*, void*, void*, void*))(disp + (uint64_t)idx * 0x28 + 0xAC0))(
-                                a2, colB, a3, a4);
+                                collidable, colB, castInput, collector);
                         }
                     }
                 }

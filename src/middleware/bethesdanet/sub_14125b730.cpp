@@ -5,7 +5,7 @@
 struct BSStr;
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* BSPlatform_MakeContentFolder(int* a1, int a2, char* a3, char* a4);  // 14125b990
+extern "C" void* BSPlatform_MakeContentFolder(int* kind, int sort, char* identifier, char* name);  // 14125b990
 extern "C" void dtor_14125ac80(void* self);
 
 namespace {

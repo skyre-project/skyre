@@ -140,15 +140,16 @@ extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine*, unsigned);  // 14
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void*, void*, long long);  // 140aa6960
 extern "C" long long hkbStateMachine_doGlobalTransition(hkbStateMachine*, void*, void*);  // 140af4a70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ad01b0(hkbBehaviorGraph* self, long long* context, long long* info, int transitionIndex) {
     Struct_140ad01b0_v4* curInfo = (Struct_140ad01b0_v4*)info;
-    char* v5 = (char*)*info;
-    Struct_140ad01b0_v8* ownerNode = (Struct_140ad01b0_v8*)(((Struct_140ad01b0_v5*)v5)->unkA0);
+    char* key = (char*)*info;
+    Struct_140ad01b0_v8* ownerNode = (Struct_140ad01b0_v8*)(((Struct_140ad01b0_v5*)key)->unkA0);
     long long** transitionList = ownerNode ? (long long**)&ownerNode->unk10 : 0;
     char* unk00 = (char*)self->globalTransitionData.unk00;
     long long transitionInfo = (unsigned long long)&((Struct_140ad01b0_transitionList_el*)(*transitionList))[(long long)transitionIndex];
     Struct_140ad01b0_v12* stateInfo = &((Struct_140ad01b0_v12*)(F_(char*, unk00, 0x10)))[(long long)curInfo->unk28];
-    hkbStateMachine* stateMachine = (hkbStateMachine*)hkbBehaviorGraph_getOrCreateNodeClone(self, v5);
+    hkbStateMachine* stateMachine = (hkbStateMachine*)hkbBehaviorGraph_getOrCreateNodeClone(self, key);
     stateMachine->nextStartStateIndexOverride = hkbStateMachine_getStateIndex(stateMachine, *(unsigned*)&((Struct_140ad01b0_transitionInfo*)transitionInfo)->unk34);
     for (;;) {
         char* v15 = (char*)stateInfo->unk00;

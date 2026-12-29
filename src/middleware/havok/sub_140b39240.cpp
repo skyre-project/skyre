@@ -1,8 +1,8 @@
 // name: hkpMeshWeldingUtility::calcEdgeAngleBitcode  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.796))
 // sub_140b39240: finds the 0..31 angular sector index for the float from sub_140b392b0 (a1, out-slots, returns float in xmm0)
-extern "C" float hkpMeshWeldingUtility_calcEdgeAngle(long long a1, char* a2, char* a3);  // 140b392b0
+extern "C" float hkpMeshWeldingUtility_calcEdgeAngle(long long corners, char* sine, char* cosine);  // 140b392b0
 
-extern "C" int sub_140b39240(long long a1) {
+extern "C" int sub_140b39240(long long corners /* src: GUESS (medium) */) {
     union {
         char v4;
         char v4_room[0x10];
@@ -11,7 +11,7 @@ extern "C" int sub_140b39240(long long a1) {
         char v5;
         char v5_room[0x10];
     };  // stackobj: retail rsp0+0x18 next 0x10 room 0x10; sub_140b392b0 touches 0x4 through it
-    float v = hkpMeshWeldingUtility_calcEdgeAngle(a1, &v5, &v4);
+    float v = hkpMeshWeldingUtility_calcEdgeAngle(corners, &v5, &v4);
     int i = 0;
     float t;
     for (;;) {

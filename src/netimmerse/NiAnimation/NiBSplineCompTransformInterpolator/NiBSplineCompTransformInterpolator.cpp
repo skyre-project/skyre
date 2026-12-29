@@ -91,7 +91,7 @@ extern "C" void NiBSplineTransformInterpolator_SaveBinary(NiBSplineTransformInte
 extern "C" char NiBSplineTransformInterpolator_IsEqual(NiBSplineTransformInterpolator*, NiBSplineTransformInterpolator*);  // 140f7b550
 extern "C" char DAT_141a582c0[];
 extern "C" void NiBSplineTransformInterpolator_ctor_7b7b0(NiBSplineTransformInterpolator* self, void* src);  // 140f7b7b0
-extern "C" void NiBSplineData_GetCompactedValueDegree3(char* a1, float a2, float* a3, unsigned a4, char* a5, int a6, float a7, float a8);  // 140f77460
+extern "C" void NiBSplineData_GetCompactedValueDegree3(char* self, float a2, float* out, unsigned count, char* a5, int a6, float offset, float range);  // 140f77460
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_141a584d0;
 extern "C" float DAT_141a584d4;

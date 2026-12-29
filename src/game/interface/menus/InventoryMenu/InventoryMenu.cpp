@@ -101,18 +101,18 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void PlayMenuAcceptSound(void* a1);  // 140991e00
-extern "C" void InventoryMenu_UpdateItem3D(char* a1);  // 140943d00
-extern "C" void InventoryMenu_RequestItemCardInfo(void* a1);  // 140943d80
+extern "C" void PlayMenuAcceptSound(void* self);  // 140991e00
+extern "C" void InventoryMenu_UpdateItem3D(char* self);  // 140943d00
+extern "C" void InventoryMenu_RequestItemCardInfo(void* self);  // 140943d80
 extern "C" void UIMessageQueue_AddMessage_On_43e70();  // 140943e70
 extern "C" void UIMessageQueue_AddMessage_On_43ea0();  // 140943ea0
-extern "C" void InventoryMenu_CloseTweenMenu(char* a1);  // 140943ed0
+extern "C" void InventoryMenu_CloseTweenMenu(char* self);  // 140943ed0
 extern "C" long long InventoryMenu_ItemSelect(char* a1);  // 140943f20
 extern "C" void InventoryMenu_ItemDrop(char* a1);  // 140943fb0
 extern "C" void InventoryMenu_ShowSoulGemList(void* a1);  // 1409440d0
 extern "C" void InventoryMenu_ItemCardListCallback(void* a1);  // 140944590
 extern "C" long long InventoryMenu_QuantitySliderOpen(char* a1);  // 140944910
-extern "C" void InventoryMenu_SaveIndices(void* a1);  // 1409449e0
+extern "C" void InventoryMenu_SaveIndices(void* self);  // 1409449e0
 extern "C" void MenuConfirm_SetTrue();  // 140905d10
 extern "C" void MenuConfirm_SetFalse();  // 140905d20
 extern "C" void InventoryMenu_ZoomItemModel(void* a1);  // 140944b60
@@ -177,25 +177,25 @@ struct ArrGuard {
 extern "C" char* DAT_143230778;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" void* vtbl_14196f560;
-extern "C" void ItemList_ClearItems(char* a1);  // 140904f70
+extern "C" void ItemList_ClearItems(char* self);  // 140904f70
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void InventoryChanges_RefreshEnchantedWeapons(void* a1, char** a2);  // 140941130
-extern "C" char InventoryEntryData_IsPlayable(char* a1);  // 140940d00
-extern "C" void* Menu_AddListEntry(char* a1, void* a2, void* a3);  // 140904df0
-extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* a2);  // 140940e50
+extern "C" char InventoryEntryData_IsPlayable(char* inventoryEntryData);  // 140940d00
+extern "C" void* Menu_AddListEntry(char* owner, void* a2, void* a3);  // 140904df0
+extern "C" long long ItemList_WriteSoulLevel(long long* a1, char* movieObject);  // 140940e50
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
-extern "C" void ItemList_SortItemsByName(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 140903340
-extern "C" void ItemList_SortItemsByValue(long long* a1, long long a2, unsigned int a3, unsigned int a4);  // 1409030c0
-extern "C" void ItemList_QuickSort(long long* a1, long long a2, unsigned int lo, unsigned int hi);  // 140903200
+extern "C" void ItemList_SortItemsByName(long long* items, long long order, unsigned int first, unsigned int last);  // 140903340
+extern "C" void ItemList_SortItemsByValue(long long* items, long long order, unsigned int first, unsigned int last);  // 1409030c0
+extern "C" void ItemList_QuickSort(long long* a1, long long ascending, unsigned int lo, unsigned int hi);  // 140903200
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" void ItemList_CalcItemValue(void* a1, char* a2);  // 140940240
 extern "C" void ItemList_CalcItemWeight(char* a1, char* a2);  // 1409401d0
 extern "C" void* InventoryListUtils_TheBestFunctor_ctor(void* a1);  // 140941ce0
-extern "C" long long BestInClass_AddItem(long long a1, long long a2);  // 140941da0
-extern "C" void BestInClassEquipment_MarkItems(char* a1);  // 140941f20
+extern "C" long long BestInClass_AddItem(long long self, long long item);  // 140941da0
+extern "C" void BestInClassEquipment_MarkItems(char* player);  // 140941f20
 namespace {
 
 struct RefGuard {
@@ -271,8 +271,8 @@ namespace {
 struct Owner;
 }
 typedef long long ll;
-extern "C" void InventoryChanges_GetEntriesForObject(void** a1, ll a2, void* a3);  // 1402394c0
-extern "C" __int64 ItemList_RemoveItems(char* a1, __int64* a2);  // 140903920
+extern "C" void InventoryChanges_GetEntriesForObject(void** self, ll targetKey, void* matches);  // 1402394c0
+extern "C" __int64 ItemList_RemoveItems(char* self, __int64* object);  // 140903920
 namespace {
 struct TempArrayBase {
     void* data;
@@ -360,10 +360,10 @@ struct ScrapArray {
 };
 struct Provider_1409440d0;
 }
-extern "C" float ItemChange_GetItemBaseCharge(void** a1);  // 1402288c0
-extern "C" int InventoryEntryData_GetSoulLevel(void** a1);  // 140228bc0
+extern "C" float ItemChange_GetItemBaseCharge(void** self);  // 1402288c0
+extern "C" int InventoryEntryData_GetSoulLevel(void** self);  // 140228bc0
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
+extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" void sub_140946260(void* a1, void* a2);
 extern "C" float ItemCardUpdater_GetItemCharge(InventoryEntryData* a1, char a2);  // 140946fe0
@@ -498,7 +498,7 @@ struct Source;
 struct ScrapArray_140944590;
 }
 extern "C" bool ExtraDataList_IsWorn(BaseExtraList_tu* self, char a, char b);  // 140164630
-extern "C" void ItemChange_SetItemCurrentCharge(void* a1, float a2, void* a3, BaseExtraList* a4);  // 140229a20
+extern "C" void ItemChange_SetItemCurrentCharge(void* self, float a2, void* a3, BaseExtraList* a4);  // 140229a20
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" float GamePlayFormulas_GetRechargeSkillUsage(float a1);  // 140421830
 extern "C" void BSTEventSource_Event_SendEvent_468f0(Source* src, void* evt);  // 1409468f0
@@ -550,9 +550,9 @@ extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" long long ControlMap_PopInputContext(void* self, int id);  // 140cef980
 extern "C" long long ControlMap_PushInputContext(void* self, int id);  // 140cef8a0
 extern "C" void* DAT_143204b30;
-extern "C" long long ReleaseGFxValueArray(void* a1, long long a2);  // 140905220
+extern "C" long long ReleaseGFxValueArray(void* entries, long long count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(void* a1, const void* a2);  // 140905790
-extern "C" void ItemList_AddCategories(char* a1, const char* a2, bool a3);  // 1409404e0
+extern "C" void ItemList_AddCategories(char* a1, const char* a2, bool flag);  // 1409404e0
 extern "C" char vtbl_14196f3b0[];
 extern "C" void* DAT_1420ad760;
 namespace {

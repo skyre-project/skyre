@@ -15,7 +15,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkBufferedStreamWriter_ctor_ac940(void** self, void* stream, int cap, char flag);  // 140aac940
 
 struct Opaque_140ab77b0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" hkOArchive* sub_140ab77b0(hkOArchive* self, Opaque_140ab77b0_a2* a2, unsigned int a3, char swapBytes /* src: GUESS (medium) */) {
+extern "C" hkOArchive* sub_140ab77b0(hkOArchive* self, Opaque_140ab77b0_a2* stream /* src: GUESS (medium) */, unsigned int cap /* src: GUESS (medium) */, char swapBytes /* src: GUESS (medium) */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkOArchive_vftable;
     *(char*)&self->byteSwap = swapBytes;
@@ -23,6 +23,6 @@ extern "C" hkOArchive* sub_140ab77b0(hkOArchive* self, Opaque_140ab77b0_a2* a2, 
     hkMemoryAllocator* obj = value->heap;
     hkBufferedStreamWriter* memory = (hkBufferedStreamWriter*)obj->blockAlloc(0x30);
     memory->memSizeAndFlags = 0x30;
-    *(void**)&self->writer = hkBufferedStreamWriter_ctor_ac940((void**)memory, a2, a3, 0);
+    *(void**)&self->writer = hkBufferedStreamWriter_ctor_ac940((void**)memory, stream, cap, 0);
     return self;
 }

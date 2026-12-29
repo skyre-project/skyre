@@ -495,7 +495,7 @@ extern "C" float DAT_14207b16c;
 extern "C" uint8_t DAT_14207b170;
 extern "C" float DAT_1431a56a0;
 extern "C" float DAT_1431a56a4;
-extern "C" void OBJ_WEAP_SetupBowData(long long* a1, float* a2);  // 140288df0
+extern "C" void OBJ_WEAP_SetupBowData(long long* self, float* a2);  // 140288df0
 namespace {
 
 struct TagScope_14028dba0 {

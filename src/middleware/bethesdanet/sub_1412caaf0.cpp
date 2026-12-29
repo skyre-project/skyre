@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1412caaf0_a2) == 0x20, "Struct_1412caaf0_a2 layout")
 }
 extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 1412811d0
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long v);  // 1412b4840
-extern "C" unsigned long long BSPlatform_BSAsyncRequest_Finish_c6490(unsigned long long a1, void* a2, int a3, unsigned long long a4);  // 1412c6490
+extern "C" unsigned long long BSPlatform_BSAsyncRequest_Finish_c6490(unsigned long long operation, void* unknown, int result, unsigned long long error);  // 1412c6490
 
 extern "C" unsigned long long sub_1412caaf0(char* a1, Struct_1412caaf0_a2* a2) {
     struct Hdr {

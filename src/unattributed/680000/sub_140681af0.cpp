@@ -38,8 +38,8 @@ extern "C" unsigned char PackageLocation_SetRadius(void* a, void* b);  // 1404a3
 extern "C" void PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* owner);  // 1404a36b0
 extern "C" void Actor_InitiateMovementBlockedPackage(Actor* self);  // 140680db0
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(AIProcess* a);  // 1406e8370
-extern "C" void AIProcess_StopCurrentIdle(AIProcess* param_1, Actor* param_2, char param_3);  // 1406f0e30
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* p1, Actor* p2, unsigned int p3, unsigned int p4, TESForm* p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" void AIProcess_StopCurrentIdle(AIProcess* self, Actor* actor, char instantly);  // 1406f0e30
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned int p3, unsigned int p4, TESForm* form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" void sub_1406f5160(void* a, void* b);
 extern "C" void ActorMover_ClearPath(ActorMover* self);  // 140790790
 

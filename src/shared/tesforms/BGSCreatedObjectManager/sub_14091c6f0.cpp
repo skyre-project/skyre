@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14091c6f0_oldObj) == 0x1B, "Struct_14091c6f0_oldObj 
 
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, AlchemyItem* obj);  // 14063f540
-extern "C" void BGSCreatedObjectManager_DecrementRef(void* param_1, AlchemyItem* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
 extern "C" long long DAT_14219e588;
 
 // Replaces the pointer held in *slot with newObj, adjusting refcounts on both.

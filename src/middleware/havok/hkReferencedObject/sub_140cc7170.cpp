@@ -7,7 +7,7 @@
 
 struct RefObj;
 
-extern "C" void hkxAttributeGroup_findAttributeVariantByName(char* a1, RefObj** out, void* a2);  // 140cc7090
+extern "C" void hkxAttributeGroup_findAttributeVariantByName(char* self, RefObj** out, void* name);  // 140cc7090
 extern "C" void* hkaInterleavedUncompressedAnimation_dtor_fab20(RefObj** p);  // 140bfab20
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" int hkString_strCasecmp(unsigned long long a, unsigned long long b);  // 140aa5930

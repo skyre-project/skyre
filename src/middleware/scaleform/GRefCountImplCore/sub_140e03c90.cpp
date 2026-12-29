@@ -12,25 +12,26 @@ extern "C" Struct_140e03710* GFxFillStyle_ctor_03710(void* obj, void* src);
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e03c90(GFxLineStyle* self /* src: GUESS (medium) */, GFxLineStyle* object /* src: GUESS (low) */) {
     Struct_140e03710* unk10 = 0;
     self->Width = object->Width;
     *(unsigned int*)&self->Color = (unsigned int)object->Color;
-    GFxFillStyle* v5 = (GFxFillStyle*)(void*)self->pComplexFill;
+    GFxFillStyle* complexFill = (GFxFillStyle*)(void*)self->pComplexFill;
     self->StyleFlags = object->StyleFlags;
     self->MiterSize = object->MiterSize;
-    if (v5) {
-        if (((unsigned char)v5->Type & 0x10) != 0) {
-            char* unk08 = (char*)v5->RawColor;
+    if (complexFill) {
+        if (((unsigned char)complexFill->Type & 0x10) != 0) {
+            char* unk08 = (char*)complexFill->RawColor;
             if (unk08)
                 RefCountImpl_Release(unk08);
         }
-        if ((unsigned int)v5->pImage == 0) {
-            char* unk18 = (char*)v5->unk18;
+        if ((unsigned int)complexFill->pImage == 0) {
+            char* unk18 = (char*)complexFill->unk18;
             if (unk18)
                 GFxResource_Release_07fb0((void**)unk18);
         }
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, v5);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, complexFill);
         *(void**)&self->pComplexFill = 0;
     }
     if ((void*)object->pComplexFill) {

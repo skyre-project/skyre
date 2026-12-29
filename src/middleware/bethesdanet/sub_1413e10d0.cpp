@@ -35,14 +35,14 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void crt_strnicmp();  // 14128eb30
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
-extern "C" void FixedString_Append_e00b0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1413e00b0
+extern "C" void FixedString_Append_e00b0(unsigned long long* self, const char* text, unsigned long long length);  // 1413e00b0
 extern "C" char* sub_1413e2510(char* a);
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void DescribeBody(void* a1, void* a2, void* a3, unsigned long long a4, void* a5);  // 1413e0340
+extern "C" void DescribeBody(void* request, void* textMembers, void* listMembers, unsigned long long id, void* out);  // 1413e0340
 
 extern "C" unsigned int DAT_1420d5020;
 extern "C" void* DAT_143356368;
@@ -84,14 +84,14 @@ struct JsonLogBuf {
 
 }  // namespace
 
-extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* a1, unsigned long long* a2, unsigned long long* a3) {
-    unsigned long long reqId = a1->unk00;
+extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* request /* src: GUESS (medium) */, unsigned long long* textMembers /* src: GUESS (medium) */, unsigned long long* listMembers /* src: GUESS (medium) */) {
+    unsigned long long reqId = request->unk00;
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-            bnet_Log_BDK_Network_f8170((void*)1, "Response received (%llu): HTTP %d", reqId, a1->status);
+            bnet_Log_BDK_Network_f8170((void*)1, "Response received (%llu): HTTP %d", reqId, request->status);
         }
         if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-            bnet_ReportLog_bdk_network_f81e0((void*)1, "Response received (%llu): HTTP %d", reqId, a1->status);
+            bnet_ReportLog_bdk_network_f81e0((void*)1, "Response received (%llu): HTTP %d", reqId, request->status);
         }
     }
 
@@ -99,7 +99,7 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* a1, unsigned long long* a2, u
     bool isBinary = false;
     StreamBuf sbuf;
 
-    Struct_1413e10d0_hdrVec* hdrVec = (Struct_1413e10d0_hdrVec*)&a1->unk228;
+    Struct_1413e10d0_hdrVec* hdrVec = (Struct_1413e10d0_hdrVec*)&request->unk228;
     HeaderEntry* cur = (HeaderEntry*)hdrVec->unk00;
     HeaderEntry* end;
     if (cur == (HeaderEntry*)hdrVec->unk08) {
@@ -153,14 +153,14 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* a1, unsigned long long* a2, u
         }
     }
 
-    if (a1->unk1E28 != nullptr) {
+    if (request->unk1E28 != nullptr) {
         if (isJson) {
-            unsigned long long id = a1->unk00;
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0 && (*a2 != 0 || *a3 != 0)) {
+            unsigned long long id = request->unk00;
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) > 0 && (*textMembers != 0 || *listMembers != 0)) {
                 JsonLogBuf jbuf;
                 jbuf.len = 0;
                 jbuf.buf[0] = 0;
-                DescribeBody(a1, a2, a3, id, &jbuf);
+                DescribeBody(request, textMembers, listMembers, id, &jbuf);
                 if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
                         bnet_Log_BDK_Network_f8170((void*)1, "%s", jbuf.buf);
@@ -171,10 +171,10 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* a1, unsigned long long* a2, u
                 }
             } else if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&a1->context, (const char*)a1->unk1E28);
+                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&request->context, (const char*)request->unk1E28);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&a1->context, (const char*)a1->unk1E28);
+                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", id, *(unsigned int*)&request->context, (const char*)request->unk1E28);
                 }
             }
         } else {
@@ -182,22 +182,22 @@ extern "C" void sub_1413e10d0(Struct_1413e10d0_a1* a1, unsigned long long* a2, u
             if (isBinary) {
                 if (!skip) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                        bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): Body: <binary: %llu bytes>", reqId, a1->context);
+                        bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): Body: <binary: %llu bytes>", reqId, request->context);
                     }
                     if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                        bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): Body: <binary: %llu bytes>", reqId, a1->context);
+                        bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): Body: <binary: %llu bytes>", reqId, request->context);
                     }
                 }
             } else if (!skip) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
-                    int bodyLen = a1->context;
+                    int bodyLen = request->context;
                     if (bodyLen > 0x400) bodyLen = 0x400;
-                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)a1->unk1E28);
+                    bnet_Log_BDK_Network_f8170((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)request->unk1E28);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                    int bodyLen = a1->context;
+                    int bodyLen = request->context;
                     if (bodyLen > 0x400) bodyLen = 0x400;
-                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)a1->unk1E28);
+                    bnet_ReportLog_bdk_network_f81e0((void*)1, "\tBody (%llu): %.*s", reqId, bodyLen, (const char*)request->unk1E28);
                 }
             }
         }

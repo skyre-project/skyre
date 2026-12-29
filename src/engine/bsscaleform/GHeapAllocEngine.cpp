@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_1411955e0_a2) == 0x40, "Struct_1411955e0_a2 layout")
 }
 extern "C" char* DAT_14333fdf0;
 extern "C" unsigned long long* DAT_1433408b0;
-extern "C" bool GHeapPageTable_RemapRange(void* a1, const void* a2, unsigned long long a3, unsigned long long a4);
-extern "C" void* GHeapAllocEngine_Alloc_93770(void* a1, unsigned long long a2, unsigned long long a3);
-extern "C" void GHeapAllocEngine_Free(void* a1, void* a2, void* a3);
+extern "C" bool GHeapPageTable_RemapRange(void* self, const void* address, unsigned long long newSize, unsigned long long oldSize);
+extern "C" void* GHeapAllocEngine_Alloc_93770(void* self, unsigned long long size, unsigned long long alignSize);
+extern "C" void GHeapAllocEngine_Free(void* self, void* segment, void* memory);
 
 // sub_1411955e0  name: GHeapAllocEngine::reallocSysDirect  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.793, 2 matched callees agree; declared void * GHeapAllocEngine::reallocSysDirect(GHeapSegment *,void *,unsigned __int64))
 // locals: src: GUESS (confidence: medium) (named from their use)

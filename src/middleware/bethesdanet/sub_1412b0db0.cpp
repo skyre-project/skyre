@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-extern "C" void* bnet_std_Functional_ctor_a98a0(void* out, void* self, void* a3, unsigned long long a4);  // 1412a98a0
+extern "C" void* bnet_std_Functional_ctor_a98a0(void* out, void* self, void* buffer, unsigned long long room);  // 1412a98a0
 
 namespace {
 struct CbGuard {
@@ -16,9 +16,9 @@ struct CbGuard {
 };
 }
 
-extern "C" void* sub_1412b0db0(__int64 a1, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412b0db0(__int64 a1, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CbGuard g;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a98a0(&g, (void*)(a1 + 8), a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_a98a0(&g, (void*)(a1 + 8), buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

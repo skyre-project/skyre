@@ -12,7 +12,7 @@ struct Struct_140d6ca20_a1 {
 static_assert(sizeof(Struct_140d6ca20_a1) == 0x80, "Struct_140d6ca20_a1 layout");
 }
 
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 
 extern "C" void sub_140d6ca20(Struct_140d6ca20_a1* a1, GMemoryHeap* a2) {
     size_t n = a1->unk78;

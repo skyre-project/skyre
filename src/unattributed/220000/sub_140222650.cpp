@@ -14,7 +14,7 @@ struct Struct_140222650_self {
 static_assert(sizeof(Struct_140222650_self) == 0x10, "Struct_140222650_self layout");
 }
 extern "C" void* ClonedObjectCache_GetInstance(char create);  // 140222b20
-extern "C" void sub_1402220e0(void** a1, NiAVObject* a2, unsigned a3);
+extern "C" void sub_1402220e0(void** head, NiAVObject* key, unsigned count);
 
 extern "C" void* sub_140222650(Struct_140222650_self* self, BSFadeNode* data /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     self->unk00 = data;

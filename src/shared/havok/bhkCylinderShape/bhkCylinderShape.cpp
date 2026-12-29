@@ -82,7 +82,7 @@ struct TagScope {
     __forceinline ~TagScope() { *slot = saved; }
 };
 }
-extern "C" void* bhkShape_CopyMembers(bhkShape* a1, bhkShape* a2, void* a3);  // 141082e70
+extern "C" void* bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 extern "C" float DAT_141b5be28;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void sub_1410b0390(bhkRefObject* self, void* node);
@@ -112,7 +112,7 @@ struct RefObj;
 extern "C" unsigned int DAT_14325a844;
 extern "C" float DAT_1420c288c;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void* hkpCylinderShape_ctor_42980(void* self, const void* a2, const void* a3, float a4, float a5);  // 140b42980
+extern "C" void* hkpCylinderShape_ctor_42980(void* self, const void* vertexA, const void* vertexB, float cylinderRadius, float a5);  // 140b42980
 namespace {
 
 struct TagScope_1410afb80 {
@@ -151,7 +151,7 @@ struct HkCylShape {
 };
 
 }
-extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* a1, BSStream* a2);  // 141083c10
+extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" char DAT_141b5bde4[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c

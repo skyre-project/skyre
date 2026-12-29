@@ -22,10 +22,10 @@ struct TmpGuard {
 }
 
 // Moves a 16-byte pair from sub_14145d300's result into *out, zeroes the source, then runs the guard deleter.
-extern "C" void* sub_141465670(Struct_141465670_self* self, void** out, void* a3, void* a4) {
+extern "C" void* sub_141465670(Struct_141465670_self* self, void** out, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     TmpGuard g;
     void* unk08 = self->unk08;
-    void** functional = (void**)bnet_std_Functional_ctor_5d300(&g, &unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_5d300(&g, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

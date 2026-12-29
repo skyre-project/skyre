@@ -24,9 +24,9 @@ extern "C" void EffectItem_dtor(void* a1);  // 140148380
 extern "C" int EnchantmentItem_GetCharge(EnchantmentItem* self);  // 14014e210
 extern "C" BaseExtraList* ExtraDataList_ctor(void* self);  // 140157420
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
-extern "C" unsigned int sub_14036ca70(void* a1, EffectSetting* a2, float a3, int a4);
-extern "C" EnchantmentItem* BGSCreatedObjectManager_AddWeaponEnchantment(BGSCreatedObjectManager* a1, void* a2);  // 14063f130
-extern "C" EnchantmentItem* BGSCreatedObjectManager_AddArmorEnchantment(void* a1, void* a2);  // 14063f1d0
+extern "C" unsigned int sub_14036ca70(void* array, EffectSetting* a2, float a3, int a4);
+extern "C" EnchantmentItem* BGSCreatedObjectManager_AddWeaponEnchantment(BGSCreatedObjectManager* self, void* a2);  // 14063f130
+extern "C" EnchantmentItem* BGSCreatedObjectManager_AddArmorEnchantment(void* self, void* arEffectDataA);  // 14063f1d0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0

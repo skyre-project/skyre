@@ -13,16 +13,17 @@ struct Obj {
 };
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" Struct_140d0ac40* GASString_ToLower(long long* a1, void** a2);
-extern "C" char* GASFnCall_Arg(char* a1, int a2);  // 140d0c7f0
+extern "C" Struct_140d0ac40* GASString_ToLower(long long* self, void** out);
+extern "C" char* GASFnCall_Arg(char* self, int depth);  // 140d0c7f0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" void GFxMovieRoot_AddVarLoadQueueEntry_43520(long long a1, long long a2, const char* a3, int a4);  // 140d43520
+extern "C" void GFxMovieRoot_AddVarLoadQueueEntry_43520(long long self, long long ptarget, const char* purl, int method);  // 140d43520
 extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 
 }  // namespace
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d58690(GASFnCall* a1) {
-    long long v2 = GFx_SpriteGetTarget((char*)a1);
-    if (!v2)
+    long long ptarget = GFx_SpriteGetTarget((char*)a1);
+    if (!ptarget)
         return;
 
     int argc = a1->NArgs;
@@ -58,8 +59,8 @@ extern "C" void sub_140d58690(GASFnCall* a1) {
     GASValue_ToStringImpl(arg0, &s0, ctx, -1, 0);
     Obj* o0 = (Obj*)s0;
     const char* url = o0->str;
-    long long target = (*(long long (**)(long long))(*(char**)v2 + 0xA8))(v2);
-    GFxMovieRoot_AddVarLoadQueueEntry_43520(target, v2, url, method);
+    long long target = (*(long long (**)(long long))(*(char**)ptarget + 0xA8))(ptarget);
+    GFxMovieRoot_AddVarLoadQueueEntry_43520(target, ptarget, url, method);
     if (--o0->refCount == 0)
         GASStringNode_ReleaseNode(o0);
 }

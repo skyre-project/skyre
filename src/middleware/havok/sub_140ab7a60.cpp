@@ -2,7 +2,7 @@
 // Stores a2 in a local and forwards (a1, &local, 8, 1) to sub_140ab7c30.
 #include "types/hkOArchive.h"
 #include "skd_ints.h"
-extern "C" long long hkOArchive_writeArrayGeneric(void* a1, void* a2, unsigned int size, int flag);  // 140ab7c30
+extern "C" long long hkOArchive_writeArrayGeneric(void* self, void* buffer, unsigned int size, int flag);  // 140ab7c30
 
 extern "C" long long sub_140ab7a60(hkOArchive* self, s64 number /* src: GUESS (medium) */) {
     s64 v3 = number;

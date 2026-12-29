@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140586c40_probe) == 0x20, "Struct_140586c40_probe la
 }
 
 extern "C" void* DAT_143210e88;
-extern "C" unsigned int BSTArray_FindOrAppendKey(void* a1, void* p);  // 14058e060
+extern "C" unsigned int BSTArray_FindOrAppendKey(void* arr, void* p);  // 14058e060
 
 extern "C" void sub_140586c40(Opaque_140586c40_visitor* visitor /* src: GUESS (medium) */) {
     char* head = (char*)g_pNode;  // src: GUESS (medium) sentinel node of the tree

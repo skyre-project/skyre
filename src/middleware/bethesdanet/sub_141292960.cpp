@@ -16,7 +16,7 @@ extern "C" unsigned char BSPlatform_IsSourceVersion2(void* src);  // 141295990
 extern "C" unsigned char BSPlatform_BSBNETFile_IsComplete(void* src);  // 141295800
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* self);  // 141293b10
 extern "C" void ParseDelimitedRecord_95180(void* self, void* src);  // 141295180
-extern "C" long long BSBNETFile_DownloadFile(void* self, long long a2, void* out);  // 141295360
+extern "C" long long BSBNETFile_DownloadFile(void* self, long long basePath, void* out);  // 141295360
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(void* self);  // 141293e60
 
 namespace {
@@ -27,7 +27,7 @@ struct Guard {
 };
 }
 
-extern "C" long long sub_141292960(char* Source, long long a2, Struct_141292960_a3* callback /* src: GUESS (medium) */) {
+extern "C" long long sub_141292960(char* Source, long long basePath /* src: GUESS (medium) */, Struct_141292960_a3* callback /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_IsSourceVersion2(Source) && BSPlatform_BSBNETFile_IsComplete(Source)) {
         Guard g;
@@ -42,7 +42,7 @@ extern "C" long long sub_141292960(char* Source, long long a2, Struct_141292960_
         if (unk38) {
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, v11);
         }
-        result = BSBNETFile_DownloadFile(&g, a2, v11);
+        result = BSBNETFile_DownloadFile(&g, basePath, v11);
     }
     char* function = callback->unk38;
     if (function) {

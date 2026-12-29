@@ -32,11 +32,11 @@ static_assert(sizeof(Struct_140c86040_s) == 0x3050, "Struct_140c86040_s layout")
 extern "C" char hkpCapsuleTriangleAgent_processCollision(long long, long long, long long, long long, void*);  // 140c86170
 extern "C" char DAT_1418ea790[];
 
-extern "C" char sub_140c86040(long long a1, long long a2, long long a3, long long a4, hkpProcessCollisionOutput* a5) {
-    Struct_140c86040_s_2* s = (Struct_140c86040_s_2*)a5;
+extern "C" char sub_140c86040(long long a1, long long bodyB /* src: GUESS (medium) */, long long bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
+    Struct_140c86040_s_2* s = (Struct_140c86040_s_2*)output;
     __m128* v5 = *(__m128**)s;
     float v6 = s->unk3030;
-    unsigned char res = hkpCapsuleTriangleAgent_processCollision(a1, a3, a2, a4, a5);
+    unsigned char res = hkpCapsuleTriangleAgent_processCollision(a1, bodyA, bodyB, input, output);
     if ((unsigned long long)v5 < *(unsigned long long*)s) {
         __m128* v8 = v5 + 1;
         do {

@@ -21,10 +21,11 @@ extern "C" void hkxAttributeGroup_findAttributeVariantByName(char* elem, long lo
 extern "C" void hkRefVariant_ctor_faa40(long long* dst, void* src);  // 140bfaa40
 
 // Scan array (stride 0x18) for first non-null hit; on hit store it in *out, else store zeroed pair via sub_140bfaa40.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_140ca2170(hkxAttributeHolder* self, long long* out /* src: GUESS (medium) */, void* name) {
     int index;
     long long var /* name src: FO4_PDB */;
-    long long v9[2];
+    long long variant[2];
     if (name && (index = 0, self->attributeGroups.size > 0)) {
         while (1) {
             hkxAttributeGroup_findAttributeVariantByName((char*)((Struct_140ca2170_data_el*)self->attributeGroups.data)[index].unk00, &var, name);
@@ -41,8 +42,8 @@ extern "C" long long* sub_140ca2170(hkxAttributeHolder* self, long long* out /* 
             hkReferencedObject_RemoveReference((RefObj*)var);
     } else {
     LABEL_5:
-        *(__m128i*)v9 = _mm_setzero_si128();
-        hkRefVariant_ctor_faa40(out, v9);
+        *(__m128i*)variant = _mm_setzero_si128();
+        hkRefVariant_ctor_faa40(out, variant);
     }
     return out;
 }

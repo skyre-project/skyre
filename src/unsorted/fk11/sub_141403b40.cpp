@@ -10,8 +10,8 @@ struct Opaque_141403b40_a1;
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void* (*DAT_143356370)(void*);
-extern "C" void* bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(void* a1, void* a2);  // 1413faa70
-extern "C" long long std_vector_Change_array_02510(long long* a1, long long a2, long long a3, long long a4);  // 141402510
+extern "C" void* bnet_Mods_CollectionInfo_CollectionInfo_MoveBase(void* dst, void* src);  // 1413faa70
+extern "C" long long std_vector_Change_array_02510(long long* vector, long long items, long long size, long long capacity);  // 141402510
 
 namespace {
 struct Elem0xED0 {

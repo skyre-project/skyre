@@ -145,7 +145,7 @@ struct TagScope_1410bfb00 {
 }
 struct RefObj;
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkpMotorAction_ctor(void* a1, void* a2, const __m128* a3, float a4, int a5);  // 140ba2cc0
+extern "C" void* hkpMotorAction_ctor(void* self, void* a2, const __m128* a3, float a4, int a5);  // 140ba2cc0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 namespace {
 struct TagScope_1410bfbb0 {
@@ -155,7 +155,7 @@ struct TagScope_1410bfbb0 {
 };
 }
 extern "C" char* bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090a30
-extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* a1, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
+extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self, NiStream* stream /* src: GUESS (medium) */);  // 141090af0
 extern "C" void operator_delete_sized(void**, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510

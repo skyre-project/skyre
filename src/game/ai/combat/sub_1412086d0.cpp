@@ -35,17 +35,17 @@ extern "C" float DAT_141ac380c;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 
-extern "C" char BSPathingLocation_ResolveNavMeshInfoOnly(char* a1);  // 1411b7b20
+extern "C" char BSPathingLocation_ResolveNavMeshInfoOnly(char* self);  // 1411b7b20
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
 extern "C" bool BSPathingQueue_GetFirst(char* a, char* b);  // 1411eaaa0
-extern "C" char BSNavmesh_FindClosestOpenEdgeForLocation(char* a1, float* a2, float a3, unsigned short* a4, unsigned* a5, char a6);  // 1411e3570
+extern "C" char BSNavmesh_FindClosestOpenEdgeForLocation(char* self, float* pos, float radius, unsigned short* outTriangle, unsigned* outEdge, char a6);  // 1411e3570
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, float* out1, float* out2);  // 1411df7f0
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" char* BSPathingLocation_ctor_b6900(char* self, float* a2, char* a3, unsigned short a4);  // 1411b6900
+extern "C" char* BSPathingLocation_ctor_b6900(char* self, float* src, char* owner, unsigned short a4);  // 1411b6900
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" bool BSNavmesh_FindPortalTriangles(CombatNavmeshSearchT* a1, char* a2, void* a3);  // 1411e0920
-extern "C" long long IPathBuilderTracker_Message(void* a1, const char* a2, ...);  // 141204450
+extern "C" bool BSNavmesh_FindPortalTriangles(CombatNavmeshSearchT* self, char* key, void* scrap);  // 1411e0920
+extern "C" long long IPathBuilderTracker_Message(void* self, const char* fmt, ...);  // 141204450
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

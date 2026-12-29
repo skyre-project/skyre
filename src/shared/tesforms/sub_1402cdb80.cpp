@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1402cdb80_filterCtx) == 0x20, "Struct_1402cdb80_filt
 
 extern "C" float DAT_141b5be28;
 extern "C" void BSTArray_NiPointer_T_push_back(void* self, void* src);  // 1402d3d80
-extern "C" void TESObjectCELL_AddReference_d6f80(TESObjectCELL* param_1, TESObjectREFR* param_2, unsigned char param_3);  // 1402d6f80
+extern "C" void TESObjectCELL_AddReference_d6f80(TESObjectCELL* self, TESObjectREFR* reference, unsigned char unk3);  // 1402d6f80
 
 namespace {
 struct Entry {

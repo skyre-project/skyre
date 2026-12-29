@@ -184,7 +184,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 1
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* alloc, void* p);  // 140aa3a70
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
-extern "C" void CopyRecordDataPlanes(void* a1, void* a2);  // 140aeb760
+extern "C" void CopyRecordDataPlanes(void* srcTable, void* dstTable);  // 140aeb760
 
 namespace {
 __forceinline void* tls_alloc(int size, int& outSize, void*& outPtr) {

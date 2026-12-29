@@ -7,8 +7,8 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" unsigned long long sub_141418010(char* a);
 extern "C" long long std_weak_ptr_lock(void* a, void* out);  // 14139cb90
 extern "C" void bnet_NotificationSubscribers_Connect(char* a, long long b, long long* c, unsigned short d, short e, short f);  // 1414182f0
-extern "C" void* sub_141390590(void* out, void* pair, unsigned long long r8, void* a8, void* a9);
-extern "C" void NotificationUser_RegisterHandler(void* a1, unsigned short a4, unsigned short a5, unsigned short a6, void* a7, void* r);  // 141392f40
+extern "C" void* sub_141390590(void* out, void* pair, unsigned long long r8, void* unk2, void* factory);
+extern "C" void NotificationUser_RegisterHandler(void* user, unsigned short systemId, unsigned short a5, unsigned short messageId, void* a7, void* r);  // 141392f40
 
 namespace {
 struct RelGuard {
@@ -26,25 +26,26 @@ struct RelGuard {
 };
 }
 
-extern "C" char* sub_141399470(void** object /* src: GUESS (low) */, char* a2, void** a3, unsigned short a4, unsigned short a5, unsigned short a6, void* a7, void* a8, void* a9) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141399470(void** object /* src: GUESS (low) */, char* a2, void** a3, unsigned short systemId /* src: GUESS (medium) */, unsigned short a5, unsigned short a6, void* a7, void* a8, void* factory /* src: GUESS (medium) */) {
     RelGuard g = {a3};
     long long subscribers = *(long long*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0xccf0;
     char buf[16];
     long long lockedSession = std_weak_ptr_lock((char*)*object + 8, buf);
     long long v27 = subscribers;
-    unsigned short v15 = a6;
+    unsigned short messageId = a6;
     short copy = a5;
-    bnet_NotificationSubscribers_Connect(a2, lockedSession, &v27, a4, copy, v15);
-    unsigned long long v24[2] = {0, 0};
+    bnet_NotificationSubscribers_Connect(a2, lockedSession, &v27, systemId, copy, messageId);
+    unsigned long long session[2] = {0, 0};
     if (a3[1]) {
         _InterlockedIncrement((volatile long*)((char*)a3[1] + 8));
     }
     void* controlBlock = a3[1];
-    v24[0] = (unsigned long long)a3[0];
-    v24[1] = (unsigned long long)controlBlock;
+    session[0] = (unsigned long long)a3[0];
+    session[1] = (unsigned long long)controlBlock;
     unsigned long long subscription = sub_141418010(a2);
     void* v26[10];
-    void* streamHolder = sub_141390590(v26, v24, subscription, a8, a9);
-    NotificationUser_RegisterHandler(object, a4, a5, v15, a7, streamHolder);
+    void* streamHolder = sub_141390590(v26, session, subscription, a8, factory);
+    NotificationUser_RegisterHandler(object, systemId, a5, messageId, a7, streamHolder);
     return a2;
 }

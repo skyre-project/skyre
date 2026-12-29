@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140d95000_root) == 0x120, "Struct_140d95000_root lay
 }
 extern "C" void* GASFnCall_Arg(GASFnCall* self, int which);
 extern "C" int GASValue_ToInt32(void* ref /* src: GUESS (low) */, unsigned long long key /* src: GUESS (low) */);  // 140d0dfc0
-extern "C" char GFxTextEditorKit_OnChar(char* a1, int a2);  // 140e522a0: AdjustTextRange
+extern "C" char GFxTextEditorKit_OnChar(char* task, int a2);  // 140e522a0: AdjustTextRange
 extern "C" char GFxTextEditorKit_OnKeyUp(void* obj, int, char* flags);  // 140e52c20: ProcessLoadState
 extern "C" short BSScaleformEditorKit_HandleKeyCommand(void* obj, unsigned int code, char* flags);  // 140e52460: BSScaleformEditorKit::HandleKeyCommand
 

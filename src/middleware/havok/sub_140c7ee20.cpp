@@ -3,11 +3,11 @@
 struct Rec;
 
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(long long self, Rec* rec, unsigned p3, unsigned p4);  // 140b34770
-extern "C" void* hkpBvTreeStreamAgent_createBvTreeShapeAgent(void* a1, void* a2, void* a3, void* a4);  // 140c7f6f0
-extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetPenetrations(void* a1, void* a2, void* a3, void* a4);  // 140c7eb90
-extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140c7eb50
+extern "C" void* hkpBvTreeStreamAgent_createBvTreeShapeAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c7f6f0
+extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetPenetrations(void* a1, void* bodyA, void* input, void* a4);  // 140c7eb90
+extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetClosestPoints(void* bodyB, void* bodyA, void* input, void* a4);  // 140c7eb50
 extern "C" void hkpSymmetricAgent_staticLinearCast_7ebd0();  // 140c7ebd0
-extern "C" __int64 hkpBvTreeStreamAgent_createShapeBvAgent(__int64 a1, __int64 a2, void* a3, __int64 a4);  // 140c7f660
+extern "C" __int64 hkpBvTreeStreamAgent_createShapeBvAgent(__int64 bodyA, __int64 bodyB, void* input, __int64 mgr);  // 140c7f660
 extern "C" void hkpBvTreeAgent_staticGetPenetrations(char* a1, char* a2, long long* a3, char* a4);  // 140c7bff0
 extern "C" void hkpBvTreeAgent_staticGetClosestPoints();  // 140c7c290
 extern "C" void hkpBvTreeAgent_staticLinearCast();  // 140c7c550

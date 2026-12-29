@@ -95,7 +95,7 @@ extern "C" BSThread* BSThread_ctor(void* p);  // 140ce3fa0
 extern "C" bool BSThread_Initialize(char* self, int stackSize);  // 140ce40a0
 extern "C" void EmptyFunction_e4240();  // 140ce4240
 extern "C" void BSThread_SetPriority(char* a);  // 140ce4260
-extern "C" SynchronizedMap* SynchronizedMap_int64_NiPointer_BSTask_ctor(void* self, unsigned int a2, unsigned int a3, unsigned int a4);  // 140fc3ce0
+extern "C" SynchronizedMap* SynchronizedMap_int64_NiPointer_BSTask_ctor(void* self, unsigned int bucketCount, unsigned int a3, unsigned int a4);  // 140fc3ce0
 extern "C" void dtor_140fc27f0(void*);
 extern "C" char vtbl_141a68a38[];
 extern "C" char vtbl_141a68ae8[];
@@ -236,7 +236,7 @@ struct RefRel {
 extern "C" bool BSTaskManager_RemoveTask(IOManager* self, BSTask* task);  // 140fc2d40
 extern "C" char vtbl_141a68bd0[];
 extern "C" char DAT_14331f56c;
-extern "C" bool LockFreeHashMapIterator_Next(char* self, void* it, void* a3, void** a4, bool flag);  // 140fc5040
+extern "C" bool LockFreeHashMapIterator_Next(char* self, void* it, void* outKey, void** outRef, bool flag);  // 140fc5040
 extern "C" void BSTEventSource_enum_BSTaskManagerWaitAction_Notify(void* src, int* evt);  // 140fc5470
 namespace {
 struct Iter {  // 0x20 bytes on the stack

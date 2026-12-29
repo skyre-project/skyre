@@ -2,7 +2,7 @@
 // Adjustor thunk (-0x18) to sub_14083b2b0.
 #include "types/AutoRegisterCombatMagicCaster.h"
 
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterWard_delete(void* a1, char a2);  // 14083b2b0
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterWard_delete(void* self, char flags);  // 14083b2b0
 
 extern "C" AutoRegisterCombatMagicCaster* sub_14082fd94(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatMagicCaster_CombatMagicCasterWard_delete(subobject - 0x18, deleteFlags);

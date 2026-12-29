@@ -62,7 +62,7 @@ extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* a2, Struct_14136eb50_a3* a3, unsigned long long* a4) {
+extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, Struct_14136eb50_a3* parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
     unsigned long long v20[506];
     unsigned long long tokenSession[2];
     unsigned long long userSession[2];
@@ -73,7 +73,7 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* a2, S
     Struct_14136eb50_v10p* sessionBlock;
 
     url = (Struct_14136eb50_v8*)bnet_Url_ctor(v20, str_ugcmodsV2Bundle_2);
-    bnet_Url_AppendPath(v20, a3->unk20);
+    bnet_Url_AppendPath(v20, parameter->unk20);
     bnet_Url_AppendPath(v20, str_preference);
     if (url->unk10 == url->unk00)
         arg = &url->unk20;
@@ -82,10 +82,10 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* a2, S
     bnet_Request_ctor_d39a0(self, 0xA, arg, 2, 0, 0);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = callback[0];
+    self->unk23030 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
     v15 = wstr_ApplicationJson;
@@ -101,27 +101,27 @@ extern "C" void* sub_14136eb50(Struct_14134b2f0* self, unsigned long long* a2, S
     bnet_Request_AddStandardHeaders(self);
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    sessionBlock = (Struct_14136eb50_v10p*)a2[1];
+    sessionBlock = (Struct_14136eb50_v10p*)session[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
     }
-    tokenSession[0] = a2[0];
-    tokenSession[1] = a2[1];
+    tokenSession[0] = session[0];
+    tokenSession[1] = session[1];
     bnet_Request_AddSessionToken(self, tokenSession, false);
     bnet_Request_AddNumberHeader(self);
     bnet_Request_AddGameSessionHeader(self);
     userSession[0] = 0;
     userSession[1] = 0;
-    sessionBlock = (Struct_14136eb50_v10p*)a2[1];
+    sessionBlock = (Struct_14136eb50_v10p*)session[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
     }
-    userSession[0] = a2[0];
-    userSession[1] = a2[1];
+    userSession[0] = session[0];
+    userSession[1] = session[1];
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    WritePreferenceRequest(a3, &self->unk21FB8);
-    controlBlock = (volatile long*)a2[1];
+    WritePreferenceRequest(parameter, &self->unk21FB8);
+    controlBlock = (volatile long*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (**(void (***)(volatile long*))controlBlock)(controlBlock);

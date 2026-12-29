@@ -75,7 +75,7 @@ struct Owner;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char* sub_140227ed0(char* a);
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
-extern "C" void LoadBoundRefWithExtraDataChain(void* a1, BGSLoadGameBuffer* a2, unsigned a3);  // 14022a610
+extern "C" void LoadBoundRefWithExtraDataChain(void* entry, BGSLoadGameBuffer* stream, unsigned form);  // 14022a610
 extern "C" void* ActorCause_GetActorCauseByID(int a1);  // 140441fb0
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned elemSize);  // 140637e70
 extern "C" void BGSLoadGameBuffer_LoadData(BGSLoadGameBuffer* a1, float* a2, unsigned n);  // 140637eb0

@@ -31,7 +31,7 @@ struct Struct_14160b960_self {
 static_assert(sizeof(Struct_14160b960_self) == 0x50, "Struct_14160b960_self layout");
 }
 
-extern "C" void sub_1415e7590(UI_element* self, void* a2);
+extern "C" void sub_1415e7590(UI_element* self, void* value);
 
 extern "C" unsigned long long sub_14160b960(Struct_14160b960_self* self /* src: GUESS (high) */, long long arg /* src: GUESS (medium) */) {
     self->unk48 = arg;

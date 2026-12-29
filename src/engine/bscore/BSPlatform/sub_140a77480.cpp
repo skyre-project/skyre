@@ -20,7 +20,7 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 // BSTArray_BSFixedString_Resize
 extern "C" bool BSTArray_BSFixedString_Resize_82620(void* arr, unsigned int count);  // 140582620
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
-extern "C" unsigned int BSTArray_AppendPointer_2e490(void* a1, void* a2);  // 14062e490
+extern "C" unsigned int BSTArray_AppendPointer_2e490(void* arr, void* src);  // 14062e490
 
 namespace {
 struct AllocFunctor {

@@ -23,9 +23,9 @@ extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsig
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void QuickSortIndicesByFloatKey(char* a1, char* a2, unsigned lo, unsigned hi);  // 1411c16e0
-extern "C" char* BSScrapArray_ctor_c4740(char* a1, unsigned int a2, unsigned int a3);  // 1411c4740
-extern "C" void PathSmoother_ComputeTangentLengths(char* a1, void* a2, void* a3);  // 1411c6440
-extern "C" bool sub_1411c6ca0(Struct_1411c74c0* a1, ScrapArr* a2);
+extern "C" char* BSScrapArray_ctor_c4740(char* self, unsigned int capacity, unsigned int count);  // 1411c4740
+extern "C" void PathSmoother_ComputeTangentLengths(char* self, void* a2, void* a3);  // 1411c6440
+extern "C" bool sub_1411c6ca0(Struct_1411c74c0* a1, ScrapArr* outArr);
 
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];

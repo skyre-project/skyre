@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_14045bf20_records) == 0x18, "Struct_14045bf20_record
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" bool BSTArray_SetSize(char* a1, unsigned a2);  // 14045d540
+extern "C" bool BSTArray_SetSize(char* list, unsigned newCount);  // 14045d540
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 
@@ -136,7 +136,7 @@ struct Struct_14045c650_obj {
 static_assert(sizeof(Struct_14045c650_obj) == 0x38, "Struct_14045c650_obj layout");
 }
 extern "C" char Actor_CanUseMount(Actor* p);  // 1406acc10
-extern "C" char Actor_InitiateMountPackage(Actor* a1, Actor* a2);  // 1406abe40
+extern "C" char Actor_InitiateMountPackage(Actor* self, Actor* horse);  // 1406abe40
 #pragma optimize("t", on)
 
 // sub_14045ba80  name: BGSProcedureBase::Load  // src: LE_MAP (?Load@BGSProcedureBase@@UAEXPAVTESFile@@@Z, matched by vtable slot 0x4 of BGSProcedureBase +66 more)

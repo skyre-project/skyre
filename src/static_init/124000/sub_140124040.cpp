@@ -39,9 +39,9 @@ static_assert(sizeof(Struct_140124040_rbx) == 0x10, "Struct_140124040_rbx layout
 extern "C" void std_Tree_Erase_243b0(void* hdr, char* node);  // 1401243b0
 extern "C" char DAT_14369ae40[];
 
-extern "C" void* sub_140124040(void* a1) {
+extern "C" void* sub_140124040(void* hdr /* src: GUESS (medium) */) {
   Struct_140124040_rbx* rbx = (Struct_140124040_rbx*)*(void**)g_pMapNode;
-  std_Tree_Erase_243b0(a1, (char*)rbx->unk08);
+  std_Tree_Erase_243b0(hdr, (char*)rbx->unk08);
   ((Struct_g_pMapNode*)(*(void**)g_pMapNode))->unk08 = rbx;
   *(void**)*(void**)g_pMapNode = rbx;
   Struct_140124040_r* r = (Struct_140124040_r*)*(void**)g_pMapNode;

@@ -16,9 +16,9 @@ struct Obj {
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" unsigned long long DAT_1433514a0;
 
-extern "C" bool sub_1412905c0(unsigned long long a1) {
+extern "C" bool sub_1412905c0(unsigned long long key /* src: GUESS (medium) */) {
     Out o;
-    bnet_UserRegistry_Find(&o, a1);
+    bnet_UserRegistry_Find(&o, key);
     Obj* p = (Obj*)o.second;
     bool r = o.first != DAT_1433514a0;
     if (!p)

@@ -3,7 +3,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/BSHandleRefObject.h"
 struct TESObjectREFR;
-extern "C" TESObjectREFR* TESObjectREFR_dtor_f90e0(TESObjectREFR* a1, char a2);  // 1402f90e0
+extern "C" TESObjectREFR* TESObjectREFR_dtor_f90e0(TESObjectREFR* self, char flags);  // 1402f90e0
 
 extern "C" TESObjectREFR* sub_1402f8be8(BSHandleRefObject* self /* src: GUESS (high) */, char flag /* src: GUESS (low) */) {
     return TESObjectREFR_dtor_f90e0((TESObjectREFR*)((char*)self - 0x20), flag);

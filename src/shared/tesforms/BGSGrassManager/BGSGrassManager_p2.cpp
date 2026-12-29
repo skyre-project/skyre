@@ -159,31 +159,31 @@ extern "C" void* vtbl_1417ff5b8[];
 extern "C" unsigned char DAT_1420794c0;
 extern "C" unsigned char DAT_1420cf758;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" bool BGSGrassManager_AddCellGrassFromBuffer(Struct_140206b80* a1, TESObjectCELL* a2);  // 140207980
-extern "C" unsigned char BGSGrassManager_AddCellGrassFromFile(Struct_140206b80* a1, TESObjectCELL* a2);  // 1402081a0
+extern "C" bool BGSGrassManager_AddCellGrassFromBuffer(Struct_140206b80* self, TESObjectCELL* a2);  // 140207980
+extern "C" unsigned char BGSGrassManager_AddCellGrassFromFile(Struct_140206b80* self, TESObjectCELL* targetCell);  // 1402081a0
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 extern "C" CellGrassArray* ExtraDataList_GetGrassHandleArray(char* self, char create);  // 140173540
 extern "C" char* sub_141522230(char* a);
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" void BSRandom_Seed(void* self, unsigned seed);  // 140ce4460
 extern "C" unsigned long long TESObjectLAND_GetGeometry_b0fc0(void* a, unsigned b);  // 1402b0fc0
-extern "C" unsigned int TESObjectLAND_GetVertexLocation(TESObjectLAND* a1, unsigned a2, unsigned int a3, int* a4, unsigned int* a5, float* a6);  // 1402af630
+extern "C" unsigned int TESObjectLAND_GetVertexLocation(TESObjectLAND* self, unsigned flagBits, unsigned int index, int* overrideA, unsigned int* overrideB, float* out);  // 1402af630
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" BSMultiStreamInstanceTriShape* BGSGrassManager_LoadGrassType(Struct_140206b80* a1, char* a2, int a3, int a4, unsigned long long* a5, char** a6);  // 140209c60
-extern "C" void* CellGrassData_ctor(void* a1);  // 14020a990
+extern "C" BSMultiStreamInstanceTriShape* BGSGrassManager_LoadGrassType(Struct_140206b80* cache, char* srcDesc, int gridX, int gridY, unsigned long long* outKey, char** outPath);  // 140209c60
+extern "C" void* CellGrassData_ctor(void* storage);  // 14020a990
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor_140206d40* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" unsigned BGSGrassManager_CreateGrass(Struct_140206b80* a1, char* a2);  // 140209020
+extern "C" unsigned BGSGrassManager_CreateGrass(Struct_140206b80* self, char* a2);  // 140209020
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
-extern "C" long long BSResource_LooseFileLocation_DeleteFileA(char* a1, const char* a2);  // 140ed4940
-extern "C" BSOStream* BSOStream_ctor_e4900(void* a1, const char* a2, void* a3);  // 140fe4900
+extern "C" long long BSResource_LooseFileLocation_DeleteFileA(char* self, const char* suffix);  // 140ed4940
+extern "C" BSOStream* BSOStream_ctor_e4900(void* self, const char* name, void* a3);  // 140fe4900
 extern "C" long long BSIOStreamTraits_Write(char* self, long long a2, unsigned int a3);  // 140fe4600
-extern "C" long long BSMultiStreamInstanceTriShape_SaveGroup(char* a1, unsigned int a2, char* a3, unsigned int a4, char a5);  // 140fe3870
+extern "C" long long BSMultiStreamInstanceTriShape_SaveGroup(char* self, unsigned int instanceIndex, char* a3, unsigned int a4, char swapBytes);  // 140fe3870
 extern "C" long long BSOStream_dtor(void* self);  // 140fe4af0
 extern "C" void sub_1402cb6d0(char* a, long long b);
 namespace {

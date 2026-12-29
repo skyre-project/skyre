@@ -36,7 +36,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void sub_1406057e0(void* a1, void* a2);
+extern "C" void sub_1406057e0(void* self, void* a2);
 extern "C" bool sub_140a68b00(void* a, const char* b, void* c);
 
 namespace {

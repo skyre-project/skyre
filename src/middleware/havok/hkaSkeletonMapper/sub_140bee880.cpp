@@ -74,8 +74,9 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, __int64 aw2);  // 140aaf000
 extern "C" char* hkOstream_write_af170(char* a1, float f);  // 140aaf170
-extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* p2);  // 140aaf270
+extern "C" Struct_140aaf000* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_PDB */) {
     long long v2 = 0;
     const char* file = "Mapper\\hkaSkeletonMapper.cpp";
@@ -91,7 +92,7 @@ extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_
                 char* v6 = (char*)m_mapping->simpleMappings.data;
                 hkaSkeleton* skelA = m_mapping->skeletonA;
                 long long idxA = *(short*)(v6 + v5);
-                unsigned long long* v7 = (unsigned long long*)&((Struct_140bee880_data_el*)skelA->bones.data)[idxA];
+                unsigned long long* text = (unsigned long long*)&((Struct_140bee880_data_el*)skelA->bones.data)[idxA];
                 hkaSkeleton* skelB = m_mapping->skeletonB;
                 long long idxB = ((Struct_140bee880_v6*)((char*)v6 + v5))->unk02;
                 Struct_140bee880_v8* v8 = &((Struct_140bee880_v8*)skelB->bones.data)[idxB];
@@ -107,7 +108,7 @@ extern "C" void sub_140bee880(hkaSkeletonMapperData* m_mapping /* name src: FO4_
                     if (err > thresh) {
                         hkErrStream_ctor(v20, assertBuf, 0x200);
                         void* s1 = hkOstream_write_char_const((char*)v20, (__int64)"Bones A:");
-                        Struct_140aaf000* s2 = hkOstream_write_hkStringPtr_const((char*)s1, v7);
+                        Struct_140aaf000* s2 = hkOstream_write_hkStringPtr_const((char*)s1, text);
                         void* s3 = hkOstream_write_char_const((char*)s2, (__int64)" and B:");
                         Struct_140aaf000* s4 = hkOstream_write_hkStringPtr_const((char*)s3, (unsigned long long*)v8);
                         void* s5 = hkOstream_write_char_const((char*)s4, (__int64)" are not fully aligned (error :");

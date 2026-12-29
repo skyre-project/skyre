@@ -10,7 +10,7 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 extern "C" unsigned long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1413ae2a0(char* a1) {
+extern "C" void sub_1413ae2a0(char* self /* src: GUESS (medium) */) {
     unsigned long long v9[1016];
     struct {
         unsigned long long a, b, c, d;
@@ -25,7 +25,7 @@ extern "C" void sub_1413ae2a0(char* a1) {
     t.b = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
     FixedStringW_48_Append((long long*)&t, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860(a1, &t, v2);
+    bnet_Request_AddHeader_49860(self, &t, v2);
     if (t.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
             ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(t.a);

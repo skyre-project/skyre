@@ -164,7 +164,7 @@ typedef unsigned long long u64;
 extern "C" bool BSFixedString_NotEqual(const char** self, const char* other);  // 140eb12c0
 extern "C" void BSShaderProperty_LinkObject(char*, void*);  // 1414e7430
 extern "C" void BSShaderManager_GetTexture(char* a, bool b, volatile long** out, int c);  // 1414ec0a0
-extern "C" void NiColorA_SaveBinary_f32b0(void* a1, NiStream* a2);  // 140ef32b0
+extern "C" void NiColorA_SaveBinary_f32b0(void* self, NiStream* niStream);  // 140ef32b0
 extern "C" void BSShaderProperty_SetFlags(BSShaderProperty*, int, bool);  // 1414e7ef0
 extern "C" char vtbl_141b40608[];
 extern "C" void* DAT_1434866e0;
@@ -187,11 +187,11 @@ extern "C" char DAT_1420d683b[];
 extern "C" char DAT_1433d4db8[];
 extern "C" BSEffectShader* DAT_1434866e8;
 extern "C" uint32_t BSEffectShaderProperty_DetermineTechniqueID(BSShaderProperty* self, BSGeometry* object, NiAlphaProperty* alphaProp);  // 14152a2b0
-extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* a1, long long a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long a7, long long a8, long long a9, long long a10);  // 1414e78e0
+extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* self, long long a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long extraArg0, long long extraArg1, long long extraArg2, long long extraArg3);  // 1414e78e0
 extern "C" unsigned int sub_141569550(char* a1, void** a2, unsigned int a3, unsigned int* a4, char** a5, char* a6,
                                       char a7, char* a8, char a9, int a10);
-extern "C" void BSRenderPass_SetLights(char* a1, unsigned char a2, char* a3);  // 141555390
-extern "C" void* BSShader_MakeRenderPass(void* a1, BSShaderProperty* a2, void* a3, int a4, unsigned char a5, void* a6);  // 141555820
+extern "C" void BSRenderPass_SetLights(char* self, unsigned char count, char* src);  // 141555390
+extern "C" void* BSShader_MakeRenderPass(void* self, BSShaderProperty* a2, void* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820
 extern "C" void BSRenderPass_SetNext(char* a, unsigned long long b);  // 141555420
 namespace {
 struct TagScope_141529cb0 {
@@ -222,7 +222,7 @@ struct TagScope_141529900 {
     ~TagScope_141529900() { *slot = old; }
 };
 }
-extern "C" int sub_14152ab80(void* a1, float* p);
+extern "C" int sub_14152ab80(void* self, float* p);
 namespace {
 // Struct_14152a2b0_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152a2b0_object {
@@ -241,7 +241,7 @@ struct Struct_14152adf0_material {
 };
 static_assert(sizeof(Struct_14152adf0_material) == 0x58, "Struct_14152adf0_material layout");
 }
-extern "C" void* BSShaderProperty_CopyMembers(BSShaderProperty* a1, void* a2, void* a3);  // 1414e72d0
+extern "C" void* BSShaderProperty_CopyMembers(BSShaderProperty* self, void* pDest, void* arCloneData);  // 1414e72d0
 namespace {
 struct TagScope_141529390 {
     int* slot;
@@ -259,7 +259,7 @@ struct TagScope_14152a910 {
     ~TagScope_14152a910() { *slot = old; }
 };
 }
-extern "C" __int64 sub_14152aa80(__int64 a1, void* p);
+extern "C" __int64 sub_14152aa80(__int64 self, void* p);
 namespace {
 // Struct_14152aa00_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14152aa00_obj_2 {

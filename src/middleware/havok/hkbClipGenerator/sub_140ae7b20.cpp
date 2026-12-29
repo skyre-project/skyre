@@ -159,16 +159,16 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
 extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
-extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a1, __int64 a2, unsigned __int64 a3);  // 140aa6960
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, __int64 key, unsigned __int64 defaultVal);  // 140aa6960
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
-extern "C" hkbClipTriggerArray* hkbClipTriggerArray_ctor(char* a1, hkbClipTriggerArray* a2);  // 140ae7370
-extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* a1);  // 140ae9710
+extern "C" hkbClipTriggerArray* hkbClipTriggerArray_ctor(char* self, hkbClipTriggerArray* clipTriggerArray);  // 140ae7370
+extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* self);  // 140ae9710
 extern "C" void hkbClipGenerator_addTrigger(hkbClipGenerator* self, float time, EvPtr* ev, bool a4, bool a5, bool a6);  // 140ae9760
 extern "C" void* hkbClipGenerator_activateInternal(void* a1);  // 140aeb420
-extern "C" void* hkbCharacterSetup_getRetargetingSkeletonMapper(hkbCharacterSetup* a1, void* a2);  // 140afffe0
+extern "C" void* hkbCharacterSetup_getRetargetingSkeletonMapper(hkbCharacterSetup* self, void* sourceSkeletonName);  // 140afffe0
 extern "C" long long* hkaDefaultAnimationControl_ctor_f5ca0(long long* self, long long a, char flag, unsigned c);  // 140bf5ca0
-extern "C" char* hkaDefaultAnimationControlMapperData_ctor(char* a1, char* a2, char* a3);  // 140bf6700
-extern "C" void hkaAnimationControl_setAnimationBinding(char* a1, hkaAnimationBinding* a2);  // 140bfd590
+extern "C" char* hkaDefaultAnimationControlMapperData_ctor(char* self, char* mapper, char* binding);  // 140bf6700
+extern "C" void hkaAnimationControl_setAnimationBinding(char* self, hkaAnimationBinding* binding);  // 140bfd590
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;

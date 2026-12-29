@@ -35,10 +35,10 @@ struct Struct_1405a69a0_state_el {
 static_assert(sizeof(Struct_1405a69a0_state_el) == 0x690, "Struct_1405a69a0_state_el layout");
 }
 
-extern "C" unsigned int ReadBigEndianUInt16(MemoryManager* a1);  // 1405a3060
-extern "C" long long stbi_refill_buffer_a7260(void* a1);  // 1405a7260
+extern "C" unsigned int ReadBigEndianUInt16(MemoryManager* self);  // 1405a3060
+extern "C" long long stbi_refill_buffer_a7260(void* self);  // 1405a7260
 extern "C" void BufferedStream_Skip_a72d0(void* a1, int a2);  // 1405a72d0
-extern "C" int BuildHuffmanTable(void* a1, void* a2);  // 1405a0c90
+extern "C" int BuildHuffmanTable(void* a1, void* count);  // 1405a0c90
 
 extern "C" const char* DAT_143211020;
 extern "C" unsigned char DAT_1420b4420[];

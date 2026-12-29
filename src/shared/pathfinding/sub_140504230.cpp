@@ -54,18 +54,18 @@ struct ScrapArray {
     unsigned int pad1C;
 };
 
-extern "C" NavMeshSearchSLPoint* NavMeshSearchSLPoint_ctor(void* a1, float* a2, void* a3, void* a4);  // 1404f1170
+extern "C" NavMeshSearchSLPoint* NavMeshSearchSLPoint_ctor(void* self, float* arRequest, void* arHighLevelSolution, void* arBadNodeArray);  // 1404f1170
 extern "C" void NavMeshSearchSLPoint_dtor(void** a);  // 1404f1230
-extern "C" unsigned char NavMeshSearchSLPoint_BuildPathToSafeStraightLine(char* a1, long long a2, long long a3, long long a4, long long a5);  // 1404f13f0
-extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
+extern "C" unsigned char NavMeshSearchSLPoint_BuildPathToSafeStraightLine(char* self, long long a2, long long a3, long long navmeshPathResult, long long edges);  // 1404f13f0
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* pos, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
 extern "C" unsigned char BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
-extern "C" unsigned char BSPathing_PathSmoother_SplitWaterAndLedges(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7);  // 1411becf0
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" unsigned char BSPathing_PathSmoother_SplitWaterAndLedges(void* self, void* owner, void* a3, void* a4, void* a5, void* a6, void* a7);  // 1411becf0
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(...);  // 1411c1290
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0

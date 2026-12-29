@@ -99,7 +99,7 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" float DAT_14207a8c0;
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -169,8 +169,8 @@ void e29b_resolve_plain(char* rec /* src: GUESS (low) */, unsigned int fieldOff 
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
-extern "C" char* BSSimpleList_Clear_21d10(char* a1);  // 140221d10
-extern "C" long long sub_140222540(long long a1, long long a2);
+extern "C" char* BSSimpleList_Clear_21d10(char* self);  // 140221d10
+extern "C" long long sub_140222540(long long self, long long key);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiAVObject* NiObject_Clone_dc920(NiAVObject* self, void* x);  // 140edc920
 extern "C" char DAT_142079518[];
@@ -260,14 +260,14 @@ struct Helper221d10 {
 };
 
 }
-extern "C" void TESBoundObject_ClearNodeRecycleList(TESBoundObject* self, TESObjectREFR* p2);  // 140275cd0
+extern "C" void TESBoundObject_ClearNodeRecycleList(TESBoundObject* self, TESObjectREFR* reference);  // 140275cd0
 // Resolves a candidate object via vtable checks, runs the sub_1401bc1c0 / sub_1402f11b0 chain, and returns the result flag.
 typedef unsigned int undefined4;
 typedef unsigned long long undefined8;
 typedef unsigned char undefined;
 typedef long long longlong;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" undefined4* TESDataHandler_CreateReferenceAtLocation(undefined8 param_1, undefined4* outRef, undefined** form, float* pos, undefined4* rot, undefined8* param_6, longlong* param_7, longlong* reuseRef, longlong param_9, longlong param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" undefined4* TESDataHandler_CreateReferenceAtLocation(undefined8 param_1, undefined4* outRef, undefined** form, float* pos, undefined4* rot, undefined8* cell, longlong* world, longlong* reuseRef, longlong primitive, longlong linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
 extern "C" char DAT_14180ed28[];

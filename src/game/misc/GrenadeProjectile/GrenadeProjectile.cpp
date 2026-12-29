@@ -103,7 +103,7 @@ extern "C" char DAT_1419401c0[];
 extern "C" char DAT_1419401d8[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void MagicCaster_GetDefaultProjectileOrigin(void** self, unsigned* out, char* p3);  // 1405cdea0
+extern "C" void MagicCaster_GetDefaultProjectileOrigin(void** self, unsigned* out, char* apCasterREFR);  // 1405cdea0
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" char vtbl_14193fb90[], vtbl_1419401a8[], vtbl_1419401c0[], vtbl_1419401d8[];
@@ -150,7 +150,7 @@ struct RefGuard {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
-extern "C" void* MagicCaster_FindTargets_cbd40(long long a1, TESObjectREFR* a2, void* a3);  // 1405cbd40
+extern "C" void* MagicCaster_FindTargets_cbd40(long long self, TESObjectREFR* a2, void* projectile);  // 1405cbd40
 extern "C" void Projectile_UpdateInInventory(char* self);  // 1407fadf0
 extern "C" bool bhkWorld_SetCollisionGroup(BSFadeNode* obj, int id, unsigned char flag, char force);  // 14104cb00
 extern "C" float DAT_1417ed698;
@@ -160,7 +160,7 @@ extern "C" char* DAT_14219ded8;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
 extern "C" bool Projectile_TurnOff(void* self, Actor* owner, char noDeactivateSound);  // 1407fc340
 extern "C" long long BGSDecalGroup_SaveDecalGroup(void* p, BGSSaveGameBuffer* v);  // 140201670
-extern "C" long long BGSDecalGroup_Load(void* a1, long long a2);  // 140201780
+extern "C" long long BGSDecalGroup_Load(void* self, long long buffer);  // 140201780
 extern "C" void BGSDecalGroup_FlushPendingDecals(void* p);  // 140201a10
 extern "C" unsigned int GrenadeProjectile_Track(void* p);  // 1407ec8e0
 struct NiObject;

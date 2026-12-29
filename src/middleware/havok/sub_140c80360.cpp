@@ -10,15 +10,15 @@ struct Rec {
     bool b0, b1;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
-extern "C" void* hkpBvTreeStreamAgent_createBvTreeShapeAgent(void* a1, void* a2, void* a3, void* a4);  // 140c7f6f0
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_804a0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4);  // 140c804a0
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_80460(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdPointCollector* a4);  // 140c80460
+extern "C" void* hkpBvTreeStreamAgent_createBvTreeShapeAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c7f6f0
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_804a0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c804a0
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_80460(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 140c80460
 extern "C" void hkpSymmetricAgentLinearCast_hkpMoppAgent_staticLinearCast();  // 140c804e0
-extern "C" __int64 hkpBvTreeStreamAgent_createShapeBvAgent(__int64 a1, __int64 a2, void* a3, __int64 a4);  // 140c7f660
+extern "C" __int64 hkpBvTreeStreamAgent_createShapeBvAgent(__int64 bodyA, __int64 bodyB, void* input, __int64 mgr);  // 140c7f660
 extern "C" void hkpBvTreeAgent_staticGetPenetrations(char* a1, char* a2, long long* a3, char* a4);  // 140c7bff0
 extern "C" void hkpBvTreeAgent_staticGetClosestPoints();  // 140c7c290
 extern "C" void hkpMoppAgent_staticLinearCast();  // 140c806c0
-extern "C" void* hkpMoppAgent_createBvBvAgent(void* a1, void* a2, void* a3, void* a4);  // 140c808c0
+extern "C" void* hkpMoppAgent_createBvBvAgent(void* a1, void* a2, void* a3, void* contactMgr);  // 140c808c0
 
 extern "C" void sub_140c80360(hkpCollisionDispatcher* reg) {
     Rec r;

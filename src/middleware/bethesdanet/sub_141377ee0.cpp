@@ -3,7 +3,7 @@
 #include <windows.h>
 #include "global_names.h"
 
-extern "C" void bnet_PlainRequest_ctor_76a90(void** self, void* a2, void* a3);  // 141376a90
+extern "C" void bnet_PlainRequest_ctor_76a90(void** self, void* params, void* callback);  // 141376a90
 extern "C" char DAT_141afbab8[];
 extern "C" char DAT_141afbb40[];
 

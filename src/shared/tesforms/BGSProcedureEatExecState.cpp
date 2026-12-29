@@ -35,7 +35,7 @@ struct Owner {
 }
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
-extern "C" void InventoryChanges_VisitItems(void* self, void* fn, void* ctx, unsigned int arg4);  // 14023e550
+extern "C" void InventoryChanges_VisitItems(void* self, void* fn, void* ctx, unsigned int checkPlayable);  // 14023e550
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" char* BGSListForm_GetItemAtFormListIndex(char* self, unsigned int idx);  // 1403202d0
 extern "C" unsigned int BGSListForm_QSizeOfArray(char* a);  // 140320390
@@ -92,7 +92,7 @@ struct TESForm;
 struct Opaque_140464aa0_expected;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" char* InventoryEntryData_DeepCopy(InventoryEntryData* a1, void* a2);  // 140227f70
+extern "C" char* InventoryEntryData_DeepCopy(InventoryEntryData* self, void* src);  // 140227f70
 extern "C" bool TESPackage_FormMatchesPackageObjectType(TESForm* param_1, int param_2);  // 14049dca0
 // 14049dca0
 namespace {

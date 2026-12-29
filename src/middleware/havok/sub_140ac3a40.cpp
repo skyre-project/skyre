@@ -83,29 +83,29 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" int hkMapBase_findKey(void* m, void* key);  // 140aa6700
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" hkOstream* hkOstream_hkOstream_FromMemory(char* a1, void* a2, unsigned int a3, unsigned char a4);  // 140aaed20
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" hkOstream* hkOstream_hkOstream_FromMemory(char* self, void* stream, unsigned int cap, unsigned char flag);  // 140aaed20
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
-extern "C" long long hkTrackerTypeTreeParser_parseType_b9aa0(char* a1, char* a2);  // 140ab9aa0
-extern "C" void hkTrackerTypeTreeNode_dumpType_bb980(void* a1, void* a2);  // 140abb980
-extern "C" hkMemoryTracker__TypeDefinition* hkMemoryTracker_findTypeDefinition(void* a1, void* a2);  // 140ac20b0
-extern "C" void* hkMemoryTracker_findClassDefinition_c2210(void* a1, void* a2);  // 140ac2210
+extern "C" long long hkTrackerTypeTreeParser_parseType_b9aa0(char* typeName, char* cache);  // 140ab9aa0
+extern "C" void hkTrackerTypeTreeNode_dumpType_bb980(void* self, void* out);  // 140abb980
+extern "C" hkMemoryTracker__TypeDefinition* hkMemoryTracker_findTypeDefinition(void* self, void* name);  // 140ac20b0
+extern "C" void* hkMemoryTracker_findClassDefinition_c2210(void* a1, void* name);  // 140ac2210
 extern "C" void* hkMemoryTracker_getInstance();  // 140ac2240
-extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(char* a1, unsigned int* a2, char* a3);  // 140ac3330
+extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(char* self, unsigned int* type, char* typeInfo);  // 140ac3330
 
-extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* a1, int* a2) {
-    if (((*a2 - 0x10) & 0xFFFFFFFD) != 0)
+extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* a1, int* key /* src: GUESS (medium) */) {
+    if (((*key - 0x10) & 0xFFFFFFFD) != 0)
         return nullptr;
 
     void* reg = hkMemoryTracker_getInstance();
-    Struct_140ac3a40_cls* cls = (Struct_140ac3a40_cls*)hkMemoryTracker_findTypeDefinition(reg, a2 + 2);
+    Struct_140ac3a40_cls* cls = (Struct_140ac3a40_cls*)hkMemoryTracker_findTypeDefinition(reg, key + 2);
     if (!cls) {
-        if (hkMapBase_findKey(&a1->reportedType, a2) > a1->unk2C) {
+        if (hkMapBase_findKey(&a1->reportedType, key) > a1->unk2C) {
             char streamBuf[0x20];
             char strBuf[0x100];
             hkOstream_hkOstream_FromMemory(streamBuf, strBuf, 0x100u, 1u);
-            hkTrackerTypeTreeNode_dumpType_bb980(a2, streamBuf);
-            hkMapBase_insert_a6a60((Map*)&a1->reportedType, &hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, 1ULL);
+            hkTrackerTypeTreeNode_dumpType_bb980(key, streamBuf);
+            hkMapBase_insert_a6a60((Map*)&a1->reportedType, &hkContainerHeapAllocator_s_alloc, (unsigned long long)key, 1ULL);
             hkOstream_dtor_aeed0((void**)streamBuf);
         }
         return nullptr;
@@ -122,7 +122,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* a1, int* a2) 
     uint16_t classSize = cls->unk10;
     uint8_t align = cls->unk12;
     *(uint32_t*)&layout->memSizeAndFlags = 0x1FFFF;
-    *(void**)&layout->type = a2;
+    *(void**)&layout->type = key;
 
     ArrData* members = (ArrData*)&layout->members;
     *(void***)layout = vtbl_1419c0528;

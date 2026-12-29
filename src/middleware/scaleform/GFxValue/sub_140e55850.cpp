@@ -8,7 +8,7 @@ struct Opaque_140e55850_self;
 
 extern "C" void* GASStyleSheetProto_delete(Opaque_140e55850_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through from the caller's dl) */);  // 140e55a90
 
-extern "C" void* sub_140e55850(Opaque_140e55850_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through unchanged) */) {
+extern "C" void* sub_140e55850(Opaque_140e55850_self* self /* src: GUESS (high) */, char flags /* src: GUESS (high) (passed through unchanged) */) {
     // The object sits 0x20 bytes into the wrapper that the callee expects.
-    return GASStyleSheetProto_delete((Opaque_140e55850_self*)((char*)self - 0x20), a2);
+    return GASStyleSheetProto_delete((Opaque_140e55850_self*)((char*)self - 0x20), flags);
 }

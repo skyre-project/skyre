@@ -13,7 +13,7 @@ extern "C" int DAT_1432580d0;
 extern "C" char DAT_14197a960[];
 extern "C" char DAT_1417e1408[];
 
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* a4);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -34,6 +34,7 @@ struct Tail {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1409534e0(FxDelegateArgs* self) {
     unsigned copy = 0;
     unsigned innerIndex;
@@ -59,8 +60,8 @@ extern "C" long long sub_1409534e0(FxDelegateArgs* self) {
             void* v9[2];
             v9[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_36_vftable;
             v9[1] = &g_MagicMenu_data;
-            unsigned v5 = (unsigned)g_MagicMenu_data & 0x7FFFFFFFu;
-            slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&g_MagicMenu_SaveIndices_BSTArrayBase, (IAllocatorFunctor*)v9, v5, 4);
+            unsigned auiAllocSize = (unsigned)g_MagicMenu_data & 0x7FFFFFFFu;
+            slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&g_MagicMenu_SaveIndices_BSTArrayBase, (IAllocatorFunctor*)v9, auiAllocSize, 4);
             v9[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             indexData = (int*)&g_MagicMenu_data_2;
             if (g_MagicMenu_data >= 0)

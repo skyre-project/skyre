@@ -55,7 +55,7 @@ struct Out {
 }  // namespace
 
 extern "C" Out* hkDataObjectDict_readAccess(char* a1, Out* a2, long long a3);  // 140c5edb0
-extern "C" __int64 hkDataObjectDict_writeAccess(__int64 a1, __int64 a2, __int64 a3);  // 140c5f220
+extern "C" __int64 hkDataObjectDict_writeAccess(__int64 self, __int64 result, __int64 name);  // 140c5f220
 
 extern "C" int64_t sub_140c60000(hkDataObjectDict* self, int64_t a2, Struct_140c60000_a3* a3) {
     Struct_140c60000_src* src = (Struct_140c60000_src*)a3->unk00;

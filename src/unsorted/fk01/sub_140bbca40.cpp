@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_140bbca40_a5) == 0x8, "Struct_140bbca40_a5 layout");
 }
 
 extern "C" void sub_140bbccc0(void* a1, void* a2, void* a3, void* a4, float a5);
-extern "C" void MoveRootIntoWorldFromModel(hkaSkeleton* a1, void* a2, void* a3);  // 140bbcd70
+extern "C" void MoveRootIntoWorldFromModel(hkaSkeleton* skeleton, void* output, void* worldFromModel);  // 140bbcd70
 
 extern "C" __m128 DAT_14183dd50;
 extern "C" __m128 DAT_1419ba4b0;

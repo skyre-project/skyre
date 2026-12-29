@@ -151,25 +151,26 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" float hkMath_Atan2Approximation(float y, float x);  // 140aabb90
 extern "C" unsigned long long hkbCharacterSetup_GetCharacterPropertyIdMap(char* a);  // 140b00070
-extern "C" float hkbCompiledExpressionSet_getVariableAsFloat(char** a1, char* a2, long long a3, long long a4, int a5);  // 140b21b70
+extern "C" float hkbCompiledExpressionSet_getVariableAsFloat(char** a1, char* variableValueSet, long long from, long long toIdMap, int a5);  // 140b21b70
 extern "C" float SafeACos(float a0);  // 140b21cb0
 extern "C" float SafeArcSin(float a0);  // 140b21ce0
-extern "C" float crt_powf(float a0, float a1);  // 1415a98ca
-extern "C" float crt_cosf(float a0);  // 1415a98e8
-extern "C" float crt_sinf(float a0);  // 1415a98ee
+extern "C" float crt_powf(float base, float exponent);  // 1415a98ca
+extern "C" float crt_cosf(float angle);  // 1415a98e8
+extern "C" float crt_sinf(float angle);  // 1415a98ee
 
 extern "C" unsigned int DAT_14325a844;
 extern "C" void** DAT_1420bce08;
 extern "C" char DAT_1419e5308[];
 
-extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* a1, Struct_140b206b0_a2* a2, int a3, float* a4) {
-    int endIdx = a1->rpn.size;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* exprData /* src: GUESS (low) */, Struct_140b206b0_a2* a2, int a3, float* outVal /* src: GUESS (low) */) {
+    int endIdx = exprData->rpn.size;
     if (!endIdx)
         return false;
 
-    int* offsets = (int*)a1->expressionToRpnIndex.data;
+    int* offsets = (int*)exprData->expressionToRpnIndex.data;
     int64_t curIdx = offsets[a3];
-    if (a3 + 1 < (signed char)a1->numExpressions)
+    if (a3 + 1 < (signed char)exprData->numExpressions)
         endIdx = offsets[a3 + 1];
 
     ArrData stack;
@@ -196,7 +197,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* a1, Struct_140b206b0_a2*
 
     if (i < n) {
         while (true) {
-            uint64_t token = ((uint64_t*)a1->rpn.data)[i];
+            uint64_t token = ((uint64_t*)exprData->rpn.data)[i];
             uint8_t type = token >> 32;
             int8_t op = token >> 40;
             float tokenVal = *(float*)&token;
@@ -473,9 +474,9 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* a1, Struct_140b206b0_a2*
                     Struct_140b206b0_p50* p50 = p0->unk50;
                     long long v46 = p1->unkD0;
                     Struct_140b206b0_v47* v47 = (Struct_140b206b0_v47*)p1->unk88;
-                    char* v48 = p50->unk40->unk80;
-                    unsigned long long v49 = hkbCharacterSetup_GetCharacterPropertyIdMap((char*)p50);
-                    res = hkbCompiledExpressionSet_getVariableAsFloat((char**)&v47->unk30, v48, v46, v49, idx);
+                    char* variableValueSet = p50->unk40->unk80;
+                    unsigned long long toIdMap = hkbCharacterSetup_GetCharacterPropertyIdMap((char*)p50);
+                    res = hkbCompiledExpressionSet_getVariableAsFloat((char**)&v47->unk30, variableValueSet, v46, toIdMap, idx);
                     buf = stack.data;
                     sz = stack.size;
                 }
@@ -500,7 +501,7 @@ extern "C" bool sub_140b206b0(hkbCompiledExpressionSet* a1, Struct_140b206b0_a2*
     if (sz == 1) {
         sz = 0;
         ok = true;
-        *a4 = *buf;
+        *outVal = *buf;
     } else {
         ok = false;
     }

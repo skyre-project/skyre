@@ -46,14 +46,14 @@ struct Obj {
 };
 }
 
-extern "C" void** GASString_plus_08f30(void** a1, void** a2, void** a3);  // 140d08f30
+extern "C" void** GASString_plus_08f30(void** a1, void** out, void** a3);  // 140d08f30
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" __int64* GASString_Substring(char*** a1, __int64* a2, int a3, int a4);  // 140d0ab60
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" char GASEnvironment_ParsePath(void* a1, void** a2, void** a3, void** a4);  // 140d2c6d0
-extern "C" void HashTable_Set(void* a1, void* a2, void* a3);  // 140d51b40
+extern "C" char GASEnvironment_ParsePath(void* stringContext, void** varPath, void** path, void** var);  // 140d2c6d0
+extern "C" void HashTable_Set(void* self, void* keyPtr, void* valPtr);  // 140d51b40
 
 namespace {
 struct GFxStr {
@@ -107,7 +107,7 @@ struct HashTable {
 };
 }
 
-extern "C" void sub_140d42a40(GFxMovieRoot* a1, void** a2, GASValue* a3, int a4) {
+extern "C" void sub_140d42a40(GFxMovieRoot* a1, void** varPath /* src: GUESS (medium) */, GASValue* src /* src: GUESS (medium) */, int a4) {
     PathCtx pathCtx;
     pathCtx.type = 8;
     Struct_140d42a40_mgr* mgr = (Struct_140d42a40_mgr*)(*(void**)&a1->pGlobalContext);
@@ -116,7 +116,7 @@ extern "C" void sub_140d42a40(GFxMovieRoot* a1, void** a2, GASValue* a3, int a4)
     GFxStr s1((Obj*)mgr->unk10);
     GFxStr s2((Obj*)((Struct_140d42a40_ctx*)pathCtx.ctx)->unk10);
 
-    if (GASEnvironment_ParsePath(&pathCtx, a2, (void**)&s1.pNode, (void**)&s2.pNode)) {
+    if (GASEnvironment_ParsePath(&pathCtx, varPath, (void**)&s1.pNode, (void**)&s2.pNode)) {
         Obj* cur = s1.pNode;
         if (cur->length >= 5) {
             if (memcmp(cur->data, "_root", 5) == 0) {
@@ -182,7 +182,7 @@ extern "C" void sub_140d42a40(GFxMovieRoot* a1, void** a2, GASValue* a3, int a4)
                                 void* mem = ((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0x38, 0);
                                 EntryNode* newNode;
                                 if (mem) {
-                                    newNode = new (mem) EntryNode(s2.pNode, (unsigned char*)a3, a4);
+                                    newNode = new (mem) EntryNode(s2.pNode, (unsigned char*)src, a4);
                                 } else {
                                     newNode = nullptr;
                                 }
@@ -194,7 +194,7 @@ extern "C" void sub_140d42a40(GFxMovieRoot* a1, void** a2, GASValue* a3, int a4)
                                 return;
                             }
                         }
-                        GASValue_assign(curNode->val, (unsigned char*)a3);
+                        GASValue_assign(curNode->val, (unsigned char*)src);
                         if (!node->flag)
                             node->flag = (a4 == 2);
                         return;
@@ -209,7 +209,7 @@ not_found: {
     void* mem = ((GMemoryHeap*)heap)->vtbl->Alloc_A((GMemoryHeap*)heap, 0x38, 0);
     EntryNode* newNode;
     if (mem) {
-        newNode = new (mem) EntryNode(s2.pNode, (unsigned char*)a3, a4);
+        newNode = new (mem) EntryNode(s2.pNode, (unsigned char*)src, a4);
     } else {
         newNode = nullptr;
     }

@@ -21,12 +21,12 @@ struct Guard {
 };
 }
 
-extern "C" void* bnet_std_Functional_ctor_a9d10(void* g, void** key, void* a3, void* a4);  // 1412a9d10
+extern "C" void* bnet_std_Functional_ctor_a9d10(void* g, void** key, void* buffer, void* room);  // 1412a9d10
 
-extern "C" void** sub_1412af440(Struct_1412af440_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_1412af440(Struct_1412af440_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Guard g;
     void* key = self->unk08;
-    void** r = (void**)bnet_std_Functional_ctor_a9d10(&g, &key, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_a9d10(&g, &key, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

@@ -14,15 +14,15 @@ struct Struct_1415a15c0_tailVec {
 static_assert(sizeof(Struct_1415a15c0_tailVec) == 0x10, "Struct_1415a15c0_tailVec layout");
 }
 
-extern "C" char* ResizeUInt32Vector(char** a1, unsigned long long a2);  // 14043dd90
+extern "C" char* ResizeUInt32Vector(char** vec, unsigned long long newCount);  // 14043dd90
 extern "C" float FR2MatrixVTC_float_lengthSqr(void* self);  // 14043e230
-extern "C" char* std_vector_short_std_allocator_short_resize(void* a1, unsigned long long a2);  // 1415a3580
-extern "C" void* FutBinaryFileC_ClearEntryArray(void* a1);  // 1415a41b0
+extern "C" char* std_vector_short_std_allocator_short_resize(void* vec, unsigned long long newCount);  // 1415a3580
+extern "C" void* FutBinaryFileC_ClearEntryArray(void* container);  // 1415a41b0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" bool readCoordData(FutBinaryFileC* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, void* a8, void* a9);  // 1415a42f0
-extern "C" void vector_Elem88_Resize(void* a1, unsigned long long a2, void* a3);  // 1415a36f0
-extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_resize(void* a1, unsigned long long a2);  // 1415a4820
+extern "C" bool readCoordData(FutBinaryFileC* stream, void* headerInt0, void* headerInt1, void* headerInt2, void* headerInt3, void* floatBuf0, void* floatBuf1, void* floatBuf2, void* floatBuf3);  // 1415a42f0
+extern "C" void vector_Elem88_Resize(void* self, unsigned long long newSize, void* tag);  // 1415a36f0
+extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_resize(void* self, unsigned long long new_size);  // 1415a4820
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
 namespace {

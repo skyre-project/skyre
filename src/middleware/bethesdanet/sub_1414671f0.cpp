@@ -53,18 +53,18 @@ struct CsGuard {
 };
 }
 
-extern "C" void* sub_1414671f0(void** a1, void** out /* src: GUESS (medium) */) {
-    Struct_1414671f0_v4* outerState = (Struct_1414671f0_v4*)a1[1];
+extern "C" void* sub_1414671f0(void** wsHolder /* src: GUESS (low) */, void** out /* src: GUESS (medium) */) {
+    Struct_1414671f0_v4* outerState = (Struct_1414671f0_v4*)wsHolder[1];
     if (outerState) {
         CsGuard g((char*)&outerState->unk10);
-        Struct_1414671f0_v6* innerState = (Struct_1414671f0_v6*)a1[1];
+        Struct_1414671f0_v6* innerState = (Struct_1414671f0_v6*)wsHolder[1];
         if (innerState) {
             enter_cs(&innerState->unk10);
-            Struct_1414671f0_v7* sharedObject = (Struct_1414671f0_v7*)a1[0];
+            Struct_1414671f0_v7* sharedObject = (Struct_1414671f0_v7*)wsHolder[0];
             leave_cs(&innerState->unk10);
             if (sharedObject) {
                 Struct_1414671f0_v8* unk10 = (Struct_1414671f0_v8*)sharedObject->unk10;
-                out[0] = a1[0];
+                out[0] = wsHolder[0];
                 out[1] = unk10;
                 if (unk10)
                     enter_cs(&unk10->unk10);

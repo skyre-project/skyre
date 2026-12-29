@@ -39,16 +39,16 @@ extern "C" void GString_AppendString_fde30(unsigned long long* self, const char*
 extern "C" void GASGlobalContext_Unescape(void* p, unsigned long long n, long long a);  // 140d2efd0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" char sub_140d47e20(void* a1, long long punescapedStr /* src: GUESS (medium) */, int* a3) {
+extern "C" char sub_140d47e20(void* a1, long long punescapedStr /* src: GUESS (medium) */, int* fileLength /* src: GUESS (low) */) {
     int dataLength = (*(int (**)(void*))(*(char**)a1 + 0x30))(a1);
-    *a3 = dataLength;
+    *fileLength = dataLength;
     if (dataLength) {
         unsigned long long v15;
         GString_ctor_fc9d0(&v15);
-        Struct_140d47e20_v7* object = (Struct_140d47e20_v7*)((void* (*)(void*, int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, *a3, 0);
-        (*(void (**)(void*, void*, unsigned int))(*(char**)a1 + 0x50))(a1, object, *a3);
+        Struct_140d47e20_v7* object = (Struct_140d47e20_v7*)((void* (*)(void*, int, int))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, *fileLength, 0);
+        (*(void (**)(void*, void*, unsigned int))(*(char**)a1 + 0x50))(a1, object, *fileLength);
         unsigned short w = object->unk00;
-        int v9 = *a3;
+        int v9 = *fileLength;
         if (w == 0xFEFF) {
             GString_AppendString_fde30(&v15, &object->unk02, v9 / 2 - 1);
         } else if (w == 0xFFFE) {

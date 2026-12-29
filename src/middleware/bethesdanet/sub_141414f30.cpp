@@ -21,14 +21,14 @@ extern "C" char DAT_141b06fb0[];
 extern "C" char DAT_141b116e8[];
 extern "C" char DAT_141b116f0[];
 
-extern "C" char* sub_141414f30(Struct_14134dc00* self, void* a2, void** a3) {
+extern "C" char* sub_141414f30(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** callback /* src: GUESS (medium) */) {
     bnet_Request_ctor_d39a0(self, 0x10, "/upgrade-token", 1, 0, 0);
     self->unk00 = bnet_SessionUpgradeRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a3[0];
-    self->unk23030 = a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    self->unk23028 = callback[0];
+    self->unk23030 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_15060(self);
     void* v7 = L"application/json";
@@ -38,7 +38,7 @@ extern "C" char* sub_141414f30(Struct_14134dc00* self, void* a2, void** a3) {
     sub_1413d4070();
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, token);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_desiredTokenType, str_basic);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return (char*)self;

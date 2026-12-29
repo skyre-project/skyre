@@ -15,9 +15,9 @@ struct Pair {
     FnRelease f;
 };
 extern "C" void* bnet_std_Functional_ctor_c76a0(void*, void*, void*, unsigned long long);  // 1412c76a0
-extern "C" void* sub_1412cb780(Struct_1412cb780_a1* self /* src: GUESS (medium) */, void* a2, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412cb780(Struct_1412cb780_a1* self /* src: GUESS (medium) */, void* a2, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Pair tmp;
-    Pair* functional = (Pair*)bnet_std_Functional_ctor_c76a0(&tmp, &self->unk08, a3, a4);
+    Pair* functional = (Pair*)bnet_std_Functional_ctor_c76a0(&tmp, &self->unk08, buffer, room);
     Pair* out = (Pair*)a2;
     out->a = functional->a;
     out->f = functional->f;

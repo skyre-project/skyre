@@ -7,7 +7,7 @@ struct TESObjectREFR;
 namespace {
 }
 extern "C" int DAT_14219e55c;
-extern "C" unsigned int* CreateRefHandle(void* refHandle /* src: GUESS (medium) */, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* refHandle /* src: GUESS (medium) */, TESObjectREFR* refr);
 
 // sub_140530710  name: BGSCraftItemEvent::BGSCraftItemEvent  // src: FO4_PDB (order: between 140530680 and 140530990; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 95, here 95)
 // sub_140530710: init 3-field result record {int, qword, qword}; value from sub_14017e640 or global when a2 is null/flagged

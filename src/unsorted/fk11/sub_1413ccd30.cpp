@@ -139,19 +139,19 @@ struct Struct_1413ccd30_vec {
 static_assert(sizeof(Struct_1413ccd30_vec) == 0x18, "Struct_1413ccd30_vec layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" unsigned long long bnet_ResultFromCoreError(int a1, long long a2, long long a3);  // 1413401a0
+extern "C" unsigned long long bnet_ResultFromCoreError(int status, long long code, long long errorBody);  // 1413401a0
 extern "C" void* Delete_cbcf0(void* p);  // 1413cbcf0
-extern "C" __int64 std_vector_Emplace_reallocate_cbe70(__int64* a1, __int64 a2, __int64 a3);  // 1413cbe70
+extern "C" __int64 std_vector_Emplace_reallocate_cbe70(__int64* self, __int64 place, __int64 value);  // 1413cbe70
 extern "C" char* bnet_Entitlements_Item_Item_Move(char* a1, char* a2);  // 1413cc1f0
-extern "C" void* bnet_Buffer_dtor_cc8b0(void** a1);  // 1413cc8b0
-extern "C" void bnet_Request_KeepResponse_cd360(void* a1, __int64 a2);  // 1413cd360
+extern "C" void* bnet_Buffer_dtor_cc8b0(void** self);  // 1413cc8b0
+extern "C" void bnet_Request_KeepResponse_cd360(void* self, __int64 response);  // 1413cd360
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0

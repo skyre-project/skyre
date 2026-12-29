@@ -3,8 +3,8 @@
 #include <stddef.h>
 #include <new>
 
-extern "C" void FixedString_Append_84710(long long* a1, unsigned short* a2, unsigned long long a3);  // 141384710
-extern "C" void std_vector_dtor_841e0(void* a1);  // 1413841e0
+extern "C" void FixedString_Append_84710(long long* self, unsigned short* text, unsigned long long length);  // 141384710
+extern "C" void std_vector_dtor_841e0(void* self);  // 1413841e0
 
 namespace {
 struct WStr220 {

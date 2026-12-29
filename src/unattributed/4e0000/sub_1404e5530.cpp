@@ -31,7 +31,7 @@ struct Opaque_1404e5530_dispatchA;
 struct Opaque_1404e5530_dispatchB;
 
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
-extern "C" bool AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep(AStarSearch* param_1);  // 1404e6460
+extern "C" bool AStarSearch_ParentSpaceNode_TeleportLink_1_BuildPathStep(AStarSearch* self);  // 1404e6460
 extern "C" void TeleportDoorSearch_FlattenResultList(AStarSearch* unused, void* node, void* a3, void* a4);  // 1404e5300
 
 extern "C" bool sub_1404e5530(AStarSearch* self /* src: GUESS (high) */, Opaque_1404e5530_dispatchA* dispatchA /* src: GUESS (low) */, Opaque_1404e5530_dispatchB* dispatchB /* src: GUESS (low) */, bool allowFallback /* src: GUESS (medium) */) {

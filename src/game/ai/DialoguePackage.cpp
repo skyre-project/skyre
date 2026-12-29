@@ -52,7 +52,7 @@ extern "C" void DialoguePackage_dtor_b8f10(DialoguePackage*);  // 1407b8f10
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, void* out);  // 14018ff80
-extern "C" char* PlayerCharacter_CheckForClosestConversation(char* a1, char* a2, char* a3, DialoguePackage* a4);  // 1407429c0
+extern "C" char* PlayerCharacter_CheckForClosestConversation(char* self, char* a2, char* a3, DialoguePackage* newTarget);  // 1407429c0
 extern "C" char vtbl_1418d5468[];
 extern "C" PlayerCharacter* DAT_143230778;
 namespace {
@@ -73,7 +73,7 @@ struct RefPtr {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long long from_unused, void* from, void* to, int flags);  // 1415a97da
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
 extern "C" int DAT_14219e55c;

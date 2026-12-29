@@ -29,18 +29,18 @@ struct alignas(16) Q16 {
 };
 }
 
-extern "C" long long* sub_140cbea60(long long* object /* src: GUESS (low) */, long long* a2, long long* sourceObject /* src: GUESS (medium) */) {
+extern "C" long long* sub_140cbea60(long long* object /* src: GUESS (low) */, long long* copy /* src: GUESS (low) */, long long* sourceObject /* src: GUESS (medium) */) {
     if (hkDataObject_isNull((char*)sourceObject)) {
-        hkRefPtr_ctor((char*)a2, 0);
-        return a2;
+        hkRefPtr_ctor((char*)copy, 0);
+        return copy;
     }
     Q16 v16, v14, clonedObject, newHandleStorage, handleStorage, classHandle[1];
     unsigned long long newObject[2];
     v14 = *(Q16*)hkDataObject_getHandle((char*)sourceObject, (char*)&v16);
     if (!hkMapBase_remove_66e90((char*)(object + 2), (char*)&v14, (char*)&clonedObject)) {
         char* obj = *(char**)object;
-        (*(void (**)(void*, void*, void*))(*(char**)obj + 0x50))(obj, a2, &clonedObject);
-        return a2;
+        (*(void (**)(void*, void*, void*))(*(char**)obj + 0x50))(obj, copy, &clonedObject);
+        return copy;
     }
     char* sourceClass = hkDataObject_getClass((char*)sourceObject, (char*)&v14);
     char* classname = ((char* (*)(char*))hkDataClass_getName)(sourceClass);
@@ -56,8 +56,8 @@ extern "C" long long* sub_140cbea60(long long* object /* src: GUESS (low) */, lo
     v16 = *handle;
     hkMapBase_hkDataObject_Handle_hkDataObject_Handle_insert_67350((char*)(object + 2), hkContainerHeapAllocator_s_alloc, (char*)&v16, (char*)&v14);
     hkDataWorldCloner_cloneMembers((char*)object, (char*)newObject, (char*)sourceObject);
-    hkDataObject_ctor_5a910((char*)a2, (char*)newObject);
+    hkDataObject_ctor_5a910((char*)copy, (char*)newObject);
     hkRefPtr_Release((char*)newObject);
     hkDataClass_dtor();
-    return a2;
+    return copy;
 }

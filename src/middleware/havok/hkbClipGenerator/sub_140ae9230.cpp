@@ -23,8 +23,8 @@ struct Entry {
 }  // namespace
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* a1);  // 140ae9710
-extern "C" float hkbClipGenerator_computeStartTime(char* a1);  // 140aea620
+extern "C" float hkbClipGenerator_getDurationLocalTime(hkbClipGenerator* self);  // 140ae9710
+extern "C" float hkbClipGenerator_computeStartTime(char* self_);  // 140aea620
 extern "C" void* hkbClipGenerator_activateInternal(void* a1);  // 140aeb420
 extern "C" void hkbClipGenerator_deactivateInternal(char* a);  // 140aeb5b0
 

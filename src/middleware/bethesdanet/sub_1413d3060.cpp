@@ -40,11 +40,11 @@ struct KeyGuard {
 };
 }
 
-extern "C" FnP sub_1413d3060(Struct_1413d3060_a1* a1, unsigned long long* a2, unsigned long long* a3) {
+extern "C" FnP sub_1413d3060(Struct_1413d3060_a1* request /* src: GUESS (low) */, unsigned long long* a2, unsigned long long* pArg /* src: GUESS (low) */) {
     Frame f;
     FixedString_33_ctor(f.v9, *a2);
     KeyGuard g = {&f};
-    unsigned long long rbx = *a3;
+    unsigned long long rbx = *pArg;
     f.v10 = 0;
     f.v12 = 0;
     f.v13 = 0;
@@ -52,7 +52,7 @@ extern "C" FnP sub_1413d3060(Struct_1413d3060_a1* a1, unsigned long long* a2, un
     f.v11 = 0;
     unsigned long long n = bnet_StringLength(rbx);
     FixedString_Assign_e6e40(&f.v10, rbx, n + 1);
-    bnet_FixedVector_push_back_ea460(&a1->unk1378, f.v9);
+    bnet_FixedVector_push_back_ea460(&request->unk1378, f.v9);
     FnP result = g_bnet_ModDetails_dtor_ptr;
     if (f.v10) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

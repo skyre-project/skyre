@@ -74,22 +74,22 @@ struct Struct_141443a50_resultObj {
 static_assert(sizeof(Struct_141443a50_resultObj) == 0x4D0, "Struct_141443a50_resultObj layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int a1, unsigned int a2, long long a3);  // 1413406c0
+extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int status, unsigned int errorCode, long long errorBody);  // 1413406c0
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" void* bnet_Catalog_DeleteItemDetails_42e60(void* a1);  // 141442e60
-extern "C" void* bnet_Catalog_ItemDetails_ctor(void* a1);  // 141443200
-extern "C" void JSONParser_EmitStringToken(void* a1, Struct_141443fe0* a2);
+extern "C" void* bnet_Catalog_ItemDetails_ctor(void* record);  // 141443200
+extern "C" void JSONParser_EmitStringToken(void* client, Struct_141443fe0* reply);
 extern "C" void CatalogItem_ParseFromJson(void* a1, void* a2, uint64_t* a3, void* a4, uint32_t a5);  // 141454ec0
-extern "C" void* crt_memset(void* a1, int Val, size_t Size);  // 1415a97f8
+extern "C" void* crt_memset(void* dest, int Val, size_t Size);  // 1415a97f8
 
 extern "C" int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);

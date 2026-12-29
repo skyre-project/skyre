@@ -11,16 +11,16 @@ struct Struct_141346a70_a1 {
 static_assert(sizeof(Struct_141346a70_a1) == 0x58, "Struct_141346a70_a1 layout");
 }
 extern "C" void bnet_JobQueue_DestroyWorkers(void*);  // 141347c00
-extern "C" void bnet_JobQueue_SetThreadCount(void* self, void* a2);  // 141348ec0
+extern "C" void bnet_JobQueue_SetThreadCount(void* self, void* count);  // 141348ec0
 extern "C" void bnet_Buffer_Close_463c0(void*);  // 1413463c0
 extern "C" long long bnet_Buffer_Close_81e30(void*);  // 141281e30
 
-extern "C" long long sub_141346a70(Struct_141346a70_a1* a1) {
+extern "C" long long sub_141346a70(Struct_141346a70_a1* self /* src: GUESS (medium) */) {
     try {
-        bnet_JobQueue_DestroyWorkers(a1);
-        bnet_JobQueue_SetThreadCount(a1, 0);
-        bnet_Buffer_Close_463c0(&a1->placement_priorities);
-        return bnet_Buffer_Close_81e30(&a1->placement);
+        bnet_JobQueue_DestroyWorkers(self);
+        bnet_JobQueue_SetThreadCount(self, 0);
+        bnet_Buffer_Close_463c0(&self->placement_priorities);
+        return bnet_Buffer_Close_81e30(&self->placement);
     } catch (...) {
         throw;
     }

@@ -43,10 +43,10 @@ extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  
 extern "C" void sub_1413d4070(void* self);
 extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
 extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
-extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* a2);  // 1413d3f00
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, void* session);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 
-extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void** a4) {
+extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** account /* src: GUESS (low) */, void* priceId /* src: GUESS (medium) */, void** a4) {
     void* tokenSession[2];
     void* userSession[2];
     void* v16;
@@ -67,12 +67,12 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void
 
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    Struct_141372fc0_c* c = (Struct_141372fc0_c*)a2[1];
+    Struct_141372fc0_c* c = (Struct_141372fc0_c*)account[1];
     if (c) {
         _InterlockedIncrement((volatile long*)&c->unk08);
-        c = (Struct_141372fc0_c*)a2[1];
+        c = (Struct_141372fc0_c*)account[1];
     }
-    tokenSession[0] = a2[0];
+    tokenSession[0] = account[0];
     tokenSession[1] = c;
     bnet_Request_AddSessionToken(self, tokenSession, false);
     sub_1413d4070(self);
@@ -81,22 +81,22 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void
 
     userSession[0] = 0;
     userSession[1] = 0;
-    Struct_141372fc0_d* d = (Struct_141372fc0_d*)a2[1];
+    Struct_141372fc0_d* d = (Struct_141372fc0_d*)account[1];
     if (d) {
         _InterlockedIncrement((volatile long*)&d->unk08);
-        d = (Struct_141372fc0_d*)a2[1];
+        d = (Struct_141372fc0_d*)account[1];
     }
-    userSession[0] = a2[0];
+    userSession[0] = account[0];
     userSession[1] = d;
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WritePriceId_738d0((char*)&self->unk21FB8, a3);
+    JsonWriter_WritePriceId_738d0((char*)&self->unk21FB8, priceId);
     void* r = bnet_GetLibrarySettings();
     sub_1412fe180((char*)r);
     JsonWriter_EndObject((char*)&self->unk21FB8);
 
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)account[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);

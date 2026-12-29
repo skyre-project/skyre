@@ -31,7 +31,7 @@ struct Struct_1405ce000_request {
 static_assert(sizeof(Struct_1405ce000_request) == 0xC0, "Struct_1405ce000_request layout");
 }
 
-extern "C" long long MagicCaster_FindPickTarget(MagicCaster* self, bool b, float f, void* out, void* p5, void* p6);  // 1405cefc0
+extern "C" long long MagicCaster_FindPickTarget(MagicCaster* self, bool b, float f, void* out, void* outCell, void* rayInput);  // 1405cefc0
 extern "C" float DAT_141b5be28;
 extern "C" char DAT_1419ba670[];
 

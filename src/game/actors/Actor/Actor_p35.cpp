@@ -32,7 +32,7 @@ struct Opaque_1406818a0_result;
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned int DAT_1420b3a98;
 extern "C" float DAT_1420a05c8;
-extern "C" unsigned long long TESObjectCELL_GetLocation(long long param_1);  // 1402bb180
+extern "C" unsigned long long TESObjectCELL_GetLocation(long long self);  // 1402bb180
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void BGSPackageDataList_RemapInterruptData(void* self, unsigned int a, unsigned int b, void* c);  // 14044c3e0
 extern "C" unsigned long long* TESPackage_CreatePackage(unsigned param_1);  // 140496a80

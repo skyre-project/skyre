@@ -24,10 +24,10 @@ struct Val;
 
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" Val* GASFnCall_Arg(char* a1, unsigned int idx);  // 140d0c7f0
+extern "C" Val* GASFnCall_Arg(char* self, unsigned int idx);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned char IsLeapYear_bd660(int y);  // 140dbd660
-extern "C" char GASDate_UpdateGMT(Struct_140dba5c0* a1);  // 140dbdbe0
+extern "C" char GASDate_UpdateGMT(Struct_140dba5c0* self);  // 140dbdbe0
 
 extern "C" int DAT_141a34d80[];
 

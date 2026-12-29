@@ -8,30 +8,30 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" char* ReturnArgument_02c40(char* a);  // 141402c40
 extern "C" void sub_141404690(char* a, char* b);
-extern "C" void std_Uninitialized_move_f86c0(char* b, char* e, char* buf, char* a1);  // 1413f86c0
+extern "C" void std_Uninitialized_move_f86c0(char* b, char* e, char* buf, char* allocator);  // 1413f86c0
 extern "C" void std_Destroy_range_f4370(char* b, char* e, char* a1);  // 1413f4370
 
-extern "C" char* sub_141403420(void** a1, long long a2) {
-    long long usedCount = ((long long)((char*)a1[1] - (char*)a1[0])) / 0x2B40;
+extern "C" char* sub_141403420(void** allocator /* src: GUESS (medium) */, long long a2) {
+    long long usedCount = ((long long)((char*)allocator[1] - (char*)allocator[0])) / 0x2B40;
     long long byteCount = 0x2B40 * a2;
     char* newBuffer = (char*)((void* (*)(long long))g_bnet_ModDetails_dtor_pItem)(byteCount);
     char* newBlock = newBuffer;
     try {
-        std_Uninitialized_move_f86c0((char*)a1[0], (char*)a1[1], newBuffer, (char*)a1);
+        std_Uninitialized_move_f86c0((char*)allocator[0], (char*)allocator[1], newBuffer, (char*)allocator);
     } catch (...) {
-        char* oldAllocator = ReturnArgument_02c40((char*)a1);
+        char* oldAllocator = ReturnArgument_02c40((char*)allocator);
         sub_141404690(oldAllocator, newBlock);
         throw;
     }
-    if (a1[0]) {
-        std_Destroy_range_f4370((char*)a1[0], (char*)a1[1], (char*)a1);
+    if (allocator[0]) {
+        std_Destroy_range_f4370((char*)allocator[0], (char*)allocator[1], (char*)allocator);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a1[0]);
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(allocator[0]);
         }
     }
-    a1[0] = newBuffer;
-    a1[1] = newBuffer + 0x2B40 * usedCount;
-    a1[2] = newBuffer + byteCount;
+    allocator[0] = newBuffer;
+    allocator[1] = newBuffer + 0x2B40 * usedCount;
+    allocator[2] = newBuffer + byteCount;
     return newBuffer + byteCount;
 }

@@ -72,16 +72,16 @@ struct Struct_141483510_v1 {
 static_assert(sizeof(Struct_141483510_v1) == 0x1030, "Struct_141483510_v1 layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" __int64 bnet_ErrorFromSecurityStatus(unsigned int a1);  // 1413e3000
+extern "C" __int64 bnet_ErrorFromSecurityStatus(unsigned int status);  // 1413e3000
 extern "C" char* FixedVector_resize_6e500(long long* a1, unsigned long long a2, long long a3, long long a4);  // 14146e500
-extern "C" long long bnet_SecureSocket_ReportError_Decrypt(void* a1, long long a2, void* a3);  // 141486650
-extern "C" __int64 bnet_SecureSocket_ReceiveMore(void* a1);  // 141486c70
+extern "C" long long bnet_SecureSocket_ReportError_Decrypt(void* socketTask, long long a2, void* text);  // 141486650
+extern "C" __int64 bnet_SecureSocket_ReceiveMore(void* self);  // 141486c70
 
 extern "C" int DAT_1420d5040;
 

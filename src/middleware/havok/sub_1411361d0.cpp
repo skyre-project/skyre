@@ -24,9 +24,9 @@ extern "C" void hkAabbTreeNodeManager_reserve_37fa0(void* self, unsigned short k
 
 struct Opaque_1411361d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1411361d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_1411361d0(Struct_1411361d0_a1* self /* src: GUESS (medium) */, Opaque_1411361d0_a2* rootNode /* src: GUESS (medium) */, Opaque_1411361d0_a3* a3, unsigned short* nodeIndexOut /* src: GUESS (medium) */) {
+extern "C" char* sub_1411361d0(Struct_1411361d0_a1* self /* src: GUESS (medium) */, Opaque_1411361d0_a2* rootNode /* src: GUESS (medium) */, Opaque_1411361d0_a3* rootIndex /* src: GUESS (low) */, unsigned short* nodeIndexOut /* src: GUESS (medium) */) {
     if (self->unk18 == 0)
-        hkAabbTreeNodeManager_reserve_37fa0(self, self->unk08 + 0x80, rootNode, a3);
+        hkAabbTreeNodeManager_reserve_37fa0(self, self->unk08 + 0x80, rootNode, rootIndex);
     int i = self->unk18;
     *nodeIndexOut = ((unsigned short*)self->unk10)[i - 1];
     (self->unk18)--;

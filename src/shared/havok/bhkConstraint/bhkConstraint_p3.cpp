@@ -50,8 +50,8 @@ struct TagScope {
 };
 }
 extern "C" char DAT_1420d23f8[];
-extern "C" void* hkpConstraintInstance_addConstraintListener(hkpConstraintInstance* a1, void* a2);  // 140b63b30
-extern "C" long long* hkpConstraintInstance_removeConstraintListener(hkpConstraintInstance* a1, void* a2);  // 140b63bc0
+extern "C" void* hkpConstraintInstance_addConstraintListener(hkpConstraintInstance* self, void* listener);  // 140b63b30
+extern "C" long long* hkpConstraintInstance_removeConstraintListener(hkpConstraintInstance* self, void* key);  // 140b63bc0
 extern "C" long long hkpConstraintInstance_setEnabled(hkpConstraintInstance* a, bool b);  // 140b64290
 
 // sub_1410918c0  name: bhkConstraint::SetReferencedObject  // src: GUESS (confidence: medium) (compares new ref with self+0x10, releases old inner handle, then calls the bhkRefObject setter)

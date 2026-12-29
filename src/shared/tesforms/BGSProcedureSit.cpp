@@ -115,9 +115,9 @@ extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(char* a);  // 1402ffa60
 struct Struct_14044bcd0;
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned* out);  // 140725300
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(char* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
-extern "C" unsigned TESObjectREFR_GetFirstFreeMarkerIndex(char* p1, char* p2, char p3);  // 1402ff700
+extern "C" unsigned TESObjectREFR_GetFirstFreeMarkerIndex(char* self, char* targetRef, char p3);  // 1402ff700
 extern "C" void AIProcess_SetFurniture(char* a, char* b, unsigned* c);  // 140726fe0
-extern "C" unsigned char Actor_PutActorInChairBedQuick(char* a1, char* a2, unsigned a3);  // 140678b10
+extern "C" unsigned char Actor_PutActorInChairBedQuick(char* self, char* target, unsigned a3);  // 140678b10
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(char* a, char* b, int c, unsigned* d, int e);  // 1407246a0
 extern "C" char DAT_1421a4280[];
@@ -134,7 +134,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void BGSVisitProceduresInitActorLocation_SetInitialTarget(char* a, char* b);  // 1404964f0
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
-extern "C" long long Actor_SetFlyState(long long param_1, unsigned param_2, long long param_3, long long param_4);  // 1406ae9c0
+extern "C" long long Actor_SetFlyState(long long self, unsigned newState, long long param_3, long long param_4);  // 1406ae9c0
 extern "C" __int64 BGSProcedureSitSleepExecState_ProcessHigh(void*, __int64*);  // 140486dd0
 extern "C" __int64 BGSProcedureSitSleepExecState_ProcessLow(void*, __int64*);  // 1404871b0
 extern "C" char DAT_1418d0668[];
@@ -151,7 +151,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3);  // 14045c9f0
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c

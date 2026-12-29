@@ -7,7 +7,7 @@ extern "C" void* (*DAT_143356368)(u64);
 extern "C" void std_vector_Xlen_74300(u64);  // 141274300
 extern "C" void std_vector_Change_array_738b0(u64* v, u64 newbuf, u64 newsize, u64 newcap);  // 1412738b0
 
-extern "C" u64 sub_1412655f0(u64* a1, u64 pos, u64* a3) {
+extern "C" u64 sub_1412655f0(u64* a1, u64 pos, u64* item /* src: GUESS (medium) */) {
     u64 first = *a1;
     long long idx = (long long)(pos - first) >> 3;
     u64 size = (long long)(a1[1] - first) >> 3;
@@ -25,7 +25,7 @@ extern "C" u64 sub_1412655f0(u64* a1, u64 pos, u64* a3) {
         newCap = newSize;
     }
     u64 nb = (u64)g_bnet_ModDetails_dtor_pItem(8 * newCap);
-    *(u64*)(nb + 8 * idx) = *a3;
+    *(u64*)(nb + 8 * idx) = *item;
     u64 last = a1[1];
     u64* dst = (u64*)nb;
     u64 n = 0;

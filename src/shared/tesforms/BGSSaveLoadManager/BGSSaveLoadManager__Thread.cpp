@@ -78,11 +78,11 @@ extern "C" int DAT_14369ac98;
 extern "C" char str_14190ad78[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* a1);  // 140614660
-extern "C" void BGSSaveLoadManager_VerifySaveHeaderAndLoad(void* a1, void* a2);  // 14061f310
-extern "C" __int64 BGSSaveLoadManager_WriteSaveFile(char* a1, int* a2);  // 1406236e0
-extern "C" long long BGSSaveLoadManager_ClearSaveEntries(char* a1, char* a2);  // 140623930
-extern "C" long long sub_14062ac20(void* a1, void** a2);
+extern "C" long long BGSSaveLoadFileEntry_LoadGame(void* self);  // 140614660
+extern "C" void BGSSaveLoadManager_VerifySaveHeaderAndLoad(void* saveStream, void* loadBuffer);  // 14061f310
+extern "C" __int64 BGSSaveLoadManager_WriteSaveFile(char* self, int* a2);  // 1406236e0
+extern "C" long long BGSSaveLoadManager_ClearSaveEntries(char* self, char* entries);  // 140623930
+extern "C" long long sub_14062ac20(void* a1, void** outTable);
 extern "C" int BSTEventSource_BGSSaveLoadManagerEvent_Notify(char* self, void* a2);  // 14062f290
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850

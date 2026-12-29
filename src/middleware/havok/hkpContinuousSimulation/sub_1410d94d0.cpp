@@ -46,7 +46,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1410d94d0(float value /* src: GUESS (low) */, Struct_1410d7a70* object /* src: GUESS (low) */, char** a3, ArrData* a4) {
+extern "C" void sub_1410d94d0(float value /* src: GUESS (low) */, Struct_1410d7a70* object /* src: GUESS (low) */, char** states /* src: GUESS (low) */, ArrData* entities /* src: GUESS (low) */) {
     int index = 0;
     if (object->unk68 > 0) {
         float one = 1.0f;
@@ -55,11 +55,11 @@ extern "C" void sub_1410d94d0(float value /* src: GUESS (low) */, Struct_1410d7a
             Struct_1410d94d0_v10* entity = (Struct_1410d94d0_v10*)((char**)object->unk60)[innerIndex];
             Struct_1410d94d0_p* p = (Struct_1410d94d0_p*)&entity->unk170;
             hkSweptTransformUtil_freezeMotionState_02bd0(value, p);
-            if ((*a3)[innerIndex] != 0x10) {
-                if (((Struct_1410d94d0_a4*)a4)->unk08 == (((Struct_1410d94d0_a4*)a4)->unk0C & 0x3FFFFFFF))
-                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a4, 8);
-                ((char**)*(char***)a4)[(((Struct_1410d94d0_a4*)a4)->unk08)++] = (char*)entity;
-                (*a3)[innerIndex] = 0x10;
+            if ((*states)[innerIndex] != 0x10) {
+                if (((Struct_1410d94d0_a4*)entities)->unk08 == (((Struct_1410d94d0_a4*)entities)->unk0C & 0x3FFFFFFF))
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, entities, 8);
+                ((char**)*(char***)entities)[(((Struct_1410d94d0_a4*)entities)->unk08)++] = (char*)entity;
+                (*states)[innerIndex] = 0x10;
             }
             __m128 oldRotation = *(__m128*)&p->unk70;
             *(__m128*)&p->unk40 = *(__m128*)&p->unk50;

@@ -13,10 +13,10 @@ struct Struct_14146d4c0_a1 {
 static_assert(sizeof(Struct_14146d4c0_a1) == 0x18, "Struct_14146d4c0_a1 layout");
 }
 
-extern "C" void* bnet_Connection_Start_Forward_87840(void** a1, void* a2, __m128i* a3, void* a4, void* a5);  // 141487840
+extern "C" void* bnet_Connection_Start_Forward_87840(void** a1, void* a2, __m128i* a3, void* runner, void* source);  // 141487840
 
-extern "C" void* sub_14146d4c0(Struct_14146d4c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (low) */, __m128i* a3, void* a4, void* a5) {
+extern "C" void* sub_14146d4c0(Struct_14146d4c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (low) */, __m128i* a3, void* runner /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
     __m128i argumentCopy = *a3;
-    bnet_Connection_Start_Forward_87840((void**)&self->unk10, out, &argumentCopy, a4, a5);
+    bnet_Connection_Start_Forward_87840((void**)&self->unk10, out, &argumentCopy, runner, source);
     return out;
 }

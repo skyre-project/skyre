@@ -40,18 +40,18 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" __m128 DAT_1419ba680;
 extern "C" __m128 DAT_141a98810;
 
-extern "C" void sub_14113aa90(Struct_14113aa90_a1* a1, const __m128* a2, const __m128* a3, void* a4, float a5) {
-    if (!a1)
+extern "C" void sub_14113aa90(Struct_14113aa90_a1* tree /* src: GUESS (low) */, const __m128* from /* src: GUESS (low) */, const __m128* a3, void* collector /* src: GUESS (low) */, float maxFraction /* src: GUESS (low) */) {
+    if (!tree)
         return;
 
-    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113aa90_a1_2*)a1)->unk10);
+    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113aa90_a1_2*)tree)->unk10);
     if (!node)
         return;
 
     __m128 zero = kVec4_Zero_copy2;
-    __m128 rayStart = *a2;
+    __m128 rayStart = *from;
     __m128 rayDelta = _mm_sub_ps(*a3, rayStart);
-    __m128 maxT = _mm_set_ss(a5);
+    __m128 maxT = _mm_set_ss(maxFraction);
     maxT = _mm_shuffle_ps(maxT, maxT, 0);
 
     __m128 zeroMask = _mm_cmpeq_ps(zero, rayDelta);
@@ -70,7 +70,7 @@ extern "C" void sub_14113aa90(Struct_14113aa90_a1* a1, const __m128* a2, const _
         if (skipIdx == 0x7FFFFFFF)
             skipNode = nullptr;
         else
-            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&a1->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(skipIdx)))));
+            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(skipIdx)))));
 
         __m128 t0 = _mm_mul_ps(_mm_sub_ps(boxMin, rayStart), invDelta);
         __m128 t1 = _mm_mul_ps(_mm_sub_ps(boxMax, rayStart), invDelta);
@@ -86,10 +86,10 @@ extern "C" void sub_14113aa90(Struct_14113aa90_a1* a1, const __m128* a2, const _
         if ((_mm_movemask_ps(_mm_cmplt_ps(tEnter, tExit)) & 1) != 0) {
             if (((Struct_14113aa90_skipNode*)node)->unk28 >= 0) {
                 int childIdx = ((Struct_14113aa90_skipNode*)node)->unk20;
-                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&a1->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(childIdx)))));
+                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(childIdx)))));
                 continue;
             }
-            float newMaxT = (*reinterpret_cast<float (**)(void*, void*)>(*reinterpret_cast<char**>(a4) + 0x8))(a4, node);
+            float newMaxT = (*reinterpret_cast<float (**)(void*, void*)>(*reinterpret_cast<char**>(collector) + 0x8))(collector, node);
             zero = kVec4_Zero_copy2;
             __m128 v = _mm_set_ss(newMaxT);
             maxT = _mm_shuffle_ps(v, v, 0);

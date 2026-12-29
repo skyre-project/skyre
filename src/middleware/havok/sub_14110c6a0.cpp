@@ -23,14 +23,14 @@ extern "C" char DAT_14333ad90[];
 extern "C" char DAT_14333ada8[];
 extern "C" char DAT_14333adb0[];
 extern "C" void hkpCollisionQueryJobQueueUtils_popCollisionJob();  // 141124760
-extern "C" int sub_1411248f0(__int64 a1, __int64 a2, unsigned char* a3);
+extern "C" int sub_1411248f0(__int64 a1, __int64 a2, unsigned char* job);
 extern "C" unsigned int hkCpuPairLinearCastJob(void* lpCriticalSection, char* a2);  // 141125670
 extern "C" void hkCpuWorldLinearCastJob();  // 1411259e0
 extern "C" void hkCpuMoppAabbQueryJob();  // 141125490
 extern "C" long long hkCpuPairGetClosestPointsJob(void* lpCriticalSection, void* a2);  // 141124cf0
 extern "C" void hkCpuWorldGetClosestPointsJob();  // 1411250b0
 extern "C" int hkCpuKdTreeAabbJob(void* lpCriticalSection, char* a2);  // 141126030
-extern "C" int hkCpuAabbTreeAabbJob(void* a1, char* a2);  // 141126170
+extern "C" int hkCpuAabbTreeAabbJob(void* lpCriticalSection, char* a2);  // 141126170
 extern "C" long long hkJobQueue_registerJobHandler(long long, int, void*);  // 140bf9680
 extern "C" long long sub_14110c6a0(long long jobQueue /* src: GUESS (medium) */) {
     H2 jobType;

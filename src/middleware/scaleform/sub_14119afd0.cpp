@@ -42,10 +42,11 @@ extern "C" void png_do_write_transformations(char* obj);  // 1411b06d0
 extern "C" void png_do_write_intrapixel(void* p, void* idx);  // 1411b03d0
 extern "C" void png_write_find_filter(char* obj, void* p);  // 1411ad650
 
-extern "C" void sub_14119afd0(Struct_14119afd0_b* b, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14119afd0(Struct_14119afd0_b* b, void* src /* src: GUESS (medium) */) {
     unsigned char ch, channels, pixelDepth, unk254;
     unsigned unk1E0, unk22C;
-    unsigned long long v9;
+    unsigned long long row;
     void (*unk300)(char*, unsigned, unsigned char);
     if (!b)
         return;
@@ -101,19 +102,19 @@ extern "C" void sub_14119afd0(Struct_14119afd0_b* b, void* a2) {
         unk22C = (unk1E0 * (unsigned)pixelDepth + 7) >> 3;
     else
         unk22C = unk1E0 * ((unsigned)pixelDepth >> 3);
-    v9 = b->unk200 + 1;
+    row = b->unk200 + 1;
     b->unk22C = unk22C;
-    png_crc_read_a7020(b, (void*)v9, a2, unk22C);
+    png_crc_read_a7020(b, (void*)row, src, unk22C);
     unk254 = (char)b->unk254;
     if (((char*)b)[0x253] && unk254 < 6 && (*(char*)&b->unk154 & 2) &&
-        (png_do_write_interlace(&b->unk228, (void*)v9, unk254), b->unk228 == 0)) {
+        (png_do_write_interlace(&b->unk228, (void*)row, unk254), b->unk228 == 0)) {
     L33:
         png_write_finish_row((char*)b);
     } else {
         if (b->unk154)
             png_do_write_transformations((char*)b);
         if ((b->unk410 & 4) && ((char*)b)[0x418] == 0x40)
-            png_do_write_intrapixel(&b->unk228, (void*)v9);
+            png_do_write_intrapixel(&b->unk228, (void*)row);
         png_write_find_filter((char*)b, &b->unk228);
         unk300 = (void (*)(char*, unsigned, unsigned char))(b->unk300);
         if (unk300)

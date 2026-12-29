@@ -23,9 +23,9 @@ struct Guard {
 };
 }
 
-extern "C" long long* sub_14147b580(Struct_14147b580_self* self, long long* out, __int64 a3, unsigned __int64 a4) {
+extern "C" long long* sub_14147b580(Struct_14147b580_self* self, long long* out, __int64 buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     Guard g;
-    long long* v = bnet_std_Functional_ctor_79080(&g, &self->unk08, a3, a4);
+    long long* v = bnet_std_Functional_ctor_79080(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

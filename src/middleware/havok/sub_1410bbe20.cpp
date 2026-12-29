@@ -46,9 +46,9 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char vtbl_141a90058[];
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkConstraintCinfo_CloneData(char* a1, char* a2);  // 1410910a0
-extern "C" char* ahkpBreakableConstraintData_ctor(char* a1, RefObj* a2);  // 1410bbd70
-extern "C" long long bhkConstraintManager_Clone(char* a1, char* a2);  // 1410cf530
+extern "C" void hkConstraintCinfo_CloneData(char* a1, char* newChild);  // 1410910a0
+extern "C" char* ahkpBreakableConstraintData_ctor(char* self, RefObj* a2);  // 1410bbd70
+extern "C" long long bhkConstraintManager_Clone(char* newChild, char* a2);  // 1410cf530
 
 namespace {
 struct TagScope {

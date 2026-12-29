@@ -22,12 +22,12 @@ struct Struct_140a01ab0_container {
 static_assert(sizeof(Struct_140a01ab0_container) == 0x78, "Struct_140a01ab0_container layout");
 }
 
-extern "C" long long ExtraDataList_AddFactionChangesExtra(void* a1);  // 140170f10
+extern "C" long long ExtraDataList_AddFactionChangesExtra(void* self);  // 140170f10
 extern "C" void ExtraDataList_GetFactionChangesExtra(void* a);  // 140171100
-extern "C" void ExtraFactionChanges_ExpelFromAllFactions(ExtraFactionChanges* param_1, TESNPC* param_2);  // 140185ce0
+extern "C" void ExtraFactionChanges_ExpelFromAllFactions(ExtraFactionChanges* self, TESNPC* src);  // 140185ce0
 extern "C" void FactionUtil_CopyFactionArray(void* self, void* src);  // 1401dc3e0
 extern "C" void TESActorBaseData_SetFactionRank(TESActorBaseData* self, TESFaction* elem, unsigned char flag);  // 1401dd700
-extern "C" long long Actor_UpdateCachedFactionData(Actor* a1);  // 14069d120
+extern "C" long long Actor_UpdateCachedFactionData(Actor* self);  // 14069d120
 extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

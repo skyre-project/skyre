@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_14132b910_ctx) == 0x8, "Struct_14132b910_ctx layout"
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool BSPlatform_BSBethesdaPlatform_IsAvailable(void* self);  // 141252f90
-extern "C" void bnet_Buffer_Close_6ded0(void* a1);  // 14126ded0
-extern "C" void bnet_SearchParams_Clear(void* a1);  // 141281fb0
+extern "C" void bnet_Buffer_Close_6ded0(void* self);  // 14126ded0
+extern "C" void bnet_SearchParams_Clear(void* self);  // 141281fb0
 extern "C" void* bnet_Optional_value_841e0(void* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -29,7 +29,7 @@ extern "C" void sub_1412b71c0();
 extern "C" void* sub_1412e3590(void* ret_buf, void* ctx, void* req, const void* cb);
 extern "C" void* BSPlatform_BSAsyncRequest_ctor_34960(void* self, void* a2, void* src);  // 141334960
 extern "C" void DestroyObject_3b750(void*** a);  // 14133b750
-extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* a1);  // 14133d920
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(void* self);  // 14133d920
 extern "C" char vtbl_141ad18c8[];
 extern "C" char vtbl_141aefd30[];
 extern "C" MemoryManager DAT_14369a810;

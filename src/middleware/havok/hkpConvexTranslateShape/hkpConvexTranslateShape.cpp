@@ -108,7 +108,7 @@ static_assert(sizeof(Struct_140b42370_tv2) == 0x20, "Struct_140b42370_tv2 layout
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419eb1e0[];
 extern "C" char DAT_1419c09c0[];
-extern "C" void hkTransform_setMul(void* a1, void* a2, void* a3);  // 140aa43a0
+extern "C" void hkTransform_setMul(void* dst, void* a2, void* a3);  // 140aa43a0
 namespace {
 struct RayInput {
     __m128 m_from;

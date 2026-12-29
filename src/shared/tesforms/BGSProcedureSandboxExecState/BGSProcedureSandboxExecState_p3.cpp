@@ -105,10 +105,10 @@ struct Struct_14047ff10_held {
 static_assert(sizeof(Struct_14047ff10_held) == 0x30, "Struct_14047ff10_held layout");
 }
 
-extern "C" long long BGSProcedureSandboxExecState_ProcessLow(BGSProcedureSandboxExecState* a1, char** a2);  // 14047eee0
-extern "C" long long BGSProcedureSandboxExecState_ProcessHigh(BGSProcedureSandboxExecState* a1, char** a2);  // 14047e230
+extern "C" long long BGSProcedureSandboxExecState_ProcessLow(BGSProcedureSandboxExecState* self, char** targetHolder);  // 14047eee0
+extern "C" long long BGSProcedureSandboxExecState_ProcessHigh(BGSProcedureSandboxExecState* self, char** a2);  // 14047e230
 extern "C" TESObjectREFR* ExtraDataList_GetLinkedRef(char* self, long long param_2);  // 140167450
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" float DAT_14324430c;
 extern "C" unsigned DAT_14219e55c;
@@ -124,7 +124,7 @@ struct Guard {
 extern "C" unsigned int Calendar_GetMidnightsPassed(char* a);  // 1406460a0
 extern "C" float Calendar_GetHour(char* a);  // 140645fe0
 extern "C" char* DAT_1421a05d0;
-extern "C" long long BGSProcedureSandboxExecState_PickProcedure(BGSProcedureSandboxExecState* self, void* a2, Actor* a3, int a4);  // 14047fff0
+extern "C" long long BGSProcedureSandboxExecState_PickProcedure(BGSProcedureSandboxExecState* self, void* pkgRefHolder, Actor* actor, int forceFlag);  // 14047fff0
 extern "C" unsigned int Actor_GetAttackState(char* a);  // 14068cbc0
 extern "C" {
 #include <intrin.h>
@@ -134,10 +134,10 @@ struct TESDataHandler;
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(char* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
-extern "C" void Actor_StopInteractingQuick(long long* param_1, unsigned char param_2);  // 1406d2a40
+extern "C" void Actor_StopInteractingQuick(long long* self, unsigned char isInstant);  // 1406d2a40
 extern "C" int DAT_1420b1a10[];
 extern "C" unsigned int TESDataHandler_GetClearingData(char* a);  // 1401c2280
-extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, long long p3, char p4, char p5);  // 1402ff520
+extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, long long targetRef, char allowCreate, char allowMismatch);  // 1402ff520
 extern "C" TESDataHandler* DAT_14219ded8;
 namespace {
 struct RefHold {
@@ -184,12 +184,12 @@ namespace {
 __forceinline bool bit(unsigned v /* src: GUESS (low) */, int n /* src: GUESS (low) */) { return (unsigned char)(v >> n) & 1; }
 }
 extern "C" bool TESFurniture_CanSleepOn(TESFurniture* self);  // 14026e6a0
-extern "C" bool BGSIdleCollection_HasIdleForActor(char* self, void* p2, TESObjectREFR* p3);  // 1401d81c0
+extern "C" bool BGSIdleCollection_HasIdleForActor(char* self, void* apActor, TESObjectREFR* apTargetRef);  // 1401d81c0
 extern "C" bool TESFurniture_IsSpecial(TESFurniture* self);  // 14026e700
-extern "C" char TESObjectACTI_GetCanInteract(TESForm* a1, TESObjectREFR* a2);  // 14027a090
+extern "C" char TESObjectACTI_GetCanInteract(TESForm* self, TESObjectREFR* a2);  // 14027a090
 extern "C" void TESObjectREFR_SetTargeted(char* ref, bool flag);  // 1402e4920
 extern "C" void FindOrAppendKeyedElement(char* list, void* entry);  // 1404828e0
-extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(char* a1);  // 140ff13d0
+extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(char* self);  // 140ff13d0
 extern "C" const float DAT_1420a08c8;
 extern "C" const float DAT_1420a08e0;
 namespace {

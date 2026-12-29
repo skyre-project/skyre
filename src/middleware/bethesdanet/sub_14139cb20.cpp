@@ -42,20 +42,20 @@ static_assert(sizeof(Struct_14139cb20_v4) == 0x30, "Struct_14139cb20_v4 layout")
 extern "C" void* std_vector_Emplace_reallocate_8e390(void*, void*, void*);  // 14138e390
 extern "C" void* bnet_SmallVector_assign(void*, void*);  // 1413916e0
 
-extern "C" void* sub_14139cb20(void* object /* src: GUESS (low) */, Struct_14139cb20_a2* a2) {
+extern "C" void* sub_14139cb20(void* object /* src: GUESS (low) */, Struct_14139cb20_a2* item /* src: GUESS (medium) */) {
     Struct_14139cb20_self* self = (Struct_14139cb20_self*)object;
     Struct_14139cb20_v4* unk08 = (Struct_14139cb20_v4*)self->unk08;
     if (self->unk10 == (char*)unk08)
-        return std_vector_Emplace_reallocate_8e390(object, unk08, a2);
-    unk08->unk00 = *(unsigned short*)a2;
-    unk08->unk02 = a2->unk02;
-    unk08->unk04 = a2->unk04;
-    unk08->unk08 = a2->unk08;
+        return std_vector_Emplace_reallocate_8e390(object, unk08, item);
+    unk08->unk00 = *(unsigned short*)item;
+    unk08->unk02 = item->unk02;
+    unk08->unk04 = item->unk04;
+    unk08->unk08 = item->unk08;
     unk08->unk10 = 0;
     unk08->unk18 = 0;
     unk08->unk20 = 0;
     unk08->unk28 = 0;
-    void* r = bnet_SmallVector_assign(&unk08->unk10, &a2->unk10);
+    void* r = bnet_SmallVector_assign(&unk08->unk10, &item->unk10);
     self->unk08 += 0x130;
     return r;
 }

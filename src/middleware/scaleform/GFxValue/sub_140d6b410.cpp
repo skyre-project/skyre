@@ -56,9 +56,9 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" double G_strtod(char* String, char** EndPtr);  // 140cfc330
 extern "C" int GString_CompareNoCase(const char* s1, const char* s2);  // 140cfe2f0
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
-extern "C" int GASString_LocaleCompare_CaseCheck(char*** a1, char* a2, unsigned long long a3, char a4);  // 140d0a4e0
+extern "C" int GASString_LocaleCompare_CaseCheck(char*** a1, char* putf8str, unsigned long long a3, char caseSensitive);  // 140d0a4e0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0

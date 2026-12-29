@@ -328,36 +328,36 @@ static_assert(sizeof(Struct_140e71250_fx) == 0x30, "Struct_140e71250_fx layout")
 
 extern "C" unsigned int DAT_1420ce7f4[];
 
-extern "C" void GArrayData_Resize_704e0(unsigned long long* a1, unsigned long long a2);  // 140e704e0
-extern "C" void GArrayDataBase_Reserve_703a0(void* a1, void* a2, unsigned long long a3);  // 140e703a0
+extern "C" void GArrayData_Resize_704e0(unsigned long long* self, unsigned long long size);  // 140e704e0
+extern "C" void GArrayDataBase_Reserve_703a0(void* self, void* pheapAddr, unsigned long long newCapacity);  // 140e703a0
 extern "C" void GArrayData_Resize_70440(char* self, unsigned long long n);  // 140e70440
 extern "C" void GFxMatrix2D_SetIdentity(float* m);  // 140d03aa0
-extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
-extern "C" void GMatrix2D_SetInverse(float* a1, float* a2);  // 140d03ac0
+extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
+extern "C" void GMatrix2D_SetInverse(float* dst, float* src);  // 140d03ac0
 extern "C" void GMatrix2D_Transform(float* m, float* out, float* in);  // 140d03e90
-extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(char* a1, unsigned int a2, float a3);  // 140e33470
+extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(char* self, unsigned int index, float threshold);  // 140e33470
 extern "C" unsigned long long GFxTextLineBuffer_Line_GetFormatData(char* line);  // 140e331c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(char* it);  // 140e33f40
 extern "C" bool GHighlighterPosIterator_IsFinished(char* fmt);  // 140e77690
 extern "C" void GHighlighterPosIterator_add(char* fmt, unsigned long long n);  // 140e76010
-extern "C" void* GFxTextHighlighter_GetPosIterator(void* a1, void* a2, void* a3, void* a4);  // 140e76fe0
+extern "C" void* GFxTextHighlighter_GetPosIterator(void* vtbl, void* self, void* a3, void* a4);  // 140e76fe0
 extern "C" void GFxTextLineBuffer_Line_Begin(char* src, char* dst);  // 140e087c0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxFontHandle_Release(void* p);  // 140d4fb80
-extern "C" void GHashSetBase_GFxFontResource_Set(void* a1, void* a2, unsigned long long* a3);  // 140e6d1c0
-extern "C" void GFxFontResource_AddDisposeHandler(char* a1, char* a2);  // 140e192c0
+extern "C" void GHashSetBase_GFxFontResource_Set(void* a1, void* heapAddr, unsigned long long* a3);  // 140e6d1c0
+extern "C" void GFxFontResource_AddDisposeHandler(char* self, char* a2);  // 140e192c0
 extern "C" GFxShapeBase* GFxFontCacheManagerImpl_GetGlyphShape_NoLock(char* a1, unsigned long long a2, unsigned int a3, unsigned int a4, char a5, char a6,
                                                                       float a7, float a8, int a9, char* a10);
 extern "C" void GFxGlyphRasterCache_CalcGlyphParam(char* a1, float a2, unsigned int a3, float a4, float a5, char* a6, void* a7,
                                                    unsigned short* a8, unsigned short* a9);
-extern "C" void* GFxTextureGlyphData_GetTextureGlyph(char* a1, unsigned int a2);  // 140e1b1d0
-extern "C" GImageInfoBase* GFxTextureGlyph_GetImageInfo(void* a1, void* a2);  // 140e1ad90
-extern "C" GFxGlyphNode* GFxGlyphRasterCache_GetGlyph(char* self, void* a2, void* a3, bool a4, void* a5, int a6, void* a7);  // 140e9f0e0
-extern "C" long long GFxLogBase_GFxLog_LogWarning(char* a1, const char* fmt, ...);  // 140d816c0
-extern "C" void GHashSetBase_GFxGlyphParam_add(Struct_140e6ed20* a1, void* a2, void** a3, unsigned long long a4);  // 140e6d4d0
+extern "C" void* GFxTextureGlyphData_GetTextureGlyph(char* self, unsigned int glyphIndex);  // 140e1b1d0
+extern "C" GImageInfoBase* GFxTextureGlyph_GetImageInfo(void* self, void* pbinding);  // 140e1ad90
+extern "C" GFxGlyphNode* GFxGlyphRasterCache_GetGlyph(char* self, void* ren, void* glyphParam, bool canUseRaster, void* shape, int subpixelSize, void* log);  // 140e9f0e0
+extern "C" long long GFxLogBase_GFxLog_LogWarning(char* self, const char* fmt, ...);  // 140d816c0
+extern "C" void GHashSetBase_GFxGlyphParam_add(Struct_140e6ed20* self, void* pmemAddr, void** key, unsigned long long hashValue);  // 140e6d4d0
 extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
 extern "C" float sub_140e1b290(char* a1);
-extern "C" char ClipTexturedRect(float* a1, float* a2);  // 140e6f260
+extern "C" char ClipTexturedRect(float* rect, float* clip);  // 140e6f260
 
 namespace {
 
@@ -519,8 +519,8 @@ inline BucketVal* findBucket(char* t, u64 tex, u32 layer) {
 
 }  // namespace
 
-extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2, LineRange* a3, GFxDisplayContext* a4, float* a5, Struct_140e71250_a6* a6, Struct_140e71250_fx* a7, u32 a8) {
-    char* const recArr = (char*)&a2->unk20;
+extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* pmemAddr /* src: GUESS (medium) */, LineRange* a3, GFxDisplayContext* a4, float* a5, Struct_140e71250_a6* a6, Struct_140e71250_fx* a7, u32 a8) {
+    char* const recArr = (char*)&pmemAddr->unk20;
     u32 shadow = a7->unk20;
     u64 lastFont = 0;
     u32 glyphIdx = 0;
@@ -529,7 +529,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
     u32 want = shadow ? a8 + a8 : a8;
     if ((u64)want > *(u64*)&((Struct_140e71250_recArr*)recArr)->unk10)
         GArrayDataBase_Reserve_703a0(recArr, recArr, want);
-    *(u16*)&a2->unk70 = 0;
+    *(u16*)&pmemAddr->unk70 = 0;
 
     float mtx[6];  // glyph snap matrix
     float mtxInv[6];
@@ -601,10 +601,10 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                 if (pass == 0)
                     r[3] &= 0xffdf;
                 if (r[0] == 0xffff) {
-                    a2->unk70 = 1;
+                    pmemAddr->unk70 = 1;
                 } else if (!(r[3] & 0x200)) {
                     if (!(r[3] & 0x8000) && pass == 1) {
-                        a2->unk70 = pass;
+                        pmemAddr->unk70 = pass;
                     } else {
                         char* fmtObj = it.p80;
                         u64 font = fmtObj ? *(u64*)&((Struct_140e71250_fmtObj*)fmtObj)->unk30 : 0;
@@ -794,7 +794,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                                                                      "Warning: Increase raster glyph cache capacity - TextureConfig.\n");
                                 }
                                 a1->RasterCacheWarning = 0;
-                                a2->unk71 = 1;
+                                pmemAddr->unk71 = 1;
                             }
                         }
 
@@ -802,8 +802,8 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                             if (!(rec.texFlags & 1) || pass == 1) {
                                 if (pass == 0)
                                     r[3] |= 0x20;
-                                u64 n = a2->unk28;
-                                u64 cap = a2->unk30;
+                                u64 n = pmemAddr->unk28;
+                                u64 cap = pmemAddr->unk30;
                                 u64 nn = n + 1;
                                 if (nn >= n) {
                                     if (nn >= cap)
@@ -811,14 +811,14 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                                 } else if (nn < (cap >> 1)) {
                                     GArrayDataBase_Reserve_703a0(recArr, recArr, nn);
                                 }
-                                a2->unk28 = nn;
-                                memcpy((char*)a2->unk20 + 0x30 * nn - 0x30, &rec, 0x30);
+                                pmemAddr->unk28 = nn;
+                                memcpy((char*)pmemAddr->unk20 + 0x30 * nn - 0x30, &rec, 0x30);
 
                                 BucketKey bk;
                                 bk.tex = rec.tex;
                                 bk.layer = layer;
                                 bk.pad = 0;
-                                BucketVal* bv = findBucket((char*)a2->unk00, rec.tex, layer);
+                                BucketVal* bv = findBucket((char*)pmemAddr->unk00, rec.tex, layer);
                                 if (bv) {
                                     ++bv->count;
                                 } else {
@@ -831,13 +831,13 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                                     nv.texFlags = rec.texFlags;
                                     nv.pad1c = 0;
                                     void* kv[2] = {&bk, &nv};
-                                    GHashSetBase_GFxGlyphParam_add(a2, a2, kv, (rec.tex >> 6) ^ (u64)layer ^ rec.tex);
+                                    GHashSetBase_GFxGlyphParam_add(pmemAddr, pmemAddr, kv, (rec.tex >> 6) ^ (u64)layer ^ rec.tex);
                                 }
                             }
                         } else {
                             if (pass == 1)
                                 r[3] &= 0x7fff;
-                            a2->unk70 = 1;
+                            pmemAddr->unk70 = 1;
                             a6->unk60 |= 0x10;
                         }
                         if (gl)
@@ -859,36 +859,36 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
     Struct_140e71250_fx* fx = a7;
     bool haveFx = false;
     u32 blur = fx->unk20;
-    a2->unk50 = blur;
+    pmemAddr->unk50 = blur;
     if (blur) {
         haveFx = true;
         float b = (float)(int)(u8)fx->unk1C * 0.0625f;
         float m = (3.0f < b) ? 3.0f : b;
-        a2->unk4C = m * 6.0f;
+        pmemAddr->unk4C = m * 6.0f;
         float dx = (float)(int)fx->unk24 * 0.050000001f;
         float dy = (float)(int)fx->unk26 * 0.050000001f;
-        a2->unk54 = dx;
-        a2->unk58 = dy;
+        pmemAddr->unk54 = dx;
+        pmemAddr->unk58 = dy;
         float l2 = dy * dy + dx * dx;
         if (l2 > 4.0f) {
             float s = 2.0f / sqrtf(l2);
-            a2->unk58 = s * a2->unk58;
-            a2->unk54 = s * dx;
+            pmemAddr->unk58 = s * pmemAddr->unk58;
+            pmemAddr->unk54 = s * dx;
         }
     }
     u32 glow = fx->unk28;
-    a2->unk5C = glow;
+    pmemAddr->unk5C = glow;
     if (glow) {
-        a2->unk60 = 0;
+        pmemAddr->unk60 = 0;
         haveFx = true;
-        a2->unk64 = (float)(int)(u8)fx->unk2C * 0.0625f;
+        pmemAddr->unk64 = (float)(int)(u8)fx->unk2C * 0.0625f;
     }
 
     // ---------------- bucket start offsets ----------------
     {
         u64 i = 0;
         Struct_140e6ed20* tp;
-        char* t = (char*)a2->unk00;
+        char* t = (char*)pmemAddr->unk00;
         if (!t) {
             tp = 0;
         } else {
@@ -900,7 +900,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                 ++i;
                 p += 8;
             } while (i <= mask);
-            tp = a2;
+            tp = pmemAddr;
         }
         u32 sum = 0;
         while (tp) {
@@ -925,8 +925,8 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
             }
         }
     }
-    GArrayData_Resize_70440((char*)&a2->unk08, 0);
-    GArrayData_Resize_70440((char*)&a2->unk08, a2->unk28);
+    GArrayData_Resize_70440((char*)&pmemAddr->unk08, 0);
+    GArrayData_Resize_70440((char*)&pmemAddr->unk08, pmemAddr->unk28);
 
     // ---------------- pass B: write vertex rects ----------------
     for (u32 pass = passFirst; pass <= passLast; ++pass) {
@@ -1030,10 +1030,10 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                     u32 gi = glyphIdx;
                     glyphIdx = gi + 1;
                     char* e = F_(char*, recArr, 0) + 0x30 * (u64)gi;
-                    BucketVal* bv = findBucket((char*)a2->unk00, *(u64*)&((Struct_140e71250_140e71250*)e)->unk20, layer);
+                    BucketVal* bv = findBucket((char*)pmemAddr->unk00, *(u64*)&((Struct_140e71250_140e71250*)e)->unk20, layer);
                     char* slot = ((Struct_140e71250_140e71250*)e)->unk10;
                     bool snap = false;
-                    float* q = (float*)((Struct_140e71250_unk08_el*)a2->unk08)[(u64)(u32)(bv->used + bv->start)].unk00;
+                    float* q = (float*)((Struct_140e71250_unk08_el*)pmemAddr->unk08)[(u64)(u32)(bv->used + bv->start)].unk00;
                     if (slot) {
                         if ((u8)a1->LockAllInFrame == 0) {
                             *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->unk10))->unk40 &= 0x7fff;
@@ -1108,14 +1108,14 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                         q[3] = qy1;
                         if (haveFx && *(u32*)&((Struct_140e71250_140e71250*)e)->unk28 != 0) {
                             float rad = (float)(u32)(*(u32*)&((Struct_140e71250_a0_3*)vf)->unk24 - 2) * 5.0f;
-                            float bl = a2->unk4C * 20.0f / 6.0f;
+                            float bl = pmemAddr->unk4C * 20.0f / 6.0f;
                             float m = (rad < bl) ? rad : bl;
                             float rest = rad - m;
-                            float ox = a2->unk54 * 20.0f;
+                            float ox = pmemAddr->unk54 * 20.0f;
                             float ex = (rest < ox) ? rest : ox;
                             q[1] = qy0 - m;
                             q[0] = qx0 - m;
-                            float oy = a2->unk58 * 20.0f;
+                            float oy = pmemAddr->unk58 * 20.0f;
                             float ex2 = ex + m;
                             float mU = m / sx;
                             float ey = (rest < oy) ? rest : oy;
@@ -1177,7 +1177,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                     ++bv->used;
                     r = it.cur;
                 } else if (mark) {
-                    a2->unk70 = 1;
+                    pmemAddr->unk70 = 1;
                 }
                 if (r && r < it.end) {
                     advanceIter(&it);

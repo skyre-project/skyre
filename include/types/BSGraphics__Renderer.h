@@ -26,7 +26,7 @@ struct BSGraphics__Renderer {
     SKD_METHOD long long ClearDepthStencil(unsigned int slot /* src: GUESS (low) */); // sub_14100a530
     SKD_METHOD void CreateRenderTarget(unsigned int slot /* src: GUESS (high) */, long long, int* desc /* src: GUESS (high) */); // sub_14100a590
     SKD_METHOD unsigned long long* DrawInstancedTriShape(long long handle /* src: GUESS (low) */, int flag /* src: GUESS (medium) */, unsigned long long rowBits /* src: GUESS (low) */, int scale /* src: GUESS (low) */, void* srcData__p, unsigned int count /* src: GUESS (medium) */); // sub_14100c2f0
-    SKD_METHOD long long MapDynamicTriShapeDynamicData(Struct_14100c6d0* params /* src: GUESS (medium) */, long long arg3 /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, int count /* src: GUESS (low) */); // sub_14100c720
+    SKD_METHOD long long MapDynamicTriShapeDynamicData(Struct_14100c6d0* params /* src: GUESS (medium) */, long long offset /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */, int count /* src: GUESS (low) */); // sub_14100c720
     SKD_METHOD void* CreateDynamicLineShape(long long srcA /* src: GUESS (low) */, int slot /* src: GUESS (low) */, size_t count /* src: GUESS (low) */, int scale /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, int weight /* src: GUESS (low) */); // sub_14100d270
     SKD_METHOD long long DrawDynamicLineShape(Struct_14100bcd0* desc /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, int count /* src: GUESS (low) */); // sub_14100d3f0
     SKD_METHOD unsigned int UpdateIndexBufferForInstancing(BSTriShape* shape /* src: GUESS (medium) */); // sub_14100d950

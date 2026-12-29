@@ -38,11 +38,11 @@ struct Str {
 }
 
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
-extern "C" Str* bnet_Request_GetUrlText(char* a1, Str* a2);  // 1413d69e0
-extern "C" void FixedString_Assign_Wide_e4c10(long long* a1, const wchar_t* a2, unsigned long long a3);  // 1413e4c10
+extern "C" Str* bnet_Request_GetUrlText(char* self, Str* a2);  // 1413d69e0
+extern "C" void FixedString_Assign_Wide_e4c10(long long* a1, const wchar_t* text, unsigned long long length);  // 1413e4c10
 extern "C" void bnet_WinHttpDownloadRequest_CloseRequestHandle(void* a1);  // 141446a90
-extern "C" void* FixedString_FixedString_Format_47890(void* a1, const char* a2, ...);  // 141447890
-extern "C" void* Request_Retry(char* a1);  // 1414766d0
+extern "C" void* FixedString_FixedString_Format_47890(void* self, const char* format, ...);  // 141447890
+extern "C" void* Request_Retry(char* request);  // 1414766d0
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -66,14 +66,15 @@ struct ScopedBuf {
 };
 }
 
-extern "C" void sub_141446f80(Struct_141446f80_a1* a1, Struct_141446f80_a2* a2) {
-    if (((uint64_t*)a2)[0] == 5) {
-        uint32_t v4 = a2->unk08 - 0x2EE4u;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141446f80(Struct_141446f80_a1* request /* src: GUESS (medium) */, Struct_141446f80_a2* asyncResult /* src: GUESS (low) */) {
+    if (((uint64_t*)asyncResult)[0] == 5) {
+        uint32_t v4 = asyncResult->unk08 - 0x2EE4u;
         int v5 = 0x16000801;
-        if (v4 <= 0x1Cu && _bittest((const long*)&v5, v4) && a1->unk5C == 0) {
-            void* v6 = Request_Retry((char*)a1);
+        if (v4 <= 0x1Cu && _bittest((const long*)&v5, v4) && request->unk5C == 0) {
+            void* v6 = Request_Retry((char*)request);
             if (v6) {
-                (*(void (**)(char*, void*))(*(uint64_t*)a1 + 0x28))((char*)a1, v6);
+                (*(void (**)(char*, void*))(*(uint64_t*)request + 0x28))((char*)request, v6);
             }
             return;
         }
@@ -81,11 +82,11 @@ extern "C" void sub_141446f80(Struct_141446f80_a1* a1, Struct_141446f80_a2* a2) 
 
     ScopedBuf msg;
     Str urlStr;
-    Str* v7 = bnet_Request_GetUrlText(a1->unk40, &urlStr);
-    const wchar_t* v8 = (const wchar_t*)v7->p0;
-    int64_t diff = (char*)v7->p2 - (char*)v7->p0;
+    Str* urlText = bnet_Request_GetUrlText(request->unk40, &urlStr);
+    const wchar_t* v8 = (const wchar_t*)urlText->p0;
+    int64_t diff = (char*)urlText->p2 - (char*)urlText->p0;
     if ((diff >> 1) == 0) {
-        v8 = (const wchar_t*)v7->sso;
+        v8 = (const wchar_t*)urlText->sso;
     }
 
     ScopedBuf conv;
@@ -117,12 +118,12 @@ extern "C" void sub_141446f80(Struct_141446f80_a1* a1, Struct_141446f80_a2* a2) 
     if (msg.p2 != msg.p0) {
         msgPtr = (char*)msg.p0;
     }
-    char* ctx = a1->unk40;
+    char* ctx = request->unk40;
     (*(void (**)(char*, char*))(*(uint64_t*)ctx + 0x30))(ctx, msgPtr);
 
-    uint32_t err = a2->unk08;
-    if (a1->unk74 == 0 && err != 0) {
-        a1->unk74 = err;
-        bnet_WinHttpDownloadRequest_CloseRequestHandle(a1);
+    uint32_t err = asyncResult->unk08;
+    if (request->unk74 == 0 && err != 0) {
+        request->unk74 = err;
+        bnet_WinHttpDownloadRequest_CloseRequestHandle(request);
     }
 }

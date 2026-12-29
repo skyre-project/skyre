@@ -52,9 +52,9 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* sizep);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" long long GetCellListForObstacle(void* a1, void* a2);  // 1404d3fc0
+extern "C" long long GetCellListForObstacle(void* posRef, void* scrapArray);  // 1404d3fc0
 extern "C" bool BSNavmesh_GetBounds(BSNavmesh* self, void* outMin, void* outMax);  // 1411e22c0
-extern "C" bool BSPathing_DoAABBsOverlap(void* a1, void* mn, void* mx, void* a4, void* a5);  // 1411bc2c0
+extern "C" bool BSPathing_DoAABBsOverlap(void* self, void* mn, void* mx, void* boxBMin, void* boxBMax);  // 1411bc2c0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" Pathing* DAT_1431df208;

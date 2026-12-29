@@ -121,7 +121,7 @@ struct Struct_140f7b820_outTransform {
 static_assert(sizeof(Struct_140f7b820_outTransform) == 0x20, "Struct_140f7b820_outTransform layout");
 }
 extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);
-extern "C" void NiBSplineData_GetValueDegree3(void* a1, float a2, void* a3, unsigned int a4, void* a5, unsigned int a6);
+extern "C" void NiBSplineData_GetValueDegree3(void* self, float a2, void* out, unsigned int channelCount, void* basisHandle, unsigned int channelOffset);
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_141a584d0;
 extern "C" float DAT_141a584d4;

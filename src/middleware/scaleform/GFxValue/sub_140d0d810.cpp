@@ -57,7 +57,7 @@ extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 
-extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* a2) {
+extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* objectInterface /* src: GUESS (low) */) {
     struct Tmp {
         long long p;
         long long q;
@@ -65,9 +65,9 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* a2
     };
     Tmp t;
     unsigned int unk10;
-    unk10 = (*(unsigned int (**)(char*))(*(char**)a2 + 0x10))(a2)-2;
+    unk10 = (*(unsigned int (**)(char*))(*(char**)objectInterface + 0x10))(objectInterface)-2;
     if (unk10 > 3) {
-        Struct_140d0cbf0* unk08 = (Struct_140d0cbf0*)(a2 - 0x20);
+        Struct_140d0cbf0* unk08 = (Struct_140d0cbf0*)(objectInterface - 0x20);
         if (unk08 && (unk10 = (*(unsigned int (**)(char*))((Struct_140d0d810_unk20*)unk08->unk20)->unk10)((char*)&unk08->unk20), unk10 == 0x17)) {
             Struct_140d0d810_v9* foundFunction = (Struct_140d0d810_v9*)(*(long long* (**)(char*, Tmp*))((Struct_140d0d810_unk20*)unk08->unk20)->unk60)((char*)&unk08->unk20, &t);
             if (self->T != 8 || (long long)self->unk08 != foundFunction->unk00) {
@@ -116,7 +116,7 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* a2
             }
         }
     } else {
-        Struct_140d0d810_v5* v5 = (Struct_140d0d810_v5*)(a2 - 0x98);
+        Struct_140d0d810_v5* v5 = (Struct_140d0d810_v5*)(objectInterface - 0x98);
         char* characterHandle;
         if (!v5) {
             characterHandle = 0;

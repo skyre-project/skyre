@@ -100,13 +100,13 @@ struct GfxVal {
 };
 }
 
-extern "C" void sub_14057bcb0(unsigned a1) {
+extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
     unsigned level = (unsigned char)g_LoginMenu_ResetGlobals_int & 0x8F;
     if (level < 2)
         return;
     FStr s = {0, 0};
-    BSString_Set_0d710(&s, BSPlatform_BSBethesdaPlatform_GetBNetResultString(a1), 0);
-    unsigned code = GetShownMenuErrorCode(a1);
+    BSString_Set_0d710(&s, BSPlatform_BSBethesdaPlatform_GetBNetResultString(error), 0);
+    unsigned code = GetShownMenuErrorCode(error);
     BSString_Set_0d710(&s, BSPlatform_BSBethesdaPlatform_GetBNetResultString(code), 0);
     if (IsLoginError(code)) {
         const char* msg = str_Empty_19;

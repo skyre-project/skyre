@@ -35,7 +35,7 @@ struct Struct_140e92870_result {
 static_assert(sizeof(Struct_140e92870_result) == 0x20, "Struct_140e92870_result layout");
 }
 
-extern "C" char* GTessellator_startMonotone_92f80(char* a1, int a2);  // 140e92f80
+extern "C" char* GTessellator_startMonotone_92f80(char* self, int style);  // 140e92f80
 
 namespace {
 struct OW {

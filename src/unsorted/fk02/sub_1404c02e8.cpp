@@ -3,7 +3,7 @@
 #include "types/NavMesh.h"
 struct NavMesh;
 struct Opaque_1404c02e8_a1;
-extern "C" NavMesh* NavMesh_dtor_c0300(NavMesh* a1, char a2);  // 1404c0300
+extern "C" NavMesh* NavMesh_dtor_c0300(NavMesh* self, char deleteFlags);  // 1404c0300
 
 extern "C" NavMesh* sub_1404c02e8(Opaque_1404c02e8_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return NavMesh_dtor_c0300((NavMesh*)((char*)subobject - 0x20), deleteFlags);

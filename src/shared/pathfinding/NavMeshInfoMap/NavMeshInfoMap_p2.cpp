@@ -30,7 +30,7 @@ struct ScrapArray_1404c45c0;
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_1404c45c0* arr);  // 140ce11f0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" __int64 BSNavmeshInfo_FixupNumericIDs(char* a1, char* a2);  // 1411ea960
+extern "C" __int64 BSNavmeshInfo_FixupNumericIDs(char* self, char* visitor);  // 1411ea960
 namespace {
 
 struct ScrapArray_1404c45c0 {

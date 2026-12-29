@@ -70,7 +70,7 @@ extern "C" int DAT_14369ac98;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
-extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* a1, void* a2);  // 140391bf0
+extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* self, void* a2);  // 140391bf0
 extern "C" void BGSQuestInstanceText_ParseString(void* a, void* p, int n);  // 140399c40
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 

@@ -35,8 +35,8 @@ struct Struct_14064b980_formArray {
 };
 static_assert(sizeof(Struct_14064b980_formArray) == 0x18, "Struct_14064b980_formArray layout");
 }
-extern "C" unsigned ChainExplosion_SetCurrentTarget(char* a1, long long a2);  // 14064c130
-extern "C" void* Explosion_ctor_e3d50(void* a1, char* a2);  // 1407e3d50
+extern "C" unsigned ChainExplosion_SetCurrentTarget(char* self, long long ref);  // 14064c130
+extern "C" void* Explosion_ctor_e3d50(void* self, char* srcRef);  // 1407e3d50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char vtbl_14190e2c8[];
@@ -240,7 +240,7 @@ struct ScrapArray {
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(char* a, char* b);  // 1402f40e0
 extern "C" float Actor_GetHeight(void** self);  // 140685a30
-extern "C" __int64 ProcessLists_GetActorsWithinRangeOfPointFilter_87c50(void* a1, void* a2, float a3, char* a4, __int64 a5, char a6);  // 140787c50
+extern "C" __int64 ProcessLists_GetActorsWithinRangeOfPointFilter_87c50(void* self, void* a2, float a3, char* a4, __int64 a5, char a6);  // 140787c50
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

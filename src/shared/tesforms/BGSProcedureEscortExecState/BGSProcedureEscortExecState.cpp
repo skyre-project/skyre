@@ -106,7 +106,7 @@ static_assert(sizeof(Struct_140467540_entry) == 0x18, "Struct_140467540_entry la
 }
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, ...);  // 140637e70
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
@@ -161,7 +161,7 @@ extern "C" void AIProcess_SetEscortingPlayer(char* a, unsigned char b);  // 1406
 extern "C" unsigned int DAT_143230774;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool TESPackage_GetIsCreated(char* a);  // 140497360
-extern "C" char Actor_IsFollowing_9ff80(long long param_1, long long param_2);  // 14069ff80
+extern "C" char Actor_IsFollowing_9ff80(long long self, long long handle);  // 14069ff80
 extern "C" void AIProcess_ClearCurrentPackage(char* a, char* b);  // 1406e99e0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 namespace {

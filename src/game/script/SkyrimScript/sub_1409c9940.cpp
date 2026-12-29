@@ -60,9 +60,9 @@ struct SubVisitor {
 
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(char* self, unsigned v);  // 1409b0ce0
-extern "C" long long ScatterTable_SerializeRecords(char* a1, char* a2);  // 1409c9ff0
-extern "C" bool ScatterTable_WriteEntries(Stream* a1, Arr* a2);  // 1409cf350
-extern "C" bool GameScript_WriteFormIDToSave(void* a1, unsigned a2);  // 1409cf9b0
+extern "C" long long ScatterTable_SerializeRecords(char* owner, char* writer);  // 1409c9ff0
+extern "C" bool ScatterTable_WriteEntries(Stream* stream, Arr* arr);  // 1409cf350
+extern "C" bool GameScript_WriteFormIDToSave(void* self, unsigned a2);  // 1409cf9b0
 
 extern "C" int sub_1409c9940(clib::BSTScatterTableBody* self /* src: GUESS (medium) */, Struct_1409c9940_ctx* ctx /* src: GUESS (low) */) {
     uint32_t* table = (uint32_t*)self->entries;  // src: GUESS (medium)

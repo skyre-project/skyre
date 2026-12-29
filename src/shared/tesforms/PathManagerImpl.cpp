@@ -60,7 +60,7 @@ extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" unsigned char BSTaskletManager_AttachTask(BSTaskletManager* a, void* b, BSTasklet* c, int d);  // 140ec3a50
 extern "C" void BSTasklet_dtor(void* a);  // 140ec3ce0
-extern "C" void* PathingTaskData_ctor_f4070(void* mem, void* a2, void* a3);  // 1411f4070
+extern "C" void* PathingTaskData_ctor_f4070(void* mem, void* ref30Arg, void* ref80Arg);  // 1411f4070
 extern "C" void PathManagerImpl_ProcessTaskletMessages_f6910(void* self);  // 1411f6910
 extern "C" void PathManagerImpl_ProcessTaskletMessages(char* table, long long* key, void* val, void* slot);  // 1411f7210
 extern "C" bool BSTHashMap_Erase_f82d0(char* m, long long* key);  // 1411f82d0
@@ -290,7 +290,7 @@ struct Struct_1411f5e60_self {
 };
 static_assert(sizeof(Struct_1411f5e60_self) == 0x10C8, "Struct_1411f5e60_self layout");
 }
-extern "C" unsigned int PathingTaskData_GetRayCastPath(void* self, void* a2, void* a3, void* a4);  // 1411f4b40
+extern "C" unsigned int PathingTaskData_GetRayCastPath(void* self, void* key0, void* key1, void* a4);  // 1411f4b40
 // 1411f4b40
 namespace {
 

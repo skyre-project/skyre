@@ -179,20 +179,20 @@ inline void copyFrame(Frame& dst, const Frame* src, bool withProp0) {
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, char* ptr, int size);  // 140aa3430
 
-extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned char* a3, __m128* a4, int a5) {
+extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* query /* src: GUESS (low) */, const unsigned char* code /* src: GUESS (low) */, __m128* segment /* src: GUESS (low) */, int a5) {
     Frame local;
     void* container = nullptr;
     alignas(16) __m128 seg[2];
 
     for (;;) {
-        unsigned b2 = a3[2];
-        unsigned op = a3[0];
-        unsigned b1 = a3[1];
-        unsigned b3 = a3[3];
+        unsigned b2 = code[2];
+        unsigned op = code[0];
+        unsigned b1 = code[1];
+        unsigned b3 = code[3];
         int axis = 999;
-        float* s0 = (float*)&a4[0];
-        float* s1 = (float*)&a4[1];
-        const float* ex = (const float*)&a2->ext;
+        float* s0 = (float*)&segment[0];
+        float* s1 = (float*)&segment[1];
+        const float* ex = (const float*)&query->ext;
         float x8, x9, lo, hi;
         int skipA, skipB;
         const unsigned char* cur;
@@ -209,68 +209,68 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
             __m128 o = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss((float)(int)b1), _mm_set_ss((float)(int)b3)),
                                        _mm_unpacklo_ps(_mm_set_ss((float)(int)b2), _mm_setzero_ps()));
             float sc = 1 << op;
-            a4[0] = _mm_sub_ps(a4[0], o);
+            segment[0] = _mm_sub_ps(segment[0], o);
             __m128 s = _mm_set1_ps(sc);
-            a4[1] = _mm_sub_ps(a4[1], o);
-            a4[0] = _mm_mul_ps(a4[0], s);
-            a4[1] = _mm_mul_ps(a4[1], s);
-            local.offset = _mm_mul_ps(_mm_add_ps(a2->offset, o), s);
-            local.shift = a2->shift + (int)op;
-            a3 += 4;
-            local.scale = sc * a2->scale;
-            local.ext = _mm_mul_ps(a2->ext, s);
-            local.f20 = sc * a2->f20;
-            local.props[0] = a2->props[0];
-            local.keyOffset = a2->keyOffset;
-            a2 = &local;
+            segment[1] = _mm_sub_ps(segment[1], o);
+            segment[0] = _mm_mul_ps(segment[0], s);
+            segment[1] = _mm_mul_ps(segment[1], s);
+            local.offset = _mm_mul_ps(_mm_add_ps(query->offset, o), s);
+            local.shift = query->shift + (int)op;
+            code += 4;
+            local.scale = sc * query->scale;
+            local.ext = _mm_mul_ps(query->ext, s);
+            local.f20 = sc * query->f20;
+            local.props[0] = query->props[0];
+            local.keyOffset = query->keyOffset;
+            query = &local;
             continue;
         }
 
         case 5:
-            a3 += 2 + b1;
+            code += 2 + b1;
             continue;
         case 6:
-            a3 += 3 + (long long)(int)((b1 << 8) + b2);
+            code += 3 + (long long)(int)((b1 << 8) + b2);
             continue;
         case 7:
-            a3 += 4 + (unsigned long long)((b1 << 16) + (b2 << 8) + b3);
+            code += 4 + (unsigned long long)((b1 << 16) + (b2 << 8) + b3);
             continue;
 
         case 9:
-            if (a2 != &local) {
-                copyFrame(local, a2, true);
-                a2 = &local;
+            if (query != &local) {
+                copyFrame(local, query, true);
+                query = &local;
             }
             local.keyOffset += (int)b1;
-            a3 += 2;
+            code += 2;
             continue;
         case 0xA:
-            if (a2 != &local) {
-                copyFrame(local, a2, true);
-                a2 = &local;
+            if (query != &local) {
+                copyFrame(local, query, true);
+                query = &local;
             }
             local.keyOffset += (int)((b1 << 8) + b2);
-            a3 += 3;
+            code += 3;
             continue;
         case 0xB:
-            v = (b3 << 8) + (b2 << 16) + (b1 << 24) + a3[4];
-            if (a2 != &local) {
-                copyFrame(local, a2, true);
-                a2 = &local;
+            v = (b3 << 8) + (b2 << 16) + (b1 << 24) + code[4];
+            if (query != &local) {
+                copyFrame(local, query, true);
+                query = &local;
             }
             local.keyOffset = v;
-            a3 += 5;
+            code += 5;
             continue;
         case 0xC:
             a5 = ((b1 << 8) | b2) << 9;
-            a3 = (const unsigned char*)a1->unk18->unk20 + (long long)a5;
+            code = (const unsigned char*)a1->unk18->unk20 + (long long)a5;
             continue;
         case 0xD:
-            a3 += 5;
+            code += 5;
             continue;
         case 0x70:
-            a5 = (((((b1 << 8) + b2) << 8) + b3) << 8) + a3[4];
-            a3 = (const unsigned char*)a1->unk18->unk20 + (long long)a5;
+            a5 = (((((b1 << 8) + b2) << 8) + b3) << 8) + code[4];
+            code = (const unsigned char*)a1->unk18->unk20 + (long long)a5;
             continue;
 
         case 0x10:
@@ -333,36 +333,36 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
         case 0x19:
             x8 = (s0[1] + s0[0]) + s0[2];
             x9 = (s1[1] + s1[0]) + s1[2];
-            lo = (float)(int)b2 * 3.0f - a2->f20;
-            hi = (float)(int)b1 * 3.0f + a2->f20;
+            lo = (float)(int)b2 * 3.0f - query->f20;
+            hi = (float)(int)b1 * 3.0f + query->f20;
             goto split4;
         case 0x1A:
             x8 = (s0[1] + s0[0]) - s0[2];
             x9 = (s1[1] + s1[0]) - s1[2];
-            lo = (float)(int)b2 * 3.0f - 255.0f - a2->f20;
-            hi = (float)(int)b1 * 3.0f - 255.0f + a2->f20;
+            lo = (float)(int)b2 * 3.0f - 255.0f - query->f20;
+            hi = (float)(int)b1 * 3.0f - 255.0f + query->f20;
             goto split4;
         case 0x1B:
             x8 = (s0[0] - s0[1]) + s0[2];
             x9 = (s1[0] - s1[1]) + s1[2];
-            lo = (float)(int)b2 * 3.0f - 255.0f - a2->f20;
-            hi = (float)(int)b1 * 3.0f - 255.0f + a2->f20;
+            lo = (float)(int)b2 * 3.0f - 255.0f - query->f20;
+            hi = (float)(int)b1 * 3.0f - 255.0f + query->f20;
             goto split4;
         case 0x1C:
             x8 = (s0[0] - s0[1]) - s0[2];
             x9 = (s1[0] - s1[1]) - s1[2];
-            lo = (float)(int)b2 * 3.0f - 510.0f - a2->f20;
-            hi = (float)(int)b1 * 3.0f - 510.0f + a2->f20;
+            lo = (float)(int)b2 * 3.0f - 510.0f - query->f20;
+            hi = (float)(int)b1 * 3.0f - 510.0f + query->f20;
         split4:
             skipB = b3;
             skipA = 0;
-            cur = a3 + 4;
+            cur = code + 4;
             goto split;
 
         case 0x20:
         case 0x21:
         case 0x22: {
-            cur = a3 + 3;
+            cur = code + 3;
             skipA = 0;
             axis = (int)op - 0x20;
             skipB = b2;
@@ -382,20 +382,20 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
             x9 = s1[axis];
             lo = (float)(int)b2 - ex[axis];
             hi = (float)(int)b1 + ex[axis];
-            skipA = (b3 << 8) + a3[4];
-            skipB = (a3[5] << 8) + a3[6];
-            cur = a3 + 7;
+            skipA = (b3 << 8) + code[4];
+            skipB = (code[5] << 8) + code[6];
+            cur = code + 7;
         split: {
             if (!(x9 >= lo) && !(x8 >= lo)) {
-                a3 = cur + skipA;
+                code = cur + skipA;
                 continue;
             }
             long long sb = skipB;
-            a3 = cur + sb;
+            code = cur + sb;
             if (x8 > hi && x9 > hi)
                 continue;
-            __m128 p0 = a4[0];
-            __m128 p1 = a4[1];
+            __m128 p0 = segment[0];
+            __m128 p1 = segment[1];
             float h0 = x8 - hi;
             float h1 = x9 - hi;
             seg[0] = p0;
@@ -406,9 +406,9 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
                 // moving up: lower child first (recursed), then the upper one here
                 if (!(h1 * h0 >= 0.0f))
                     seg[1] = lerp(h0 / (h0 - h1), p0, p1);
-                sub_140cc3bf0(a1, a2, cur + (long long)skipA, seg, a5);
+                sub_140cc3bf0(a1, query, cur + (long long)skipA, seg, a5);
                 if (!(l1 * l0 >= 0.0f))
-                    a4[0] = lerp(l0 / (l0 - l1), a4[0], a4[1]);
+                    segment[0] = lerp(l0 / (l0 - l1), segment[0], segment[1]);
                 float hit = a1->unk28;
                 if (!(hit >= a1->unk2C)) {
                     __m128* ci = (__m128*)a1->unk40;
@@ -416,19 +416,19 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
                     __m128 s = _mm_set1_ps(hit);
                     __m128 e = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_set1_ps(1.0f), s), ci[0]), _mm_mul_ps(ci[1], s)),
                                           *(__m128*)((Struct_140cc3bf0_unk18*)a1->unk18)->unk10);
-                    a4[1] = e;
-                    a4[1] = _mm_mul_ps(_mm_set1_ps(a2->scale), e);
-                    a4[1] = _mm_sub_ps(a4[1], a2->offset);
-                    if (axis < 3 && lo > ((float*)&a4[1])[axis])
+                    segment[1] = e;
+                    segment[1] = _mm_mul_ps(_mm_set1_ps(query->scale), e);
+                    segment[1] = _mm_sub_ps(segment[1], query->offset);
+                    if (axis < 3 && lo > ((float*)&segment[1])[axis])
                         return;
                 }
             } else {
                 // moving down: upper child first (recursed), then the lower one here
                 if (!(l1 * l0 >= 0.0f))
                     seg[1] = lerp(l0 / (l0 - l1), p0, p1);
-                sub_140cc3bf0(a1, a2, a3, seg, a5);
+                sub_140cc3bf0(a1, query, code, seg, a5);
                 if (!(h1 * h0 >= 0.0f))
-                    a4[0] = lerp(h0 / (h0 - h1), a4[0], a4[1]);
+                    segment[0] = lerp(h0 / (h0 - h1), segment[0], segment[1]);
                 float hit = a1->unk28;
                 if (!(hit >= a1->unk2C)) {
                     __m128* ci = (__m128*)a1->unk40;
@@ -436,13 +436,13 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
                     __m128 s = _mm_set1_ps(hit);
                     __m128 e = _mm_sub_ps(_mm_add_ps(_mm_mul_ps(_mm_sub_ps(_mm_set1_ps(1.0f), s), ci[0]), _mm_mul_ps(ci[1], s)),
                                           *(__m128*)((Struct_140cc3bf0_unk18*)a1->unk18)->unk10);
-                    a4[1] = e;
-                    a4[1] = _mm_mul_ps(_mm_set1_ps(a2->scale), e);
-                    a4[1] = _mm_sub_ps(a4[1], a2->offset);
-                    if (axis < 3 && !(hi >= ((float*)&a4[1])[axis]))
+                    segment[1] = e;
+                    segment[1] = _mm_mul_ps(_mm_set1_ps(query->scale), e);
+                    segment[1] = _mm_sub_ps(segment[1], query->offset);
+                    if (axis < 3 && !(hi >= ((float*)&segment[1])[axis]))
                         return;
                 }
-                a3 += (long long)skipA - sb;
+                code += (long long)skipA - sb;
             }
             continue;
         }
@@ -450,7 +450,7 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
         case 0x26:
         case 0x27:
         case 0x28: {
-            a3 += 3;
+            code += 3;
             axis = (int)op - 0x26;
             x8 = (float)(int)b1;  // lo plane
             x9 = (float)(int)b2;  // hi plane
@@ -460,12 +460,12 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
         case 0x2A:
         case 0x2B: {
             axis = (int)op - 0x29;
-            int vhi = (((a3[4] << 8) + a3[5]) << 8) + a3[6];
+            int vhi = (((code[4] << 8) + code[5]) << 8) + code[6];
             int vlo = (((b1 << 8) + b2) << 8) + b3;
-            a3 += 7;
-            const float* off = (const float*)&a2->offset;
-            x8 = (float)vlo * a1->unk20 * a2->scale - off[axis];
-            x9 = (float)vhi * a1->unk20 * a2->scale - off[axis];
+            code += 7;
+            const float* off = (const float*)&query->offset;
+            x8 = (float)vlo * a1->unk20 * query->scale - off[axis];
+            x9 = (float)vhi * a1->unk20 * query->scale - off[axis];
         }
         single: {
             float h = x9 + ex[axis];
@@ -486,16 +486,16 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
                     return;
                 side = 1;
             }
-            __m128 p0 = a4[0];
-            __m128 p1 = a4[1];
+            __m128 p0 = segment[0];
+            __m128 p1 = segment[1];
             float d1 = c1 - h;
             float d0 = c0 - h;
             if (!(d1 * d0 >= 0.0f))
-                a4[1 - side] = lerp(d0 / (d0 - d1), p0, p1);
+                segment[1 - side] = lerp(d0 / (d0 - d1), p0, p1);
             d1 = c1 - l;
             d0 = c0 - l;
             if (!(d1 * d0 >= 0.0f))
-                a4[side] = lerp(d0 / (d0 - d1), p0, p1);
+                segment[side] = lerp(d0 / (d0 - d1), p0, p1);
             continue;
         }
 
@@ -509,34 +509,34 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
             v = (((b1 << 8) + b2) << 8) + b3;
             goto terminal;
         case 0x53:
-            v = (((((b1 << 8) + b2) << 8) + b3) << 8) + a3[4];
+            v = (((((b1 << 8) + b2) << 8) + b3) << 8) + code[4];
             goto terminal;
 
         case 0x60:
         case 0x61:
         case 0x62:
         case 0x63:
-            a3 += 2;
+            code += 2;
             local.props[op - 0x60] = b1;
             goto propCopy;
         case 0x64:
         case 0x65:
         case 0x66:
         case 0x67:
-            a3 += 3;
+            code += 3;
             local.props[op - 0x64] = (b1 << 8) + b2;
             goto propCopy;
         case 0x68:
         case 0x69:
         case 0x6A:
         case 0x6B:
-            v = (b3 << 8) + (b2 << 16) + (b1 << 24) + a3[4];
-            a3 += 5;
+            v = (b3 << 8) + (b2 << 16) + (b1 << 24) + code[4];
+            code += 5;
             local.props[op - 0x68] = v;
         propCopy:
-            if (a2 != &local) {
-                copyFrame(local, a2, false);
-                a2 = &local;
+            if (query != &local) {
+                copyFrame(local, query, false);
+                query = &local;
             }
             continue;
 
@@ -550,7 +550,7 @@ extern "C" void sub_140cc3bf0(Struct_140cc3bf0_a1* a1, Frame* a2, const unsigned
         }
 
     terminal: {
-        unsigned key = (v + a2->keyOffset) | (a1->unk48 & ((a5 >> 9) << 8));
+        unsigned key = (v + query->keyOffset) | (a1->unk48 & ((a5 >> 9) << 8));
         a5 = key;
         Struct_140cc3bf0_ci* ci = a1->unk40;
         Struct_140cc3bf0_owner* owner = (Struct_140cc3bf0_owner*)((Struct_140cc3bf0_unk40*)(*(char**)ci->unk40))->unk58;

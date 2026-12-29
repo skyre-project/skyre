@@ -29,11 +29,11 @@ struct Guard {
 };
 }
 
-extern "C" Pair16* bnet_std_Functional_ctor_bb220(Tmp* t, void* p, void* a3, unsigned long long a4);  // 1412bb220
+extern "C" Pair16* bnet_std_Functional_ctor_bb220(Tmp* t, void* p, void* buffer, unsigned long long room);  // 1412bb220
 
-extern "C" void* sub_1412bd360(Struct_1412bd360_self* self, Pair16* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412bd360(Struct_1412bd360_self* self, Pair16* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    Pair16* v = bnet_std_Functional_ctor_bb220(&g.t, &self->unk08, a3, a4);
+    Pair16* v = bnet_std_Functional_ctor_bb220(&g.t, &self->unk08, buffer, room);
     out->a = v->a;
     out->b = v->b;
     v->a = 0;

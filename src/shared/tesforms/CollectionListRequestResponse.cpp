@@ -36,7 +36,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);
-extern "C" void BSUserContentCollection_UninitFillCopies(UserContentCollection** a1, unsigned int a2, unsigned int a3, const UserContentCollection* a4);
+extern "C" void BSUserContentCollection_UninitFillCopies(UserContentCollection** dstArray, unsigned int startIndex, unsigned int numElems, const UserContentCollection* src);
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 namespace {

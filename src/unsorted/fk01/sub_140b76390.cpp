@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140b76390_a2) == 0x80, "Struct_140b76390_a2 layout")
 
 struct hkpConstraintInstance;
 
-extern "C" unsigned long long hkpBreakableConstraintData_setBroken(ahkpBreakableConstraintData* a1, hkpConstraintInstance* a2, char a3, float a4);  // 140b760c0
+extern "C" unsigned long long hkpBreakableConstraintData_setBroken(ahkpBreakableConstraintData* self, hkpConstraintInstance* instance, char broken, float currentForce);  // 140b760c0
 extern "C" __m128 DAT_14183dd50;
 extern "C" float DAT_141b5be28;
 

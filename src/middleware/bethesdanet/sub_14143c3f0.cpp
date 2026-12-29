@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14143c3f0_p4) == 0xB680, "Struct_14143c3f0_p4 layout
 }
 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" bool IsInPercentage(double a1);  // 14143c5f0
+extern "C" bool IsInPercentage(double percentage);  // 14143c5f0
 extern "C" unsigned int std_Random_device();  // 1415a6f02
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4

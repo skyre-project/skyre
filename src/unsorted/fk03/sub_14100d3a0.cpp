@@ -11,7 +11,7 @@ struct Struct_14100d3a0_a2 {
 static_assert(sizeof(Struct_14100d3a0_a2) == 0x20, "Struct_14100d3a0_a2 layout");
 }
 
-extern "C" long long AllocateDynamicBufferRange(long long a1, int a2, void* a3);  // 14100c560
+extern "C" long long AllocateDynamicBufferRange(long long a1, int allocSize, void* outBaseOffset);  // 14100c560
 
 extern "C" __int64 sub_14100d3a0(__int64 a1, Struct_14100d3a0_a2* request /* src: GUESS (low) */, int requested /* src: GUESS (low) */) {
     int count = requested;

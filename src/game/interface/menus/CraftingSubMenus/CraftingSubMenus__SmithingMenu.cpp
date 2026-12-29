@@ -89,13 +89,13 @@ extern "C" char DAT_1420bab10[];
 extern "C" const char* DAT_1420afd88;
 extern "C" const char* DAT_1420afda0;
 extern "C" const char* DAT_1420afdb8;
-extern "C" char* CraftingSubMenus_CraftingSubMenu_ctor(char* a1, long long* a2, long long a3, long long a4);  // 14091abb0
+extern "C" char* CraftingSubMenus_CraftingSubMenu_ctor(char* self, long long* movieRef, long long ctxArg, long long nameArg);  // 14091abb0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void CraftingSubMenus_CraftingSubMenu_SetMenuDescription(char* a1, void* a2);  // 1409264c0
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateCraftingInfo(char* a1, unsigned a2);  // 140922000
+extern "C" void CraftingSubMenus_CraftingSubMenu_SetMenuDescription(char* self, void* a2);  // 1409264c0
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateCraftingInfo(char* self, unsigned actorValueIndex);  // 140922000
 namespace {
 struct GFxValueTemp {
     void* obj;
@@ -151,14 +151,14 @@ struct Ref {
     __forceinline ~Ref() { rel(p); }
 };
 }
-extern "C" long long sub_140920c30(char* a1);
+extern "C" long long sub_140920c30(char* self);
 extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.csv)
 namespace {
 struct VObj;
 }
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void* BSTHashMap_InsertOrAssign_U32U64(void* a1, void* a2, void* a3, void* a4);  // 140918300
-extern "C" void CraftingSubMenus_SmithingMenu_RefreshItemList(void* a1);  // 1409217e0
+extern "C" void CraftingSubMenus_SmithingMenu_RefreshItemList(void* self);  // 1409217e0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -264,13 +264,13 @@ static_assert(sizeof(Struct_1409228d0_reqItem) == 0x10, "Struct_1409228d0_reqIte
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" float TESForm_GetTemperedFormSkillAdvanceAmount(void* a1, float a2, float a3);  // 140421960
-extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);  // 140530710
-extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* a1, void* a2);  // 1409242d0
+extern "C" float TESForm_GetTemperedFormSkillAdvanceAmount(void* self, float a2, float a3);  // 140421960
+extern "C" void* BGSCraftItemEvent_ctor(void* self, TESObjectREFR* ref, long long a3, long long a4);  // 140530710
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* self, void* a2);  // 1409242d0
 extern "C" void UIUtils_PlayMenuSound_920a0(Struct_1401bb0c0* arg);  // 1409920a0
-extern "C" void InventoryChanges_SetHealthOnItem(void* a1, void* a2, ExtraDataList* a3, float a4);  // 14023ee00
+extern "C" void InventoryChanges_SetHealthOnItem(void* self, void* key, ExtraDataList* existing, float a4);  // 14023ee00
 extern "C" unsigned int sub_14025e640(void* a1, unsigned int a2);
-extern "C" unsigned int* AIProcess_GetOccupiedFurniture(void* a1, unsigned int* a2);  // 140725300
+extern "C" unsigned int* AIProcess_GetOccupiedFurniture(void* self, unsigned int* out);  // 140725300
 extern "C" char* ItemCrafted_GetEventSource();  // 140924920
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" unsigned int DAT_1420b3a84;
@@ -356,7 +356,7 @@ struct BaseExtraList;
 struct ExtraDataList;
 struct InventoryEntryData;
 struct MemoryManager;
-extern "C" void ItemChange_AddExtraDataHead(void* p1, void* p2, bool p3);  // 140228290
+extern "C" void ItemChange_AddExtraDataHead(void* self, void* newNode, bool mergeExisting);  // 140228290
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* InventoryEntryData_DeepCopy(InventoryEntryData* self, void* p);  // 140227f70
 extern "C" void CraftingSubMenus_SmithingMenu_UpdateItemInfo(void* self);  // 140928b60
@@ -493,10 +493,10 @@ struct ScatterNode {
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" float* DAT_1420770b0;
-extern "C" float InventoryEntryData_GetMaxHealthPercent(char* p1);  // 1402287c0
-extern "C" bool BGSConstructibleObject_PlayerHasRequiredItems(char* a1);  // 14025e420
+extern "C" float InventoryEntryData_GetMaxHealthPercent(char* self);  // 1402287c0
+extern "C" bool BGSConstructibleObject_PlayerHasRequiredItems(char* self);  // 14025e420
 struct TESObjectREFR;
-extern "C" char BGSConstructibleObject_PlayerPassesConditions(char* a1);  // 14025e600
+extern "C" char BGSConstructibleObject_PlayerPassesConditions(char* self);  // 14025e600
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" float Smithing_GetQualityMultiplier(float a1);  // 1404219d0
 extern "C" float GamePlayFormulas_CalculateItemHealthDamageBonus(float a1);  // 140421a40

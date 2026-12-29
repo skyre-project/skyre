@@ -21,7 +21,7 @@ extern "C" const char DAT_1418448e8[6];
 // "height" with its terminating zero; src: LE_MAP (string literal at 0x141844928)
 extern "C" const char DAT_141844928[7];
 
-extern "C" char GASObject_SetMember(char* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
 
 extern "C" char sub_140dad110(char* object /* src: GUESS (high) */, char* environment /* src: GUESS (high) */,
                               long long* nameValue /* src: GUESS (medium) (its first qword points at the member name object) */,

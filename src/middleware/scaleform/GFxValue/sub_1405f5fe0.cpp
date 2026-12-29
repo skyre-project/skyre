@@ -27,14 +27,14 @@ struct CSLock {
 }
 
 // Locked list lookup by key at node+0x30; on match, calls sub_14010d710(node+0x20, src, 0).
-extern "C" void sub_1405f5fe0(Struct_1405f5fe0_a1* self /* src: GUESS (medium) */, long long a2, const char* a3) {
+extern "C" void sub_1405f5fe0(Struct_1405f5fe0_a1* self /* src: GUESS (medium) */, long long request /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
     CSLock g((char*)&self->unk18);
     Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->unk08;
     if (unk08) {
-        while ((long long)unk08->unk30 != a2) {
+        while ((long long)unk08->unk30 != request) {
             unk08 = (Struct_1405f3e70*)unk08->unk48;
             if (!unk08) return;
         }
-        BSString_Set_0d710((BSStr*)((long long)unk08 + 0x20), a3, 0);
+        BSString_Set_0d710((BSStr*)((long long)unk08 + 0x20), src, 0);
     }
 }

@@ -26,8 +26,8 @@ struct Quad {
 };
 }
 
-extern "C" float sub_140e2cd50(Struct_140e2cd50_a1* a1) {
-    Struct_140e2cd50_v* v = (Struct_140e2cd50_v*)a1->unk20;
+extern "C" float sub_140e2cd50(Struct_140e2cd50_a1* font /* src: GUESS (low) */) {
+    Struct_140e2cd50_v* v = (Struct_140e2cd50_v*)font->unk20;
     int x = 0x30;
     if (v) {
         Quad q = *(Quad*)&v->unk10;

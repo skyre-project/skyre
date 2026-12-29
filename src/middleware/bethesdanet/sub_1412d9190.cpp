@@ -7,7 +7,7 @@
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" long long bnet_Mods_MediaUploadInitiateRequest_ctor_633d0(void*, void*, long long, long long);  // 1413633d0
 
-extern "C" long long sub_1412d9190(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d9190(long long* a1, long long uploadInfo /* src: GUESS (medium) */, long long contentType /* src: GUESS (medium) */) {
     struct Pair {
         long long a;
         long long b;
@@ -22,5 +22,5 @@ extern "C" long long sub_1412d9190(long long* a1, long long a2, long long a3) {
     long long sessionObject = *a1;
     p.b = controlBlock;
     p.a = sessionObject;
-    return bnet_Mods_MediaUploadInitiateRequest_ctor_633d0(obj, &p, a2, a3);
+    return bnet_Mods_MediaUploadInitiateRequest_ctor_633d0(obj, &p, uploadInfo, contentType);
 }

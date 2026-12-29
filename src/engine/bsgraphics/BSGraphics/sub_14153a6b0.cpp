@@ -11,20 +11,20 @@
 #include "types/Struct_1407f7ce0.h"
 #include "global_names.h"  // global names
 
-extern "C" void BSGraphics_State_SetCameraData(void* a1, void* a2, unsigned int a3);  // 14101c660
+extern "C" void BSGraphics_State_SetCameraData(void* self, void* key, unsigned int flags);  // 14101c660
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, int a2, int a3, int a4, char a5);  // 141015670
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" unsigned int Return6();  // 1410157b0
-extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* a1, unsigned int a2, int a3);  // 14100f930
-extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* a1, unsigned int a2, int a3);  // 14100f7e0
-extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* a1, unsigned int a2, int a3, int a4);  // 14100f850
-extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
+extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(void* self, unsigned int idx, int slot);  // 14100f930
+extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(void* self, unsigned int idx, int slot);  // 14100f7e0
+extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int idx, int valueA, int valueB);  // 14100f850
+extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* self, const void* a2, unsigned int count);  // 141010570
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" unsigned int sub_14153c940();
-extern "C" void sub_14158aa70(void* a1, const void* a2);
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" void sub_14158aa70(void* self, const void* src);
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 extern "C" void sub_1415419a0(Struct_1407f7ce0* a1, int a2, int a3);
-extern "C" long long sub_141540450(void* a1);
+extern "C" long long sub_141540450(void* self);
 extern "C" unsigned int DAT_1420d7398;  // by how much the reflections are smaller than the screen; src: GUESS (medium)
 extern "C" unsigned char DAT_1420d8788;
 extern "C" char DAT_143331f40[];

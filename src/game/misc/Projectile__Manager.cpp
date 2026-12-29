@@ -17,7 +17,7 @@
 #include "types/Struct_1407f7ce0.h"
 #include "types/NiRefObject.h"
 #include "skd_ints.h"
-extern "C" long long Projectile_Manager_Update_f7de0(void* a1, void* a2);
+extern "C" long long Projectile_Manager_Update_f7de0(void* state, void* seconds);
 namespace {
 // Struct_1407f7600_sub8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f7600_sub8 {

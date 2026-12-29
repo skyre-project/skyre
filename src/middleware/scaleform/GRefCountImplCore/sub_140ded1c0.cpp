@@ -12,9 +12,9 @@ struct Struct_140ded1c0_a1 {
 static_assert(sizeof(Struct_140ded1c0_a1) == 0x650, "Struct_140ded1c0_a1 layout");
 }
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" void* sub_140ded1c0(Struct_140ded1c0_a1* a1) {
-    a1->unk640 = 0;
-    a1->unk648 = 0;
-    crt_memset(a1, 0, 0x640u);
-    return a1;
+extern "C" void* sub_140ded1c0(Struct_140ded1c0_a1* dest /* src: GUESS (medium) */) {
+    dest->unk640 = 0;
+    dest->unk648 = 0;
+    crt_memset(dest, 0, 0x640u);
+    return dest;
 }

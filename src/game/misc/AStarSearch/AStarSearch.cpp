@@ -66,7 +66,7 @@ extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void ReleaseSlotArray_e5b10(void* p);  // 1404e5b10
-extern "C" long long BSScrapHeap_Clear(void* a1);  // 1404e59e0
+extern "C" long long BSScrapHeap_Clear(void* self);  // 1404e59e0
 #define EHCALL(x) try { x; } catch (...) { throw; }
 extern "C" char DAT_1418de218[];
 extern "C" char DAT_1420b32c0[];
@@ -74,7 +74,7 @@ extern "C" void BSTArray_ClearAndFree_e93e0(void* p);  // 1404e93e0
 extern "C" long long BSSmallBlockAllocator_Reset_e92b0(void* p);  // 1404e92b0
 extern "C" char DAT_1418de5f0[];
 extern "C" void BSSmallBlockAllocator_Reset_ebca0(void* self);  // 1404ebca0
-extern "C" void EntryArray_Clear(char* a1);  // 1404ebdd0
+extern "C" void EntryArray_Clear(char* self);  // 1404ebdd0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141abcd38[];
 extern "C" char DAT_1420d3dd8[];

@@ -119,9 +119,9 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" bool TESObjectREFR_IsCrimeToActivate(char* self);  // 1402f4a50
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void BSTEventSource_Event_SendEvent_08df0(void* self, void* arg);  // 140908df0
-extern "C" long long sub_140909090(long long* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
+extern "C" long long sub_140909090(long long* self, int a2, int a3, int a4, int a5, int a6, int a7, int a8);
 extern "C" float HalfToFloat(unsigned short h);  // 140909100
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
@@ -188,7 +188,7 @@ struct HandleData {
 extern "C" unsigned char sub_1401f5040(char* a);
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* param_1, long long param_2);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 struct BSScaleformExternalTexture;
@@ -240,8 +240,8 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" unsigned int BSTextureDB_Demand(void* param_1, void* param_2, bool param_3, char param_4, int param_5, unsigned char param_6, char param_7);  // 140fd39a0
 extern "C" char* sub_14116f410(void* a);
-extern "C" long long BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* a1, NiTexture* a2);  // 14116f4f0
-extern "C" long long BSScaleformExternalTexture_LoadPNG(BSScaleformExternalTexture* a1, void* a2);  // 14116f5c0
+extern "C" long long BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* self, NiTexture* newObj);  // 14116f4f0
+extern "C" long long BSScaleformExternalTexture_LoadPNG(BSScaleformExternalTexture* self, void* a2);  // 14116f5c0
 // 14116f5c0
 namespace {
 __forceinline FixedStrGuard::FixedStrGuard(const char* s) {

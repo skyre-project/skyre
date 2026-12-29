@@ -8,16 +8,16 @@ extern "C" char DAT_141af1a50[];
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void** sub_1413e3720(void** a1, char a2) {
+extern "C" void** sub_1413e3720(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        *a1 = bnet_FreeLessHeap_vftable;
+        *self = bnet_FreeLessHeap_vftable;
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr(a1[1]);
-        *a1 = bnet_impl_IPool_vftable;
-        if (a2 & 1)
-            ((void (*)(void*, int))operator_delete_sized)(a1, 0x20);
+            g_bnet_ModDetails_dtor_ptr(self[1]);
+        *self = bnet_impl_IPool_vftable;
+        if (flags & 1)
+            ((void (*)(void*, int))operator_delete_sized)(self, 0x20);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

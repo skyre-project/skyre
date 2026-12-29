@@ -22,7 +22,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" char* sub_140eaf3d0(char* a);
 extern "C" char* sub_140eaf400(char* a);
-extern "C" void* BSResource_OpenStream(const void* a1, unsigned int a2, unsigned int a3);  // 140eb30b0
+extern "C" void* BSResource_OpenStream(const void* name, unsigned int mode, unsigned int arg);  // 140eb30b0
 extern "C" bool FileFinder_AccessFile(const char* a1, int a2);  // 140eb3010
 
 extern "C" unsigned int DAT_14369a278;

@@ -148,6 +148,7 @@ static_assert(sizeof(ExportRec) == 0x70, "job size");
 static_assert(offsetof(ExportRec, q50) == 0x50 && offsetof(ExportRec, b60) == 0x60, "ExportRec layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b230_a3* oldJob) {
     Struct_14110b230_Value* Value = (Struct_14110b230_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b230_v7* unk08 = (Struct_14110b230_v7*)Value->unk08;
@@ -158,7 +159,7 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
         Value->unk08 = (unsigned long long)&unk08->unk18;
     }
     char* unk30 = oldJob->unk30;
-    char* v10 = unk30 + oldJob->unk3C;
+    char* accums = unk30 + oldJob->unk3C;
     char* v11 = unk30 + oldJob->unk40;
     char* v12 = unk30 + oldJob->unk44;
     char* cursor = v12;
@@ -170,7 +171,7 @@ extern "C" __int64 sub_14110b230(char** a1, hkJobQueue* jobQueue, Struct_14110b2
             --remaining;
         } while (remaining);
     }
-    hkSolveConstraints(*a1 + 0x2C0, v11, v10, v12);
+    hkSolveConstraints(*a1 + 0x2C0, v11, accums, v12);
     Struct_14110b230_v15* unk20 = (Struct_14110b230_v15*)oldJob->unk20;
     ExportRec arg;
     arg.w0 = 0xB;

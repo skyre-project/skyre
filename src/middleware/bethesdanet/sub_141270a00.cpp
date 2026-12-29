@@ -19,25 +19,25 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long long n);  // 141268070
 extern "C" void FixedString_WarnUnless_71ed0(void*, bool a2, const char* a3);  // 141271ed0
-extern "C" int crt_memcpy_s_74d70(void* a1, size_t a2, const void* a3, size_t a4);  // 141274d70
+extern "C" int crt_memcpy_s_74d70(void* to, size_t room, const void* from, size_t size);  // 141274d70
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 
-extern "C" void sub_141270a00(Struct_141270a00_a1* a1, const char* a2, size_t a3) {
-    if (a2) {
-        if (a3) {
+extern "C" void sub_141270a00(Struct_141270a00_a1* a1, const char* from /* src: GUESS (medium) */, size_t size /* src: GUESS (medium) */) {
+    if (from) {
+        if (size) {
             size_t len = ((unsigned long long*)a1)[3];
-            size_t newLen = len + a3;
+            size_t newLen = len + size;
             size_t cap = ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0];
             if (cap == 0 && newLen <= 0x3F) {
                 FixedString_WarnUnless_71ed0(a1, newLen <= 0x3F, "Source is bigger than available space on buffer");
                 size_t avail = ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0];
                 avail = (avail ? avail - 1 : 0x3F) - ((unsigned long long*)a1)[3];
-                if (a3 < avail)
-                    avail = a3;
-                crt_memcpy_s_74d70((char*)&a1->unk20 + ((unsigned long long*)a1)[3], avail, a2, avail);
+                if (size < avail)
+                    avail = size;
+                crt_memcpy_s_74d70((char*)&a1->unk20 + ((unsigned long long*)a1)[3], avail, from, avail);
                 ((unsigned long long*)a1)[3] += avail;
                 *((char*)&a1->unk20 + ((unsigned long long*)a1)[3]) = 0;
             } else {
@@ -60,12 +60,12 @@ extern "C" void sub_141270a00(Struct_141270a00_a1* a1, const char* a2, size_t a3
                     crt_memcpy_s_74d70((void*)((unsigned long long*)a1)[0], ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0], &a1->unk20, len);
                     *(char*)&a1->unk20 = 0;
                 }
-                crt_memcpy_s_74d70((char*)((unsigned long long*)a1)[0] + len, ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0] - len, a2, a3);
+                crt_memcpy_s_74d70((char*)((unsigned long long*)a1)[0] + len, ((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0] - len, from, size);
                 *((char*)((unsigned long long*)a1)[0] + newLen) = 0;
                 ((unsigned long long*)a1)[3] = newLen;
             }
         }
-    } else if (a3) {
+    } else if (size) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(

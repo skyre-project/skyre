@@ -38,13 +38,13 @@ struct SpGuard {
 };
 }
 
-extern "C" long long sub_1412f7430(long long a1, long long a2, long long a3, long long a4) {
+extern "C" long long sub_1412f7430(long long a1, long long session /* src: GUESS (low) */, long long a3, long long callback /* src: GUESS (low) */) {
     unsigned long long ck = security_cookie ^ (unsigned long long)&ck;
     long long ret = a1;
     {
         Sp out;
         SpGuard guard{&out};
-        bnet_SharedOperation_GetUser(a2, &out);
+        bnet_SharedOperation_GetUser(session, &out);
         // splitlocal_fix: retail stack record rsp+0x50..0x60 {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v13[0x0 + 0x10];
         using slf_v13_t0 = long long;
@@ -68,7 +68,7 @@ extern "C" long long sub_1412f7430(long long a1, long long a2, long long a3, lon
         hasSession = 0;
         FixedString_Assign_OrWarn_f5c70((Buf*)&pair, (const char*)a3);
         long long ticks = crt_Xtime_get_ticks();
-        bnet_StartSessionRequest_f5e40(a1, 3, out.p, &payloadText, ticks, a4);
+        bnet_StartSessionRequest_f5e40(a1, 3, out.p, &payloadText, ticks, callback);
         if (pair.lo) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(long long))g_bnet_ModDetails_dtor_ptr)(pair.lo);

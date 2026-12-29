@@ -11,7 +11,7 @@ struct Struct_1412efab0_obj {
 static_assert(sizeof(Struct_1412efab0_obj) == 0x1A78, "Struct_1412efab0_obj layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* sub_141378710(void* a1, long long a2, char* a3, long long a4, void* a5, char a6);
+extern "C" void* sub_141378710(void* self, long long params, char* unk1, long long unk2, void* callback, char unk3);
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
@@ -27,10 +27,10 @@ struct CleanupRec {
 };
 }
 
-extern "C" void* sub_1412efab0(void* a1, long long a2, char* a3, long long a4, void* a5) {
+extern "C" void* sub_1412efab0(void* a1, long long a2, char* a3, long long a4, void* callback /* src: GUESS (medium) */) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x21FE0);
     CleanupRec rec;
-    rec.v = sub_141378710(p, a2, a3, a4, a5, 0);
+    rec.v = sub_141378710(p, a2, a3, a4, callback, 0);
     rec.f = bnet_DeleteObject_ede90;
     Struct_1412efab0_obj* obj = (Struct_1412efab0_obj*)bnet_GetGlobalContext();
     bnet_Network_StartRequest(obj->unk1A70, a1, &rec.v);

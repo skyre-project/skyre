@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_141334390_item) == 0x1B0, "Struct_141334390_item lay
 static_assert(offsetof(Struct_141334390_item, second) == 0xD8, "second");
 }
 
-extern "C" void FixedString_Append_5a110(void* a1, const char* a2, size_t a3);  // 14125a110
+extern "C" void FixedString_Append_5a110(void* a1, const char* from, size_t len);  // 14125a110
 
 namespace {
 static __forceinline void CopyString(Struct_141334390_string* to, const Struct_141334390_string* from) {

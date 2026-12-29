@@ -61,7 +61,7 @@ extern "C" void GASValue_DropRefs(void* self);
 extern "C" void GASFnCall_ThisPtrError(void* a, const void* b, int aw3, int aw4);  // 140d0dd80
 extern "C" double GASValue_ToNumber(void* v, GASEnvironment* env);  // 140d0e090
 extern "C" long long* GASValue_ToStringImpl(void* v, void* out, GASEnvironment* ctx, int base, char noMeta);  // 140d0ead0
-extern "C" void GASValue_SetNumber(GASValue* a1, double a2);  // 140d2e430
+extern "C" void GASValue_SetNumber(GASValue* self, double number);  // 140d2e430
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) */) {

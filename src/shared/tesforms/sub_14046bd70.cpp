@@ -12,7 +12,7 @@ struct Struct_14046bd70_target {
 };
 static_assert(sizeof(Struct_14046bd70_target) == 0x68, "Struct_14046bd70_target layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
 
 extern "C" long long sub_14046bd70(Struct_14046bd70_target* target /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (medium) */) {

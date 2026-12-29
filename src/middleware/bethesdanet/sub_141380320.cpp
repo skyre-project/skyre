@@ -16,10 +16,10 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 extern "C" unsigned char bnet_IsNullOrEmpty(char* a);  // 14128eed0
-extern "C" long long FixedString_FixedString_Format_7eb20(long long a1, const char* a2, ...);  // 14137eb20
-extern "C" char* bnet_Url_ctor(char* self, void* a2);  // 1413e5980
+extern "C" long long FixedString_FixedString_Format_7eb20(long long a1, const char* format, ...);  // 14137eb20
+extern "C" char* bnet_Url_ctor(char* self, void* text);  // 1413e5980
 extern "C" void bnet_Url_Url_Empty(char* self);  // 1413e5a70
-extern "C" void UrlWriter_assign(char* self, char* a2);  // 1413e5aa0
+extern "C" void UrlWriter_assign(char* self, char* other);  // 1413e5aa0
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 

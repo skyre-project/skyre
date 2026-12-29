@@ -321,7 +321,7 @@ extern "C" void IAIWorldLocation_Destroy(char* obj);  // 140450980
 extern "C" float AIProcess_GetFurnitureEntryAngle(char* proc);  // 140725380
 extern "C" char* TESObjectREFR_GetWorldSpace(char* ref);  // 1402f3e00
 extern "C" float* AIProcess_GetFurnitureEntryPosition(char* proc);  // 140725330
-extern "C" char* BGSAIWorldLocationPointRadius_Create_48ee0(float* a1, char* a2, char* a3, float a4, float a5);  // 140448ee0
+extern "C" char* BGSAIWorldLocationPointRadius_Create_48ee0(float* point, char* cell, char* worldSpace, float radius, float a5);  // 140448ee0
 extern "C" char* BGSAIWorldLocationRefRadius_Allocate(char** ref, float a2);  // 140448940
 extern "C" unsigned char Actor_DoesFly(char* actor);  // 140673b40
 extern "C" void Actor_InitiateMovementBlockedPackage(char* actor);  // 140680db0
@@ -342,13 +342,13 @@ extern "C" void AIProcess_SetLastSeenLocation(char* proc, char* pos);  // 1406f1
 extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(char* self, char kind);  // 1406e1410
 extern "C" char ActorState_DoSetMoveMode(char* self, unsigned short v);  // 1406e1490
 extern "C" char Actor_IsTargetable(char* s);  // 1403ccaa0
-extern "C" bool AIProcess_CanForceGreet(char* a1, Actor* a2);  // 1406f6560
+extern "C" bool AIProcess_CanForceGreet(char* self, Actor* candidate);  // 1406f6560
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* proc, char* ref);  // 1406fe6b0
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* proc, bool on);  // 1406fe7a0
 extern "C" bool AIProcess_FindSpecialIdletoPlay(char* proc, char* actor, int actionId, void* src, char* target);  // 1406f0800
 extern "C" char* TESObjectREFR_GetInventoryChanges(char* ref);  // 14022b2c0
 extern "C" unsigned int ExtraDataList_GetCount_648f0(BaseExtraList* self);  // 1401648f0
-extern "C" bool TESObjectREFR_ActivateRef(char* a1, char* a2, unsigned char a3, char* a4, int a5, bool a6);  // 1402f11b0
+extern "C" bool TESObjectREFR_ActivateRef(char* self, char* activator, unsigned char unk10, char* object, int count, bool defaultProcessingOnly);  // 1402f11b0
 extern "C" void AIProcess_SetTargetActivated(Actor* self, char on);  // 1406ea920
 extern "C" long long BGSProcedureActivateExecState_AdvanceToNextTargetOrSetProcedureComplete(char* self, char** ctx);  // 140461550
 extern "C" bool Actor_IsTryingToEnterFurniture(char* actor);  // 1406a1120
@@ -409,8 +409,8 @@ inline float gf(char* d) { return *(float*)d; }
 
 }
 extern "C" unsigned int TESObjectREFR_SetFirstFreeMarkerReserved_ff890(TESObjectREFR* self, Actor* a2, unsigned char a3);  // 1402ff890
-extern "C" void BGSProcedureActivateExecState_SetLocationFromTarget(char* a1, long long** a2);  // 1404612e0
-extern "C" unsigned char Actor_PutActorInChairBedQuick(char* a1, TESObjectREFR* a2, unsigned int a3);  // 140678b10
+extern "C" void BGSProcedureActivateExecState_SetLocationFromTarget(char* self, long long** keyRef);  // 1404612e0
+extern "C" unsigned char Actor_PutActorInChairBedQuick(char* self, TESObjectREFR* target, unsigned int a3);  // 140678b10
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObjectREFR* a, float f, Opaque_1406a58b0_loc* d);
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void PlayerCharacter_InterruptSleep(char* a);  // 140741580

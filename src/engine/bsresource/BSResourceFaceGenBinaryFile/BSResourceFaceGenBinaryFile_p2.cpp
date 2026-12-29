@@ -34,7 +34,7 @@ struct BSResourceNiBinaryStream;
 struct MemoryManager;
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
 extern "C" unsigned long long* std_string_ctor_0cbc0(void* self, void* other);  // 14010cbc0
 extern "C" void futSetLastError(int code, char** s);  // 14159f770
 extern "C" __declspec(noreturn) void std_vector_Xlength_27990(void);

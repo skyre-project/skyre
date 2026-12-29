@@ -50,7 +50,7 @@ struct Struct_140b80b80_value {
 static_assert(sizeof(Struct_140b80b80_value) == 0x20, "Struct_140b80b80_value layout");
 }
 
-extern "C" void hkpDefaultWorldMaintenanceMgr_resetWorldTime(char* a1, void* a2, float* a3);  // 140b80d60
+extern "C" void hkpDefaultWorldMaintenanceMgr_resetWorldTime(char* self, void* world, float* stepInfo);  // 140b80d60
 extern "C" DWORD DAT_14325a8e0;
 extern "C" char DAT_1419f6380[];
 extern "C" char DAT_1419f6398[];

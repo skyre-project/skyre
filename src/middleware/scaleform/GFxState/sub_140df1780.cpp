@@ -7,14 +7,14 @@ extern "C" char DAT_141a3bc78[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140df1780(GVClass_141a3bc78* a1 /* src: EXE (the objects of vtable 141a3bc78 this stores) */, char a2) {
-    a1->__vftable = GRendererEventHandler_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" void* sub_140df1780(GVClass_141a3bc78* self /* src: EXE (the objects of vtable 141a3bc78 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = GRendererEventHandler_vftable;
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x28);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x28);
     }
-    return a1;
+    return self;
 }

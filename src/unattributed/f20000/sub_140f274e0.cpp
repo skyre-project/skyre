@@ -40,25 +40,25 @@ struct Struct_140f274e0_self {
 static_assert(sizeof(Struct_140f274e0_self) == 0x260, "Struct_140f274e0_self layout");
 }
 
-extern "C" bool TriangleSweep_TestFirstNormal(void* a1);  // 140f29260
-extern "C" bool TriangleSweep_TestSecondNormal(void* a1);  // 140f295d0
-extern "C" bool TriangleSweep_TestEdges00(void* a1);  // 140f29910
-extern "C" bool TriangleSweep_TestEdges01(void* a1);  // 140f29b80
-extern "C" bool sub_140f29e10(void* a1);
-extern "C" bool TriangleSweep_TestEdges10(void* a1);  // 140f29fe0
-extern "C" bool TriangleSweep_TestEdges11(void* a1);  // 140f2a280
-extern "C" bool TriangleSweep_TestEdges12(void* a1);  // 140f2a540
-extern "C" bool sub_140f2a720(void* a1);
+extern "C" bool TriangleSweep_TestFirstNormal(void* test);  // 140f29260
+extern "C" bool TriangleSweep_TestSecondNormal(void* test);  // 140f295d0
+extern "C" bool TriangleSweep_TestEdges00(void* test);  // 140f29910
+extern "C" bool TriangleSweep_TestEdges01(void* test);  // 140f29b80
+extern "C" bool sub_140f29e10(void* self);
+extern "C" bool TriangleSweep_TestEdges10(void* test);  // 140f29fe0
+extern "C" bool TriangleSweep_TestEdges11(void* test);  // 140f2a280
+extern "C" bool TriangleSweep_TestEdges12(void* test);  // 140f2a540
+extern "C" bool sub_140f2a720(void* self);
 extern "C" bool sub_140f2a8f0(void* a1);
 extern "C" bool sub_140f2aac0(void* a1);
-extern "C" bool TriangleSweep_TestSecondInner0(void* a1);  // 140f2ac80
-extern "C" bool TriangleSweep_TestSecondInner1(void* a1);  // 140f2b000
+extern "C" bool TriangleSweep_TestSecondInner0(void* test);  // 140f2ac80
+extern "C" bool TriangleSweep_TestSecondInner1(void* test);  // 140f2b000
 extern "C" bool sub_140f2b350(void* a1);
-extern "C" bool TriangleSweep_TestFirstInner0(void* a1);  // 140f2b590
-extern "C" bool TriangleSweep_TestFirstInner1(void* a1);  // 140f2b940
-extern "C" bool ShapeCastState_TestSeparatingAxis(void* a1);  // 140f2bcc0
-extern "C" void sub_140f2d620(void* a1);
-extern "C" void NiPoint3_Unitize(NiPoint3* a1);  // 1402b6540
+extern "C" bool TriangleSweep_TestFirstInner0(void* test);  // 140f2b590
+extern "C" bool TriangleSweep_TestFirstInner1(void* test);  // 140f2b940
+extern "C" bool ShapeCastState_TestSeparatingAxis(void* self);  // 140f2bcc0
+extern "C" void sub_140f2d620(void* ctx);
+extern "C" void NiPoint3_Unitize(NiPoint3* vec);  // 1402b6540
 
 extern "C" float DAT_1420cf200;
 extern "C" float DAT_14331c458;

@@ -140,21 +140,22 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" void GArrayData_GPtr_Resize_177d0(Struct_140d17480* a1, long long a2, unsigned long long a3);  // 140d177d0
-extern "C" char GASLocalFrame_SetLocal(GASEnvironment* a1, uint64_t* a2, uint64_t a3);  // 140d1dac0
-extern "C" void GASActionBuffer_Execute_1f460(long long a1, long long a2, unsigned int a3, unsigned int a4, long long a5, long long a6, int a7);  // 140d1f460
-extern "C" long long GASEnvironment_FindLocal(GASEnvironment* a1, u64* a2);  // 140d248c0
-extern "C" char* GetEntryFromEnd(GASEnvironment* a1, unsigned int a2);  // 140d27e60
+extern "C" void GArrayData_GPtr_Resize_177d0(Struct_140d17480* self, long long heapOwner, unsigned long long size);  // 140d177d0
+extern "C" char GASLocalFrame_SetLocal(GASEnvironment* a1, uint64_t* a2, uint64_t src);  // 140d1dac0
+extern "C" void GASActionBuffer_Execute_1f460(long long self, long long environment, unsigned int startPc, unsigned int length, long long returnValue, long long withStack, int executeType);  // 140d1f460
+extern "C" long long GASEnvironment_FindLocal(GASEnvironment* environment, u64* name);  // 140d248c0
+extern "C" char* GetEntryFromEnd(GASEnvironment* container, unsigned int offsetFromEnd);  // 140d27e60
 extern "C" long long GFxLogBase_GASEnvironment_LogError(long long a1, const char* a2, ...);  // 140d2b860
-extern "C" void GArrayData_Resize_2dc40(long long* a1, unsigned long long a2);  // 140d2dc40
+extern "C" void GArrayData_Resize_2dc40(long long* self, unsigned long long size);  // 140d2dc40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140d1e1b0(
     GASEnvironment* a1,
     GASActionBuffer* a2,
     unsigned int a3,
     int* a4,
     GASValue* a5,
-    long long a6,
+    long long withStack /* src: GUESS (medium) */,
     int a7) {
     int* v7 = a4;
     unsigned char* v8 = &a1->ThrowingValue_T;
@@ -216,17 +217,17 @@ LABEL_3:
                 }
             } else {
                 v17 = *(unsigned int*)&a1->LocalFrames_Size;
-                Struct_140d1e1b0_v22* v22 = (Struct_140d1e1b0_v22*)GetEntryFromEnd(a1, 0);
-                if (v22)
-                    v22->unk10 = (v22->unk10 + 1) & 0x8FFFFFFF;
+                Struct_140d1e1b0_v22* entryFromEnd = (Struct_140d1e1b0_v22*)GetEntryFromEnd(a1, 0);
+                if (entryFromEnd)
+                    entryFromEnd->unk10 = (entryFromEnd->unk10 + 1) & 0x8FFFFFFF;
 
                 GMemoryHeap* allocObj = (GMemoryHeap*)(((GASGlobalContext*)((void*)a1->StringContext_pContext))->pHeap);
                 Struct_140d1e1b0_v23* v23 = (Struct_140d1e1b0_v23*)(char*)allocObj->vtbl->Alloc_A(allocObj, 0x88, 0);
                 if (v23) {
-                    GFxASCharacter* v24 = a1->Target;
+                    GFxASCharacter* target = a1->Target;
                     uint64_t v25;
-                    if (v24) {
-                        Struct_140d1e1b0_r* r = (Struct_140d1e1b0_r*)((uint64_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)v24)->vf15)(v24);
+                    if (target) {
+                        Struct_140d1e1b0_r* r = (Struct_140d1e1b0_r*)((uint64_t (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)target)->vf15)(target);
                         v25 = r->unk28->unk18;
                     } else {
                         v25 = 0;
@@ -260,8 +261,8 @@ LABEL_3:
                     }
                     v23->unk10 = (rc + 1) & 0x8FFFFFFF;
                 }
-                if (v22)
-                    v22->unk10 = (v22->unk10 + 1) & 0x8FFFFFFF;
+                if (entryFromEnd)
+                    entryFromEnd->unk10 = (entryFromEnd->unk10 + 1) & 0x8FFFFFFF;
                 Struct_140d1e1b0_oldSub* oldSub = (Struct_140d1e1b0_oldSub*)v23->unk28;
                 if (oldSub) {
                     unsigned int rc = oldSub->unk10;
@@ -270,7 +271,7 @@ LABEL_3:
                         GRefCountBaseGC_323_ReleaseInternal((char*)oldSub);
                     }
                 }
-                v23->unk28 = v22;
+                v23->unk28 = entryFromEnd;
 
                 u64 v53 = *(u64*)(unsigned long long*)&((GASGlobalContext*)((void*)a1->StringContext_pContext))->Builtins;
                 ++((Struct_140d1e1b0_v53*)v53)->unk10;
@@ -307,11 +308,11 @@ LABEL_3:
                         GRefCountBaseGC_323_ReleaseInternal((char*)v23);
                     }
                 }
-                if (v22) {
-                    unsigned int rc = v22->unk10;
+                if (entryFromEnd) {
+                    unsigned int rc = entryFromEnd->unk10;
                     if ((rc & 0x3FFFFFF) != 0) {
-                        v22->unk10 = rc - 1;
-                        GRefCountBaseGC_323_ReleaseInternal((char*)v22);
+                        entryFromEnd->unk10 = rc - 1;
+                        GRefCountBaseGC_323_ReleaseInternal((char*)entryFromEnd);
                     }
                 }
             }
@@ -324,7 +325,7 @@ LABEL_3:
             a1->unk186 &= ~1u;
             unsigned int trySize = ((unsigned int)(const unsigned char)v16->unk02 << 8) | (const unsigned char)v16->unk01;
             unsigned int catchSize = ((unsigned int)(const unsigned char)v16->unk04 << 8) | (const unsigned char)v16->unk03;
-            GASActionBuffer_Execute_1f460(v39, (long long)a1, v40 + trySize, catchSize, (long long)a5, a6, v38);
+            GASActionBuffer_Execute_1f460(v39, (long long)a1, v40 + trySize, catchSize, (long long)a5, withStack, v38);
             v11 = 1;
             unsigned int finallySize = ((unsigned int)(const unsigned char)v16->unk06 << 8) | (const unsigned char)v16->unk05;
             unsigned int catchSize2 = ((unsigned int)(const unsigned char)v16->unk04 << 8) | (const unsigned char)v16->unk03;
@@ -372,7 +373,7 @@ LABEL_3:
                 unsigned int tSz = ((unsigned int)(const unsigned char)v16->unk02 << 8) | (const unsigned char)v16->unk01;
                 unsigned int fSz = ((unsigned int)(const unsigned char)v16->unk06 << 8) | (const unsigned char)v16->unk05;
                 a1->unk186 |= 1u;
-                GASActionBuffer_Execute_1f460(v39, (long long)a1, v40 + cSz + tSz, fSz, (long long)a5, a6, v38);
+                GASActionBuffer_Execute_1f460(v39, (long long)a1, v40 + cSz + tSz, fSz, (long long)a5, withStack, v38);
                 a1->unk186 &= ~1u;
             }
 

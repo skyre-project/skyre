@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 // sub_140cfde30: rebuild tagged refcounted buffer at *a1 with appended payload from (a2,a3); releases old block when refcount hits zero.
-extern "C" unsigned long long BSScaleform_GetUTF8Length(void* a2, unsigned long long a3);  // 140d05ac0
+extern "C" unsigned long long BSScaleform_GetUTF8Length(void* str, unsigned long long len);  // 140d05ac0
 extern "C" void Scaleform_UTF8Util_EncodeString(unsigned long long dst, void* a2, unsigned long long a3);  // 140d05150
 extern "C" char* GString_AllocDataCopy1(void* unused, void* alloc, unsigned long long len, unsigned long long flags, const void* src, unsigned long long n);  // 140cfda50
 extern "C" GMemoryHeap* DAT_143275ae0;

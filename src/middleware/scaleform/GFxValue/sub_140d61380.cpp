@@ -146,25 +146,25 @@ extern "C" __m128d DAT_14183f3d0;
 extern "C" float DAT_1420cce10[];
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(GASValue* self);
-extern "C" void GASValue_SetAsCharacter(GASValue* a1, long long* a2);  // 140d0d5c0
+extern "C" void GASValue_SetAsCharacter(GASValue* self, long long* character);  // 140d0d5c0
 extern "C" void GASValue_SetAsObject(GASValue* var, char* obj);  // 140d0d6d0
-extern "C" char* GASEnvironment_CheckGlobalAndLevels(char* a1, char* a2, u64** a3);  // 140d1e890
-extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
-extern "C" void* GFxASCharacter_GetGeomData(char* a1, char* a2);  // 140d33ab0
-extern "C" float GFxCharacter_GetPerspectiveFOV(char* self, bool a2);  // 140d34010
-extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* a1, long long* a2);  // 140d35390
-extern "C" char GFxASCharacter_IsStandardMember(long long* a1, long long* a2);  // 140d36040
-extern "C" long long GFxDisplayList_GetCharacterByName(long long* a1, long long a2, long long* a3);  // 140d3ab60
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a1, char* a2);  // 140d6aaf0
-extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* a3);  // 140d6d860
-extern "C" void** GASTransformObject_ctor(void** a1, char* a2, void* a3);  // 140daa200
+extern "C" char* GASEnvironment_CheckGlobalAndLevels(char* self, char* result, u64** variable);  // 140d1e890
+extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
+extern "C" void* GFxASCharacter_GetGeomData(char* self, char* a2);  // 140d33ab0
+extern "C" float GFxCharacter_GetPerspectiveFOV(char* self, bool checkAncestors);  // 140d34010
+extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* self, long long* newname);  // 140d35390
+extern "C" char GFxASCharacter_IsStandardMember(long long* memberName, long long* pcaseInsensitiveName);  // 140d36040
+extern "C" long long GFxDisplayList_GetCharacterByName(long long* self, long long strings, long long* name);  // 140d3ab60
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
+extern "C" void** GASTransformObject_ctor(void** self, char* environment, void* pcharacter);  // 140daa200
 
 namespace {
 __forceinline void ReleaseRef(char* obj) {
@@ -196,23 +196,24 @@ __forceinline void InitStackBlock(StackBlock& blk) {
 }
 }
 
-extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long long* a4, GASValue* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140d61380(GFxSprite* pcharacter /* src: GUESS (medium) */, GASEnvironment* a2, char* a3, long long* a4, GASValue* a5) {
     StackBlock blk;
 
     if (GFxASCharacter_IsStandardMember(a4, nullptr)) {
-        int prop = GFxASCharacter_GetStandardMemberConstant((long long*)a1, a4);
-        if (((unsigned char (*)(GFxSprite*, int, unsigned char*, int))a1->vtbl->vf48)(a1, prop, (unsigned char*)a5, 0))
+        int prop = GFxASCharacter_GetStandardMemberConstant((long long*)pcharacter, a4);
+        if (((unsigned char (*)(GFxSprite*, int, unsigned char*, int))pcharacter->vtbl->vf48)(pcharacter, prop, (unsigned char*)a5, 0))
             return true;
 
         switch (prop) {
         case 0x23: {
-            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
+            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
             char* heap = ((Struct_140d61380_unkF0_2*)r0->unkF0)->unk520;
             void** mem = (*(void** (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x90, 0);
             char* obj;
             if (mem) {
-                char* r1 = ((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
-                obj = (char*)GASTransformObject_ctor(mem, r1, a1);
+                char* r1 = ((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
+                obj = (char*)GASTransformObject_ctor(mem, r1, pcharacter);
             } else {
                 obj = nullptr;
             }
@@ -221,9 +222,9 @@ extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long 
             return true;
         }
         case 0x72: {
-            if (a1->Level < 0)
+            if (pcharacter->Level < 0)
                 break;
-            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
+            Struct_140d61380_r0* r0 = (Struct_140d61380_r0*)((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
             char* pool = ((Struct_140d61380_unkF0_2*)r0->unkF0)->unk4F8;
             Struct_140d61380_s* s = (Struct_140d61380_s*)GASStringManager_CreateConstStringNode(pool, "WIN 8,0,0,0", 0xb, 0);
             ++s->unk10;
@@ -238,14 +239,14 @@ extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long 
             return true;
         }
         case 0x70: {
-            const float* src = (const float*)(a1->pMatrix3D_1);
+            const float* src = (const float*)(pcharacter->pMatrix3D_1);
             if (!src)
                 src = g_GMatrix3D_MatrixInverse_vector;
             char* heap = ((Struct_140d61380_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
             char* mem = (*(char* (**)(char*, int, int))(*(char**)heap + 0x50))(heap, 0x98, 0);
             char* arr;
             if (mem) {
-                char* r0 = ((char* (*)(GFxSprite*))a1->vtbl->vf1C)(a1);
+                char* r0 = ((char* (*)(GFxSprite*))pcharacter->vtbl->vf1C)(pcharacter);
                 arr = (char*)GASArrayObject_ctor_6aaf0(mem, r0);
             } else {
                 arr = nullptr;
@@ -264,31 +265,31 @@ extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long 
         }
         case 0x71: {
             InitStackBlock(blk);
-            float f = GFxCharacter_GetPerspectiveFOV((char*)a1, false);
+            float f = GFxCharacter_GetPerspectiveFOV((char*)pcharacter, false);
             GASValue_SetNumber((unsigned char*)a5, f);
             return true;
         }
         case 0x6c: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
             GASValue_SetNumber((unsigned char*)a5, res->unk38);
             return true;
         }
         case 0x6d: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
             GASValue_SetNumber((unsigned char*)a5, res->unk40);
             return true;
         }
         case 0x6e: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
             GASValue_SetNumber((unsigned char*)a5, res->unk48);
             return true;
         }
         case 0x6f: {
             InitStackBlock(blk);
-            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)a1, (char*)&blk.p0);
+            Struct_140d61380_res* res = (Struct_140d61380_res*)GFxASCharacter_GetGeomData((char*)pcharacter, (char*)&blk.p0);
             GASValue_SetNumber((unsigned char*)a5, res->unk50);
             return true;
         }
@@ -299,32 +300,32 @@ extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long 
 
     if ((a2 && *a4 == ((Struct_140d61380_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk280) ||
         (a3 && *a4 == ((Struct_140d61380_a3*)(*(char**)a3))->unk280)) {
-        GASValue_SetAsObject(a5, (char*)a1->pProto);
+        GASValue_SetAsObject(a5, (char*)pcharacter->pProto);
         return true;
     }
 
-    Struct_140d61380_p318_2* p318 = (Struct_140d61380_p318_2*)a1->ASMovieClipObj;
-    if (p318) {
-        char* saved = (char*)p318->unk30;
+    Struct_140d61380_p318_2* asMovieClipObj = (Struct_140d61380_p318_2*)pcharacter->ASMovieClipObj;
+    if (asMovieClipObj) {
+        char* saved = (char*)asMovieClipObj->unk30;
         if (saved) {
             AddRef(saved);
-            saved = (char*)p318->unk30;
+            saved = (char*)asMovieClipObj->unk30;
             ReleaseRef(saved);
         }
-        p318->unk30 = nullptr;
+        asMovieClipObj->unk30 = nullptr;
 
         int ok = 0;
-        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)a1->ASMovieClipObj->unk20) + 0x20))(
-                      (char*)&a1->ASMovieClipObj->unk20, (char*)a2, a4, (unsigned char*)a5)) {
+        if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x20))(
+                      (char*)&pcharacter->ASMovieClipObj->unk20, (char*)a2, a4, (unsigned char*)a5)) {
             ok = 1;
         } else if (a3) {
-            if ((*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)a1->ASMovieClipObj->unk20) + 0x58))(
-                    (char*)&a1->ASMovieClipObj->unk20, a3, a4, (unsigned char*)a5)) {
+            if ((*(unsigned char (**)(char*, char*, long long*, unsigned char*))(((char*)pcharacter->ASMovieClipObj->unk20) + 0x58))(
+                    (char*)&pcharacter->ASMovieClipObj->unk20, a3, a4, (unsigned char*)a5)) {
                 ok = 1;
             }
         }
 
-        Struct_140d61380_p318_2* p318_2 = (Struct_140d61380_p318_2*)a1->ASMovieClipObj;
+        Struct_140d61380_p318_2* p318_2 = (Struct_140d61380_p318_2*)pcharacter->ASMovieClipObj;
         char* cur = (char*)p318_2->unk30;
         if (cur) {
             AddRef(cur);
@@ -346,13 +347,13 @@ extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long 
         ReleaseRef(saved);
     }
 
-    long long found = GFxDisplayList_GetCharacterByName((long long*)&a1->DisplayList_DisplayObjectArray, (long long)&a1->ASEnvironment_StringContext_pContext, a4);
+    long long found = GFxDisplayList_GetCharacterByName((long long*)&pcharacter->DisplayList_DisplayObjectArray, (long long)&pcharacter->ASEnvironment_StringContext_pContext, a4);
     if (found) {
         GASValue_SetAsCharacter(a5, (long long*)found);
         return true;
     }
 
-    GASObject* pa8 = a1->pProto;
+    GASObject* pa8 = pcharacter->pProto;
     if (pa8) {
         if (a2 && (*(unsigned char (**)(char*, char*, long long*, unsigned char*))((char*)pa8->objectInterfaceVtable + 0x20))(
                       (char*)&(char*)pa8->objectInterfaceVtable, (char*)a2, a4, (unsigned char*)a5))
@@ -369,7 +370,7 @@ extern "C" bool sub_140d61380(GFxSprite* a1, GASEnvironment* a2, char* a3, long 
         blk.sub_obj[0] = 0;
         *(int*)&blk.sub_obj[1] = 0;
         _mm_storeu_si128((__m128i*)&((Struct_140d61380_p0*)(&blk.p0))->unk10[0], _mm_setzero_si128());
-        GASEnvironment_CheckGlobalAndLevels((char*)&a1->ASEnvironment, (char*)out_flag, (u64**)&blk.p0);
+        GASEnvironment_CheckGlobalAndLevels((char*)&pcharacter->ASEnvironment, (char*)out_flag, (u64**)&blk.p0);
         if (out_flag[0])
             return out_flag[0] == 1;
     }

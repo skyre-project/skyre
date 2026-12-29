@@ -54,7 +54,7 @@ struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" bool CompressZeroRuns(void* a1, void* a2, void* a3);  // 140244500
+extern "C" bool CompressZeroRuns(void* unusedCtx, void* src, void* sizeInOut);  // 140244500
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long BSIOStreamTraits_Write(void* self, void* a2, unsigned int a3);  // 140fe4600
 

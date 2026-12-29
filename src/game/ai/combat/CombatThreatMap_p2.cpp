@@ -13,7 +13,7 @@ struct VObj {
     void** vtbl;
     volatile long refCount;
 };
-extern "C" void AITimeStamp_SaveGame(void* a1, BGSSaveGameBuffer* a2);
+extern "C" void AITimeStamp_SaveGame(void* self, BGSSaveGameBuffer* buf);
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);
 // 140854fa0
 namespace {

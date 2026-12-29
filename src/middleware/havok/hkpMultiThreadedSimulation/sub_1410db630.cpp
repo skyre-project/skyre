@@ -138,22 +138,22 @@ extern "C" char DAT_143262a70[];
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
-extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* a1, void** a2, int a3, char* a4, void* a5, int a6);  // 1410d7820
-extern "C" int* hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(hkpMultiThreadedSimulation* a1, __int64 a2, __int64 a3, int* a4, char a5, __int64 a6);  // 1410dba50
-extern "C" long long hkCpuPostCollideJob(long long* a1, void* a2, char* a3);  // 14110c490
+extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* self, void** entries, int numEntries, char* collisionInput, void* island, int collisionQualityOverride);  // 1410d7820
+extern "C" int* hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(hkpMultiThreadedSimulation* self, __int64 entries, __int64 collisionInput, int* info, char collisionQualityOverride, __int64 postCollideJobOut);  // 1410dba50
+extern "C" long long hkCpuPostCollideJob(long long* threads, void* queue, char* job);  // 14110c490
 
 extern "C" void sub_1410db630(
     hkpMultiThreadedSimulation* a1,
-    void** a2,
-    int a3,
-    Entry* a4,
-    int a5,
+    void** entries /* src: GUESS (medium) */,
+    int totalCount /* src: GUESS (low) */,
+    Entry* groups /* src: GUESS (low) */,
+    int numGroups /* src: GUESS (low) */,
     char* a6,
-    int a7) {
-    if (a1->unk128 != nullptr && a3 > ((hkpWorld*)((void*)a1->world))->maxNumToiCollisionPairsSinglethreaded) {
+    int collisionQualityOverride /* src: GUESS (medium) */) {
+    if (a1->unk128 != nullptr && totalCount > ((hkpWorld*)((void*)a1->world))->maxNumToiCollisionPairsSinglethreaded) {
         Entry* special = nullptr;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int allocSize = ((a5 << 6) + 0x7F) & ~0x7F;
+        int allocSize = ((numGroups << 6) + 0x7F) & ~0x7F;
         char* buf = (char*)tls->stack.cur;
         char* next = buf + allocSize;
         if (allocSize > tls->stack.slabSize || (uintptr_t)next > (uintptr_t)tls->stack.end) {
@@ -162,15 +162,15 @@ extern "C" void sub_1410db630(
             tls->stack.cur = next;
         }
 
-        if (a5 > 0) {
-            int64_t count = (uint32_t)a5;
+        if (numGroups > 0) {
+            int64_t count = (uint32_t)numGroups;
             char* curOut = buf;
-            Entry* curIn = a4;
+            Entry* curIn = groups;
             do {
                 if (curIn->ptr == (void*)((hkpWorld*)((void*)a1->world))->fixedIsland) {
                     special = curIn;
                 } else {
-                    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(a1, (__int64)a2, (__int64)a6, (int*)curIn, a7, (__int64)curOut);
+                    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(a1, (__int64)entries, (__int64)a6, (int*)curIn, collisionQualityOverride, (__int64)curOut);
                 }
                 curOut += 0x40;
                 curIn += 1;
@@ -230,8 +230,8 @@ extern "C" void sub_1410db630(
         ctx.f160 = v22;
         ctx.f00 = (uint64_t)v18;
 
-        if (a5 > 0) {
-            int64_t count = (uint32_t)a5;
+        if (numGroups > 0) {
+            int64_t count = (uint32_t)numGroups;
             char* cur = buf;
             do {
                 hkCpuPostCollideJob((long long*)&ctx, nullptr, cur);
@@ -247,7 +247,7 @@ extern "C" void sub_1410db630(
         }
 
         if (special != nullptr) {
-            hkpContinuousSimulation_processAgentNnEntries(a1, a2 + special->offset, special->c0 + special->c1, a6, special->ptr, a7);
+            hkpContinuousSimulation_processAgentNnEntries(a1, entries + special->offset, special->c0 + special->c1, a6, special->ptr, collisionQualityOverride);
         }
 
         hkMemoryRouter* tls3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -258,11 +258,11 @@ extern "C" void sub_1410db630(
             tls3->stack.cur = buf;
         }
     } else {
-        int64_t count = a5;
+        int64_t count = numGroups;
         if (count > 0) {
-            Entry* cur = a4;
+            Entry* cur = groups;
             do {
-                hkpContinuousSimulation_processAgentNnEntries(a1, a2 + cur->offset, cur->c0 + cur->c1, a6, cur->ptr, a7);
+                hkpContinuousSimulation_processAgentNnEntries(a1, entries + cur->offset, cur->c0 + cur->c1, a6, cur->ptr, collisionQualityOverride);
                 cur += 1;
                 --count;
             } while (count);

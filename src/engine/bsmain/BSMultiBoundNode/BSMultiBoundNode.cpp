@@ -70,13 +70,13 @@ struct NiStream_140ff2a90;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" char vtbl_141a6fce0[];
 extern "C" void BSNiNode_dtor_05370(void** a);  // 141005370
-extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int bucketIndex);  // 140ee0f30
 extern "C" void* DAT_14331d7c0;
 extern "C" void NiBound_Merge(void* a, void* b);  // 140efeca0
 extern "C" void operator_delete_sized();  // 1415a743c
 struct BSNiNode;
 struct MemoryManager;
-extern "C" BSNiNode* BSNiNode_ctor_05040(BSNiNode* p1);  // 141005040
+extern "C" BSNiNode* BSNiNode_ctor_05040(BSNiNode* self);  // 141005040
 namespace {
 struct RefObj {
     void** vtbl;

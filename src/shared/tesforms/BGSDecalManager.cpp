@@ -378,7 +378,7 @@ struct BSTriShape;
 struct MemoryManager;
 extern "C" unsigned DAT_142079270;
 extern "C" BGSDecalNode* BGSDecalNode_ctor_03170(void* self, void* a, char b);  // 140203170
-extern "C" void BGSDecalManager_InitializeSkinnedDecal(void* self, void* a2, void* v8, BSTriShape* v5);  // 140200700
+extern "C" void BGSDecalManager_InitializeSkinnedDecal(void* self, void* entry, void* parent, BSTriShape* v5);  // 140200700
 // 140200700
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

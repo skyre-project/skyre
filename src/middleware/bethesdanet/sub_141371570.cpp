@@ -23,7 +23,7 @@ struct Hdr {
 };
 }
 
-extern "C" void* sub_141371570(char* a1) {
+extern "C" void* sub_141371570(char* self /* src: GUESS (medium) */) {
     unsigned long long v9[1016];
     Hdr h;
     WOut* rb = bnet_Request_BuildAgentText((WOut*)v9);
@@ -34,7 +34,7 @@ extern "C" void* sub_141371570(char* a1) {
     h.e = 0;
     unsigned long long n = wcslen16(wstr_XBNETAgent);
     FixedStringW_48_Append((long long*)&h, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(a1, &h, rb);
+    bnet_Request_AddHeader_49860(self, &h, rb);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (h.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

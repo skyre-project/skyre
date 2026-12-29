@@ -195,28 +195,28 @@ extern "C" void EffectItem_dtor(void* a1);  // 140148380
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
 extern "C" void IngredientItem_SetIngredientEffectLearned(void* self, unsigned int idx);  // 14014ef00
 extern "C" unsigned Setting_iIngredientUseEffectThreshold_Init_4efd0(void** self, short delta);  // 14014efd0
-extern "C" long long sub_14014f130(char* a1, char* a2);
+extern "C" long long sub_14014f130(char* formA, char* formB);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
-extern "C" void TESObjectREFR_AddBoundObjectItem(char* a1, long long a2, long long a3, int a4, long long a5);  // 1402e7c40
+extern "C" void TESObjectREFR_AddBoundObjectItem(char* self, long long a2, long long a3, int a4, long long a5);  // 1402e7c40
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void* BGSCraftItemEvent_ctor(void* a1, void* a2, long long a3, long long a4);  // 140530710
-extern "C" void BGSCreatedObjectManager_AddPotion(char* a1, long long a2, long long a3);  // 14063f270
+extern "C" void* BGSCraftItemEvent_ctor(void* self, void* ref, long long a3, long long a4);  // 140530710
+extern "C" void BGSCreatedObjectManager_AddPotion(char* self, long long a2, long long a3);  // 14063f270
 extern "C" void BGSCreatedObjectManager_AddPoison(void* self, void* a2, void* a3);  // 14063f320
 extern "C" void BGSCreatedObjectManager_IncrementRef(char* self, char* obj);  // 14063f540
-extern "C" void BGSCreatedObjectManager_DecrementRef(long long param_1, long long* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(long long owner, long long* form);  // 14063f650
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(char* self, unsigned* out);  // 140725300
-extern "C" long long CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_call(long long a1, void** a2);  // 14091cf10
+extern "C" long long CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_call(long long self, void** effect);  // 14091cf10
 extern "C" void CraftingSubMenus_AlchemyMenu_RebuildList(char* a1, bool a2);  // 1409222d0
-extern "C" void CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(void* a1, void* a2, unsigned a3, unsigned char a4);  // 140922b60
-extern "C" int BSTEventSource_ItemCrafted_Event_Notify(char* a1, void* a2);  // 1409242d0
+extern "C" void CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(void* self, void* a2, unsigned useMask, unsigned char hostileOnly);  // 140922b60
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(char* self, void* a2);  // 1409242d0
 extern "C" long long* ItemCrafted_GetEventSource();  // 140924920
-extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(char* a1, void* a2);  // 1409265a0
+extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(char* self, void* craft);  // 1409265a0
 extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -231,7 +231,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce29
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
-extern "C" void* crt_memset(void* a1, int Val, size_t Size);  // 1415a97f8
+extern "C" void* crt_memset(void* dest, int Val, size_t Size);  // 1415a97f8
 extern "C" void* vtbl_1417e1408[];
 extern "C" char DAT_141973f98[];
 extern "C" char DAT_141973fe0[];

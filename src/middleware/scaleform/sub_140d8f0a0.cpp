@@ -50,10 +50,10 @@ struct RefObj;
 }
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" char GFxMovieRoot_IsFocused(GFxMovieRoot* a1, char* a2);  // 140d4b5c0
-extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(char* a1, char* a2);  // 140d8be70
-extern "C" char GFxEditTextCharacter_UpdateTextFromVariable(GFxEditTextCharacter* a1);  // 140d9e210
-extern "C" void GFxTextEditorKit_Advance(GFxTextEditorKit* a1, double a2);  // 140e50d20
+extern "C" char GFxMovieRoot_IsFocused(GFxMovieRoot* self, char* ch);  // 140d4b5c0
+extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(char* self, char* movieRoot);  // 140d8be70
+extern "C" char GFxEditTextCharacter_UpdateTextFromVariable(GFxEditTextCharacter* self);  // 140d9e210
+extern "C" void GFxTextEditorKit_Advance(GFxTextEditorKit* self, double a2);  // 140e50d20
 
 extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool a2) {
     if ((((unsigned char (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetStateChangeFlags)(self) & 3) != 0) {

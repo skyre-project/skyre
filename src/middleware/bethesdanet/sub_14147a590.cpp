@@ -13,7 +13,7 @@ struct Struct_14147a590_a1 {
 static_assert(sizeof(Struct_14147a590_a1) == 0x10, "Struct_14147a590_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_79080(void* ret, const void* src, void* a3, void* a4);  // 141479080
+extern "C" void* bnet_std_Functional_ctor_79080(void* ret, const void* src, void* buffer, void* room);  // 141479080
 
 namespace {
 struct Blk {
@@ -28,10 +28,10 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_14147a590(Struct_14147a590_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void* sub_14147a590(Struct_14147a590_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Guard g;
     Blk blk = *(Blk*)&self->unk08;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_79080(&g, &blk, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_79080(&g, &blk, buffer, room);
     ((unsigned long long*)out)[0] = functional[0];
     ((unsigned long long*)out)[1] = functional[1];
     functional[0] = 0;

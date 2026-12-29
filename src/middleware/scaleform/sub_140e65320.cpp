@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_140e65320_v5) == 0x40, "Struct_140e65320_v5 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140e86b10(char* a);
 
-extern "C" __int64 sub_140e65320(char* a1, __int64 a2) {
+extern "C" __int64 sub_140e65320(char* a1, __int64 count /* src: GUESS (low) */) {
     __int64 result;
-    if (a2) {
-        __int64 remaining = a2;
-        char* cursor = a1 + a2 * 0x98 - 0x10;
+    if (count) {
+        __int64 remaining = count;
+        char* cursor = a1 + count * 0x98 - 0x10;
         do {
             if (*(void**)cursor)
                 (*(void (**)(void*, void*, int))(*(char**)*(void**)cursor + 0xE8))(*(void**)cursor, cursor, 1);

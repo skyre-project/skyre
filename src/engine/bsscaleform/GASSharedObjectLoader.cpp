@@ -66,13 +66,13 @@ namespace {
 struct Obj;
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);
 extern "C" void GASStringNode_ReleaseNode(Obj* o);
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);
 extern "C" void GASValue_dtor(char* a);
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);
-extern "C" long long GASArrayObject_PushBack_6cd40(char* a1, char* a2);
-extern "C" void GArrayDataBase_Reserve_ce1f0(void** a1, void* a2, unsigned long long a3);
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);
+extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);
+extern "C" void GArrayDataBase_Reserve_ce1f0(void** self, void* pheapAddr, unsigned long long newCapacity);
 
 // sub_140dcdd30  name: GASSharedObjectLoader::PushObject  // src: SCALEFORM_SDK (slot 2 of GASSharedObjectLoader's vtable 141a37b88 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)

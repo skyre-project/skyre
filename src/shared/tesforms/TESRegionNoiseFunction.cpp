@@ -14,7 +14,7 @@ extern "C" float TESRegionNoiseFunction_CosineInterpolate(float a, float b, floa
 extern "C" float TESRegionNoiseFunction_SmoothedNoise(int x, int y, void* f);  // 140256010
 // Opaque_140256450_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140256450_target;
-extern "C" __int64 TESRegionNoiseFunction_GetValue(void* a1, float x, float y, unsigned char b, char c);  // 140256520
+extern "C" __int64 TESRegionNoiseFunction_GetValue(void* params, float x, float y, unsigned char b, char c);  // 140256520
 extern "C" float DAT_141b5be28;
 
 // sub_140257170  name: TESRegionNoiseFunction::`scalar deleting destructor'  // src: FO4_PDB (TESRegionNoiseFunction::`scalar deleting destructor', vtable sim 0.73)

@@ -21,7 +21,7 @@ extern "C" unsigned long long DAT_1433329b0[];
 extern "C" unsigned long long DAT_1420cfd48;
 
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 
 // sub_1410155b0 is BSGraphics::Renderer::SetRenderTarget (known name, comment only)
 extern "C" unsigned int sub_141540fc0(Struct_141540fc0_state* state /* src: GUESS (low) */, int index /* src: GUESS (low) */, unsigned int value /* src: GUESS (low) */) {

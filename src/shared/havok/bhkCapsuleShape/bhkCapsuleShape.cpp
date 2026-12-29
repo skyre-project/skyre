@@ -84,7 +84,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpCapsuleShape_ctor_3b6e0(void* obj, void* a, void* b, float radius);  // 140b3b6e0
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* a1, BSStream* a2);  // 141083c10
+extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 namespace {
@@ -104,7 +104,7 @@ struct Struct_141088f50_refBytes {
 static_assert(sizeof(Struct_141088f50_refBytes) == 0x34, "Struct_141088f50_refBytes layout");
 }
 extern "C" char DAT_1419ba670[];
-extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141083d00
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, void* out);  // 141083d00
 
 // sub_1410883b0  name: bhkCapsuleShape::~bhkCapsuleShape  // src: GUESS (confidence: medium) (sets the bhkCapsuleShape vtable, calls the base destructor, decrements a global counter, then tail-c)
 // sub_1410883b0: bhkCapsuleShape deleting-dtor body: set vptr, call base dtor, decrement global, tail-call free

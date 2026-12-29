@@ -19,7 +19,7 @@ struct Struct_140e733b0_v24 {
 static_assert(sizeof(Struct_140e733b0_v24) == 0x18, "Struct_140e733b0_v24 layout");
 }
 
-extern "C" long long GHashSetBase_Clear_6e920(long long* a1);  // 140e6e920
+extern "C" long long GHashSetBase_Clear_6e920(long long* table);  // 140e6e920
 extern "C" void BSTHashMap_GrowIfNeeded_6e3c0(long long** pp, long long a2);  // 140e6e3c0
 extern "C" float crt_logf(float x);  // 1415a993c: logf
 extern "C" GMemoryHeap* DAT_143275ae0;

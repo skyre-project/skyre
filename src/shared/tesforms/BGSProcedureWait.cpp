@@ -74,7 +74,7 @@ struct Struct_140494620_tlsBase {
 };
 static_assert(sizeof(Struct_140494620_tlsBase) == 0x2A10, "Struct_140494620_tlsBase layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* param_1, void* param_2, void* param_3);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* self, void* key, void* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);
 // 14045d250
 struct BSStringPool__Entry;

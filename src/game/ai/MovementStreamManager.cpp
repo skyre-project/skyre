@@ -10,8 +10,8 @@
 #include "global_names.h"  // global names
 namespace {
 }
-extern "C" unsigned int BSTArray_Add_a2010(void* a1, void* a2);  // 1407a2010
-extern "C" unsigned int BSTArray_Add_a20d0(void* a1, void* a2);  // 1407a20d0
+extern "C" unsigned int BSTArray_Add_a2010(void* array, void* element);  // 1407a2010
+extern "C" unsigned int BSTArray_Add_a20d0(void* array, void* elem);  // 1407a20d0
 extern "C" char** MovementTweenerAgentNodeFollower_GetAgentType_ab640(void);  // 1407ab640
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -19,7 +19,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);  // 1411ebaf0
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* self, char** text);  // 1411ebaf0
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
 extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840
 extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00

@@ -63,8 +63,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" bool BSScript_Stack_SaveStack(void* a1, BSStorage* a2, void* a3, void* a4, void* a5);  // 14149f110
-extern "C" bool BSScript_Stack_SaveEmptyStack(void* a1, void* a2, void* a3);  // 14149f530
+extern "C" bool BSScript_Stack_SaveStack(void* self, BSStorage* arkStorage, void* akSaveLoadInterface, void* akVM, void* akStackCallbackSaveInterface);  // 14149f110
+extern "C" bool BSScript_Stack_SaveEmptyStack(void* arkStorage, void* akSaveLoadInterface, void* akStackCallbackSaveInterface);  // 14149f530
 
 namespace {
 struct TagScope {

@@ -28,9 +28,9 @@ struct SP {
     }
 };
 }
-extern "C" void* sub_141306f00(Struct_141306f00_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" void* sub_141306f00(Struct_141306f00_a1* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     SP g;
-    bnet_UserRegistry_Find((Out*)&g, a2);
+    bnet_UserRegistry_Find((Out*)&g, key);
     if (g.p) {
         bnet_User_GetSession_Locked_05930(g.p, self);
     } else {

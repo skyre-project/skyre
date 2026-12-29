@@ -15,10 +15,10 @@ struct Holder {
 }
 
 // sub_1412ca380: move a 2-qword owned object out of sub_1412c7ce0's result into *a2, then release the temp.
-extern "C" void* sub_1412ca380(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412ca380(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder h;
     void** sourcePtr = out;
-    void** functional = (void**)bnet_std_Functional_ctor_c7ce0(&h, &sourcePtr, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_c7ce0(&h, &sourcePtr, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

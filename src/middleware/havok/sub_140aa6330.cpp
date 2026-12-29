@@ -28,6 +28,7 @@ struct StrBuf {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a1, void* a2) {
     StrBuf b;
     b.data = b.inl;
@@ -40,8 +41,8 @@ extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a
     hkStdioStreamWriter* v4 = (hkStdioStreamWriter*)mm->blockAlloc(0x20);
     v4->memSizeAndFlags = 0x20;
 
-    void* v5 = hkNativeFileSystem_s_havokToPlatformConvert(a2, &b);
-    void* v6 = hkStdioStreamWriter_ctor(v4, v5);
+    void* path = hkNativeFileSystem_s_havokToPlatformConvert(a2, &b);
+    void* v6 = hkStdioStreamWriter_ctor(v4, path);
 
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     mm = tls->heap;

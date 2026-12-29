@@ -15,8 +15,8 @@ struct Obj_sub_1410ede80 {
     unsigned char unk40;
 };
 }
-extern "C" void* sub_1410ede80(Obj_sub_1410ede80* self, Opaque_1410ede80_a2* a2, Opaque_1410ede80_a3* a3) {
-    hkpUnaryAction_ctor(self, a2, a3);
+extern "C" void* sub_1410ede80(Obj_sub_1410ede80* self, Opaque_1410ede80_a2* a2, Opaque_1410ede80_a3* flag /* src: GUESS (medium) */) {
+    hkpUnaryAction_ctor(self, a2, flag);
     self->__vftable = hkLiquidAction_vftable;
     _mm_storeu_ps((float*)(&self->unk40), _mm_setzero_ps());
     return self;

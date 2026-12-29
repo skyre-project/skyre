@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400ee390_r;
 extern "C" void* hkbCharacterAddedInfo_getVtable();  // 1410d2430
-extern "C" char* hkbCharacterAddedInfo_finishLoadedObject(char* a1, unsigned int a2);  // 1410d0ee0
+extern "C" char* hkbCharacterAddedInfo_finishLoadedObject(char* characterAddedInfo, unsigned int finishFlag);  // 1410d0ee0
 extern "C" void sub_1410d0f30(char* a);
 extern "C" char str_141a95cb0[];
 extern "C" char str_141a95cc8[];

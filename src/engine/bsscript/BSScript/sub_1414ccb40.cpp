@@ -3,7 +3,7 @@
 #include "types/_nested.h"
 #include <stdint.h>
 #include "skd_ints.h"
-extern "C" void BSScript_Internal_SuspendedStack_dtor(void* a1);  // 1414c7a60
+extern "C" void BSScript_Internal_SuspendedStack_dtor(void* self);  // 1414c7a60
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_1414ccb40(clib::BSTArray<void>* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (medium) */, unsigned int removeCount /* src: GUESS (medium) */) {

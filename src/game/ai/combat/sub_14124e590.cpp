@@ -6,10 +6,10 @@
 #include "types/BSNavmesh.h"
 #include "types/Struct_141250650.h"
 #include "types/Struct_14124b080.h"
-extern "C" bool sub_14124f6c0(Struct_14124b080* a1, unsigned short* a2, unsigned short* a3, unsigned short* a4);
+extern "C" bool sub_14124f6c0(Struct_14124b080* a1, unsigned short* idxA, unsigned short* idxB, unsigned short* idxC);
 extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(Struct_14124b080* a1, void* a2);  // 14124fa90
-extern "C" long long sub_1411df380(char* a1, void* a2);
-extern "C" void BSNavmeshTriangle_SetEdgeCover(char* a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned char a5);  // 1411fe0d0
+extern "C" long long sub_1411df380(char* self, void* a2);
+extern "C" void BSNavmeshTriangle_SetEdgeCover(char* a1, unsigned short slot, unsigned short count, unsigned char flagA, unsigned char flagB);  // 1411fe0d0
 extern "C" bool sub_141250650(Struct_141250650* a1);
 
 namespace open_edge_triangles {

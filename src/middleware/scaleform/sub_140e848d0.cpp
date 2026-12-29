@@ -60,19 +60,19 @@ struct Pair32 {
 };
 }  // namespace
 
-extern "C" unsigned long long GArrayPagedBase_GRectPacker_RectType_allocatePage(unsigned long long* a1, unsigned long long a2);  // 140e2cf10
+extern "C" unsigned long long GArrayPagedBase_GRectPacker_RectType_allocatePage(unsigned long long* self, unsigned long long pageIndex);  // 140e2cf10
 extern "C" void* GArrayPagedBase_GRectPacker_NodeType_allocatePage(Arr* a1, unsigned long long a2);  // 140e84b30
 extern "C" void* GArrayPagedBase_GRectPacker_PackType_allocatePage(char* a1, unsigned long long a2);  // 140e84bd0
-extern "C" void G_QuickSortSliced_84300(void* a1, uint64_t a2, uint64_t a3, uint8_t (*a4)(const void*, const void*));  // 140e84300
-extern "C" uint8_t SortKeyGreater(const void* a1, const void* a2);  // 140e84c70
-extern "C" void GRectPacker_packRects(void* a1, uint64_t a2, uint64_t a3);  // 140e84d50
+extern "C" void G_QuickSortSliced_84300(void* array, uint64_t start, uint64_t end, uint8_t (*less)(const void*, const void*));  // 140e84300
+extern "C" uint8_t SortKeyGreater(const void* left, const void* right);  // 140e84c70
+extern "C" void GRectPacker_packRects(void* self, uint64_t nodeIdx, uint64_t start);  // 140e84d50
 
-extern "C" void sub_140e848d0(Struct_140e848d0_a1* a1) {
-    unsigned long long* pCount18 = &a1->unk18;
+extern "C" void sub_140e848d0(Struct_140e848d0_a1* self /* src: GUESS (medium) */) {
+    unsigned long long* pCount18 = &self->unk18;
     uint64_t count18 = *pCount18;
-    a1->unk38 = 0;
-    a1->unk58 = 0;
-    a1->unk78 = 0;
+    self->unk38 = 0;
+    self->unk58 = 0;
+    self->unk78 = 0;
 
     if (!count18)
         return;
@@ -81,18 +81,18 @@ extern "C" void sub_140e848d0(Struct_140e848d0_a1* a1) {
 
     uint32_t prevProcessed = 0;
     uint64_t lastIdx = *pCount18 - 1;
-    Elem0C** pages30 = (Elem0C**)a1->unk30;
+    Elem0C** pages30 = (Elem0C**)self->unk30;
     Elem0C* pageLast = pages30[lastIdx >> 8];
     uint64_t offsetLast = (uint8_t)lastIdx;
-    a1->unk0C = pageLast[offsetLast].f0;
-    a1->unk10 = pageLast[offsetLast].f4;
-    a1->unk08 = 0;
+    self->unk0C = pageLast[offsetLast].f0;
+    self->unk10 = pageLast[offsetLast].f4;
+    self->unk08 = 0;
 
     do {
         Elem1C initElem;
-        uint32_t w = a1->unk00;
-        uint32_t h = a1->unk04;
-        a1->unk78 = 0;
+        uint32_t w = self->unk00;
+        uint32_t h = self->unk04;
+        self->unk78 = 0;
         initElem.f0 = 0;
         initElem.f4 = 0;
         initElem.f8 = w;
@@ -102,27 +102,27 @@ extern "C" void sub_140e848d0(Struct_140e848d0_a1* a1) {
         initElem.f18 = -1;
 
         uint64_t idx78 = 0;
-        if (a1->unk80 == 0) {
-            GArrayPagedBase_GRectPacker_NodeType_allocatePage((Arr*)&a1->unk78, 0);
-            idx78 = a1->unk78;
+        if (self->unk80 == 0) {
+            GArrayPagedBase_GRectPacker_NodeType_allocatePage((Arr*)&self->unk78, 0);
+            idx78 = self->unk78;
         }
 
-        Elem1C* page90 = *(Elem1C**)a1->unk90;
+        Elem1C* page90 = *(Elem1C**)self->unk90;
         page90[(uint8_t)idx78] = initElem;
-        ++a1->unk78;
+        ++self->unk78;
 
-        GRectPacker_packRects(a1, 0, 0);
+        GRectPacker_packRects(self, 0, 0);
 
-        if (a1->unk08 > prevProcessed) {
+        if (self->unk08 > prevProcessed) {
             uint64_t i = 0;
-            uint32_t start38 = *(uint32_t*)&a1->unk38;
+            uint32_t start38 = *(uint32_t*)&self->unk38;
             uint32_t cur38 = start38;
             Pair32 rangeEntry;
             rangeEntry.a = start38;
 
-            if (a1->unk78 != 0) {
+            if (self->unk78 != 0) {
                 do {
-                    Elem1C** pages90 = (Elem1C**)a1->unk90;
+                    Elem1C** pages90 = (Elem1C**)self->unk90;
                     Elem1C* item = &pages90[i >> 8][(uint8_t)i];
                     int32_t val10 = item->f10;
                     if (val10 != -1) {
@@ -130,36 +130,36 @@ extern "C" void sub_140e848d0(Struct_140e848d0_a1* a1) {
                         coord.a = item->f0;
                         coord.b = item->f4;
 
-                        uint64_t idx38 = a1->unk38;
+                        uint64_t idx38 = self->unk38;
                         uint64_t pageIdx38 = idx38 >> 8;
-                        if (pageIdx38 >= a1->unk40) {
-                            GArrayPagedBase_GRectPacker_RectType_allocatePage(&a1->unk38, pageIdx38);
-                            idx38 = a1->unk38;
+                        if (pageIdx38 >= self->unk40) {
+                            GArrayPagedBase_GRectPacker_RectType_allocatePage(&self->unk38, pageIdx38);
+                            idx38 = self->unk38;
                         }
-                        Elem0C** pages50 = (Elem0C**)a1->unk50;
+                        Elem0C** pages50 = (Elem0C**)self->unk50;
                         Elem0C* dst = &pages50[pageIdx38][(uint8_t)idx38];
                         *(Pair32*)dst = coord;
                         dst->f8 = val10;
-                        cur38 = ++a1->unk38;
+                        cur38 = ++self->unk38;
                     } else {
-                        cur38 = *(uint32_t*)&a1->unk38;
+                        cur38 = *(uint32_t*)&self->unk38;
                     }
                     ++i;
-                } while (i < a1->unk78);
+                } while (i < self->unk78);
             }
 
-            uint64_t idx58 = a1->unk58;
+            uint64_t idx58 = self->unk58;
             rangeEntry.b = cur38 - start38;
             uint64_t pageIdx58 = idx58 >> 4;
-            if (pageIdx58 >= a1->unk60) {
-                GArrayPagedBase_GRectPacker_PackType_allocatePage((char*)&a1->unk58, pageIdx58);
-                idx58 = a1->unk58;
+            if (pageIdx58 >= self->unk60) {
+                GArrayPagedBase_GRectPacker_PackType_allocatePage((char*)&self->unk58, pageIdx58);
+                idx58 = self->unk58;
             }
-            Pair32** pages70 = (Pair32**)a1->unk70;
+            Pair32** pages70 = (Pair32**)self->unk70;
             pages70[pageIdx58][idx58 & 0xF] = rangeEntry;
-            ++a1->unk58;
+            ++self->unk58;
         }
 
-        prevProcessed = a1->unk08;
+        prevProcessed = self->unk08;
     } while ((uint64_t)prevProcessed < *pCount18);
 }

@@ -65,9 +65,9 @@ extern "C" char DAT_141a96f98[];
 extern "C" void hkCpuThreadPool_WorkerThreadData_ctor(void* p);  // 1410e5230
 extern "C" void hkCpuJobThreadPool_SharedThreadData_ctor(void* p);  // 1410e5280
 extern "C" void hkGetHardwareInfo(unsigned* out);  // 140ab37d0
-extern "C" void hkThread_startThread(void* thr, void* fn, void* arg, void* p9, int stk);  // 140ab3680
+extern "C" void hkThread_startThread(void* thr, void* fn, void* arg, void* name, int stk);  // 140ab3680
 extern "C" char* hkReferencedObject_setLockMode(char* a);  // 140aa2ab0
-extern "C" unsigned long long hkWorkerThreadFunc(char* a1);  // 1410e52b0
+extern "C" unsigned long long hkWorkerThreadFunc(char* threadData);  // 1410e52b0
 extern "C" void hkSemaphoreBusyWait_release(char* a, char* b);  // 140c03c30
 extern "C" void WaitForHandleInfinite(void* a);  // 140c03c10
 extern "C" int hkStackTracer_refreshSymbols_b3720(void** a);  // 140ab3720

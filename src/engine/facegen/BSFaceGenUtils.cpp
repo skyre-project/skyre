@@ -153,7 +153,7 @@ extern "C" void BSFaceGenManager_PrepareHeadPart(void* mgr, char* a, BGSHeadPart
 extern "C" void BSFaceGenManager_PrepareHeadPartForShaders(void* mgr, char* a, char* b, char* c);  // 140433120
 extern "C" void BSFaceGenNiNode_FixSkinInstances_39830(char* a, unsigned long long b, unsigned long long c, bool d);  // 140439830
 extern "C" void TESNPC_AddHeadPart(Struct_14043d490* self, BGSHeadPart* key, bool a, int b);  // 1403bf7f0
-extern "C" unsigned char TESNPC_HasOverlays(char* p1);  // 1403c8c00
+extern "C" unsigned char TESNPC_HasOverlays(char* self);  // 1403c8c00
 extern "C" long long TESNPC_GetBaseOverlays(long long key);  // 1403c8d00
 extern "C" unsigned TESNPC_GetNumBaseOverlays(long long key);  // 1403c8d90
 extern "C" unsigned long long sub_14043d930(void** self, char* flag);
@@ -569,7 +569,7 @@ struct RCObj {
     uint32_t pad0C;
     volatile long flags;
 };
-extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
+extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* context);  // 140eceac0
 // 140eceac0
 namespace {
 struct RCObjGuard {

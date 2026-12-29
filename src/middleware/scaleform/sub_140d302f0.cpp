@@ -8,7 +8,7 @@
 extern "C" char DAT_141a29f00[];
 extern "C" char DAT_141a2a1c0[];
 extern "C" char DAT_141a2a1d0[];
-extern "C" void GFxCharacter_ctor(GFxCharacter* a1, char* a3, int* a4);  // 140d303e0
+extern "C" void GFxCharacter_ctor(GFxCharacter* self, char* pparent, int* id);  // 140d303e0
 extern "C" char* sub_140d11200(char* a);
 extern "C" void GFxResource_AddRef_077d0(char* a);  // 140d077d0
 

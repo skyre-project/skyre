@@ -175,7 +175,7 @@ namespace {
 struct ActionInput_140722e10;
 }
 extern "C" void ActionInput_dtor_f3900(ActionInput_140722e10* self);  // 1401f3900
-extern "C" void* ActionInput_ctor(ActionInput_140722e10* self, unsigned int a2, char* a3, void* a4, char* a5);  // 1401f3a20
+extern "C" void* ActionInput_ctor(ActionInput_140722e10* self, unsigned int a2, char* refA, void* a4, char* refB);  // 1401f3a20
 namespace {
 struct Obj_140722e10;
 }
@@ -186,7 +186,7 @@ extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(char* a);  // 1402ffa60
 extern "C" unsigned* PackageTarget_GetTargReference(void* a, unsigned* out);  // 1404a6610
 extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" void Actor_RequestStopHover(char* actor);  // 1406a4e10
-extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* self, Actor* actor, int a3, unsigned int* a4, unsigned int a5);  // 1407246a0
+extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* self, Actor* actor, int newState, unsigned int* handle, unsigned int a5);  // 1407246a0
 extern "C" unsigned char TESActionData_Process(char* a);  // 14078db80
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char vtbl_1418058c0[];

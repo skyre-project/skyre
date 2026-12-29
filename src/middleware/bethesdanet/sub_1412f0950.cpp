@@ -20,9 +20,9 @@ extern "C" unsigned char bnet_Library_IsRunning(void* a1);  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_DeleteObject_d7080(void* p);  // 1412d7080
 extern "C" long long bnet_MakeOperation_AndQueueCallback_db100(long long a1, long long a2, long long* a3);  // 1412db100
-extern "C" void bnet_HeaderPair_dtor(void** a1);  // 1412dc260
+extern "C" void bnet_HeaderPair_dtor(void** item);  // 1412dc260
 extern "C" void** bnet_Client_QueueTask_ee740(char* self, void** out, void** src);  // 1412ee740
-extern "C" long long* bnet_UploadChunkRequest_ctor_42b60(long long* a1, long long a2, long long a3, long long a4, long long* a5, char a6, char a7);  // 141342b60
+extern "C" long long* bnet_UploadChunkRequest_ctor_42b60(long long* self, long long str, long long a3, long long a4, long long* a5, char a6, char a7);  // 141342b60
 extern "C" void* bnet_WinHttpTransport_Create(void* a1, long long a2, long long a3, long long a4, void* a5);  // 141343350
 
 namespace {

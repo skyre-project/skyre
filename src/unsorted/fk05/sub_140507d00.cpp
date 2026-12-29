@@ -82,15 +82,15 @@ struct Ptr;
 
 extern "C" void BSStream_dtor_9b3a0(Stream* self);  // 14019b3a0
 extern "C" void ReleasePooledNodeRef(char* node);  // 14024dc20
-extern "C" BGSDistantObjectBlock* BGSDistantObjectBlock_Ctor(char* self, void* a2, char* a3);  // 140505220
+extern "C" BGSDistantObjectBlock* BGSDistantObjectBlock_Ctor(char* self, void* terrainNode, char* arLoadedStream);  // 140505220
 extern "C" unsigned int BSResource_ResolveEntryRef(void* a1, char* a2, void* a3, Loader* a4, Ptr* a5);  // 140508cc0
 extern "C" void BSResource_ReleaseEntry_09980(char* entry);  // 140509980
 extern "C" long long BSResource_WaitForStreamReady(char** a1, char a2);  // 14050a490
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void** NiStream_ctor(void** p);  // 140ee3980
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* param_1);  // 140f014c0
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);  // 140f014c0
 extern "C" unsigned char BSStream_Load(char* self, const char* path, void** obj);  // 140fd1530
 
 extern "C" char vtbl_1417eedc8[];

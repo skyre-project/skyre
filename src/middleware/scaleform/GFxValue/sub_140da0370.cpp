@@ -25,6 +25,7 @@ extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  //
 extern "C" void** GASObject_ctor_10f50(void** self, GASEnvironment* ctx);  // 140d10f50
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GVClass_141a30860* sub_140da0370(void* a1, GASEnvironment* a2) {
     char* obj = ((Struct_140da0370_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
     GVClass_141a30860* d = (GVClass_141a30860*)(*(void* (**)(void*, int))(*(char**)obj + 0x50))(obj, 0x70);
@@ -33,8 +34,8 @@ extern "C" GVClass_141a30860* sub_140da0370(void* a1, GASEnvironment* a2) {
         *(void**)d = GASColorObject_vftable;
         d->unk20 = GASColorObject_vftable_GASObjectInterface;
         d->unk68 = 0;
-        char* v5 = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0xb);
-        GASObject_Set_proto(&d->unk20, (long long*)&a2->StringContext_pContext, v5);
+        char* ref = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 0xb);
+        GASObject_Set_proto(&d->unk20, (long long*)&a2->StringContext_pContext, ref);
         return d;
     }
     return d;

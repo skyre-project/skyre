@@ -5,7 +5,7 @@
 // Opaque_140db5bf0_str: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140db5bf0_str;
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
-extern "C" char GASBooleanCtorFunction_GlobalCtor(char* a1);  // 140db63a0
+extern "C" char GASBooleanCtorFunction_GlobalCtor(char* fnCall);  // 140db63a0
 extern "C" char DAT_141a33f20[];
 extern "C" char DAT_141a33fa8[];
 

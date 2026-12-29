@@ -35,7 +35,8 @@ extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 
 extern "C" char DAT_14217e940[];
 extern "C" char DAT_14217baf8[];
 
-extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) */, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1152];
     // splitlocal_fix: retail stack record rsp+0x38..0x78 {v11 +0x0, v12 +0x38} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v11[0x8 + 0x40];
@@ -48,14 +49,14 @@ extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) 
     int v14;
     long long v15;
     try {
-        char** callbackParams = (char**)bnet_CallbackParams_CallbackParams_Move(paramsStorage, (char*)a2);
+        char** callbackParams = (char**)bnet_CallbackParams_CallbackParams_Move(paramsStorage, (char*)other);
         char* v4 = callbackParams[0];
-        char* v5 = callbackParams[3];
+        char* key = callbackParams[3];
         void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)v4);
         if (asyncRequestMap) {
             Struct_1412affa0_v7* typedRequest = (Struct_1412affa0_v7*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
             if (typedRequest) {
-                int status = BSPlatform_GetBNetResultFromError(v5);
+                int status = BSPlatform_GetBNetResultFromError(key);
                 copy = 0;
                 BSPlatform_Mods_UpdateFirstPartyEntitlements(self->unk08, buffer);
                 char* unk80 = typedRequest->unk80;

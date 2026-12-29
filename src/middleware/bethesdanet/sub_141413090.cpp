@@ -3,8 +3,8 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_141b58020[];
 
-extern "C" const char* sub_141413090(int a1) {
-    switch (a1) {
+extern "C" const char* sub_141413090(int service /* src: GUESS (low) */) {
+    switch (service) {
     case 1:
         return "/beam";
     case 4:

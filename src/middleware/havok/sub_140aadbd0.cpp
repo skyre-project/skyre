@@ -14,7 +14,7 @@ struct ArrData {
 
 extern "C" char DAT_1420bce00[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" int FindCharInRange(__int64* a1, char a2, int a3, int a4);  // 140aad7a0
+extern "C" int FindCharInRange(__int64* buf, char ch, int start, int end);  // 140aad7a0
 
 }  // namespace
 extern "C" unsigned int sub_140aadbd0(hkStringBuf* self, char sep, ArrData* bits) {

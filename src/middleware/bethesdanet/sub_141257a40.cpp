@@ -10,7 +10,7 @@ struct Struct_141257a40_a5 {
 };
 static_assert(sizeof(Struct_141257a40_a5) == 0x40, "Struct_141257a40_a5 layout");
 }
-extern "C" long long sub_141257a40(char* a1, void* a2, long long a3, long long a4, Struct_141257a40_a5* a5);
+extern "C" long long sub_141257a40(char* a1, void* fileRequest, long long a3, long long a4, Struct_141257a40_a5* a5);
 
 namespace {
 struct Guard {

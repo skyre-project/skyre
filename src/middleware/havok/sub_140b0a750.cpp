@@ -68,6 +68,7 @@ extern "C" void hkbEventQueue_Reserve(char* b, int want);  // 140acb130
 extern "C" __int64 hkbFootIkControlsModifier_copyLegControls(hkbFootIkControlsModifier* self, void* p, int n);  // 140b27910
 extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* p, __int64 idx, __int64 m);  // 140aa6960
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b0a750(hkbFootIkControlsModifier* self, hkbContext* context) {
     union U {
         struct {
@@ -111,8 +112,8 @@ extern "C" __int64 sub_140b0a750(hkbFootIkControlsModifier* self, hkbContext* co
                 u.s.idx = idx;
                 int unk08 = eventQueue->unk08;
                 if (eventQueue->unk14 >= unk08) {
-                    int v15 = unk08 ? 2 * unk08 : 8;
-                    hkbEventQueue_Reserve((char*)eventQueue, v15);
+                    int want = unk08 ? 2 * unk08 : 8;
+                    hkbEventQueue_Reserve((char*)eventQueue, want);
                 }
                 if (eventQueue->unk10 == eventQueue->unk08)
                     eventQueue->unk10 = 0;

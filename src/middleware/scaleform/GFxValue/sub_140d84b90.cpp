@@ -29,7 +29,7 @@ struct Val;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
-extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(GASFnCall* self, int idx);  // 140d0c7f0
@@ -43,6 +43,7 @@ namespace {
 typedef void* (*RetFn)(char*);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
     Struct_140d0f5e0* resultValue = (Struct_140d0f5e0*)(*(char**)(uint64_t*)&object->Result);
     GASValue_DropRefs((unsigned char*)resultValue);
@@ -61,9 +62,9 @@ extern "C" char sub_140d84b90(GASFnCall* object /* src: GUESS (low) */) {
             Struct_140d192f0* unk30 = (Struct_140d192f0*)object->Env;
             if ((unsigned char)(*targetArgument - 3) <= 1) {
                 char* v8 = GASFnCall_Arg(object, 0);
-                int v9 = GASValue_ToInt32((Val*)v8, (char*)unk30);
+                int key = GASValue_ToInt32((Val*)v8, (char*)unk30);
                 void* movieRoot = ((RetFn)GASEnvironment_GetMovieRoot)((char*)(Struct_140d192f0*)object->Env);
-                target = (Struct_140d84b90_v5*)GFxMovieRoot_GetLevelMovie(movieRoot, v9);
+                target = (Struct_140d84b90_v5*)GFxMovieRoot_GetLevelMovie(movieRoot, key);
                 if (target)
                     ++target->unk08;
             } else {

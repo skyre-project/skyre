@@ -4,7 +4,7 @@
 #include "types/BSTEventSource.h"
 struct MiscStatIncrementer;
 extern "C" char* TimesTrained_QEventSource(MiscStatIncrementer* a1);  // 140986760
-extern "C" __int64 sub_140986850(BSTEventSource* a1, __int64 a2);
+extern "C" __int64 sub_140986850(BSTEventSource* owner, __int64 item);
 
 extern "C" __int64 sub_140985330(MiscStatIncrementer* incrementer /* src: GUESS (medium) */) {
     BSTEventSource* eventSource = (BSTEventSource*)TimesTrained_QEventSource(incrementer);  // src: GUESS (confidence: medium)

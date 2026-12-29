@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <assert.h>
 
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 
 extern "C" double sub_140a802e0(char* a1) {
     int d = (signed char)a1[8];

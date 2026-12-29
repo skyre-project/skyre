@@ -13,11 +13,11 @@ static_assert(sizeof(Struct_1405fa660_DAT_1432049c0) == 0x10, "Struct_1405fa660_
 }
 extern "C" void* DAT_1432049c0;
 extern "C" void BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool BNETRequestList_Take(char* a1, long long a2, unsigned int* a3);  // 1405f7950
+extern "C" bool BNETRequestList_Take(char* a1, long long key, unsigned int* out);  // 1405f7950
 extern "C" void ModRequestQueue_EnqueueResponse(void* obj, int a, void* key, void* arg);  // 1405f92a0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1405fa660(int a1, void* a2, void* a3) {
+extern "C" void sub_1405fa660(int responseType /* src: GUESS (medium) */, void* a2, void* a3) {
     // splitlocal_fix: retail stack record rsp+0x28..0x68 {v7 +0x0, v8 +0x8, v9 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v7[0x8 + 0x40];
     using slf_v7_t0 = void*;
@@ -32,7 +32,7 @@ extern "C" void sub_1405fa660(int a1, void* a2, void* a3) {
     try {
         BSStringRecord_InitEmpty(&v7);
         if (BNETRequestList_Take((char*)((Struct_1405fa660_DAT_1432049c0*)g_pRequester)->unk08, (long long)a2, (unsigned int*)&v7))
-            ModRequestQueue_EnqueueResponse(g_pRequester, a1, &v7, a3);
+            ModRequestQueue_EnqueueResponse(g_pRequester, responseType, &v7, a3);
         FreeBlockAndNull(secondBlock);
         return FreeBlockAndNull(firstBlock);
     } catch (...) {

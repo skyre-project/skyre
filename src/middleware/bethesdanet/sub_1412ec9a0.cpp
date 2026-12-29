@@ -42,10 +42,10 @@ extern "C" char DAT_143356578[];
 extern "C" unsigned int DAT_143356570;
 extern "C" void* DAT_143356568;
 
-extern "C" char sub_1412ec9a0(char* a1, char* a2) {
+extern "C" char sub_1412ec9a0(char* a1, char* src /* src: GUESS (medium) */) {
     Struct_1412ec9a0_v4* translation = (Struct_1412ec9a0_v4*)FindByName_ed340(a1);
     if (translation) {
-        return BSString_Set_0d710((BSStr*)&translation->unk10, a2, 0);
+        return BSString_Set_0d710((BSStr*)&translation->unk10, src, 0);
     }
     if (MemoryManager_Instance_uiinitFence != 2)
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -56,7 +56,7 @@ extern "C" char sub_1412ec9a0(char* a1, char* a2) {
         BSString_Set_0d710((BSStr*)v7, a1, 0);
         v7->unk10 = 0;
         v7->unk18 = 0;
-        BSString_Set_0d710((BSStr*)&v7->unk10, a2, 0);
+        BSString_Set_0d710((BSStr*)&v7->unk10, src, 0);
     } else {
         v7 = 0;
     }

@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140e76d50_entries) == 0x38, "Struct_140e76d50_entrie
 }
 
 // ArrayDataBase::Resize (known name, comment only)
-extern "C" void GArrayData_Resize_77ac0(long long* a1, unsigned long long a2);  // 140e77ac0
+extern "C" void GArrayData_Resize_77ac0(long long* array, unsigned long long newCount);  // 140e77ac0
 
 extern "C" bool sub_140e76d50(BSScaleformLoadedMovieRecord* entries /* src: GUESS (medium) */, int key /* src: GUESS (medium) */) {
     unsigned long long entryCount = (unsigned long long)entries->data;  // src: GUESS (medium)

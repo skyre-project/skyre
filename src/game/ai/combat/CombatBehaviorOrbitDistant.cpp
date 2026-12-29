@@ -60,7 +60,7 @@ extern "C" float DAT_1420a2770;
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void* CombatPath_Create_ed770(Actor* a1, int* a2, float a3, int a4);  // 1408ed770
+extern "C" void* CombatPath_Create_ed770(Actor* self, int* origin, float a3, int a4);  // 1408ed770
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 // 140ce44e0
 namespace {

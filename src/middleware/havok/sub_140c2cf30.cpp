@@ -101,18 +101,18 @@ static_assert(offsetof(SolverState, in) == 0x68, "in");
 static_assert(offsetof(SolverState, out) == 0x70, "out");
 }
 
-extern "C" void sub_140c2cf30(__m128* a1, __m128* a2) {
-    int* cntp = (int*)&a1[5];
-    float remaining = a1[4].m128_f32[0];
-    a2[1] = a1[1];
-    a2[0] = a1[0];
+extern "C" void sub_140c2cf30(__m128* simplexIn /* src: GUESS (low) */, __m128* simplexOut /* src: GUESS (low) */) {
+    int* cntp = (int*)&simplexIn[5];
+    float remaining = simplexIn[4].m128_f32[0];
+    simplexOut[1] = simplexIn[1];
+    simplexOut[0] = simplexIn[0];
     SolverState st;
-    st.out = a2;
+    st.out = simplexOut;
     st.acc = 0.0f;
     st.n = 0;
-    st.in = a1;
+    st.in = simplexIn;
     for (int i = 0; i < *cntp; ++i) {
-        Struct_140c2cf30_r* r = (Struct_140c2cf30_r*)&((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)a2)->unk28))[i];
+        Struct_140c2cf30_r* r = (Struct_140c2cf30_r*)&((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)simplexOut)->unk28))[i];
         *(unsigned short*)r = 0;
         *(unsigned long long*)&r->unk04 = 0;
         r->unk0C = 0;
@@ -130,21 +130,21 @@ extern "C" void sub_140c2cf30(__m128* a1, __m128* a2) {
                 if (n >= 1 && h0 == k) continue;
                 if (n >= 2 && h1 == k) continue;
                 if (n >= 3 && h2 == k) continue;
-                Struct_140c2cf30_rec* rec = (Struct_140c2cf30_rec*)&((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)a2)->unk28))[k];
+                Struct_140c2cf30_rec* rec = (Struct_140c2cf30_rec*)&((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)simplexOut)->unk28))[k];
                 if (rec->unk0C != 0) continue;
-                Struct_140c2cf30_plane* plane = (Struct_140c2cf30_plane*)&((Struct_140c2cf30_unk48_el*)(((Struct_140c2cf30_a1*)a1)->unk48))[k];
+                Struct_140c2cf30_plane* plane = (Struct_140c2cf30_plane*)&((Struct_140c2cf30_unk48_el*)(((Struct_140c2cf30_a1*)simplexIn)->unk48))[k];
                 __m128 p1 = *(__m128*)&plane->unk10;
                 __m128 p0 = *(__m128*)plane;
-                __m128 v = _mm_mul_ps(_mm_sub_ps(a2[1], p1), p0);
+                __m128 v = _mm_mul_ps(_mm_sub_ps(simplexOut[1], p1), p0);
                 float v22 = -(_mm_cvtss_f32(_mm_shuffle_ps(v, v, 0xAA)) +
                               (_mm_cvtss_f32(_mm_shuffle_ps(v, v, 0x55)) + _mm_cvtss_f32(v)));
                 if (!(v22 > 0.0f)) continue;
                 __m128 nacc = _mm_xor_ps(_mm_set_ss(acc), _mm_castsi128_ps(_mm_cvtsi32_si128(0x80000000)));
-                __m128 w = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(nacc, nacc, 0), p1), a2[0]), p0);
+                __m128 w = _mm_mul_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(nacc, nacc, 0), p1), simplexOut[0]), p0);
                 float s = (_mm_cvtss_f32(_mm_shuffle_ps(w, w, 0xAA)) + plane->unk0C) +
                           (_mm_cvtss_f32(_mm_shuffle_ps(w, w, 0x55)) + _mm_cvtss_f32(w));
                 if (!(s > 1.1920929e-7f)) s = 0.0f;
-                float cand = s + ((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)a2)->unk28))[k].unk08;
+                float cand = s + ((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)simplexOut)->unk28))[k].unk08;
                 if (cand < v22 * best) {
                     bestIdx = k;
                     best = cand / v22;
@@ -154,24 +154,24 @@ extern "C" void sub_140c2cf30(__m128* a1, __m128* a2) {
         if (best > 0.000099999997f) {
             acc += best;
             remaining -= best;
-            a2[0] = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(best), a2[1]), a2[0]);
+            simplexOut[0] = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(best), simplexOut[1]), simplexOut[0]);
             st.acc = acc;
             for (int j = 0; j < n; ++j) {
                 Struct_140c2cf30_r* r = (Struct_140c2cf30_r*)st.e[j].rec;
                 r->unk04 += best;
                 *(char*)r = 1;
             }
-            ((Struct_140c2cf30_a2*)a2)->unk20 = acc;
-            if (acc > a1[4].m128_f32[1]) return;
+            ((Struct_140c2cf30_a2*)simplexOut)->unk20 = acc;
+            if (acc > simplexIn[4].m128_f32[1]) return;
         }
         if (bestIdx < 0) {
-            *(int*)&((Struct_140c2cf30_a2*)a2)->unk20 = *(int*)&a1[4];
+            *(int*)&((Struct_140c2cf30_a2*)simplexOut)->unk20 = *(int*)&simplexIn[4];
             return;
         }
-        Struct_140c2cf30_rec* rec = (Struct_140c2cf30_rec*)&((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)a2)->unk28))[bestIdx];
+        Struct_140c2cf30_rec* rec = (Struct_140c2cf30_rec*)&((Struct_140c2cf30_unk28_el*)(((Struct_140c2cf30_a2*)simplexOut)->unk28))[bestIdx];
         st.n = n + 1;
         st.e[n].rec = (char*)rec;
-        st.e[n].plane = (char*)&((Struct_140c2cf30_unk48_el*)(((Struct_140c2cf30_a1*)a1)->unk48))[(long long)bestIdx];
+        st.e[n].plane = (char*)&((Struct_140c2cf30_unk48_el*)(((Struct_140c2cf30_a1*)simplexIn)->unk48))[(long long)bestIdx];
         st.e[n].idx = bestIdx;
         rec->unk08 = rec->unk08 * 2.0f + 2.3841858e-7f;
         hkSimplexSolverExamineActivePlanes(&st);

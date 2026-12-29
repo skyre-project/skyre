@@ -25,11 +25,11 @@ struct CsGuard {
 };
 }
 
-extern "C" void sub_141291990(Struct_141291990_a1* a1) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&a1->unk40;
+extern "C" void sub_141291990(Struct_141291990_a1* text /* src: GUESS (medium) */) {
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&text->unk40;
     EnterCriticalSection(cs);
     CsGuard g;
     g.p = cs;
-    if (!a1->unk30)
-        BSBizIntEventHelper_GetPersistentUuid(a1, a1);
+    if (!text->unk30)
+        BSBizIntEventHelper_GetPersistentUuid(text, text);
 }

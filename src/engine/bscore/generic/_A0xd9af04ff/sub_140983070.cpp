@@ -91,13 +91,13 @@ struct Struct_140983070_target {
 static_assert(sizeof(Struct_140983070_target) == 0x48, "Struct_140983070_target layout");
 }
 
-extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(void* a1);  // 1404469c0
-extern "C" long long ActorValueInfo_FreeEntryArray(void* a1);  // 140446b20
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int idx);  // 1404432f0
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(void* table);  // 1404469c0
+extern "C" long long ActorValueInfo_FreeEntryArray(void* self);  // 140446b20
+extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" void Actor_GetLevel(Actor* a);  // 1406797a0
 extern "C" void Actor_HasPerk(void* a, BGSPerk* b);  // 14069f920
-extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* a1, void* a2);  // 1409812b0
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* self, void* set);  // 1409812b0
 
 extern "C" char* DAT_143230778;
 extern "C" char DAT_1432589c8[];

@@ -48,7 +48,7 @@ extern "C" bool DAT_1432654f1;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" int hkpProcessFlyingColors(bool* ok);  // 140c28270
 
-extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3, int a4) {
+extern "C" void sub_140b92430(MoppQueryCtx* machine /* src: GUESS (medium) */, MoppState* query /* src: GUESS (medium) */, const uint8_t* command /* src: GUESS (medium) */, int level /* src: GUESS (medium) */) {
     LocalState localBlock;
     MoppState& localState = localBlock.s;
 
@@ -59,11 +59,11 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
     }
 
     for (;;) {
-        uint8_t op = a3[0];
-        uint8_t b1 = a3[1];
-        const uint8_t* p2 = a3 + 2;
+        uint8_t op = command[0];
+        uint8_t b1 = command[1];
+        const uint8_t* p2 = command + 2;
         uint8_t b2 = *p2;
-        const uint8_t* p3 = a3 + 3;
+        const uint8_t* p3 = command + 3;
         uint8_t b3 = *p3;
 
         switch (op) {
@@ -75,93 +75,93 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x03:
         case 0x04: {
             int shift = op;
-            int ox = (a2->v[8] + b1) << shift;
+            int ox = (query->v[8] + b1) << shift;
             localState.v[8] = ox;
-            int oy = (a2->v[9] + b2) << shift;
+            int oy = (query->v[9] + b2) << shift;
             localState.v[9] = oy;
-            int oz = (a2->v[10] + b3) << shift;
+            int oz = (query->v[10] + b3) << shift;
             localState.v[10] = oz;
-            int newShift = a2->v[12] + shift;
+            int newShift = query->v[12] + shift;
             localState.v[12] = newShift;
             int rshift = 16 - newShift;
-            localState.v[4] = (a1->lateOut[0] >> rshift) - ox;
-            localState.v[5] = (a1->lateOut[1] >> rshift) - oy;
-            localState.v[6] = (a1->lateOut[2] >> rshift) - oz;
-            localState.v[0] = (a1->earlyOut[0] >> rshift) - ox + 1;
-            localState.v[1] = (a1->earlyOut[1] >> rshift) - oy + 1;
-            localState.v[2] = (a1->earlyOut[2] >> rshift) - oz + 1;
-            a3 += 4;
-            localState.v[13] = a2->v[13];
-            localState.v[11] = a2->v[11];
-            a2 = &localState;
+            localState.v[4] = (machine->lateOut[0] >> rshift) - ox;
+            localState.v[5] = (machine->lateOut[1] >> rshift) - oy;
+            localState.v[6] = (machine->lateOut[2] >> rshift) - oz;
+            localState.v[0] = (machine->earlyOut[0] >> rshift) - ox + 1;
+            localState.v[1] = (machine->earlyOut[1] >> rshift) - oy + 1;
+            localState.v[2] = (machine->earlyOut[2] >> rshift) - oz + 1;
+            command += 4;
+            localState.v[13] = query->v[13];
+            localState.v[11] = query->v[11];
+            query = &localState;
             continue;
         }
 
         case 0x05:
-            a3 += (uint32_t)b1 + 2;
+            command += (uint32_t)b1 + 2;
             continue;
 
         case 0x06:
-            a3 += ((int)b1 << 8) + (int)b2 + 3;
+            command += ((int)b1 << 8) + (int)b2 + 3;
             continue;
 
         case 0x07:
-            a3 += (uint32_t)(((int)b1 << 16) + ((int)b2 << 8) + (int)b3) + 4;
+            command += (uint32_t)(((int)b1 << 16) + ((int)b2 << 8) + (int)b3) + 4;
             continue;
 
         case 0x09:
-            if (a2 != &localState) {
-                localState = *a2;
-                a2 = &localState;
+            if (query != &localState) {
+                localState = *query;
+                query = &localState;
             }
             localState.v[11] += b1;
-            a3 = p2;
+            command = p2;
             continue;
 
         case 0x0A: {
             int add = ((int)b1 << 8) + (int)b2;
-            if (a2 != &localState) {
-                localState = *a2;
-                a2 = &localState;
+            if (query != &localState) {
+                localState = *query;
+                query = &localState;
             }
             localState.v[11] += add;
-            a3 = p3;
+            command = p3;
             continue;
         }
 
         case 0x0B: {
-            int val = ((int)b1 << 24) + ((int)b2 << 16) + ((int)b3 << 8) + (int)a3[4];
-            if (a2 != &localState) {
-                localState = *a2;
-                a2 = &localState;
+            int val = ((int)b1 << 24) + ((int)b2 << 16) + ((int)b3 << 8) + (int)command[4];
+            if (query != &localState) {
+                localState = *query;
+                query = &localState;
             }
             localState.v[11] = val;
-            a3 += 5;
+            command += 5;
             continue;
         }
 
         case 0x0C:
-            a4 = (((int)b1 << 8) | (int)b2) << 9;
-            a3 = a1->code->data + a4;
+            level = (((int)b1 << 8) | (int)b2) << 9;
+            command = machine->code->data + level;
             continue;
 
         case 0x0D:
-            a3 += 5;
+            command += 5;
             continue;
 
         case 0x10:
         case 0x11:
         case 0x12: {
             intptr_t idx = (int)op;
-            a3 += 4;
+            command += 4;
             int hi = b2;
             int lo = b1;
             uint32_t jmp = b3;
-            int vLate = a2->v[idx - 12];
-            if (a2->v[idx - 16] > hi) {
-                a3 += jmp;
+            int vLate = query->v[idx - 12];
+            if (query->v[idx - 16] > hi) {
+                command += jmp;
                 if (vLate < lo)
-                    sub_140b92430(a1, a2, a3 - jmp, a4);
+                    sub_140b92430(machine, query, command - jmp, level);
             } else if (vLate >= lo) {
                 return;
             }
@@ -181,74 +181,74 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
             int eax_val, ecx_val, edx_val, r8_val;
             switch (op) {
             case 0x13:
-                eax_val = a2->v[6] + a2->v[5];
+                eax_val = query->v[6] + query->v[5];
                 edx_val = (int)b1 * 2;
                 r8_val = (int)b2 * 2;
-                ecx_val = a2->v[2] + a2->v[1];
+                ecx_val = query->v[2] + query->v[1];
                 break;
             case 0x14:
                 edx_val = (int)b1 * 2 - 0xFF;
                 r8_val = (int)b2 * 2 - 0xFF;
-                eax_val = a2->v[5] - a2->v[2];
-                ecx_val = a2->v[1] - a2->v[6];
+                eax_val = query->v[5] - query->v[2];
+                ecx_val = query->v[1] - query->v[6];
                 break;
             case 0x15:
-                eax_val = a2->v[6] + a2->v[4];
+                eax_val = query->v[6] + query->v[4];
                 edx_val = (int)b1 * 2;
                 r8_val = (int)b2 * 2;
-                ecx_val = a2->v[2] + a2->v[0];
+                ecx_val = query->v[2] + query->v[0];
                 break;
             case 0x16:
                 edx_val = (int)b1 * 2 - 0xFF;
                 r8_val = (int)b2 * 2 - 0xFF;
-                eax_val = a2->v[4] - a2->v[2];
-                ecx_val = a2->v[0] - a2->v[6];
+                eax_val = query->v[4] - query->v[2];
+                ecx_val = query->v[0] - query->v[6];
                 break;
             case 0x17:
-                eax_val = a2->v[5] + a2->v[4];
+                eax_val = query->v[5] + query->v[4];
                 edx_val = (int)b1 * 2;
                 r8_val = (int)b2 * 2;
-                ecx_val = a2->v[1] + a2->v[0];
+                ecx_val = query->v[1] + query->v[0];
                 break;
             case 0x18:
                 edx_val = (int)b1 * 2 - 0xFF;
                 r8_val = (int)b2 * 2 - 0xFF;
-                eax_val = a2->v[4] - a2->v[1];
-                ecx_val = a2->v[0] - a2->v[5];
+                eax_val = query->v[4] - query->v[1];
+                ecx_val = query->v[0] - query->v[5];
                 break;
             case 0x19:
                 edx_val = (int)b1 * 3;
                 r8_val = (int)b2 * 3;
-                eax_val = a2->v[6] + a2->v[5] + a2->v[4];
-                ecx_val = a2->v[2] + a2->v[1] + a2->v[0];
+                eax_val = query->v[6] + query->v[5] + query->v[4];
+                ecx_val = query->v[2] + query->v[1] + query->v[0];
                 break;
             case 0x1A:
                 edx_val = ((int)b1 - 0x55) * 3;
                 r8_val = ((int)b2 - 0x55) * 3;
-                eax_val = a2->v[5] - a2->v[2] + a2->v[4];
-                ecx_val = a2->v[1] - a2->v[6] + a2->v[0];
+                eax_val = query->v[5] - query->v[2] + query->v[4];
+                ecx_val = query->v[1] - query->v[6] + query->v[0];
                 break;
             case 0x1B:
                 edx_val = ((int)b1 - 0x55) * 3;
                 r8_val = ((int)b2 - 0x55) * 3;
-                eax_val = a2->v[6] - a2->v[1] + a2->v[4];
-                ecx_val = a2->v[2] - a2->v[5] + a2->v[0];
+                eax_val = query->v[6] - query->v[1] + query->v[4];
+                ecx_val = query->v[2] - query->v[5] + query->v[0];
                 break;
             default:  // 0x1C
                 edx_val = ((int)b1 - 0xAA) * 3;
                 r8_val = ((int)b2 - 0xAA) * 3;
-                eax_val = a2->v[4] - a2->v[2] - a2->v[1];
-                ecx_val = a2->v[0] - a2->v[6] - a2->v[5];
+                eax_val = query->v[4] - query->v[2] - query->v[1];
+                ecx_val = query->v[0] - query->v[6] - query->v[5];
                 break;
             }
-            a3 += 4;
+            command += 4;
             uint32_t jmp = b3;
             if (ecx_val > r8_val) {
                 if (eax_val < edx_val) {
-                    sub_140b92430(a1, a2, a3, a4);
-                    a3 += jmp;
+                    sub_140b92430(machine, query, command, level);
+                    command += jmp;
                 } else {
-                    a3 += jmp;
+                    command += jmp;
                 }
             } else if (eax_val >= edx_val) {
                 return;
@@ -260,13 +260,13 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x21:
         case 0x22: {
             intptr_t idx = (int)op;
-            a3 = p3;
+            command = p3;
             int bound = b1;
             uint32_t jmp = b2;
-            if (a2->v[idx - 32] > bound) {
-                a3 += jmp;
-                if (a2->v[idx - 28] <= bound)
-                    sub_140b92430(a1, a2, a3 - jmp, a4);
+            if (query->v[idx - 32] > bound) {
+                command += jmp;
+                if (query->v[idx - 28] <= bound)
+                    sub_140b92430(machine, query, command - jmp, level);
             }
             continue;
         }
@@ -276,18 +276,18 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x25: {
             int lo = b1;
             intptr_t idx = (int)op;
-            int vLate = a2->v[idx - 31];
-            uint32_t jmp1 = ((uint32_t)b3 << 8) + a3[4];
-            uint32_t jmp2 = ((uint32_t)a3[5] << 8) + a3[6];
-            a3 += 7;
-            if (a2->v[idx - 35] > (int)b2) {
-                a3 += jmp2;
+            int vLate = query->v[idx - 31];
+            uint32_t jmp1 = ((uint32_t)b3 << 8) + command[4];
+            uint32_t jmp2 = ((uint32_t)command[5] << 8) + command[6];
+            command += 7;
+            if (query->v[idx - 35] > (int)b2) {
+                command += jmp2;
                 if (vLate < lo)
-                    sub_140b92430(a1, a2, a3 + ((intptr_t)jmp1 - (intptr_t)jmp2), a4);
+                    sub_140b92430(machine, query, command + ((intptr_t)jmp1 - (intptr_t)jmp2), level);
             } else {
                 if (vLate >= lo)
                     return;
-                a3 += jmp1;
+                command += jmp1;
             }
             continue;
         }
@@ -296,11 +296,11 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x27:
         case 0x28: {
             intptr_t idx = (int)op;
-            if (a2->v[idx - 38] < (int)b1)
+            if (query->v[idx - 38] < (int)b1)
                 return;
-            if (a2->v[idx - 34] >= (int)b2)
+            if (query->v[idx - 34] >= (int)b2)
                 return;
-            a3 = p3;
+            command = p3;
             continue;
         }
 
@@ -309,13 +309,13 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x2B: {
             int lo = (((int)b1 << 8) + (int)b2) << 8;
             lo += b3;
-            if (((int32_t*)a1)[op - 0x21] < lo)
+            if (((int32_t*)machine)[op - 0x21] < lo)
                 return;
-            int hi = (((int)a3[4] << 8) + (int)a3[5]) << 8;
-            hi += a3[6];
-            if (((int32_t*)a1)[op - 0x1D] > hi)
+            int hi = (((int)command[4] << 8) + (int)command[5]) << 8;
+            hi += command[6];
+            if (((int32_t*)machine)[op - 0x1D] > hi)
                 return;
-            a3 += 7;
+            command += 7;
             continue;
         }
 
@@ -365,10 +365,10 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
             } else if (op == 0x52) {
                 key = ((((uint32_t)b1 << 8) + b2) << 8) + b3;
             } else {
-                key = ((((((uint32_t)b1 << 8) + b2) << 8) + b3) << 8) + a3[4];
+                key = ((((((uint32_t)b1 << 8) + b2) << 8) + b3) << 8) + command[4];
             }
-            uint32_t hit = (a2->v[11] + key) | (((uint32_t)(a4 >> 9) << 8) & a1->hitMask);
-            Arr* hits = a1->hits;
+            uint32_t hit = (query->v[11] + key) | (((uint32_t)(level >> 9) << 8) & machine->hitMask);
+            Arr* hits = machine->hits;
             if (hits->size == (hits->capAndFlags & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)hits, 4);
             intptr_t idx = (int32_t)hits->size;
@@ -382,12 +382,12 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x61:
         case 0x62:
         case 0x63: {
-            a3 = p2;
+            command = p2;
             setProp(localBlock, op - 0x60, b1);
             int saved = localState.v[13];
-            if (a2 != &localState) {
-                localState = *a2;
-                a2 = &localState;
+            if (query != &localState) {
+                localState = *query;
+                query = &localState;
             }
             localState.v[13] = saved;
             continue;
@@ -397,12 +397,12 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x65:
         case 0x66:
         case 0x67: {
-            a3 = p3;
+            command = p3;
             setProp(localBlock, op - 0x64, ((int)b1 << 8) + b2);
             int saved = localState.v[13];
-            if (a2 != &localState) {
-                localState = *a2;
-                a2 = &localState;
+            if (query != &localState) {
+                localState = *query;
+                query = &localState;
             }
             localState.v[13] = saved;
             continue;
@@ -412,21 +412,21 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
         case 0x69:
         case 0x6A:
         case 0x6B: {
-            int val = ((int)b1 << 24) + ((int)b2 << 16) + ((int)b3 << 8) + a3[4];
-            a3 += 5;
+            int val = ((int)b1 << 24) + ((int)b2 << 16) + ((int)b3 << 8) + command[4];
+            command += 5;
             setProp(localBlock, op - 0x68, val);
             int saved = localState.v[13];
-            if (a2 != &localState) {
-                localState = *a2;
-                a2 = &localState;
+            if (query != &localState) {
+                localState = *query;
+                query = &localState;
             }
             localState.v[13] = saved;
             continue;
         }
 
         case 0x70:
-            a4 = ((((((int)b1 << 8) + b2) << 8) + b3) << 8) + a3[4];
-            a3 = a1->code->data + a4;
+            level = ((((((int)b1 << 8) + b2) << 8) + b3) << 8) + command[4];
+            command = machine->code->data + level;
             continue;
 
         default:

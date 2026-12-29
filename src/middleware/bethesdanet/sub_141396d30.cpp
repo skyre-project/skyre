@@ -22,9 +22,9 @@ struct CleanupGuard {
 };
 }
 
-extern "C" void* sub_141396d30(Struct_141396d30_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void* sub_141396d30(Struct_141396d30_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     CleanupGuard g;
-    void** functional = (void**)bnet_std_Functional_ctor_8c760(&g, &self->unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_8c760(&g, &self->unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

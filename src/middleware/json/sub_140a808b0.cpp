@@ -10,7 +10,7 @@ extern "C" char DAT_141840168[];
 extern "C" char DAT_1417c8640[];
 extern "C" char DAT_1417c8778[];
 extern "C" char DAT_1417c85a8[];
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 extern "C" char Json_Value_isInt(char* a1);  // 140a870d0
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* a, const wchar_t* b, unsigned int c);
 extern "C" __declspec(dllimport) void abort(void);

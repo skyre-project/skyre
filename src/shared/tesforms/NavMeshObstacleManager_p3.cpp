@@ -440,7 +440,7 @@ extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  
 extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(char* a);  // 1402bcd60
 extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);  // 1402d46a0
 extern "C" unsigned int Return1_d1530();  // 1404d1530
-extern "C" void BSTHashMap_ForEach(char* a1, int (*a2)(unsigned int, unsigned int*));  // 1404d1850
+extern "C" void BSTHashMap_ForEach(char* a1, int (*callback)(unsigned int, unsigned int*));  // 1404d1850
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned DAT_1431df4d0[];

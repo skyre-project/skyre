@@ -78,10 +78,10 @@ extern "C" void* BSScript_Object_GetHandle(BSScript__Object* self);  // 14148e25
 extern "C" unsigned BSScript_Object_IncRef(BSScript__Object* self);  // 14148eeb0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
-extern "C" void BSScript_Variable_CastToString(unsigned* a1, char* a2, unsigned a3, char a4, unsigned char a5);  // 1414915c0
+extern "C" void BSScript_Variable_CastToString(unsigned* self, char* buf, unsigned bufSize, char quoteStr, unsigned char nameOnly);  // 1414915c0
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
-extern "C" void BSScript_Stack_DumpBaseDebugInfo(Struct_14149e920* a1, BSScript__ErrorLogger* a2);  // 1414a0ac0
+extern "C" void BSScript_Stack_DumpBaseDebugInfo(Struct_14149e920* self, BSScript__ErrorLogger* arkErrorLogger);  // 1414a0ac0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void* DAT_1433d3750;

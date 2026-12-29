@@ -58,8 +58,8 @@ const int64_t kEndOfChain = -1;
 static __forceinline void CopyInto(Struct_140dcc740_entry* dst, Struct_140dcc740_entry* src);
 }
 
-extern "C" void* GHashSetBase_setRawCapacity_ced00(void** a1, long long a2, unsigned long long a3);  // 140dced00
-extern "C" long long GHashNode_assign_ccd60(void* a1, const void* a2);  // 140dccd60
+extern "C" void* GHashSetBase_setRawCapacity_ced00(void** a1, long long a2, unsigned long long newSize);  // 140dced00
+extern "C" long long GHashNode_assign_ccd60(void* self, const void* a2);  // 140dccd60
 
 extern "C" void* vtbl_141a37a48[];
 

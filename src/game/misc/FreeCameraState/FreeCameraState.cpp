@@ -80,7 +80,7 @@ extern "C" float DAT_143255ac4;
 extern "C" char DAT_1420ba1e8[];
 extern "C" char DAT_1420ba1ec[];
 extern "C" void FreeCameraState_UpdateMovement(void* self);  // 1408f62c0
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 namespace {
 struct Vec3Pad {

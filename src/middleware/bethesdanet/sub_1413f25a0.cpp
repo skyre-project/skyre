@@ -29,9 +29,9 @@ extern "C" void bnet_Mods_MediaInfo_MediaInfo_Move(void* dst, void* src);  // 14
 extern "C" void bnet_FixedVector_0x5A8_FixedVector_Move(void* dst, void* src);  // 1413fa0f0
 extern "C" void bnet_FixedVector_FixedVector_Move_fa1e0(void* dst, void* src);  // 1413fa1e0
 
-extern "C" void* sub_1413f25a0(Struct_1413f25a0_d* d, void* a2) {
-    Struct_1413f25a0_s* s = (Struct_1413f25a0_s*)a2;
-    move_constructor_fa590(d, a2);
+extern "C" void* sub_1413f25a0(Struct_1413f25a0_d* d, void* other /* src: GUESS (medium) */) {
+    Struct_1413f25a0_s* s = (Struct_1413f25a0_s*)other;
+    move_constructor_fa590(d, other);
     bnet_Mods_MediaInfo_MediaInfo_Move(&d->unk59A8, &s->unk59A8);
     bnet_FixedVector_0x5A8_FixedVector_Move(&d->unk5F50, &s->unk5F50);
     bnet_FixedVector_FixedVector_Move_fa1e0(&d->unkA350, &s->unkA350);

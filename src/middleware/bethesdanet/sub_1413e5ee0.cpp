@@ -17,8 +17,8 @@ extern "C" void FixedString_Append_e5bf0(void* self, const char* s);  // 1413e5b
 extern "C" char str_141b58894[];
 extern "C" char DAT_141a2ede0[];
 
-extern "C" char sub_1413e5ee0(Struct_1413e5ee0_a1* self /* src: GUESS (medium) */, const char* a2) {
-    if (!a2 || !*a2)
+extern "C" char sub_1413e5ee0(Struct_1413e5ee0_a1* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
+    if (!text || !*text)
         return 0;
     const char* unkFC1;
     if (((char*)self)[0xfc0]) {
@@ -32,7 +32,7 @@ extern "C" char sub_1413e5ee0(Struct_1413e5ee0_a1* self /* src: GUESS (medium) *
     }
     FixedString_Append_e5ca0(self, unkFC1, 1);
 L8:
-    FixedString_Append_e5bf0(self, a2);
+    FixedString_Append_e5bf0(self, text);
     FixedString_Append_e5ca0(self, str_Char3D, 1);
     return 1;
 }

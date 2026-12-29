@@ -40,7 +40,7 @@ struct Struct_1413fb480_a2 {
 static_assert(sizeof(Struct_1413fb480_a2) == 0x5A8, "Struct_1413fb480_a2 layout");
 }
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
-extern "C" char* FixedString_FixedString_Move_7c470(char* a1, char* a2);  // 14137c470
+extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* a2);  // 14137c470
 extern "C" void FixedString_Append_70130(void* d, const char* src, unsigned long long n);  // 141270130
 extern "C" void FixedString_Append_70e50(void* d, const char* src, unsigned long long n);  // 141270e50
 extern "C" void FixedString_Append_71380(void* d, const char* src, unsigned long long n);  // 141271380
@@ -82,20 +82,20 @@ __forceinline void Take(Str* d, Str* s, CopyFn copy) {
 }
 }
 
-extern "C" long long sub_1413fb480(Struct_1413fb480_a1* a1, Struct_1413fb480_a2* a2) {
+extern "C" long long sub_1413fb480(Struct_1413fb480_a1* dst /* src: GUESS (medium) */, Struct_1413fb480_a2* other /* src: GUESS (medium) */) {
     try {
-        FixedString_FixedString_Move_0c6e0((long long*)a1, (long long*)a2);
-        a1->unk48 = a2->unk48;
-        a1->unk50 = a2->unk50;
-        FixedString_FixedString_Move_7c470((char*)&a1->unk58, (char*)&a2->unk58);
-        Take((Str*)&a1->unkB8, (Str*)&a2->unkB8, FixedString_Append_70e50);
-        Take((Str*)&a1->unk4D8, (Str*)&a2->unk4D8, FixedString_Append_71380);
-        Take((Str*)&a1->unk560, (Str*)&a2->unk560, FixedString_Append_70130);
-        a1->unk590 = a2->unk590;
-        a1->unk594 = a2->unk594;
-        a1->unk598 = a2->unk598;
-        a1->unk5A0 = a2->unk5A0;
-        return (long long)a1;
+        FixedString_FixedString_Move_0c6e0((long long*)dst, (long long*)other);
+        dst->unk48 = other->unk48;
+        dst->unk50 = other->unk50;
+        FixedString_FixedString_Move_7c470((char*)&dst->unk58, (char*)&other->unk58);
+        Take((Str*)&dst->unkB8, (Str*)&other->unkB8, FixedString_Append_70e50);
+        Take((Str*)&dst->unk4D8, (Str*)&other->unk4D8, FixedString_Append_71380);
+        Take((Str*)&dst->unk560, (Str*)&other->unk560, FixedString_Append_70130);
+        dst->unk590 = other->unk590;
+        dst->unk594 = other->unk594;
+        dst->unk598 = other->unk598;
+        dst->unk5A0 = other->unk5A0;
+        return (long long)dst;
     } catch (...) {
         throw;
     }

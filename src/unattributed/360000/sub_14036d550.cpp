@@ -6,7 +6,7 @@
 struct AlchemyItem;
 
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
-extern "C" void BGSCreatedObjectManager_DecrementRef(void* param_1, AlchemyItem* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
 extern "C" long long DAT_14219e588;
 
 extern "C" void sub_14036d550(s64* slot /* src: GUESS (low) */) {

@@ -38,11 +38,11 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5bdd0;
-extern "C" void NiPoint2_ctor(void* a1);  // 140259190
+extern "C" void NiPoint2_ctor(void* self);  // 140259190
 extern "C" void* TESDataHandler_GetCellFromWorldCoord(void* mgr, float x, float y, TESWorldSpace* zone, char flag);  // 1401bb480
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" float TESRegionObject_ConvertNormalToAngle(void* a1);  // 140258540
-extern "C" float TESObjectCELL_GetScaleBasedOnLocation(TESObjectCELL* a1, void* a2, unsigned int a3, TESRegionGrassObject* a4);  // 1402c4690
+extern "C" float TESObjectCELL_GetScaleBasedOnLocation(TESObjectCELL* self, void* position, unsigned int regionKey, TESRegionGrassObject* regionGrassObject);  // 1402c4690
 namespace {
 struct Vec2 {
     float x;

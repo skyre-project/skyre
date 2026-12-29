@@ -12,16 +12,16 @@ struct RangeTab {
     int count;
 };
 
-extern "C" RangeEnt* sub_140abd7b0(RangeTab* a1, u64 a2) {
-    RangeEnt* base = a1->data;
-    int n = a1->count;
+extern "C" RangeEnt* sub_140abd7b0(RangeTab* ranges /* src: GUESS (low) */, u64 address /* src: GUESS (low) */) {
+    RangeEnt* base = ranges->data;
+    int n = ranges->count;
     while (n > 0) {
         int h = n / 2;
         RangeEnt* e = &base[h];
-        if (a2 < e->lo) {
+        if (address < e->lo) {
             n = h;
         } else {
-            if (a2 < e->lo + e->len)
+            if (address < e->lo + e->len)
                 return e;
             n += -1 - h;
             base = &base[h + 1];

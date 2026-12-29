@@ -59,11 +59,12 @@ static_assert(sizeof(Struct_140c3c950_v_arr) == 0x10, "Struct_140c3c950_v_arr la
 
 extern "C" void* DAT_143260f70;
 
-extern "C" unsigned long long FixupGlobalReferences(int* a1, char* a2, char* a3, long long a4, char* a5);  // 140c3d380
+extern "C" unsigned long long FixupGlobalReferences(int* fixupSection, char* dataSection, char* fixupFile, long long dataFile, char* sections);  // 140c3d380
 extern "C" void hkNativePackfileUtils_ApplyLocalFixups(char* a1, char* a2, int a3, char* a4, char* a5);  // 140c3d420
 extern "C" long long hkNativePackfileUtils_ApplyGlobalFixups(int* a1, char* a2, char* a3, char* a4, char* a5, char* a6, void* a7);  // 140c3d490
 extern "C" void sub_140c3d680(char* a1, char* a2, int a3, char* a4, char* a5, int a6, int a7);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, int a2, Struct_140c3c950_a3* a3, int a4, void* a5) {
     char* unk40 = (char*)((Struct_140c3c950_a1*)object)->unk40;
     if (object->unk14 <= 0)
@@ -85,13 +86,13 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
     if (count > 0) {
         intptr_t off = 0;
         do {
-            Struct_140c3c950_v15* v15 = (Struct_140c3c950_v15*)((char*)unk18->unk00 + off);
+            Struct_140c3c950_v15* dstHdr = (Struct_140c3c950_v15*)((char*)unk18->unk00 + off);
             char* item = (char*)&((hkPackfileSectionHeader*)unk40)[index];
-            sub_140c3d680(item, (char*)v15, sum, (char*)object, (char*)a3, a2, a4);
+            sub_140c3d680(item, (char*)dstHdr, sum, (char*)object, (char*)a3, a2, a4);
             if (index == object->unk18)
                 a3->unk04 = sum + object->unk1C;
-            hkNativePackfileUtils_ApplyLocalFixups(item, (char*)v15, sum, (char*)object, (char*)a3);
-            sum += v15->unk2C;
+            hkNativePackfileUtils_ApplyLocalFixups(item, (char*)dstHdr, sum, (char*)object, (char*)a3);
+            sum += dstHdr->unk2C;
             ++index;
             unk18 = (Struct_140c3c950_v8*)&a3->unk18;
             off += 0x30;

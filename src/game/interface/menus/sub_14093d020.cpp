@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14093d020_primaryArr) == 0x18, "Struct_14093d020_pri
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" unsigned int BSTArrayBase_PushBackPtr(void* arr, void* pp);  // 14093c300
-extern "C" void BSTArray_RemoveRange_8(BSTEventSource* a1, int idx, unsigned int count);  // 14093ce10
+extern "C" void BSTArray_RemoveRange_8(BSTEventSource* tEventSource, int idx, unsigned int count);  // 14093ce10
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

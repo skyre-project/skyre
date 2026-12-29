@@ -68,7 +68,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" unsigned long long hkpMalleableConstraintData_getWrappedConstraintData(char* a);  // 140b79bc0
 extern "C" unsigned long long hkpRagdollConstraintData_getTwistMotor(char* a);  // 140b657e0
 extern "C" char* hkpPositionConstraintMotor_ctor(void* a);  // 140b79eb0
-extern "C" void hkpLimitedHingeConstraintData_setMotor(char* a1, char* a2);  // 140b64ca0
+extern "C" void hkpLimitedHingeConstraintData_setMotor(char* self, char* motor);  // 140b64ca0
 extern "C" void sub_140b657f0(char* a, char* b);
 extern "C" void sub_140b65810(char* a, char* b);
 extern "C" void sub_140b65840(char* a, char* b);

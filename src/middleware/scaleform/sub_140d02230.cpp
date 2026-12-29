@@ -32,15 +32,15 @@ static_assert(sizeof(Struct_140d02230_p) == 0x40, "Struct_140d02230_p layout");
 extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" float crt_sinf(float);  // 1415a98ee
 
-extern "C" void sub_140d02230(Struct_140d02230_p* a1, float a2) {
+extern "C" void sub_140d02230(Struct_140d02230_p* a1, float angle /* src: GUESS (medium) */) {
     Struct_140d02230_p* p = a1;
     p->unk0C = 0;
     p->unk1C = 0;
     *(unsigned long long*)((Struct_140d02230_p_2*)p)->unk2C = 0;
     *(unsigned long long*)((Struct_140d02230_p_2*)p)->unk34 = 0;
     p->unk3C = 0x3f800000;
-    float c = crt_cosf(a2);
-    float s = crt_sinf(a2);
+    float c = crt_cosf(angle);
+    float s = crt_sinf(angle);
     p->unk00 = c;
     p->unk28 = c;
     p->unk08 = -s;

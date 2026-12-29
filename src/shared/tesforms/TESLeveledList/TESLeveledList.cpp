@@ -114,7 +114,7 @@ struct ContainerExtra {
 };
 
 }
-extern "C" char* TESLeveledList_AddLeveledObject(TESLeveledList* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);  // 1401e8a60
+extern "C" char* TESLeveledList_AddLeveledObject(TESLeveledList* self, unsigned short key, unsigned short a3, long long value, long long extra);  // 1401e8a60
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 namespace {
 struct TagScope_1401ea230 {
@@ -144,7 +144,7 @@ struct PtrSlot {
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, int, int, int);  // 140639f00
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(void*, unsigned long long, int);  // 140639b00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void TESLeveledList_RemoveAllScriptAddedLeveledObjects(char* a1);  // 1401e9ff0
+extern "C" void TESLeveledList_RemoveAllScriptAddedLeveledObjects(char* self);  // 1401e9ff0
 extern "C" TESForm* BGSLoadFormData_GetForm(char* self);  // 140637490
 namespace {
 struct TagScope_1401ea490 {

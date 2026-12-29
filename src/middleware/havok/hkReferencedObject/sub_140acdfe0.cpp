@@ -108,8 +108,9 @@ extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* a, float b, void* 
 extern "C" void hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(void* a, void* b, void* c);  // 140adc8d0
 extern "C" void* hkLifoAllocator_slowBlockFree(void* a, void* b, int c);  // 140aa3430
 
-extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long a2, float value /* src: GUESS (low) */) {
-    int templateIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, a2, -1LL);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long key /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
+    int templateIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, key, -1LL);
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int v6 = (templateIndex + 0x80) & 0xFFFFFF80;
     char* current = (char*)Value->stack.cur;
@@ -170,9 +171,9 @@ extern "C" char** sub_140acdfe0(hkbBehaviorGraph* self, unsigned long long a2, f
     }
 
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v21 = (v6 + 0xF) & 0xFFFFFFF0;
-    if (v6 > result->stack.slabSize || &current[v21] != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == (char*)current)
-        return (char**)hkLifoAllocator_slowBlockFree(result, current, v21);
+    int size = (v6 + 0xF) & 0xFFFFFFF0;
+    if (v6 > result->stack.slabSize || &current[size] != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == (char*)current)
+        return (char**)hkLifoAllocator_slowBlockFree(result, current, size);
     result->stack.cur = current;
     return (char**)result;
 }

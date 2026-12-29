@@ -23,10 +23,10 @@ struct BSStr {
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" int TESDescription_GetDescription(TESDescription* a1, void* a2, void* a3, int a4);  // 1401e1380
+extern "C" int TESDescription_GetDescription(TESDescription* self, void* outStr, void* form, int subRecordType);  // 1401e1380
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void HelpMessageManager_AddHelpMessage(void* a1, void* a2, void* a3, float a4, float a5, int a6);  // 1409311c0
+extern "C" void HelpMessageManager_AddHelpMessage(void* self, void* key1, void* key2, float a4, float a5, int a6);  // 1409311c0
 
 extern "C" char DAT_141b58020[];
 extern "C" float DAT_141b5be6c;

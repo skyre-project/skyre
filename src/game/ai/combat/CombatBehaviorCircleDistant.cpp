@@ -53,13 +53,13 @@ namespace {
 }
 struct Actor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool RollRandomChance(float a1);  // 1404270d0
+extern "C" bool RollRandomChance(float chance);  // 1404270d0
 extern "C" bool CombatController_CheckStraightPath(CombatController* self, float* pos, float f2, float r);  // 1405631b0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" float CombatPath_CalculateSpeed_d9bb0(char* a1, int a2, int a3);  // 1408d9bb0
-extern "C" void* CombatPathUtilities_CreateStraightPath(void* a1, int* a2, float a3, int a4);  // 1408ed500
+extern "C" void* CombatPathUtilities_CreateStraightPath(void* self, int* pos, float a3, int mode);  // 1408ed500
 extern "C" float CombatAIFormulas_CalcCircleAngle(float* a1, float* a2);  // 1408f1ef0
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float DAT_1418121c8;

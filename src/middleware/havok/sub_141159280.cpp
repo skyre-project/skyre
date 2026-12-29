@@ -50,13 +50,13 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkRelocationInfo_dtor(char* a1);  // 140b32080
-extern "C" hkPlatformObjectWriter* hkPlatformObjectWriter_ctor(char* a1, int* a2, void* a3, int a4);  // 140cb9ff0
-extern "C" unsigned int crt_writeData(void* a1, unsigned long long objectId, unsigned long long a5, long long v26, int v27, void* vs0, int flag);  // 14115a210
+extern "C" hkPlatformObjectWriter* hkPlatformObjectWriter_ctor(char* a1, int* layout, void* cache, int flags);  // 140cb9ff0
+extern "C" unsigned int crt_writeData(void* stream, unsigned long long objectId, unsigned long long classId, long long data, int numDataBytes, void* vs0, int flag);  // 14115a210
 extern "C" void hkPlatformObjectWriter_writeObject(void* a, void* b, unsigned long long c, unsigned long long d, void* e);  // 140cba150
 extern "C" void hkPlatformObjectWriter_dtor_ba110(void* a);  // 140cba110
 
 struct Opaque_141159280_a7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned int sub_141159280(long long a1, char* a2, unsigned long long objectId /* src: GUESS (high) (written whole by sub_14115a210) */, unsigned long long a4, unsigned long long a5, char* a6, Opaque_141159280_a7* a7, int a8) {
+extern "C" unsigned int sub_141159280(long long stream /* src: GUESS (medium) */, char* layout /* src: GUESS (medium) */, unsigned long long objectId /* src: GUESS (high) (written whole by sub_14115a210) */, unsigned long long a4, unsigned long long a5, char* a6, Opaque_141159280_a7* cache /* src: GUESS (medium) */, int a8) {
     unsigned long long v47[4];
     ArrData v26arr;
     Writer w;
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_141159280(long long a1, char* a2, unsigned long long
     unsigned int v21;
     int i;
 
-    hkPlatformObjectWriter_ctor((char*)v47, (int*)a2, a7, a8);
+    hkPlatformObjectWriter_ctor((char*)v47, (int*)layout, cache, a8);
     unsigned long long v12 = 0;
     v26arr.data = 0;
     v26arr.size = 0;
@@ -111,8 +111,8 @@ extern "C" unsigned int sub_141159280(long long a1, char* a2, unsigned long long
         } while (v17 < vs[1].size);
     }
 
-    int flag = ((unsigned char)a2[1] != DAT_1420c2889) ? 1 : 0;
-    v21 = crt_writeData((void*)a1, objectId, a5, (long long)v26arr.data, v26arr.size, &vs[0], flag);
+    int flag = ((unsigned char)layout[1] != DAT_1420c2889) ? 1 : 0;
+    v21 = crt_writeData((void*)stream, objectId, a5, (long long)v26arr.data, v26arr.size, &vs[0], flag);
     hkRelocationInfo_dtor((char*)&vs[0]);
 
     w.vt = (void**)hkArrayStreamWriter_vftable;

@@ -76,7 +76,7 @@ static_assert(sizeof(Struct_1402d28e0_ctx) == 0x40, "Struct_1402d28e0_ctx layout
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* DoorTeleportData_GetTeleportPosition(char* a);  // 140191880
-extern "C" bool TESObjectCELL_IsPointInCellExterior(void* a1, void* a2);  // 1402c4b80
+extern "C" bool TESObjectCELL_IsPointInCellExterior(void* self, void* pos);  // 1402c4b80
 extern "C" char* TESObjectREFR_GetTeleport(char* a);  // 140301090
 
 extern "C" void* DAT_1431df268;

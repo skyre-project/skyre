@@ -43,12 +43,12 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" char** BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_108_RemoveFast(char* self, char** outIter, char** elemPtr);  // 140524890: takes a point out; gives the next
 extern "C" bool BSSoundHandle_IsValid(void* self);  // 140cc9730
 extern "C" void BSAudioManager_GetSoundHandleByNumericID(char* self, void* out, unsigned a, unsigned b);  // 140ccb0e0
-extern "C" char BSSoundHandle_SetStaticAttenuation(void* a1, unsigned short a2);  // 140cc9940
+extern "C" char BSSoundHandle_SetStaticAttenuation(void* self, unsigned short a2);  // 140cc9940
 extern "C" bool BSSoundHandle_SetPosition_c99c0(void* p, float a, float b, float c);  // 140cc99c0
-extern "C" char BSSoundHandle_SetVolume(void* a1, float a2);  // 140cc9850
+extern "C" char BSSoundHandle_SetVolume(void* self, float volume);  // 140cc9850
 extern "C" bool BSSoundHandle_IsPlaying(void* p);  // 140cc96e0
 extern "C" unsigned BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
-extern "C" char BSSoundHandle_FadeInPlay(void* a1, unsigned short a2);  // 140cc9e90
+extern "C" char BSSoundHandle_FadeInPlay(void* self, unsigned short a2);  // 140cc9e90
 
 namespace {
 

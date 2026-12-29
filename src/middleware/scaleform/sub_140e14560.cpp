@@ -6,12 +6,12 @@
 extern "C" void GMutexImpl_Unlock(GMutexImpl* self, void* arg);  // 140e14e50
 
 // Waits on handle at +0 if count at +0xC is nonzero; on signaled, bumps count and calls helper.
-extern "C" char sub_140e14560(GMutexImpl* a1, GMutex* a2 /* src: SCALEFORM_SDK (declared GMutex *) */) {
-    if (!a1->unk0C)
+extern "C" char sub_140e14560(GMutexImpl* self /* src: GUESS (medium) */, GMutex* mutex /* src: SCALEFORM_SDK (declared GMutex *) */) {
+    if (!self->unk0C)
         return 0;
-    if (!WaitForSingleObject((HANDLE)a1->unk00, 0)) {
-        ++*(int*)&a1->unk0C;
-        GMutexImpl_Unlock(a1, a2);
+    if (!WaitForSingleObject((HANDLE)self->unk00, 0)) {
+        ++*(int*)&self->unk0C;
+        GMutexImpl_Unlock(self, mutex);
         return 0;
     }
     return 1;

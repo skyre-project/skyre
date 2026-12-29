@@ -6,9 +6,9 @@ extern "C" int DAT_1420d5020;
 extern "C" char str_141ae63c8[];
 extern "C" void bnet_WriteLogLine(unsigned int, int, const char*, wchar_t*, void*);  // 14128c5f0
 
-extern "C" void sub_141374e30(unsigned int a1, wchar_t* a2, ...) {
-    char* va = (char*)&a2 + sizeof(void*);
+extern "C" void sub_141374e30(unsigned int level /* src: GUESS (medium) */, wchar_t* format /* src: GUESS (medium) */, ...) {
+    char* va = (char*)&format + sizeof(void*);
     if (DAT_1420d501a) {
-        bnet_WriteLogLine(a1, g_bnet_WebSocketJob_CheckReceiveFrame_index, str_BDKNetwork, a2, va);
+        bnet_WriteLogLine(level, g_bnet_WebSocketJob_CheckReceiveFrame_index, str_BDKNetwork, format, va);
     }
 }

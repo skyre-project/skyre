@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1414ca1a0_oldVal) == 0x18, "Struct_1414ca1a0_oldVal 
 }
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" void BSTArray_dtor_c6d50(void* a1);  // 1414c6d50
+extern "C" void BSTArray_dtor_c6d50(void* self);  // 1414c6d50
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 

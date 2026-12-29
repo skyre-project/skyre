@@ -25,7 +25,8 @@ extern "C" char DAT_1419c04c8[];
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_140ac1bc0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* a1, Opaque_140ac1bc0_a2* a2, hkTrackerScanSnapshot__Block* a3, hkStringBuf* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* scanSnapshot /* src: GUESS (medium) */, Opaque_140ac1bc0_a2* parentMap /* src: GUESS (medium) */, hkTrackerScanSnapshot__Block* a3, hkStringBuf* a4) {
     struct Lst {
         char* p;
         int n;
@@ -35,18 +36,18 @@ extern "C" long long sub_140ac1bc0(hkTrackerScanSnapshot* a1, Opaque_140ac1bc0_a
     s.n = 0;
     s.f = 0x80000010;
     s.p = s.b;
-    hkScanReportUtil_calcPath(a2, (unsigned long long)a3, &s.p);
+    hkScanReportUtil_calcPath(parentMap, (unsigned long long)a3, &s.p);
     hkStringBuf_clear((char*)a4);
     int v6 = 0;
     long long result = (unsigned)(s.n - 1);
     if (s.n - 1 > 0) {
         long long k = 0;
         do {
-            void* v9 = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk00;
-            void* v10 = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk08;
+            void* block = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk00;
+            void* childBlock = ((Struct_140ac1bc0_p*)(&((unsigned long long*)s.p)[k]))->unk08;
             if (k > 0)
                 hkStringBuf_append((char*)a4, str_Dot_2, -1);
-            const char* v11 = hkScanReportUtil_calcMemberName((char*)a1, v9, v10);
+            const char* v11 = hkScanReportUtil_calcMemberName((char*)scanSnapshot, block, childBlock);
             if (!v11)
                 v11 = "#";
             hkStringBuf_append((char*)a4, v11, -1);

@@ -14,8 +14,8 @@ struct Struct_14014b150_a1 {
 static_assert(sizeof(Struct_14014b150_a1) == 0x30, "Struct_14014b150_a1 layout");
 }
 
-extern "C" bool BGSLocalizedString_GetEquals(void** p1, char* p2);  // 14020d3d0
-extern "C" bool UpdateTaggedString(void** p1, char* p2);  // 14020d150
+extern "C" bool BGSLocalizedString_GetEquals(void** self, char* target);  // 14020d3d0
+extern "C" bool UpdateTaggedString(void** fixedStr, char* str);  // 14020d150
 extern "C" unsigned int DAT_14369a278;
 
 namespace {

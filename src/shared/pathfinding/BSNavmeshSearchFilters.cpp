@@ -207,8 +207,8 @@ struct AllocFunctor {
 }
 static inline float Sqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* a1, unsigned short a2, unsigned long long* a3, float* a4);  // 1411b8e30
-extern "C" float SumAvoidanceShapeWeights(char* a1, const float* a2);  // 1411fe8a0
+extern "C" unsigned char BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(char* self, unsigned short a2, unsigned long long* visitorRef, float* accum);  // 1411b8e30
+extern "C" float SumAvoidanceShapeWeights(char* shapeList, const float* point);  // 1411fe8a0
 namespace {
 inline bool EntryMatches(const char* eArg, const char* a2Arg) {
     Struct_1411fee00_EntryMatches_a2* a2 = (Struct_1411fee00_EntryMatches_a2*)a2Arg;

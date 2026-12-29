@@ -61,10 +61,10 @@ extern "C" void** DAT_143258408;
 extern "C" unsigned int DAT_143258418;
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);  // 140905220
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" long long ReleaseGFxValueArray(char* entries, long long count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
-extern "C" void MessageBoxMenu_RemoveMessageFromQueue(void* a1, void* a2);  // 140963410
+extern "C" void MessageBoxMenu_RemoveMessageFromQueue(void* self, void* message);  // 140963410
 // 140963410
 struct GFxValue;
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830

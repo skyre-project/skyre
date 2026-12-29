@@ -39,14 +39,14 @@ typedef unsigned long long u64;
 
 extern "C" void* MemoryManager_Allocate_0b9f0(u64 size);  // 14010b9f0
 extern "C" JsonNode* std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(void* self);  // 140a7e4d0
-extern "C" char* GetLastSegmentedElement(char* a1);  // 140a81a30
+extern "C" char* GetLastSegmentedElement(char* container);  // 140a81a30
 extern "C" char Json_Reader_readToken(char* a1, char* tok);  // 140a8c060
 extern "C" char Json_Reader_readValue(char* a1);  // 140a8cae0
-extern "C" char Json_Reader_recoverFromError(char* a1, int a2);  // 140a8d260
+extern "C" char Json_Reader_recoverFromError(char* self, int skipUntilToken);  // 140a8d260
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, u64 n);  // 14010d1b0
 extern "C" long long* std_string_ctor_0cb60(long long* self, const char* s);  // 14010cb60
 extern "C" char Json_Reader_decodeString_831d0(char* a1, char* tok, void* decoded);  // 140a831d0
-extern "C" char Json_Reader_decodeNumber_828b0(char* a1, char* tok, void* decoded);  // 140a828b0
+extern "C" char Json_Reader_decodeNumber_828b0(char* parser, char* tok, void* decoded);  // 140a828b0
 extern "C" long long* Json_Value_asString(char* value, long long* out);  // 140a80c60
 extern "C" void* Json_Value_find(void* value, const char* key, const char* end);  // 140a844e0
 extern "C" void* Json_Value_resolveReference_8e340(void* value, const char* key, const char* end);  // 140a8e340
@@ -130,9 +130,9 @@ inline void swapPayload(JVal* a, JVal* b) {
 }
 }
 
-extern "C" char sub_140a8b2d0(char* a1, Struct_140a8b2d0_a2* a2) {
-#define CUR() ((JVal*)GetLastSegmentedElement(a1))
-#define BEGIN (*(const char**)&((Struct_140a8b2d0_a1*)a1)->unk70)
+extern "C" char sub_140a8b2d0(char* self /* src: GUESS (medium) */, Struct_140a8b2d0_a2* tok /* src: GUESS (low) */) {
+#define CUR() ((JVal*)GetLastSegmentedElement(self))
+#define BEGIN (*(const char**)&((Struct_140a8b2d0_a1*)self)->unk70)
     JStr name;
     name.init();
     JVal init;
@@ -151,16 +151,16 @@ extern "C" char sub_140a8b2d0(char* a1, Struct_140a8b2d0_a2* a2) {
         init.v.p = map;
     }
     swapPayload(CUR(), &init);
-    CUR()->start_ = (const char*)a2->unk08 - BEGIN;
+    CUR()->start_ = (const char*)tok->unk08 - BEGIN;
 
     Tok tokName;
     for (;;) {
-        if (!Json_Reader_readToken(a1, (char*)&tokName)) goto missing_brace;
+        if (!Json_Reader_readToken(self, (char*)&tokName)) goto missing_brace;
         {
             char ok = 1;
             if (tokName.type == 12) {
                 while (ok) {
-                    ok = Json_Reader_readToken(a1, (char*)&tokName);
+                    ok = Json_Reader_readToken(self, (char*)&tokName);
                     if (tokName.type != 12) {
                         if (!ok) break;
                         goto have_name_token;
@@ -173,18 +173,18 @@ extern "C" char sub_140a8b2d0(char* a1, Struct_140a8b2d0_a2* a2) {
         if (tokName.type == 2 && !name.size) break;
         std_string_assign_0d1b0((long long*)&name, str_Empty_19, 0);
         if (tokName.type == 5) {
-            if (!Json_Reader_decodeString_831d0(a1, (char*)&tokName, &name))
-                return Json_Reader_recoverFromError(a1, 2);
+            if (!Json_Reader_decodeString_831d0(self, (char*)&tokName, &name))
+                return Json_Reader_recoverFromError(self, 2);
         } else {
-            if (tokName.type != 6 || !((Struct_140a8b2d0_a1*)a1)->unkBB) goto missing_brace;
+            if (tokName.type != 6 || !((Struct_140a8b2d0_a1*)self)->unkBB) goto missing_brace;
             JVal numberName;
             numberName.type_ = 0;
             numberName.allocated_ = 0;
             numberName.comments_ = 0;
             numberName.start_ = 0;
             numberName.limit_ = 0;
-            if (!Json_Reader_decodeNumber_828b0(a1, (char*)&tokName, &numberName))
-                return Json_Reader_recoverFromError(a1, 2);
+            if (!Json_Reader_decodeNumber_828b0(self, (char*)&tokName, &numberName))
+                return Json_Reader_recoverFromError(self, 2);
             JStr tmp;
             JStr* r = (JStr*)Json_Value_asString((char*)&numberName, (long long*)&tmp);
             if (&name != r) {
@@ -197,10 +197,10 @@ extern "C" char sub_140a8b2d0(char* a1, Struct_140a8b2d0_a2* a2) {
         }
         {
             Tok colon;
-            if (!Json_Reader_readToken(a1, (char*)&colon) || colon.type != 0xB) {
+            if (!Json_Reader_readToken(self, (char*)&colon) || colon.type != 0xB) {
                 Msg m("Missing ':' after object member name", 0x24);
-                Json_Reader_addError(a1, &m.s, &colon, 0);
-                return Json_Reader_recoverFromError(a1, 2);
+                Json_Reader_addError(self, &m.s, &colon, 0);
+                return Json_Reader_recoverFromError(self, 2);
             }
         }
         {
@@ -208,39 +208,39 @@ extern "C" char sub_140a8b2d0(char* a1, Struct_140a8b2d0_a2* a2) {
             const char* kp = name.data();
             void* member = Json_Value_resolveReference_8e340(CUR(), kp, kp + len);
             // nodes_.push(&member)
-            u64 off = ((Struct_140a8b2d0_a1*)a1)->unk18;
-            u64 sz = ((Struct_140a8b2d0_a1*)a1)->unk20;
-            if (!((off + sz) & 1) && ((Struct_140a8b2d0_a1*)a1)->unk10 <= (sz + 2) >> 1) {
-                std_deque_Json_Value_Growmap(a1, 1);
-                off = ((Struct_140a8b2d0_a1*)a1)->unk18;
+            u64 off = ((Struct_140a8b2d0_a1*)self)->unk18;
+            u64 sz = ((Struct_140a8b2d0_a1*)self)->unk20;
+            if (!((off + sz) & 1) && ((Struct_140a8b2d0_a1*)self)->unk10 <= (sz + 2) >> 1) {
+                std_deque_Json_Value_Growmap(self, 1);
+                off = ((Struct_140a8b2d0_a1*)self)->unk18;
             }
-            off = off & (2 * ((Struct_140a8b2d0_a1*)a1)->unk10 - 1);
-            ((Struct_140a8b2d0_a1*)a1)->unk18 = off;
-            u64 pos = off + ((Struct_140a8b2d0_a1*)a1)->unk20;
-            u64 blk = (pos >> 1) & (((Struct_140a8b2d0_a1*)a1)->unk10 - 1);
-            u64* map = (u64*)((Struct_140a8b2d0_a1*)a1)->unk08;
+            off = off & (2 * ((Struct_140a8b2d0_a1*)self)->unk10 - 1);
+            ((Struct_140a8b2d0_a1*)self)->unk18 = off;
+            u64 pos = off + ((Struct_140a8b2d0_a1*)self)->unk20;
+            u64 blk = (pos >> 1) & (((Struct_140a8b2d0_a1*)self)->unk10 - 1);
+            u64* map = (u64*)((Struct_140a8b2d0_a1*)self)->unk08;
             if (!map[blk]) {
-                *(u64*)((u64)((Struct_140a8b2d0_a1*)a1)->unk08 + 8 * blk) = (u64)MemoryManager_Allocate_0b9f0(0x10);
-                map = (u64*)((Struct_140a8b2d0_a1*)a1)->unk08;
+                *(u64*)((u64)((Struct_140a8b2d0_a1*)self)->unk08 + 8 * blk) = (u64)MemoryManager_Allocate_0b9f0(0x10);
+                map = (u64*)((Struct_140a8b2d0_a1*)self)->unk08;
             }
             ((u64*)map[blk])[pos & 1] = (u64)member;
-            ++((Struct_140a8b2d0_a1*)a1)->unk20;
-            char vok = Json_Reader_readValue(a1);
-            if ((((Struct_140a8b2d0_a1*)a1)->unk20)-- == 1) ((Struct_140a8b2d0_a1*)a1)->unk18 = 0;
-            if (!vok) return Json_Reader_recoverFromError(a1, 2);
+            ++((Struct_140a8b2d0_a1*)self)->unk20;
+            char vok = Json_Reader_readValue(self);
+            if ((((Struct_140a8b2d0_a1*)self)->unk20)-- == 1) ((Struct_140a8b2d0_a1*)self)->unk18 = 0;
+            if (!vok) return Json_Reader_recoverFromError(self, 2);
         }
         {
             Tok comma;
-            if (!Json_Reader_readToken(a1, (char*)&comma) || ((unsigned)(comma.type - 2) & 0xFFFFFFF5u) != 0 ||
+            if (!Json_Reader_readToken(self, (char*)&comma) || ((unsigned)(comma.type - 2) & 0xFFFFFFF5u) != 0 ||
                 comma.type == 4) {
                 Msg m("Missing ',' or '}' in object declaration", 0x28);
-                Json_Reader_addError(a1, &m.s, &comma, 0);
-                return Json_Reader_recoverFromError(a1, 2);
+                Json_Reader_addError(self, &m.s, &comma, 0);
+                return Json_Reader_recoverFromError(self, 2);
             }
             char i = 1;
             while (comma.type == 12) {
                 if (!i) break;
-                i = Json_Reader_readToken(a1, (char*)&comma);
+                i = Json_Reader_readToken(self, (char*)&comma);
             }
             if (comma.type == 2) return 1;
         }
@@ -249,8 +249,8 @@ extern "C" char sub_140a8b2d0(char* a1, Struct_140a8b2d0_a2* a2) {
 
 missing_brace: {
     Msg m("Missing '}' or object member name", 0x21);
-    Json_Reader_addError(a1, &m.s, &tokName, 0);
-    return Json_Reader_recoverFromError(a1, 2);
+    Json_Reader_addError(self, &m.s, &tokName, 0);
+    return Json_Reader_recoverFromError(self, 2);
 }
 #undef CUR
 #undef BEGIN

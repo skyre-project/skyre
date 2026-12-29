@@ -30,11 +30,11 @@ struct Opaque_14151e890_node;
 struct Opaque_1414ea2d0_slot;
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" long long NiPointer_BSShaderAccumulator_dtor(volatile long** a1);  // 140202350
+extern "C" long long NiPointer_BSShaderAccumulator_dtor(volatile long** refHolder);  // 140202350
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" int NiStream_RegisterLoader(const char* name, void* createFn);  // 140ee5570
-extern "C" void* BSIStream_ctor_e46b0(void* a1, const char* a2, void* a3);  // 140fe46b0
+extern "C" void* BSIStream_ctor_e46b0(void* self, const char* name, void* a3);  // 140fe46b0
 extern "C" void BSIStream_dtor(void** self);  // 140fe48a0
 extern "C" void* BSFadeNode_Create();  // 1414e5990
 extern "C" void BSFadeNode_SetupSettings();  // 1414e6ec0
@@ -43,49 +43,49 @@ extern "C" void* BSTreeNode_Create();  // 1414e98d0
 extern "C" void sub_1414ec060();
 extern "C" unsigned long long BSShaderManager_GetTexture(char* Source, char a2, void** a3, char a4);  // 1414ec0a0
 extern "C" char* sub_1414ed1b0(char* a);
-extern "C" void* ImageSpaceManager_ctor(void* a1);  // 1414ed370
+extern "C" void* ImageSpaceManager_ctor(void* self);  // 1414ed370
 extern "C" void* BSLightingShaderProperty_CreateObject();  // 1415187c0
 extern "C" void BSLightingShaderProperty_InitINISettings();  // 141519140
 extern "C" void* BSGrassShaderProperty_CreateObject();  // 14151d6e0
 extern "C" void** BSShaderAccumulator_ctor(void** p, unsigned long long param_2, unsigned long long param_3, unsigned long long param_4);  // 14151dea0
 extern "C" void BSShaderAccumulator_RegisterObject();  // 14151e4e0
-extern "C" char BSSimpleList_PushBack(char* a1, Opaque_14151e890_node* a2);
+extern "C" char BSSimpleList_PushBack(char* list, Opaque_14151e890_node* node);
 extern "C" bool ReturnTrue_1e930();  // 14151e930
-extern "C" char BSShaderAccumulator_FinishAccumulatingAppendLitPassesUngrouped(char* a1, void* a2, unsigned int* a3);  // 14151e940
-extern "C" char BSShaderAccumulator_RegisterObject_LocalMap(void* a1, void* a2, void* a3);  // 14151e9c0
-extern "C" char BSShaderAccumulator_FinishAccumulatingAppendWaterFogPasses(void* a1, void* a2, void* a3);  // 14151eba0
-extern "C" char BSShaderAccumulator_FinishAccumulatingAppendPasses(void* a1, void* a2, void* a3);  // 14151ec10
-extern "C" char BSShaderAccumulator_FinishAccumulatingAppendLitPassesGroupsOnly(char* a1, Opaque_14151ed40_arg2* a2, char* a3);
-extern "C" char BSShaderAccumulator_RenderOcclusionPasses(BSShaderAccumulator* a1, BSGeometry* a2, BSShaderProperty* a3);  // 14151edd0
-extern "C" long long BSShaderAccumulator_FinishAccumulatingDefaultMode(BSShaderAccumulator* a1, unsigned int a2);  // 14151ee60
+extern "C" char BSShaderAccumulator_FinishAccumulatingAppendLitPassesUngrouped(char* self, void* a2, unsigned int* a3);  // 14151e940
+extern "C" char BSShaderAccumulator_RegisterObject_LocalMap(void* self, void* a2, void* a3);  // 14151e9c0
+extern "C" char BSShaderAccumulator_FinishAccumulatingAppendWaterFogPasses(void* self, void* a2, void* source);  // 14151eba0
+extern "C" char BSShaderAccumulator_FinishAccumulatingAppendPasses(void* self, void* geometry, void* shaderProp);  // 14151ec10
+extern "C" char BSShaderAccumulator_FinishAccumulatingAppendLitPassesGroupsOnly(char* self, Opaque_14151ed40_arg2* a2, char* target);
+extern "C" char BSShaderAccumulator_RenderOcclusionPasses(BSShaderAccumulator* self, BSGeometry* geometry, BSShaderProperty* property);  // 14151edd0
+extern "C" long long BSShaderAccumulator_FinishAccumulatingDefaultMode(BSShaderAccumulator* self, unsigned int a2);  // 14151ee60
 extern "C" void BSShaderAccumulator_RenderBatchPass();  // 1415200d0
-extern "C" void FinishAccumulatingMode20_LodLandscapePass(Struct_1415205c0* a1);
+extern "C" void FinishAccumulatingMode20_LodLandscapePass(Struct_1415205c0* self);
 extern "C" void EmptyFunction_20600();  // 141520600
-extern "C" long long BSShaderAccumulator_FinishAccumulatingMode24(char* a1);  // 141520610
-extern "C" void BSShaderAccumulator_FinishAccumulatingSharedModes(BSShaderAccumulator* a1, unsigned int a2);  // 1415206a0
-extern "C" __int64 BSShaderAccumulator_RenderGeometryGroups(BSShaderAccumulator* a1, unsigned int a2);  // 141520830
-extern "C" long long FinishAccumulatingMode28_PrecipitationOcclusionMap(BSShaderAccumulator* a1, int a2);  // 141520900
-extern "C" void* BSGrassShader_ctor(void* a1);  // 141522440
+extern "C" long long BSShaderAccumulator_FinishAccumulatingMode24(char* self);  // 141520610
+extern "C" void BSShaderAccumulator_FinishAccumulatingSharedModes(BSShaderAccumulator* self, unsigned int flags);  // 1415206a0
+extern "C" __int64 BSShaderAccumulator_RenderGeometryGroups(BSShaderAccumulator* self, unsigned int renderFlags);  // 141520830
+extern "C" long long FinishAccumulatingMode28_PrecipitationOcclusionMap(BSShaderAccumulator* self, int a2);  // 141520900
+extern "C" void* BSGrassShader_ctor(void* self);  // 141522440
 extern "C" void* BSEffectShaderProperty_CreateObject();  // 141529900
 extern "C" void* BSWaterShaderProperty_Create();  // 14152d3c0
-extern "C" void* BSBloodSplatterShader_ctor(void* a1);  // 14152db90
+extern "C" void* BSBloodSplatterShader_ctor(void* self);  // 14152db90
 extern "C" unsigned* sub_1415308a0(unsigned* v);
 extern "C" char* sub_141530940(char* a, char* b);
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
-extern "C" void* BSVolumetricLightingEffect_Initialize(char* a1, char* a2);  // 141530f10
+extern "C" void* BSVolumetricLightingEffect_Initialize(char* self, char* ctx);  // 141530f10
 extern "C" void* BSShaderTextureSet_Create();  // 14153b520
-extern "C" void* BSWaterShader_ctor(void* a1);  // 14154d080
-extern "C" void* BSSkyShader_ctor(void* a1);  // 1415520e0
+extern "C" void* BSWaterShader_ctor(void* self);  // 14154d080
+extern "C" void* BSSkyShader_ctor(void* self);  // 1415520e0
 extern "C" void* BSSkyShaderProperty_Create();  // 1415537b0
-extern "C" void* BSEffectShader_ctor(void* a1);  // 141556690
-extern "C" void* BSDistantTreeShader_ctor(void* a1);  // 141558ed0
+extern "C" void* BSEffectShader_ctor(void* self);  // 141556690
+extern "C" void* BSDistantTreeShader_ctor(void* self);  // 141558ed0
 extern "C" unsigned int sub_1415606b0();
-extern "C" void* sub_141562410(void* a1);
-extern "C" void* BSUtilityShader_ctor(void* a1);  // 141566460
+extern "C" void* sub_141562410(void* self);
+extern "C" void* BSUtilityShader_ctor(void* self);  // 141566460
 extern "C" void* BSOrderedNode_Create();  // 141570910
 extern "C" void BSLight_InitSDM();  // 1415769d0
-extern "C" void BSShader_LoadShaders(void* a1, void* a2);  // 141578f50
-extern "C" void* BSParticleShader_ctor(void* a1);  // 1415797f0
+extern "C" void BSShader_LoadShaders(void* self, void* stream);  // 141578f50
+extern "C" void* BSParticleShader_ctor(void* self);  // 1415797f0
 extern "C" void* BSLightingShaderPropertyFloatController_Create();  // 14157af50
 extern "C" void* BSLightingShaderPropertyUShortController_Create();  // 14157b470
 extern "C" void* BSLightingShaderPropertyColorController_Create();  // 14157ba60

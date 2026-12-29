@@ -108,7 +108,7 @@ static_assert(sizeof(Struct_140474c00_DAT_1431eae18) == 0x18, "Struct_140474c00_
 }
 // Opaque_140474c00_factoryRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140474c00_factoryRef;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* param_1, clib::BSFixedString* param_2, long long* param_3);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -157,12 +157,12 @@ struct TESObjectREFR;
 struct Actor;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void BGSAIOperationsMeter_LogPathing(char* a);  // 140447920
-extern "C" void BGSProcessContext_SetNodeSucceeded(char* a1);  // 1404965e0
+extern "C" void BGSProcessContext_SetNodeSucceeded(char* self);  // 1404965e0
 extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" char Actor_IsMidAction(Actor* self);  // 1406cba30
-extern "C" void BSPathingGoal_SetFaceTarget(char* a1, int* a2);  // 1411cb0e0
+extern "C" void BSPathingGoal_SetFaceTarget(char* self, int* params);  // 1411cb0e0
 extern "C" float DAT_1420ced88;
 extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
@@ -256,7 +256,7 @@ struct Struct_1404751f0_offsetNode {
 static_assert(sizeof(Struct_1404751f0_offsetNode) == 0x18, "Struct_1404751f0_offsetNode layout");
 }
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, char* n);  // 140467bc0
-extern "C" char* PathingRequestFlyHover_ctor(char* a1);  // 1404f60c0
+extern "C" char* PathingRequestFlyHover_ctor(char* self);  // 1404f60c0
 // 1411cb0e0
 namespace {
 

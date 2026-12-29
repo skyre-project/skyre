@@ -154,7 +154,7 @@ struct Opaque_1409d92a0_found;
 struct Opaque_1409d92a0_sinkField;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned char SkyrimVM_IsFrozen(SkyrimVM* self /* src: GUESS (high) */);  // 1409daf60
-extern "C" long long SkyrimVM_DispatchFunctors(SkyrimVM* self, char* p1, char* p2, char* lock, float t);  // 1409e7df0
+extern "C" long long SkyrimVM_DispatchFunctors(SkyrimVM* self, char* srcQueue, char* dstQueue, char* lock, float t);  // 1409e7df0
 extern "C" float DAT_1420bca58;
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" float DAT_1420ccad4;
@@ -230,7 +230,7 @@ struct Entry {
 extern "C" __declspec(dllimport) unsigned long GetCurrentThreadId(void);
 extern "C" unsigned int DAT_14369a278;
 extern "C" bool SkyrimVM_PushWaitCall(clib::BSTArray<void>* heap, char* elem);  // 1409f1c30
-extern "C" unsigned int SkyrimVM_GetTimeOutsideMenus(SkyrimVM* a1);  // 1409e36f0
+extern "C" unsigned int SkyrimVM_GetTimeOutsideMenus(SkyrimVM* self);  // 1409e36f0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 namespace {
 struct TagScope_1409d8e40 {
@@ -245,7 +245,7 @@ struct Args {
     volatile long* p;
 };
 }
-extern "C" float Calendar_GetDaysPassedExact(void* a1);  // 140646020
+extern "C" float Calendar_GetDaysPassedExact(void* self);  // 140646020
 extern "C" float DAT_14186a100;
 extern "C" float DAT_141b5bffc;
 extern "C" void* DAT_1421a05d0;
@@ -384,7 +384,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" float DAT_1418d56d0;
 extern "C" float DAT_1419929d0;
-extern "C" unsigned SkyrimVM_GetCurrentVMDaysPassed(SkyrimVM* a1);  // 1409e37f0
+extern "C" unsigned SkyrimVM_GetCurrentVMDaysPassed(SkyrimVM* self);  // 1409e37f0
 namespace {
 struct TagScope_1409d96a0 {
     unsigned saved;
@@ -438,7 +438,7 @@ struct AllocFunctor {
     ~AllocFunctor() { vt = BSTArrayBase_IAllocatorFunctor_vftable; }
 };
 }
-extern "C" void BSTArrayBase_ReleaseAndRemoveRange(char* self, unsigned int a2, unsigned int a3);  // 1409f7560
+extern "C" void BSTArrayBase_ReleaseAndRemoveRange(char* self, unsigned int startIdx, unsigned int count);  // 1409f7560
 namespace {
 
 struct TagScope_1409d9fa0 {
@@ -632,10 +632,10 @@ struct Struct_1409da5f0_mem {
 };
 static_assert(sizeof(Struct_1409da5f0_mem) == 0x68, "Struct_1409da5f0_mem layout");
 }
-extern "C" unsigned char SkyrimVM_InventoryFilter_PassesFilter(clib::BSTScatterTable* a1, unsigned long long* a2, volatile long** a3);  // 1409f1430
+extern "C" unsigned char SkyrimVM_InventoryFilter_PassesFilter(clib::BSTScatterTable* self, unsigned long long* key, volatile long** outRef);  // 1409f1430
 extern "C" void BSTHashMap_dtor_9c8f0(char* self);  // 14029c8f0
-extern "C" char BSScatterTable_Insert_ebc00(void* a1, unsigned long long* a2, volatile long** a3);  // 1409ebc00
-extern "C" char BSTHashSet_Insert(char* a1, unsigned* a2);  // 14029c0b0
+extern "C" char BSScatterTable_Insert_ebc00(void* self, unsigned long long* key, volatile long** value);  // 1409ebc00
+extern "C" char BSTHashSet_Insert(char* a1, unsigned* key);  // 14029c0b0
 extern "C" char DAT_14207b758[];
 namespace {
 struct SpinLockGuard_1409da5f0 {
@@ -745,7 +745,7 @@ extern "C" void sub_140ebb440(void* self);
 extern "C" void sub_1409bc370(void* self);
 // sub_1406e5790: tail-calls sub_1409d8440(DAT_1421a36e0, 0.0f /*xmm1*/).
 struct SkyrimVM;
-extern "C" long long SkyrimVM_DispatchRenderSafeCalls(char* a1, float a2);  // 1409d8440
+extern "C" long long SkyrimVM_DispatchRenderSafeCalls(char* self, float a2);  // 1409d8440
 struct TESForm;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
@@ -913,7 +913,7 @@ struct SingleBoolArg {
 }
 struct SkyrimVM_1409ef718;
 struct Opaque_1409ef718_a1;
-extern "C" SkyrimVM_1409ef718* SkyrimVM_dtor_f0d90(void* a1, char a2);  // 1409f0d90
+extern "C" SkyrimVM_1409ef718* SkyrimVM_dtor_f0d90(void* self, char deleteFlags);  // 1409f0d90
 struct SkyrimVM_1409ef7b4;
 struct Opaque_1409ef7b4_a1;
 struct SkyrimVM_1409ef7e4;
@@ -929,7 +929,7 @@ struct Opaque_1409ef910_a1;
 struct SkyrimVM_1409ef934;
 struct Opaque_1409ef934_a1;
 extern "C" float DAT_1420bca70;
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" void sub_1409e88c0();
 extern "C" long long DAT_1420ac3f8;
 extern "C" long long DAT_1420abc78;
@@ -1263,7 +1263,7 @@ struct Struct_1409e6b70_set1 {
 static_assert(sizeof(Struct_1409e6b70_set1) == 0xC, "Struct_1409e6b70_set1 layout");
 }
 extern "C" bool SkyrimScript_ReadFormIDFromSave(BSMemStorage* a1, int* a2);  // 1409cfa00
-extern "C" void* sub_1409f1130(void* a1, unsigned int a2);
+extern "C" void* sub_1409f1130(void* a1, unsigned int count);
 namespace {
 
 struct SpinLockGuard_1409e6b70 {

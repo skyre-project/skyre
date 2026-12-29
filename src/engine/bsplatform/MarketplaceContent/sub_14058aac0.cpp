@@ -20,12 +20,12 @@ struct BSStr {
 
 extern "C" char DAT_141b58020[];
 
-extern "C" void MarketplaceContent_UpdateFromUserContent(MarketplaceContent* a1, MarketplaceContentRecord* a2);  // 14058a1c0
+extern "C" void MarketplaceContent_UpdateFromUserContent(MarketplaceContent* content, MarketplaceContentRecord* record);  // 14058a1c0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept;  // 1415bdb80
 extern "C" void* MarketplaceContent_ctor_bde20(char* p1, long long* p2, void* p3, void* p4);  // 1415bde20
 extern "C" bool MarketplaceContent_RefreshFromLookup(void* self);  // 1415bd060
-extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(void* a2, void* scrap);  // 14058b1d0
+extern "C" void BSPlatform_BSUserContent_FillMarketplaceContent(void* self, void* scrap);  // 14058b1d0
 extern "C" void MarketplaceContent_NotifyChanged(MarketplaceContent* scrap);  // 14058c530
 
 namespace {

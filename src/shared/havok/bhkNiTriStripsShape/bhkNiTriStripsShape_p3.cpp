@@ -42,8 +42,8 @@ static_assert(sizeof(Struct_141083d50_ShapeObj_src) == 0x48, "Struct_141083d50_S
 }
 
 extern "C" char* hkpShapeCollection_ctor(char* a, char* b, char* c);  // 140b49230
-extern "C" unsigned int NiTLargeObjectArray_SetAt(void* a1, unsigned int a2, void* a3);  // 141084eb0
-extern "C" char NiTLargeObjectArray_SetSize(void* a1, unsigned int a2);  // 141084fb0
+extern "C" unsigned int NiTLargeObjectArray_SetAt(void* self, unsigned int index, void* src);  // 141084eb0
+extern "C" char NiTLargeObjectArray_SetSize(void* self, unsigned int newCount);  // 141084fb0
 extern "C" char vtbl_141a83b28[];
 extern "C" char vtbl_141a83b38[];
 extern "C" char vtbl_141a83bb0[];

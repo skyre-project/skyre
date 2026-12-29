@@ -11,7 +11,7 @@ extern "C" char str_141a3e410[];
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
-extern "C" uint16_t* GHashSetBase_add_17770(long long* a1, long long a2, uint16_t** a3, unsigned long long a4);  // 140e17770
+extern "C" uint16_t* GHashSetBase_add_17770(long long* a1, long long heapOwner, uint16_t** keyValuePair, unsigned long long hashValue);  // 140e17770
 
 namespace {
 struct PtrPair {

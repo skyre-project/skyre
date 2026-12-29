@@ -13,9 +13,9 @@ extern "C" char DAT_141a23588[];
 extern "C" void* GASFnCall_dtor(char* self);  // 140cf3380
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
+extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
 
 namespace {
 struct CtxGuard {
@@ -30,7 +30,7 @@ struct CtxGuard {
 };
 }
 
-extern "C" void sub_140d0da30(GASValue* a1, GASEnvironment* a2, GASObjectInterface* a3, GASValue* a4) {
+extern "C" void sub_140d0da30(GASValue* a1, GASEnvironment* a2, GASObjectInterface* a3, GASValue* newVal /* src: GUESS (low) */) {
     if (a1->T == 9 && a2) {
         Struct_140d0da30* obj = (Struct_140d0da30*)a1->unk08;
         if (obj->unk38) {
@@ -42,7 +42,7 @@ extern "C" void sub_140d0da30(GASValue* a1, GASEnvironment* a2, GASObjectInterfa
                 GASPagedStack_GASValue_32_PushPage((long long*)&(void*)a2->Stack);
                 p = (char*)(void*)a2->Stack;
             }
-            GASValue_ctor_0b700(p, (char*)a4);
+            GASValue_ctor_0b700(p, (char*)newVal);
             int edx = a2->Stack_Pages_Size;
             Struct_140d0da30* r8 = (Struct_140d0da30*)a1->unk08;
             long long rcx = (long long)(void*)a2->Stack - (long long)(uint64_t)a2->Stack_pPageStart;

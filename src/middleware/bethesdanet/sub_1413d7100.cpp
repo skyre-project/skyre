@@ -12,12 +12,12 @@ static_assert(sizeof(Struct_1413d7100_a1) == 0x18, "Struct_1413d7100_a1 layout")
 }
 extern "C" void bnet_FormatText_Thunk();  // 14128f170
 
-extern "C" void* sub_1413d7100(Struct_1413d7100_a1* self /* src: GUESS (medium) */, const char* a2, ...) {
+extern "C" void* sub_1413d7100(Struct_1413d7100_a1* self /* src: GUESS (medium) */, const char* format /* src: GUESS (medium) */, ...) {
     typedef int (*FmtFn)(char*, unsigned, const char*, char**);
-    char* ap = (char*)&a2 + sizeof(void*);
-    int unk08 = ((FmtFn)bnet_FormatText_Thunk)(nullptr, 0, a2, &ap);
+    char* ap = (char*)&format + sizeof(void*);
+    int unk08 = ((FmtFn)bnet_FormatText_Thunk)(nullptr, 0, format, &ap);
     if (unk08 >= 0) {
-        unk08 = ((FmtFn)bnet_FormatText_Thunk)((char*)&self->unk10, 0x3c, a2, &ap);
+        unk08 = ((FmtFn)bnet_FormatText_Thunk)((char*)&self->unk10, 0x3c, format, &ap);
         if (unk08 >= 0 && (unsigned long long)(long long)unk08 <= 0x3b) {
             self->unk08 = unk08;
             return self;

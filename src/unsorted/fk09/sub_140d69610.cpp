@@ -69,13 +69,13 @@ struct StringBuffer {
 
 extern "C" char* GStringBuffer_ctor_fcaa0(GStringBuffer* a, GMemoryHeap* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(GStringBuffer* a);
-extern "C" void* GASStringManager_CreateStringNode_0a130(void* p1, void* p2, unsigned long long p3);  // 140d0a130
-extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 a1, const char* a2, ...);  // 140d0a640
+extern "C" void* GASStringManager_CreateStringNode_0a130(void* self, void* str, unsigned long long len);  // 140d0a130
+extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 self, const char* format, ...);  // 140d0a640
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(void* self);
 extern "C" void GASFnCall_ThisPtrError(void* a, const void* b, int aw3, int aw4);  // 140d0dd80
-extern "C" void GASArrayObject_JoinToString(const void* a1, void* a2, GStringBuffer* a3, const char* a4);  // 140d6c910
+extern "C" void GASArrayObject_JoinToString(const void* self, void* environment, GStringBuffer* buffer, const char* separator);  // 140d6c910
 
 extern "C" char DAT_141b58020[];
 

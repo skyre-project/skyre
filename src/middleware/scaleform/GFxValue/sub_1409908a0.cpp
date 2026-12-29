@@ -14,13 +14,13 @@ struct Struct_GFxStrTemp_node {
 };
 }
 
-extern "C" long long UISaveLoadManager_SetEntryListCallback(char* a1);  // 140990d80
+extern "C" long long UISaveLoadManager_SetEntryListCallback(char* args);  // 140990d80
 extern "C" unsigned int UISaveLoadManager_SaveListChanged();  // 140990dd0
 extern "C" void sub_140990e00(char* a);
 extern "C" void sub_140990e10(char* a);
-extern "C" __int64 sub_140990e20(char* a1);
+extern "C" __int64 sub_140990e20(char* self);
 extern "C" void sub_140990e90(char* a);
-extern "C" char UISaveLoadManager_SaveGameCallback(char* a1);  // 140990ea0
+extern "C" char UISaveLoadManager_SaveGameCallback(char* self);  // 140990ea0
 extern "C" void sub_140990f20(char* a);
 extern "C" void sub_140990f30(char* a);
 extern "C" void sub_140990f40(char* a);

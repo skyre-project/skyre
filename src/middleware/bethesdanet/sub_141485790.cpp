@@ -66,7 +66,7 @@ struct M128DU {
 };
 
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" long long bnet_SecureSocket_ReportError_Decrypt(void* a1, long long a2, void* a3);  // 141486650
+extern "C" long long bnet_SecureSocket_ReportError_Decrypt(void* socketTask, long long a2, void* text);  // 141486650
 extern "C" long long SecureSocketStream_DecryptMessage(void* a1);  // 141483510
 
 extern "C" void* DAT_143356368;
@@ -100,20 +100,21 @@ static_assert(offsetof(StackRecord2, f18) == 0x18, "StackRecord2 layout");
 static_assert(offsetof(StackRecord2, f240) == 0x240, "StackRecord2 layout");
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141485790(Struct_141485790_a1* a1, char* a2) {
     StackRecord2 rec(a2);
     StackRecord2* volatile pRec = &rec;
     (void)pRec;
-    Struct_141485790_v4* v4 = (Struct_141485790_v4*)a1->unk08;
+    Struct_141485790_v4* socketTask = (Struct_141485790_v4*)a1->unk08;
     if (rec.f18) {
         char* s = rec.sso;
         if (rec.str[2] != rec.str[0]) {
             s = (char*)rec.str[0];
         }
-        bnet_SecureSocket_ReportError_Decrypt(v4, rec.f18, s);
+        bnet_SecureSocket_ReportError_Decrypt(socketTask, rec.f18, s);
     } else {
-        Struct_141485790_sub* sub = (Struct_141485790_sub*)v4->unk58;
+        Struct_141485790_sub* sub = (Struct_141485790_sub*)socketTask->unk58;
         sub->unk1028 += ((long long*)&rec.f8)[1];
-        SecureSocketStream_DecryptMessage(v4);
+        SecureSocketStream_DecryptMessage(socketTask);
     }
 }

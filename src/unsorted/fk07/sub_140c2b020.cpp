@@ -38,14 +38,14 @@ extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void hkStringPtr_dtor(unsigned long long* self, unsigned long long a2, int a3);  // 140aa77d0
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 extern "C" void hkSerializeUtil_detectFormat(char* a1, int* a2, __int64 aw3);  // 140c2b6a0
-extern "C" int loadBinaryTagfileIntoWorld(void* a1, void* a2, int* a3, void* a4);  // 140c2c330
-extern "C" void* loadNewPackfileOnHeap(void* a1, void* a2, void* a3, void* a4, long long a5, int a6);  // 140c2c3f0
-extern "C" int loadXmlTagfileIntoWorld(void* a1, void* a2, int* a3, void* a4);  // 140c2ca20
-extern "C" void hkRefPtr_Release(void* a1);  // 140c5aa10
-extern "C" void* hkDataWorldDict_ctor_5b870(void* a1);  // 140c5b870
+extern "C" int loadBinaryTagfileIntoWorld(void* stream, void* world, int* error, void* registry);  // 140c2c330
+extern "C" void* loadNewPackfileOnHeap(void* a1, void* details, void* errorOut, void* classReg, long long typeReg, int options);  // 140c2c3f0
+extern "C" int loadXmlTagfileIntoWorld(void* stream, void* world, int* error, void* registry);  // 140c2ca20
+extern "C" void hkRefPtr_Release(void* self);  // 140c5aa10
+extern "C" void* hkDataWorldDict_ctor_5b870(void* self);  // 140c5b870
 extern "C" void** hkDataWorldDict_dtor_5b960(void** a1);  // 140c5b960
 extern "C" char* hkDataWorldDict_getContents(char* a1, char* a2);  // 140c5b9e0
-extern "C" long long hkDataObjectUtil_toObjectWithRegistry(char* a1, char* a2, char* a3);  // 140c65ec0
+extern "C" long long hkDataObjectUtil_toObjectWithRegistry(char* a1, char* a2, char* typeReg);  // 140c65ec0
 
 extern "C" unsigned char DAT_1420c2888[4];
 extern "C" void* DAT_143260f70;

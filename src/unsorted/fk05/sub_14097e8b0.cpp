@@ -19,10 +19,10 @@ struct Struct_14097e8b0_a2 {
 static_assert(sizeof(Struct_14097e8b0_a2) == 0x24, "Struct_14097e8b0_a2 layout");
 }
 
-extern "C" void StatsMenu_GetNodeInfo(StatsMenu* a1, long long* a2, long long* a3, long long** a4);  // 1409794f0
-extern "C" void StatsMenu_UpdateDescriptionCard(StatsMenu* a1);  // 14097a2e0
-extern "C" void StatsMenu_StartCameraAnimating(StatsMenu* a1, void* a2, unsigned int* a3, float a4);  // 140980280
-extern "C" void Menu_SendUserEvent(Struct_140a670e0* a1, unsigned char a2);  // 14098e7b0
+extern "C" void StatsMenu_GetNodeInfo(StatsMenu* self, long long* outSlot, long long* outValue, long long** recRef);  // 1409794f0
+extern "C" void StatsMenu_UpdateDescriptionCard(StatsMenu* self);  // 14097a2e0
+extern "C" void StatsMenu_StartCameraAnimating(StatsMenu* self, void* rotationMatrix, unsigned int* blendColor, float a4);  // 140980280
+extern "C" void Menu_SendUserEvent(Struct_140a670e0* a1, unsigned char flag);  // 14098e7b0
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 
 extern "C" unsigned char DAT_143258650;

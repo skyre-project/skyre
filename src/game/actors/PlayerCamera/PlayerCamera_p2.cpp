@@ -222,7 +222,7 @@ extern "C" void BSShaderUtil_SetCameraFOV(void* mgr, float f, bool a, void*, boo
 extern "C" float DAT_1420cf9e0;
 extern "C" float DAT_1420cf9f8;
 extern "C" SceneGraph* DAT_143230740;
-extern "C" long long bhkRigidBodyCinfo_ctor(char* a1);  // 141055d90
+extern "C" long long bhkRigidBodyCinfo_ctor(char* self);  // 141055d90
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void bhkRigidBody_SetActive(bhkRefObject* self, unsigned char flag);  // 141058cd0
@@ -267,15 +267,15 @@ struct RefGuard_1408fb0c0 {
     }
 };
 }
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" unsigned DAT_14219e55c;
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" unsigned char sub_1407ae0e0(char* a);
 extern "C" float PlayerControls_GetSixaxisPitchDelta(PlayerControls* a);  // 1407ae110
 extern "C" float VATS_GetPlayerUpdateMult(char* self);  // 1408082d0
-extern "C" float FirstPersonState_GetCameraPitchFromNode(char* a1);  // 1408f55b0
-extern "C" float hkbBlendCurveUtils_blendParameterToWeight(unsigned int a1, float a2);  // 140ad7280
+extern "C" float FirstPersonState_GetCameraPitchFromNode(char* self);  // 1408f55b0
+extern "C" float hkbBlendCurveUtils_blendParameterToWeight(unsigned int mode, float a2);  // 140ad7280
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420ba480;
 extern "C" float DAT_1420ba4f8;

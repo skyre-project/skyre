@@ -130,7 +130,7 @@ extern "C" long long BGSProcedureEscort_ProcessLow(void*, void**);  // 1404662f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void* ObjectListIterInterface_Begin(void* self, void* out);  // 140451650
 extern "C" void* ObjectListIterInterface_End(void* self, void* out);  // 140451680
-extern "C" unsigned BSTArray_push_back_67e70(char* a1, unsigned* a2);  // 140467e70
+extern "C" unsigned BSTArray_push_back_67e70(char* array, unsigned* item);  // 140467e70
 extern "C" bool Actor_IsInSittingSleepingState(char* self, char force);  // 140679460
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
 extern "C" void AIProcess_SetEscortingPlayer(char* a, unsigned char b);  // 1406e97a0
@@ -162,7 +162,7 @@ extern "C" char DAT_1418cab40[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_140465730_factoryArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140465730_factoryArg;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3);  // 14045c9f0
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -280,28 +280,28 @@ extern "C" int DAT_143230774;
 extern "C" float DAT_143275608;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
-extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(void* a1);  // 140447930
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
-extern "C" unsigned char ContainsHandle(void* a1, void* a2);  // 140467ad0
+extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(void* self);  // 140447930
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
+extern "C" unsigned char ContainsHandle(void* handleArray, void* handle);  // 140467ad0
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, PathingRequest* n);  // 140467bc0
-extern "C" void** sub_140468130(Arr* a1, void** a2, char** a3);
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void** sub_140468130(Arr* arr, void** out, char** ptr);
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" bool TESPackage_GetIsCreated(char* a);  // 140497360
 extern "C" int PathingRequestRotate_GetClassType(void);  // 1404f90c0
 extern "C" int PathingRequestStopMoving_GetClassType();  // 1404f96b0
 extern "C" unsigned char Actor_GetRequiresIdleStop(Actor* self);  // 140673d00
-extern "C" char Actor_IsFollowing_9ff80(long long param_1, Actor* param_2);  // 14069ff80
+extern "C" char Actor_IsFollowing_9ff80(long long self, Actor* handle);  // 14069ff80
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" char Actor_RequestRotate_a5d60(Actor* self, float* v, float f, void* p);  // 1406a5d60
-extern "C" void Actor_ClearLookAtTarget(Actor* a1);  // 1406a6c90
-extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(ActorState* a1, unsigned int a2);  // 1406e1410
-extern "C" void AIProcess_SetCurrentActionComplete(AIProcess* a1, char a2);  // 1406e96b0
-extern "C" void AIProcess_StopCurrentIdle(long long param_1, Actor* param_2, char param_3);  // 1406f0e30
-extern "C" unsigned short AIProcess_CalculateMoveMode(AIProcess* param_1, long long* param_2, float param_3, float param_4, float param_5, char param_6, char param_7);  // 1406f59a0
+extern "C" void Actor_ClearLookAtTarget(Actor* self);  // 1406a6c90
+extern "C" unsigned short ActorState_GetMoveModeForMaxSpeed(ActorState* self, unsigned int kind);  // 1406e1410
+extern "C" void AIProcess_SetCurrentActionComplete(AIProcess* self, char flag);  // 1406e96b0
+extern "C" void AIProcess_StopCurrentIdle(long long self, Actor* actor, char instantly);  // 1406f0e30
+extern "C" unsigned short AIProcess_CalculateMoveMode(AIProcess* self, long long* param_2, float param_3, float param_4, float param_5, char forceFlag, char param_7);  // 1406f59a0
 extern "C" void sub_1406fe770(char* a);
 extern "C" void AIProcess_ClearActionHeadtrackTarget(char* a, char* b);  // 1406fe7a0
-extern "C" bool AIProcess_ShouldWaitForEscortTarget(AIProcess* a1, TESObjectREFR* a2, char* a3, void* a4, float a5, char* a6, char* a7, void* a8, float* a9);  // 140700290
+extern "C" bool AIProcess_ShouldWaitForEscortTarget(AIProcess* self, TESObjectREFR* guide, char* follower, void* a4, float distance, char* isNearlyTooFar, char* isAnswered, void* guidesWay, float* followersWay);  // 140700290
 extern "C" char* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 // 1411b6ab0
@@ -400,7 +400,7 @@ typedef void T;
 extern "C" void* Pathing_MakePathingLocation_d71a0(Self* self, T* out, Actor* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation_d75a0(void* a, void* out, void* c, void* d, void* e);  // 1404d75a0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
-extern "C" void Actor_StopMoving(long long p1, float p2, void* p3, void* p4);  // 1406a6050
+extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4);  // 1406a6050
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 

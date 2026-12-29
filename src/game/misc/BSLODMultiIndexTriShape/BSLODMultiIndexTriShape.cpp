@@ -33,10 +33,10 @@ struct TagScope {
     }
 };
 }
-extern "C" void BSMultiIndexTriShape_ctor_75020(BSMultiIndexTriShape* self, unsigned* a2);  // 141575020
+extern "C" void BSMultiIndexTriShape_ctor_75020(BSMultiIndexTriShape* self, unsigned* sourceShape);  // 141575020
 extern "C" unsigned DAT_14369a278;
-extern "C" bool BSLODMultiIndexTriShape_HasDrawableLOD(BSGeometry* a1, unsigned a2, unsigned a3, unsigned a4, bool a5);  // 14158a710
-extern "C" void* BSGeometry_OnVisible(BSGeometry* a1, NiCullingProcess* a2, unsigned a3);  // 140efc980
+extern "C" bool BSLODMultiIndexTriShape_HasDrawableLOD(BSGeometry* self, unsigned flagsFirst, unsigned flagsSecond, unsigned a4, bool checkSecond);  // 14158a710
+extern "C" void* BSGeometry_OnVisible(BSGeometry* self, NiCullingProcess* process, unsigned alphaGroupIndex);  // 140efc980
 // module TLS +0x768
 namespace {
 struct TagScope_14158a7f0 {

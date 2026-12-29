@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned long DAT_14325a844;
-extern "C" hkbComputeDirectionModifier* hkbComputeDirectionModifier_ctor_069e0(hkbComputeDirectionModifier* obj, void* a1);  // 140b069e0
+extern "C" hkbComputeDirectionModifier* hkbComputeDirectionModifier_ctor_069e0(hkbComputeDirectionModifier* obj, void* that);  // 140b069e0
 
 extern "C" hkbComputeDirectionModifier* sub_140b06a80(hkbComputeDirectionModifier* a1) {
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

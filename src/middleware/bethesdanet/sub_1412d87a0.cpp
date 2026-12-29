@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1412d87a0_p1) == 0xC, "Struct_1412d87a0_p1 layout");
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" long long bnet_Mods_GetStatsTimeSeriesRequest_ctor(void* obj, void* pair, long long a2, long long a3);  // 141352c20
+extern "C" long long bnet_Mods_GetStatsTimeSeriesRequest_ctor(void* obj, void* pair, long long query, long long callback);  // 141352c20
 
 namespace {
 struct Pair16 {
@@ -23,7 +23,7 @@ struct Pair16 {
 };
 }
 
-extern "C" long long sub_1412d87a0(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d87a0(long long* a1, long long query /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_1412d87a0_p1* p1 = (Struct_1412d87a0_p1*)a1[1];
     Pair16 pr = {0, 0};
@@ -34,5 +34,5 @@ extern "C" long long sub_1412d87a0(long long* a1, long long a2, long long a3) {
     long long v9 = *a1;
     pr.hi = (long long)p1;
     pr.lo = v9;
-    return bnet_Mods_GetStatsTimeSeriesRequest_ctor(obj, &pr, a2, a3);
+    return bnet_Mods_GetStatsTimeSeriesRequest_ctor(obj, &pr, query, callback);
 }

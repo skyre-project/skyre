@@ -67,7 +67,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void* BSSimpleList_ForEachOrClear(void** a1, long long (*a2)(void*, void*), Opaque_140260200_context* a3);
+extern "C" void* BSSimpleList_ForEachOrClear(void** list, long long (*callback)(void*, void*), Opaque_140260200_context* a3);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -123,7 +123,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf40();  // 1401eaf40
-extern "C" void BGSDebrisData_SetFileName(char* a1, const char* a2);  // 14025ea10
+extern "C" void BGSDebrisData_SetFileName(char* self, const char* src);  // 14025ea10
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

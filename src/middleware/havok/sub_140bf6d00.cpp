@@ -20,7 +20,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkMatrixNm_setElements(unsigned int a, unsigned int b, void* c, void* d);  // 140bf8300
 
 struct Opaque_140bf6d00_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, unsigned int numCols, Opaque_140bf6d00_a4* a4) {
+extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, unsigned int numCols, Opaque_140bf6d00_a4* packed /* src: GUESS (medium) */) {
     Struct_140bf6d00_p* p = self;
     if (numCols != p->unk14 || numRows != p->unk10) {
         int capacity = p->unk0C & 0x3FFFFFFF;
@@ -36,5 +36,5 @@ extern "C" void sub_140bf6d00(Struct_140bf6d00_p* self, unsigned int numRows, un
         p->unk10 = numRows;
         p->unk14 = numCols;
     }
-    hkMatrixNm_setElements(numRows, numCols, a4, self->unk00);
+    hkMatrixNm_setElements(numRows, numCols, packed, self->unk00);
 }

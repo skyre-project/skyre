@@ -58,18 +58,18 @@ __forceinline void defConst(unsigned long long* a1, long long* a2, const char* n
 }
 }
 
-extern "C" unsigned long long* sub_140db7490(GASMathCtorFunction* a1, long long* a2) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, (void*)GASMathCtorFunction_GlobalCtor);
+extern "C" unsigned long long* sub_140db7490(GASMathCtorFunction* a1, long long* str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASMathCtorFunction_GlobalCtor);
     ((unsigned long long*)a1)[0] = (unsigned long long)DAT_141a34498;
     a1->unk20 = (unsigned long long)DAT_141a34520;
-    defConst((unsigned long long*)a1, a2, "E", 1, 0x4005BF0A8B145769ULL);
-    defConst((unsigned long long*)a1, a2, "LN2", 3, 0x3FE62E42FEFA39EFULL);
-    defConst((unsigned long long*)a1, a2, "LOG2E", 5, 0x3FF71547652B82FEULL);
-    defConst((unsigned long long*)a1, a2, "LN10", 4, 0x40026BB1BBB55516ULL);
-    defConst((unsigned long long*)a1, a2, "LOG10E", 6, 0x3FDBCB7B1526E50EULL);
-    defConst((unsigned long long*)a1, a2, "PI", 2, 0x400921FB54442D18ULL);
-    defConst((unsigned long long*)a1, a2, "SQRT1_2", 7, 0x3FE6A09E667F3BCDULL);
-    defConst((unsigned long long*)a1, a2, "SQRT2", 5, 0x3FF6A09E667F3BCDULL);
-    GASNameFunction_AddConstMembers((void**)&a1->unk20, a2, (long long*)DAT_141a34050, 7);
+    defConst((unsigned long long*)a1, str, "E", 1, 0x4005BF0A8B145769ULL);
+    defConst((unsigned long long*)a1, str, "LN2", 3, 0x3FE62E42FEFA39EFULL);
+    defConst((unsigned long long*)a1, str, "LOG2E", 5, 0x3FF71547652B82FEULL);
+    defConst((unsigned long long*)a1, str, "LN10", 4, 0x40026BB1BBB55516ULL);
+    defConst((unsigned long long*)a1, str, "LOG10E", 6, 0x3FDBCB7B1526E50EULL);
+    defConst((unsigned long long*)a1, str, "PI", 2, 0x400921FB54442D18ULL);
+    defConst((unsigned long long*)a1, str, "SQRT1_2", 7, 0x3FE6A09E667F3BCDULL);
+    defConst((unsigned long long*)a1, str, "SQRT2", 5, 0x3FF6A09E667F3BCDULL);
+    GASNameFunction_AddConstMembers((void**)&a1->unk20, str, (long long*)DAT_141a34050, 7);
     return (unsigned long long*)a1;
 }

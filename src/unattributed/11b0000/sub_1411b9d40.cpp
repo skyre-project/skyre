@@ -42,7 +42,7 @@ extern "C" char BSTArrayBase_InitialReserve(void* unused, void* functor, unsigne
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cap, unsigned int req, int extra);  // 140ce0c10
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
-extern "C" bool sub_1411c4560(void* fn, void* a2, void* a3, float a4, void* a5);
+extern "C" bool sub_1411c4560(void* fn, void* refHandle, void* pos, float radius, void* visitor);
 extern "C" bool sub_1411c6fd0(char* a, char* b, char* c, char* d);
 
 namespace {

@@ -15,18 +15,18 @@ static_assert(sizeof(Struct_141287110_tmp) == 0x108, "Struct_141287110_tmp layou
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
-extern "C" void* sub_141286db0(void* out, void* a2, void* elem, void* span);
-extern "C" long long std_vector_Emplace_reallocate_87a60(long long* a1, long long a2, long long a3);  // 141287a60
+extern "C" void* sub_141286db0(void* out, void* name, void* elem, void* span);
+extern "C" long long std_vector_Emplace_reallocate_87a60(long long* self, long long place, long long record);  // 141287a60
 extern "C" long long std_vector_0x178_Emplace_reallocate(long long* a1, long long a2, long long a3);  // 141287c10
 extern "C" long long BSPlatform_CatalogBundle_ctor(void* a1, char* a2, char* a3);  // 1412882a0
-extern "C" char* BSPlatform_CatalogItem_ctor(char* a1, char* a2);  // 141288a20
+extern "C" char* BSPlatform_CatalogItem_ctor(char* self, char* a2);  // 141288a20
 extern "C" void BSPlatform_CatalogItem_dtor(void* self);  // 1412893f0
-extern "C" long long std_vector_Reallocate_89c30(long long* a1, unsigned long long a2);  // 141289c30
-extern "C" void* std_vector_0x178_Reallocate(unsigned long long* a1, unsigned long long a2);  // 141289ce0
-extern "C" void std_vector_Tidy_89fb0(long long* a1);  // 141289fb0
-extern "C" void std_vector_dtor_8a070(char* a1);  // 14128a070
-extern "C" void std_vector_dtor_8a130(long long* a1);  // 14128a130
-extern "C" long long std_vector_Tidy_8a250(char* a1);  // 14128a250
+extern "C" long long std_vector_Reallocate_89c30(long long* self, unsigned long long capacity);  // 141289c30
+extern "C" void* std_vector_0x178_Reallocate(unsigned long long* a1, unsigned long long capacity);  // 141289ce0
+extern "C" void std_vector_Tidy_89fb0(long long* self);  // 141289fb0
+extern "C" void std_vector_dtor_8a070(char* self);  // 14128a070
+extern "C" void std_vector_dtor_8a130(long long* self);  // 14128a130
+extern "C" long long std_vector_Tidy_8a250(char* self);  // 14128a250
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a6f0(void);
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a730(void);
 extern "C" void* BSPlatform_CatalogItem_ctor_f1c60(void* out, uint64_t elem);  // 1412f1c60
@@ -89,6 +89,7 @@ struct HolderGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long* sub_141287110(long long* a1, unsigned char* a2, uint64_t* a3) {
     HolderGuard guard{a1};
 
@@ -115,22 +116,22 @@ extern "C" long long* sub_141287110(long long* a1, unsigned char* a2, uint64_t* 
     v8[2] = 0;
 
     uint64_t v9 = a3[0x112];
-    uint64_t v10 = (int64_t)(a3[0x113] - v9) / 0x1598;
+    uint64_t capacity = (int64_t)(a3[0x113] - v9) / 0x1598;
     uint64_t span[2];
     span[0] = v9;
-    span[1] = v10;
+    span[1] = capacity;
 
     uint64_t cap1 = (a1[6] - a1[4]) / 0x150;
-    if (v10 > cap1) {
-        if (v10 > 0xC30C30C30C30C3ULL) {
+    if (capacity > cap1) {
+        if (capacity > 0xC30C30C30C30C3ULL) {
             std_vector_Xlen_8a6f0();
         }
-        std_vector_Reallocate_89c30(a1 + 4, v10);
+        std_vector_Reallocate_89c30(a1 + 4, capacity);
     }
 
     alignas(8) char tmp[0x178];
 
-    uint64_t v12 = v9 + v10 * 0x1598;
+    uint64_t v12 = v9 + capacity * 0x1598;
     while (v9 != v12) {
         BSPlatform_CatalogItem_ctor_f1c60(tmp, v9);
         int64_t diff = ((Struct_141287110_tmp*)tmp)->unk100 - ((Struct_141287110_tmp*)tmp)->unkF8;

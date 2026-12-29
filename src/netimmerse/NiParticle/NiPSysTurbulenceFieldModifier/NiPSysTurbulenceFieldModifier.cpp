@@ -55,7 +55,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" void NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* a2, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
+extern "C" void NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_140fbb3c0_a3) == 0x98, "Struct_140fbb3c0_a3 layout")
 }
 extern "C" __declspec(dllimport) int rand(void);
 extern "C" float* NiTransform_times(float* A, float* out, float* B);
-extern "C" __int64 NiTransform_Invert_f5510(float* a1, __m128* a2);
+extern "C" __int64 NiTransform_Invert_f5510(float* src, __m128* dst);
 // 1407f5510
 namespace {
 struct NiTransform {

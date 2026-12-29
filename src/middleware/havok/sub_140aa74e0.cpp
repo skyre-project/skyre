@@ -4,7 +4,7 @@ extern "C" void AreAllFloatsFinite(void* a, void* b, int c);  // 140aa7670
 
 struct Opaque_140aa74e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aa74e0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140aa74e0(Opaque_140aa74e0_a1* a1, Opaque_140aa74e0_a2* a2) {
-    AreAllFloatsFinite(a2, a1, 3);
-    return a2;
+extern "C" void* sub_140aa74e0(Opaque_140aa74e0_a1* arr /* src: GUESS (medium) */, Opaque_140aa74e0_a2* scalarOut /* src: GUESS (low) */) {
+    AreAllFloatsFinite(scalarOut, arr, 3);
+    return scalarOut;
 }

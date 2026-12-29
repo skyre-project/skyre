@@ -36,7 +36,7 @@ extern "C" bool Movie_LoadBink(void* self, const char* s, bool one, unsigned cha
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_1411b2460(char* a);
 struct BGSMoviePlayer;
-extern "C" __int64 Movie_OpenBink(void* a1, const char* a2, char a3, char a4, char a5);  // 1411b1dc0
+extern "C" __int64 Movie_OpenBink(void* self, const char* filename, char suppressError, char useStat, char forceBuffer);  // 1411b1dc0
 extern "C" long long MoviePlayer_Stop(BGSMoviePlayer* self);  // 1411b3e80
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
@@ -99,7 +99,7 @@ struct Struct_1411b42e0_vtable {
 };
 static_assert(sizeof(Struct_1411b42e0_vtable) == 0x58, "Struct_1411b42e0_vtable layout");
 }
-extern "C" char Movie_Update(MoviePlaybackEntry* obj, void* a2, char a3, int a4);  // 1411b2050
+extern "C" char Movie_Update(MoviePlaybackEntry* obj, void* a2, char forceContinue, int skipBlit);  // 1411b2050
 extern "C" __declspec(thread) unsigned tls_tag_768;
 namespace {
 struct TagScope_1411b3e10 {

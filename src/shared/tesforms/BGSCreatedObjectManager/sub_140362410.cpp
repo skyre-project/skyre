@@ -26,9 +26,9 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" void EffectItem_dtor(void* a1);  // 140148380
 extern "C" void TESForm_IsCreated(TESForm* a);  // 1401e6010
 extern "C" unsigned int AddEffectToArray(void* self, EffectSetting* a2, float a3, int a4);  // 14036cb20
-extern "C" void BGSCreatedObjectManager_AddPotion(void* a1, void* a2, void* a3);  // 14063f270
+extern "C" void BGSCreatedObjectManager_AddPotion(void* self, void* a2, void* a3);  // 14063f270
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, AlchemyItem* obj);  // 14063f540
-extern "C" void BGSCreatedObjectManager_DecrementRef(void* param_1, AlchemyItem* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0

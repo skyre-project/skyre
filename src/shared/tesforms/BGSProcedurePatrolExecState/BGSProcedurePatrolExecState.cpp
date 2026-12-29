@@ -130,7 +130,7 @@ typedef unsigned long long u64;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
-extern "C" void Actor_StartFlight(long long param_1, int param_2);  // 1406a4530
+extern "C" void Actor_StartFlight(long long self, int param_2);  // 1406a4530
 extern "C" char* PathingStreamSaveGame_ctor(char* dst /* src: GUESS (low) */, char* srcObj /* src: GUESS (low) */);  // 1407ac290
 extern "C" void PathingStreamSaveGame_dtor(void** a /* src: GUESS (low) */);  // 1407ac2b0
 namespace {

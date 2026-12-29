@@ -7,6 +7,6 @@ struct GVClass_141a3aaa8;
 // Only the first argument is passed on: the tail jump leaves the second register as the caller set it.
 extern "C" GVClass_141a3aaa8* GASBevelFilterObject_delete(GVClass_141a3aaa8* a1 /* src: GUESS (high) */);  // 140de3400
 
-extern "C" GVClass_141a3aaa8* sub_140de32d0(GVClass_141a3aaa8* a1 /* src: GUESS (high) */) {
-    return GASBevelFilterObject_delete((GVClass_141a3aaa8*)((char*)a1 - 0x20));
+extern "C" GVClass_141a3aaa8* sub_140de32d0(GVClass_141a3aaa8* self /* src: GUESS (high) */) {
+    return GASBevelFilterObject_delete((GVClass_141a3aaa8*)((char*)self - 0x20));
 }

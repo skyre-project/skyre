@@ -39,8 +39,8 @@ extern "C" char* GASObjectInterface_ToSprite_14810(void* self);  // 140d14810
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0: GASStringNode release
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250: GRefCount release
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* a, char* b);  // 140d09c80: GASStringManager::CreateString
-extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(GFxMovieRoot* a1, Struct_140d3db60* a2);  // 140d42390
-extern "C" unsigned int GFxMovieRoot_ParseLevelName(char* a1, const char** a2, char a3);  // 140d4c9c0
+extern "C" long long GFxMovieRoot_AddLoadQueueEntryMT(GFxMovieRoot* pmovieRoot, Struct_140d3db60* pqueueEntry);  // 140d42390
+extern "C" unsigned int GFxMovieRoot_ParseLevelName(char* a1, const char** a2, char isCaseSensitive);  // 140d4c9c0
 extern "C" void* GASEnvironment_FindTarget(void* ctx, long long* out, int flags);  // 140d24cb0
 extern "C" void GFxCharacterHandle_dtor(void* p);  // 140d30920
 extern "C" char* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90: create character handle

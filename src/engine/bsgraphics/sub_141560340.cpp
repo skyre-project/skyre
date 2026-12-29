@@ -25,7 +25,7 @@ extern "C" char DAT_143331f40[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" void sub_141578e10();
-extern "C" long long BSShader_SetupGeometry(void* pass, BSShader* owner, unsigned char a3, unsigned int a4);  // 141562270
+extern "C" long long BSShader_SetupGeometry(void* pass, BSShader* owner, unsigned char a3, unsigned int flags);  // 141562270
 extern "C" void BSBatchRenderer_Draw(BSRenderPass* a1);  // 14155f050
 extern "C" char* NiSkinPartition_Partition_ctor(void* rec);  // 140f07490
 extern "C" void NiSkinPartition_Partition_ReleaseBuffers(void* rec);  // 140f074d0

@@ -43,7 +43,7 @@ extern "C" unsigned int DAT_14324417c;
 extern "C" float DAT_143275608;
 extern "C" void ExtraDataList_AddBadPositionExtra(char* self);  // 140169a90
 extern "C" void ExtraDataList_RemovePackageStartLocation(char* a);  // 14016e950
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* rcx, long long rdx, void* r8, float xmm3, void* sp20, float sp28, void* sp30, void* sp38);  // 1401ba6c0
 struct Actor;
@@ -71,7 +71,7 @@ extern "C" void QuickSortPointerArray_ef930(char* self, CmpFn cmp, unsigned int 
 extern "C" void AIProcess_SetSandboxLocation(char* a, char* b);  // 1406f2230
 extern "C" void AIProcess_ProcessGuard(AIProcess* rcx, char* rdx);  // 1407016d0
 extern "C" char* AIProcess_GetActorPackage(AIProcess* rcx);  // 1407220d0
-extern "C" long long* AIProcess_ClearCurrentDataforProcess(long long param_1, long long param_2, long long param_3, long long param_4);  // 140726820
+extern "C" long long* AIProcess_ClearCurrentDataforProcess(long long self, long long actor, long long param_3, long long param_4);  // 140726820
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0

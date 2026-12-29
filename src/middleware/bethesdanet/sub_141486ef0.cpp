@@ -4,9 +4,9 @@
 #include <windows.h>
 #include <intrin.h>
 extern "C" void sub_14147ff10(void* a, void* b, void* c, void* d, long long e);
-extern "C" void* sub_141486ef0(void** a1, void* out /* src: GUESS (low) */, __m128i* keyPtr /* src: GUESS (medium) */, void* a4, long long a5) {
+extern "C" void* sub_141486ef0(void** a1, void* out /* src: GUESS (low) */, __m128i* keyPtr /* src: GUESS (medium) */, void* runner /* src: GUESS (medium) */, long long source /* src: GUESS (medium) */) {
     void* connection = *a1;
     __m128i v8 = _mm_loadu_si128(keyPtr);
-    sub_14147ff10(connection, out, &v8, a4, a5);
+    sub_14147ff10(connection, out, &v8, runner, source);
     return out;
 }

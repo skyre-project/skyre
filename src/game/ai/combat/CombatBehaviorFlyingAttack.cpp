@@ -49,10 +49,10 @@ static_assert(sizeof(Struct_1408ac6e0_vt_2) == 0x30, "Struct_1408ac6e0_vt_2 layo
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_ShouldAttackKillActor(char* self, char* other);  // 1406c9200
-extern "C" void* CombatTargetSelectorFixed_ctor(void* mem, void* a2, char* a3, int a4);  // 140862a40
+extern "C" void* CombatTargetSelectorFixed_ctor(void* mem, void* selectorBuf, char* reference, int a4);  // 140862a40
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" char* CombatDisableActionController_ctor(char* a1, char* a2);  // 1408bcb50
+extern "C" char* CombatDisableActionController_ctor(char* self, char* target);  // 1408bcb50
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" CombatPathT* CombatPathUtilities_CreateFlyingAttackPath(char* a1, char* a2, int a3);  // 1408edcc0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

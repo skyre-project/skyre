@@ -56,8 +56,8 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BGSSaveLoadGame_InitForms(char* self, bool flag);  // 140615af0
-extern "C" void BSScrapArray_Clear_05d10(char* a1);  // 140205d10
-extern "C" char BSScatterTable_Insert_059c0(char* a1, unsigned* a2, unsigned char* a3);  // 1402059c0
+extern "C" void BSScrapArray_Clear_05d10(char* self);  // 140205d10
+extern "C" char BSScatterTable_Insert_059c0(char* self, unsigned* key, unsigned char* value);  // 1402059c0
 extern "C" void ConstructUnloadedRef(void* key, char** outRef);  // 140205ff0
 namespace {
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>: {vptr, array*}; dtor drops to the base vftable.

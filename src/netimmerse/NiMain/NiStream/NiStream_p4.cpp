@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140ee3ed0_self) == 0x270, "Struct_140ee3ed0_self lay
 }
 // Opaque_140ee3ed0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee3ed0_target;
-extern "C" void* sub_140ee9eb0(void* a1, void* a2, unsigned int a3);
+extern "C" void* sub_140ee9eb0(void* a1, void* outRef, unsigned int index);
 namespace {
 struct RefGuard {
     volatile long* p;
@@ -47,7 +47,7 @@ struct RefGuard {
 extern "C" long DAT_1420cedd0;
 extern "C" void* DAT_1420cedd8;
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t size, const char* src);
-extern "C" long long NiStream_InitBackgroundLoadThread(void* a1);  // 140ee8320
+extern "C" long long NiStream_InitBackgroundLoadThread(void* self);  // 140ee8320
 namespace {
 // Struct_140ee4480_outRatios_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee4480_outRatios_2 {

@@ -68,8 +68,8 @@ extern "C" void BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" long long BSMultiBoundRoom_ClearNodeList(char* a1);  // 140fce6e0
-extern "C" void BSMultiBoundNode_dtor_f2d10(void** a1);  // 140ff2d10
+extern "C" long long BSMultiBoundRoom_ClearNodeList(char* list);  // 140fce6e0
+extern "C" void BSMultiBoundNode_dtor_f2d10(void** self);  // 140ff2d10
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 
@@ -174,7 +174,7 @@ struct BSMultiBoundRoom_140fcdc20 : BaseNode {
 };
 
 }
-extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int bucketIndex);  // 140ee0f30
 extern "C" void BSCompoundFrustum_PrethreadOpList(char* self);  // 140ff9360
 extern "C" void NiBound_Merge(void* a, void* b);  // 140efeca0
 extern "C" float DAT_14331c458;

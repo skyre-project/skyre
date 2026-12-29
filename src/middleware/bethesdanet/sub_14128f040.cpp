@@ -3,9 +3,9 @@
 // Lowercases up to n bytes of s in place, stopping early at a NUL byte.
 extern "C" __declspec(dllimport) int tolower(int c);
 
-extern "C" void sub_14128f040(char* a1, long long a2) {
-    if (a2) {
-        long long remaining = a2;
+extern "C" void sub_14128f040(char* a1, long long length /* src: GUESS (low) */) {
+    if (length) {
+        long long remaining = length;
         do {
             if (!*a1)
                 break;

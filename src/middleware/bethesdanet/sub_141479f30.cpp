@@ -8,6 +8,6 @@ struct Struct_141479e40_self;
 
 extern "C" char* bnet_Task_delete_79e40(Struct_141479e40_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);
 
-extern "C" char* sub_141479f30(char* self /* src: GUESS (high) (the object as seen from its secondary base) */, char a2 /* src: GUESS (high) */) {
-    return bnet_Task_delete_79e40((Struct_141479e40_self*)(self - 0x18), a2);
+extern "C" char* sub_141479f30(char* self /* src: GUESS (high) (the object as seen from its secondary base) */, char flags /* src: GUESS (high) */) {
+    return bnet_Task_delete_79e40((Struct_141479e40_self*)(self - 0x18), flags);
 }

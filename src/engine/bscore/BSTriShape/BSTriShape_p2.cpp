@@ -10,7 +10,7 @@
 #include "mem_alloc_tag_sized_delete_nif.h"
 #include "global_names.h"  // global names
 struct NiCloningProcess;
-extern "C" void* BSGeometry_CopyMembers(void* a1, void* a2, NiCloningProcess* a3);  // 140efc040
+extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);  // 140efc040
 extern "C" void* DAT_14331d7c0;
 struct BSGeometry;
 extern "C" char vtbl_141a48890[];

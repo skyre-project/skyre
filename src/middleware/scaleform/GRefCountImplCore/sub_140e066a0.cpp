@@ -40,13 +40,14 @@ static_assert(sizeof(Struct_140e066a0_tbl) == 0x10, "Struct_140e066a0_tbl layout
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" float crt_logf(float);  // 1415a993c
 extern "C" long long sub_140e03dd0(int* v, void* key);
-extern "C" void GHashSetBase_unsigned_int_add(void* out, long long a2, void* key, long long val);  // 140e035d0
+extern "C" void GHashSetBase_unsigned_int_add(void* out, long long pmemAddr, void* key, long long val);  // 140e035d0
 
 namespace {
 typedef void* (*AllocFn)(void*, long long, unsigned long long, int*);
 typedef void* (*FreeFn)(void*, void*);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e066a0(unsigned long long* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     void* result;
     if (newSize) {
@@ -79,8 +80,8 @@ extern "C" void* sub_140e066a0(unsigned long long* self, long long pheapAddr /* 
             do {
                 char* base = (char*)*self;
                 if (((Struct_140e066a0_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                    long long v14 = sub_140e03dd0(&allocInfo, base + off + 0x20);
-                    GHashSetBase_unsigned_int_add(&newTable, pheapAddr, base + off + 0x20, v14);
+                    long long hashValue = sub_140e03dd0(&allocInfo, base + off + 0x20);
+                    GHashSetBase_unsigned_int_add(&newTable, pheapAddr, base + off + 0x20, hashValue);
                     ((Struct_140e066a0_base*)((char*)base + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 off += 0x18;

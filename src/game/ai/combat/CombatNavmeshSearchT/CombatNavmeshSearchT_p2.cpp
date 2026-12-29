@@ -267,10 +267,10 @@ static_assert(sizeof(Struct_1408956e0_node) == 0x60, "Struct_1408956e0_node layo
 struct IAllocatorFunctor;
 struct ScrapArray;
 struct V3_1411df7f0;
-extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(long long param_1, long long* param_2, long long* param_3);  // 1404e8cf0
+extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(long long table, long long* keyPtr, long long* valuePtr);  // 1404e8cf0
 extern "C" char* PagePool_Allocate(char* self);  // 1404ea810
-extern "C" unsigned CombatNavmeshSearchT_AddNode_5efd0(char* a1, char* a2, char* a3);  // 14085efd0
-extern "C" char CombatPathingSearchPolicyStandard_CanCrossEdge(char* a1, char* a2, char* a3);  // 1408e3ed0
+extern "C" unsigned CombatNavmeshSearchT_AddNode_5efd0(char* array, char* srcRecord, char* a3);  // 14085efd0
+extern "C" char CombatPathingSearchPolicyStandard_CanCrossEdge(char* self, char* a2, char* a3);  // 1408e3ed0
 extern "C" float CombatPathingSearchPolicyStandard_CalculateCost(void** self, char* a, char* b);  // 1408e3fc0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 struct BSNavmesh;

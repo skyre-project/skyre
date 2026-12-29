@@ -36,12 +36,13 @@ extern "C" DWORD DAT_14325a844;
 extern "C" char* hkpStiffSpringConstraintData_ctor(char* p);  // 140b750b0
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140b87ee0(Struct_140b87ee0_a1* a1) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
-    Struct_140b87ee0_v3* v3 = (Struct_140b87ee0_v3*)(char*)obj->blockAlloc(0x60);
-    v3->unk08 = 0x60;
-    Struct_140b87ee0_v4* v4 = (Struct_140b87ee0_v4*)hkpStiffSpringConstraintData_ctor((char*)v3);
+    Struct_140b87ee0_v3* springData = (Struct_140b87ee0_v3*)(char*)obj->blockAlloc(0x60);
+    springData->unk08 = 0x60;
+    Struct_140b87ee0_v4* v4 = (Struct_140b87ee0_v4*)hkpStiffSpringConstraintData_ctor((char*)springData);
     hkString_memCpy((char*)&v4->unk20, (char*)&a1->unk20, (char*)0x38);
     return (char*)v4;
 }

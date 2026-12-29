@@ -25,7 +25,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void** bnet_std_Functional_ctor_32330(void** a1, char** a2, char* a3, size_t a4);  // 141332330
+extern "C" void** bnet_std_Functional_ctor_32330(void** self, char** functionPtr, char* a3, size_t a4);  // 141332330
 
 }  // namespace
 extern "C" void** sub_141339560(Struct_141339560_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, char* a3, size_t a4) {

@@ -169,7 +169,7 @@ struct Struct_140274390_plVar7 {
 static_assert(sizeof(Struct_140274390_plVar7) == 0x150, "Struct_140274390_plVar7 layout");
 }
 extern "C" void BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
-extern "C" void** BGSMessageIcon_dtor_d91a0(void** a1);  // 1401d91a0
+extern "C" void** BGSMessageIcon_dtor_d91a0(void** self);  // 1401d91a0
 extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30
 extern "C" void TESTexture_dtor_f2a20(void** self);  // 1401f2a20
 extern "C" void BaseFormComponent_dtor_f34a0(void** a);  // 1401f34a0
@@ -196,8 +196,8 @@ extern "C" void TESModelTextureSwap_UnpackTextureSwapChunkData(TESModelTextureSw
 extern "C" void BGSDestructibleObjectForm_LoadChunk(void* dest, TESFile* file);  // 1401d2790
 extern "C" void TESTexture_LoadTextureChunk(void* icon, TESFile* file);  // 1401f3100
 extern "C" void BGSMessageIcon_LoadMessageIcon(void* mico, void* file);  // 1401d9240
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
@@ -297,7 +297,7 @@ struct TagScope_1402750b0 {
 }
 struct Node;
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
-extern "C" __int64 TESValueForm_SaveGame(__int64 a1, __int64 a2);  // 1401f3660
+extern "C" __int64 TESValueForm_SaveGame(__int64 self, __int64 a2);  // 1401f3660
 extern "C" unsigned int TESValueForm_LoadGame(char* a, char* b);  // 1401f36a0
 extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219d180[];

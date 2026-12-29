@@ -52,9 +52,9 @@ extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" float BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long a2);  // 141491d90
+extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long value);  // 141491d90
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* const* a3);  // 1414ab680
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* const* source);  // 1414ab680
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size) noexcept;  // 1415a743c
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

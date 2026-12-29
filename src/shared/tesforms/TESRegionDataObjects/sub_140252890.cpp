@@ -24,10 +24,10 @@ static_assert(sizeof(Struct_140252890_src) == 0x10, "Struct_140252890_src layout
 }
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" bool TESRegionData_SetPriority(TESRegionData* a1, unsigned char a2);  // 14024ff10
-extern "C" void* TESRegionObjectList_ctor(void* a1, bool a2);
-extern "C" void TESRegionObjectList_Clear(void* a1);  // 1402589f0
-extern "C" TESRegionObjectList* TESRegionObjectList_Copy(TESRegionObjectList* a1, TESRegionObjectList* a2);  // 140258d90
+extern "C" bool TESRegionData_SetPriority(TESRegionData* self, unsigned char val);  // 14024ff10
+extern "C" void* TESRegionObjectList_ctor(void* self, bool ownsFlag);
+extern "C" void TESRegionObjectList_Clear(void* self);  // 1402589f0
+extern "C" TESRegionObjectList* TESRegionObjectList_Copy(TESRegionObjectList* self, TESRegionObjectList* apCopyInto);  // 140258d90
 
 namespace {
 struct TempList {

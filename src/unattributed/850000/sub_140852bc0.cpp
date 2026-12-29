@@ -11,7 +11,7 @@ struct Opaque_140852bc0_a2;
 // Opaque_140852bc0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140852bc0_ctx;
 
-extern "C" float BGSExplosion_GetOuterRadius(BGSExplosion* a1);  // 140261290
+extern "C" float BGSExplosion_GetOuterRadius(BGSExplosion* self);  // 140261290
 extern "C" float CombatFormulas_CalcExplosionPower(float a1, float a2, float a3);  // 1404201d0
 extern "C" void CombatManager_FindLocalActorsInRadius(
     void* a1,

@@ -49,10 +49,11 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14179da60[];
 extern "C" char DAT_1417b6b50[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1400f2ed0(void) {
     void** v4;
     char v3;
-    void* v0 = MovementPostUpdateArbiter_GetArbiterType_1b970();
+    void* key = MovementPostUpdateArbiter_GetArbiterType_1b970();
     DAT_143350ae8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_BSTCreateFactoryManager_BSFixe;
     try {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
@@ -71,9 +72,9 @@ extern "C" int sub_1400f2ed0(void) {
             }
         }
         v4 = (void**)&DAT_143350ae8;
-        BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, v0, &v4, &v3);
+        BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, key, &v4, &v3);
         DAT_143350ae8 = (void*)AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
-        MovementArbiter_RegisterSaveType(3, (__int64)v0);
+        MovementArbiter_RegisterSaveType(3, (__int64)key);
     } catch (...) {
         throw;
     }

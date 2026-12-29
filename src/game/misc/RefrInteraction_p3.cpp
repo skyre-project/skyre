@@ -2149,7 +2149,7 @@ struct ActionInput_14078ca60 {
     void* vftable;
     char pad[0x20];
 };
-extern "C" void RefrInteraction_AssignHelper(char* a1, unsigned char a2);  // 14078d720
+extern "C" void RefrInteraction_AssignHelper(char* self, unsigned char a2);  // 14078d720
 namespace {
 __forceinline void ReleaseRefObject(char* p) {
     if (p) {

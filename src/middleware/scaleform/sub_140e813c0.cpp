@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_140e813c0_a1) == 0x20, "Struct_140e813c0_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140e813c0(Struct_140e813c0_a1* self, unsigned long long a2) {
+extern "C" void* sub_140e813c0(Struct_140e813c0_a1* self, unsigned long long page /* src: GUESS (low) */) {
     unsigned long long unk10 = self->unk10;
     unsigned int v8;
     void* result;
-    if (a2 >= unk10) {
+    if (page >= unk10) {
         unsigned long long unk18 = self->unk18;
         void* newPages;
         if (unk18) {
@@ -37,7 +37,7 @@ extern "C" void* sub_140e813c0(Struct_140e813c0_a1* self, unsigned long long a2)
     v8 = 0x105;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
     result = mm2->vtbl->Alloc_A(mm2, 0x100, &v8);
-    ((void**)self->unk18)[a2] = result;
+    ((void**)self->unk18)[page] = result;
     ++self->unk08;
     return result;
 }

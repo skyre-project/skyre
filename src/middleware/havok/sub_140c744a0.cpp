@@ -10,16 +10,17 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_140c744a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140c744a0(hkVersionPatchManager__UidFromClassVersion* object /* src: GUESS (low) */, Opaque_140c744a0_a2* name, int ver) {
     long long savedVer = ver;
     hkVersionPatchManager__UidFromClassVersion* self = object;
-    void* v5 = hkVersionPatchManager_UidFromClassVersion_cache(object, name, ver);
-    unsigned int uidHigh = hkCachedHashMap_getOrInsert_b5a20(object, v5, self->unk20);
+    void* key = hkVersionPatchManager_UidFromClassVersion_cache(object, name, ver);
+    unsigned int uidHigh = hkCachedHashMap_getOrInsert_b5a20(object, key, self->unk20);
     if (uidHigh == self->unk20) {
         if (self->unk20 == (self->unk24 & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &self->unk18, 8);
         void** arr = (void**)self->unk18;
-        arr[(long long)self->unk20] = v5;
+        arr[(long long)self->unk20] = key;
         ++self->unk20;
     }
     return (unsigned long long)uidHigh | ((unsigned long long)savedVer << 32);

@@ -40,8 +40,8 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" int hkpCompressedMeshShapeBuilder_getSideOfTriangle(void* self, __m128* v0, __m128* v1, __m128* v2, float tol, int axis);  // 1410ea4c0
-extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(void* self, void* a2, __int64 a3, __int64 a4, int a5, char* a6);  // 1410eabf0
-extern "C" __m128* hkpCompressedMeshShapeBuilder_addTriangleWithMap(int a1, int a2, int a3, int a4, __m128* a5, __m128* a6, __m128* a7, ArrData* a8, int** a9);  // 1410eae30
+extern "C" long long hkpCompressedMeshShapeBuilder_addLeftOverTriangle(void* self, void* a2, __int64 vertexB, __int64 vertexC, int material, char* map);  // 1410eabf0
+extern "C" __m128* hkpCompressedMeshShapeBuilder_addTriangleWithMap(int indexA, int indexB, int indexC, int triangleMaterial, __m128* vertexA, __m128* vertexB, __m128* vertexC, ArrData* a8, int** vertexMap);  // 1410eae30
 
 namespace {
 
@@ -67,13 +67,14 @@ struct MeshInput {
 }  // namespace
 
 struct Opaque_1410e8580_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410e8580(
     Opaque_1410e8580_a1* a1,
     MeshInput* a2,
     ArrData* a3,
     ArrData* a4,
-    int a5,
-    float a6,
+    int axis /* src: GUESS (medium) */,
+    float place /* src: GUESS (medium) */,
     SplitNode* a7) {
     int numVerts = a2->numVerts;
 
@@ -152,19 +153,19 @@ extern "C" void sub_1410e8580(
             int i3 = triPtr[3];
 
             __m128* verts = a2->verts;
-            __m128* v0 = verts + i0;
-            __m128* v1 = verts + i1;
-            __m128* v2 = verts + i2;
+            __m128* vertexA = verts + i0;
+            __m128* vertexB = verts + i1;
+            __m128* vertexC = verts + i2;
 
-            int side = hkpCompressedMeshShapeBuilder_getSideOfTriangle(a1, v0, v1, v2, a6, a5);
+            int side = hkpCompressedMeshShapeBuilder_getSideOfTriangle(a1, vertexA, vertexB, vertexC, place, axis);
             if (side == -1) {
                 char* extra = nullptr;
                 if (a7) {
                     extra = (char*)(a7->arr.data)[(intptr_t)triIdx].unk00;
                 }
-                hkpCompressedMeshShapeBuilder_addLeftOverTriangle(a1, v0, (__int64)v1, (__int64)v2, i3, extra);
+                hkpCompressedMeshShapeBuilder_addLeftOverTriangle(a1, vertexA, (__int64)vertexB, (__int64)vertexC, i3, extra);
             } else if (side == 1) {
-                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, v0, v1, v2, a3, (int**)&map0);
+                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, vertexA, vertexB, vertexC, a3, (int**)&map0);
                 if (node0) {
                     char* srcBase = (char*)a7->arr.data;
                     if (node0->arr.size == (node0->arr.capAndFlags & 0x3FFFFFFF)) {
@@ -179,7 +180,7 @@ extern "C" void sub_1410e8580(
                     ++node0->arr.size;
                 }
             } else if (side == 0) {
-                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, v0, v1, v2, a4, (int**)&map1);
+                hkpCompressedMeshShapeBuilder_addTriangleWithMap(i0, i1, i2, i3, vertexA, vertexB, vertexC, a4, (int**)&map1);
                 if (node1) {
                     char* srcBase = (char*)a7->arr.data;
                     if (node1->arr.size == (node1->arr.capAndFlags & 0x3FFFFFFF)) {

@@ -32,14 +32,14 @@ extern "C" long long ContentMenu_OnLoginError(void*, unsigned int);  // 1405727a
 extern "C" long long ContentMenu_OnLoginSuccess(void*);  // 1405738d0
 extern "C" void* DAT_1420bb348;
 
-extern "C" long long sub_140573b00(Struct_140573b00_p* a1, unsigned int a2) {
-    Struct_140573b00_p* p = a1;
+extern "C" long long sub_140573b00(Struct_140573b00_p* menu /* src: GUESS (medium) */, unsigned int code /* src: GUESS (medium) */) {
+    Struct_140573b00_p* p = menu;
     long long result;
-    if (a2) {
-        if (a2 == 0x59) {
+    if (code) {
+        if (code == 0x59) {
             *(unsigned short*)&p->unkFB = 0;
-            return ContentMenu_ShowEULA(a1, 0);
-        } else if (a2 == 0x5D) {
+            return ContentMenu_ShowEULA(menu, 0);
+        } else if (code == 0x5D) {
             p->unkFB = 1;
             p->unkF8 = 0;
             Struct_140573b00_r* r = (Struct_140573b00_r*)BSWin32SystemUtility_func();
@@ -47,17 +47,17 @@ extern "C" long long sub_140573b00(Struct_140573b00_p* a1, unsigned int a2) {
             if (*(unsigned char*)&r->unk11E) {
                 p->unk15C |= 4u;
             } else {
-                return ContentMenu_SetDefaultEmail(a1, sDeveloperEmail_Bethesda_net);
+                return ContentMenu_SetDefaultEmail(menu, sDeveloperEmail_Bethesda_net);
             }
             return result;
-        } else if (IsLoginError(a2)) {
-            return (*(long long (**)(void*, unsigned int, unsigned long long))(a1->unk00))(a1, a2, 0);
+        } else if (IsLoginError(code)) {
+            return (*(long long (**)(void*, unsigned int, unsigned long long))(menu->unk00))(menu, code, 0);
         } else {
-            return ContentMenu_OnLoginError(a1, a2);
+            return ContentMenu_OnLoginError(menu, code);
         }
     } else {
         p->unkF8 = 1;
-        return ContentMenu_OnLoginSuccess(a1);
+        return ContentMenu_OnLoginSuccess(menu);
     }
     return result;
 }

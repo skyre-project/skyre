@@ -354,7 +354,7 @@ struct CsGuard {
 typedef unsigned long long u64;
 extern "C" u64* MemoryHeap_FindBestFitNode(u64* tree, u64 size);  // 140ced810
 extern "C" void HeapBlock_InitAsFree(u64* p, u64 size);  // 140ced2b0
-extern "C" void bhkThreadMemorySource_RemoveFreeBlock(bhkThreadMemorySource* a1, char* a2, long long n);  // 1410e3c20
+extern "C" void bhkThreadMemorySource_RemoveFreeBlock(bhkThreadMemorySource* self, char* block, long long n);  // 1410e3c20
 extern "C" char bhkThreadMemorySource_AddFreeBlock(bhkThreadMemorySource* self, void* block__p, size_t size);  // 1410e3b80
 extern "C" unsigned int sub_140ced290(char* a, char* b);
 namespace {
@@ -425,7 +425,7 @@ struct Struct_1410e3450_slab {
 };
 static_assert(sizeof(Struct_1410e3450_slab) == 0x20, "Struct_1410e3450_slab layout");
 }
-extern "C" void* bhkThreadMemorySource_AllocBlockPage(bhkThreadMemorySource* a1, void** out, unsigned char flag);  // 1410e4350
+extern "C" void* bhkThreadMemorySource_AllocBlockPage(bhkThreadMemorySource* self, void** out, unsigned char flag);  // 1410e4350
 namespace {
 // Struct_1410e3660_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e3660_block {

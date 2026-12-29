@@ -61,6 +61,7 @@ struct ArgBlock {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc3280(GASFnCall* fnCall) {
     char result = 0;
     GASValue* object = fnCall->Result;
@@ -107,10 +108,10 @@ extern "C" char sub_140dc3280(GASFnCall* fnCall) {
             if (asCharacter)
                 ++asCharacter->RefCount;
         }
-        GASEnvironment* v17 = fnCall->Env;
-        if (*(unsigned char*)&((GASGlobalContext*)(Struct_140d67b60*)v17->StringContext_pContext)->GFxExtensions == 1 && fnCall->NArgs >= 2) {
+        GASEnvironment* env = fnCall->Env;
+        if (*(unsigned char*)&((GASGlobalContext*)(Struct_140d67b60*)env->StringContext_pContext)->GFxExtensions == 1 && fnCall->NArgs >= 2) {
             char* v18 = GASFnCall_Arg((char*)fnCall, 1);
-            controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(v18, (long long)v17);
+            controllerIdx = ((unsigned long long (*)(char*, long long))GASValue_ToUInt32)(v18, (long long)env);
         }
         if (v5) {
             if (((unsigned char (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)v5)->vf37)(v5)) {

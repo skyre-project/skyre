@@ -5,12 +5,12 @@
 
 extern "C" __int64 hkpMoppCodeGenerator_resize(void* self);  // 14112b220
 
-extern "C" __int64 sub_14112ecf0(hkpMoppCodeGenerator* self, char a2, char a3) {
+extern "C" __int64 sub_14112ecf0(hkpMoppCodeGenerator* self, char code /* src: GUESS (low) */, char a3) {
     hkpMoppCodeGenerator* p = self;
     *(char*)((char*)(p->unk18) + (long long)p->unk10 - (long long)(p->unk14)++ - 1) = a3;
     if (p->unk14 >= p->unk10)
         hkpMoppCodeGenerator_resize(self);
-    *(char*)((char*)(p->unk18) + (long long)p->unk10 - (long long)(p->unk14)++ - 1) = a2;
+    *(char*)((char*)(p->unk18) + (long long)p->unk10 - (long long)(p->unk14)++ - 1) = code;
     long long result = (unsigned int)p->unk14;
     if ((int)result >= p->unk10)
         return hkpMoppCodeGenerator_resize(self);

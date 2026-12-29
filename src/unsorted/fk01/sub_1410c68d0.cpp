@@ -85,7 +85,7 @@ extern "C" int hkString_strCmp(const char* a1, const char* a2);  // 140aa58f0
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140aaf000
-extern "C" void* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* p2);  // 140aaf270
+extern "C" void* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* text);  // 140aaf270
 extern "C" void* hkaRagdollInstance_ctor_f35c0(char* self, void* a, void* b, void* c, long long* src);  // 140bf35c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)

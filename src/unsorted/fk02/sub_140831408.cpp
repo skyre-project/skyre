@@ -2,7 +2,7 @@
 // Adjuster thunk to sub_140847740 (-0x10)
 #include "types/AutoRegisterCombatMagicCaster.h"
 #include "types/AutoRegisterCombatObject.h"
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_delete_47740(void* p, char a2);  // 140847740
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_delete_47740(void* p, char freeFlags);  // 140847740
 
 extern "C" AutoRegisterCombatMagicCaster* sub_140831408(AutoRegisterCombatObject* p, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatMagicCaster_delete_47740((char*)p - 0x10, deleteFlags);

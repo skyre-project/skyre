@@ -163,7 +163,7 @@ extern "C" char DAT_1433d49d8[];
 extern "C" char DAT_1433d4dc0[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" void** BSFlattenedBoneRef_GetParent(void** self, BSTriShape* a2);  // 141536510
+extern "C" void** BSFlattenedBoneRef_GetParent(void** self, BSTriShape* newObj);  // 141536510
 namespace {
 struct AllocFunctorScope {
     IAllocatorFunctor f;

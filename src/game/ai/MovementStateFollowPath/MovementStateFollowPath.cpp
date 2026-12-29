@@ -194,7 +194,7 @@ struct M3_141234530 {
 struct V3f {
     float x, y, z;
 };
-extern "C" void IMovementState_GetRotation(void* a1, void* a2);  // 1411d66a0
+extern "C" void IMovementState_GetRotation(void* self, void* a2);  // 1411d66a0
 namespace {
 struct Vec3_1412347a0 {
     float x, y, z;

@@ -9,9 +9,9 @@ extern "C" void hkDataArray_getSize(char* a);  // 140c5b160
 extern "C" void hkDataObject_Value_asInt(char* a);  // 140c5abd0
 extern "C" void hkDataObject_Value_asReal(char* a);  // 140c5abf0
 extern "C" void hkDataObject_Value_asString(char* a);  // 140c5ac10
-extern "C" char* hkDataObject_Value_asArray(char* a1, char* a2);  // 140c5ac30
-extern "C" char* hkDataObject_Value_asObject(char** a1, char* a2);  // 140c5ac60
-extern "C" unsigned int hkDataObject_Value_getType(long long* a1);  // 140c5acb0
+extern "C" char* hkDataObject_Value_asArray(char* a1, char* array);  // 140c5ac30
+extern "C" char* hkDataObject_Value_asObject(char** self, char* a2);  // 140c5ac60
+extern "C" unsigned int hkDataObject_Value_getType(long long* self);  // 140c5acb0
 
 extern "C" int sub_140c6a7a0(void* a1, long long* a2) {
     char tmp[8];

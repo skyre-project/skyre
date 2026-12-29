@@ -99,8 +99,8 @@ extern "C" char* GASObject_ctor_10ff0(char* self, void* src);  // 140d10ff0
 extern "C" void* GFxValue_ctor_fcc30(void* out, void* heap);  // 140cfcc30
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, void* p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(char* self, char* p2, void* p3, void* p4, void* p5);  // 140d13360
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, void* strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(char* self, char* p2, void* stringContext, void* tbl, void* flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(char* pt, char* ctx, void* kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned char* GASValue_ctor_0baa0(void* self, GASFunctionRef* src);  // 140d0baa0
 extern "C" void GASTextFormatCtorFunction_GlobalCtor();  // 140dc8c40

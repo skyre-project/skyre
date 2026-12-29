@@ -58,13 +58,13 @@ struct Struct_140da0780_v7 {
 static_assert(sizeof(Struct_140da0780_v7) == 0xB0, "Struct_140da0780_v7 layout");
 }
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(GASCFunctionObject* self, void* str, void* owner);  // 140d16080
-extern "C" void GASColorCtorFunction_GlobalCtor(char* a1);  // 140da0630
+extern "C" void GASColorCtorFunction_GlobalCtor(char* fnCall);  // 140da0630
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" char* GASObject_ctor_10ff0(char* self, void* src);  // 140d10ff0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, void* p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(char* self, char* p2, void* p3, void* p4, void* p5);  // 140d13360
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, void* strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(char* self, char* p2, void* stringContext, void* tbl, void* flag);  // 140d13360
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(char* pt, char* ctx, void* kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned char* GASValue_ctor_0baa0(void* self, GASFunctionRef* src);  // 140d0baa0
 

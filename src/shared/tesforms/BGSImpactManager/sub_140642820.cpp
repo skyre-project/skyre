@@ -7,7 +7,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 extern "C" TESDataHandler* DAT_14219ded8;
-extern "C" __int64 BGSImpactManager_PlayImpactEffect(int a1, TESObjectREFR* a2, void* obj, long long a4, float* v, float a6, char a7, char a8);  // 140642960
+extern "C" __int64 BGSImpactManager_PlayImpactEffect(int self, TESObjectREFR* ref, void* obj, long long nodeName, float* v, float length, char rotate, char localRotate);  // 140642960
 
 extern "C" __int64 sub_140642820(int effectType /* src: GUESS (low) */, TESObjectREFR* ctx /* src: GUESS (low) */, s64 wantedKind /* src: GUESS (medium) */, long long param4 /* src: GUESS (low) */, float* pos /* src: GUESS (high) */, float scale /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */) {
     TESDataHandler* mgr = g_pTESDataHandler;  // src: GUESS (medium) singleton holding the object array

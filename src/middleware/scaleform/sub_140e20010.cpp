@@ -39,16 +39,16 @@ static_assert(sizeof(Struct_140e20010_newTable) == 0x10, "Struct_140e20010_newTa
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" long long GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_add(long long* a1, long long a2, char* a3, long long a4);  // 140e175b0
+extern "C" long long GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_add(long long* a1, long long heapAddress, char* a3, long long a4);  // 140e175b0
 
-extern "C" void sub_140e20010(void** a1, int64_t a2, uint64_t a3) {
-    if (a3 == 0) {
-        uint64_t* table = (uint64_t*)*a1;
+extern "C" void sub_140e20010(void** tableMember /* src: GUESS (low) */, int64_t heapAddress /* src: GUESS (medium) */, uint64_t newSize /* src: GUESS (low) */) {
+    if (newSize == 0) {
+        uint64_t* table = (uint64_t*)*tableMember;
         if (table) {
             uint64_t count = table[1] + 1;
             uint64_t offset = 0;
             do {
-                Struct_140e20010_base* base = (Struct_140e20010_base*)((char*)(*a1) + offset);
+                Struct_140e20010_base* base = (Struct_140e20010_base*)((char*)(*tableMember) + offset);
                 if (base->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                     if (base->unk28 == 0) {
                         void** ptr = (void**)base->unk30;
@@ -60,22 +60,22 @@ extern "C" void sub_140e20010(void** a1, int64_t a2, uint64_t a3) {
                 offset += 0x28;
                 --count;
             } while (count);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *a1);
-            *a1 = nullptr;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *tableMember);
+            *tableMember = nullptr;
         }
         return;
     }
 
     uint64_t newCap;
-    if (a3 < 8) {
+    if (newSize < 8) {
         newCap = 8;
     } else {
-        float v = a3 - 1;
+        float v = newSize - 1;
         newCap = 1ULL << (int)((logf(v) / 0.69314718f) + 1.0f);
     }
 
     int align = 2;
-    Struct_140e20010_newTable* newTable = (Struct_140e20010_newTable*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)a2, newCap * 0x28 + 0x10, &align);
+    Struct_140e20010_newTable* newTable = (Struct_140e20010_newTable*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (const void*)heapAddress, newCap * 0x28 + 0x10, &align);
 
     newTable->unk00 = 0;
     newTable->unk08 = newCap - 1;
@@ -89,17 +89,17 @@ extern "C" void sub_140e20010(void** a1, int64_t a2, uint64_t a3) {
         } while (rem);
     }
 
-    if ((*a1)) {
-        uint64_t count = (((uint64_t*)*a1))[1] + 1;
+    if ((*tableMember)) {
+        uint64_t count = (((uint64_t*)*tableMember))[1] + 1;
         uint64_t offset = 0;
         do {
-            Struct_140e20010_base* base = (Struct_140e20010_base*)((char*)(*a1) + offset);
+            Struct_140e20010_base* base = (Struct_140e20010_base*)((char*)(*tableMember) + offset);
             if (base->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                 uint64_t h = (uint8_t)((char*)base)[0x23];
                 h = h * 0x1003F + (uint8_t)((char*)base)[0x22];
                 h = h * 0x1003F + (uint8_t)((char*)base)[0x21];
                 h = h * 0x1003F + (uint8_t)((char*)base)[0x20] - 0x476F700348970FFBULL;
-                GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_add((long long*)&newTable, a2, (char*)((Struct_140e20010_base_2*)base)->unk20, h);
+                GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_add((long long*)&newTable, heapAddress, (char*)((Struct_140e20010_base_2*)base)->unk20, h);
                 if (base->unk28 == 0) {
                     void** ptr = (void**)base->unk30;
                     if (ptr)
@@ -110,7 +110,7 @@ extern "C" void sub_140e20010(void** a1, int64_t a2, uint64_t a3) {
             offset += 0x28;
             --count;
         } while (count);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *a1);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *tableMember);
     }
-    *a1 = newTable;
+    *tableMember = newTable;
 }

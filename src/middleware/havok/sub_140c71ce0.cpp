@@ -9,7 +9,7 @@ extern "C" void* hkDataArray_Value_asString(void* a);  // 140c5b090
 extern "C" int hkDataArray_getSize(void* a);  // 140c5b160
 extern "C" void* hkDataArray_at_const(void* a, void* b, int c);  // 140c5b1c0
 extern "C" int hkDataArray_getType(void* a);  // 140c5b1e0
-extern "C" void Context_writeArrayValue(void* a1, void* a2, void* a3);  // 140c6ffb0
+extern "C" void Context_writeArrayValue(void* self, void* value, void* stream);  // 140c6ffb0
 
 extern "C" char DAT_1419c04a8[];
 extern "C" int DAT_141a19098[];
@@ -32,7 +32,7 @@ struct Obj_sub_140c71ce0 {
     void* __vftable;
 };
 }
-extern "C" void sub_140c71ce0(Obj_sub_140c71ce0* a1, Opaque_140c71ce0_a2* a /* name src: FO4_PDB */, hkOstream* os /* src: FO4_PDB */ /* name src: FO4_PDB */) {
+extern "C" void sub_140c71ce0(Obj_sub_140c71ce0* self /* src: GUESS (medium) */, Opaque_140c71ce0_a2* a /* name src: FO4_PDB */, hkOstream* os /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     int col_rem = 1;
     int col_max;
     if (hkDataArray_getType(a) < 11) {
@@ -54,7 +54,7 @@ extern "C" void sub_140c71ce0(Obj_sub_140c71ce0* a1, Opaque_140c71ce0_a2* a /* n
         Temp16 tmp3;
         do {
             if (--col_rem == 0) {
-                hkOstream_printf(os, DAT_141a190c4, a1->__vftable);
+                hkOstream_printf(os, DAT_141a190c4, self->__vftable);
                 col_rem = col_max;
             }
             if (tag) {
@@ -62,11 +62,11 @@ extern "C" void sub_140c71ce0(Obj_sub_140c71ce0* a1, Opaque_140c71ce0_a2* a /* n
                     hkOstream_printf(os, str_null_3);
                 } else {
                     hkOstream_printf(os, DAT_141a190d0, tag);
-                    Context_writeArrayValue(a1, hkDataArray_at_const(a, &tmp2, i), os);
+                    Context_writeArrayValue(self, hkDataArray_at_const(a, &tmp2, i), os);
                     hkOstream_printf(os, DAT_141a190d8, tag);
                 }
             } else {
-                Context_writeArrayValue(a1, hkDataArray_at_const(a, &tmp3, i), os);
+                Context_writeArrayValue(self, hkDataArray_at_const(a, &tmp3, i), os);
                 hkOstream_printf(os, DAT_1419c04a8);
             }
             ++i;

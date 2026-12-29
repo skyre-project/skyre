@@ -11,7 +11,7 @@ struct Struct_1414832d0_a1 {
 static_assert(sizeof(Struct_1414832d0_a1) == 0x10, "Struct_1414832d0_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_7ea20(void* out, void* pval, void* a3, unsigned long long a4);  // 14147ea20
+extern "C" void* bnet_std_Functional_ctor_7ea20(void* out, void* pval, void* buffer, unsigned long long room);  // 14147ea20
 
 namespace {
 struct CleanupGuard {
@@ -24,10 +24,10 @@ struct CleanupGuard {
 };
 }
 
-extern "C" void** sub_1414832d0(Struct_1414832d0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_1414832d0(Struct_1414832d0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CleanupGuard g;
     void* unk08 = self->unk08;
-    void** functional = (void**)bnet_std_Functional_ctor_7ea20(&g.v, &unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_7ea20(&g.v, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

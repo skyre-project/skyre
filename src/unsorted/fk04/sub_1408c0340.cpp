@@ -22,11 +22,11 @@ struct BGSLoadGameBuffer;
 
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void* a);  // 1407abb00
-extern "C" void sub_1408bd120(void* a1, BGSLoadGameBuffer* a2);
+extern "C" void sub_1408bd120(void* self, BGSLoadGameBuffer* stream);
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPath_LoadGame(CombatPath* self, BGSLoadGameBuffer* buf);  // 1408d9df0
-extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* a1, BGSLoadGameBuffer* a2);  // 1408db940
-extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1408e45b0
+extern "C" void CombatPathDestinationLocation_LoadGame(CombatPathT* self, BGSLoadGameBuffer* loadBuffer);  // 1408db940
+extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* self, BGSLoadGameBuffer* buffer);  // 1408e45b0
 
 namespace {
 

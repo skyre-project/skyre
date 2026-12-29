@@ -29,7 +29,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char a2) {
+extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char flags /* src: GUESS (medium) */) {
     GArray_GASValue_2_GArrayDefaultPolicy_dtor(((Struct_140d40980_self*)self)->unk50);
     unsigned char v4 = self->unk40;
     if ((v4 & 2) == 0) {
@@ -61,8 +61,8 @@ extern "C" Struct_140d40980* sub_140d40980(Struct_140d40980* self, char a2) {
     char* s = (char*)self->unk10;
     if (s)
         GRefCountNTSImpl_Release(s);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             GMemoryHeap* g = GMemory_pGlobalHeap;
             g->vtbl->Free(g, self);
             return self;

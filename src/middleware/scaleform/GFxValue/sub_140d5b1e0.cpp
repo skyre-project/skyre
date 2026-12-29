@@ -7,12 +7,13 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GASMovieClipObject* sub_140d5b1e0(GASMovieClipObject* self, char flags) {
-    int* v4 = (int*)self->pSprite;
-    if (v4) {
-        if ((*v4)-- == 1) {
+    int* sprite = (int*)self->pSprite;
+    if (sprite) {
+        if ((*sprite)-- == 1) {
             void* obj = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, v4);
+            ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, sprite);
         }
     }
     GASObject_dtor((char*)self);

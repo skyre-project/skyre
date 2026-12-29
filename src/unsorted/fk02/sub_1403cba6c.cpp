@@ -5,7 +5,7 @@
 
 struct TESNPC;
 
-extern "C" TESNPC* TESNPC_dtor_cbca0(TESNPC* self, char a2);  // 1403cbca0
+extern "C" TESNPC* TESNPC_dtor_cbca0(TESNPC* self, char deleteFlags);  // 1403cbca0
 
 extern "C" TESNPC* sub_1403cba6c(BGSKeywordForm* self, char deleteFlags /* src: GUESS (high) */) {
     return TESNPC_dtor_cbca0(reinterpret_cast<TESNPC*>(reinterpret_cast<char*>(self) - 0x110), deleteFlags);

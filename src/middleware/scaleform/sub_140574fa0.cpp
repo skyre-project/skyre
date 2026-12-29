@@ -65,11 +65,11 @@ struct Struct_140574fa0_a1 {
 static_assert(sizeof(Struct_140574fa0_a1) == 0x140, "Struct_140574fa0_a1 layout");
 }
 
-extern "C" void ContentMenu_LogIn(void* a1, const char* a2, const char* a3);  // 140572570
-extern "C" void ContentMenu_OnLoginError(char* a1, unsigned a2);  // 1405727a0
-extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned a2);  // 140573bd0
-extern "C" void BNetLogin_Start(void* a1, void* a2);  // 14060f560
-extern "C" bool IsLoginError(unsigned a1);  // 140992430
+extern "C" void ContentMenu_LogIn(void* a1, const char* a2, const char* argument);  // 140572570
+extern "C" void ContentMenu_OnLoginError(char* a1, unsigned code);  // 1405727a0
+extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned code);  // 140573bd0
+extern "C" void BNetLogin_Start(void* callback, void* a2);  // 14060f560
+extern "C" bool IsLoginError(unsigned id);  // 140992430
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -112,12 +112,13 @@ struct GFxVal {
 
 }  // namespace
 
-extern "C" void sub_140574fa0(Struct_140574fa0_a1* a1, SharedPtrArg a2) {
-    Struct_140574fa0_v4* v4 = (Struct_140574fa0_v4*)a2.ptr;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140574fa0(Struct_140574fa0_a1* a1, SharedPtrArg event /* src: GUESS (low) */) {
+    Struct_140574fa0_v4* v4 = (Struct_140574fa0_v4*)event.ptr;
     unsigned int err = v4->unk18;
     if (err != 0) {
         bool ok = IsLoginError(err);
-        unsigned int err2 = ((Struct_140574fa0_ptr*)a2.ptr)->unk18;
+        unsigned int err2 = ((Struct_140574fa0_ptr*)event.ptr)->unk18;
         if (ok) {
             (*(void (**)(char*, unsigned int, unsigned int))a1->unk00)((char*)a1, err2, 0x6D);
         } else {
@@ -165,11 +166,11 @@ extern "C" void sub_140574fa0(Struct_140574fa0_a1* a1, SharedPtrArg a2) {
                         s1 = (const char*)a1->unk128;
                     ContentMenu_LogIn(a1, s1, s2);
                 } else {
-                    void* v22[8];
-                    v22[0] = vtbl_1418eef38;
-                    v22[1] = (void*)&ContentMenu_OnLoginStateAnswer;
-                    v22[7] = v22;
-                    BNetLogin_Start(v22, a1);
+                    void* callback[8];
+                    callback[0] = vtbl_1418eef38;
+                    callback[1] = (void*)&ContentMenu_OnLoginStateAnswer;
+                    callback[7] = callback;
+                    BNetLogin_Start(callback, a1);
                 }
             } else {
                 if ((a1->unk70 & 0x8Fu) >= 2) {

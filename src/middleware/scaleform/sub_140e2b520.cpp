@@ -10,16 +10,16 @@ struct Struct_140e2b520_self {
 };
 static_assert(sizeof(Struct_140e2b520_self) == 0x18, "Struct_140e2b520_self layout");
 }
-extern "C" void GArrayDataBase_GFxFillStyle_Reserve_070e0(void* self, long long a2, unsigned long long n);  // 140e070e0
+extern "C" void GArrayDataBase_GFxFillStyle_Reserve_070e0(void* self, long long pheapAddr, unsigned long long n);  // 140e070e0
 extern "C" void GFxFillStyle_dtor(void* elem);  // 140e03a50
 
-extern "C" void sub_140e2b520(Struct_140e2b520_self* self, long long a2, unsigned long long n) {
+extern "C" void sub_140e2b520(Struct_140e2b520_self* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long n) {
     unsigned long long v3 = self->unk08;
     if (n >= v3) {
         if (n < self->unk10) {
             self->unk08 = n;
         } else {
-            GArrayDataBase_GFxFillStyle_Reserve_070e0(self, a2, n + (n >> 2));
+            GArrayDataBase_GFxFillStyle_Reserve_070e0(self, pheapAddr, n + (n >> 2));
             self->unk08 = n;
         }
     } else {
@@ -33,7 +33,7 @@ extern "C" void sub_140e2b520(Struct_140e2b520_self* self, long long a2, unsigne
             } while (cnt);
         }
         if (n < (self->unk10) >> 1)
-            GArrayDataBase_GFxFillStyle_Reserve_070e0(self, a2, n);
+            GArrayDataBase_GFxFillStyle_Reserve_070e0(self, pheapAddr, n);
         self->unk08 = n;
     }
 }

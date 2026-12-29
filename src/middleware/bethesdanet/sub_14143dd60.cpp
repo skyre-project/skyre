@@ -24,7 +24,7 @@ struct HdrCtx {
 };
 
 }  // namespace
-extern "C" FnP sub_14143dd60(void* a1) {
+extern "C" FnP sub_14143dd60(void* self /* src: GUESS (medium) */) {
     unsigned long long v9[1016];
     WOut* rb = bnet_Request_BuildAgentText((WOut*)v9);
     HdrCtx c;
@@ -35,7 +35,7 @@ extern "C" FnP sub_14143dd60(void* a1) {
     c.v8 = 0;
     unsigned long long n = wcslen16(wstr_XBNETAgent);
     FixedStringW_48_Append((long long*)&c, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860((char*)a1, &c, rb);
+    bnet_Request_AddHeader_49860((char*)self, &c, rb);
     FnP fp = g_bnet_ModDetails_dtor_ptr;
     if (c.lo) {
         if (g_bnet_ModDetails_dtor_pItem && fp) {

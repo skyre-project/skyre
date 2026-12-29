@@ -173,11 +173,11 @@ extern "C" int DAT_1431e0b10;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, ...);  // 14021fe70
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
-extern "C" void ConstrainCartToHorse_f9650(char* a1, char* a2);  // 1403f9650
+extern "C" void ConstrainCartToHorse_f9650(char* self, char* ownerB);  // 1403f9650
 extern "C" void AttachWheelActions(Obj* a1);  // 1403f9c70
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" char* hkpUnaryAction_ctor(char* a1, char* a2, char* a3);  // 140b500c0
+extern "C" char* hkpUnaryAction_ctor(char* self, char* a2, char* flag);  // 140b500c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -189,7 +189,7 @@ extern "C" NiNode* BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallbac
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bool bhkWorld_SetCollisionGroup(void* obj, int id, unsigned char flag, char force);  // 14104cb00
 extern "C" long long NiNode_FindCollisionObject(char* self);  // 141052030
-extern "C" __int64 bhkRigidBodyCinfo_ctor(char* a1);  // 141055d90
+extern "C" __int64 bhkRigidBodyCinfo_ctor(char* self);  // 141055d90
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
 extern "C" void bhkRigidBody_AddActConToWorld(bhkRigidBody* self, bhkWorld* a2);  // 141059330
 extern "C" void bhkSphereShape_Init(char* self, char* cinfo);  // 141089d10

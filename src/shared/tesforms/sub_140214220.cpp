@@ -33,7 +33,7 @@ struct Opaque_140214220_ctx;
 extern "C" void* sub_1402165f0();
 extern "C" void NiTMap_RemoveAll_168f0(void* self);  // 1402168f0
 extern "C" int BGSSceneInfo_CollectObjectData(void* self, void* v, void*, char b, long long c);  // 1402143a0
-extern "C" void* BSSimpleList_ClearWithCallback(char* a1, void* (*a2)(void*, void*), void* a3);  // 1402166e0
+extern "C" void* BSSimpleList_ClearWithCallback(char* list, void* (*callback)(void*, void*), void* callbackArg);  // 1402166e0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void BGSSceneInfo_CollectAddonNodeData(void* self);  // 140213f10
 extern "C" void* DAT_1421a3f00;

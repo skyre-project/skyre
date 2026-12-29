@@ -52,7 +52,7 @@ struct Struct_140db17e0_v12 {
 static_assert(sizeof(Struct_140db17e0_v12) == 0x410, "Struct_140db17e0_v12 layout");
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
-extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 
 extern "C" unsigned char sub_140db17e0(GASStageCtorFunction* self, GASStringContext* stringContext, void** name, GASValue* value, GASPropFlags* flags) {
     Struct_140db17e0_v12* context = (Struct_140db17e0_v12*)stringContext->pContext;

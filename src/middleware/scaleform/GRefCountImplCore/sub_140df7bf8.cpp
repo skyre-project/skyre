@@ -5,6 +5,6 @@ struct GFxLoadProcess;
 
 extern "C" GFxLoadProcess* GFxLoadProcess_delete(GFxLoadProcess* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140df7e40
 
-extern "C" GFxLoadProcess* sub_140df7bf8(GFxLoadProcess* self /* src: GUESS (high) */, char a2 /* src: GUESS (low) (rdx is passed through unchanged) */) {
-    return GFxLoadProcess_delete(reinterpret_cast<GFxLoadProcess*>(reinterpret_cast<char*>(self) - 0x20), a2);
+extern "C" GFxLoadProcess* sub_140df7bf8(GFxLoadProcess* self /* src: GUESS (high) */, char flags /* src: GUESS (low) (rdx is passed through unchanged) */) {
+    return GFxLoadProcess_delete(reinterpret_cast<GFxLoadProcess*>(reinterpret_cast<char*>(self) - 0x20), flags);
 }

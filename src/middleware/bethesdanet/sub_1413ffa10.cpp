@@ -1,7 +1,7 @@
 #include "global_names.h"
 // name: bnet::Mods::ConvertGetContentIdFromLegacyIdResponse  // src: GUESS (confidence: high) (zero *out, build {"ConvertGetContentIdFromLegacyIdResponse", a1, out, a4} and call bnet::Json::ReadString_Required(args, "content_id", a2, 0, 0))
 // sub_1413ffa10: zero *out, build {"ConvertGetContentIdFromLegacyIdResponse", a1, out, a4} and call sub_1413ee540(args, "content_id", a2, 0, 0).
-extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540
+extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540
 extern "C" char DAT_141b0fca0[];
 extern "C" char str_141aed5f8[];
 

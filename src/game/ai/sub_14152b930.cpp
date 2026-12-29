@@ -26,9 +26,9 @@ extern "C" char* DAT_1433d51d0[];
 extern "C" unsigned int DAT_1433d55d0;
 extern "C" unsigned int DAT_1433d55d4;
 
-extern "C" void BSCullingProcess_ProcessObjectArray(void* a1, void* a2, NiCamera* a3, unsigned char a4, char a5);  // 140fee650
-extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(BSGeometryListCullingProcess* a1, void* a2, char a3);  // 140ff5c90
-extern "C" NiCullingProcess* BSCullingProcess_CopyCullingState(int a1, void* a2, void* a3);  // 14152be10
+extern "C" void BSCullingProcess_ProcessObjectArray(void* self, void* a2, NiCamera* a3, unsigned char a4, char queueMode);  // 140fee650
+extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(BSGeometryListCullingProcess* a1, void* cullingProcess, char a3);  // 140ff5c90
+extern "C" NiCullingProcess* BSCullingProcess_CopyCullingState(int mode, void* src, void* dst);  // 14152be10
 
 namespace {
 struct TagScope {

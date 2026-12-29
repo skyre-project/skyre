@@ -7,8 +7,8 @@ struct Opaque_140dd6acc_object;
 // GVClass_141a38ee8: the class whose base sits 0x20 bytes before the pointer this thunk receives; src: GUESS (confidence: low) (name taken from the callee's declaration in our sources)
 struct GVClass_141a38ee8;
 
-extern "C" GVClass_141a38ee8* GASButtonProto_delete(GVClass_141a38ee8* a1, char a2);  // 140dd6c80
+extern "C" GVClass_141a38ee8* GASButtonProto_delete(GVClass_141a38ee8* self, char flags);  // 140dd6c80
 
-extern "C" GVClass_141a38ee8* sub_140dd6acc(Opaque_140dd6acc_object* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASButtonProto_delete((GVClass_141a38ee8*)((char*)a1 - 0x20), a2);
+extern "C" GVClass_141a38ee8* sub_140dd6acc(Opaque_140dd6acc_object* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASButtonProto_delete((GVClass_141a38ee8*)((char*)self - 0x20), flags);
 }

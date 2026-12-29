@@ -10,9 +10,9 @@ struct Struct_14132b1a0_a2 {
 };
 static_assert(sizeof(Struct_14132b1a0_a2) == 0x40, "Struct_14132b1a0_a2 layout");
 }
-extern "C" __int64 BSPlatform_StartPagedAuthorContentSearch(__int64 a1, bool b, void* buf);  // 14132eb40
+extern "C" __int64 BSPlatform_StartPagedAuthorContentSearch(__int64 self, bool b, void* buf);  // 14132eb40
 
-extern "C" __int64 sub_14132b1a0(__int64 a1, Struct_14132b1a0_a2* callback /* src: GUESS (medium) */) {
+extern "C" __int64 sub_14132b1a0(__int64 self /* src: GUESS (medium) */, Struct_14132b1a0_a2* callback /* src: GUESS (medium) */) {
     try {
         // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, v10 +0x38} as ONE object (were separate locals)
         alignas(16) unsigned char slf_buf[0x8 + 0x40];
@@ -26,7 +26,7 @@ extern "C" __int64 sub_14132b1a0(__int64 a1, Struct_14132b1a0_a2* callback /* sr
         char* unk38 = callback->unk38;
         if (unk38)
             copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, buf);
-        __int64 result = BSPlatform_StartPagedAuthorContentSearch(a1, true, buf);
+        __int64 result = BSPlatform_StartPagedAuthorContentSearch(self, true, buf);
         __int64 queryId = result;
         char* function = callback->unk38;
         if (function) {

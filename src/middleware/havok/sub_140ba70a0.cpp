@@ -25,7 +25,7 @@ struct RefObj;
 extern "C" char DAT_1419fb268[];
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" void** hkpFirstPersonGun_dtor_a6b20(hkpFirstPersonGun* a1, __int64 a2, __int64 a3, __int64 a4);  // 140ba6b20
+extern "C" void** hkpFirstPersonGun_dtor_a6b20(hkpFirstPersonGun* self, __int64 a2, __int64 a3, __int64 a4);  // 140ba6b20
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkQueue_hkpRigidBody_releaseMemory(char* obj);  // 140ba7570
 

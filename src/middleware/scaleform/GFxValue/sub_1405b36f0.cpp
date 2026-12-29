@@ -51,19 +51,19 @@ struct StrHolder {
 
 }  // namespace
 
-extern "C" void sub_1405b36f0(GFxVal* a1) {
+extern "C" void sub_1405b36f0(GFxVal* recs /* src: GUESS (medium) */) {
     StrHolder s;
-    ModManager_GetDownloadPath((SrcObj*)a1, g_pszMods, &s.p);
+    ModManager_GetDownloadPath((SrcObj*)recs, g_pszMods, &s.p);
     if (ModManager_InstallFromFileList(s.p)) {
         GFxVal undefVal;
-        a1->SetMember("uninstallQueued", undefVal);
-        a1->SetMember("installQueued", GFxVal(true));
+        recs->SetMember("uninstallQueued", undefVal);
+        recs->SetMember("installQueued", GFxVal(true));
         GFxValue_ObjectInterface_Invoke(
             g_ModManagerMenu_Call_pGFxVal,
             g_ModManagerMenu_Call_ptr,
             0,
             "onDataObjectChange",
-            (char*)a1,
+            (char*)recs,
             1,
             (g_ModManagerMenu_Call_int_2 & 0x8F) == 8);
     }

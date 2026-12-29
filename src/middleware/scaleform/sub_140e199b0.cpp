@@ -79,7 +79,7 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
 extern "C" GFxResourceKey* GFxResourceKey_ctor_06930(unsigned long long* out, long long* obj, unsigned long long v);  // 140d06930
 extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
 extern "C" void** GFxResourceKey_assign(void** dst, void** src);  // 140d06f30
@@ -89,6 +89,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxResourceLib_ResourceSlot_Resolve(char* self, char* res);  // 140d08160
 extern "C" long long GFxResourceLib_BindHandle_WaitForResolve(int* rec);  // 140d084d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFlags, GFxFontProvider* pprovider, GFxResourceWeakLib* plib) {
     GMemoryHeap* heap = GMemory_pGlobalHeap;
     Struct_140e199b0_v8* memory = (Struct_140e199b0_v8*)(char*)heap->vtbl->Alloc_A(heap, 0x28, 0);
@@ -103,8 +104,8 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
 
         unsigned long long v28;
         void* v29;
-        unsigned long long* v10 = (unsigned long long*)GString_ctor_fc860(&v29, name);
-        unsigned long long* sourceText = GString_ToLower(v10, &v28);
+        unsigned long long* srcStr = (unsigned long long*)GString_ctor_fc860(&v29, name);
+        unsigned long long* sourceText = GString_ToLower(srcStr, &v28);
         GString_assign_fd1f0((unsigned long long*)&keyData->unk18, sourceText);
 
         GString__DataDesc* p28 = (GString__DataDesc*)(v28 & ~3ULL);

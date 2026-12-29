@@ -21,7 +21,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* hand
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" void Actor_AttackAlarm_82e70(Actor* self, Actor* p, unsigned char flag);  // 140682e70
 struct ProcessLists;
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, Actor* p3, void* p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, void* p4);  // 1406f5520
 
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" PlayerCharacter* DAT_143230778;

@@ -15,11 +15,11 @@ extern "C" unsigned DAT_14325a844;
 struct Opaque_140c7b5d0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c7b5d0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c7b5d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c7b5d0(Opaque_140c7b5d0_a1* a1, Opaque_140c7b5d0_a2* a2, Opaque_140c7b5d0_a3* a3, hkpSimpleConstraintContactMgr* a4) {
+extern "C" void* sub_140c7b5d0(Opaque_140c7b5d0_a1* bodyA /* src: GUESS (medium) */, Opaque_140c7b5d0_a2* bodyB /* src: GUESS (medium) */, Opaque_140c7b5d0_a3* input /* src: GUESS (medium) */, hkpSimpleConstraintContactMgr* mgr /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     unsigned short sz = 0x28;
     hkpBvAgent* obj = (hkpBvAgent*)(char*)mm->blockAlloc(sz);
     obj->memSizeAndFlags = sz;
-    return hkpBvAgent_ctor(obj, a1, a2, a3, a4);
+    return hkpBvAgent_ctor(obj, bodyA, bodyB, input, mgr);
 }

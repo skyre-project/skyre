@@ -29,22 +29,23 @@ static_assert(sizeof(Struct_140b8ca60_result) == 0x28, "Struct_140b8ca60_result 
 extern "C" unsigned int DAT_14325a844;
 extern "C" unsigned int GetAllocationBucketSize(unsigned int size);  // 140b8cc40
 
-extern "C" Struct_140b7d010* sub_140b8ca60(int a1, int a2, int a3, short a4) {
-    unsigned short unk06 = a1;
-    unsigned char unk0A = 4 * (a2 + a3) + 0x20;
-    unsigned char unk09 = a3;
-    unsigned char unk08 = a2;
-    unsigned int v9 = (a1 * (4 * (a2 + a3) + 0x40) + 0x3F) & 0xFFFFFFF0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Struct_140b7d010* sub_140b8ca60(int numReserved /* src: GUESS (medium) */, int numUserDatasForBodyA /* src: GUESS (medium) */, int numUserDatasForBodyB /* src: GUESS (medium) */, short maxNumContactPoints /* src: GUESS (medium) */) {
+    unsigned short unk06 = numReserved;
+    unsigned char unk0A = 4 * (numUserDatasForBodyA + numUserDatasForBodyB) + 0x20;
+    unsigned char unk09 = numUserDatasForBodyB;
+    unsigned char unk08 = numUserDatasForBodyA;
+    unsigned int requested = (numReserved * (4 * (numUserDatasForBodyA + numUserDatasForBodyB) + 0x40) + 0x3F) & 0xFFFFFFF0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = tls->heap;
     Struct_140b8ca60_vt* vt = (Struct_140b8ca60_vt*)*(void***)heap;
-    unsigned int allocationBucketSize = GetAllocationBucketSize(v9);
+    unsigned int allocationBucketSize = GetAllocationBucketSize(requested);
     Struct_140b7d010* result = (Struct_140b7d010*)(*(char* (**)(void*, unsigned int))vt->unk08)(heap, allocationBucketSize);
-    result->unk02 = v9;
+    result->unk02 = requested;
     result->unk06 = unk06;
     result->unk08 = unk08;
     result->unk09 = unk09;
-    result->unk0C = a4;
+    result->unk0C = maxNumContactPoints;
     result->unk0A = unk0A;
     result->unk10 = 0;
     result->unk12 = 3;

@@ -69,7 +69,7 @@ extern "C" float DAT_14331c460;
 extern "C" void ActiveEffect_dtor_bccd0(void** self) noexcept;  // 1405bccd0
 extern "C" void ActiveEffect_ClearTargetImpl();  // 1405bcc10
 struct Obj;
-extern "C" unsigned char BGSDynamicPersistenceManager_DemoteReference(unsigned long long param_1, long long* param_2, TESForm* param_3, char param_4);  // 140204ba0
+extern "C" unsigned char BGSDynamicPersistenceManager_DemoteReference(unsigned long long self, long long* param_2, TESForm* param_3, char force);  // 140204ba0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" void TaskQueueInterface_QueueSet3DNull(void* target, char* obj);  // 140668a50
@@ -84,12 +84,12 @@ struct ProcessLists;
 struct Ref;
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(unsigned long long param_1, unsigned int* outRef, void* form, float* pos, unsigned int* rot, unsigned long long* param_6, long long* param_7, long long* reuseRef, long long param_9, long long param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(unsigned long long param_1, unsigned int* outRef, void* form, float* pos, unsigned int* rot, unsigned long long* cell, long long* world, long long* reuseRef, long long primitive, long long linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" void BGSDynamicPersistenceManager_PromoteReference(void* a, void* b, TESForm* c);  // 1402049c0
 extern "C" unsigned AIFormulas_GetSoundLevelValue(unsigned flags);  // 14041d3f0
-extern "C" void GarbageCollector_Add_4dab0(long long param_1, long long* param_2, char param_3);  // 14064dab0
+extern "C" void GarbageCollector_Add_4dab0(long long self, long long* reference, char removeFromCell);  // 14064dab0
 extern "C" bool Actor_ChangeProcessLevel_88740(char* self, bool* changed, bool deferred, bool flush);  // 140688740
 extern "C" void AIProcess_SetActorsDetectionEvent(Self* self, void*, const unsigned* pos, unsigned kind, Ref* ref);  // 1406f2560
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -127,7 +127,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" void Actor_InitCommandedActor(char* a1, char* a2, void* a3);  // 1406d87a0
+extern "C" void Actor_InitCommandedActor(char* self, char* apCommander, void* apActiveEffect);  // 1406d87a0
 extern "C" void ProcessLists_AddTempEffect(void* a, BSTempEffect* b);  // 140784ad0
 extern "C" char AIProcess_SetCommandingActor(AIProcess* a, int* b, void* c, void* d);  // 140726ce0
 extern "C" ProcessLists* DAT_14219e570;

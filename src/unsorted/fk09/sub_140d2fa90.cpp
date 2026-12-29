@@ -29,7 +29,7 @@ struct Table {
 }  // namespace
 
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" void* GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(void* a1, long long a2, unsigned long long a3);  // 140d3a120
+extern "C" void* GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(void* a1, long long heap, unsigned long long a3);  // 140d3a120
 
 extern "C" void sub_140d2fa90(Table** self, long long heap, const Entry* entry, u64 hashVal) {
     Table* t = *self;

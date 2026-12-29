@@ -16,6 +16,7 @@ extern "C" void GRendererD3D1xImpl_ApplyMatrix(void*, void*);  // 1411884f0
 extern "C" void* D3D1xRenderer_LockVertices(void*, unsigned int, unsigned int);  // 14118d6b0
 extern "C" void* crt_memcpy(void*, const void*, unsigned __int64);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14118b5d0(GVClass_141ab7768* self /* src: GUESS (medium) */, int a2, int a3) {
     unsigned one = 1;
     if (self->unkC0 && self->unk6A0) {
@@ -32,17 +33,17 @@ extern "C" void sub_14118b5d0(GVClass_141ab7768* self /* src: GUESS (medium) */,
         GRendererD3D1x_FillStyle_Apply(&self->unk858, self);
         GRendererD3D1xImpl_ApplyMatrix(self, &self->unk51C);
         ((void (*)(void*, void*, int, int, void*, int, int))(*(ID3D11DeviceContext_vtbl**)self->unk498)->UpdateSubresource)(self->unk498, self->unk1B8, 0, 0, &self->unk1C0, 0, 0);
-        unsigned v8 = a3 + 1;
-        void* p = D3D1xRenderer_LockVertices(&self->unk688, v8, self->unk6B4);
+        unsigned count = a3 + 1;
+        void* p = D3D1xRenderer_LockVertices(&self->unk688, count, self->unk6B4);
         if (p) {
             crt_memcpy(p,
                        (const char*)self->unk6A0 + (unsigned)(a2 * (int)self->unk6B4),
-                       v8 * self->unk6B4);
+                       count * self->unk6B4);
             (*(void (**)(void*, void*, int))(*(char**)self->unk690 + 0x78))(self->unk690, self->unk6C8, 0);
             (*(void (**)(void*, int, int, void*, void*, void*))(*(char**)self->unk690 + 0x90))(
                 self->unk690, 0, 1, &self->unk6C8, &self->unk6F8, &self->unk6EC);
             ((void (*)(void*, int))(*(ID3D11DeviceContext_vtbl**)self->unk498)->IASetPrimitiveTopology)(self->unk498, 3);
-            ((void (*)(void*, unsigned, unsigned))(*(ID3D11DeviceContext_vtbl**)self->unk498)->Draw)(self->unk498, v8, self->unk6F0);
+            ((void (*)(void*, unsigned, unsigned))(*(ID3D11DeviceContext_vtbl**)self->unk498)->Draw)(self->unk498, count, self->unk6F0);
             self->unk66C += a3;
             ++self->unk670;
         }

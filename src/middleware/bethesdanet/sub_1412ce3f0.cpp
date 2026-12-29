@@ -25,14 +25,14 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 
-extern "C" __int64 sub_1412ce3f0(char* a1, __int64 a2) {
+extern "C" __int64 sub_1412ce3f0(char* src /* src: GUESS (medium) */, __int64 a2) {
     Struct_1412ce3f0_n* n = (Struct_1412ce3f0_n*)a2;
     if (!a2) return 0;
     for (;;) {
         BSStr s;
         s.data = 0;
         s.len = 0;
-        BSString_Set_0d710(&s, a1, 0);
+        BSString_Set_0d710(&s, src, 0);
         char* data = s.data;
         const char* v4 = str_Empty_19;
         if (data) v4 = data;

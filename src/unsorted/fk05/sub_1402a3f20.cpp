@@ -63,7 +63,7 @@ struct RefPtr {
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" char* DAT_1432303b8;
 
-extern "C" void* NiPointer_ImageSpaceModifierInstance_assign(void* a1, void* a2);  // 1402a5410
+extern "C" void* NiPointer_ImageSpaceModifierInstance_assign(void* dst, void* src);  // 1402a5410
 extern "C" void* BSSimpleList_delete_a5460(void* self, unsigned int flags);  // 1402a5460
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
 

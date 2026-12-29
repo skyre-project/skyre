@@ -46,15 +46,16 @@ static_assert(sizeof(Struct_140d62e30_v2) == 0x30, "Struct_140d62e30_v2 layout")
 }
 extern "C" void GFxDisplayList_MarkAllEntriesForRemoval(void* p, unsigned int x);  // 140d3aec0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d62e30(Struct_140d62e30_a1* a1) {
     ++a1->CurrentFrame;
-    Struct_140d62e30_v2* v2 = (Struct_140d62e30_v2*)a1->pRootNode;
+    Struct_140d62e30_v2* rootNode = (Struct_140d62e30_v2*)a1->pRootNode;
     unsigned int v3;
-    if (!v2 || v2->unk28) {
+    if (!rootNode || rootNode->unk28) {
         char* o = (char*)a1->pDef;
         v3 = (*(unsigned int (**)(void*))(*(char**)o + 0x50))(o);
     } else {
-        v3 = v2->unk20;
+        v3 = rootNode->unk20;
     }
     char* o2 = (char*)a1->pDef;
     unsigned int result = (*(unsigned int (**)(void*))(*(char**)o2 + 0x50))(o2);

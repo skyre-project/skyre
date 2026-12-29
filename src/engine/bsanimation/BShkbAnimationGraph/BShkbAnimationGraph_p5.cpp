@@ -92,7 +92,7 @@ struct Functor {
 }
 // Opaque_140bcfbc0_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bcfbc0_extra;
-extern "C" char BShkbUtils_AddActiveClips(char* a1, float a2, void* a3);  // 140bdfcb0
+extern "C" char BShkbUtils_AddActiveClips(char* self_, float clipArgument, void* clipArray);  // 140bdfcb0
 // Opaque_140bd5770_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bd5770_ctx;
 namespace {

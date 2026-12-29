@@ -10,7 +10,7 @@ struct UIImageTextureSlot;
 
 extern "C" void* std_vector_void_Reallocate_insert_2cb60(void* vec, void* pos, void* val);  // 14012cb60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long UI_image2_SetTexture(void* p, UIImageTextureSlot* a2);  // 14160a660
+extern "C" long long UI_image2_SetTexture(void* p, UIImageTextureSlot* targetRef);  // 14160a660
 extern "C" void* UI_image2_ctor(void* self);  // 14160a6e0
 extern "C" void sub_1415e76a0(void* self, float* rect);
 

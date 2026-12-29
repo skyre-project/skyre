@@ -15,11 +15,11 @@ struct TESWorldSpace;
 struct TES;
 using namespace h11;
 
-extern "C" float TESBoundObject_GetBoundSize(Q a0);  // 140277a80
+extern "C" float TESBoundObject_GetBoundSize(Q self);  // 140277a80
 extern "C" long long TESModel_GetModelLength(TESForm* a1);  // 1401eb370
-extern "C" unsigned long long TES_GetLandHeight(Q a0, Q a1, Q a2);  // 1401a53d0
-extern "C" unsigned long long TES_GetWorldSpace(Q a0);  // 1401a2610
-extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(TESDataHandler* param_1, void* outRef, TESForm* form, const void* pos, void* rot, TESObjectCELL* param_6, TESWorldSpace* param_7, TESObjectREFR* reuseRef, BGSPrimitive* param_9, unsigned long long param_10, bool param_11, bool param_12);  // 1401bc1c0
+extern "C" unsigned long long TES_GetLandHeight(Q self, Q pos, Q out);  // 1401a53d0
+extern "C" unsigned long long TES_GetWorldSpace(Q self);  // 1401a2610
+extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(TESDataHandler* param_1, void* outRef, TESForm* form, const void* pos, void* rot, TESObjectCELL* cell, TESWorldSpace* world, TESObjectREFR* reuseRef, BGSPrimitive* primitive, unsigned long long linkedRoom, bool isPersistent, bool clearsFlag);  // 1401bc1c0
 extern "C" TES* DAT_1432303b8;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

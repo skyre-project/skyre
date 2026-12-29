@@ -13,7 +13,7 @@ struct Variant;
 }
 
 extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
-extern "C" __int64 BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(int* a1);  // 140a343c0
+extern "C" __int64 BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(int* variable);  // 140a343c0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0

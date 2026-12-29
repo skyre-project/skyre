@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140e4dee0_self) == 0x1D0, "Struct_140e4dee0_self lay
 }
 
 // Checks flags at +0x1C8; if bits 0-1 are set, calls sub_140e4b740, clears them, and returns the dword at +0x70.
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);
 
 extern "C" unsigned int sub_140e4dee0(GFxTextDocView* self /* src: GUESS (medium) (directory name and +0x70 / +0x1C8 accesses) */) {
     if ((self->RTFlags & 3) == 0)

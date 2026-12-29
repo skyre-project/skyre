@@ -23,7 +23,7 @@ struct Struct_141344410_c {
 };
 static_assert(sizeof(Struct_141344410_c) == 0x48, "Struct_141344410_c layout");
 }
-extern "C" void sub_141344410(void* a1, long long a2);
+extern "C" void sub_141344410(void* a1, long long newCount);
 
 extern "C" void sub_141344410(void* a1, long long newCount /* src: GUESS (medium) */) {
     long long* p = (long long*)a1;

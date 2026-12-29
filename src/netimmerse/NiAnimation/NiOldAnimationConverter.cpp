@@ -152,16 +152,16 @@ extern "C" void* vtbl_141a54250[];
 extern "C" void* vtbl_14181fa18[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(void** self);  // 140edcbc0
-extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(void* a1, void* a2);  // 140f615f0
+extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(void* self, void* pkFloatData);  // 140f615f0
 extern "C" void* NiTransformController_ctor(void* self);  // 140f69730
-extern "C" long long NiLookAtInterpolator_ctor(void* a1, void* a2, unsigned int a3, bool a4);  // 140f80330
+extern "C" long long NiLookAtInterpolator_ctor(void* self, void* lookAt, unsigned int a3, bool enable);  // 140f80330
 extern "C" void NiLookAtInterpolator_assign_LookAtName(char* a, void* b);  // 140f81060
-extern "C" NiPoint3Interpolator* NiPoint3Interpolator_ctor_84c30(void** self, void* a2);  // 140f84c30
-extern "C" void NiOldAnimationConverter_SynchronizeTimeControllers(void* a1, void* a2);  // 140f727d0
-extern "C" void NiPosData_SetAnim(NiPosData* a1, void* a2, unsigned int a3, unsigned int a4);  // 140f718f0
-extern "C" void NiTransformData_SetPosAnim(void* a1, Opaque_140f70e90_buf* a2, unsigned int a3, unsigned int a4);
-extern "C" void NiFloatData_SetAnim(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 140f60d90
-extern "C" void NiTransformData_SetScaleAnim(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 140f70f70
+extern "C" NiPoint3Interpolator* NiPoint3Interpolator_ctor_84c30(void** self, void* posData);  // 140f84c30
+extern "C" void NiOldAnimationConverter_SynchronizeTimeControllers(void* src, void* dst);  // 140f727d0
+extern "C" void NiPosData_SetAnim(NiPosData* self, void* a2, unsigned int count, unsigned int type);  // 140f718f0
+extern "C" void NiTransformData_SetPosAnim(void* self, Opaque_140f70e90_buf* a2, unsigned int len, unsigned int idx);
+extern "C" void NiFloatData_SetAnim(void* self, void* a2, unsigned int elementCount, unsigned int keySizeIndex);  // 140f60d90
+extern "C" void NiTransformData_SetScaleAnim(void* self, void* a2, unsigned int count, unsigned int index);  // 140f70f70
 // 140f70f70
 namespace {
 
@@ -344,9 +344,9 @@ struct Struct_140f72490_vt_4 {
 };
 static_assert(sizeof(Struct_140f72490_vt_4) == 0x190, "Struct_140f72490_vt_4 layout");
 }
-extern "C" void NiObjectNET_SetControllers(NiObjectNET* a1v, void* a2v);  // 140eeb360
-extern "C" NiPathInterpolator* NiPathInterpolator_ctor(void* self, void* a2, void* a3);  // 140f64f40
-extern "C" void NiPathInterpolator_GetTotalPathLength_66a40(char* a1);  // 140f66a40
+extern "C" void NiObjectNET_SetControllers(NiObjectNET* self, void* a2v);  // 140eeb360
+extern "C" NiPathInterpolator* NiPathInterpolator_ctor(void* self, void* posData, void* floatData);  // 140f64f40
+extern "C" void NiPathInterpolator_GetTotalPathLength_66a40(char* self);  // 140f66a40
 // 140f727d0
 namespace {
 

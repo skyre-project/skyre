@@ -284,9 +284,9 @@ struct PtrArr {
     unsigned count;
 };
 }
-extern "C" char TESSpellList_AddSpell(TESSpellList* a1, void* a2);  // 1401f1530
-extern "C" char TESSpellList_AddSpell_f1740(void* a1, Opaque_1401f1740_item* a2);
-extern "C" char TESSpellList_AddSpell_f18e0(TESSpellList* a1, void* a2);  // 1401f18e0
+extern "C" char TESSpellList_AddSpell(TESSpellList* self, void* elem);  // 1401f1530
+extern "C" char TESSpellList_AddSpell_f1740(void* self, Opaque_1401f1740_item* a2);
+extern "C" char TESSpellList_AddSpell_f18e0(TESSpellList* self, void* item);  // 1401f18e0
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba18[];
 extern "C" char DAT_1420e0570[];

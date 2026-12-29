@@ -555,16 +555,16 @@ struct FastSpinLock {
 };
 
 }
-extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned int a3, char a4);  // 141009960
+extern "C" float BSGraphics_Renderer_UpdateViewPort(void* self, int width, unsigned int height, char a4);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
-extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(void* a1);  // 1410107b0
+extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(void* self);  // 1410107b0
 extern "C" unsigned int GetGlobal_15560(void* self);  // 141015560
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int v, int mode, int a4, char flush);  // 141015670
 extern "C" int GetDepthStencilTarget_MAIN(void* self);  // 141015790
 extern "C" void sub_14117bd50(void* a);
 extern "C" long long sub_14117bd70(void* a1);
-extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* a1, unsigned int a2, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
+extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned int index, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" void* DrainRenderPassDeferredFreeQueue();  // 141555ca0
 extern "C" void sub_1415606d0();
@@ -816,9 +816,9 @@ struct Struct_1415ef5b0_item {
 static_assert(sizeof(Struct_1415ef5b0_item) == 0x48, "Struct_1415ef5b0_item layout");
 }
 extern "C" void SharedPtrControlBlock_Decref(void* param);  // 14010bd30
-extern "C" long long ReleaseEntryArray_0bf00(void** a1);  // 14010bf00
+extern "C" long long ReleaseEntryArray_0bf00(void** array);  // 14010bf00
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" long long I_bottomBar_UpdateLayout(char* a1);  // 1415e4ea0
+extern "C" long long I_bottomBar_UpdateLayout(char* self);  // 1415e4ea0
 extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 extern "C" void UI_Text_dtor_f4d50(char* self) noexcept;  // 1415f4d50
 extern "C" void sub_1415ffea0(char* p);

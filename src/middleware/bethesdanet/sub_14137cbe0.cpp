@@ -88,114 +88,114 @@ struct Struct_14137cbe0_a1 {
 static_assert(sizeof(Struct_14137cbe0_a1) == 0x18A0, "Struct_14137cbe0_a1 layout");
 }
 
-extern "C" void* sub_14137cbe0(Struct_14137cbe0_a1* a1) {
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
+extern "C" void* sub_14137cbe0(Struct_14137cbe0_a1* elem /* src: GUESS (low) */) {
+    elem->unk00 = 0;
+    elem->unk08 = 0;
+    elem->unk10 = 0;
+    elem->unk18 = 0;
     _ReadWriteBarrier();
 
-    a1->unk80 = 0;
-    a1->unk88 = 0;
-    a1->unk90 = 0;
-    a1->unk98 = 0;
+    elem->unk80 = 0;
+    elem->unk88 = 0;
+    elem->unk90 = 0;
+    elem->unk98 = 0;
     _ReadWriteBarrier();
 
-    a1->unkB0 = 0;
-    a1->unkB8 = 0;
-    a1->unkC0 = 0;
-    a1->unkC8 = 0;
+    elem->unkB0 = 0;
+    elem->unkB8 = 0;
+    elem->unkC0 = 0;
+    elem->unkC8 = 0;
     _ReadWriteBarrier();
 
-    a1->unkA38 = 0;
-    a1->unkA40 = 0;
-    a1->unkA48 = 0;
-    a1->unkA50 = 0;
+    elem->unkA38 = 0;
+    elem->unkA40 = 0;
+    elem->unkA48 = 0;
+    elem->unkA50 = 0;
     _ReadWriteBarrier();
 
-    a1->unk13C8 = 0;
-    a1->unk13D0 = 0;
-    a1->unk13D8 = 0;
-    a1->unk13E0 = 0;
-    a1->unk13E8 = 0;
+    elem->unk13C8 = 0;
+    elem->unk13D0 = 0;
+    elem->unk13D8 = 0;
+    elem->unk13E0 = 0;
+    elem->unk13E8 = 0;
     _ReadWriteBarrier();
-    a1->unk13D0 = (volatile uint64_t)a1->unk13C8;
-    _ReadWriteBarrier();
-
-    a1->unk1468 = 0;
-    a1->unk1470 = 0;
-    a1->unk1478 = 0;
-    a1->unk1480 = 0;
-    a1->unk1488 = 0;
-    _ReadWriteBarrier();
-    a1->unk1470 = (volatile uint64_t)a1->unk1468;
+    elem->unk13D0 = (volatile uint64_t)elem->unk13C8;
     _ReadWriteBarrier();
 
-    a1->unk14C8 = 0;
-    a1->unk14D0 = 0;
-    a1->unk14D8 = 0;
-    a1->unk14E0 = 0;
-    a1->unk14E8 = 0;
+    elem->unk1468 = 0;
+    elem->unk1470 = 0;
+    elem->unk1478 = 0;
+    elem->unk1480 = 0;
+    elem->unk1488 = 0;
     _ReadWriteBarrier();
-    a1->unk14D0 = (volatile uint64_t)a1->unk14C8;
-    _ReadWriteBarrier();
-
-    a1->unk1528 = 0;
-    a1->unk1530 = 0;
-    a1->unk1538 = 0;
-    a1->unk1540 = 0;
-    a1->unk1548 = 0;
-    _ReadWriteBarrier();
-    a1->unk1530 = (volatile uint64_t)a1->unk1528;
+    elem->unk1470 = (volatile uint64_t)elem->unk1468;
     _ReadWriteBarrier();
 
-    a1->unk1740 = 0;
-    a1->unk1748 = 0;
-    a1->unk1750 = 0;
-    a1->unk1758 = 0;
-    a1->unk1760 = 0;
+    elem->unk14C8 = 0;
+    elem->unk14D0 = 0;
+    elem->unk14D8 = 0;
+    elem->unk14E0 = 0;
+    elem->unk14E8 = 0;
     _ReadWriteBarrier();
-    a1->unk1748 = (volatile uint64_t)a1->unk1740;
-    _ReadWriteBarrier();
-
-    a1->unk1780 = 0;
-    a1->unk1788 = 0;
-    a1->unk1790 = 0;
-    a1->unk1798 = 0;
-    a1->unk17A0 = 0;
-    a1->unk17A8 = 0;
-    _ReadWriteBarrier();
-    a1->unk1790 = (volatile uint64_t)a1->unk1788;
+    elem->unk14D0 = (volatile uint64_t)elem->unk14C8;
     _ReadWriteBarrier();
 
-    a1->unk17D0 = 0;
-    a1->unk17D8 = 0;
-    a1->unk17E0 = 0;
-    a1->unk17E8 = 0;
-    a1->unk17F0 = 0;
-    a1->unk17F8 = 0;
+    elem->unk1528 = 0;
+    elem->unk1530 = 0;
+    elem->unk1538 = 0;
+    elem->unk1540 = 0;
+    elem->unk1548 = 0;
     _ReadWriteBarrier();
-    a1->unk17E0 = (volatile uint64_t)a1->unk17D8;
-    _ReadWriteBarrier();
-
-    a1->unk1820 = 0;
-    a1->unk1828 = 0;
-    a1->unk1830 = 0;
-    a1->unk1838 = 0;
-    a1->unk1840 = 0;
-    a1->unk1848 = 0;
-    _ReadWriteBarrier();
-    a1->unk1830 = (volatile uint64_t)a1->unk1828;
+    elem->unk1530 = (volatile uint64_t)elem->unk1528;
     _ReadWriteBarrier();
 
-    a1->unk1870 = 0;
-    a1->unk1878 = 0;
-    a1->unk1880 = 0;
-    a1->unk1888 = 0;
-    a1->unk1890 = 0;
-    a1->unk1898 = 0;
+    elem->unk1740 = 0;
+    elem->unk1748 = 0;
+    elem->unk1750 = 0;
+    elem->unk1758 = 0;
+    elem->unk1760 = 0;
     _ReadWriteBarrier();
-    a1->unk1880 = (volatile uint64_t)a1->unk1878;
+    elem->unk1748 = (volatile uint64_t)elem->unk1740;
+    _ReadWriteBarrier();
 
-    return a1;
+    elem->unk1780 = 0;
+    elem->unk1788 = 0;
+    elem->unk1790 = 0;
+    elem->unk1798 = 0;
+    elem->unk17A0 = 0;
+    elem->unk17A8 = 0;
+    _ReadWriteBarrier();
+    elem->unk1790 = (volatile uint64_t)elem->unk1788;
+    _ReadWriteBarrier();
+
+    elem->unk17D0 = 0;
+    elem->unk17D8 = 0;
+    elem->unk17E0 = 0;
+    elem->unk17E8 = 0;
+    elem->unk17F0 = 0;
+    elem->unk17F8 = 0;
+    _ReadWriteBarrier();
+    elem->unk17E0 = (volatile uint64_t)elem->unk17D8;
+    _ReadWriteBarrier();
+
+    elem->unk1820 = 0;
+    elem->unk1828 = 0;
+    elem->unk1830 = 0;
+    elem->unk1838 = 0;
+    elem->unk1840 = 0;
+    elem->unk1848 = 0;
+    _ReadWriteBarrier();
+    elem->unk1830 = (volatile uint64_t)elem->unk1828;
+    _ReadWriteBarrier();
+
+    elem->unk1870 = 0;
+    elem->unk1878 = 0;
+    elem->unk1880 = 0;
+    elem->unk1888 = 0;
+    elem->unk1890 = 0;
+    elem->unk1898 = 0;
+    _ReadWriteBarrier();
+    elem->unk1880 = (volatile uint64_t)elem->unk1878;
+
+    return elem;
 }

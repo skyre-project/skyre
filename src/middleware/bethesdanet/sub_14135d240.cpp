@@ -6,15 +6,15 @@ extern "C" void* std_vector_dtor_5d660(void*);  // 14135d660
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14135d240(void* a1) {
+extern "C" void* sub_14135d240(void* vector /* src: GUESS (medium) */) {
     void* result;
-    if (a1) {
-        result = std_vector_dtor_5d660(a1);
+    if (vector) {
+        result = std_vector_dtor_5d660(vector);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* fp = g_bnet_ModDetails_dtor_ptr;
             result = fp;
             if (fp)
-                return ((sub_14135d240_fn)fp)(a1);
+                return ((sub_14135d240_fn)fp)(vector);
         }
     }
     return result;

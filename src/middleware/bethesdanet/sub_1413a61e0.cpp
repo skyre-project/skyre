@@ -49,9 +49,9 @@ struct TempDeleter {
 };
 }  // namespace
 
-extern "C" void* bnet_DeleteObject_a6b10(void* a1);  // 1413a6b10
+extern "C" void* bnet_DeleteObject_a6b10(void* callback);  // 1413a6b10
 extern "C" void* bnet_CallbackParams_CallbackParams_CopyUpgrade(char* a1, char* a2);  // 1413a7e90
-extern "C" long long* bnet_OwnedPointer_assign_a89d0(long long* a1, long long* a2);  // 1413a89d0
+extern "C" long long* bnet_OwnedPointer_assign_a89d0(long long* self, long long* other);  // 1413a89d0
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char off_141B03460[];

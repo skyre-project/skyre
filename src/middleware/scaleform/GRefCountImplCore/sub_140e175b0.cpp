@@ -56,7 +56,7 @@ extern "C" long long GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" long long GHashNode_assign_18410(void* dst, Struct_140e175b0* src);  // 140e18410
 
-extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, long long a2, Struct_140e175b0* a3, long long a4) {
+extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, long long heapAddress /* src: GUESS (medium) */, Struct_140e175b0* a3, long long a4) {
     Struct_140e175b0_b* b;
     Struct_140e175b0_v10* unk00;
     Struct_140e175b0_v14* freeEntry;
@@ -65,8 +65,8 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
     int unk28, bindingType;
     long long* chainLink;
     long long i;
-    (void)a2;
-    GHashSetBase_CheckExpand_19960(object, a2);
+    (void)heapAddress;
+    GHashSetBase_CheckExpand_19960(object, heapAddress);
     b = (Struct_140e175b0_b*)*object;
     v7 = b->unk08 & a4;
     ++*(long long*)*object;

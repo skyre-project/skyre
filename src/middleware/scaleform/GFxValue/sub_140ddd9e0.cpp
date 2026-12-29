@@ -108,7 +108,7 @@ struct Struct_140ddd9e0_a1 {
 static_assert(sizeof(Struct_140ddd9e0_a1) == 0xF8, "Struct_140ddd9e0_a1 layout");
 }
 
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 
 extern "C" void* sub_140ddd9e0(Struct_140ddd9e0_a1* a1, Struct_140ddd9e0_a2* a2) {
     unsigned char v3 = a2->unk00 & 0xF;

@@ -60,8 +60,8 @@ struct Functor {
 };
 }
 
-extern "C" long long sub_1405b4af0(char a1) {
-    if (a1)
+extern "C" long long sub_1405b4af0(char flag /* src: GUESS (medium) */) {
+    if (flag)
         ContentMenu_RefreshLibraryList(g_ContentMenu, g_pszMods);
     Var v14;
     Var v17;
@@ -99,7 +99,7 @@ extern "C" long long sub_1405b4af0(char a1) {
     }
     WritePluginsFile(&arr);
     TESDataHandler_SortAndLoadPluginsFromPluginsFile(g_pTESDataHandler, 1);
-    if (!a1)
+    if (!flag)
         ContentMenu_RefreshLibraryList(g_ContentMenu, g_pszMods);
     DAT_14321131e = 1;
     if (arr.data) {

@@ -133,7 +133,7 @@ struct Struct_1414923a0_target {
 };
 static_assert(sizeof(Struct_1414923a0_target) == 0x8, "Struct_1414923a0_target layout");
 }
-extern "C" long long BSScript_ObjectTypeInfo_FindLinkedStaticFunction(void* a1, const char* a2);  // 1414967d0
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedStaticFunction(void* self, const char* name);  // 1414967d0
 namespace {
 // Struct_141492470_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141492470_newObj {
@@ -150,7 +150,7 @@ struct Struct_141492470_handleKey {
 static_assert(sizeof(Struct_141492470_handleKey) == 0x8, "Struct_141492470_handleKey layout");
 }
 extern "C" long long* BSTSmartPointer_assign_96460(void* out, void* obj);  // 141496460
-extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(Struct_141492010* a1, unsigned long long v);  // 1414966d0
+extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(Struct_141492010* self, unsigned long long v);  // 1414966d0
 extern "C" long long DAT_1433d37b8;
 struct BSScript__ObjectTypeInfo;
 struct ScriptObjectTypeEntry;
@@ -161,7 +161,7 @@ struct Struct_141492780_key {
 };
 static_assert(sizeof(Struct_141492780_key) == 0x8, "Struct_141492780_key layout");
 }
-extern "C" long long BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(void* a1, const char* a2);  // 141496580
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(void* self, const char* name);  // 141496580
 extern "C" void* BSScript_ObjectTypeInfo_BinarySearch(void* a1, void* a2, unsigned int a3, const char* a4);  // 141495500
 namespace {
 // Struct_1414928d0_prevRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -179,7 +179,7 @@ struct Struct_1414928d0_handle {
 };
 static_assert(sizeof(Struct_1414928d0_handle) == 0x8, "Struct_1414928d0_handle layout");
 }
-extern "C" void* BSTSmartPointer_assign_96410(void* a1, void* a2);  // 141496410
+extern "C" void* BSTSmartPointer_assign_96410(void* dst, void* src);  // 141496410
 namespace {
 struct Node {
     char pad00[0x10];
@@ -227,7 +227,7 @@ struct Struct_141492ef0_node {
 };
 static_assert(sizeof(Struct_141492ef0_node) == 0x38, "Struct_141492ef0_node layout");
 }
-extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachVariable(void* a1, void* a2, int a3);  // 141495590
+extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachVariable(void* node, void* outCursor, int a3);  // 141495590
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 namespace {
@@ -242,7 +242,7 @@ struct Struct_141492010_a1 {
 };
 static_assert(sizeof(Struct_141492010_a1) == 0x38, "Struct_141492010_a1 layout");
 }
-extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* a1, const char* a2);  // 1414968b0
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedVariable(void* self, const char* name);  // 1414968b0
 struct ScrapHeap;
 namespace {
 // Struct_141492bd0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -300,8 +300,8 @@ struct Struct_1414921a0_self {
 };
 static_assert(sizeof(Struct_1414921a0_self) == 0x38, "Struct_1414921a0_self layout");
 }
-extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableUserFlags(void* a1, void* a2, unsigned char a4);  // 141492010
-extern "C" long long BSScript_ObjectTypeInfo_FindLinkedUserFlag(void* a1, unsigned long long a2);  // 141496840
+extern "C" unsigned int BSScript_ObjectTypeInfo_GetVariableUserFlags(void* self, void* varName, unsigned char a4);  // 141492010
+extern "C" long long BSScript_ObjectTypeInfo_FindLinkedUserFlag(void* self, unsigned long long name);  // 141496840
 namespace {
 // Struct_141492310_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492310_key {
@@ -309,7 +309,7 @@ struct Struct_141492310_key {
 };
 static_assert(sizeof(Struct_141492310_key) == 0x8, "Struct_141492310_key layout");
 }
-extern "C" unsigned int sub_141491ea0(Struct_141491ea0* self, void* arg3, bool allowFlag);
+extern "C" unsigned int sub_141491ea0(Struct_141491ea0* self, void* keyPtr, bool allowFlag);
 namespace {
 struct RefGuard {
     volatile long* obj;  // src: GUESS (medium)
@@ -346,7 +346,7 @@ struct Elem {
 extern "C" int BSScript_ObjectTypeInfo_QuickSortEntries(BSScript__ObjectTypeInfo* ctx, Elem* entries, unsigned count);  // 141495940
 extern "C" void BSScript_SwapEntries(const void* a1, const void* a2);  // 141495340
 extern "C" void* sub_141496290(void* d, const void* s);
-extern "C" int BSScript_ObjectTypeInfo_QuickSortRecordsByName(BSScript__ObjectTypeInfo* a1, const char** a2, unsigned int a3);  // 141495ad0
+extern "C" int BSScript_ObjectTypeInfo_QuickSortRecordsByName(BSScript__ObjectTypeInfo* self, const char** records, unsigned int count);  // 141495ad0
 namespace {
 // Struct_141495e20_release_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141495e20_release_p {

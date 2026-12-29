@@ -84,21 +84,21 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void* bnet_DeleteObject_d7980(void* a1);  // 1412d7980
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void* bnet_client_MakeErrorResult_da550(char* a1, void* a2, void** a3);  // 1412da550
+extern "C" void* bnet_client_MakeErrorResult_da550(char* result, void* error, void** callback);  // 1412da550
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
-extern "C" void* UGCCollectionRequest_ctor_6cc40(void* mem, SP* sp, const char* a3, void* a4, UniqueDel* ud);  // 14136cc40
+extern "C" void* UGCCollectionRequest_ctor_6cc40(void* mem, SP* sp, const char* pathSuffix, void* metadata, UniqueDel* ud);  // 14136cc40
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" char* sub_1412e7fd0(char* object /* src: GUESS (low) */, unsigned long long a2, const char* a3, void* a4, void* a5) {
+extern "C" char* sub_1412e7fd0(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, const char* pathSuffix /* src: GUESS (medium) */, void* metadata /* src: GUESS (medium) */, void* a5) {
     if (!bnet_Library_IsRunning()) {
         UniqueDel tmp;
         void** r = (void**)((*(void*** (**)(void*, UniqueDel*))(*(void***)a5 + 3))(a5, &tmp));
@@ -106,10 +106,10 @@ extern "C" char* sub_1412e7fd0(char* object /* src: GUESS (low) */, unsigned lon
     } else {
         UniqueDel uniqueDel;
         (*(void* (**)(void*, UniqueDel*))(*(void***)a5 + 3))(a5, &uniqueDel);
-        ((Struct_1412e7fd0_ptr*)uniqueDel.ptr)->unk4C0 = a2;
+        ((Struct_1412e7fd0_ptr*)uniqueDel.ptr)->unk4C0 = key;
 
         Out v21_raw;
-        bnet_UserRegistry_Find(&v21_raw, a2);
+        bnet_UserRegistry_Find(&v21_raw, key);
         SP result;
         result.ptr = v21_raw.ptr;
         result.rep = v21_raw.rep;
@@ -120,11 +120,11 @@ extern "C" char* sub_1412e7fd0(char* object /* src: GUESS (low) */, unsigned lon
 
         if (!ok) {
             bnet_client_MakeErrorResult_da550(object, (void*)0x3000000000000ULL, &uniqueDel.ptr);
-        } else if (a3 && *a3) {
+        } else if (pathSuffix && *pathSuffix) {
             void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
             SP copy(v21_raw);
             copy.rep = nullptr;
-            void* obj = UGCCollectionRequest_ctor_6cc40(mem, &copy, a3, a4, &uniqueDel);
+            void* obj = UGCCollectionRequest_ctor_6cc40(mem, &copy, pathSuffix, metadata, &uniqueDel);
             UniqueDel v23(obj, (void (*)(void*))bnet_DeleteObject_d7980);
             Struct_1412e7fd0_ctx* ctx = (Struct_1412e7fd0_ctx*)bnet_GetGlobalContext();
             bnet_Network_StartRequest(ctx->unk1A70, object, &v23);

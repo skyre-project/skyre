@@ -38,12 +38,12 @@ static_assert(sizeof(Struct_140e09640_blocks) == 0x10, "Struct_140e09640_blocks 
 
 extern "C" float DAT_1417ed6a8;
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
-extern "C" void GMatrix2D_TransformByInverse(void* a1, void* a2, const void* a3);  // 140d03ee0
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void GMatrix2D_TransformByInverse(void* self, void* result, const void* point);  // 140d03ee0
 extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
-extern "C" float* ClosestPointOnRectangle(void* a1, void* a2, void* a3);  // 140e08970
-extern "C" void* sub_140e32b10(void* a1, void* a2, void* a3);
+extern "C" float* ClosestPointOnRectangle(void* out, void* box, void* point);  // 140e08970
+extern "C" void* sub_140e32b10(void* self, void* outRecord, void* query);
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
 extern "C" char* GHighlighterPosIterator_add(void* a, void* b);  // 140e76010
 extern "C" bool GHighlighterPosIterator_IsFinished(void* a);  // 140e77690

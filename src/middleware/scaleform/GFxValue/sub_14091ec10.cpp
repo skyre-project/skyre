@@ -69,43 +69,44 @@ struct Rec {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
     char* result = nullptr;
-    Struct_14091ec10_v2* v2 = (Struct_14091ec10_v2*)self->_handler;
+    Struct_14091ec10_v2* enchantConstructMenu = (Struct_14091ec10_v2*)self->_handler;
     if (self->_numArgs) {
-        unsigned idx = v2->sliderEnchantmentIndex;
-        if (idx < v2->unk128) {
-            Struct_14091ec10_v3* v3 = (Struct_14091ec10_v3*)((char**)v2->listEntries)[(long long)idx];
+        unsigned idx = enchantConstructMenu->sliderEnchantmentIndex;
+        if (idx < enchantConstructMenu->unk128) {
+            Struct_14091ec10_v3* v3 = (Struct_14091ec10_v3*)((char**)enchantConstructMenu->listEntries)[(long long)idx];
             if (v3->unk0C == 0x10) {
                 float v4 = v3->unk20;
                 v3->unk20 = *(double*)&self->_args->Value;
-                CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(v2);
-                if (v2->chargeAmount < v2->enchantmentCost) {
+                CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(enchantConstructMenu);
+                if (enchantConstructMenu->chargeAmount < enchantConstructMenu->enchantmentCost) {
                     SendHUDMessage_ShowHUDMessage(sEnchantInsufficientCharge, 0, true);
                     void* c = TESAudio_GetNoActivationSound();
                     UIUtils_PlayMenuSound_92170((char*)c);
                     v3->unk20 = v4;
-                    CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(v2);
+                    CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(enchantConstructMenu);
                     Rec r;
                     r.a = 0;
                     r.b = 3;
                     r.c = v4;
-                    GFxValue_ObjectInterface_Invoke((void**)v2->unk38, (char*)v2->unk48, 0,
+                    GFxValue_ObjectInterface_Invoke((void**)enchantConstructMenu->unk38, (char*)enchantConstructMenu->unk48, 0,
                                                     str_SetSliderValue, (char*)&r.a, 1,
-                                                    (v2->unk40 & 0x8F) == 8);
+                                                    (enchantConstructMenu->unk40 & 0x8F) == 8);
                 }
-                CraftingSubMenus_EnchantConstructMenu_SetFilter(v2, v2->enabledFilters, 0);
-                CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(v2, &v2->listEntries, 0);
-                result = (char*)(v2->unk1E0);
+                CraftingSubMenus_EnchantConstructMenu_SetFilter(enchantConstructMenu, enchantConstructMenu->enabledFilters, 0);
+                CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(enchantConstructMenu, &enchantConstructMenu->listEntries, 0);
+                result = (char*)(enchantConstructMenu->unk1E0);
                 if (result) {
                     Rec q;
                     q.a = 0;
                     q.b = 0;
-                    void* v7 = v2->craftItemPreview;
+                    void* v7 = enchantConstructMenu->craftItemPreview;
                     if (v7)
-                        CraftingSubMenu_SetItemInfo_Entry(v2, v7);
+                        CraftingSubMenu_SetItemInfo_Entry(enchantConstructMenu, v7);
                     else
-                        CraftingSubMenu_SetItemInfo_Form(v2, result);
+                        CraftingSubMenu_SetItemInfo_Form(enchantConstructMenu, result);
                     result = (char*)(q.b >> 6);
                 }
             }

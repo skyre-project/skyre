@@ -8,7 +8,7 @@ extern "C" char vtbl_141ae7ae8[];
 extern "C" char vtbl_141ae7b00[];
 
 extern "C" long long* bnet_std_Functional_assign_04030(void* a1, void* a2);  // 141304030
-extern "C" long long FixedString_FixedString_Move_86720(void* a1, void* a2);  // 141386720
+extern "C" long long FixedString_FixedString_Move_86720(void* dst, void* a2);  // 141386720
 
 namespace {
 

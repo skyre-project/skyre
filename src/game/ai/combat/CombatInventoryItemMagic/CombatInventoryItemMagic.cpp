@@ -90,7 +90,7 @@ extern "C" unsigned int MagicSystem_GetMagicCastingSource(void* o);  // 1401536e
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* o, int flag);  // 1405d51c0
 extern "C" float CombatInventoryItemMagic_CalculateScore_2eaf0(void* a, MagicItem* b, unsigned int c, float d);  // 14082eaf0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool Actor_GetIsDualCasting(char* a1);  // 1406d6b30
+extern "C" bool Actor_GetIsDualCasting(char* self);  // 1406d6b30
 namespace {
 struct HandlePair {
     unsigned int handle;
@@ -146,9 +146,9 @@ struct Struct_14082e9f0_refCounted {
 };
 static_assert(sizeof(Struct_14082e9f0_refCounted) == 0x30, "Struct_14082e9f0_refCounted layout");
 }
-extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* p, TESForm* a2, void* pa, void* pb, TESAmmo* pc);  // 14086aca0
+extern "C" void CombatUtilities_CalculateItemRanges(TESObjectREFR* p, TESForm* form, void* pa, void* pb, TESAmmo* pc);  // 14086aca0
 struct CombatMagicItemData;
-extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* out, const MagicItem* a2, CombatController* a1);  // 140832a90
+extern "C" CombatMagicItemData* CombatMagicItemData_ctor(CombatMagicItemData* out, const MagicItem* apMagic, CombatController* apCombatController);  // 140832a90
 extern "C" bool CombatMagicItemData_GatherData(CombatMagicItemData* out);  // 140832b20
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be28;

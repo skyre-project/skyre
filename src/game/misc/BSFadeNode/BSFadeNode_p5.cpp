@@ -19,8 +19,8 @@ struct Struct_140223d10_record {
 static_assert(sizeof(Struct_140223d10_record) == 0x30, "Struct_140223d10_record layout");
 }
 typedef void (*VisitFn)(void);
-extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);  // 14104d720
-extern "C" long long sub_140225d30(char* a1, char* a2);
+extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
+extern "C" long long sub_140225d30(char* self, char* state);
 
 // sub_140223d10  name: GetCollisionObjectIndexInSceneGraph  // src: LE_MAP (matched by hand, confidence: medium: object order, body, callers; GetCollisionObjectIndexInSceneGraph: counts through the nodes of a model to a collision object and gives its number; saved data names the object with it; stands next to GetObjectIndexInSceneGraph)
 // sub_140223d10: builds a stack visitor record from flags, calls sub_14104d720, returns its result or -1

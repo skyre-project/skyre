@@ -14,7 +14,7 @@ struct Struct_140cc8ea0_a6 {
 static_assert(sizeof(Struct_140cc8ea0_a6) == 0x24, "Struct_140cc8ea0_a6 layout");
 }
 
-extern "C" __int64 UpdateSeparatingPlane(__int64* a1, __int64* a2, __m128* a3, __m128* a4, __m128* a5);  // 140cc9280
+extern "C" __int64 UpdateSeparatingPlane(__int64* shapeA, __int64* shapeB, __m128* bToA, __m128* direction, __m128* best);  // 140cc9280
 
 extern "C" float DAT_1417ff7d0;
 extern "C" __m128 DAT_141864da0;
@@ -27,7 +27,7 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be60;
 extern "C" __m128 DAT_14325a850[];
 
-extern "C" __int64 sub_140cc8ea0(__int64* a1, __int64* a2, __m128* a3, __m128* a4, __m128* a5, Struct_140cc8ea0_a6* a6) {
+extern "C" __int64 sub_140cc8ea0(__int64* shapeA /* src: GUESS (medium) */, __int64* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */, __m128* a4, __m128* a5, Struct_140cc8ea0_a6* a6) {
     __m128 dirs[4];
     __m128 best[3];
 
@@ -38,9 +38,9 @@ extern "C" __int64 sub_140cc8ea0(__int64* a1, __int64* a2, __m128* a3, __m128* a
     do {
         __m128 v = *pAxis++;
         dirs[0] = v;
-        UpdateSeparatingPlane(a1, a2, a3, &dirs[0], best);
+        UpdateSeparatingPlane(shapeA, shapeB, bToA, &dirs[0], best);
         dirs[0] = _mm_xor_ps(v, kMask_AllS);
-        UpdateSeparatingPlane(a1, a2, a3, &dirs[0], best);
+        UpdateSeparatingPlane(shapeA, shapeB, bToA, &dirs[0], best);
         --count;
     } while (count);
 
@@ -127,10 +127,10 @@ extern "C" __int64 sub_140cc8ea0(__int64* a1, __int64* a2, __m128* a3, __m128* a
         dirs[2] = _mm_mul_ps(_mm_add_ps(ortho_scaled, cur), inv_len2);
         dirs[3] = _mm_mul_ps(_mm_sub_ps(cur, ortho_scaled), inv_len2);
 
-        UpdateSeparatingPlane(a1, a2, a3, &dirs[0], best);
-        UpdateSeparatingPlane(a1, a2, a3, &dirs[1], best);
-        UpdateSeparatingPlane(a1, a2, a3, &dirs[2], best);
-        UpdateSeparatingPlane(a1, a2, a3, &dirs[3], best);
+        UpdateSeparatingPlane(shapeA, shapeB, bToA, &dirs[0], best);
+        UpdateSeparatingPlane(shapeA, shapeB, bToA, &dirs[1], best);
+        UpdateSeparatingPlane(shapeA, shapeB, bToA, &dirs[2], best);
+        UpdateSeparatingPlane(shapeA, shapeB, bToA, &dirs[3], best);
 
         step = step * half;
     } while (step > threshold);

@@ -197,15 +197,15 @@ __forceinline void ResizeAndZero(ArrData* arr, int n) {
 }
 
 // sub_140b19fc0  name: hkbSequence::calcContentStatistics  // src: HAVOK_SDK (vtable slot 0x2 of hkbSequence, declared by hkReferencedObject: void calcContentStatistics(hkStatisticsCollector* collector, hkClass* cls))
-// sub_140b19fc0: serialize VariableIdMap/EventIdMap from a1 into archive a2, then tail-call sub_140aa2c40
-void hkbSequence::calcContentStatistics_140b19fc0(char* a2) {
+// sub_140b19fc0: serialize VariableIdMap/EventIdMap from a1 into archive collector, then tail-call sub_140aa2c40
+void hkbSequence::calcContentStatistics_140b19fc0(char* collector /* src: GUESS (medium) */) {
     SKD_FN(140b19fc0);
-    hkStatisticsCollectorUtil_addClassContents((char*)this, hkbSequenceClass, a2);
-    (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)a2 + 0x18))(
-        a2, str_VariableIdMap, (unsigned long long)this->variableIdMap, 0);
-    (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)a2 + 0x18))(
-        a2, str_EventIdMap, (unsigned long long)this->eventIdMap, 0);
-    this->hkReferencedObject::calcContentStatistics(a2, hkbModifierClass);
+    hkStatisticsCollectorUtil_addClassContents((char*)this, hkbSequenceClass, collector);
+    (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)collector + 0x18))(
+        collector, str_VariableIdMap, (unsigned long long)this->variableIdMap, 0);
+    (*(void (**)(void*, const char*, unsigned long long, int))(*(char**)collector + 0x18))(
+        collector, str_EventIdMap, (unsigned long long)this->eventIdMap, 0);
+    this->hkReferencedObject::calcContentStatistics(collector, hkbModifierClass);
 }
 
 // sub_140b1a240  name: hkbSequence::handleEvent  // src: LE_MAP (?handleEvent@hkbSequence@@UAEXABVhkbContext@@VhkbEvent@@@Z, matched by vtable slot 0x6 of hkbSequence)

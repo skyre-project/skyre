@@ -471,7 +471,7 @@ static_assert(sizeof(Struct_140174140_sub) == 0x18, "Struct_140174140_sub layout
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
-extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* a1, bool flag, unsigned int n);  // 140174330
+extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* self, bool flag, unsigned int n);  // 140174330
 extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* p, unsigned int a, unsigned int b);  // 140fcc8a0
 extern "C" void* BSCurrent_Velocities_SetVel(float* v, void* p);  // 140fcb7c0
 extern "C" void* BSCurrent_ActionArray_Add_cc5a0(Struct_1402edbb0* p, void* out, float* v);  // 140fcc5a0

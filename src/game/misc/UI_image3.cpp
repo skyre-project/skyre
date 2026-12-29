@@ -10,8 +10,8 @@ extern "C" char* GRenderer_Cxform_ctor(void* a);  // 140d6dcf0
 extern "C" int PopMenuViewport();  // 1415d3220
 extern "C" unsigned long long PushMenuViewport(void* a1);  // 1415d3280
 extern "C" long long BeginMenuDisplay();  // 1415d3460
-extern "C" void DrawFrameImage(void* a1, float a2, float a3, float a4, float a5);  // 1415d5770
-extern "C" void DrawFrameImage_four_borders(void* a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9);  // 1415d54d0
+extern "C" void DrawFrameImage(void* image, float sideInTexture, float sideOnScreen, float topInTexture, float topOnScreen);  // 1415d5770
+extern "C" void DrawFrameImage_four_borders(void* image, float leftInTexture, float leftOnScreen, float topInTexture, float topOnScreen, float rightInTexture, float rightOnScreen, float bottomInTexture, float bottomOnScreen);  // 1415d54d0
 extern "C" void* DAT_14369ae18;
 extern "C" __m128 DAT_141b5c180;
 extern "C" char DAT_1420cce50[];

@@ -16,8 +16,8 @@ extern "C" void* DAT_14331d7c0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void* BSGeometry_CopyMembers(void* a1, void* a2, NiCloningProcess* a3);
-extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* a1);
+extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
+extern "C" BSGeometry* BSGeometry_ctor_fc4b0(BSGeometry* self);
 // 140efc4b0
 namespace {
 

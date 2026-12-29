@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14115e4e0_a2) == 0x8, "Struct_14115e4e0_a2 layout");
 extern "C" long long sub_141160410(void* a1, int a2, void* a3);
 extern "C" void sub_1411604a0(void* a1, const void* a2, void* a3, int a4, int a5, void* a6);
 extern "C" unsigned int hkKdTreeBuildingUtils_WriteLeaf(void* a1, void* a2, void* a3, int a4, int a5, int a6, void* a7);  // 141160430
-extern "C" int hkKdTreeBuilder_splitNode(void* a1, int a2, int a3, void* a4, void* a5, void* a6, const void* a7, const void* a8);  // 14115e7c0
+extern "C" int hkKdTreeBuilder_splitNode(void* set, int start, int end, void* split, void* a5, void* nextSet, const void* bounds, const void* a8);  // 14115e7c0
 
 extern "C" __m128 DAT_14325b810[];
 extern "C" __m128 DAT_14325b880;

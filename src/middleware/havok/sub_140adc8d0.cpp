@@ -28,7 +28,7 @@ struct Ent {
 };
 }
 
-extern "C" int sub_140adc8d0(char* a1, Req* a2, float* a3) {
+extern "C" int sub_140adc8d0(char* a1, Req* a2, float* localTime /* src: GUESS (low) */) {
     Ent* tab = (Ent*)a1;
 #define COUNT (((Struct_140adc8d0_a1*)a1)->unk4C)
 #define CYC (((Struct_140adc8d0_a1*)a1)->unk40)
@@ -38,12 +38,12 @@ extern "C" int sub_140adc8d0(char* a1, Req* a2, float* a3) {
     float v12;
     if (k0 == -1) {
         if (k1 == -1) {
-            *a3 = a2->t / CYC;
+            *localTime = a2->t / CYC;
             return 0;
         }
         for (i = 0; i < COUNT; ++i) {
             if (tab[i].key == k1) {
-                *a3 = tab[i].val * a2->t;
+                *localTime = tab[i].val * a2->t;
                 return 0;
             }
         }
@@ -52,7 +52,7 @@ extern "C" int sub_140adc8d0(char* a1, Req* a2, float* a3) {
     if (k1 == -1) {
         for (i = 0; i < COUNT; ++i) {
             if (tab[i].key == k0) {
-                *a3 = (((1.0f / CYC) - tab[i].val) * a2->t) + tab[i].val;
+                *localTime = (((1.0f / CYC) - tab[i].val) * a2->t) + tab[i].val;
                 return 0;
             }
         }
@@ -67,7 +67,7 @@ L7:
         while (tab[idx].key != k0) {
             if (++idx >= n) return 1;
         }
-        *a3 = (v12 * a2->t) + tab[idx].val;
+        *localTime = (v12 * a2->t) + tab[idx].val;
         goto L37;
     } else {
         int n = COUNT;
@@ -91,29 +91,29 @@ L7:
                     float v23 = tab[i0].val;
                     float v24 = tab[i1].val;
                     if (i1 > i0) {
-                        *a3 = ((v24 - v23) * a2->t) + v23;
+                        *localTime = ((v24 - v23) * a2->t) + v23;
                         return 0;
                     }
                     r = ((((v24 + v12) - v23) * a2->t)) + v23;
                 }
-                *a3 = r;
+                *localTime = r;
                 goto L37;
             }
             if (i1 != -1) {
                 r = (v12 * a2->t) + tab[i1].val;
-                *a3 = r;
+                *localTime = r;
                 goto L37;
             }
         }
         return 1;
     }
 L37:
-    if ((*a3 + 0.0000099999997f) >= v12) {
-        float v25 = *a3 - v12;
+    if ((*localTime + 0.0000099999997f) >= v12) {
+        float v25 = *localTime - v12;
         float v26 = 0.0f;
         if (v25 >= 0.0f)
             v26 = fminf(v25, v12);
-        *a3 = v26;
+        *localTime = v26;
     }
     return 0;
 }

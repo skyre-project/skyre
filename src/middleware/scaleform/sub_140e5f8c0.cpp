@@ -12,18 +12,18 @@ static_assert(sizeof(Struct_140e5f8c0_a1) == 0x18, "Struct_140e5f8c0_a1 layout")
 }
 extern "C" void GArrayDataBase_Reserve_eb120(void* self, void* self2, unsigned long long n);  // 140deb120
 
-extern "C" void sub_140e5f8c0(Struct_140e5f8c0_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" void sub_140e5f8c0(Struct_140e5f8c0_a1* self /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     unsigned long long unk10 = (unsigned long long)self->unk10;
-    if (a2 >= (unsigned long long)self->unk08) {
-        if (a2 >= unk10) {
-            GArrayDataBase_Reserve_eb120(self, self, a2 + (a2 >> 2));
-            self->unk08 = (long long)a2;
+    if (newCapacity >= (unsigned long long)self->unk08) {
+        if (newCapacity >= unk10) {
+            GArrayDataBase_Reserve_eb120(self, self, newCapacity + (newCapacity >> 2));
+            self->unk08 = (long long)newCapacity;
             return;
         }
-    } else if (a2 < (unk10 >> 1)) {
-        GArrayDataBase_Reserve_eb120(self, self, a2);
-        self->unk08 = (long long)a2;
+    } else if (newCapacity < (unk10 >> 1)) {
+        GArrayDataBase_Reserve_eb120(self, self, newCapacity);
+        self->unk08 = (long long)newCapacity;
         return;
     }
-    self->unk08 = (long long)a2;
+    self->unk08 = (long long)newCapacity;
 }

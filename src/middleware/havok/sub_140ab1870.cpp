@@ -1,7 +1,7 @@
 // name: hkClass::getEnumByName  // src: FO4_PDB (hkClass::getEnumByName, grow rv6 G3)
 // sub_140ab1870: scan indexed entries via sub_140ab1800, return first whose *entry matches a2 (sub_140aa58f0), else null.
-extern "C" int hkClass_getNumEnums(void* a1);  // 140ab18f0
-extern "C" void** hkClass_getEnum(void* a1, int idx);  // 140ab1800
+extern "C" int hkClass_getNumEnums(void* firstNode);  // 140ab18f0
+extern "C" void** hkClass_getEnum(void* self, int idx);  // 140ab1800
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 
 struct Opaque_140ab1870_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

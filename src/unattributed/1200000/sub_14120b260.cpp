@@ -17,7 +17,7 @@ struct Struct_14120b260_startLoc_d_v {
     float unk20;                        // 20
 };
 }
-extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** a1, long long a2, unsigned char* a3, long long* a4);  // 14120c9e0
+extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** way, long long unused, unsigned char* walker, long long* end);  // 14120c9e0
 extern "C" float DAT_1420ced68;
 extern "C" float DAT_1420ced6c;
 extern "C" float DAT_1420ced70;

@@ -12,7 +12,7 @@ struct Struct_1406da920_unk10 {
 };
 static_assert(sizeof(Struct_1406da920_unk10) == 0xA8, "Struct_1406da920_unk10 layout");
 }
-extern "C" long long MagicTarget_Dispel_d0ff0(void* self, void* a2, void* a3, Actor*, char a5);  // 1405d0ff0
+extern "C" long long MagicTarget_Dispel_d0ff0(void* self, void* a2, void* a3, Actor*, char stopAfterFirst);  // 1405d0ff0
 
 extern "C" long long sub_1406da920(_A0xf43600f6__DispelFirstOnlyFunctor* self /* src: GUESS (medium) */, Effect* request /* src: GUESS (low) */) {
     MagicTarget_Dispel_d0ff0(((Struct_1406da920_unk10*)self->unk10)->unkA0, request, self->unk18, 0, true);

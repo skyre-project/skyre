@@ -102,9 +102,9 @@ struct Struct_140488150_inner {
 static_assert(sizeof(Struct_140488150_inner) == 0x10, "Struct_140488150_inner layout");
 }
 extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
-extern "C" long long BGSProcedureTravelExecState_ProcessLow(void* self, void* a2, bool flag);  // 1404899c0
+extern "C" long long BGSProcedureTravelExecState_ProcessLow(void* self, void* ctxRef, bool flag);  // 1404899c0
 extern "C" long long BGSProcedureTravelExecState_ProcessHigh(void* self, void* a2, bool flag);  // 140488980
-extern "C" long long BGSProcedureTravelExecState_ProcessMiddleHigh(void* self, void* a2, bool flag);  // 1404893d0
+extern "C" long long BGSProcedureTravelExecState_ProcessMiddleHigh(void* self, void* processContext, bool flag);  // 1404893d0
 extern "C" char DAT_14209fe30[];
 extern "C" char Actor_CanUseMount(Actor* a);  // 1406acc10
 extern "C" char Actor_FindHorsetoRideOnLoad(Actor* a);  // 1406abc90
@@ -119,7 +119,7 @@ struct Struct_1404882b0_tlsBlock {
 };
 static_assert(sizeof(Struct_1404882b0_tlsBlock) == 0x2A10, "Struct_1404882b0_tlsBlock layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* param_1, clib::BSFixedString* param_2, long long* param_3);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90

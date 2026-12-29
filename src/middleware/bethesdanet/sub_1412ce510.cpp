@@ -40,16 +40,16 @@ struct Struct_1412ce510_v7 {
 };
 static_assert(sizeof(Struct_1412ce510_v7) == 0x20, "Struct_1412ce510_v7 layout");
 }
-extern "C" char* bnet_CallbackParams_ctor_cd910(char* a1, char* a2);  // 1412cd910
+extern "C" char* bnet_CallbackParams_ctor_cd910(char* self, char* other);  // 1412cd910
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" int BSPlatform_GetBNetResultFromError(void* p);  // 1412b4840
 extern "C" void NameList_Add(void* a, void* b);  // 1412cdfa0
 extern "C" void sub_1412ccb50(void* p);
 
-extern "C" long long sub_1412ce510(Struct_1412ce510_a1* self /* src: GUESS (medium) */, char* a2) {
+extern "C" long long sub_1412ce510(Struct_1412ce510_a1* self /* src: GUESS (medium) */, char* other /* src: GUESS (medium) */) {
     char paramsStorage[0x458];
     try {
-        Struct_1412ce510_v3* callbackParams = (Struct_1412ce510_v3*)bnet_CallbackParams_ctor_cd910(paramsStorage, a2);
+        Struct_1412ce510_v3* callbackParams = (Struct_1412ce510_v3*)bnet_CallbackParams_ctor_cd910(paramsStorage, other);
         ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(*(void**)callbackParams, callbackParams->unk18, &callbackParams->unk20);
         ((Struct_1412ce510_unk08*)self->unk08)->unk20 = BSPlatform_GetBNetResultFromError(callbackParams->unk18);
         if (!callbackParams->unk18) {

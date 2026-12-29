@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_140c044e0_v25) == 0x30, "Struct_140c044e0_v25 layout
 struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
-extern "C" void hkpSimpleWorldRayCaster_castRay_046f0(void* a1, char* a2, char* a3, void* a4, char* a5, char* a6);  // 140c046f0
+extern "C" void hkpSimpleWorldRayCaster_castRay_046f0(void* self, char* a2, char* a3, void* collisionFilter, char* a5, char* output);  // 140c046f0
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;
@@ -105,6 +105,7 @@ extern "C" char DAT_1419c09c0[];
 
 struct Opaque_140c044e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c044e0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Struct_140c044e0_a3* inputArray, int numRays, Opaque_140c044e0_a5* filter, char* outputs) {
     Struct_140c044e0_Value* Value = (Struct_140c044e0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c044e0_cur* cur = (Struct_140c044e0_cur*)Value->unk08;
@@ -149,9 +150,9 @@ extern "C" void* sub_140c044e0(Opaque_140c044e0_a1* self, char* broadphase, Stru
         outputs += 0x60;
     }
     hkMemoryRouter* object = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v26 = (v20 + 0xF) & -16;
-    if (v20 > object->stack.slabSize || current + v26 != (char*)object->stack.cur || (char*)object->stack.firstNonLifoEnd == current)
-        hkLifoAllocator_slowBlockFree(object, current, v26);
+    int size = (v20 + 0xF) & -16;
+    if (v20 > object->stack.slabSize || current + size != (char*)object->stack.cur || (char*)object->stack.firstNonLifoEnd == current)
+        hkLifoAllocator_slowBlockFree(object, current, size);
     else
         object->stack.cur = current;
     Struct_140c044e0_r2* r2 = (Struct_140c044e0_r2*)TlsGetValue(hkMonitorStream_m_instance);

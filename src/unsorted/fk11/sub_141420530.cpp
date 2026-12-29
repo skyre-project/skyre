@@ -23,10 +23,10 @@ struct FixedVecByte;
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* bnet_WebSocket_Send(void* a1, void* a2, void* a3, long long a4, long long a5);  // 1414189c0
+extern "C" void* bnet_WebSocket_Send(void* a1, void* a2, void* a3, long long payload, long long payloadSize);  // 1414189c0
 extern "C" void bnet_WebSocket_LogSentMessage(void* a1, unsigned short a2, unsigned short a3, unsigned long long a4, const void* a5);  // 14141eb40
 extern "C" void bnet_FixedVector_unsigned_char_512_resize(void* self, unsigned long long newSize);  // 141420eb0
-extern "C" int crt_memcpy_s_21070(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 141421070
+extern "C" int crt_memcpy_s_21070(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141421070
 extern "C" uint16_t sub_14146e810(uint16_t hostshort);
 
 namespace {

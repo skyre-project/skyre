@@ -5,14 +5,14 @@ extern "C" char DAT_141afdf70[];
 extern "C" void sub_1413875b0(void*);
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141386d00(void* a1, char a2) {
+extern "C" void* sub_141386d00(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        *(void**)a1 = bnet_UserTimers_Base_vftable;
-        sub_1413875b0(a1);
-        if ((a2 & 1) != 0)
-            ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x20);
+        *(void**)self = bnet_UserTimers_Base_vftable;
+        sub_1413875b0(self);
+        if ((flags & 1) != 0)
+            ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x20);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

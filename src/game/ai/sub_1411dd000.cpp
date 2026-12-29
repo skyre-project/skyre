@@ -5,8 +5,8 @@
 
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Allocate(void* self, unsigned int a, unsigned int b, unsigned int c);  // 140ce26c0
 extern "C" bool BSTSmallArrayHeapAllocatorCore_Reallocate(void* arr, unsigned int newCount, unsigned int nFront, unsigned int gap, unsigned int nBack, unsigned int elemSize, unsigned int inlineBytes);  // 140ce2780
-extern "C" long long sub_1411dcab0(void* a1, unsigned int a2, unsigned int a3);
-extern "C" unsigned long long sub_1411dcb80(void* a1, unsigned int a2, unsigned int a3);
+extern "C" long long sub_1411dcab0(void* array, unsigned int index, unsigned int count);
+extern "C" unsigned long long sub_1411dcb80(void* container, unsigned int startIndex, unsigned int count);
 extern "C" void BSVirtualPathingNode_dtor(void* self);  // 141203690
 
 extern "C" bool sub_1411dd000(int* arr /* src: GUESS (medium) */, unsigned int newCount /* src: GUESS (high) */) {

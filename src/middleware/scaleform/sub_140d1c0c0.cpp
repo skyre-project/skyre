@@ -54,8 +54,8 @@ struct Struct_140d1c0c0_v7 {
 };
 static_assert(sizeof(Struct_140d1c0c0_v7) == 0x10, "Struct_140d1c0c0_v7 layout");
 }
-extern "C" unsigned long long sub_140d1c0c0(long long* a1, long long* a2) {
-    Struct_140d1c0c0_v2* hashTable = (Struct_140d1c0c0_v2*)*a1;
+extern "C" unsigned long long sub_140d1c0c0(long long* table /* src: GUESS (low) */, long long* a2) {
+    Struct_140d1c0c0_v2* hashTable = (Struct_140d1c0c0_v2*)*table;
     if (!hashTable)
         return 0xFFFFFFFFFFFFFFFFULL;
     unsigned long long unk08 = hashTable->unk08;

@@ -4,11 +4,11 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned bnet_Json_CollectElements_8(char* a1, char* a2, unsigned long long* a3);  // 1413f14f0
+extern "C" unsigned bnet_Json_CollectElements_8(char* root, char* path, unsigned long long* a3);  // 1413f14f0
 extern "C" void* bnet_JsonValue_DeleteList_260b0(char* a1);  // 1414260b0
-extern "C" char* JsonValue_Create(char* a1);  // 141426d60
-extern "C" char* bnet_FixedVector_bnet_OwnedPointer_assign_Move(char* a1, char* a2);  // 141428690
-extern "C" long long bnet_FixedVector_push_back_2bd20(long long* a1, long long* a2);  // 14142bd20
+extern "C" char* JsonValue_Create(char* node);  // 141426d60
+extern "C" char* bnet_FixedVector_bnet_OwnedPointer_assign_Move(char* self, char* a2);  // 141428690
+extern "C" long long bnet_FixedVector_push_back_2bd20(long long* self, long long* item);  // 14142bd20
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
@@ -114,9 +114,9 @@ struct ItemVec {
 
 }  // namespace
 
-extern "C" char* sub_141429e80(char** a1, char* a2, char* a3) {
+extern "C" char* sub_141429e80(char** a1, char* a2, char* path /* src: GUESS (medium) */) {
     RawVec raw;
-    bnet_Json_CollectElements_8(*a1, a3, reinterpret_cast<unsigned long long*>(&raw));
+    bnet_Json_CollectElements_8(*a1, path, reinterpret_cast<unsigned long long*>(&raw));
 
     {
         ItemVec items;

@@ -15,7 +15,7 @@ extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void bnet_MakeOperation_AndQueueCallback_d83f0(void* self, unsigned long long tag, void* v);  // 1413d83f0
-extern "C" long long bnet_Catalog_ListCategoryPathRequest_ctor_3d6d0(void* heap, long long a2, void* a3);  // 14143d6d0
+extern "C" long long bnet_Catalog_ListCategoryPathRequest_ctor_3d6d0(void* heap, long long catalogId, void* contentType);  // 14143d6d0
 extern "C" void bnet_DeleteObject_d7f70(long long);  // 1413d7f70
 extern "C" void* DAT_143356368;
 

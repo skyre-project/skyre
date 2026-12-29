@@ -34,11 +34,11 @@ struct Struct_1407f5b70_owner {
 static_assert(sizeof(Struct_1407f5b70_owner) == 0xA0, "Struct_1407f5b70_owner layout");
 }
 
-extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* param_1, TESObjectREFR* param_2, NiAVObject* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390: TESObjectLIGH::GenDynamic
+extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* self, TESObjectREFR* ref, NiAVObject* parentNode, unsigned char param_4, char param_5, char param_6);  // 140274390: TESObjectLIGH::GenDynamic
 extern "C" void TESHavokUtilities_RemoveHavokFromSceneGraph(void* self);  // 140404ff0
 extern "C" void MuzzleFlash_Position3D(ReferenceEffectLightAttachment* self, TESObjectREFR* obj);  // 1407f5dd0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930: NiAVObject::Update
-extern "C" void NiTimeController_StartAnimations(void* p1);  // 140ef84e0: NiTimeController::StartAnimations
+extern "C" void NiTimeController_StartAnimations(void* self);  // 140ef84e0: NiTimeController::StartAnimations
 extern "C" float DAT_143275608;
 extern "C" float DAT_1420b6a48;
 extern "C" float DAT_14219e5f0;

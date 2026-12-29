@@ -4,7 +4,7 @@
 #include "types/hkpBvTreeStreamAgent.h"
 extern "C" void hkAgent1nMachine_Destroy(void* a, void* b, void* c, void* d);  // 140c9cbf0
 
-extern "C" long long sub_140c7f480(hkpBvTreeStreamAgent* self, hkpConstraintOwner* a2) {
-    hkAgent1nMachine_Destroy(&self->agentTrack, self->dispatcher, self->contactMgr, a2);
+extern "C" long long sub_140c7f480(hkpBvTreeStreamAgent* self, hkpConstraintOwner* owner /* src: GUESS (medium) */) {
+    hkAgent1nMachine_Destroy(&self->agentTrack, self->dispatcher, self->contactMgr, owner);
     return (long long)(*(const hkpBvTreeStreamAgent_vtbl**)self)->__vecDelDtor(self, 1);
 }

@@ -2,8 +2,8 @@
 // sub_14133e180: variadic forwarder -- passes a1, a2 and the vararg cursor to sub_14133e1b0, returns a1.
 extern "C" void FixedString_VFormat_3e1b0(__int64 a1, const char* a2, __int64* va);  // 14133e1b0
 
-extern "C" __int64 sub_14133e180(__int64 a1, const char* a2, ...) {
-    __int64* va = (__int64*)(&a2 + 1);
-    FixedString_VFormat_3e1b0(a1, a2, va);
+extern "C" __int64 sub_14133e180(__int64 a1, const char* format /* src: GUESS (medium) */, ...) {
+    __int64* va = (__int64*)(&format + 1);
+    FixedString_VFormat_3e1b0(a1, format, va);
     return a1;
 }

@@ -9,7 +9,7 @@ namespace {
 struct Empty {};
 }
 struct ArrData;
-extern "C" long long hkSerializeUtil_load_2ab70(long long* a1, int* a2, long long a3, long long a4);  // 140c2ab70
+extern "C" long long hkSerializeUtil_load_2ab70(long long* a1, int* errorDetails, long long a3, long long a4);  // 140c2ab70
 extern "C" unsigned long long hkClass_getName(void* a);  // 140ab16c0
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" void hkStringPtr_dtor(char* p, Empty d, Empty r8);  // 140aa77d0

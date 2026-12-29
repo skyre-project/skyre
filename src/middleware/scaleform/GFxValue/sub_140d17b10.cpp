@@ -297,32 +297,32 @@ struct Struct_140d17b10_v70 {
 static_assert(sizeof(Struct_140d17b10_v70) == 0x18, "Struct_140d17b10_v70 layout");
 }
 
-extern "C" unsigned long long GASPagedStack_GPtr_GASFunctionObject_32_PushPage(GASPagedStack_GPtr_GASFunctionObject_32* a1);  // 140d17300
+extern "C" unsigned long long GASPagedStack_GPtr_GASFunctionObject_32_PushPage(GASPagedStack_GPtr_GASFunctionObject_32* self);  // 140d17300
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* self);  // 140cf6c80
 extern "C" void* GASEnvironment_CreateNewLocalFrame(GASEnvironment* a1);  // 140d1ef90
-extern "C" void GArrayData_GPtr_Resize_177d0(Struct_140d17480* a1, long long a2, unsigned long long a3);  // 140d177d0
+extern "C" void GArrayData_GPtr_Resize_177d0(Struct_140d17480* self, long long heapOwner, unsigned long long size);  // 140d177d0
 extern "C" void* GASObjectInterface_ToASCharacter_14730(void* self);  // 140d14730
 extern "C" void* GASObjectInterface_ToASObject_14790(void* self);  // 140d14790
 extern "C" void GArrayDataBase_GASValue_Resize_17710(void* self, unsigned long long newSize);  // 140d17710
-extern "C" char* GASEnvironment_LocalRegisterPtr(char* a1, unsigned int a2);  // 140d2b780
+extern "C" char* GASEnvironment_LocalRegisterPtr(char* self, unsigned int reg);  // 140d2b780
 extern "C" void GASValue_assign(void* dst, void* src);  // 140d0be80
-extern "C" char GASLocalFrame_SetLocal(char* a1, void* a2, void* a3);  // 140d1dac0
+extern "C" char GASLocalFrame_SetLocal(char* a1, void* a2, void* src);  // 140d1dac0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
-extern "C" void* GASObjectInterface_FindOwner(char* a1, void* a2, void* a3);  // 140d126f0
+extern "C" void* GASObjectInterface_FindOwner(char* a1, void* stringContext, void* name);  // 140d126f0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" GASObject* GASObject_ctor_10ed0(char* a1, void* a2);  // 140d10ed0
+extern "C" GASObject* GASObject_ctor_10ed0(char* self, void* a2);  // 140d10ed0
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
-extern "C" char GASValue_SetAsObjectInterface(char* a1, char* a2);  // 140d0d810
+extern "C" char GASValue_SetAsObjectInterface(char* self, char* a2);  // 140d0d810
 extern "C" void GASValue_DropRefs(void* self);  // 140d0cd70
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a1, char* a2);  // 140d6aaf0
-extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, void* a3);  // 140d6d860
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, void* src);  // 140d6d860
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
-extern "C" void GASValue_SetAsCharacter(unsigned char* a1, long long* a2);  // 140d0d5c0
-extern "C" unsigned char GASEnvironment_GetVariable(GASEnvironment* a1, void* a2, unsigned char* a3, void* a4, void* a5, void* a6, int a7);  // 140d27e80
-extern "C" void* GASFnCall_Arg(char* a1, int idx);  // 140d0c7f0
-extern "C" void* GASStringManager_CreateStringNode_09c80(long long a1, char* a2);  // 140d09c80
+extern "C" void GASValue_SetAsCharacter(unsigned char* self, long long* character);  // 140d0d5c0
+extern "C" unsigned char GASEnvironment_GetVariable(GASEnvironment* self, void* varname, unsigned char* presult, void* pwithStack, void* ppnewTarget, void* powner, int excludeFlags);  // 140d27e80
+extern "C" void* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
+extern "C" void* GASStringManager_CreateStringNode_09c80(long long self, char* str);  // 140d09c80
 extern "C" void GRefCountNTSImpl_Release(void* o);  // 140cf3270
 extern "C" char vtbl_141a288b0[];
 extern "C" char vtbl_141a288f8[];
@@ -366,6 +366,7 @@ inline char* stackTop(char* v98) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d17b10(long long* a1) {
     Struct_140d17b10_a1* A = (Struct_140d17b10_a1*)a1;
     char* function = (char*)a1[0];
@@ -620,9 +621,9 @@ extern "C" void sub_140d17b10(long long* a1) {
         }
         if ((*(unsigned char*)&((Struct_140d17b10_argumentsOwner*)argumentsOwner)->unkC8 & 0x40) != 0) {
             void* o = ((Struct_140d17b10_a1_c*)a1[1])->unkE8;
-            long long* v102 = ((long long* (*)(void*, int))VT(o, 0xD0))(o, 0);
+            long long* character = ((long long* (*)(void*, int))VT(o, 0xD0))(o, 0);
             char* v103 = GASEnvironment_LocalRegisterPtr((char*)a1[1], registerIndex);
-            GASValue_SetAsCharacter((unsigned char*)v103, v102);
+            GASValue_SetAsCharacter((unsigned char*)v103, character);
             argumentsOwner = (char*)a1[0];
             ++registerIndex;
         }

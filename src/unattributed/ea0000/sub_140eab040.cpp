@@ -19,10 +19,10 @@ struct Struct_140eab040_endKey_el {
 }
 extern "C" long long TessShape_ComputeBounds(Struct_140eab040* self);  // 140eab4e0
 extern "C" void Tessellator_BuildScanlineEdgeFlags(Struct_140eab040* self, int axis);  // 140eabc60
-extern "C" long long GFxGlyphFitter_computeLerpRamp(Struct_140eab040* self, int axis, int div, int base, int a4, int a5);  // 140eab6d0
+extern "C" long long GFxGlyphFitter_computeLerpRamp(Struct_140eab040* self, int axis, int div, int base, int lowerCaseTop, int upperCaseTop);  // 140eab6d0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" long long sub_140eab040(Struct_140eab040* self /* src: GUESS (medium) */, int hasAxis2 /* src: GUESS (low) */, int hasAxis1 /* src: GUESS (low) */, int a4, int a5) {
+extern "C" long long sub_140eab040(Struct_140eab040* self /* src: GUESS (medium) */, int hasAxis2 /* src: GUESS (low) */, int hasAxis1 /* src: GUESS (low) */, int lowerCaseTop /* src: GUESS (medium) */, int upperCaseTop /* src: GUESS (medium) */) {
     Struct_140eab040* bytes = self;  // src: GUESS (low)
     int total = *((int*)self);  // src: GUESS (low) first field of the object
     int div1;  // src: GUESS (medium) stored at +0xbc
@@ -75,7 +75,7 @@ extern "C" long long sub_140eab040(Struct_140eab040* self /* src: GUESS (medium)
                 short lowSecond = self->unkB2;  // src: GUESS (low) axis 2 lower bound
                 short highSecond = self->unkB6;  // src: GUESS (low) axis 2 upper bound
                 result = GFxGlyphFitter_computeLerpRamp(self, 2, self->unkC0,  // src: GUESS (low) divisor for axis 2
-                                                        lowSecond + (highSecond - lowSecond) / 3, a4, a5);
+                                                        lowSecond + (highSecond - lowSecond) / 3, lowerCaseTop, upperCaseTop);
             }
         }
         if (hasAxis1) {

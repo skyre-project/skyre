@@ -15,7 +15,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1419bfb90[];
 
 struct Opaque_140ab7840_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" hkOArchive* sub_140ab7840(hkOArchive* self, Opaque_140ab7840_a2* a2, bool a3) {
+extern "C" hkOArchive* sub_140ab7840(hkOArchive* self, Opaque_140ab7840_a2* array /* src: GUESS (medium) */, bool a3) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(char**)self = hkOArchive_vftable;
     self->byteSwap = a3;
@@ -23,6 +23,6 @@ extern "C" hkOArchive* sub_140ab7840(hkOArchive* self, Opaque_140ab7840_a2* a2, 
     hkMemoryAllocator* obj = value->heap;
     hkArrayStreamWriter* v6 = (hkArrayStreamWriter*)obj->blockAlloc(0x20);
     v6->memSizeAndFlags = 0x20;
-    self->writer = hkArrayStreamWriter_ctor(v6, a2, 1);
+    self->writer = hkArrayStreamWriter_ctor(v6, array, 1);
     return self;
 }

@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1412fff60_p) == 0x28, "Struct_1412fff60_p layout");
 }
 extern "C" void* bnet_impl_detail_FixedString_format(void*, const char*, int);  // 141301390
 extern "C" char DAT_141b58508[];
-extern "C" void* sub_1412fff60(void* a1, int a2);
+extern "C" void* sub_1412fff60(void* self, int a2);
 extern "C" void* sub_1412fff60(void* self, int a2) {
     try {
         Struct_1412fff60_p* p = (Struct_1412fff60_p*)self;

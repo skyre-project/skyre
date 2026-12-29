@@ -70,15 +70,15 @@ extern "C" float DAT_1420cf010[4];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void sub_140540550(unsigned long long* a1, unsigned a2, unsigned a3, float a4, char* a5, char* a6);
-extern "C" void sub_140540ea0(char* a1);
+extern "C" void sub_140540550(unsigned long long* recordsOut, unsigned a2, unsigned count, float value, char* srcA, char* srcB);
+extern "C" void sub_140540ea0(char* self);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* a1, char* a2, int a3, int a4);  // 140f01720
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* self, char* dst, int maxLen, int terminator);  // 140f01720
 namespace {
 
 struct ScopedScrapFunctor : IAllocatorFunctor {

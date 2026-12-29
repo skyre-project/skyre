@@ -57,15 +57,15 @@ __forceinline void take(SP* dst, const SP* src) {
 }
 }
 
-extern "C" void** sub_1405889f0(void** a1, const char* a2) {
-    a1[0] = 0;
-    a1[1] = 0;
-    if (!a2)
-        return a1;
-    char* dot = crt_strchr_a97e0(a2, '.');
+extern "C" void** sub_1405889f0(void** dest /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */) {
+    dest[0] = 0;
+    dest[1] = 0;
+    if (!src)
+        return dest;
+    char* dot = crt_strchr_a97e0(src, '.');
     if (!dot)
-        return a1;
-    unsigned long long len = dot - a2;
+        return dest;
+    unsigned long long len = dot - src;
     // std::string: 16-byte inline buffer / heap pointer at +0, size +0x10, cap +0x18
     struct Str {
         union {
@@ -81,8 +81,8 @@ extern "C" void** sub_1405889f0(void** a1, const char* a2) {
     unsigned long long n = -1;
     do
         ++n;
-    while (a2[n]);
-    std_string_assign_0d1b0(&str, a2, n);
+    while (src[n]);
+    std_string_assign_0d1b0(&str, src, n);
     if (len > str.size) {
         std_string_append_3a310(&str, len - str.size, 0);
     } else {
@@ -101,14 +101,14 @@ extern "C" void** sub_1405889f0(void** a1, const char* a2) {
             if (t == 'B') {
                 SP sp;
                 take(&sp, (const SP*)&rec->unkB8);
-                std_shared_ptr_assign_8eec0(a1, &sp);
+                std_shared_ptr_assign_8eec0(dest, &sp);
                 release(sp.c);
             } else if (t == 'P') {
                 SP sp;
                 take(&sp, (const SP*)&rec->unkA8);
-                std_shared_ptr_assign_8eec0(a1, &sp);
+                std_shared_ptr_assign_8eec0(dest, &sp);
                 release(sp.c);
-                if (!(*a1 && (*(char (**)(void*))(*(char**)*a1))(*a1))) {
+                if (!(*dest && (*(char (**)(void*))(*(char**)*dest))(*dest))) {
                     int cnt = rec->unkD8;
                     if (cnt) {
                         SP sp2;
@@ -118,7 +118,7 @@ extern "C" void** sub_1405889f0(void** a1, const char* a2) {
                         } else {
                             take(&sp2, *(const SP**)&rec->unkC8);
                         }
-                        std_shared_ptr_assign_8eec0(a1, &sp2);
+                        std_shared_ptr_assign_8eec0(dest, &sp2);
                         release(sp2.c);
                     }
                 }
@@ -132,7 +132,7 @@ extern "C" void** sub_1405889f0(void** a1, const char* a2) {
             } else {
                 take(&sp, (const SP*)&((Struct_MarketplaceContent_unkC8_el*)(*(char**)&rec->unkC8))[(unsigned)idx]);
             }
-            std_shared_ptr_assign_8eec0(a1, &sp);
+            std_shared_ptr_assign_8eec0(dest, &sp);
             release(sp.c);
         }
     }
@@ -148,5 +148,5 @@ extern "C" void** sub_1405889f0(void** a1, const char* a2) {
         }
         operator_delete_sized(p, bytes);
     }
-    return a1;
+    return dest;
 }

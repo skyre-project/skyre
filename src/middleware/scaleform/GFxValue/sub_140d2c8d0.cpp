@@ -5,10 +5,10 @@
 extern "C" void GASPagedStack_GASValue_32_PopPage(GASPagedStack_GASValue_32* p);  // 140cf69d0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 
-extern "C" char* sub_140d2c8d0(GASPagedStack_GASValue_32* self, int a2) {
+extern "C" char* sub_140d2c8d0(GASPagedStack_GASValue_32* self, int count /* src: GUESS (low) */) {
     char* result;
-    if (a2) {
-        int remaining = a2;
+    if (count) {
+        int remaining = count;
         do {
             GASValue_dtor((char*)self->pCurrent);
             *(char**)&*(void**)&self->pCurrent += -0x20;

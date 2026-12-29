@@ -45,7 +45,7 @@ struct Struct_140dc7c70_v4 {
 static_assert(sizeof(Struct_140dc7c70_v4) == 0x10, "Struct_140dc7c70_v4 layout");
 }
 extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d10210
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* p1, long long p2);  // 140d15c20
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* pair, long long ctx);  // 140d15c20
 
 extern "C" void sub_140dc7c70(void* object /* src: GUESS (low) */, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     Struct_140dc7c70_self* self = (Struct_140dc7c70_self*)object;

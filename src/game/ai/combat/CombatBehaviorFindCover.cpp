@@ -24,19 +24,19 @@ extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141966748[];
 extern "C" float DAT_1420a2728;
 extern "C" float DAT_14324430c;
-extern "C" char* CombatCoverSearchData_ctor(char* a1, char* a2, int a3, float a4, float a5);  // 140813880
-extern "C" void CombatCoverSearch_dtor_13af0(char* a1);  // 140813af0
-extern "C" CombatCoverSearch* CombatCoverSearch_ctor(void* a1, char*);  // 140814110
+extern "C" char* CombatCoverSearchData_ctor(char* self, char* combat, int coverType, float a4, float a5);  // 140813880
+extern "C" void CombatCoverSearch_dtor_13af0(char* self);  // 140813af0
+extern "C" CombatCoverSearch* CombatCoverSearch_ctor(void* self, char*);  // 140814110
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
-extern "C" void* CombatPath_SetSearchRadius(void* a1, float a2);  // 1408d9ca0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  // 1408d9320
+extern "C" void* CombatPath_SetSearchRadius(void* self, float value);  // 1408d9ca0
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" float CombatAIFormulas_CalcBlockThreatChance(char* self);  // 1408f21f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void sub_1408f2120(void* a1, float* a2, float* a3);
-extern "C" CombatCoverSearchResult* CombatCoverSearchResult_ctor(CombatCoverSearchResult* a1, void* a2);  // 1408145f0
-extern "C" void CombatPath_SetSpeed_d95e0(void* a1, int a2);  // 1408d95e0
-extern "C" float Actor_GetBoundRadius(void* a1);  // 140685900
+extern "C" void sub_1408f2120(void* self, float* outMin, float* outMax);
+extern "C" CombatCoverSearchResult* CombatCoverSearchResult_ctor(CombatCoverSearchResult* self, void* search);  // 1408145f0
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
+extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
 // 140685900
 namespace {
 
@@ -150,9 +150,9 @@ static_assert(sizeof(Struct_1408d3930_state) == 0x20, "Struct_1408d3930_state la
 }
 extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
-extern "C" char CombatCoverSearchResult_GetResult(char* a1, volatile long** a2);  // 140814710
-extern "C" void CombatBehaviorAccessors_Fail(char* a1, CombatBehaviorThread* a2);  // 1408728f0
-extern "C" char CombatBehaviorContextCover_CheckCoverLocation(void* a1);  // 1408d3180
+extern "C" char CombatCoverSearchResult_GetResult(char* self, volatile long** refSlot);  // 140814710
+extern "C" void CombatBehaviorAccessors_Fail(char* unusedArg, CombatBehaviorThread* a2);  // 1408728f0
+extern "C" char CombatBehaviorContextCover_CheckCoverLocation(void* self);  // 1408d3180
 extern "C" __int64 sub_1408d7270(void);
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

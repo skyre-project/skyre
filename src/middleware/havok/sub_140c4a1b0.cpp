@@ -63,7 +63,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" float DAT_141b5be28;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(unsigned int a1, float a2, unsigned int a3, void* a4, unsigned int a5, void* a6, void* a7, int a8);  // 140c4ac00
+extern "C" void hkaInterleavedUncompressedAnimation_samplePartialWithDataChunks(unsigned int a1, float delta, unsigned int maxTransformTracks, void* transformTracksOut, unsigned int maxFloatTracks, void* floatTracksOut, void* dataChunks, int numDataChunks);  // 140c4ac00
 
 namespace {
 
