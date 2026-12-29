@@ -359,7 +359,6 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent() {
     return this;
 }
 
-namespace {
 // the user-content base, built and destroyed by its own functions
 struct UCBase_14125cf40 {
     UCBase_14125cf40() { BSPlatform_BSUserContent_ctor_5cd20(this); }
@@ -374,7 +373,6 @@ struct UCCollection_14125cf40 : UCBase_14125cf40 {
         sub_14125e910(this, a2);
     }
 };
-}
 
 // sub_14125cf40  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructor; stores vtable at this, calls base init and sub_14125e910; header comment )
 // sub_14125cf40: base init and vtable under a guard, then the collection setup call; returns this.

@@ -94,7 +94,6 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // sub_1407b8810 -- CustomActorPackageData constructor (this, src): set vtbl, construct the member at +8
 // (sub_14044b560), clear +0x20 and, when src resolves to a package block (sub_140499c10(src)), copy-assign it
 // into the member via sub_14044ba30(this+8, block+8).  Returns this.
-namespace {
 // the data list member at +8: built and destroyed by its own functions
 struct DataList_1407b8810 {
     unsigned char bytes[0x18];
@@ -119,7 +118,6 @@ struct Data_1407b8810 : DataBase_1407b8810 {
         }
     }
 };
-}
 
 // body: MUDCRAB (skyrim/ai/CustomActorPackageData_7b8810.cpp)
 CustomActorPackageData* CustomActorPackageData::Construct(TESPackage* src) {
