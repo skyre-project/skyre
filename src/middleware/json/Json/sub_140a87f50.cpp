@@ -118,7 +118,7 @@ struct OurCharReader {
 __forceinline char* findOpt(long long** settings, const char* beg, size_t len) {
     long long* v = Json_Value_find(settings, beg, beg + len);
     if (!v)
-        v = DAT_14325a7f0;
+        v = Json_Value_nullRef;
     return (char*)v;
 }
 

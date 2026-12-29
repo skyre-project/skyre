@@ -55,7 +55,7 @@ extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* 
     *(int*)(writeEnd - 4) = *(int*)(oldEnd - 4);
     __int64 endPointIndex = (unsigned)((unsigned)(uintptr_t)(writeEnd - 4) - *(unsigned*)self) >> 2;
     char* p18 = writeEnd - 8;
-    __int64 nodeFieldOffset = DAT_1420c6f28[2 * axis + (*(unsigned short*)(oldEnd - 4) & 1)];
+    __int64 nodeFieldOffset = hkp3AxisSweep_hkpBpNode_s_memberOffsets[2 * axis + (*(unsigned short*)(oldEnd - 4) & 1)];
     unsigned short nodeIndex = *(unsigned short*)(oldEnd - 2);
     char* p21 = oldEnd - 8;
     *(unsigned short*)(a2 + nodeFieldOffset + 0x18 * (__int64)nodeIndex) = endPointIndex;
@@ -64,7 +64,7 @@ extern "C" __int64 sub_140c10af0(ArrData* self /* src: GUESS (medium) */, char* 
         do {
             *(int*)p18 = *(int*)p21;
             _mm_prefetch((char*)p22, 0);
-            *(unsigned short*)(a2 + DAT_1420c6f28[2 * axis + (*(unsigned short*)p21 & 1)] + 0x18LL * p22->unk202) = (unsigned)((unsigned)(uintptr_t)p18 - *(unsigned*)self) >> 2;
+            *(unsigned short*)(a2 + hkp3AxisSweep_hkpBpNode_s_memberOffsets[2 * axis + (*(unsigned short*)p21 & 1)] + 0x18LL * p22->unk202) = (unsigned)((unsigned)(uintptr_t)p18 - *(unsigned*)self) >> 2;
             _mm_prefetch((char*)p22, 0);
             p21 -= 4;
             p18 -= 4;

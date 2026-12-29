@@ -3,6 +3,7 @@
 // sub_140d87350: init object vtables, build form-urlencoded content-type/"loaded" request params via refcounted strings.
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a2e8f0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d87350_rdi: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -56,9 +57,9 @@ extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, lo
 
 extern "C" void** sub_140d87350(GVClass_141a2e8f0* self, GASEnvironment* environment /* src: GUESS (medium) */) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
-    *(void**)self = DAT_141a2e8f0;
+    *(void**)self = GASLoadVarsObject_vftable;
     void** rdi = (void**)&environment->StringContext_pContext;
-    ((void**)self)[4] = DAT_141a2e938;
+    ((void**)self)[4] = GASLoadVarsObject_vftable_GASObjectInterface;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*rdi, 0x1F);
     GASObject_Set_proto(&self->unk20, (long long*)rdi, (char*)protoObj);
     GASAsBroadcaster_InitializeInstance_b95c0((char*)rdi, &self->unk20);

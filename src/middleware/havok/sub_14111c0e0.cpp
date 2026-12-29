@@ -2,6 +2,7 @@
 // sub_14111c0e0: iteratively refines an extreme vertex pair along a direction vector
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void hkGeomConvexHullBuilder_getPlaneEquationZaxis(__m128* a1, __m128* a2, __m128* a3);  // 14111c2c0
 extern "C" float DAT_1419f6ab8;
@@ -39,7 +40,7 @@ extern "C" void sub_14111c0e0(MeshObj* a1, MeshObj* a2, OutPair* a3, __m128* a4)
 
     int maxIter = 2 * (a2->count + a1->count);
     if (maxIter > 0) {
-        float eps = DAT_1419f6ab8;
+        float eps = kFloat_1em7;
         do {
             bool changed = false;
             for (int64_t i = a1->count - 1; i >= 0; --i) {

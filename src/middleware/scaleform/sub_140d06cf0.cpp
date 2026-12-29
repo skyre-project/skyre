@@ -108,7 +108,7 @@ extern "C" void GLock_dtor(LPCRITICAL_SECTION cs);  // 140d6eb90: DeleteCritical
 
 extern "C" void sub_140d06cf0(Struct_140d06cf0_a1* a1) {
     Struct_140d06cf0_self* self = (Struct_140d06cf0_self*)a1;
-    *(void**)a1 = DAT_141a27a18;
+    *(void**)a1 = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unk18);
 
     __m128i v16;

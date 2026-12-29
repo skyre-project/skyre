@@ -8,7 +8,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140d0c180(GVClass_141a27c18* self /* src: EXE (the objects of vtable 141a27c18 this stores) */, char flags) {
-    self->__vftable = DAT_141a27c18;
+    self->__vftable = GRefCountBaseGC_323_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemoryHeap* obj = GMemory_pGlobalHeap;

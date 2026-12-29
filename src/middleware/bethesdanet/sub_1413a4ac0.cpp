@@ -69,9 +69,9 @@ struct ReqObj : Base0 {
     Sub120 s120;
     __forceinline ReqObj(unsigned int a2, int a3, char* a4, char a5, void** a6, void** a7) {
         char* a1 = (char*)this;
-        *(void**)a1 = DAT_141b02548;
-        *(void**)(a1 + 0x18) = DAT_141b02598;
-        *(void**)(a1 + 0x120) = DAT_141b025a8;
+        *(void**)a1 = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
+        *(void**)(a1 + 0x18) = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
+        *(void**)(a1 + 0x120) = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
         *(void**)(a1 + 0x148) = *a6;
         *(void**)(a1 + 0x150) = a7[0];
         *(void**)(a1 + 0x158) = a7[1];

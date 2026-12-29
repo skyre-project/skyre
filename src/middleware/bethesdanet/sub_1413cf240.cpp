@@ -97,7 +97,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, l
     if (((unsigned long long*)url)[2] == *(unsigned long long*)url)
         unk20 = (unsigned long long)&url->unk20;
     bnet_Request_ctor_d39a0(self, 5, (void*)unk20, 0, 0, 1);
-    self->unk00 = DAT_141b0a5a0;
+    self->unk00 = bnet_Entitlements_ListCombinedRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];

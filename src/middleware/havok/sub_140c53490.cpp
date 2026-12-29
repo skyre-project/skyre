@@ -35,11 +35,11 @@ __forceinline char* ThreadLocalBlock() {
 
 // Returns the scale 1/k that the packed components are multiplied by; computed once, guarded like a static local.
 __forceinline float CachedScale() {
-    if (DAT_143272f80 > ((Struct_CachedScale_ret*)(ThreadLocalBlock()))->unk2A08) {
-        crt_Init_thread_header(&DAT_143272f80);
-        if (DAT_143272f80 == -1) {
+    if (UnpackSmallestThreeQuaternion24_guard > ((Struct_CachedScale_ret*)(ThreadLocalBlock()))->unk2A08) {
+        crt_Init_thread_header(&UnpackSmallestThreeQuaternion24_guard);
+        if (UnpackSmallestThreeQuaternion24_guard == -1) {
             DAT_143272f7c = DAT_141a162d8;
-            crt_Init_thread_footer(&DAT_143272f80);
+            crt_Init_thread_footer(&UnpackSmallestThreeQuaternion24_guard);
         }
     }
     return DAT_143272f7c;

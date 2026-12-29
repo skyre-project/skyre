@@ -43,7 +43,7 @@ extern "C" void JsonWriter_WritePriceId_a1220(void* self, void* body);  // 1413a
 
 extern "C" void* sub_1413a0b80(Struct_14134dc00* self, SP* object /* src: GUESS (low) */, void* a3, SP* a4) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
-    self->unk00 = DAT_141afa730;
+    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a4->p;
     self->unk23030 = a4->rc;

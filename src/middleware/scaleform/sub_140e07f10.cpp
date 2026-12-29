@@ -1,5 +1,6 @@
 // name: GFxStaticTextCharacterDef::GFxStaticTextCharacterDef  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.820; declared GFxStaticTextCharacterDef::GFxStaticTextCharacterDef(void))
 #include "types/GFxStaticTextCharacterDef.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e07f10_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -28,7 +29,7 @@ extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 
 extern "C" void* sub_140e07f10(GFxStaticTextCharacterDef* a1) {
     Struct_140e07f10_p* p = (Struct_140e07f10_p*)a1;
-    p->unk00 = DAT_141a2b938;
+    p->unk00 = GFxResource_vftable;
     p->unk08 = 1;
     p->unk10 = 0;
     p->unk18 = 0x40000;

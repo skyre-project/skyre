@@ -1,6 +1,7 @@
 // name: bnet::StepsOperation::~StepsOperation  // src: GUESS (confidence: medium) (array-dtor at +0xF0 (2 x 0x18), set vtable at +0xE0, tail-call base dtor)
 // sub_14130a2e0: array-dtor at +0xF0 (2 x 0x18), set vtable at +0xE0, tail-call base dtor
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14130a2e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,6 +25,6 @@ extern "C" void sub_14130a2e0(Struct_14130a2e0_a1* a1) {
     } catch (...) {
         throw;
     }
-    a1->unkE0 = DAT_141ae63e8;
+    a1->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)a1);
 }

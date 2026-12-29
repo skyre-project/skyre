@@ -2,6 +2,7 @@
 // Session refresh callback handler with SRWLock and shared_ptr management.
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141388310_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -101,11 +102,11 @@ extern "C" void sub_141388310(Struct_141388310_a1* a1, SharedPair* a2, long long
         }
         if (a1->unk70 < a3) {
             a1->unk60 = 1;
-            if (!bnet_Logger_IsMuted(DAT_1420d5044, 4)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_1420d5044) <= 4) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkUser, 4)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkUser) <= 4) {
                     bnet_Log_BDK_User(4, "User - SessionRefresh: Session refresh failed since session token has expired. Auto-refresh has been canceled");
                 }
-                if (bnet_Logger_GoesToReport(4, DAT_1420d5044)) {
+                if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkUser)) {
                     bnet_ReportLog_bdk_user((void*)4, "User - SessionRefresh: Session refresh failed since session token has expired. Auto-refresh has been canceled");
                 }
             }

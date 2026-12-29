@@ -2,6 +2,7 @@
 // Deleting-style teardown: reset vtable, invoke optional callback, destroy member at +0x21fb8, tail-call base dtor.
 #include "types/Struct_14134b620.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
@@ -9,7 +10,7 @@ extern "C" char DAT_141af6960[];
 
 extern "C" void sub_141360f60(Struct_14134b620* a1) {
     try {
-        a1->unk00 = DAT_141af6960;
+        a1->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
         void (*v2)(void*) = *(void (**)(void*))(&a1->unk23030);
         if (v2)
             v2(a1->unk23028);

@@ -1,5 +1,6 @@
 // name: GASBitmapFilterObject::GASBitmapFilterObject  // src: SCALEFORM_SDK (called from a matched function 0.879, 1 matched callees agree; declared GASBitmapFilterObject::GASBitmapFilterObject(GASEnvironment *,GFxFilterDesc::FilterType,unsigned int))
 #include "types/GASBitmapFilterObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ddd540_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -17,8 +18,8 @@ extern "C" char DAT_141a399f0[];
 
 extern "C" GASBitmapFilterObject* sub_140ddd540(GASBitmapFilterObject* self, char* environment, char a3, int blurMode) {
     GASObject_ctor_10f50((void**)self, environment);
-    *(char**)self = DAT_141a399a8;
-    self->unk20 = DAT_141a399f0;
+    *(char**)self = GASBitmapFilterObject_vftable;
+    self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
     self->Filter_Blur_Mode = 0;
     self->Filter_Blur_BlurX = 0x40a00000u;
     self->Filter_Blur_BlurY = 0x40a00000u;

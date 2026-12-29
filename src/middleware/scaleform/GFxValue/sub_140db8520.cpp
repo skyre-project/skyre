@@ -3,6 +3,7 @@
 #include "gfx_environment.h"
 #include "gfx_gc.h"
 #include "gfx_local.h"
+#include "global_names.h"
 
 extern "C" const char DAT_141a34660[];  // the names and functions of a broadcaster
 extern "C" void GASValue_DropRefs(gfx::Value* value);  // 140d0cd70: GASValue::DropRefs
@@ -24,7 +25,7 @@ extern "C" void sub_140db8520(const gfx::FunctionCall* call) {
     gfx::StringContext* strings = gfx::StringsOf(call->environment);
     if (!object)
         return;
-    GASNameFunction_AddConstMembers(object, strings, DAT_141a34660, gfx::kDontEnumerate);
+    GASNameFunction_AddConstMembers(object, strings, GASAsBroadcaster_FunctionTable, gfx::kDontEnumerate);
     void* memory = gfx::AllocateObject(strings, kArrayBytes);
     void* listeners = memory ? GASArrayObject_ctor_6aba0(memory, strings) : nullptr;
     const void* name = strings->BuiltinName(kListenersName);

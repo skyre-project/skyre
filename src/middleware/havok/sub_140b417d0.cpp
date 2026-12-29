@@ -3,6 +3,7 @@
 #include "types/hkStatisticsCollector.h"
 #include "types/hkReferencedObject.h"
 #include "types/hkpMoppBvTreeShape.h"
+#include "global_names.h"
 extern "C" char DAT_143261c40[];
 
 extern "C" void sub_140b417d0(hkpMoppBvTreeShape* self, hkStatisticsCollector* collector /* src: GUESS (medium) */) {
@@ -10,5 +11,5 @@ extern "C" void sub_140b417d0(hkpMoppBvTreeShape* self, hkStatisticsCollector* c
         collector, "Mesh", (unsigned long long)self->child.childShape, 0);
     ((void (*)(void*, const char*, unsigned long long, unsigned long long))(*(hkStatisticsCollector_vtbl**)collector)->addReferencedObject)(
         collector, "Mopp", (unsigned long long)self->code, 0);
-    self->hkReferencedObject::calcContentStatistics(collector, DAT_143261c40);
+    self->hkReferencedObject::calcContentStatistics(collector, hkpBvTreeShapeClass);
 }

@@ -66,7 +66,7 @@ extern "C" void sub_14114cc00(Struct_14114cc00_self* self, int group, const __m1
             Node* next = curr->next;
             if (curr->group == group) {
                 __m128 sum = _mm_add_ps(*(__m128*)(curr->v1)->unk20, *(__m128*)(curr->v0)->unk20);
-                __m128 center = _mm_mul_ps(_mm_add_ps(*(__m128*)(curr->v2)->unk20, sum), DAT_1419eb2f0);
+                __m128 center = _mm_mul_ps(_mm_add_ps(*(__m128*)(curr->v2)->unk20, sum), kVec4_OneThird);
                 hkVector4_setTransformedPos_a71c0(&center, transform, &center);
 
                 QueryCtx ctx;
@@ -78,15 +78,15 @@ extern "C" void sub_14114cc00(Struct_14114cc00_self* self, int group, const __m1
                 ctx.hit = false;
                 ctx.val78 = 0;
 
-                if (DAT_14333ae40 > boot_tls2a08) {
-                    crt_Init_thread_header(&DAT_14333ae40);
-                    if (DAT_14333ae40 == -1) {
-                        *(uint64_t*)&DAT_14333ae30 = 0;
-                        *((uint32_t*)&DAT_14333ae30 + 2) = 0;
-                        crt_Init_thread_footer(&DAT_14333ae40);
+                if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                    crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
+                    if (hkgpMeshBase_Edge_null_guard == -1) {
+                        *(uint64_t*)&hkgpMeshBase_Edge_null_e = 0;
+                        *((uint32_t*)&hkgpMeshBase_Edge_null_e + 2) = 0;
+                        crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
                     }
                 }
-                ctx.bound = DAT_14333ae30;
+                ctx.bound = hkgpMeshBase_Edge_null_e;
 
                 hkgpMesh_locate(tester, &center, &ctx, true);
                 if (ctx.hit == invert) {

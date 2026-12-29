@@ -47,9 +47,9 @@ extern "C" char DAT_141a2a6e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GFxLoaderImpl* sub_140df3e20(GFxLoaderImpl* loaderImpl, unsigned int flags) {
-    *(void**)loaderImpl = DAT_141a3be38;
-    loaderImpl->unk10 = DAT_141a3be40;
-    loaderImpl->unk20 = DAT_141a3be68;
+    *(void**)loaderImpl = GFxLoaderImpl_vftable;
+    loaderImpl->unk10 = GFxLoaderImpl_vftable_GFxStateBag;
+    loaderImpl->unk20 = GFxLoaderImpl_vftable_GFxLogBase;
     char* p = (char*)((Struct_140df3e20_unk28*)(*(void**)&loaderImpl->pStateBag))->unk10;
     void* taskManager = (*(void* (**)(void*, int))(*(char**)p + 0x18))(p, 0x17);
     if (taskManager) {
@@ -70,8 +70,8 @@ extern "C" GFxLoaderImpl* sub_140df3e20(GFxLoaderImpl* loaderImpl, unsigned int 
     void* stateBag = loaderImpl->pStateBag;
     if (stateBag)
         RefCountImpl_Release(stateBag);
-    loaderImpl->unk20 = DAT_141a3be28;
-    loaderImpl->unk10 = GFxLoader_vftable;
+    loaderImpl->unk20 = GFxLogBase_GFxLoaderImpl_vftable;
+    loaderImpl->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)loaderImpl);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

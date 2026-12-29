@@ -371,7 +371,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* a1, IdList* a2, Opaque_140c097
                 *p = *w;
                 *(uint16_t*)&((Struct_140c097c0_w*)p)->unk02 = (uint16_t)nid;
                 ++p;
-                *(uint16_t*)(nodes + DAT_1420c6f28[(*(uint16_t*)w & 1) + 2 * axis] + 0x18LL * nid) = (uint16_t)outIdx;
+                *(uint16_t*)(nodes + hkp3AxisSweep_hkpBpNode_s_memberOffsets[(*(uint16_t*)w & 1) + 2 * axis] + 0x18LL * nid) = (uint16_t)outIdx;
                 ++outIdx;
             }
             ++w;

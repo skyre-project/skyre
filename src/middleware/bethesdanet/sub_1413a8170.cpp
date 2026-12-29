@@ -140,9 +140,9 @@ extern "C" AcceptRequest* sub_1413a8170(AcceptRequest* self, msvc::SharedPointer
         bnet::CopyShared(&share, session);
         SessionOperation_ctor_a7f90(self, &share, ((AnswerCallback*)callback->object)->params.answer.unk0018);
     }
-    self->vtbl = DAT_141b034a0;
-    self->taskOwnerVtbl = DAT_141b034f0;
-    self->operationVtbl = DAT_141b03500;
+    self->vtbl = bnet_Legal_AcceptDocumentRequest_vftable;
+    self->taskOwnerVtbl = bnet_Legal_AcceptDocumentRequest_vftable_for_IJobCollection;
+    self->operationVtbl = bnet_Legal_AcceptDocumentRequest_vftable_for_Observable;
     self->list = *list;
     self->callback = *callback;
     callback->object = nullptr;

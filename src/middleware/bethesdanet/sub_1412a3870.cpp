@@ -28,7 +28,7 @@ extern "C" long long sub_1412a3870(void** a1) {
             v2 = f.p;
         unsigned int userCountry = BSPlatform_GetUserCountry();
         unsigned int userLanguage = BSPlatform_GetUserLanguage();
-        return sub_141290ce0(v2, userLanguage, userCountry, DAT_1433516e0);
+        return sub_141290ce0(v2, userLanguage, userCountry, g_BSPlatform_BNetUser);
     } catch (...) {
         throw;
     }

@@ -33,7 +33,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Destructor: reset vptr, sentinel+release entry table at +0x218, destroy members, free owned ptrs, tail-free self.
 extern "C" void sub_140e2c3a0(GVClass_141a3ebc8* self) {
-    *(char**)self = DAT_141a3ebc8;
+    *(char**)self = GFxFontGlyphPacker_vftable;
     Struct_140e2c3a0_v2* unk218 = (Struct_140e2c3a0_v2*)self->unk218;
     if (unk218) {
         ptrdiff_t offset = 0;

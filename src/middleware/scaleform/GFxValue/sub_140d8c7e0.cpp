@@ -4,6 +4,7 @@
 #include "types/Struct_140d8c7e0.h"
 #include "types/GFxValueStorage.h"
 #include "types/GASTextFieldObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d8c7e0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -33,8 +34,8 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GASTextFieldObject* sub_140d8c7e0(GASTextFieldObject* self, long long a2, Struct_140d8c7e0_a3* object /* src: GUESS (low) */) {
     long long objectPrototype = GASGlobalContext_GetGC(a2);
     GASObject_ctor_10ed0((char*)self, objectPrototype);
-    *(char**)self = DAT_141a2f730;
-    self->unk20 = DAT_141a2f778;
+    *(char**)self = GASTextFieldObject_vftable;
+    self->unk20 = GASTextFieldObject_vftable_GASObjectInterface;
     long long weakProxy;
     if (object)
         weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy((char*)object);

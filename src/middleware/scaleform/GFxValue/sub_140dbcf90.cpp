@@ -13,9 +13,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Vtable-install + base dtor + flag-driven release (dtor-like, returns this).
 extern "C" GVClass_141a35240* sub_140dbcf90(GVClass_141a35240* a1, char a2) {
-    *(void**)a1 = DAT_141a35148;
-    a1->unk20 = DAT_141a35190;
-    a1->unk98 = DAT_141a35238;
+    *(void**)a1 = GASPrototype_GASDate_GASEnvironment_vftable;
+    a1->unk20 = GASPrototype_GASDate_GASEnvironment_vftable_20;
+    a1->unk98 = GASPrototype_GASDate_GASEnvironment_vftable_98;
     GASPrototypeBase_dtor((Rec*)&a1->unk98);
     GASObject_dtor((char*)a1);
     if ((a2 & 1) != 0) {

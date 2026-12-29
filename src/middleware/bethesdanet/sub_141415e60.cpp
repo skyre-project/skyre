@@ -1,6 +1,7 @@
 // name: SystemNotificationsRequest::SystemNotificationsRequest  // src: GUESS (confidence: medium) (constructor; its path is "/notification/v1/system")
 // Builds the request for the notifications of some systems; the list of the systems is part of the address.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 struct SystemList {
     const void* first;                  // 00
@@ -36,7 +37,7 @@ struct SystemPath : Path {
 extern "C" void* sub_141415e60(bnet::Request* self, const char* token, const SystemList* systems, bnet::OwnedPointer* callback) {
     {
         SystemPath path(*systems);
-        bnet::ConstructJsonRequest(self, DAT_141b11a90, 0xD, path.Get(), 0, false, false, callback, bnet_Request_AddAgentHeader_164d0);
+        bnet::ConstructJsonRequest(self, bnet_Notifications_ListSystemRequest_Base_vftable, 0xD, path.Get(), 0, false, false, callback, bnet_Request_AddAgentHeader_164d0);
     }
     bnet::SetVtbl(self, DAT_141b11b18);
     bnet_Request_AddStandardHeaders(self);

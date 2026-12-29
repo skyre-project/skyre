@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Ctor-style init: stores vtable + fields into a1, resolves a temp ref pair via sub_140d0df40, then releases both refs.
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d1c240_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -38,7 +39,7 @@ struct RefTmp {
 
 extern "C" long long sub_140d1c240(GASFnCall* self, long long resIn /* src: GUESS (medium) */, char* thisIn /* src: GUESS (medium) */, long long* envIn /* src: GUESS (medium) */, int nargsIn /* src: GUESS (medium) */, int firstIn /* src: GUESS (medium) */) {
     *(long long*)&self->Result = resIn;
-    *(char**)self = DAT_141a23588;
+    *(char**)self = GASFnCall_vftable;
     *(long long*)&self->ThisPtr = GASValue_ToObjectInterface(thisIn, (long long)envIn);
     ((char*)self)[0x28] = 0;
     self->ThisFunctionRef_Function = nullptr;

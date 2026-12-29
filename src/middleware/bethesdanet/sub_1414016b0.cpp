@@ -146,10 +146,10 @@ extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src
         if (FindJsonMemberDefault(unk38, str_Empty_19, totalsHolder)) {
             FixedText512_Format((char*)a4, "%s: \"%s\" not found in JSON", "ConvertStats", str_Empty_19);
             *a3 = 0x1000000010001LL;
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_ResultFromCoreError_int) <= 1)
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", "ConvertStats", str_Empty_19);
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", "ConvertStats", str_Empty_19);
             }
             free_str(s);

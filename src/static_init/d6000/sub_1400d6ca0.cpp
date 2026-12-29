@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'hkpSampledHeightFieldShapeClass''  // src: LE_MAP (??__EhkpSampledHeightFieldShapeClass@@YAXXZ, matched by unique string "hkpSampledHeightFieldShape")
 // sub_1400d6ca0 -- static-initializer thunk: build the Havok reflection class descriptor "hkpSampledHeightFieldShape"
 // by calling the hkClass constructor helper (sub_140ab1660) on its global descriptor.
@@ -14,7 +15,7 @@ extern "C" char DAT_143262830[];
 extern "C" char DAT_143262a00[];
 
 extern "C" void sub_1400d6ca0(void) {
-  hkClass_ctor(DAT_143262830,
+  hkClass_ctor(hkpSampledHeightFieldShapeClass,
       "hkpSampledHeightFieldShape",
       DAT_143262a00,
       0x70,

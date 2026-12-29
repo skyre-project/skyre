@@ -11,7 +11,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void sub_1413c8ca0(Struct_141328320* a1) {
     if (!a1)
         return;
-    a1->unk00 = DAT_141b04770;
+    a1->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
     void (*f)(void*) = *(void (**)(void*))(&a1->unk23030);
     if (f)
         f(a1->unk23028);

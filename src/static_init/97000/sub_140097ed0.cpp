@@ -3,11 +3,12 @@
 // then register the atexit destructor. Template family (tricks.md #1, #4).
 #include <windows.h>
 #include <stdlib.h>
+#include "global_names.h"
 
 extern "C" char DAT_143220b20[];
 extern "C" void dtor_1417933f0(void);
 
 extern "C" void sub_140097ed0(void) {
-  InitializeCriticalSection((LPCRITICAL_SECTION)DAT_143220b20);
+  InitializeCriticalSection((LPCRITICAL_SECTION)g_BNetLogin_Lock);
   atexit(dtor_1417933f0);
 }

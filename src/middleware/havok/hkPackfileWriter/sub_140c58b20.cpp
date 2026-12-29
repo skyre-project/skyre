@@ -67,8 +67,8 @@ extern "C" void* sub_140c58b20(hkPackfileWriter* a1, Options* options /* name sr
     *(long long*)((Struct_140c58b20_s*)s)->unk11C = -1LL;
     _mm_storeu_si128((__m128i*)&s->startOptions, _mm_loadu_si128((const __m128i*)options));
     *(double*)&s->startOptions.contentsVersion = *(double*)&options->top;
-    hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)DAT_14325b250, 0xFFFFFFFFFFFFFFFFULL);
-    hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)DAT_14325b2a0, 0xFFFFFFFFFFFFFFFFULL);
+    hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)hkClassEnumClass, 0xFFFFFFFFFFFFFFFFULL);
+    hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)hkClassMemberClass, 0xFFFFFFFFFFFFFFFFULL);
     hkMapBase_insert_a6a60((Map*)&s->knownObjects, hkContainerHeapAllocator_s_alloc, (unsigned long long)hkClassClass, 0xFFFFFFFFFFFFFFFFULL);
     return a1;
 }

@@ -12,7 +12,7 @@ extern "C" bool bnet_Account_IsLoggedIn(void* queue);  // 1412904a0: the library
 
 extern "C" BNetResult sub_1412a5fe0(AccountManager* self) {
     BNetResult result = BNetResult::kPending;
-    if (!self->platform || !self->platform->isInitialized || !bnet_Account_IsLoggedIn(DAT_1433516e0))
+    if (!self->platform || !self->platform->isInitialized || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return BNetResult::kNotSignedIn;
     StoreResultFunction onResult(&std_Func_impl_no_alloc_lambda_f21a81f64b85badbc171b3f0231051b9_void_BSPlatform_BNetResult_unsigned_int64_vftab, &result);
     std_Func_impl_no_alloc_lambda_f21a81f64b85badbc171b3f0231051b9_void_BSPlatform_BNetResult_unsigned_int64_vftab.deleteThis(onResult.callable, false);

@@ -60,11 +60,11 @@ extern "C" long long sub_1412e5910(long long a1, unsigned int a2, void* a3, void
         long long* r = (*(long long* (**)(void*, Guard*))(*(void***)a4 + 3))(a4, &g);
         bnet_client_MakeErrorResult_daa20(a1, 0x1000000000006LL, r);
     } else if (!sub_14128f330((char*)(uintptr_t)a2)) {
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 4) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {
                 bnet_Log_BDK_Internal((void*)4, "Invalid Language.");
             }
-            if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)4, "Invalid Language.");
             }
         }

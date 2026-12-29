@@ -2,6 +2,7 @@
 // Runs a MOPP for a box in order to change it where the box is. The caller hears once if anything was hit.
 #include "havok_mopp_machine.h"
 #include "types/hkAabb.h"
+#include "global_names.h"
 
 namespace {
 struct Collector {  // src: SHAPE
@@ -41,9 +42,9 @@ extern "C" int hkpProcessFlyingColors(bool* isAllowed);  // 140c28270: asks for 
 extern "C" void hkpMoppModifyVirtualMachine_queryAabbOnTree(Machine* self, bool* isHit, const Query* query, const unsigned char* code, int depth);  // 140b96100
 
 extern "C" void sub_140b95f50(Machine* self, const hkpMoppCode* code, const hkAabb* aabb, Collector* collector) {
-    if (!DAT_1432654fa) {
-        hkpProcessFlyingColors(&DAT_1432654fa);
-        if (!DAT_1432654fa)
+    if (!HK_flyingcolors_mopp_modify) {
+        hkpProcessFlyingColors(&HK_flyingcolors_mopp_modify);
+        if (!HK_flyingcolors_mopp_modify)
             return;
     }
     self->code = code;

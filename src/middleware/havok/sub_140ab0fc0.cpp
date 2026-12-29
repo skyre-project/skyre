@@ -2,6 +2,7 @@
 // sub_140ab0fc0 -- look up a per-type short from a 0x18-stride table for the node type returned by sub_140ab0ad0, except
 // types 0x18/0x1f (-1) and 0x19 (resolved through sub_140ab1030 -> sub_140ab1cb0).
 #include "types/hkClassMember.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ab0fc0_DAT_1420bdd60_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -17,7 +18,7 @@ extern "C" char DAT_1420bdd60[];
 extern "C" int sub_140ab0fc0(hkClassMember* a) {
     if (hkClassMember_getArrayType(a) != 0x18) {
         if (hkClassMember_getArrayType(a) != 0x1f) {
-            if (hkClassMember_getArrayType(a) != 0x19) return ((Struct_140ab0fc0_DAT_1420bdd60_el*)DAT_1420bdd60)[(long long)hkClassMember_getArrayType(a)].unk00;
+            if (hkClassMember_getArrayType(a) != 0x19) return ((Struct_140ab0fc0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(long long)hkClassMember_getArrayType(a)].unk00;
             return hkClass_getObjectSize(hkClassMember_getStructClass(a));
         }
     }

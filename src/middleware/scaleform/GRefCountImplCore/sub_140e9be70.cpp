@@ -54,7 +54,7 @@ extern "C" void* sub_140e9be70(GSysFile* sysFile) {
     if (memory) {
         memory->unk00 = GRefCountImplCore_vftable;
         memory->unk08 = 1;
-        memory->unk00 = DAT_141a40808;
+        memory->unk00 = GUnopenedFile_vftable;
     } else {
         newFile = 0;
     }

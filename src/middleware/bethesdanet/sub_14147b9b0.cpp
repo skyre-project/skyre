@@ -57,8 +57,8 @@ extern "C" void* sub_14147b9b0(const Lambda* self, void* result, const Pair* unk
     void* unk48 = target->unk1A0;
     bnet::ConstructBase(&operation->base);
     bnet_Subscription_ctor(&operation->base.async);
-    operation->base.vtbl = DAT_141b1f3a0;
-    operation->base.async.vtbl = DAT_141b1f3d8;
+    operation->base.vtbl = bnet_Socket_ReceiveOperation_vftable;
+    operation->base.async.vtbl = bnet_Socket_ReceiveOperation_vftable_for_Observable;
     operation->target = target;
     operation->unk48 = unk48;
     callback->vtbl->MakeCopy(callback, &operation->callback);

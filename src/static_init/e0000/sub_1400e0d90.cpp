@@ -10,7 +10,7 @@ extern "C" char DAT_141a10f40[];
 extern "C" char DAT_141a10a00[];
 
 extern "C" long long sub_1400e0d90() {
-    return hkClass_ctor((void*)DAT_143271620, (const char*)str_hkpStorageMeshShape, (void*)DAT_143271520,
+    return hkClass_ctor((void*)hkpStorageMeshShapeClass, (const char*)str_hkpStorageMeshShape, (void*)hkpMeshShapeClass,
                          0x90u, (void*)0, 0, (void*)0, 0, (void*)DAT_141a10a00, 1,
                          (void*)0, (void*)0, 0, 0);
 }

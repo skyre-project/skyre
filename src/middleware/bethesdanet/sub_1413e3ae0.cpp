@@ -3,6 +3,7 @@
 // which entry each place of the table has.
 #include <intrin.h>
 #include "bnet_support.h"
+#include "global_names.h"
 
 constexpr size_t kServerCount = 20;
 constexpr size_t kServerSize = 0x448;
@@ -89,13 +90,13 @@ static __forceinline void SetVtables(Operation* self, const void* vtbl, const vo
 
 static __forceinline void Construct(Operation* self) {
     bnet_TaskList_ctor(self);
-    SetVtables(self, DAT_141ae6418, DAT_141ae6468);
+    SetVtables(self, bnet_implComposite_ThreadSafe_vftable, bnet_implComposite_ThreadSafe_vftable_for_IJobCollection);
     bnet_SharedMutex_ctor(self->lock);
-    SetVtables(self, DAT_141ae64a8, DAT_141ae64f8);
-    self->queuesVtbl = DAT_141ae6478;
+    SetVtables(self, bnet_Composite_ThreadSafe_vftable, bnet_Composite_ThreadSafe_vftable_for_IJobCollection);
+    self->queuesVtbl = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
     self->unk0F0 = 0;
     EHVectorConstructorIterator(self->queues, sizeof(self->queues[0]), 2, bnet_JobShard_ctor_f9660, bnet_JobShard_dtor_f9f20);
-    self->secondVtbl = DAT_141b0d3c8;
+    self->secondVtbl = bnet_Sequence_ThreadSafe_vftable_for_IJobCollection;
 }
 
 struct NewServer : Server {
@@ -123,8 +124,8 @@ static __forceinline size_t FindOrAdd(Servers* servers, const void* address) {
 }
 
 extern "C" HttpWorker* sub_1413e3ae0(HttpWorker* self, const void* table, int unk8448, void* unk8458, bool unk8460, void* const* unk8468, void* const* unk8470) {
-    self->vtbl = DAT_141af1af0;
-    _InterlockedExchangeAdd64(&DAT_143351400, 1);
+    self->vtbl = bnet_NetworkLoop_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_NetworkLoopCount, 1);
     Construct(&self->operation);
     self->vtbl = DAT_141b0d3d8;
     SetVtables(&self->operation, DAT_141b0d3e0, DAT_141b0d430);

@@ -2,6 +2,7 @@
 // sub_140dc0f60: builds an arg block (vtbl DAT_141a35ea0, a3, 0x69, zeroes) and forwards to sub_140db8f90
 // with (a2, adjusted this+0x20 or null, a2->+0xf0 + 0x358, &args).
 #include "types/GASEnvironment.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dc0f60_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -32,7 +33,7 @@ extern "C" char sub_140dc0f60(char* a1, GASEnvironment* a2, int a3) {
     Struct_140dc0f60_rc* rc = (Struct_140dc0f60_rc*)(a1 - 0x70);
     args.z1 = 0;
     args.f = 0;
-    args.vt = DAT_141a35ea0;
+    args.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
     long long r8 = (long long)(*(int64_t*)&a2->StringContext_pContext) + 0x358;
     args.tag = 0x69;
     char* p = (char*)&rc->unk20;

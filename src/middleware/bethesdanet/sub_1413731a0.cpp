@@ -49,7 +49,7 @@ extern "C" void sub_1413d4070();
 
 extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* a3, void* a4, void* a5) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
-    self->unk00 = DAT_141afa730;
+    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     void** src = (void**)a5;
     self->unk23028 = src[0];

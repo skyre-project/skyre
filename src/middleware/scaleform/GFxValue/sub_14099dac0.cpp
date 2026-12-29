@@ -448,7 +448,7 @@ extern "C" void sub_14099dac0(MapMenu* a1) {
 
                 if (useDefaultRot) {
                     dinfo.flags |= 4;
-                    dinfo.rot = DAT_141987510;
+                    dinfo.rot = kDouble_180;
                 } else {
                     Struct_14099dac0_player* player = (Struct_14099dac0_player*)g_pPlayer;
                     __m128 sc = sincosf_a8050(DAT_141987518 - player->unk50);

@@ -16,7 +16,7 @@ extern "C" char DAT_141a3ebd8[], DAT_141a9a998[];  // vtables of the class and o
 
 extern "C" GFxFontLib* sub_140e2e9f0(GFxFontLib* self, unsigned flags) {
     auto* array = (ResourceArray*)self->pImpl;
-    self->__vftable = DAT_141a3ebd8;
+    self->__vftable = GFxFontLib_vftable;
     if (array) {
         for (size_t i = array->count; i != 0; --i)
             gfx::ReleaseResource(array->items[i - 1]);

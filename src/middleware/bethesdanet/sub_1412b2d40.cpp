@@ -53,8 +53,8 @@ extern "C" float sub_1412b2d40(unsigned __int64 requestId /* src: GUESS (medium)
     if (!*(g_pBSPlatform_BSBethesdaPlatform + 9))
         return 0.0f;
     {
-        CsGuard g(&DAT_1433516f8);
-        Struct_1412b2d40_head* head = (Struct_1412b2d40_head*)DAT_1433516e8;
+        CsGuard g(&g_BSAsyncRequestMap_Lock);
+        Struct_1412b2d40_head* head = (Struct_1412b2d40_head*)g_BSAsyncRequestMap;
         Struct_1412b2d40_v3* curHead = (Struct_1412b2d40_v3*)head;
         Struct_1412b2d40_v4* unk08 = (Struct_1412b2d40_v4*)head->unk08;
         if (!*(char*)&unk08->unk19) {

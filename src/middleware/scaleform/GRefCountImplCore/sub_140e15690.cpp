@@ -39,7 +39,7 @@ extern "C" void* sub_140e15690(GBufferedFile* self) {
     (*(void**)p) = GRefCountImplCore_vftable;
     (((Struct_140e15690_p_2*)p)->unk08) = 1;
     p->pFile = 0;
-    (*(void**)p) = DAT_141a3ddb0;
+    (*(void**)p) = GBufferedFile_vftable;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Opaque_140e15690_r* r = (Opaque_140e15690_r*)(mm->vtbl->Alloc(mm, 0x1ff8, 0x20, 0));
     p->pBuffer = r;

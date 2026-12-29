@@ -60,7 +60,7 @@ extern "C" void sub_14128baf0(Struct_14128baf0_self_2* self, const void* src, un
         }
     } else if (n != 0) {
         if (sub_141258690(3) == 0) {
-            if (DAT_143351380 != 0 && DAT_1420d4ff0[g_BSPlatform_BNet_FillContentInfo_index] <= 3)
+            if (g_bnet_Logger_pCallback != 0 && g_bnet_LogCategoryLevels[g_bnet_LogCategory_BdkMemory] <= 3)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
             if (sub_1412584b0(3) != 0)
                 bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);

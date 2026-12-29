@@ -10,5 +10,5 @@ extern "C" const __m128 DAT_14325b810[16];  // a mask for each choice of the fou
 extern "C" void sub_140c46bc0(__m128* target, const float* source, int count) {
     __m128* const end = target + ((count + 3) >> 2);
     for (__m128* row = target; row != end; ++row, source += 4) *row = _mm_loadu_ps(source);
-    end[-1] = _mm_and_ps(end[-1], hkVector4Comparison_s_maskFromBits[DAT_141a12c48[count & 3]]);
+    end[-1] = _mm_and_ps(end[-1], hkVector4Comparison_s_maskFromBits[kLastRowMaskByUsedLanes[count & 3]]);
 }

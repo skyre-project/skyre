@@ -98,7 +98,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
             BSMemStream_ctor(v9, randomText);
             GLongFormatter_Convert(v9);
             (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk10)(testStream, str_random, (void*)v9[5]);
-            v9[3] = (unsigned long long)DAT_141a279a8;
+            v9[3] = (unsigned long long)vftable_GString_InitStruct;
             sub_140d70770((void**)v9);
         }
     } else {

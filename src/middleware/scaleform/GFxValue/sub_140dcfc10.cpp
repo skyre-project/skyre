@@ -3,6 +3,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASStyleSheetObject.h"
 #include <windows.h>
+#include "global_names.h"
 // Opaque_140dcfc10_v: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140dcfc10_v;
 
@@ -16,8 +17,8 @@ extern "C" void GFxStaticTextSnapshotData_ctor(void* self);  // 140e07fb0
 
 extern "C" void** sub_140dcfc10(GASStyleSheetObject* self, GASEnvironment* ctx) {
     GASObject_ctor_10f50((void**)self, ctx);
-    ((void**)self)[0] = DAT_141a37d30;
-    self->unk20 = DAT_141a37d78;
+    ((void**)self)[0] = GASTextSnapshotObject_vftable;
+    self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
     GFxStaticTextSnapshotData_ctor((void**)self + 0xD);
     Opaque_140dcfc10_v* v = (Opaque_140dcfc10_v*)(GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0x2b));
     GASObject_Set_proto(&self->unk20, (long long*)&ctx->StringContext_pContext, (char*)v);

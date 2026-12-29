@@ -1,4 +1,5 @@
-// name: InventoryMenuEventSource_GetSingleton  // src: GUESS (confidence: medium) (the function static at 143255bd0, set up at its first use)
+#include "global_names.h"
+// name: TimesBartered::QEventSource  // src: LE_MAP (confidence: medium) (the event source static at 143255bd0)
 // sub_140905840: thread-safe magic-static accessor for the three-pair global at DAT_143255bd0 (qword handle +
 // dword state, x3, then a qword and a byte, guard at DAT_143255c28); registers the teardown thunk
 // sub_1417a4770 with atexit. The init epoch is compared against the per-thread +0x2a08 slot.
@@ -22,20 +23,20 @@ extern "C" void sub_1417a4770();
 
 extern "C" char* sub_140905840() {
     try {
-        if (DAT_143255c28 <= boot_tls2a08) return DAT_143255bd0;
-        crt_Init_thread_header(&DAT_143255c28);
-        if (DAT_143255c28 != -1) return DAT_143255bd0;
-        BSTArrayHeapAllocator_ctor(DAT_143255bd0);
-        BSTArrayBase_ctor(DAT_143255be0);
-        BSTArrayHeapAllocator_ctor(DAT_143255be8);
-        BSTArrayBase_ctor(DAT_143255bf8);
-        BSTArrayHeapAllocator_ctor(DAT_143255c00);
-        BSTArrayBase_ctor(DAT_143255c10);
+        if (TimesBartered_QEventSource_guard <= boot_tls2a08) return TimesBartered_QEventSource_evtSource;
+        crt_Init_thread_header(&TimesBartered_QEventSource_guard);
+        if (TimesBartered_QEventSource_guard != -1) return TimesBartered_QEventSource_evtSource;
+        BSTArrayHeapAllocator_ctor(TimesBartered_QEventSource_evtSource);
+        BSTArrayBase_ctor(TimesBartered_QEventSource_evtSource_sinksBase);
+        BSTArrayHeapAllocator_ctor(TimesBartered_QEventSource_evtSource_pendingRegisters);
+        BSTArrayBase_ctor(TimesBartered_QEventSource_evtSource_pendingRegistersBase);
+        BSTArrayHeapAllocator_ctor(TimesBartered_QEventSource_evtSource_pendingUnregisters);
+        BSTArrayBase_ctor(TimesBartered_QEventSource_pendingUnregistersBase);
         *(long long*)DAT_143255c18 = 0;
         DAT_143255c20[0] = 0;
         crt_atexit(sub_1417a4770);
-        crt_Init_thread_footer(&DAT_143255c28);
-        return DAT_143255bd0;
+        crt_Init_thread_footer(&TimesBartered_QEventSource_guard);
+        return TimesBartered_QEventSource_evtSource;
     } catch (...) {
         throw;
     }

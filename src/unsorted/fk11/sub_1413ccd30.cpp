@@ -199,11 +199,11 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (lo
     int err = ((int(__fastcall*)(char*, const char*, void*))FindJsonMemberDefault)((char*)json, "platform.response", &resp);
     if (err) {
         ((void (*)(long long*, const char*))(*(const ServiceRequest_vtbl**)service)->SetError)((__int64*)service, "\"platform.response\" not found in Json");  // class: GUESS (confidence: low) (placeholder: class not known)
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in ListRequest: \"platform.response\" not found");
             }
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ListRequest: \"platform.response\" not found");
             }
         }

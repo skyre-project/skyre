@@ -21,23 +21,23 @@ extern "C" void* sub_14147e920(void** self, void** functionPtr /* src: GUESS (me
     void** copy;
     if (a4 >= 0x10) {
         self[0] = out;
-        out[0] = DAT_141b211c0;
+        out[0] = bnet_std_Functional_SecureSocket_OnTcpConnected_Base_vftable;
         out[1] = functionPtr[0];
         self[1] = (void*)&DestroyObject_86c00;
-        out[0] = DAT_141b211e0;
+        out[0] = bnet_std_Functional_SecureSocket_OnTcpConnected_vftable;
         return self;
     }
-    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 0)
             bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, "bnet_std::Functional - allocation! (%zu)", 0x10u);
-        if (bnet_Logger_GoesToReport(nullptr, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(nullptr, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory(nullptr, "bnet_std::Functional - allocation! (%zu)", 0x10u);
     }
     copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     self[0] = copy;
-    copy[0] = DAT_141b211c0;
+    copy[0] = bnet_std_Functional_SecureSocket_OnTcpConnected_Base_vftable;
     copy[1] = functionPtr[0];
-    copy[0] = DAT_141b211e0;
+    copy[0] = bnet_std_Functional_SecureSocket_OnTcpConnected_vftable;
     self[1] = (void*)&bnet_DeleteObject_7df60;
     return self;
 }

@@ -45,7 +45,7 @@ extern "C" char* sub_140d3e530(Struct_140d3e530_a1* self, char* pls /* src: GUES
     char* oldHolder;
     self->unk10 = 0x20001;
     *(void* volatile*)&self->unk00 = GRefCountImplCore_vftable;
-    *(void* volatile*)&self->unk00 = DAT_141a2aa40;
+    *(void* volatile*)&self->unk00 = GFxTask_vftable;
     *(void* volatile*)&self->unk00 = DAT_141a2ad88;
     self->unk08 = 1;
     self->unk14 = 0;

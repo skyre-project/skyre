@@ -30,7 +30,7 @@ extern "C" GFile* sub_140eaa720(void* path /* src: GUESS (medium) */, int a2) {
     if (result) {
         result->unk00 = GRefCountImplCore_vftable;
         result->unk08 = 1;
-        result->unk00 = DAT_141a41320;
+        result->unk00 = GFILEFile_vftable;
         GString_ctor_fc640(&result->unk10, (unsigned long long*)path);
         v4->unk28 = a2;
         GFILEFile_init(v4);

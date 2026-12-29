@@ -90,11 +90,11 @@ static __forceinline void ReportBadValue(Struct_141454890_status* status, Struct
                                          const char* format, long long value) {
     status->code = 0x1000000010002ull;
     FixedText512_Format(request, format, value);
-    if (bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1))
+    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1))
         return;
-    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
         bnet_Log_BDK_Internal(1, "JSON response error in %s", request->unk10);
-    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
         bnet_ReportLog_bdk_internal(1, "JSON response error in %s", request->unk10);
 }
 }

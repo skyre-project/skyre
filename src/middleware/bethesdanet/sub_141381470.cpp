@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "global_names.h"
 
 namespace {
 struct Q {};
@@ -46,7 +47,7 @@ struct BaseObj {
     char pad[0x21fb0];
 
     __forceinline BaseObj() {
-        bnet_Request_ctor_d39a0(this, 6, DAT_1420d6008, 1, 0, 1);
+        bnet_Request_ctor_d39a0(this, 6, g_pszTelemetryEventsPath, 1, 0, 1);
         vptr = vtbl_141aed4d8;
     }
     __forceinline ~BaseObj() {

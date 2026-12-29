@@ -53,7 +53,7 @@ extern "C" void* sub_1412affa0(Struct_1412affa0_a1* self /* src: GUESS (medium) 
         char* v5 = callbackParams[3];
         void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)v4);
         if (asyncRequestMap) {
-            Struct_1412affa0_v7* typedRequest = (Struct_1412affa0_v7*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217e940, 0);
+            Struct_1412affa0_v7* typedRequest = (Struct_1412affa0_v7*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
             if (typedRequest) {
                 int status = BSPlatform_GetBNetResultFromError(v5);
                 copy = 0;

@@ -59,6 +59,6 @@ extern "C" void sub_141180870(GVClass_141a9ca20* self) {
     }
     if (self->unk28)
         (*(void (**)(void*))(*(char**)self->unk20 + 0x40))(self->unk20);
-    self->unk10 = GFxLoader_vftable;
+    self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
 }

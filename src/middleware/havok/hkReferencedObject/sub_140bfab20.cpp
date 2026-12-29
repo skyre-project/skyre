@@ -2,6 +2,7 @@
 // sub_140bfab20: forwards *a1 to DAT_143270910->vfunc_20 if non-null
 #include "types/hkVtableClassRegistry.h"
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void* DAT_143270910;
 
@@ -13,7 +14,7 @@ struct Obj_sub_140bfab20 {
 extern "C" void* sub_140bfab20(Obj_sub_140bfab20* a1) {
     void* v = a1->__vftable;
     if (v) {
-        void* obj = DAT_143270910;
+        void* obj = hkSingleton_hkVtableClassRegistry_s_instance;
         return ((hkVtableClassRegistry*)obj)->getClassFromVirtualInstance(v);
     }
     return nullptr;

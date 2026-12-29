@@ -55,7 +55,7 @@ extern "C" __int64 sub_1413b34a0(__int64* a1, __int64 a2) {
     f.h1 = 0;
     f.m2f0 = 0;
     f.f2f8 = 0;
-    f.fn.vt = DAT_141ae7b00;
+    f.fn.vt = bnet_Callback_void_t_Message_vftable;
     f.lo = a1[0];
     f.hi = a1[1];
     a1[0] = 0;

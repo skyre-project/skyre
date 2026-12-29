@@ -21,7 +21,7 @@ extern "C" char* CompactingStore_Accessor_ctor_e4800(void* g);  // 140ce4800
 extern "C" void* CompactingStore_Accessor_dtor(void* g);  // 140ce48c0
 extern "C" char* FffTriFileDataS_GetStatMorph(void* a, void* g, unsigned int i);  // 1415a5140
 extern "C" char* FffTriFileDataS_GetDiffMorph(void* a, void* g, unsigned int i);  // 1415a4eb0
-extern "C" void ProcessSlotByType(void* r, BSDynamicTriShape* p, float f);  // 140437020
+extern "C" void BSFaceGenMorph_ApplyToBase(void* r, BSDynamicTriShape* p, float f);  // 140437020
 extern "C" void BSFaceGenMorph_Apply(void* r, BSDynamicTriShape* p, float f);  // 140436ff0
 namespace {
 struct G {
@@ -60,7 +60,7 @@ void BSFaceGenMorphDataHead::ApplyMorph(int kind /* src: GUESS (high) */, unsign
     }
     if (r != nullptr) {
         if (kind == 3 && idx == 0)
-            ProcessSlotByType(r, p, f);
+            BSFaceGenMorph_ApplyToBase(r, p, f);
         else
             BSFaceGenMorph_Apply(r, p, f);
     }

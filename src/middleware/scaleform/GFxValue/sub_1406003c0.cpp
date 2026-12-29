@@ -27,7 +27,7 @@ extern "C" int sub_1406003c0() {
         return kMenuWait;
     switch (BSPlatform_BSBethesdaPlatform_GetStatus(platform)) {
     case kStatusReady:
-        return DAT_1420b4c48 == kUnknownVersion || DAT_1420b4c48 == DAT_1420b4c58 ? kMenuNothing : kMenuOtherVersion;
+        return g_uiMarketplaceCurrentHash == kUnknownVersion || g_uiMarketplaceCurrentHash == uiMarketplaceUpdatedHash_General ? kMenuNothing : kMenuOtherVersion;
     case kStatusBusy:
         return kMenuWait;
     case kStatusError:

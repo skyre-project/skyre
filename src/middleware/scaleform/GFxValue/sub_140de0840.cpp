@@ -3,6 +3,7 @@
 #include "types/GASGlowFilterCtorFunction.h"
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a3a248.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140de0840_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -21,8 +22,8 @@ extern "C" GVClass_141a3a248* sub_140de0840(GASGlowFilterCtorFunction* a1, GASEn
     GVClass_141a3a248* v = (GVClass_141a3a248*)(*(void* (**)(void*, unsigned, unsigned))(*(char**)mm + 0x50))(mm, 0x108, 0);
     if (v) {
         GASBitmapFilterObject_ctor(v, (char*)a2, 2, 2);
-        *(void**)v = DAT_141a3a248;
-        v->unk20 = DAT_141a3a290;
+        *(void**)v = GASGlowFilterObject_vftable;
+        v->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
         return v;
     }
     return v;

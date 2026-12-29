@@ -10,5 +10,5 @@ extern "C" char DAT_141a30db8[];
 extern "C" void* sub_1413d3fc0(void* object /* src: GUESS (low) */, long long a2) {
     long long v4 = a2;
     bnet_Request_AddHeader_Pair(object, DAT_1420d61d8, str_identity);
-    return bnet_Request_AddHeader_Text(object, DAT_1420d61c0, &v4);
+    return bnet_Request_AddHeader_Text(object, g_pwszHeaderBNetKey, &v4);
 }

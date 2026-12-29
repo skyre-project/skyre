@@ -2,6 +2,7 @@
 // The stream of the notifications has ended: forgets it, then reports the error or, if there is none, connects again.
 #include "bnet_shared_ptr.h"
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Connection {
     char unk00[0x18];                   // 00
@@ -30,6 +31,6 @@ extern "C" void sub_141398630(Connection* self, long long error, const bnet::Fix
     }
     if (self->isClosing)
         return;
-    bnet_NotificationUser_NotifyError(self, DAT_141b134a0, kNoMessageId, kTerminated, "Notification internally terminated. Will attempt reconnection");
+    bnet_NotificationUser_NotifyError(self, kInternalNotificationSystem, kNoMessageId, kTerminated, "Notification internally terminated. Will attempt reconnection");
     bnet_NotificationUser_Reconnect(self);
 }

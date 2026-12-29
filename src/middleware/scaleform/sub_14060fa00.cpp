@@ -11,7 +11,7 @@ extern "C" long long sub_141253100(void*, void*);
 extern "C" void BNetLogin_NotifyWaiters(int);  // 14060f8d0
 
 extern "C" void sub_14060fa00() {
-    DAT_1420b5240 = -1;
+    g_BNetLogin_PendingRequestId = -1;
     if (ReturnFalse_74e20()) {
         BNetLogin_NotifyWaiters(0);
         return;
@@ -21,7 +21,7 @@ extern "C" void sub_14060fa00() {
     v0[1] = (unsigned long long)BNetLogin_OnResult_Thunk;
     v0[7] = (unsigned long long)v0;
     s64 r = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, v0);
-    DAT_1420b5240 = r;
+    g_BNetLogin_PendingRequestId = r;
     if (r == -1)
         BNetLogin_NotifyWaiters(0x1e);
 }

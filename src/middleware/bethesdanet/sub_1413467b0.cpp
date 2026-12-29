@@ -2,6 +2,7 @@
 // sub_1413467b0: destructor body: DeleteCriticalSection(this+0x98), array-dtor this+0x10 (2 x 0x40), set vtable.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413467b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,8 +24,8 @@ extern "C" void* sub_1413467b0(Struct_1413467b0_a1* a1) {
     try {
         ((void (*)(char*))bnet_CriticalSection_dtor)((char*)&a1->unk98);
         CRT_EHVectorDestructorIterator(&a1->unk10, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        a1->unk00 = DAT_141ae63e8;
-        return DAT_141ae63e8;
+        a1->unk00 = bnet_IProducerConsumerQueue_Job_vftable;
+        return bnet_IProducerConsumerQueue_Job_vftable;
     } catch (...) {
         throw;
     }

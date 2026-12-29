@@ -49,7 +49,7 @@ extern "C" void* sub_140df3970(Struct_140df3970_self* a1, GFxLoadStates* pls /* 
     Struct_140df3970_self* self = a1;
     self->unk10 = id;
     self->unk00 = GRefCountImplCore_vftable;
-    self->unk00 = DAT_141a2aa40;
+    self->unk00 = GFxTask_vftable;
     self->unk08 = 1;
     self->unk00 = DAT_141a3be08;
     self->unk14 = 0;

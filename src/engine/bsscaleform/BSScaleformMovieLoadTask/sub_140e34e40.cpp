@@ -1,4 +1,4 @@
-// name: CSSLexer::GetNextToken  // src: GUESS (confidence: medium) (Token-type dispatch on identifiers, numbers, strings, #hex, punctuation; writes the token to out and)
+// name: CSSTokenizer::GetNextToken  // src: LE_MAP (confidence: medium) (dispatches on identifiers, numbers, texts and punctuation)
 // sub_140e34e40: Scaleform GFx CSS/style lexer next-token routine
 #include <stdint.h>
 #include "global_names.h"  // global names

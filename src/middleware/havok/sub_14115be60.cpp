@@ -3,6 +3,7 @@
 // runs the cast with a bundle cast collector, writes the hits back and hands the hit fractions out through the collector.
 #include <cstddef>
 #include <xmmintrin.h>
+#include "global_names.h"
 
 namespace {
 // one ray of the bundle, laid out like hkpWorldRayCastInput; src: SHAPE (0x30 stride, enable byte at +0x20, filter info at +0x24)
@@ -160,7 +161,7 @@ extern "C" void sub_14115be60(void* kdTree /* src: GUESS (high) */, Struct_14115
 
     TransposeRayBundle(bundle, query.boundsA, query.boundsB);
     char castResult;  // hkBool returned through a hidden pointer, unused
-    sub_1411655d0(&castResult, kdTree, query.boundsA, query.boundsB, &collector, DAT_1420d2f18[bundle->count]);
+    sub_1411655d0(&castResult, kdTree, query.boundsA, query.boundsB, &collector, kActiveRayMaskByCount[bundle->count]);
 
     for (int i = 0; i < bundle->count; ++i) {
         CopyHit(bundle->hitOutputs[i], &query.hitStorage[i]);

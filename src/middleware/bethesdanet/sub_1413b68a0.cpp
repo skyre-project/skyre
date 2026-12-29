@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::RetrieveTask::`scalar deleting destructor'  // src: GUESS (confidence: low) (sets the vtables, releases callback and request and by the flag frees 0x178 bytes)
 
 namespace {
@@ -47,10 +48,10 @@ extern "C" void* sub_1413b68a0(Struct_1413b68a0_self* self, int flags) {
     if (g)
         g(self->unk148);
     self->unk148 = nullptr;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x178);

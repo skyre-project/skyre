@@ -60,7 +60,7 @@ extern "C" Operation* sub_1413afaa0(Operation* self /* src: GUESS (high) */, msv
     self->asyncVtbl = DAT_141b04478;
 
     bnet::OwnedPointer ownCallback;  // src: GUESS (high)
-    ownCallback.object = bnet::NewCallback<OwnCallback>(DAT_141ae91c0, {DAT_141b044c0, DestroyObject_b0010}, self);
+    ownCallback.object = bnet::NewCallback<OwnCallback>(bnet_Callback_SessionAuthResult_vftable, {bnet_std_Functional_SessionQuickCreate_OnLoggedIn_vftable, DestroyObject_b0010}, self);
     ownCallback.deleter = bnet_DeleteObject_0b720;
     void* const memory = g_bnet_ModDetails_dtor_pItem(kStepRequestSize);  // src: GUESS (high)
     msvc::SharedPointer requestShare;  // src: GUESS (high)

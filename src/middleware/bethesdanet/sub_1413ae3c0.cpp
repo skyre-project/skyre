@@ -177,10 +177,10 @@ extern "C" Struct_1413ae3c0_out* sub_1413ae3c0(Struct_1413ae3c0_self* self /* sr
 
     if (FindJsonMemberDefault(bnet_HttpResponse_GetJson((char*)response), "account", &account) != 0) {
         self->vtbl->setErrorText(self, "\"account\" not found in Json");
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, "JSON response error in AccountInfoRequest: \"account\" not found");
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, "JSON response error in AccountInfoRequest: \"account\" not found");
         }
         self->vtbl->fail(self, out, 0x1000000010001ull);

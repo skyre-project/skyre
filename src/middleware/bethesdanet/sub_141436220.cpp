@@ -65,7 +65,7 @@ extern "C" void* sub_141436220(void* a1, Struct_141436220_req* req /* src: GUESS
     Struct_141436220_self* self = (Struct_141436220_self*)a1;
     void* v11;
     bnet_Request_ctor_d39a0(self, 1, str_accountsRetrieveExternalAccount, 1, 0, 1);
-    self->unk00 = DAT_141b16708;
+    self->unk00 = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = src[0];
     self->unk23030 = src[1];

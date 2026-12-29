@@ -79,7 +79,7 @@ extern "C" int sub_141159930(hkDisplaySerializeOStream* stream, unsigned char pr
     clib::hkArrayOf<GlobalFixup> fixups;
     havok::InitArray(fixups);
     if (!classRegistry)
-        classRegistry = DAT_143270910;
+        classRegistry = hkSingleton_hkVtableClassRegistry_s_instance;
     bool hasVtable;
     if (classRegistry && *hkClass_hasVtable(klass, &hasVtable)) {
         if (const hkClass* realClass = classRegistry->getClassFromVirtualInstance(data))

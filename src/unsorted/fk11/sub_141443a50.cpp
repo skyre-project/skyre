@@ -150,13 +150,13 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low)
             (*(void (**)(char*, const char*))(*(char**)handler + 0x30))(
                 (char*)handler,
                 "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal(
                         (void*)1,
                         "JSON response error in GetItemRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(
                         (void*)1,
                         "JSON response error in GetItemRequest: \"platform.response\" not found");

@@ -74,7 +74,7 @@ extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4,
     BSPlatform_LogOperationResult_Stripped(a3, a5, a6);
     long long result = BSPlatform_BSAsyncRequestMap_Find(a3);
     if (result) {
-        long long* req = (long long*)RTDynamicCast_a97da((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217be20, 0);
+        long long* req = (long long*)RTDynamicCast_a97da((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentArray_TypeDescriptor, 0);
         if (req) {
             int v10 = BSPlatform_GetBNetResultFromError(a5);
             // one BSTArray (retail): {data, cap} with the size at +0x10

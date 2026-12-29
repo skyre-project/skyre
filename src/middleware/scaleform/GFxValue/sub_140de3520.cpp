@@ -4,6 +4,7 @@
 #include "types/GASObject.h"
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a3aaa8.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140de3520_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,8 +24,8 @@ extern "C" GASObject* sub_140de3520(GASBevelFilterCtorFunction* a1, GASEnvironme
     GVClass_141a3aaa8* p = (GVClass_141a3aaa8*)r;
     if (r) {
         GASBitmapFilterObject_ctor(r, a2, 3, 6);
-        *(void**)p = DAT_141a3aaa8;
-        p->unk20 = DAT_141a3aaf0;
+        *(void**)p = GASBevelFilterObject_vftable;
+        p->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
         return (GASObject*)p;
     }
     return (GASObject*)r;

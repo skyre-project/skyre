@@ -1,6 +1,7 @@
 // name: `scalar deleting destructor'  // src: GUESS (confidence: low) (frees the vector of the only member with a destructor, then the object; only the base class's vtable is known)
 // Destroys an object of 0xB0 bytes whose only member with a destructor is a vector; frees it on request.
 #include "bnet_containers.h"
+#include "global_names.h"
 
 struct Object {
     const void* vtbl;                   // 00
@@ -15,7 +16,7 @@ extern "C" void operator_delete_sized(void* memory, size_t size);  // 1415a743c:
 
 extern "C" Object* sub_141409d70(Object* self, unsigned char flags) {
     self->items.FreeBlock();
-    self->vtbl = DAT_141b10480;
+    self->vtbl = bnet_CustomData_Value_vftable;
     if (flags & 1)
         operator_delete_sized(self, sizeof(Object));
     return self;

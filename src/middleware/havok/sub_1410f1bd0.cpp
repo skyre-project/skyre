@@ -299,7 +299,7 @@ extern "C" bool* sub_1410f1bd0(Struct_1410f1bd0_hull* self /* src: GUESS (high) 
 
     if (hkgpConvexHull_getDimensions(self) == 3) {
         if (hadIndices)
-            hkgpConvexHull_buildIndices(self, DAT_141a11ef0, false);
+            hkgpConvexHull_buildIndices(self, kFloat_0p99999, false);
         if (hadMassProperties)
             sub_1410f2fa0(self);
         *result = true;

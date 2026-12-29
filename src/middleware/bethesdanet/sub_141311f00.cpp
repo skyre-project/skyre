@@ -2,6 +2,7 @@
 // Starts a purchase for a user. The result is the running operation, or one that has failed already: the library does not run, or the
 // user has no session.
 #include "bnet_request.h"
+#include "global_names.h"
 
 struct Operation;
 struct PurchaseInfo;
@@ -50,7 +51,7 @@ extern "C" Operation* sub_141311f00(Operation* result, unsigned long long userId
     ((bnet::Callback<bnet::OwnedPointer>*)copy.object)->params.userData = (void*)userId;
     SessionShare session;
     bnet_UserRegistry_Find(&session, userId);
-    if (session.object == DAT_143358030) {
+    if (session.object == g_bnet_Purchase_NoSession) {
         bnet_MakeOperation_AndQueueCallback_daef0(result, kNoSession, &copy);
         return result;
     }

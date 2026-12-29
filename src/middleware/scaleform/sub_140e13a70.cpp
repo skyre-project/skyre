@@ -2,11 +2,12 @@
 // sub_140e13a70: CloseHandle(*(HANDLE*)this); this->vtbl = &DAT_141a2d350; return it.
 #include "types/GMutexImpl.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a2d350[];
 
 extern "C" void* sub_140e13a70(GMutexImpl* a1) {
     CloseHandle((HANDLE)a1->unk00);
-    a1->unk10 = DAT_141a2d350;
-    return DAT_141a2d350;
+    a1->unk10 = GAcquireInterface_vftable;
+    return GAcquireInterface_vftable;
 }

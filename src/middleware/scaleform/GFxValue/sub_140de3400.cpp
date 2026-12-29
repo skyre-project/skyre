@@ -10,8 +10,8 @@ extern "C" char DAT_141a3aaf0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a3aaa8* sub_140de3400(GVClass_141a3aaa8* a1, char a2) {
-    *(void**)a1 = DAT_141a3aaa8;
-    a1->unk20 = DAT_141a3aaf0;
+    *(void**)a1 = GASBevelFilterObject_vftable;
+    a1->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)a1);
     if (a2 & 1) {
         if (!(a2 & 4)) {

@@ -234,7 +234,7 @@ extern "C" void sub_14115d5b0(Struct_14115d5b0_tree* tree /* src: GUESS (high) *
                       &rays[rayIdx[1]].unk00, &rays[rayIdx[1]].unk10,
                       &rays[rayIdx[2]].unk00, &rays[rayIdx[2]].unk10,
                       &rays[rayIdx[3]].unk00, &rays[rayIdx[3]].unk10,
-                      DAT_1420d2f18[n]);
+                      kActiveRayMaskByCount[n]);
 
         Struct_14115d5b0_castSub* sinks[4];
         sinks[0] = SinkOf(&collectors[0]);

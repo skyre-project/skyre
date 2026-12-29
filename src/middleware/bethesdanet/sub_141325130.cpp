@@ -1,6 +1,7 @@
 // name: bnet::Account::IsLinked  // src: GUESS (confidence: medium) (the request sub_1413be580 asks whether the account is linked with a service)
 // Asks whether a user's account is linked with a service.
 #include "bnet_user_request.h"
+#include "global_names.h"
 
 using bnet::user_request::Operation;
 using bnet::user_request::Source;
@@ -13,7 +14,7 @@ extern "C" void* DAT_143358f98;  // what the lookup finds for a user without a s
 extern "C" Operation* sub_141325130(Operation* result, unsigned long long user, const int* service, const Source* source) {
     constexpr size_t kLinkRequestSize = bnet::kRequestSize + 8;  // it keeps the service
     return bnet::user_request::Start<bnet::VoidAnswer>(
-        result, user, source, bnet_MakeErrorResult_AndQueueCallback_1f840, bnet::user_request::IsGlobal{DAT_143358f98},
+        result, user, source, bnet_MakeErrorResult_AndQueueCallback_1f840, bnet::user_request::IsGlobal{g_bnet_Account_NoSession},
         [=](void* memory, msvc::SharedPointer* session, bnet::OwnedPointer* callback) { return LinkRequest_ctor(memory, session, service, callback); },
         bnet_DeleteObject_ede90, kLinkRequestSize);
 }

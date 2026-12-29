@@ -17,6 +17,6 @@ extern "C" void* sub_14138d140(void** a1) {
     _ReadWriteBarrier();
     a1[0] = 0;
     a1[1] = 0;
-    r[0] = DAT_141b00cb8;
+    r[0] = bnet_std_Functional_OnNotificationResponse_vftable;
     return r;
 }

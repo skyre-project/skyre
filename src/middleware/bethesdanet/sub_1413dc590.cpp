@@ -83,20 +83,20 @@ extern "C" char DAT_141b0c788[];
 
 extern "C" void* sub_1413dc590(Struct_1413dc590_self* self, unsigned long long* a2, void* a3, void* a4, unsigned long long* a5) {
     bnet_TaskList_ctor(self);
-    self->unk00 = DAT_141ae8860;
-    self->unk18 = DAT_141ae88b0;
-    self->unkE0 = DAT_141ae8830;
+    self->unk00 = bnet_Composite_NonThreadSafe_vftable;
+    self->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
+    self->unkE0 = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
     self->unkE8 = 0;
     EHVectorConstructorIterator(&self->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
     self->unk00 = DAT_141afbfb0;
     self->unk18 = DAT_141afc000;
     Struct_1413dc590_rdi* rdi = (Struct_1413dc590_rdi*)&self->unk120;
     bnet_AsyncOperation_ctor(rdi);
-    rdi->unk00 = DAT_141ae8920;
+    rdi->unk00 = bnet_impl_Observable_AsyncOperation_vftable;
     rdi->unk10 = 0;
     Struct_1413dc590_v10* unk138 = (Struct_1413dc590_v10*)g_bnet_ModDetails_dtor_pItem(0x38);
     unk138->unk08 = 1;
-    unk138->unk00 = DAT_141ae87c8;
+    unk138->unk00 = bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(&unk138->unk10);
     self->unk138 = (char*)unk138;
     self->unk140 = 0;

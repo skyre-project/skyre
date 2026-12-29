@@ -77,7 +77,7 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
         ++*currIndex;
         return 1;
     }
-    if (hkString_strStr(DAT_1420c25b0, SubStr))
+    if (hkString_strStr(hkbCompiledExpressionSet_OPERATORS, SubStr))
         return hkbCompiledExpressionSet_getNextOperatorToken(self, (const char**)expression, (char*)token, currIndex, previousToken);
     if (SubStr[0] == 0x2C) {
         token->unk04 = 6;

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dae9e0: constructs the object at a1 from ctx a2 and ref a3, then runs two vfunc dispatches and a two-element cleanup loop.
 #include "types/GVClass_141a327d8.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dae9e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,8 +37,8 @@ extern "C" void** sub_140dae9e0(GVClass_141a327d8* self, Struct_140dae9e0_a2* a2
     char propertyFlags;
     long long* stringContext = &a2->unkF0;
     GASObject_ctor_10f50((void**)self, (char*)a2);
-    *(void**)self = DAT_141a327d8;
-    self->unk20 = DAT_141a32820;
+    *(void**)self = GASPointObject_vftable;
+    self->unk20 = GASPointObject_vftable_GASObjectInterface;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*stringContext, 0xe);
     GASObject_Set_proto(&self->unk20, stringContext, (char*)protoObj);
     char* obj = (char*)&a3->unk20;

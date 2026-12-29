@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/hkStringBuf.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" int hkFloatParseUtil_getFloatType(float a1);  // 140cc1a60
 extern "C" hkStringBuf* hkStringBuf_assign(char* self, const char* p2);
@@ -14,7 +15,7 @@ extern "C" char DAT_141a1edc8[];
 extern "C" long long sub_140cc1ba0(float value /* src: GUESS (low) */, hkStringBuf* buffer) {
     int floatType = hkFloatParseUtil_getFloatType(value);
     if (floatType != 5)
-        return (long long)hkStringBuf_assign((char*)buffer, ((const char* const*)DAT_141a1edc8)[floatType]);
+        return (long long)hkStringBuf_assign((char*)buffer, ((const char* const*)kSpecialFloatNames)[floatType]);
     hkStringBuf_printf((char*)buffer, "%g", (double)value);
     int r = FindCharInRange((char*)buffer, 0x2E, 0, 0x7FFFFFFF);
     if (r == -1)

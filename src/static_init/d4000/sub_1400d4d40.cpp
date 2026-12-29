@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'hkMoppBvTreeShapeBaseClass''  // src: LE_MAP (??__EhkMoppBvTreeShapeBaseClass@@YAXXZ, matched by unique string "hkMoppBvTreeShapeBase")
 // sub_1400d4d40 -- static-initializer thunk: build the Havok reflection class descriptor "hkMoppBvTreeShapeBase"
 // by calling the hkClass constructor helper (sub_140ab1660) on its global descriptor.
@@ -14,7 +15,7 @@ extern "C" char DAT_143261c40[];
 extern "C" void sub_1400d4d40(void) {
   hkClass_ctor(DAT_143261b70,
       "hkMoppBvTreeShapeBase",
-      DAT_143261c40,
+      hkpBvTreeShapeClass,
       0x50,
       0,
       0,

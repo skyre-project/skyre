@@ -4,6 +4,7 @@
 #include "types/GFxDrawTextImpl.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1411838a0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -112,7 +113,7 @@ extern "C" void sub_1411838a0(GFxDrawTextImpl* self, GFxDrawText__Filter* filter
     st.f.shadowBlurY = 0x40;
     st.f.shadowStrength = 0x10;
     st.f.shadowAlpha = 0xff;
-    st.vt = DAT_141a2f218;
+    st.vt = GFxTextFilter_vftable;
     st.f.angle = 0x1c2;
     st.f.distance = 0x50;
     st.f.offX = 0x39;

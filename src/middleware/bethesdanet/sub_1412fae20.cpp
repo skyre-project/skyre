@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::`scalar deleting destructor'_1412fae20  // src: GUESS (confidence: medium) (destroys two 0x40-byte lists, the task list base and by the flag frees the object)
 // sub_1412fae20: scalar deleting dtor (vtbl 0x141ae63e8, array dtor at +0xF8, optional free of 0x178 bytes); returns this
 
@@ -20,7 +21,7 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" void* sub_1412fae20(Struct_1412fae20_self* self, char flags) {
     try {
         CRT_EHVectorDestructorIterator(&self->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-        self->unkE8 = DAT_141ae63e8;
+        self->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)self);
         if (flags & 1)
             ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x178u);

@@ -153,9 +153,9 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
         ++nextKey;
     } while (functionId < 0x3F);
     EnterCriticalSection((LPCRITICAL_SECTION)&self->unk70);
-    unsigned int unk98 = DAT_1432766d0;
+    unsigned int unk98 = g_uiNextAmpViewStatsId;
     self->unk98 = unk98;
-    DAT_1432766d0 = unk98 + 1;
+    g_uiNextAmpViewStatsId = unk98 + 1;
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk70);
     return a1;
 }

@@ -56,7 +56,7 @@ extern "C" unsigned long long sub_141341ed0(int status, int errorCode, const voi
     if (errorCode == -102 || errorCode == -101)
         return kCancelled;
     if (status >= kFirstServerStatus)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kError, "Internal Service Error, status: %04d", status);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kError, "Internal Service Error, status: %04d", status);
 
     if (status == 0)
         return kNoAnswer;
@@ -74,6 +74,6 @@ extern "C" unsigned long long sub_141341ed0(int status, int errorCode, const voi
         return kUnknownServerError;
     }
     if (status < kFirstServerStatus)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kWarning, "Error not handled, status: %04d, code: %05d", status, errorCode);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kWarning, "Error not handled, status: %04d, code: %05d", status, errorCode);
     return kGeneralError;
 }

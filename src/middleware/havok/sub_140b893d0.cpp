@@ -93,8 +93,8 @@ extern "C" unsigned int sub_140b893d0(Struct_140b893d0_island* island /* src: GU
         first->unk20 = zero;
         first->unk70 = zero;
         first->row0 = kVec4_1_0_0_0_copy2;
-        first->row1 = DAT_1419ba7f0;
-        first->row2 = DAT_1419ba800;
+        first->row1 = kVec4_0_1_0_0_copy3;
+        first->row2 = kVec4_0_0_1_0_copy3;
         // end marker: a single byte after the last record
         *reinterpret_cast<unsigned char*>(&first[recordCount + 1].type) = 3;
     }

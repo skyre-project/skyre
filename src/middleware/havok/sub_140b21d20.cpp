@@ -576,9 +576,9 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
             Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
-                __m128 i1 = _mm_load_ps((const float*)DAT_14325a8c0);
-                m[0] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)DAT_14325a8b0)), m[0]);
-                m[2] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)DAT_14325a8d0)), m[2]);
+                __m128 i1 = _mm_load_ps((const float*)hkQsTransformIdentity_rotation);
+                m[0] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)hkQsTransformIdentity)), m[0]);
+                m[2] = _mm_add_ps(_mm_mul_ps(b, _mm_load_ps((const float*)hkQsTransformIdentity_scale)), m[2]);
                 __m128 t = SignedWeight(m[1], i1, b);
                 m[1] = _mm_add_ps(_mm_mul_ps(t, i1), m[1]);
             }

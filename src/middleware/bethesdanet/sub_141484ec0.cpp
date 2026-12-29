@@ -1,4 +1,4 @@
-// name: Connection::Send  // src: GUESS (confidence: low) (sub_141484e40, Connection::Send, starts it; the connection is the object of sub_14147ff10 and sub_14147cf00)
+// name: bnet::SecureSocket::Connect  // src: GUESS (confidence: medium) (makes the TLS connect operation for a host and a port and starts it)
 // sub_141484ec0: starts an operation of a connection: the connection takes over a copy of the caller's callback; a request (0x258
 // bytes, sub_141480d70) is made from parts of the connection, the two values and a callback of its own (a lambda that knows the
 // connection and the caller's value) with no runner; `result` becomes its operation and the request is pushed into the
@@ -74,7 +74,7 @@ extern "C" char vtbl_141b1ca78[];  // bnet::Callback<...> of the lambda
 extern "C" char DAT_141b212a0[];  // FunctionImpl<...>::CopyableCallable<lambda>
 
 extern "C" void DestroyObject_86bc0(void* callable);  // 141486bc0: destroys the lambda in its buffer
-extern "C" void* sub_141480d70(void* memory, Opaque_141484ec0_part** unk1A0, unsigned long long unk1B0, Opaque_141484ec0_part** unk1C0,
+extern "C" void* bnet_SecureSocket_ConnectTask_ctor(void* memory, Opaque_141484ec0_part** unk1A0, unsigned long long unk1B0, Opaque_141484ec0_part** unk1C0,
                                Opaque_141484ec0_part** unk1D8, Opaque_141484ec0_part** unk1F0, void* value, unsigned short kind,
                                Opaque_141484ec0_runner** runner, Callback* callback);  // constructor
 extern "C" void sub_14147e190(void* request);  // deletes it
@@ -98,7 +98,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141484ec0(Struct_141484ec0_connection*
     Struct_141484ec0_lambda* lambda = (Struct_141484ec0_lambda*)callback.callableBuffer;  // src: GUESS (high)
     lambda->connection = connection;
     lambda->value = capturedValue;
-    lambda->vtbl = DAT_141b212a0;
+    lambda->vtbl = bnet_std_Functional_SecureSocket_OnConnected_vftable;
     callback.callable.object = lambda;
     callback.callable.deleter = DestroyObject_86bc0;
     callback.params.operationId = ~0ull;
@@ -111,7 +111,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141484ec0(Struct_141484ec0_connection*
     callback.hasAnswer = false;
     callback.vtbl = vtbl_141b1ca78;
 
-    void* made = sub_141480d70(memory, &self->unk01A0, unk1B0, &self->unk01C0, &self->unk01D8, &self->unk01F0, value, kind, &runner, &callback);  // src: GUESS (high)
+    void* made = bnet_SecureSocket_ConnectTask_ctor(memory, &self->unk01A0, unk1B0, &self->unk01C0, &self->unk01D8, &self->unk01F0, value, kind, &runner, &callback);  // src: GUESS (high)
     if (callback.params.message.first) {
         bnet::Free(callback.params.message.first);
         callback.params.message.first = nullptr;

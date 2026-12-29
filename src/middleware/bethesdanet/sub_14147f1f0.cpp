@@ -9,6 +9,6 @@ extern "C" void** sub_14147f1f0(void** a1) {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     *result = DAT_141b21140;
     result[1] = *a1;
-    *result = DAT_141b21160;
+    *result = bnet_std_Functional_SecureSocket_OnTokenReceived_vftable;
     return result;
 }

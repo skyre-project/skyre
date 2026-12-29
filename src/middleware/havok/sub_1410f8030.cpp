@@ -5,6 +5,7 @@
 #include "havok_convex_hull.h"
 #include "havok_hull_edges.h"
 #include "havok_inplace_array.h"
+#include "global_names.h"
 
 using namespace havok;
 using IntArray = clib::hkArrayOf<int>;
@@ -45,11 +46,11 @@ __forceinline int AddFaces(const HullImpl* self, IntArray* verticesPerFace, IntA
         HullFace* const triangle = triangles.items[i];
         if (triangle->planeIndex != face)
             continue;
-        InitStaticOnce(&DAT_14333ad10, [] {
-            DAT_14333ad00.triangle = nullptr;
-            DAT_14333ad00.index = 0;
+        InitStaticOnce(&hkgpConvexHullImpl_Edge_null_guard, [] {
+            hkgpConvexHullImpl_Edge_null_e.triangle = nullptr;
+            hkgpConvexHullImpl_Edge_null_e.index = 0;
         });
-        HullEdge edge = DAT_14333ad00;
+        HullEdge edge = hkgpConvexHullImpl_Edge_null_e;
         for (int k = 0; k < 3; ++k) {
             if (FaceOfLink(triangle->links[k])->planeIndex != face) {
                 edge.triangle = triangle;

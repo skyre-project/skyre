@@ -15,10 +15,10 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 
 extern "C" void sub_141283470(void* unusedArg /* src: GUESS (low) */, char a2, const char* a3) {
-    if (!a2 && !bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    if (!a2 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, a3);
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, a3);
     }
 }

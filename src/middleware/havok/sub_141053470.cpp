@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_141053470_body) == 0x30, "Struct_141053470_body layo
 }
 
 extern "C" float DAT_1417fde5c;
-static const float DAT_141a7dbd0 = 14.2874994f;  // not in initdata: value read from the exe
+static const float kHavokScaleTimes1000 = 14.2874994f;  // not in initdata: value read from the exe
 extern "C" float DAT_141b5bf70;
 extern "C" float DAT_1417f423c;
 extern "C" char DAT_1420bce00[];
@@ -193,9 +193,9 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
     float y0 = a2[1] * kFloat_0p0142875;
     float z0 = a2[2] * kFloat_0p0142875;
     *(__m128*)((Struct_141053470_in*)in)->unk00 = _mm_set_ps(0.0f, z0, y0, x0);
-    float x1 = a3[0] * DAT_141a7dbd0;
-    float y1 = a3[1] * DAT_141a7dbd0;
-    float z1 = a3[2] * DAT_141a7dbd0;
+    float x1 = a3[0] * kHavokScaleTimes1000;
+    float y1 = a3[1] * kHavokScaleTimes1000;
+    float z1 = a3[2] * kHavokScaleTimes1000;
     __m128 to = _mm_set_ps(0.0f, z1, y1, x1);
     *(__m128*)((Struct_141053470_in*)in)->unk90 = to;
     void* world = DecalCaster_GetInstance(kFloat_256, 1);

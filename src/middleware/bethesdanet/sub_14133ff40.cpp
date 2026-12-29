@@ -21,6 +21,6 @@ extern "C" unsigned long long sub_14133ff40(int status, int errorCode, const voi
     case 34004: return 0x2000000000001;
     }
     if (status < kServerError)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "NAT Traversal error not handled, status: %04d, code: %05d", status, errorCode);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "NAT Traversal error not handled, status: %04d, code: %05d", status, errorCode);
     return bnet_ResultFromHttpStatus(status, errorCode, errorBody);
 }

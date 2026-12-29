@@ -17,11 +17,11 @@ extern "C" void sub_1412f5c70(Buf* self, const char* s) {
     if (s) {
         unsigned long long n = bnet_StringLength(s);
         FixedString_39_Append(self, s, n);
-    } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING,
                                                str_AppendingFixedStringWithNullptr);
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING,
                                       str_AppendingFixedStringWithNullptr);
     }

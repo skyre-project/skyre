@@ -9,5 +9,5 @@ extern "C" char str_141ae6398[];
 extern "C" void sub_1412f8130(void* object /* src: GUESS (low) */, char* a2, ...) {
     char* va = (char*)&a2 + 8;
     if (DAT_1420d5018)
-        bnet_Logger_Write(object, DAT_143351354, str_BDKEngineState, a2, va);
+        bnet_Logger_Write(object, g_bnet_LogCategory_BdkEngineState, str_BDKEngineState, a2, va);
 }

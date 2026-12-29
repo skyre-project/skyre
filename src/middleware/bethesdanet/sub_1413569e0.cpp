@@ -75,7 +75,7 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
         if (url->unk10 == url->unk00)
             unk00 = &url->unk20;
         bnet_Request_ctor_d39a0(self, 0xA, unk00, 0, 0, 0);
-        self->unk00 = DAT_141af4878;
+        self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         self->unk23028 = a3[0];
         self->unk23030 = a3[1];

@@ -17,13 +17,13 @@ extern "C" __int64 sub_140aa97e0() {
     __int64 result;
     LPCRITICAL_SECTION v1;
     hkMemoryRouter* Value;
-    if (DAT_14325a8f0) {
-        hkStackTracer_CallTree_quit(DAT_14325a8f0);
-        ((void (*)(void*))hkStackTracer_CallTree_dtor)(DAT_14325a8f0);
+    if (hkMultiThreadCheck_s_stackTree) {
+        hkStackTracer_CallTree_quit(hkMultiThreadCheck_s_stackTree);
+        ((void (*)(void*))hkStackTracer_CallTree_dtor)(hkMultiThreadCheck_s_stackTree);
     }
-    result = RefCountedObject_Release(DAT_14325a8e8);
+    result = RefCountedObject_Release(hkMultiThreadCheck_s_stackTracer);
     v1 = hkMultiThreadCheck_m_criticalSection;
-    DAT_14325a8e8 = 0;
+    hkMultiThreadCheck_s_stackTracer = 0;
     if (hkMultiThreadCheck_m_criticalSection) {
         DeleteCriticalSection(v1);
         Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

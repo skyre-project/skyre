@@ -33,8 +33,8 @@ extern "C" void sub_140dd3080(Struct_140dd3080_a1* a1) {
     if (obj) {
         GASEnvironment* ctx = (GASEnvironment*)a1->unk30;
         GASObject_ctor_10f50((void**)obj, ctx);
-        *(void**)obj = DAT_141a384e0;
-        obj->unk20 = DAT_141a38528;
+        *(void**)obj = GASIme_vftable;
+        obj->unk20 = GASIme_vftable_GASObjectInterface;
         unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0x16);
         char* sub = (char*)&obj->unk20;
         (*(void (**)(char*, char*, unsigned long long))(*(char**)sub + 0x68))(sub, (char*)&ctx->StringContext_pContext, r);

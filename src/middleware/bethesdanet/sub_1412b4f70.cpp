@@ -59,9 +59,9 @@ extern "C" const char* sub_1412b4f70(int a1) {
     int epoch = boot_tls2a08;
     Entry* table = (Entry*)DAT_143351730;
 
-    if (DAT_143352170 > epoch) {
-        crt_Init_thread_header(&DAT_143352170);
-        if (DAT_143352170 == -1) {
+    if (BSPlatform_GetErrorName_table_guard > epoch) {
+        crt_Init_thread_header(&BSPlatform_GetErrorName_table_guard);
+        if (BSPlatform_GetErrorName_table_guard == -1) {
             table[0].code = 0;
             table[0].str = "BNET_SUCCESS";
             table[1].str = "BNET_INVALID_REQUEST_ID";
@@ -390,21 +390,21 @@ extern "C" const char* sub_1412b4f70(int a1) {
             table[162].str = "BNET_UGC_PROFANITY_CONTENT - Service explicitly reported that the request was rejected due to profanity.";
             table[163].code = 0xBE;
             table[163].str = "BNET_NONE";
-            crt_Init_thread_footer(&DAT_143352170);
+            crt_Init_thread_footer(&BSPlatform_GetErrorName_table_guard);
         }
     }
 
-    if (DAT_1433539a8 > boot_tls2a08) {
-        crt_Init_thread_header(&DAT_1433539a8);
-        if (DAT_1433539a8 == -1) {
-            memset(DAT_143352188, 0, 0x1820);
+    if (BSPlatform_GetErrorName_map_guard > boot_tls2a08) {
+        crt_Init_thread_header(&BSPlatform_GetErrorName_map_guard);
+        if (BSPlatform_GetErrorName_map_guard == -1) {
+            memset(BSPlatform_GetErrorName_map, 0, 0x1820);
             _ReadWriteBarrier();
-            *(uint64_t*)&((Struct_1412b4f70_DAT_143352188*)DAT_143352188)->unk04 = 0;
-            ((Struct_1412b4f70_DAT_143352188*)DAT_143352188)->unk10 = DAT_1420d5dc4;
-            ((Struct_1412b4f70_DAT_143352188*)DAT_143352188)->unk0C = 0;
-            ((Struct_1412b4f70_DAT_143352188*)DAT_143352188)->unk1818 = 0;
+            *(uint64_t*)&((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk04 = 0;
+            ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk10 = DAT_1420d5dc4;
+            ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk0C = 0;
+            ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk1818 = 0;
             crt_atexit(BSScatterTable_Clear_On);
-            crt_Init_thread_footer(&DAT_1433539a8);
+            crt_Init_thread_footer(&BSPlatform_GetErrorName_map_guard);
         }
     }
 
@@ -414,7 +414,7 @@ extern "C" const char* sub_1412b4f70(int a1) {
         Entry* cur = table;
         size_t count = 0xA4;
         do {
-            ErrorTextTable_SetText_b71d0(DAT_143352188, &cur->code, (unsigned long long*)&cur->str);
+            ErrorTextTable_SetText_b71d0(BSPlatform_GetErrorName_map, &cur->code, (unsigned long long*)&cur->str);
             ++cur;
             --count;
         } while (count);
@@ -423,12 +423,12 @@ extern "C" const char* sub_1412b4f70(int a1) {
     const char* result = str_Empty_19;
     BSCRC32_CRC_4Bytes(&hash, (unsigned int)a1);
 
-    char* buckets = (char*)((Struct_1412b4f70_DAT_143352188*)DAT_143352188)->unk1818;
+    char* buckets = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk1818;
     if (buckets) {
-        uint32_t mask = ((Struct_1412b4f70_DAT_143352188*)DAT_143352188)->unk04 - 1;
+        uint32_t mask = ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk04 - 1;
         Struct_1412b4f70_node* node = (Struct_1412b4f70_node*)(buckets + 24ULL * (hash & mask));
         if (node->unk10 != nullptr) {
-            char* sentinel = (char*)((Struct_1412b4f70_DAT_143352188*)DAT_143352188)->unk10;
+            char* sentinel = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk10;
             while (node->unk00 != a1) {
                 node = (Struct_1412b4f70_node*)node->unk10;
                 if ((char*)node == sentinel)

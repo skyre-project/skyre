@@ -2,6 +2,7 @@
 // sub_141440860: class teardown (vptr set, optional callback, member cleanup, conditional free with size 0x23040)
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141b18110[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -10,7 +11,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141440860(void* self, char a2) {
     Struct_141328320* p = (Struct_141328320*)self;
-    p->unk00 = DAT_141b18110;
+    p->unk00 = bnet_Catalog_ListBundlesRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&p->unk23030);
     if (fn)
         fn(p->unk23028);

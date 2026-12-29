@@ -74,7 +74,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
     *(void**)&self->pQueueEntry = pqueueEntry;
     self->pNext = 0;
     self->pPrev = 0;
-    *(void**)self = DAT_141a2add0;
+    *(void**)self = GFxLoadQueueEntryMT_LoadCSS_vftable;
     self->pTask = 0;
     self->pLoadStates = 0;
 
@@ -112,7 +112,7 @@ extern "C" unsigned long long* sub_140d3db60(GFxLoadQueueEntryMT_LoadCSS* self, 
         }
         GFxLoadStates* loadStates = self->pLoadStates;
         *(void* volatile*)&styleSheetLoader->unk00 = GRefCountImplCore_vftable;
-        *(void* volatile*)&styleSheetLoader->unk00 = DAT_141a2aa40;
+        *(void* volatile*)&styleSheetLoader->unk00 = GFxTask_vftable;
         styleSheetLoader->unk08 = 1;
         styleSheetLoader->unk10 = 0x20001;
         *(void* volatile*)&styleSheetLoader->unk00 = DAT_141a2adb8;

@@ -68,13 +68,13 @@ static __forceinline void LogSetupError(Request* request, const long long& error
     if (bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, kInformation))
         return;
     if (bnet::IsLogged(g_bnet_WebSocketJob_CheckReceiveFrame_index, kInformation)) {
-        const wchar_t* method = DAT_1420d61a0[request->method];
+        const wchar_t* method = g_HttpMethodNames[request->method];
         long long reported = error;
         const wchar_t* url = request->vtbl->GetUrl(request);
         bnet_Log_BDK_Network_f8170(kInformation, format, BNetErrorCodeToString(reported), method, url);
     }
     if (bnet_Logger_GoesToReport(kInformation, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-        const wchar_t* method = DAT_1420d61a0[request->method];
+        const wchar_t* method = g_HttpMethodNames[request->method];
         long long reported = error;
         const wchar_t* url = request->vtbl->GetUrl(request);
         bnet_ReportLog_bdk_network_f81e0(kInformation, format, BNetErrorCodeToString(reported), method, url);

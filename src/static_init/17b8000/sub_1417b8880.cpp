@@ -10,9 +10,9 @@ extern "C" void* DAT_143356608;
 extern "C" void* sub_1417b8880(void) {
     Opaque_1417b8880_result* result;
     try {
-        result = (Opaque_1417b8880_result*)(DAT_143356610);
+        result = (Opaque_1417b8880_result*)(g_bnet_Library_pfnDelete);
         if (result)
-            result = (Opaque_1417b8880_result*)(((void* (*)(void*))DAT_143356610)(g_bnet_Library_Create_ptr));
+            result = (Opaque_1417b8880_result*)(((void* (*)(void*))g_bnet_Library_pfnDelete)(g_bnet_Library_Create_ptr));
         g_bnet_Library_Create_ptr = 0;
     } catch (...) {
         throw;

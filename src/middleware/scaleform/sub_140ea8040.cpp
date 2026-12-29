@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "sce_pad_devices.h"
 #include "sce_pad_hid.h"
+#include "global_names.h"
 
 namespace {
 
@@ -100,8 +101,8 @@ __forceinline bool HasValue(const ValueCaps* caps, unsigned short count, unsigne
 // 140ea8000 (inlined at the first two places in retail): the thread is not the pad's any more.
 __forceinline void ForgetThread(HANDLE thread) {
     for (int i = 0; i < pad::kMaxDevices; ++i) {
-        if (DAT_1432807b0[i] == thread) {
-            DAT_1432807b0[i] = nullptr;
+        if (g_PadDeviceThreads[i] == thread) {
+            g_PadDeviceThreads[i] = nullptr;
             return;
         }
     }
@@ -136,7 +137,7 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
     void* preparsedData;
     if (!HidD_GetPreparsedData_b9430(device->file, &preparsedData)) {
         ForgetPad(device);
-        if (DAT_14327f862)
+        if (g_bPadReadThreadsAllowed)
             ForgetThread(thread);
         _endthread();
         return;
@@ -145,7 +146,7 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
     if (HidP_GetCaps_b9418(preparsedData, &capabilities) != pad::kHidSuccess) {
         HidD_FreePreparsedData_b9436(preparsedData);
         ForgetPad(device);
-        if (DAT_14327f862)
+        if (g_bPadReadThreadsAllowed)
             ForgetThread(thread);
         _endthread();
         return;
@@ -162,7 +163,7 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
             HidD_FreePreparsedData_b9436(preparsedData);
             scePad_RemoveDevice(device);
             pad::Free(valueCaps);
-            if (DAT_14327f862)
+            if (g_bPadReadThreadsAllowed)
                 ForgetThread(thread);
             _endthread();
             return;
@@ -222,7 +223,7 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
 
         unsigned long long previous = 0;
         do {
-            if (!DAT_14327f862 || !ReadFile(device->file, input, readSize, &bytesRead, nullptr))
+            if (!g_bPadReadThreadsAllowed || !ReadFile(device->file, input, readSize, &bytesRead, nullptr))
                 break;
             if (bytesRead >= kCableReportSize) {
                 const unsigned count = !isByRadio && (bytesRead & (kCableReportSize - 1)) == 0 ? bytesRead / kCableReportSize : 1;
@@ -245,9 +246,9 @@ extern "C" void sub_140ea8040(void* argument /* src: GUESS (high) (a pad::Device
                     sub_140ea3ae0(device->handle, &data);
                 }
                 previous = now;
-                timeBeginPeriod(DAT_1420ce938);
+                timeBeginPeriod(g_uiPadThreadTimerResolutionMs);
                 Sleep(2);
-                timeEndPeriod(DAT_1420ce938);
+                timeEndPeriod(g_uiPadThreadTimerResolutionMs);
             }
         } while (scePad_IsInitialized());
     }
@@ -262,7 +263,7 @@ close:
     HidD_FreePreparsedData_b9436(preparsedData);
     crt_libpadDeleteDevice(device->handle);
     ForgetPad(device);
-    if (DAT_14327f862)
+    if (g_bPadReadThreadsAllowed)
         ForgetThread(thread);
     _endthread();
 }

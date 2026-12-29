@@ -6,6 +6,7 @@
 #include "types/hkpConstraintMotor.h"
 #include "types/hkpConstraintQueryIn.h"
 #include "types/hkpGenericConstraintDataScheme.h"
+#include "global_names.h"
 
 extern "C" const int DAT_1420c4658[4];  // the axes after one another: 0, 1, 2, 0
 extern "C" float hkMath_Atan2Approximation(float y, float x);  // 140aabb90: atan2
@@ -61,8 +62,8 @@ extern "C" void sub_140b79840(void* /*unused*/, const int** command, MotorSettin
     const auto* lastResults = (const unsigned long long*)in->constraintRuntime;
     const hkpConstraintMotor* motor = scheme->motors.items[(int)settings->motorIndex];
 
-    const int next = DAT_1420c4658[axis + 1];
-    const int afterNext = DAT_1420c4658[axis + 2];
+    const int next = kAxisModulo3[axis + 1];
+    const int afterNext = kAxisModulo3[axis + 2];
     const __m128 measured = state->axesA[next];
     const float sine = hksimd::Dot3(state->axesB[afterNext], measured);
     const float cosine = hksimd::Dot3(state->axesB[next], measured);

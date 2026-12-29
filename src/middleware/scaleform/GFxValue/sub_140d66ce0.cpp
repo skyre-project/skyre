@@ -125,7 +125,7 @@ extern "C" unsigned int sub_140d66ce0(GFxSprite* self, int id, GASValue* val, un
         if (h && h->unk58) {
             alignas(8) unsigned char v44[32];
             v44[0] = 0;
-            const char* name = ((Struct_DAT_1420cd0b0_el*)DAT_1420cd0b0)[(long long)id].unk00;
+            const char* name = ((Struct_DAT_1420cd0b0_el*)GFxASCharacter_MemberTable)[(long long)id].unk00;
             unsigned long long len = -1;
             do
                 ++len;

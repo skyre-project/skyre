@@ -1,4 +1,5 @@
-// name: hkpCollideAndSolveJobs::registerWithJobQueue  // src: GUESS (confidence: medium) (fills the job type table with its pop, finish and process functions and registers it with the job queue)
+#include "global_names.h"
+// name: hkbBehaviorJobQueueUtils::registerWithJobQueue  // src: LE_MAP (confidence: medium) (registers the functions of the behavior jobs)
 // Builds a 7-entry argument block, stores three handler pointers into DAT_143339a88, and tail-calls sub_140bf9680.
 
 namespace {
@@ -37,10 +38,10 @@ extern "C" long long sub_1410e4b50(long long a1) {
     v2.n = 3;
     v3.f = (void*)sub_1410e4be0;
     v3.g = (void*)Return1_e4c50;
-    v2.p = DAT_143339a88;
-    *(void**)DAT_143339a88 = (void*)hkbCpuBehaviorJob_processGenerateBehaviorGraphJob;
-    ((Struct_1410e4b50_DAT_143339a88*)DAT_143339a88)->unk08 = (void*)Return1_417f0;
-    ((Struct_1410e4b50_DAT_143339a88*)DAT_143339a88)->unk10 = (void*)hkbCpuBehaviorJob_processUpdateCharacterJob;
+    v2.p = hkbBehaviorJobQueueUtils_processFuncs;
+    *(void**)hkbBehaviorJobQueueUtils_processFuncs = (void*)hkbCpuBehaviorJob_processGenerateBehaviorGraphJob;
+    ((Struct_1410e4b50_DAT_143339a88*)hkbBehaviorJobQueueUtils_processFuncs)->unk08 = (void*)Return1_417f0;
+    ((Struct_1410e4b50_DAT_143339a88*)hkbBehaviorJobQueueUtils_processFuncs)->unk10 = (void*)hkbCpuBehaviorJob_processUpdateCharacterJob;
     v4.a = v2;
     v4.b = v3;
     return hkJobQueue_registerJobHandler(a1, 7, &v4);

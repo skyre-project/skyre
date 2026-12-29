@@ -47,7 +47,7 @@ extern "C" void sub_14133a270(void* self, Params* params) {
     const Collection* collection = (const Collection*)moved->answer.object;
     BSPlatform_LogOperationResult_Stripped(operation, moved->error, &moved->response);
     if (AsyncRequestBase* base = BSPlatform_BSAsyncRequestMap_Find(operation)) {
-        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_142189c10, 0))
+        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentCollection_TypeDescriptor, 0))
             Finish(request, result, operation, collection);
         BSPlatform_BSAsyncRequestMap_Remove(operation);
     }

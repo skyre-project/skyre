@@ -89,10 +89,10 @@ extern "C" void* sub_1412f5e40(void* a1, long long a2, void* a3, Struct_1412f5e4
     void** cb = (void**)g_bnet_ModDetails_dtor_pItem(0x6d8);
     cb[0] = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     bnet_EventCallback_EventCallback_Move(functorCopy, functorTmp);
-    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) < 1)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) < 1)
             bnet_Logger_Log_bnet_BdkMemoryLogT(0, "bnet_std::Functional - allocation! (%zu)", 0x6e0);
-        if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory(0, "bnet_std::Functional - allocation! (%zu)", 0x6e0);
     }
     void** fn = (void**)g_bnet_ModDetails_dtor_pItem(0x6e0);

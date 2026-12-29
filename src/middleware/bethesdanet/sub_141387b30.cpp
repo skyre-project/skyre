@@ -2,6 +2,7 @@
 // The library calls this when a heartbeat was sent, or failed. Writes that to the log and lets the next heartbeat start.
 #include <intrin.h>
 #include "bnet_callback.h"
+#include "global_names.h"
 
 struct Params {
     unsigned long long operationId;     // 00
@@ -24,7 +25,7 @@ extern "C" void bnet_Library_AddEvent(int event, long long error, const char* me
 
 extern "C" void sub_141387b30(const Callable* self, const Params* params) {
     if (params->error == 0) {
-        bnet::Log(DAT_1420d5044, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 0, "User - NotificationHeartbeat: Heartbeat sent");
+        bnet::Log(g_bnet_LogCategory_BdkUser, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 0, "User - NotificationHeartbeat: Heartbeat sent");
     } else {
         const char* message = params->message.Get();
         bnet::InlineString<250> text;

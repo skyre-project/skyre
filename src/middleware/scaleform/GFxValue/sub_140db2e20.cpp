@@ -5,6 +5,7 @@
 #include "types/Struct_140d15e20.h"
 #include "types/GVClass_141a33310.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db2e20_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -22,8 +23,8 @@ extern "C" char DAT_141a33358[];
 
 extern "C" void** sub_140db2e20(GVClass_141a33310* self, GASEnvironment* environment, long long* a3) {
     GASObject_ctor_10f50((void**)self, environment);
-    ((void**)self)[0] = DAT_141a33310;
-    self->unk20 = DAT_141a33358;
+    ((void**)self)[0] = GASStringObject_vftable;
+    self->unk20 = GASStringObject_vftable_GASObjectInterface;
     Struct_140d15e20* unk68 = (Struct_140d15e20*)*a3;
     self->unk68 = unk68;
     ++unk68->unk10;

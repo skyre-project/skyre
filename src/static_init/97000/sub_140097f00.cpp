@@ -10,9 +10,10 @@ extern "C" char DAT_143220b48[];
 extern "C" char DAT_143220b58[];
 
 #include "call_noexcept.h"
+#include "global_names.h"
 
 extern "C" int sub_140097f00(void) {
-  CallNoexcept(BSTArrayHeapAllocator_ctor, DAT_143220b48);
-  CallNoexcept(BSTArrayBase_ctor, DAT_143220b58);
+  CallNoexcept(BSTArrayHeapAllocator_ctor, g_BNetLogin_Waiters);
+  CallNoexcept(BSTArrayBase_ctor, g_BNetLogin_WaitersSize);
   return crt_atexit(dtor_141793400);
 }

@@ -1,6 +1,7 @@
 // name: bnet::StreamRequest::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141afad30: destroys the object and by the flag frees it; class as in its named functions)
 // ctor: vtable installs, member ctor at +0x228, base cleanup, optional sized delete (flag bit 0)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413750a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,10 +28,10 @@ extern "C" void BaseFileDownloader_dtor(void*);  // 14137a730
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413750a0(Struct_1413750a0_p* p, unsigned char a2) {
-    p->unk00 = DAT_141afad30;
-    p->unk18 = DAT_141afada8;
-    p->unk120 = DAT_141afadb8;
-    p->unk148 = DAT_141afade0;
+    p->unk00 = bnet_StreamRequest_vftable;
+    p->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
+    p->unk120 = bnet_StreamRequest_vftable_for_Observable;
+    p->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
     bnet_Buffer_Close_434a0(&p->unk228);
     BaseFileDownloader_dtor(p);
     if (a2 & 1)

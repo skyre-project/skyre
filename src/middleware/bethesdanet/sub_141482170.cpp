@@ -3,6 +3,7 @@
 // sub_141482170: object teardown; runs +0x30 callback on +0x28, sets vtables, conditionally frees.
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141482170_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,12 +21,12 @@ extern "C" char DAT_141b20a08[];
 extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_141482170(Struct_141482170_a1* self, char flags) {
-    *(void**)self = DAT_141b20a08;
+    *(void**)self = bnet_BaseCallbackJob_SecureSocket_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->unk30);
     if (function)
         function(self->unk28);
     self->unk28 = nullptr;
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x40);
     return self;

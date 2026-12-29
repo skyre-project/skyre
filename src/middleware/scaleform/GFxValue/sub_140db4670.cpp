@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include "types/GASCFunctionObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db4670_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,13 +47,13 @@ extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /*
     GASCFunctionObject_ctor_16080((void**)self, stringContext, (void*)GASNumberCtorFunction_GlobalCtor);
     *(void**)self = vtbl_141a33ae0;
     self->unk20 = vtbl_141a33b68;
-    if (DAT_141a33750[0].name != nullptr) {
-        TableEntry* tableEntry = DAT_141a33750;
+    if (GASNumberConstTable[0].name != nullptr) {
+        TableEntry* tableEntry = GASNumberConstTable;
         size_t index = 0;
         size_t curIndex = 0;
         do {
             char propertyFlags = 7;
-            double count = DAT_141a33750[curIndex].getter();
+            double count = GASNumberConstTable[curIndex].getter();
             const char* name = tableEntry->name;
             size_t position = -1;
             Struct_140db4670_v10* globalContext = (Struct_140db4670_v10*)*stringContext;
@@ -76,7 +77,7 @@ extern "C" void** sub_140db4670(GVClass_141a33ae0* self, void** stringContext /*
             GASValue_dtor((char*)&asVal);
             ++index;
             curIndex = index;
-            tableEntry = &DAT_141a33750[index];
+            tableEntry = &GASNumberConstTable[index];
         } while (tableEntry->name != nullptr);
     }
     return (void**)self;

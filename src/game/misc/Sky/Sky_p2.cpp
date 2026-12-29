@@ -936,7 +936,7 @@ void Sky::UpdateHDRValues() {
         BGSLensFlare* weatherData = (BGSLensFlare*)(weather->sunGlareLensFlare);  // src: GUESS (low)
         sub_140419fa0(weatherData ? (char*)&weatherData->fadeDistRadiusScale : 0);
     }
-    this->BlendWeatherPose(phase, neighbourPhase, inTransition, blendFactor);
+    this->BlendVolumetricLighting(phase, neighbourPhase, inTransition, blendFactor);
 }
 
 // sub_1404158d0  name: Sky::BlendWeatherImageSpaces  // src: GUESS (confidence: medium) (blends current/last weather image spaces into accumulator)
@@ -971,9 +971,9 @@ void Sky::BlendWeatherImageSpaces(unsigned idx1 /* src: GUESS (medium) (first im
     }
 }
 
-// sub_140415b80  name: Sky::BlendWeatherPose  // src: GUESS (confidence: medium) (blends currentWeather and lastWeather sources by currentWeatherPct into an accumulator, then finaliz)
+// sub_140415b80  name: Sky::BlendVolumetricLighting  // src: GUESS (confidence: medium) (blends the volumetric lighting settings of the current and the last weather)
 // sub_140415b80: blends up to four pose/offset sources into a 6-qword accumulator (weights from a1+0x1b8 and a5), then finalizes it.
-void Sky::BlendWeatherPose(unsigned poseIdxA /* src: GUESS (low) */, unsigned poseIdxB /* src: GUESS (low) */, char blendFlag /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
+void Sky::BlendVolumetricLighting(unsigned poseIdxA /* src: GUESS (low) */, unsigned poseIdxB /* src: GUESS (low) */, char blendFlag /* src: GUESS (medium) */, float weight /* src: GUESS (medium) */) {
     SKD_FN(140415b80);
     unsigned long long accum[6];  // src: GUESS (medium)
     char defaultSrc[80];  // src: GUESS (medium) -- identity/default pose buffer

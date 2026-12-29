@@ -182,7 +182,7 @@ extern "C" float DAT_1420a0e98;
 extern "C" float DAT_1418121c8;
 struct ScrapArray;
 extern "C" bool Pathing_FindConnectedNavmeshes(void* a1, void* a2, long long a3);  // 1404daaa0
-extern "C" void CombatNavmeshSearch_SortKeys(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1408e2670
+extern "C" void ArrayQuickSortRecursive_e2670(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1408e2670
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -709,10 +709,10 @@ unsigned char CombatPathBuilder::FindCloseEdges(void* query /* src: GUESS (low) 
                 sortData[0] = sortData[hi];
                 sortData[hi] = first;
                 if (hi != 0) {
-                    CombatNavmeshSearch_SortKeys((__int64)&sortedExcl, (__int64)&cmpDummy, 0, hi - 1);
+                    ArrayQuickSortRecursive_e2670((__int64)&sortedExcl, (__int64)&cmpDummy, 0, hi - 1);
                 }
                 if (hi < sortedExcl.base.size - 1) {
-                    CombatNavmeshSearch_SortKeys((__int64)&sortedExcl, (__int64)&cmpDummy, hi + 1, last);
+                    ArrayQuickSortRecursive_e2670((__int64)&sortedExcl, (__int64)&cmpDummy, hi + 1, last);
                 }
             }
         }

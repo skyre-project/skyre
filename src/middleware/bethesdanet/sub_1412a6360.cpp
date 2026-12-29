@@ -68,7 +68,7 @@ struct CallbackObj {
 
 extern "C" unsigned long long sub_1412a6360(void** a1, Struct_1412a6360_aCallback* aCallback /* name src: FO4_PDB */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(DAT_1433516e0)) {
+    if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         CallbackObj cb;
         cb.callable_vtbl = vtbl_141ad8c20;
         cb.callable_ptr = &cb.callable_vtbl;
@@ -88,7 +88,7 @@ extern "C" unsigned long long sub_1412a6360(void** a1, Struct_1412a6360_aCallbac
 
         unsigned long long v5 = GetGlobal_b4b40();
         ResultObj res;
-        sub_141310da0(&res, DAT_1433516e0, v5, &cb);
+        sub_141310da0(&res, g_BSPlatform_BNetUser, v5, &cb);
 
         if (cb.f_d8) {
             cb.f_d8(cb.f_d0);

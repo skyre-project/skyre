@@ -10,6 +10,7 @@
 #include "types/Struct_140d17a90.h"
 #include "types/GASCFunctionObject.h"
 #include "types/GVClass_141a33ae0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db5370_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -154,9 +155,9 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* a1, Struct_140db5370_a2
         GASCFunctionObject_ctor_16080((void**)v6, (void**)&v27, (void*)GASNumberCtorFunction_GlobalCtor);
         ((unsigned long long*)v6)[0] = (unsigned long long)DAT_141a33ae0;
         v6->unk20 = DAT_141a33b68;
-        if (DAT_141a33750[0].name) {
+        if (GASNumberConstTable[0].name) {
             unsigned long long i = 0;
-            ConstEnt* e = DAT_141a33750;
+            ConstEnt* e = GASNumberConstTable;
             do {
                 unsigned char mode = 7;
                 Num n;
@@ -175,7 +176,7 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* a1, Struct_140db5370_a2
                     GASStringNode_ReleaseNode(v33);
                 GASValue_dtor((char*)&n);
                 ++i;
-                e = &DAT_141a33750[i];
+                e = &GASNumberConstTable[i];
             } while (e->name);
         }
     } else {
@@ -191,8 +192,8 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* a1, Struct_140db5370_a2
         Struct_140db5370_v16* v16 = (Struct_140db5370_v16*)GASGlobalContext_GetPrototype((char*)a2, 1);
         GASObject_ctor_10ff0(v15, (void**)&v27);
         v15->unk68 = 0;
-        v15->unk00 = DAT_141a33800;
-        v15->unk20 = DAT_141a33848;
+        v15->unk00 = GASNumberObject_vftable;
+        v15->unk20 = GASNumberObject_vftable_GASObjectInterface;
         GStringLH_ctor_fd1b0(&v15->unk70);
         if (v15->unk30 == 0) {
             Struct_140db5370_vt* vt = (Struct_140db5370_vt*)v15->unk20;
@@ -212,9 +213,9 @@ extern "C" GASFunctionRef* sub_140db5370(GASFunctionRef* a1, Struct_140db5370_a2
         v15->unk98 = 0;
         v15->unkA0 = 0;
         v15->unkB0 = 0;
-        v15->unk00 = DAT_141a338f0;
-        v15->unk20 = DAT_141a33938;
-        v15->unk78 = DAT_141a339e0;
+        v15->unk00 = GASPrototype_GASNumberObject_GASEnvironment_vftable;
+        v15->unk20 = GASPrototype_GASNumberObject_GASEnvironment_vftable_20;
+        v15->unk78 = GASPrototype_GASNumberObject_GASEnvironment_vftable_78;
         GASObject_SetConstMemberRaw((char*)&v15->unk78, (char*)v15, (long long**)&v27, a1);
         unsigned char b1 = 1;
         v15->unk00 = DAT_141a339e8;

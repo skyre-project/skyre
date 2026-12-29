@@ -52,7 +52,7 @@ extern "C" void* sub_140e03940(Struct_140e03940_self* a1, Struct_140e03940_src* 
     Struct_140e03940_src* src = a2;
     char* unk10 = nullptr;
     self->unk10 = nullptr;
-    self->unk00 = DAT_141a3c850;
+    self->unk00 = GFxLineStyle_vftable;
     self->unk08 = src->unk08;
     self->unk0C = src->unk0C;
     _ReadWriteBarrier();

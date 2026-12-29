@@ -49,7 +49,7 @@ extern "C" Struct_140352f10* sub_140606890(int forceFlag /* src: GUESS (medium) 
     outBuf.z = 0;
     functor.fn = (void*)&MessageBoxMenu_ShowMessage_06750;
     functor.self = &functor;
-    int callResult = sub_140605880(g_InitSingletonObject_ptr, &functor, &outBuf);  // src: GUESS (low)
+    int callResult = sub_140605880(g_pDownloadAll, &functor, &outBuf);  // src: GUESS (low)
     if (!callResult)
         return (Struct_140352f10*)((long long)callResult);
     return CreationsMenu_OnDownloadsFinished(0, false);

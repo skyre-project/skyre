@@ -23,10 +23,10 @@ extern "C" void GASSharedObject_dtor(void* self);  // 140dccc40
 
 extern "C" void* sub_140dcd0d0(Struct_140dcd0d0_self* self, char flag) {
     void** p = (void**)self;
-    *p = DAT_141a37858;
-    p[4] = DAT_141a378a0;
+    *p = GASPrototype_GASSharedObject_GASEnvironment_vftable;
+    p[4] = GASPrototype_GASSharedObject_GASEnvironment_vftable_20;
     void** m = (void**)&self->unk78;
-    *m = DAT_141a37948;
+    *m = GASPrototype_GASSharedObject_GASEnvironment_vftable_78;
     GASPrototypeBase_dtor((Rec*)m);
     GASSharedObject_dtor(self);
     if ((flag & 1) != 0) {

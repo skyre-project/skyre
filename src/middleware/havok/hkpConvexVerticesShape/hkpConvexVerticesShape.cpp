@@ -436,7 +436,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
         hkgpConvexHull_decimateVertices((char*)builder, res_out, *(unsigned int*)&((Struct_1410ee650_a3*)a3)->unk08, 1);
     }
 
-    hkgpConvexHull_buildIndices((char*)builder, DAT_141a11ef0, false);
+    hkgpConvexHull_buildIndices((char*)builder, kFloat_0p99999, false);
 
     ArrData_1410ee650 verts;
     verts.data = nullptr;

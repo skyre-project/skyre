@@ -42,9 +42,9 @@ extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* a1) {
     alignas(16) char frame[0x100];
     try {
         Struct_140a8f520_obj* obj = (Struct_140a8f520_obj*)frame;  // std::ostringstream: ostream at +0, stringbuf at +8, virtual basic_ios at +0x88
-        obj->unk00 = DAT_1419b3e98;
+        obj->unk00 = std_basic_ostringstream_char_vbtable;
         ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk88);
-        ((void (*)(void*, void*, int, int))(*(void**)DAT_1417c8778))(obj, &obj->unk08, 0, 0);
+        ((void (*)(void*, void*, int, int))(*(void**)import_basic_ostream_char_ctor_streambuf))(obj, &obj->unk08, 0, 0);
         {
             int vbo = ((int*)obj->unk00)[1];
             *(void**)((char*)obj + vbo) = std_basic_ostringstream_char_std_char_traits_char_std_allocator_char_vftable_at_88;

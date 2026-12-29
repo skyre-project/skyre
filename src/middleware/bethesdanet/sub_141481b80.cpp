@@ -1,4 +1,4 @@
-// name: bnet::SecureSocket::ReceiveTask::~ReceiveTask  // src: GUESS (confidence: medium) (class dtor -- resets vptrs, tears down members, array-dtors at +0xf0, tail-calls base dtor bnet::TaskList::~TaskList)
+// name: bnet::SecureSocket::ConnectTask::~ConnectTask  // src: GUESS (confidence: medium) (destroys the TLS connect operation)
 // sub_141481b80: class dtor -- resets vptrs, tears down members, array-dtors at +0xf0, tail-calls base dtor sub_1413825b0.
 #include "types/Struct_14147db50.h"
 #include "global_names.h"  // global names
@@ -17,9 +17,9 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 
 extern "C" void sub_141481b80(Struct_14147db50* self) {
-    self->unk00 = DAT_141b20af0;
-    self->unk18 = DAT_141b20b40;
-    self->unk120 = DAT_141b20b50;
+    self->unk00 = bnet_SecureSocket_ConnectOp_vftable;
+    self->unk18 = bnet_SecureSocket_ConnectOp_vftable_for_IJobCollection;
+    self->unk120 = bnet_SecureSocket_ConnectOp_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*fn)(void*) = *(void (**)(void*))(&self->unk248);
     if (fn)
@@ -34,9 +34,9 @@ extern "C" void sub_141481b80(Struct_14147db50* self) {
         self->unk178 = 0;
         self->unk180 = 0;
     }
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

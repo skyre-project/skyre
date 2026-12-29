@@ -3,6 +3,7 @@
 // sub_140d302f0: object init (vtable installs, helper calls, field zeroing); returns this.
 #include "types/GFxCharacter.h"
 #include "types/GVClass_141a29f00.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a29f00[];
 extern "C" char DAT_141a2a1c0[];
@@ -15,9 +16,9 @@ extern "C" GVClass_141a29f00* sub_140d302f0(GVClass_141a29f00* self, char* pbind
     int characterId = *id;
     GFxCharacter_ctor(self, pparent, &characterId);
     sub_140d11200((char*)&self->unk98);
-    *(void**)self = DAT_141a29f00;
-    self->__vftable_GFxLogBase = DAT_141a2a1c0;
-    self->unk98 = DAT_141a2a1d0;
+    *(void**)self = GFxASCharacter_vftable;
+    self->__vftable_GFxLogBase = GFxASCharacter_vftable_GFxLogBase;
+    self->unk98 = GFxASCharacter_vftable_GASObjectInterface;
     if (pbindingDefImpl)
         GFxResource_AddRef_077d0(pbindingDefImpl);
     self->unkC8 = pbindingDefImpl;

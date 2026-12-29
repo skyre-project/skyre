@@ -44,10 +44,10 @@ extern "C" int sub_141301ba0(const char* s) {
     if (!bnet_StrICmp(s, str_ru) || !bnet_StrICmp(s, "Russian")) return 0xF;
     if (!bnet_StrICmp(s, str_es) || !bnet_StrICmp(s, "Spanish")) return 6;
     if (!bnet_StrICmp(s, str_tr) || !bnet_StrICmp(s, "Turkish")) return 0x10;
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 3)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 3)
             bnet_Log_BDK_Internal((void*)3, "LanguageStringToEnum: Unknown language: %s", s);
-        if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal((void*)3, "LanguageStringToEnum: Unknown language: %s", s);
     }
     return 0x11;

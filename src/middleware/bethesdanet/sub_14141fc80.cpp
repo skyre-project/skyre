@@ -60,11 +60,11 @@ __forceinline ptrdiff_t WideCapacity(Struct_14141fc80_wide* self) {
 }
 
 __forceinline void ReportFailure(Struct_14141fc80_narrow* text) {
-    if (bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 4))
+    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 4))
         return;
-    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 4)
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 4)
         bnet_Logger_Log_bnet_BdkMemoryLogT(4, str_FixedStringErrorStringUtilCharToWChar, sub_141420bc0(text));
-    if (bnet_Logger_GoesToReport(4, g_BSPlatform_BNet_FillContentInfo_index))
+    if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkMemory))
         bnet_ReportLog_bdk_memory(4, str_FixedStringErrorStringUtilCharToWChar, NarrowText(text));
 }
 

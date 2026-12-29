@@ -1,6 +1,7 @@
 // name: bnet::Telemetry::EventOperation::`scalar deleting destructor'  // src: GUESS (confidence: medium) (vtable-installing destructor; tears down members, optional delete (size 0x170) when a2&1)
 // sub_14130dca0: vtable-installing destructor; tears down members, optional delete (size 0x170) when a2&1.
 #include "types/Struct_14130a390.h"
+#include "global_names.h"
 extern "C" char DAT_141ae90f0[];
 extern "C" char DAT_141ae9140[];
 extern "C" char DAT_141ae9150[];
@@ -13,18 +14,18 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 extern "C" void* sub_14130dca0(Struct_14130a390* self, char a2) {
-    self->unk00 = DAT_141ae90f0;
-    self->unk18 = DAT_141ae9140;
-    self->unk120 = DAT_141ae9150;
+    self->unk00 = bnet_Telemetry_EventOperation_vftable;
+    self->unk18 = bnet_Telemetry_EventOperation_vftable_for_IJobCollection;
+    self->unk120 = bnet_Telemetry_EventOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*fn)(void*) = *(void (**)(void*))(&self->unk150);
     if (fn)
         fn(self->unk148);
     self->unk148 = 0;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (a2 & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x170);

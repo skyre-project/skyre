@@ -23,7 +23,7 @@ extern "C" void** sub_140e18a10(GFxFontDataCompactedSwf* self, char flags) {
     void* textureGlyphData = self->pTextureGlyphData;
     if (textureGlyphData)
         GRefCountNTSImpl_Release(textureGlyphData);
-    ((void**)self)[0] = DAT_141a3de90;
+    ((void**)self)[0] = GFxFont_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

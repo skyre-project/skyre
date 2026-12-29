@@ -1,6 +1,7 @@
 // name: bnet_std::detail::FunctionImpl<bnet_std::detail::attrib::Copyable,void __cdecl(bnet::CallbackParams<bnet::UniquePtr<bnet::Mods::Collection>,bnet::HttpResponseInfo> && __ptr64)>::CallableBase<bnet_std::detail::FunctionImpl<bnet_std::detail::attrib::Copyable,void __cdecl(bnet::CallbackParams<bnet::UniquePtr<bnet::Mods::Collection>,bnet::HttpResponseInfo> && __ptr64)>::ICopyableCallable,<lambda_5e73326145ba244a2320511712107396> >::Call  // src: GUESS (confidence: medium) (by vtable slot: slot 0x1 of bnet_std::detail::FunctionImpl<bnet_std::detail::attrib::Copyable,void __cdecl(bnet::CallbackParams<bnet::UniquePtr<bnet::Mods::Collection>,bnet::HttpResponseInfo> && __ptr64)>::ICallableBase; 1 of 1 other sourced functions in this slot have the name)
 // The library calls this with a collection of mods. If the game still waits, it gets its own copy, then the request is forgotten.
 #include "bs_async_request.h"
+#include "global_names.h"
 
 using Params = bnet::CallbackParams<bnet::OwnedPointer>;
 struct Collection;  // bnet::Mods::Collection
@@ -22,7 +23,7 @@ extern "C" void sub_1412caf20(void* self, Params* params) {
     const Collection* collection = (const Collection*)moved->answer.object;
     long long error = moved->error;
     BSPlatform_LogOperationResult_Stripped(operation, error, &moved->response);
-    FinishAsyncRequest(operation, DAT_142189c10, [=](AsyncRequest* request) {
+    FinishAsyncRequest(operation, BSAsyncRequest_u64_BSUserContentCollection_TypeDescriptor, [=](AsyncRequest* request) {
         BNetResult result = BSPlatform_GetBNetResultFromError(error);
         if (!request->onResult.callable)
             return;

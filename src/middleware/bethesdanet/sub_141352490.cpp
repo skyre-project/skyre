@@ -2,13 +2,14 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141352490: class dtor body (vtable store, callback+member teardown, base dtor, conditional delete of size 0x23040)
 #include "types/Struct_141328320.h"
+#include "global_names.h"
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141af2038[];
 
 extern "C" void* sub_141352490(Struct_141328320* p, char flags) {
-    p->unk00 = DAT_141af2038;
+    p->unk00 = bnet_HttpRequest_void_t_vftable;
     void (*function)(void*) = *(void (**)(void*))(&p->unk23030);
     if (function)
         function(p->unk23028);

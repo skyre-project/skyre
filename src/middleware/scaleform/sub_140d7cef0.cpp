@@ -1,6 +1,7 @@
 // name: GFxMovieDefImpl__BindTaskData::`scalar deleting destructor'  // src: GUESS (confidence: high) (slot 0 of vtable 141a2de60, a class whose name is not known)
 // Destroys what a movie definition is bound to: its resource binding, the imported movies and the resources it uses.
 #include "gfx_object.h"
+#include "global_names.h"
 
 namespace {
 struct ResourceArray {
@@ -51,7 +52,7 @@ extern "C" void GLock_dtor(void* member);  // 140d6eb90
 
 extern "C" Object_141a2de60* sub_140d7cef0(Object_141a2de60* self, unsigned flags) {
     FrameUpdate* frameUpdate = self->frameUpdate;
-    self->vtbl = DAT_141a2de60;
+    self->vtbl = GFxMovieDefImpl_BindTaskData_vftable;
     GMutex_Lock(frameUpdate->mutex);
     GFxResourceBinding_Destroy(self->resourceBinding);
     GMutex_Unlock(frameUpdate->mutex);

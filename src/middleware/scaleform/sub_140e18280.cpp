@@ -20,6 +20,6 @@ extern "C" void sub_140e18280(GFxFontDataCompactedGfx* a1) {
     Opaque_140e18280_v2* v2 = (Opaque_140e18280_v2*)((void*)a1->pTextureGlyphData);
     if (v2)
         GRefCountNTSImpl_Release(v2);
-    (*(void**)a1) = DAT_141a3de90;
+    (*(void**)a1) = GFxFont_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
 }

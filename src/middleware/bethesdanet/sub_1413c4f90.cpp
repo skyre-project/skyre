@@ -1,6 +1,7 @@
 // name: FeatureAuthZDecisionsRequest::FeatureAuthZDecisionsRequest  // src: GUESS (confidence: medium) (constructor; the handler of this request's answer names FeatureAuthZDecisionsRequest)
 // Builds the request that asks which features the player may use: the body has the player's age group and region.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 struct Factors {
     int ageGroup;                       // 00
@@ -38,7 +39,7 @@ static __forceinline const char* SessionRegion(const void* session) {
 
 extern "C" void* sub_1413c4f90(bnet::Request* self, msvc::SharedPointer* session, const Factors* factors, bnet::OwnedPointer* callback) {
     bnet::SessionParameter parameter(session);
-    bnet::ConstructJsonRequest(self, DAT_141b088c8, 7, DAT_1420d6148, 1, false, true, callback, bnet_Request_AddAgentHeader_c5450);
+    bnet::ConstructJsonRequest(self, bnet_FeatureAuthZDecisionsRequest_Base_vftable, 7, DAT_1420d6148, 1, false, true, callback, bnet_Request_AddAgentHeader_c5450);
     bnet::SetVtbl(self, DAT_141b08950);
     bnet_Request_AddStandardHeaders(self);
 

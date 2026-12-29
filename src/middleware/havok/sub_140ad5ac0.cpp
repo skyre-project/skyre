@@ -146,7 +146,7 @@ extern "C" void sub_140ad5ac0(void* a1, void** a2, __m128* a3, __m128* a4) {
 
     __m128 up = *hkbContext_getWorldUpWS(a2);
     float d = Dot3(up, n50);
-    if (!(d >= DAT_1419c0f48) || d > DAT_1419c0f44) {
+    if (!(d >= kFootIkMinSlopeCosine) || d > kFootIkMaxSlopeCosine) {
         *a4 = QuatRotate(*(__m128*)&((Struct_140ad5ac0_ret*)(ModelOf(a2)))->unk30[0], a3[1]);
         return;
     }

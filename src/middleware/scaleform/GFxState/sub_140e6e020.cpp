@@ -16,7 +16,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void GFxFontCacheManagerImpl_delete(void* a, int b);  // 140e6e0b0
 
 extern "C" GFxFontCacheManager* sub_140e6e020(GFxFontCacheManager* self, char flags) {
-    *(void**)self = DAT_141a3fd58;
+    *(void**)self = GFxFontCacheManager_vftable;
     Opaque_140e6e020_v4* cache = (Opaque_140e6e020_v4*)(self->pCache);
     if (cache)
         GFxFontCacheManagerImpl_delete(cache, 1);

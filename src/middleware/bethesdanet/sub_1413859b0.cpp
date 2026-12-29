@@ -72,12 +72,12 @@ extern "C" void sub_1413859b0(FixedStringW* self, const char* str, unsigned long
     FixedStringA tmp(str, len);
     size_t wlen = bnet_Utf8ToWide(nullptr, 0, tmp.c_str(), len);
     if (wlen == static_cast<size_t>(-1)) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 4)) {
-            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_BSPlatform_BNet_FillContentInfo_index)))) <= 4) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 4)) {
+            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkMemory)))) <= 4) {
                 char* dump = sub_141385d60(reinterpret_cast<char*>(&tmp));
                 bnet_Logger_Log_bnet_BdkMemoryLogT(reinterpret_cast<void*>(4), "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", dump);
             }
-            if (bnet_Logger_GoesToReport(4, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(reinterpret_cast<void*>(4), "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.c_str());
             }
         }
@@ -105,12 +105,12 @@ extern "C" void sub_1413859b0(FixedStringW* self, const char* str, unsigned long
     self->length = wlen;
     wchar_t* dst = ((self->end - self->begin) != 0) ? self->begin : inlineBuf;
     if (bnet_Utf8ToWide(dst, wlen + 1, tmp.c_str(), len) == static_cast<size_t>(-1)) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 4)) {
-            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_BSPlatform_BNet_FillContentInfo_index)))) <= 4) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 4)) {
+            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkMemory)))) <= 4) {
                 char* dump = sub_141385d60(reinterpret_cast<char*>(&tmp));
                 bnet_Logger_Log_bnet_BdkMemoryLogT(reinterpret_cast<void*>(4), "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", dump);
             }
-            if (bnet_Logger_GoesToReport(4, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(reinterpret_cast<void*>(4), "FixedString Error: StringUtil::CharToWChar() failed: Dump: %s", tmp.c_str());
             }
         }

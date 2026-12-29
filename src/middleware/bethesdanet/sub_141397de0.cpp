@@ -101,7 +101,7 @@ __forceinline void BuildCallback(bnet::MessageCallback* callback, Subscription* 
     bnet::SetEmpty(&callback->params.message);
     callback->params.userData = nullptr;
     callback->hasAnswer = false;
-    callback->vtbl = DAT_141ae7b00;
+    callback->vtbl = bnet_Callback_void_t_Message_vftable;
 }
 
 __forceinline TextView TopicOf(const Subscription* self) {
@@ -130,7 +130,7 @@ __forceinline const System* FindSystem(const Subscription* self, const SystemLis
 
 __forceinline void Subscribe(Subscription* self, void* session, unsigned short systemId) {
     bnet::MessageCallback callback;
-    BuildCallback(&callback, self, DAT_141b00b78, DestroyObject_98760);
+    BuildCallback(&callback, self, bnet_std_Functional_SubscribeSent_vftable, DestroyObject_98760);
     TextView topic = TopicOf(self);
     alignas(16) long long unk = 0;  // 16-aligned, as retail passes it
     const long long unkE0 = self->unkE0;
@@ -161,7 +161,7 @@ __forceinline void Subscribe(Subscription* self, void* session, unsigned short s
 
 __forceinline void Unsubscribe(Subscription* self, void* session, unsigned short systemId) {
     bnet::MessageCallback callback;
-    BuildCallback(&callback, self, DAT_141b00bb8, bnet_std_detail_FunctionImpl_DestroyInBuffer_98780);
+    BuildCallback(&callback, self, bnet_std_Functional_UnsubscribeSent_vftable, bnet_std_detail_FunctionImpl_DestroyInBuffer_98780);
     TextView topic = TopicOf(self);
     long long unk = 0;
     const unsigned short unkD8 = self->unkD8;
@@ -191,7 +191,7 @@ extern "C" void sub_141397de0(Subscription* self, Result* result) {
     const SystemList* systems = (const SystemList*)result->answer.object;
     const System* system = FindSystem(self, systems);
     if (system == EndOf(systems)) {
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in UserData: System \"%s\" not found", self->system.Get());
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in UserData: System \"%s\" not found", self->system.Get());
         bnet_NotificationUser_OnConnectFailed(self, 0x1000000010001, "System not found in system id fetch request");
         return;
     }

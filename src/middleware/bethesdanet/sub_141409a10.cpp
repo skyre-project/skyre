@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::CustomData::StringValue::StringValue_Copy  // src: GUESS (confidence: medium) (ctor - sets vptrs, copies dword at +8, zero-inits sub-object at +0x10, calls FixedString::Append with source buffer)
 // sub_141409a10: ctor - sets vptrs, copies dword at +8, zero-inits sub-object at +0x10, calls sub_141271510 with source buffer.
 
@@ -45,7 +46,7 @@ extern "C" void FixedString_Append_71510(void* self, void* data, unsigned long l
 
 extern "C" void* sub_141409a10(void* a1, Struct_141409a10_src* src) {
     Struct_141409a10_self* self = (Struct_141409a10_self*)a1;
-    self->unk00 = DAT_141b10480;
+    self->unk00 = bnet_CustomData_Value_vftable;
     self->unk08 = src->unk08;
     self->unk00 = DAT_141b106d8;
     Struct_141409a10_v4* v4 = (Struct_141409a10_v4*)&self->unk10;

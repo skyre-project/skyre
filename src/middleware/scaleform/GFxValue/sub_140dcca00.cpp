@@ -1,6 +1,7 @@
 // name: GASSharedObjectProto::GASSharedObjectProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASSharedObjectProto)
 // sub_140dcca00: object init (vtable stores, field zeroing, sub-object ctor calls); returns self.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dcca00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -58,9 +59,9 @@ extern "C" char* sub_140dcca00(Struct_140dcca00_self* self, void** stringContext
     self->unk98 = 0;
     self->unkA0 = 0;
     self->unkB0 = 0;
-    self->unk00 = DAT_141a37858;
-    self->unk20 = DAT_141a378a0;
-    self->unk78 = DAT_141a37948;
+    self->unk00 = GASPrototype_GASSharedObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASSharedObject_GASEnvironment_vftable_20;
+    self->unk78 = GASPrototype_GASSharedObject_GASEnvironment_vftable_78;
     GASObject_SetConstMemberRaw((char*)&self->unk78, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a37950;

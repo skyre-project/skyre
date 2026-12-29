@@ -18,7 +18,7 @@ extern "C" GFxFontHandle* GFxFontManager_FindOrCreateHandle(GFxFontManager* lib,
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* dst, void* src);  // 140cfe4b0
 extern "C" long GFxResource_AddRef_077d0(void* o);  // 140d077d0
 extern "C" unsigned long long GHashSetBase_GFxFontHandle_Add(void* arr, void* arr2, void* pv);  // 140df9920
-extern "C" void GFx_NamedEntry_Teardown(void* font);  // 140df9f10
+extern "C" void GFxFontHandle_dtor(void* font);  // 140df9f10
 extern "C" char* GStringBuffer_ctor_fcaa0(GStringBuffer* str, GMemoryHeap* heap);  // 140cfcaa0
 extern "C" void Scaleform_StringBuffer_AppendString(GStringBuffer* str, const void* s, unsigned long long len);  // 140cfdf30
 extern "C" void sub_140cfd1d0(GStringBuffer* str);
@@ -107,7 +107,7 @@ ScaleformFontRecord* GFxFontManager::CreateFontHandleFromName(const char* fontNa
                     GHashSetBase_GFxFontHandle_Add(&((Struct_140dfb620*)this)->unk10, &((Struct_140dfb620*)this)->unk10, &newFont);
                 }
                 if (--sourceFont->unk00 == 0) {
-                    GFx_NamedEntry_Teardown(sourceFont);
+                    GFxFontHandle_dtor(sourceFont);
                     void* freeHeap = GMemory_pGlobalHeap;  // src: GUESS (medium)
                     ((GMemoryHeap*)freeHeap)->vtbl->Free((GMemoryHeap*)freeHeap, (void*)sourceFont);  // class: GUESS (confidence: medium) (read, not recorded)
                 }

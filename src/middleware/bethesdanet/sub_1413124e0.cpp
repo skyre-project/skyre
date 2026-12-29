@@ -103,7 +103,7 @@ extern "C" void* sub_1413124e0(Opaque_1413124e0_operation* out /* src: GUESS (hi
     Struct_1413124e0_shared session;
     bnet_UserRegistry_Find(&session, client);
 
-    if (DAT_143358030 == session.ptr) {
+    if (g_bnet_Purchase_NoSession == session.ptr) {
         bnet_MakeOperation_AndQueueCallback_108f0(out, 0x3000000000000ull, &owned);
         ReleaseShared(session.rep);
         if (owned.deleter)

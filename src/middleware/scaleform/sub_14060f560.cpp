@@ -77,9 +77,9 @@ extern "C" void sub_14060f560(Struct_14060f560_self* a1, void* a2) {
     } else {
         char* unk38;
         {
-            LockGuard g(DAT_143220b20);
+            LockGuard g(g_BNetLogin_Lock);
             unk38 = (char*)self->unk38;
-            if ((unsigned char)DAT_143220b1c != 1) {
+            if ((unsigned char)g_BNetLogin_bDone != 1) {
                 void* fn[2];
                 char firstCopy[56];
                 char secondCopy[56];
@@ -102,12 +102,12 @@ extern "C" void sub_14060f560(Struct_14060f560_self* a1, void* a2) {
                         firstCallable = nullptr;
                     }
                     fn[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                    fn[1] = &DAT_143220b48;
+                    fn[1] = &g_BNetLogin_Waiters;
                     unsigned slotIndex = BSTArrayBase_AddUninitialized(
-                        (unsigned*)DAT_143220b58, (IAllocatorFunctor*)fn,
+                        (unsigned*)g_BNetLogin_WaitersSize, (IAllocatorFunctor*)fn,
                         DAT_143220b50, 0x48);
                     fn[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-                    Struct_14060f560_p* p = &((Struct_14060f560_p*)DAT_143220b48)[(size_t)slotIndex];
+                    Struct_14060f560_p* p = &((Struct_14060f560_p*)g_BNetLogin_Waiters)[(size_t)slotIndex];
                     p->unk38 = nullptr;
                     if (secondCallable)
                         p->unk38 = (*(void* (**)(void*, void*))(*(char**)secondCallable))(secondCallable, p);
@@ -120,8 +120,8 @@ extern "C" void sub_14060f560(Struct_14060f560_self* a1, void* a2) {
                     }
                 }
                 void* systemUtility = BSWin32SystemUtility_func();
-                if (reinterpret_cast<unsigned char (*)(void*)>(BSSystemUtility_CallVirtualSlot8)(systemUtility) && !DAT_143220b1d) {
-                    DAT_143220b1d = 1;
+                if (reinterpret_cast<unsigned char (*)(void*)>(BSSystemUtility_CallVirtualSlot8)(systemUtility) && !g_BNetLogin_bRunning) {
+                    g_BNetLogin_bRunning = 1;
                     ((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk100 = (void*)sub_14060fa80;
                     void* v14 = BSWin32SystemUtility_func();
                     BSSystemUtility_CallVirtualSlot17((void***)v14);

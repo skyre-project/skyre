@@ -34,7 +34,7 @@ extern "C" void sub_1412b00b0(void* self, Params* params) {
     AsyncRequestBase* base = BSPlatform_BSAsyncRequestMap_Find(operation);
     if (!base)
         return;
-    if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217e940, 0)) {
+    if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0)) {
         BNetResult result = error != 0 ? BSPlatform_GetBNetResultFromError(error) : isYes ? kYes
                                                                                           : kNo;
         if (msvc::FunctionImplementation* callable = request->onResult.callable) {

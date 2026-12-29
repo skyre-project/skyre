@@ -36,7 +36,7 @@ extern "C" Operation* sub_141319f60(Operation* result /* src: GUESS (high) */, u
     ((bnet::Callback<bnet::OwnedPointer>*)callback.object)->params.userData = (void*)user;
     msvc::SharedPointer session;  // src: GUESS (high)
     bnet_UserRegistry_Find(&session, user);
-    if (DAT_143358f58 == session.object) {
+    if (g_bnet_Legal_NoSession == session.object) {
         bnet_client_MakeErrorResult_19700(result, bnet::user_request::kNoSession, &callback);
     } else {
         Opaque_141319f60_list* list = (Opaque_141319f60_list*)((char*)bnet_GetGlobalContext()->service + kListOffset);  // src: GUESS (high)

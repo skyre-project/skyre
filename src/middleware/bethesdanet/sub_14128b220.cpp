@@ -77,7 +77,7 @@ struct FixedStr : Base {
                 }
             } else {
                 if (v4 && !sub_141258690(3)) {
-                    if (DAT_143351380 && DAT_1420d4ff0[g_BSPlatform_BNet_FillContentInfo_index] <= 3)
+                    if (g_bnet_Logger_pCallback && g_bnet_LogCategoryLevels[g_bnet_LogCategory_BdkMemory] <= 3)
                         bnet_Logger_Log_bnet_BdkMemoryLogT(3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                                            "Appending FixedString with nullptr");
                     if (sub_1412584b0(3))

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Json::Path::resolve  // src: FO4_PDB (Json::Path::resolve, grow rv6 G3)
 // sub_140a8e2a0: iterate 0x28-byte records, transforming a2 by kind (1 or 2); returns running value.
 
@@ -48,7 +49,7 @@ extern "C" __int64 sub_140a8e2a0(Struct_140a8e2a0_a1* a1, Struct_140a8e2a0_a2* a
             char* begin = (cap >= 0x10) ? *(char**)i : (char*)i;
             unsigned long long size = i->unk10;
             void* r = Json_Value_find(a2, begin, begin + size);
-            a2 = (Struct_140a8e2a0_a2*)(r ? (__int64)r : (__int64)DAT_14325a7f0);
+            a2 = (Struct_140a8e2a0_a2*)(r ? (__int64)r : (__int64)Json_Value_nullRef);
         }
         ++i;
     }

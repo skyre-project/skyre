@@ -18,7 +18,7 @@ extern "C" void** sub_14131b290(void* a1, void** out /* src: GUESS (medium) */) 
     try {
         memory = (void**)(*(void* (**)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x458);
         bnet_AuthInfo_ctor_1a7e0(memory, a1);
-        *memory = DAT_141aea380;
+        *memory = bnet_EpicExternalAuthInfo_vftable;
         *out = memory;
         out[1] = (void*)bnet_DeleteObject_1a450;
     } catch (...) {

@@ -30,10 +30,10 @@ extern "C" char DAT_141a386c0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a386c8* sub_140dd1b50(GVClass_141a386c8* self, char flags) {
-    *(void**)self = DAT_141a385d0;
-    self->unk20 = DAT_141a38618;
+    *(void**)self = GASPrototype_GASIme_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASIme_GASEnvironment_vftable_20;
     Struct_140dd1b50_v4* unk68 = (Struct_140dd1b50_v4*)((Struct_140dd1b50_self*)self)->unk68;
-    unk68->unk00 = DAT_141a386c0;
+    unk68->unk00 = GASPrototype_GASIme_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)unk68);
     GASObject_dtor((char*)self);
     if ((flags & 1) != 0) {

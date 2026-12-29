@@ -2,6 +2,7 @@
 // sub_1413acdd0: constructs the request of the accounts service that links the account of a platform: the address is
 // "/accounts/link" with the platform's name, the body {"payload": {"token": <token>}}. The session is passed by value and released here.
 #include "bnet_content_url.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1413acdd0_link: what the caller hands over; src: SHAPE
@@ -44,7 +45,7 @@ extern "C" bnet::Request* sub_1413acdd0(bnet::Request* self /* src: GUESS (high)
     {
         bnet::LocalUrl url;
         const bnet::Url* path = bnet_Account_MakePlatformUrl(&url, DAT_1420d6080, link);
-        bnet::ConstructJsonRequest(self, DAT_141b03a58, kAccountsService, path->text.Get(), bnet::kPut, false, false, callback, bnet_Request_AddAgentHeader_ad190);
+        bnet::ConstructJsonRequest(self, bnet_Account_AccountLinkingRequest_Base_vftable, kAccountsService, path->text.Get(), bnet::kPut, false, false, callback, bnet_Request_AddAgentHeader_ad190);
     }
     bnet::SetVtbl(self, DAT_141b03ae0);
     bnet_Request_AddStandardHeaders(self);

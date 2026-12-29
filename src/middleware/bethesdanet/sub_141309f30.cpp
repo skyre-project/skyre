@@ -16,7 +16,7 @@ struct Obj141309f30 {
 extern "C" void* sub_141309f30() {
     Obj141309f30* p = (Obj141309f30*)(*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x38);
     p->flag = 1;
-    p->vt = (void**)DAT_141ae87c8;
+    p->vt = (void**)bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(p->cs);
     return p;
 }

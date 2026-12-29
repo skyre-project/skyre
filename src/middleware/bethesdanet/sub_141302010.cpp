@@ -49,10 +49,10 @@ extern "C" unsigned int sub_141302010(const char* lang) {
     if (!bnet_StrICmp(lang, "tr") || !bnet_StrICmp(lang, "tr-TR"))
         return 0x10;
 
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 3)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 3)
             bnet_Log_BDK_Internal((void*)3, "RegionalLanguageStringToEnum: Unknown language: %s", lang);
-        if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal((void*)3, "RegionalLanguageStringToEnum: Unknown language: %s", lang);
     }
     return 0x11;

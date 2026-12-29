@@ -49,7 +49,7 @@ extern "C" void* sub_140d75b00(void* self, int a2) {
         return rbx;
     *(void* volatile*)&rbx->unk00 = (void*)GRefCountImplCore_vftable;
     rbx->unk08 = 1;
-    rbx->unk00 = DAT_141a2d3a8;
+    rbx->unk00 = GWaitable_vftable;
     mm = GMemory_pGlobalHeap;
     Struct_140d75b00_v7* unk10 = (Struct_140d75b00_v7*)mm->vtbl->Alloc_A(mm, 0x48, 0);
     if (unk10) {
@@ -62,9 +62,9 @@ extern "C" void* sub_140d75b00(void* self, int a2) {
         unk10 = 0;
     }
     rbx->unk10 = unk10;
-    rbx->unk00 = DAT_141a2d440;
+    rbx->unk00 = GSemaphoreWaitableIncrement_vftable;
     rbx->unk20 = self;
-    rbx->unk18 = DAT_141a2d468;
+    rbx->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
     rbx->unk28 = a2;
     GWaitable_AddWaitHandler(self, (void*)sub_140d75f10, rbx);
     return rbx;

@@ -1,6 +1,7 @@
 // name: bnet::Task::~Task_141386970  // src: GUESS (confidence: medium) (destroys two 0x40-byte lists and the task list base)
 // sub_141386970: init vector of 2x0x40-byte elements at +0xf8, set vptr at +0xe8, tail-call base init.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141386970_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,6 +23,6 @@ extern "C" void sub_141386970(Struct_141386970_a1* a1) {
     } catch (...) {
         throw;
     }
-    ((void**)a1)[0x1D] = DAT_141ae63e8;
+    ((void**)a1)[0x1D] = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)a1);
 }

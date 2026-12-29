@@ -154,7 +154,7 @@ extern "C" void sub_140aaf910(const Matrix4* matrix /* src: GUESS (high) */, Dec
     ((float*)&unscale[2])[2] = inverseZ;
     for (int k = 0; k < 4; ++k) out->skew[k] = MulColumn(unscale, out->scaleAndSkew[k]);
 
-    const __m128* identity = (const __m128*)DAT_14325bac0;
+    const __m128* identity = (const __m128*)hkMatrix4Identity;
     const __m128 difference = _mm_max_ps(_mm_max_ps(Magnitude(_mm_sub_ps(out->skew[0], identity[0])), Magnitude(_mm_sub_ps(out->skew[1], identity[1]))),
                                          _mm_max_ps(Magnitude(_mm_sub_ps(out->skew[2], identity[2])), Magnitude(_mm_sub_ps(out->skew[3], identity[3]))));
     out->hasSkew = (_mm_movemask_ps(_mm_cmple_ps(difference, _mm_set1_ps(kTolerance))) & 0xF) != 0xF;

@@ -36,7 +36,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140d77f50(GFxStream* self) {
     GFxStream* stream = self;
     uintptr_t fileName_pData = (uintptr_t)stream->FileName_pData;
-    stream->unk00 = DAT_141a2dab0;
+    stream->unk00 = GFxStream_vftable;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77f50_uintptr_t*)(fileName_pData & ~(uintptr_t)3))->unk08[0], -1) == 1) {
         GMemoryHeap* mgr = GMemory_pGlobalHeap;
         mgr->vtbl->Free(mgr, (void*)(fileName_pData & ~(uintptr_t)3));
@@ -44,5 +44,5 @@ extern "C" void sub_140d77f50(GFxStream* self) {
     void* input = stream->pInput;
     if (input)
         RefCountImpl_Release(input);
-    stream->unk00 = DAT_141a2daa0;
+    stream->unk00 = GFxLogBase_GFxStream_vftable;
 }

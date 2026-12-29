@@ -43,8 +43,8 @@ extern "C" void bnet_Buffer_Close_90b30(char* self);  // 141390b30
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_141392b80(Struct_141392b80_self* self, char flags) {
-    *(void**)self = DAT_141b004c0;
-    self->unk18 = DAT_141b004f8;
+    *(void**)self = bnet_NotificationConnectJob_vftable;
+    self->unk18 = bnet_NotificationConnectJob_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     void (*function)(void*) = *(void (**)(void*))(&self->unk330);
     if (function)
@@ -72,9 +72,9 @@ extern "C" char* sub_141392b80(Struct_141392b80_self* self, char flags) {
         self->unk50 = nullptr;
         self->unk58 = nullptr;
     }
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x338);
     return (char*)self;

@@ -1,6 +1,7 @@
 // name: bnet::WinHttpTransport::WinHttpTransport_141343560  // src: GUESS (confidence: medium) (constructor: sets the vtable 141af11f8 and stores the arguments; class from error texts of WinHTTP requests)
 // sub_141343560: ctor-style vtable setup, member inits at +0x11d0 and +0x210, tail-jumps to sub_1413dc790(this)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141343560_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,10 +29,10 @@ extern "C" void UploadOperation_dtor(void*);  // 1413dc790
 
 extern "C" void sub_141343560(void* self) {
     Struct_141343560_p* p = (Struct_141343560_p*)self;
-    p->unk00 = DAT_141af11f8;
-    p->unk18 = DAT_141af1270;
-    p->unk120 = DAT_141af1280;
-    p->unk148 = DAT_141af12a8;
+    p->unk00 = bnet_WinHttpTransport_vftable;
+    p->unk18 = bnet_WinHttpTransport_vftable_for_IJobCollection;
+    p->unk120 = bnet_WinHttpTransport_vftable_for_Observable;
+    p->unk148 = bnet_WinHttpTransport_vftable_for_ChunkWriter;
     bnet_Buffer_Close_43500(&p->unk11D0);
     bnet_Buffer_Close_434a0(&p->unk210);
     UploadOperation_dtor(self);

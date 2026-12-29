@@ -9,6 +9,7 @@
 #include "gfx_state.h"
 #include "gfx_matrix.h"
 #include "types/GFxTextFilter.h"
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 extern "C" char DAT_141a3c9a0[];  // the vtable of GFxStaticTextCharacter
@@ -204,8 +205,8 @@ extern "C" StaticTextCharacter* sub_140e075c0(StaticTextCharacter* self, StaticT
                                               void* parent /* src: SCALEFORM_SDK */, const int* id /* src: SCALEFORM_SDK */) {
     const int characterId = *id;
     GFxGenericCharacter_ctor(self, def, parent, &characterId);
-    self->vtbl = DAT_141a3c9a0;
-    self->vtbl18 = DAT_141a3cb30;
+    self->vtbl = GFxStaticTextCharacter_vftable;
+    self->vtbl18 = GFxStaticTextCharacter_vftable_GFxLogBase;
     GFxTextLineBuffer_ctor(self->textGlyphRecords);
     self->filter.__vftable = vtbl_1418ef390;  // GFxTextFilter::GFxTextFilter
     self->filter.RefCount = 1;

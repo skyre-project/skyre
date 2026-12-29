@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ContentMenu_OnLoginAnswer  // src: GUESS (confidence: medium) (by the code goes on after the login, shows the EULA, the default e-mail or the error)
 // sub_140573b00: dispatch on event code a2, updating flag bytes on this object
 
@@ -46,7 +47,7 @@ extern "C" long long sub_140573b00(Struct_140573b00_p* a1, unsigned int a2) {
             if (*(unsigned char*)&r->unk11E) {
                 p->unk15C |= 4u;
             } else {
-                return ContentMenu_SetDefaultEmail(a1, DAT_1420bb348);
+                return ContentMenu_SetDefaultEmail(a1, sDeveloperEmail_Bethesda_net);
             }
             return result;
         } else if (IsLoginError(a2)) {

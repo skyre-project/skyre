@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::RetrieveExternalAccountRequest::Base::~Base  // src: GUESS (confidence: medium) (sets the vtable 141b16708, releases the kept answer and destroys the base request; class named after the one behind it, RetrieveExternalAccountRequest)
 // sub_1414363a0: dtor -- vtbl store, optional callback+clear at +0x23028/+0x23030, member dtor at +0x21fb8, tail base dtor
 
@@ -26,7 +27,7 @@ struct MemberGuard {
 extern "C" void sub_1414363a0(Struct_1414363a0_self* self) {
     {
         MemberGuard g(((char*)self));
-        *(void**)self = DAT_141b16708;
+        *(void**)self = bnet_Account_RetrieveExternalAccountRequest_Base_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
         if (fn)
             fn(self->unk23028);

@@ -3,6 +3,7 @@
 #include "types/GVClass_141a290c0.h"
 #include "types/GVClass_141a28d10.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d1cbe0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -27,7 +28,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
 extern "C" void sub_140d1cbe0(GVClass_141a28d10* self) {
-    *(void**)self = DAT_141a28d10;
+    *(void**)self = GASGlobalContext_vftable;
     GHashSetBase_dtor_1c880(((Struct_140d1cbe0_self*)self)->unk560);
     GVClass_141a290c0* c = self->unk550;
     if (c) {

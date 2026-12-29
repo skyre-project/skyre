@@ -84,7 +84,7 @@ extern "C" void sub_141375500(Struct_141375500_a1* a1) {
         return;
     }
 
-    if (a1->unk190 != DAT_141afbde8) {
+    if (a1->unk190 != kUnknownFileSize) {
         unsigned long long v14 = bnet_GetNetwork_B618_7b480();
         char* v3 = a1->unk228;
         if (v3 == a1->unk230) {

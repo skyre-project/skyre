@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::~Task_WithOwned28_141390830  // src: GUESS (confidence: medium) (sets its vtable, releases the owned object at +0x28 and sets the task base vtable)
 // Base-class dtor thunk: vptr reset, optional callback at +0x30(+0x28), clear +0x28, vptr reset.
 
@@ -16,12 +17,12 @@ extern "C" char DAT_141afd3e0[];
 
 extern "C" void sub_141390830(Struct_141390830_self* self) {
     try {
-        *(void**)self = DAT_141b006c0;
+        *(void**)self = bnet_BaseCallbackJob_Job_vftable;
         void (*f)(void*) = *(void (**)(void*))(&self->unk30);
         if (f)
             f(self->unk28);
         self->unk28 = nullptr;
-        *(void**)self = DAT_141afd3e0;
+        *(void**)self = bnet_Job_vftable;
     } catch (...) {
         throw;
     }

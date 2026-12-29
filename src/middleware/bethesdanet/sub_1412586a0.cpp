@@ -11,6 +11,6 @@ extern "C" void sub_1412586a0(void* a, const char* fmt, ...) {
     if (DAT_1420d501b) {
         va_list ap;
         va_start(ap, fmt);
-        bnet_Logger_Write(a, g_BSPlatform_BNet_FillContentInfo_index, "BDK Memory", fmt, ap);
+        bnet_Logger_Write(a, g_bnet_LogCategory_BdkMemory, "BDK Memory", fmt, ap);
     }
 }

@@ -45,7 +45,7 @@ extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* a2) {
     Struct_140d06ac0_a1* a1 = (Struct_140d06ac0_a1*)self;
     a1->unk00 = GRefCountImplCore_vftable;
     a1->unk08 = 1;
-    a1->unk00 = DAT_141a27a18;
+    a1->unk00 = GFxResourceWeakLib_vftable;
     GLock_ctor(&a1->unk18, 0);
     a1->unk40 = 0;
     a1->unk48 = 0;

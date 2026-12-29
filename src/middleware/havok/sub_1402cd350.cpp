@@ -105,7 +105,7 @@ extern "C" void sub_1402cd350(char a1, char* player /* src: GUESS (medium) */, f
         lengthSquared.m128_f32[0] = lengthSquared.m128_f32[0] + partialSum;
         float worldLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(_mm_shuffle_ps(lengthSquared, lengthSquared, 0).m128_f32[0])));
         if (worldLength == 0.0f)
-            *(float*)&b.v11[0] = DAT_141824808;
+            *(float*)&b.v11[0] = kFallbackGravity;
         else
             *(float*)&b.v11[0] = worldLength;
         b.v11[1] = ((Struct_1402cd350_xc8*)(((Struct_1402cd350_player*)(getv(player)))->unkC8))->unk10;

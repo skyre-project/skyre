@@ -48,7 +48,7 @@ after_loop:
             __m128 tmp = kVec4_1;
             if (foundVal < 0xFu)
                 lookupIdx = foundVal;
-            int64_t slot = DAT_141aafc58[(int32_t)lookupIdx];
+            int64_t slot = kBlendModeToBlendStateIndex[(int32_t)lookupIdx];
             void* arg2 = ((void**)((Struct_14118d9a0_self_h*)self)->unk3D8)[slot];
             ((void (*)(void*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctrl)->OMSetBlendState)(ctrl, arg2, &tmp, 0xFFFFFFFFu);
         }

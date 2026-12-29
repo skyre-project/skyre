@@ -161,7 +161,7 @@ extern "C" Struct_1410f0290_connectivity* sub_1410f0290(
     } else {
         for (int i = 0; i < inputVertices->size; ++i) {
             int best = -1;
-            float bestDist = DAT_141a3fe2c;
+            float bestDist = kFloat_1e10;
             const int numHull = hullVertices->size;
             if (numHull > 0) {
                 const __m128 mask = _mm_load_ps((const float*)kMask_AllA_copy2);
@@ -240,7 +240,7 @@ extern "C" Struct_1410f0290_connectivity* sub_1410f0290(
         long long bestPlane = 0;
         if (count > 0) {
             bestPlane = -1;
-            float bestDist = DAT_141a3fe2c;
+            float bestDist = kFloat_1e10;
             const int planeCount = planes->size;
             if (planeCount > 0) {
                 const Struct_1410f0290_vec4* plane = planes->data;

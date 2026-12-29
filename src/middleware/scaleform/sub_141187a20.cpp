@@ -2,6 +2,7 @@
 // Destructor-like cleanup: vtable reset, release held objects, unlink list node under CS, tail-call base dtor.
 #include "types/GVClass_141ab7618.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141187a20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -26,7 +27,7 @@ extern "C" void GRendererD3D1xImpl_QueueForRelease(void*, void*);  // 141187fa0
 extern "C" __int64 GTextureImplNode_dtor(void*);  // 1411a3e60
 
 extern "C" __int64 sub_141187a20(GVClass_141ab7618* self) {
-    *(void**)self = DAT_141ab7618;
+    *(void**)self = GTextureD3D1x_vftable;
     void* unk70 = self->unk70;
     if (unk70) {
         if (self->unk68) {

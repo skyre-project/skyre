@@ -47,10 +47,10 @@ extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_14133
     Struct_141332ca0_v4* curObject = (Struct_141332ca0_v4*)object;
     void* deleter;
     if (a4 < 0x20) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_bnetStdFunctionalAllocation, 0x20u);
-            if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory(nullptr, str_bnetStdFunctionalAllocation, 0x20u);
         }
         curObject = (Struct_141332ca0_v4*)g_bnet_ModDetails_dtor_pItem(0x20);

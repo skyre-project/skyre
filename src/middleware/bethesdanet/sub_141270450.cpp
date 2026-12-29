@@ -18,11 +18,11 @@ extern "C" long long sub_141270450(void* a1, const char* a2) {
         long long h = bnet_StringLength(a2);
         return FixedString_Append_70500(a1, a2, h);
     }
-    long long result = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3);
+    long long result = bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3);
     if (!(char)result) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
-        result = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index);
+        result = bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory);
         if ((char)result)
             return ((long long (*)(void*, const char*, ...))bnet_ReportLog_bdk_memory)(
                 (void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);

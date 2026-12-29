@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Timer::Restart  // src: GUESS (confidence: medium) (stores the time now plus a delay in milliseconds)
 // Starts the timer again: it runs out after the usual delay.
 struct Timer {
@@ -21,7 +22,7 @@ static __forceinline long long SteadyNow() {
 }
 
 extern "C" void sub_141306c10(Timer* self) {
-    long long delay = DAT_1420d5e40;
+    long long delay = g_bnet_TelemetryPlayerTimeoutMs;
     long long now = SteadyNow();
     self->hasExpired = false;
     self->deadline = now + delay * 1'000'000;

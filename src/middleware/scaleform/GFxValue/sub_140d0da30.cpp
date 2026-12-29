@@ -6,6 +6,7 @@
 #include "types/GASValue.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a23588[];
 
@@ -46,7 +47,7 @@ extern "C" void sub_140d0da30(GASValue* a1, GASEnvironment* a2, GASObjectInterfa
             Struct_140d0da30* r8 = (Struct_140d0da30*)a1->unk08;
             long long rcx = (long long)(void*)a2->Stack - (long long)(uint64_t)a2->Stack_pPageStart;
             CtxGuard g;
-            g.vt = DAT_141a23588;
+            g.vt = GASFnCall_vftable;
             g.buf = buf;
             g.a3 = a3;
             g.flag = 0;

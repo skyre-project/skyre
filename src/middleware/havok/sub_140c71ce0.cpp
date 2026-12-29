@@ -42,7 +42,7 @@ extern "C" void sub_140c71ce0(Obj_sub_140c71ce0* a1, Opaque_140c71ce0_a2* a /* n
     }
 
     int count = hkDataArray_getSize(a);
-    const char* tag = DAT_1420c8b60[hkDataArray_getType(a)];
+    const char* tag = g_hkDataObjectTypeNames[hkDataArray_getType(a)];
     int i = 0;
     if ((unsigned int)(hkDataArray_getType(a) - 1) <= 2) {
         tag = nullptr;

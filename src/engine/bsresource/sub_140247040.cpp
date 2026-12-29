@@ -59,7 +59,6 @@ struct Table {
 }
 
 // sub_140242700  name: LipSynchAnimDB::DBTraits::IsReleasable  // src: COMMUNITY (CrashLogger; the code agrees: true if payload absent or unused; gates entry retirement)
-// sub_140242700  name: LipSynchAnimDB::DBTraits::IsReleasable  // src: COMMUNITY (CrashLogger; the code agrees: true if payload absent or unused; gates entry retirement)
 extern "C" void sub_140247040(Table* t, Entry* e, int tries) {
     if (_InterlockedCompareExchange(&t->lock, 0x80000000, 0) == 0) {
         int status = 2;  // 0 = unlinked, 2 = table busy/not unlinked, 3 = unlink failed (src: GUESS (low))

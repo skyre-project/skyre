@@ -2,6 +2,7 @@
 // sub_141303f90 -- dtor body: drop two intrusive strong/weak refs (+0x20, +0x10), reset vtable and
 // decrement the global live-instance counter.
 #include "mem_tag_scope_field64.h"
+#include "global_names.h"
 extern "C" char vtbl_141ae7a98[];
 extern "C" volatile long long DAT_1433513f0;
 
@@ -20,5 +21,5 @@ extern "C" void sub_141303f90(void** self) {
     rel((void**)self[4]);
     rel((void**)self[2]);
     self[0] = vtbl_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, -1);
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1);
 }

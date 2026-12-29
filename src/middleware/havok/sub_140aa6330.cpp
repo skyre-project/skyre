@@ -46,7 +46,7 @@ extern "C" hkStreamWriter* /* src: LE_MAP */ sub_140aa6330(hkNativeFileSystem* a
     Struct_140aa6330_v4* v4 = (Struct_140aa6330_v4*)mm->blockAlloc(0x20);
     v4->unk08 = 0x20;
 
-    void* v5 = DAT_1420bcee8(a2, &b);
+    void* v5 = hkNativeFileSystem_s_havokToPlatformConvert(a2, &b);
     void* v6 = hkStdioStreamWriter_ctor(v4, v5);
 
     tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

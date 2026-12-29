@@ -2,6 +2,7 @@
 // Destroys a worker: its requests, two locks and a thread; flag 1 also frees the memory.
 #include <intrin.h>
 #include "bnet_vector.h"
+#include "global_names.h"
 
 struct Request {
     char unk000[0x448];                 // 000
@@ -46,12 +47,12 @@ extern "C" Worker* sub_141347280(Worker* self, unsigned flags) {
         self->hasThreadId = false;
     bnet::Clear<Request>(&self->requests, DestroyRequest);
     bnet::DestroyVector<Request>(&self->requests, DestroyRequest);
-    self->requestsVtbl = DAT_141af1a68;
+    self->requestsVtbl = bnet_IHttpConnectionProvider_vftable;
     CRT_EHVectorDestructorIterator(self->locks, sizeof(Lock), 2, bnet_JobShard_dtor_f9f20);
-    self->locksVtbl = DAT_141ae63e8;
+    self->locksVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self->unk0008);
-    self->vtbl = DAT_141af1af0;
-    _InterlockedDecrement64(&DAT_143351400);
+    self->vtbl = bnet_NetworkLoop_CounterBase_vftable;
+    _InterlockedDecrement64(&g_bnet_NetworkLoopCount);
     if (flags & 1)
         operator_delete_sized(self, sizeof(Worker));
     return self;

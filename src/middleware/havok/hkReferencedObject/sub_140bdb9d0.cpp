@@ -408,8 +408,8 @@ extern "C" bool sub_140bdb9d0(hkbCharacter* self /* src: GUESS (medium) */, BSFa
                     if (!v37) {
                         uintptr_t text = *(uintptr_t*)&v31->unkB0 & ~1ULL;
                         size_t len = strlen((const char*)text);
-                        if (len > DAT_14326fb58)
-                            v37 = (const char*)(text + DAT_14326fb58);
+                        if (len > g_uiRagdollPrefixLength)
+                            v37 = (const char*)(text + g_uiRagdollPrefixLength);
                     }
 
                     int candidateIndex = 0;

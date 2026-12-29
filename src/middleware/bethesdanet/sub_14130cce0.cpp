@@ -5,6 +5,7 @@
 #include "bnet_callback.h"
 #include "bnet_shared_ptr.h"
 #include "bs_bnet_operation.h"
+#include "global_names.h"
 
 extern "C" char DAT_141ae7a98[];  // vtables of the operation's base class and of the class itself
 extern "C" char DAT_141ae7aa0[];
@@ -62,9 +63,9 @@ extern "C" void std_shared_ptr_dtor_8f720(msvc::SharedPointer* self);  // 14128f
 namespace {
 
 __forceinline void StartCounted(UserOperation* self) {
-    self->vtbl = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
-    self->vtbl = DAT_141ae7aa0;
+    self->vtbl = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
+    self->vtbl = bnet_Operation_vftable;
 }
 
 // The copy constructor (sub_14130c790), inlined.
@@ -93,7 +94,7 @@ __forceinline void StartRequest(void* target, const UserOperation* operation, co
     CopyConstruct(&lambda.operation, operation);
     {
         Callback callback;
-        callback.vtbl = DAT_141ae91a8;
+        callback.vtbl = bnet_detail_CallbackImpl_1_SessionAuthResult_vftable;
         {
             OperationLambda argument;  // the callback's constructor takes the lambda by value
             argument.target = lambda.target;
@@ -114,7 +115,7 @@ __forceinline void StartRequest(void* target, const UserOperation* operation, co
         bnet::ClearResponse(&callback.params.response);
         callback.params.userData = nullptr;
         callback.hasAnswer = false;
-        callback.vtbl = DAT_141ae91c0;
+        callback.vtbl = bnet_Callback_SessionAuthResult_vftable;
 
         msvc::SharedPointer user;  // by value: the callee lets go of it
         bnet::AsyncOperationProxy request;

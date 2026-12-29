@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Json::Value::operator[]  // src: FO4_PDB (order: between 140a7d610 and 140a7d920; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 65, here 50)
 
 namespace {
@@ -22,6 +23,6 @@ extern "C" long long sub_140a7d8e0(long long a1, Struct_140a7d8e0_a2* object /* 
         object = (Struct_140a7d8e0_a2*)object->unk00;
     long long r = Json_Value_find(a1, (long long*)object, (char*)unk00 + unk10);
     if (!r)
-        return DAT_14325a7f0;
+        return Json_Value_nullRef;
     return r;
 }

@@ -25,6 +25,6 @@ extern "C" long long sub_141340070(int status, int code, const char* text) {
     if (error != kUnknownError)
         return error;
     if (status < kServerErrors)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Title Storage error not handled, status: %04d, code: %05d", status, code);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Title Storage error not handled, status: %04d, code: %05d", status, code);
     return bnet_ResultFromHttpStatus(status, code, text);
 }

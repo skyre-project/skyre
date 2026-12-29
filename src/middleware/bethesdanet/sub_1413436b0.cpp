@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::WinHttpTransport::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141af11f8: destroys the object and by the flag frees it; class from error texts of WinHTTP requests)
 
 namespace {
@@ -27,10 +28,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 // Object init: set vtables at +0x0/+0x18/+0x120/+0x148, init members at +0x11d0 and +0x210, base init, optional thunk call (flag bit 0).
 extern "C" void* sub_1413436b0(Struct_1413436b0_self* self, char a2) {
-    self->unk00 = DAT_141af11f8;
-    self->unk18 = DAT_141af1270;
-    self->unk120 = DAT_141af1280;
-    self->unk148 = DAT_141af12a8;
+    self->unk00 = bnet_WinHttpTransport_vftable;
+    self->unk18 = bnet_WinHttpTransport_vftable_for_IJobCollection;
+    self->unk120 = bnet_WinHttpTransport_vftable_for_Observable;
+    self->unk148 = bnet_WinHttpTransport_vftable_for_ChunkWriter;
     bnet_Buffer_Close_43500(&self->unk11D0);
     bnet_Buffer_Close_434a0(&self->unk210);
     UploadOperation_dtor(self);

@@ -4,6 +4,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GASObjectInterface.h"
 #include "types/GASFunctionRef.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dc0b10_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -81,9 +82,9 @@ extern "C" void sub_140dc0b10(Struct_140dc0b10_a1* self, GASEnvironment* environ
         g.lo = 0;
         g.hi = 0;
         g.r = remaining;
-        g.vt = DAT_141a23588;
+        g.vt = GASFnCall_vftable;
         (*(void (**)(void*, void*, long long, long long))(*(char**)function + 0x50))(function, &g, localFrame, 0);
-        g.vt = DAT_141a23588;
+        g.vt = GASFnCall_vftable;
         unsigned char flag = g.flag;
         if ((g.flag & 2) == 0) {
             Struct_140dc0b10_v15* lo = (Struct_140dc0b10_v15*)g.lo;

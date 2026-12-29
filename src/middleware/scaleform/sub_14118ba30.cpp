@@ -34,7 +34,7 @@ extern "C" void sub_14118ba30(GVClass_141ab7768* self /* src: GUESS (medium) */)
             __m128i blendFactor = *(const __m128i*)kVec4_1;
             if (edx < 0xF)
                 blendState = edx;
-            ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)unk498)->OMSetBlendState)(unk498, ((void**)((Struct_14118ba30_self_h*)self)->unk3D8)[(long long)DAT_141aafc58[blendState]], &blendFactor, -1);
+            ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)unk498)->OMSetBlendState)(unk498, ((void**)((Struct_14118ba30_self_h*)self)->unk3D8)[(long long)kBlendModeToBlendStateIndex[blendState]], &blendFactor, -1);
         }
         void* deviceContext = self->unk498;
         void* unk488 = self->unk488;

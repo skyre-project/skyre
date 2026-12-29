@@ -23,10 +23,10 @@ extern "C" void** sub_1412d0a80(void** a1, void* unusedArg /* src: GUESS (low) *
         *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_24;
         return a1;
     }
-    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 0)
             bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, "bnet_std::Functional - allocation! (%zu)", 0x10u);
-        if (bnet_Logger_GoesToReport(nullptr, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(nullptr, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory(nullptr, "bnet_std::Functional - allocation! (%zu)", 0x10u);
     }
     copy = g_bnet_ModDetails_dtor_pItem(0x10);

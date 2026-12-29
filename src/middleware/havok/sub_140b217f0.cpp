@@ -61,7 +61,7 @@ extern "C" char sub_140b217f0(void* self, Struct_140b21150* expression, Struct_1
         ch = SubStr[0];
     }
 LABEL_6:
-    if (((unsigned char)ch <= 0x2c && _bittest64(&separatorMask, ch)) || (result = ((char* (*)(const char*, const char*))hkString_strStr)(DAT_1420c25b0, SubStr)) != nullptr) {
+    if (((unsigned char)ch <= 0x2c && _bittest64(&separatorMask, ch)) || (result = ((char* (*)(const char*, const char*))hkString_strStr)(hkbCompiledExpressionSet_OPERATORS, SubStr)) != nullptr) {
         Out19 out;
         hkStringBuf_ctor_ad4d0((char*)&out, (char*)expression->unk00 + *currIndex, v8);
         const char* numberText = out.p;

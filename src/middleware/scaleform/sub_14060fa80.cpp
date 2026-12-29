@@ -28,13 +28,13 @@ extern "C" void sub_14060fa80(unsigned state) {
     else
         MessageOfTheDay_Register(0);
 
-    DAT_1420b5240 = bethesda::kNoOperation;
+    g_BNetLogin_PendingRequestId = bethesda::kNoOperation;
     if (ReturnFalse_74e20()) {
         BNetLogin_NotifyWaiters(kRequestDone);
         return;
     }
     bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int, BNetLogin_OnResult_Thunk);
-    DAT_1420b5240 = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, &callback);
-    if (DAT_1420b5240 == bethesda::kNoOperation)
+    g_BNetLogin_PendingRequestId = sub_141253100(g_pBSPlatform_BSBethesdaPlatform, &callback);
+    if (g_BNetLogin_PendingRequestId == bethesda::kNoOperation)
         BNetLogin_NotifyWaiters(kRequestFailed);
 }

@@ -87,7 +87,7 @@ extern "C" void sub_140b48e10(hkpStorageSampledHeightFieldShape* self, Struct_14
         __m128 scale = *(__m128*)(*(unsigned char(*)[16]) & ((hkpStorageSampledHeightFieldShape*)s)->floatToIntScale);
         alignas(16) __m128 pos = _mm_mul_ps(c, scale);
         __m128i cell = _mm_castps_si128(
-            _mm_add_ps(_mm_mul_ps(_mm_add_ps(c, *(__m128*)(*(unsigned char(*)[8]) & ((hkpStorageSampledHeightFieldShape*)s)->floatToIntOffsetFloorCorrected)), scale), *(__m128*)DAT_1420c2f10));
+            _mm_add_ps(_mm_mul_ps(_mm_add_ps(c, *(__m128*)(*(unsigned char(*)[8]) & ((hkpStorageSampledHeightFieldShape*)s)->floatToIntOffsetFloorCorrected)), scale), *(__m128*)hkVector4Util_convertToUint16_magicQuad));
         int xi = (unsigned short)((unsigned)_mm_cvtsi128_si32(cell) >> 6);
         int zi = (unsigned short)((unsigned)_mm_cvtsi128_si32(_mm_srli_si128(cell, 8)) >> 6);
         if (xi < s->xRes - 1 && zi < s->zRes - 1) {

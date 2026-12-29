@@ -151,11 +151,11 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* a1, uint64_t* a2, Struct
         typedef unsigned int(__fastcall * fn_1413e6bd0)(char*, const char*, const char**);
         if (((fn_1413e6bd0)(void*)&FindJsonMemberDefault)(v7, "platform.response", &resp_json)) {
             (*(void(__fastcall**)(uint64_t*, const char*))(*(uint64_t*)a1 + 0x30))((uint64_t*)a1, "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in ConsumeRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ConsumeRequest: \"platform.response\" not found");
                 }
             }

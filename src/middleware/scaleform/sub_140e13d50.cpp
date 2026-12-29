@@ -60,7 +60,7 @@ extern "C" char DAT_141a3dce0[];
 
 extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* a1) {
     Struct_140e13d50_p* newList;
-    if (!DAT_143276810) {
+    if (!GThreadList_pRunningThreads) {
         Struct_140e13d50_p* p = (Struct_140e13d50_p*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
         newList = p;
         if (p) {
@@ -96,9 +96,9 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* a1) {
         } else {
             newList = 0;
         }
-        DAT_143276810 = newList;
+        GThreadList_pRunningThreads = newList;
     }
-    Struct_140e13d50_p* object = (Struct_140e13d50_p*)DAT_143276810;
+    Struct_140e13d50_p* object = (Struct_140e13d50_p*)GThreadList_pRunningThreads;
     Opaque_140e13d50_v11* v11 = (Opaque_140e13d50_v11*)((void*)a1);
     Struct_140e13d50_v5* unk28 = (Struct_140e13d50_v5*)(char*)object->unk28;
     if (!WaitForSingleObject((HANDLE)unk28->unk00, 0xFFFFFFFF))

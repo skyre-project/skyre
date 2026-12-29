@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::SecureSocket::SendTask::~SendTask  // src: GUESS (confidence: medium) (multi-base destructor body (vptr resets, member cleanups, array dtor, tail-call base dtor))
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141481c90: multi-base destructor body (vptr resets, member cleanups, array dtor, tail-call base dtor)
@@ -33,9 +34,9 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 
 extern "C" void sub_141481c90(Struct_141481c90_self* self) {
-    *(void**)self = DAT_141b20ca8;
-    self->unk18 = DAT_141b20cf8;
-    self->unk120 = DAT_141b20d08;
+    *(void**)self = bnet_SecureSocket_ReceiveOp_vftable;
+    self->unk18 = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
+    self->unk120 = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*function)(void*) = *(void (**)(void*))(&self->unk1A8);
     if (function)
@@ -45,9 +46,9 @@ extern "C" void sub_141481c90(Struct_141481c90_self* self) {
     if (release)
         release(self->unk190);
     self->unk190 = nullptr;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
 }

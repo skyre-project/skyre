@@ -4,6 +4,7 @@
 #include <intrin.h>
 
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Object;
 struct ObjectVtbl {
@@ -57,12 +58,12 @@ extern "C" bool HasPendingWorkItems(void* workQueues);  // 141383070: HasPending
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede: the time now
 
 static __forceinline void LogEngine(const char* text) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, text);
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, text);
 }
 
 static __forceinline void TellListeners() {
     const void* callable[2];
-    callable[0] = DAT_141ae6c68;
+    callable[0] = bnet_std_Functional_UpdateUser_vftable;
     bnet::OwnedPointer functional = {callable, DestroyObject_fd0a0};
     bnet_UserRegistry_NotifyAll(&functional);
     functional.Reset();

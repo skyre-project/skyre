@@ -169,7 +169,7 @@ extern "C" void* sub_140b3aab0(hkpSphereShape* self, void* result, void* input, 
     loc.v[3] = _mm_shuffle_ps(hi01, hi2, 0xdd);
 
     for (int k = 0; k < 4; ++k, ++out) {
-        if (DAT_1419bee50[k] & bits) {
+        if (hkVector4Comparison_s_components[k] & bits) {
             uint32_t frac = ((uint32_t*)&loc.t)[k];
             *(__m128*)out = loc.v[k];
             *(uint32_t*)&out->unk10 = frac;

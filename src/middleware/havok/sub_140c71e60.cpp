@@ -140,7 +140,7 @@ extern "C" void sub_140c71e60(Struct_140c71e60* a1, char** k /* name src: FO4_PD
 
     int i = 0;
     if (arr.size > 0) {
-        const char** typeTable = DAT_1420c8b60;
+        const char** typeTable = g_hkDataObjectTypeNames;
         int64_t offset = 0;
         do {
             MemberInfo* m = (MemberInfo*)((char*)arr.data + offset);

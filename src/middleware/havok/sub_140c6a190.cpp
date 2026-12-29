@@ -97,7 +97,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* a1, char* a2) {
                 if (arr48->size == (arr48->capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr48, 8);
                 }
-                arr48->data[arr48->size++] = DAT_1419bfc31;
+                arr48->data[arr48->size++] = str_Empty_21;
                 if (arr48->size == (arr48->capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr48, 8);
                 }

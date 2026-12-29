@@ -23,7 +23,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void** sub_140d77fe0(GVClass_141a2dab0* self, char flags) {
     uintptr_t unk30 = (uintptr_t)self->unk30;
-    *(void**)self = DAT_141a2dab0;
+    *(void**)self = GFxStream_vftable;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77fe0_uintptr_t*)(unk30 & ~(uintptr_t)3))->unk08[0], -1) == 1) {
         GMemoryHeap* m = GMemory_pGlobalHeap;
         m->vtbl->Free(m, (void*)(unk30 & ~(uintptr_t)3));
@@ -31,7 +31,7 @@ extern "C" void** sub_140d77fe0(GVClass_141a2dab0* self, char flags) {
     void* unk20 = self->unk20;
     if (unk20)
         RefCountImpl_Release(unk20);
-    *(void**)self = DAT_141a2daa0;
+    *(void**)self = GFxLogBase_GFxStream_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x270);
     return (void**)self;

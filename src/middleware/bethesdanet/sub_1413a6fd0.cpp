@@ -16,12 +16,12 @@ extern "C" bnet::OwnedPointer* sub_1413a6fd0(bnet::OwnedPointer* self, const voi
     if (room >= sizeof(Callable)) {
         self->object = buffer;
         self->deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_abe90;
-        buffer->vtbl = DAT_141b03588;
+        buffer->vtbl = bnet_std_Functional_LogUserEvent_OnLoginSent_vftable;
     } else {
         bnet::LogFunctorAllocation(sizeof(Callable));
         Callable* callable = (Callable*)g_bnet_ModDetails_dtor_pItem(sizeof(Callable));
         self->object = callable;
-        callable->vtbl = DAT_141b03588;
+        callable->vtbl = bnet_std_Functional_LogUserEvent_OnLoginSent_vftable;
         self->deleter = bnet_DeleteObject_a6bd0;
     }
     return self;

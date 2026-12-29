@@ -13,7 +13,7 @@ extern "C" unsigned long long BSPlatform_Legal_AcceptLegalDocument(AccountManage
 
 extern "C" BNetResult sub_1412a5970(AccountManager* self, int option) {
     BNetResult result = BNetResult::kPending;
-    if (!self->platform || !self->platform->isInitialized || !bnet_Account_IsLoggedIn(DAT_1433516e0))
+    if (!self->platform || !self->platform->isInitialized || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return BNetResult::kNotSignedIn;
     StoreResultFunction onResult(std_Func_impl_no_alloc_lambda_58d13940c48784d3b1554372249df947_void_BSPlatform_BNetResult_unsigned_int64_int_v, &result);
     BSPlatform_BSAsyncRequestMap_Wait(BSPlatform_Legal_AcceptLegalDocument(self, option, &onResult));

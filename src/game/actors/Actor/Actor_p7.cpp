@@ -3436,7 +3436,6 @@ uint64_t Actor::SetGhost(bool wantFlag /* src: GUESS (medium) */) {
 
 // sub_140676610  name: Actor::HideDroppedItems  // src: FO4_PDB (order: between 140676140 and 1406768e0; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 306, here 242)
 // sub_1402fa300  name: BSSimpleList<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: true when list head has no item and no next)
-// sub_1402fa300  name: BSSimpleList<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: true when list head has no item and no next)
 void Actor::HideDroppedItems() {
     SKD_FN(140676610);
     BaseExtraList* extraList = (BaseExtraList*)(&this->extraList);  // src: GUESS (high) (list head at +0x70)

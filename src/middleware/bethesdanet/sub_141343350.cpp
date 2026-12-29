@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::WinHttpTransport_Create  // src: GUESS (confidence: medium) (called by bnet::NewWinHttpTransport to construct the transport)
 // sub_141343350: object ctor; calls base init sub_1413dc590 then sets vtables and zeroes fields.
 
@@ -40,10 +41,10 @@ extern "C" char DAT_141af12a8[];
 extern "C" void* sub_141343350(void* a1, long long a2, long long a3, long long a4, void* a5) {
     Struct_141343350_p* p = (Struct_141343350_p*)a1;
     bnet_HttpTransport_ctor(a1, a2, a3, a4, a5);
-    p->unk00 = DAT_141af11f8;
-    p->unk18 = DAT_141af1270;
-    p->unk120 = DAT_141af1280;
-    p->unk148 = DAT_141af12a8;
+    p->unk00 = bnet_WinHttpTransport_vftable;
+    p->unk18 = bnet_WinHttpTransport_vftable_for_IJobCollection;
+    p->unk120 = bnet_WinHttpTransport_vftable_for_Observable;
+    p->unk148 = bnet_WinHttpTransport_vftable_for_ChunkWriter;
     p->unk208 = 1;
     p->unk210 = 0;
     p->unk218 = 0;

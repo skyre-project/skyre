@@ -159,14 +159,14 @@ extern "C" __int64 sub_14141e800(__int64* a1, __int64 a2, __int64 a3, __int64 a4
     if (host) {
         unsigned long long hostLen = wcslen16(host);
         FixedString_Append_1dc00(reinterpret_cast<long long*>(&url), host, hostLen);
-    } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-        if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_BSPlatform_BNet_FillContentInfo_index)))) <= 3) {
+    } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+        if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkMemory)))) <= 3) {
             bnet_Logger_Log_bnet_BdkMemoryLogT(
                 reinterpret_cast<void*>(3),
                 "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                 "Appending FixedString with nullptr");
         }
-        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
             bnet_ReportLog_bdk_memory(
                 reinterpret_cast<void*>(3),
                 "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

@@ -1,6 +1,7 @@
 // name: bnet::Task::~Task_141386a00  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
 // Destructor-like teardown: reset vtables, release refcounted member at +0x1a8, destroy array at +0xf8, tail-call base dtor.
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141386a00_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,21 +51,21 @@ extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 
 extern "C" void sub_141386a00(void** self) {
     Struct_141386a00_p* p = (Struct_141386a00_p*)self;
-    p->unk00 = DAT_141afdff0;
-    p->unk18 = DAT_141afe040;
-    p->unk178 = DAT_141afe050;
-    p->unk198 = DAT_141afe090;
+    p->unk00 = bnet_UserProcessor_vftable;
+    p->unk18 = bnet_UserProcessor_vftable_for_IJobCollection;
+    p->unk178 = bnet_UserProcessor_vftable_for_UserTimers;
+    p->unk198 = bnet_UserProcessor_vftable_for_CounterBase;
     sub_1413875b0(&p->unk178);
     std_shared_ptr_dtor_84e80((void**)&p->unk1F0);
     std_shared_ptr_dtor_84e80((void**)&p->unk1C8);
     volatile Struct_141386a00_v* v = (Struct_141386a00_v*)p->unk1A8;
     if (v && _InterlockedExchangeAdd((volatile long*)&v->unk0C, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)v + 8))(&v->unk00);
-    p->unk198 = DAT_141afdfe8;
-    _InterlockedExchangeAdd64((volatile __int64*)DAT_143351408, -1);
-    p->unk178 = DAT_141afdf70;
+    p->unk198 = bnet_UserProcessor_CounterBase_vftable;
+    _InterlockedExchangeAdd64((volatile __int64*)g_bnet_UserProcessorCount, -1);
+    p->unk178 = bnet_UserTimers_Base_vftable;
     sub_1413875b0(&p->unk178);
     CRT_EHVectorDestructorIterator(&p->unkF8, 0x40, 2, bnet_JobShard_dtor_f9f20);
-    p->unkE8 = DAT_141ae63e8;
+    p->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
 }

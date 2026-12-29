@@ -19,6 +19,7 @@
 #include "types/Struct_140e9ef80.h"
 #include <math.h>
 #include <string.h>
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -698,7 +699,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* a1, Struct_140e6ed20* a2,
                                     if (idx > 0xff)
                                         isz = 0xff;
                                     else
-                                        isz = DAT_1420ce7f4[F_(u8, a1, (u64)idx + 0xc20)];
+                                        isz = GFxFontCacheManagerImpl_FontSizeRamp[F_(u8, a1, (u64)idx + 0xc20)];
                                 }
                                 float ox = (float)(int)*(u8*)&((Struct_140e71250_a5_2*)style)->unk0C * 0.0625f;
                                 float oy = (float)(int)*(u8*)&((Struct_140e71250_a5_2*)style)->unk0D * 0.0625f;

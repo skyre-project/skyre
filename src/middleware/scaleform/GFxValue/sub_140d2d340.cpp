@@ -103,7 +103,7 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
         bufferData->unk10 = 0;
         bufferData->unk00 = GRefCountImplCore_vftable;
         _ReadWriteBarrier();
-        bufferData->unk00 = DAT_141a28c98;
+        bufferData->unk00 = GASActionBufferData_vftable;
         bufferData->unk08 = 1;
         bufferData->unk18 = 0;
         bufferData->unk20 = 0;

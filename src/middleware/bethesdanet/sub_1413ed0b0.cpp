@@ -92,10 +92,10 @@ extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) *
             FixedText512_Format(self->unk18,
                                 "%s: \"%s\": \"%s\" could not be converted to a valid enumeration value",
                                 (const char*)self->unk00, a2, curInl);
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_ResultFromCoreError_int) <= 1)
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (self->unk18) + 0x10);
-                if (bnet_Logger_GoesToReport((void*)1, g_bnet_ResultFromCoreError_int))
+                if (bnet_Logger_GoesToReport((void*)1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (self->unk18) + 0x10);
             }
             r = false;

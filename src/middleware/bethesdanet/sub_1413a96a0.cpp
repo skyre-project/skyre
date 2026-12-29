@@ -156,7 +156,7 @@ __forceinline void StartRequest(User* user) {
 
 __forceinline void ConnectNotifications(User* user) {
     bnet::Callback<bnet::OwnedPointer> callback;
-    BuildCallback(&callback, DAT_141b03548, user, DestroyObject_abed0, DAT_141b00498);
+    BuildCallback(&callback, DAT_141b03548, user, DestroyObject_abed0, bnet_Callback_NotificationListSystemResult_vftable);
     msvc::SharedPointer session;
     void* unk = bnet_Session_GetNotifications(std_shared_ptr_shared_ptr_FromAt18(user->session, &session)->object);
     bnet::OwnedPointer operation;
@@ -183,7 +183,7 @@ __forceinline void Listen(User* user) {
     bnet::SetEmpty(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* operation = ListenOperation_ctor(memory, user->session, unk180, &topic, &callback);
     if (callback.params.message.first) {
         bnet::Free(callback.params.message.first);
@@ -202,7 +202,7 @@ __forceinline void Listen(User* user) {
 __forceinline void SendTelemetryEvent(User* user) {
     bnet::Callback<EventResponse> callback;
     EmptyFunctor* functor = (EmptyFunctor*)callback.callableBuffer;
-    functor->vtbl = DAT_141b03588;
+    functor->vtbl = bnet_std_Functional_LogUserEvent_OnLoginSent_vftable;
     callback.callable.object = functor;
     callback.callable.deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_abe90;
     callback.params.operationId = ~0ull;

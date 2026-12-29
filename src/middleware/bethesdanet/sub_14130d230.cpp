@@ -170,7 +170,7 @@ extern "C" void sub_14130d230(char** a1, Struct_14130d230_a2* a2) {
         ClosureObj c2;
         c2.f00 = c1.f00;
         c2.inner.vftable = vtbl_141ae7a98;
-        _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
+        _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
         c2.inner.vftable = vtbl_141ae7aa0;
         c2.inner.f08 = c1.inner.f08;
         c2.inner.f10 = c1.inner.f10;
@@ -184,7 +184,7 @@ extern "C" void sub_14130d230(char** a1, Struct_14130d230_a2* a2) {
         vis.sub_vtbl = vtbl_141ae92d8;
         vis.sub_f08 = c2.f00;
         vis.sub_inner.vftable = vtbl_141ae7a98;
-        _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
+        _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
         vis.sub_inner.vftable = vtbl_141ae7aa0;
         vis.sub_inner.f08 = c2.inner.f08;
         vis.sub_inner.f10 = c2.inner.f10;

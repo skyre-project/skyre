@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ContentMenu_OnLoginStateAnswer  // src: GUESS (confidence: medium) (marks the login as done for code 0, shows the EULA for 0x59, else the error)
 // sub_140573bd0: dispatch on control code (0 -> flag+sub_1405738d0; 0x59/0x5D special; else vfunc or sub_1405727a0)
 
@@ -39,7 +40,7 @@ extern "C" long long sub_140573bd0(Struct_140573bd0_a1* object /* src: GUESS (lo
             object->unk15C |= 4u;
             return (long long)result;
         }
-        return ContentMenu_SetDefaultEmail(object, DAT_1420bb348);
+        return ContentMenu_SetDefaultEmail(object, sDeveloperEmail_Bethesda_net);
     }
     if (IsLoginError(a2)) {
         return (*(long long (**)(void*, unsigned, int))(object->unk00))(object, a2, 0);

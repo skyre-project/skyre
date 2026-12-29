@@ -2,6 +2,7 @@
 // sub_14137a980: scalar-deleting-style ctor: array-init at +0xF0, set vtable at +0xE0, base init, optional free (0x120).
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14137a980_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,7 +24,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void* sub_14137a980(Struct_14137a980_a1* a1, char a2) {
     try {
         CRT_EHVectorDestructorIterator(&a1->unkF0, 0x18, 2, std_vector_dtor_0a340);
-        a1->unkE0 = DAT_141ae63e8;
+        a1->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
         bnet_TaskList_dtor((void**)a1);
         if ((a2 & 1) != 0)
             ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x120);

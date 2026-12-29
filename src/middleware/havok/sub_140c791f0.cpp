@@ -15,13 +15,13 @@ extern "C" char DAT_141a197f8[];
 extern "C" void hkBaseObject_dtor_b0d50();  // 1417b0d50
 
 extern "C" void** sub_140c791f0() {
-    if (DAT_1432738f8 > _Init_thread_epoch) {
-        _Init_thread_header(&DAT_1432738f8);
-        if (DAT_1432738f8 == -1) {
+    if (hkSerializeDeprecated_createInstance_guard > _Init_thread_epoch) {
+        _Init_thread_header(&hkSerializeDeprecated_createInstance_guard);
+        if (hkSerializeDeprecated_createInstance_guard == -1) {
             DAT_1432738f0 = 0x1ffff;
             DAT_1432738e8 = hkSerializeDeprecated_vftable;
             atexit(hkBaseObject_dtor_b0d50);
-            _Init_thread_footer(&DAT_1432738f8);
+            _Init_thread_footer(&hkSerializeDeprecated_createInstance_guard);
         }
     }
     *(unsigned short*)&DAT_1432738f0 = 0;

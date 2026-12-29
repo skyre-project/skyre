@@ -1715,7 +1715,6 @@ BSAudioManager* BSAudioManager::Construct() {
 // sub_140ccdab0  name: BSAudioManager::ProcessMessages  // src: LE_MAP (?ProcessMessages@BSAudioManager@@IAEXXZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140ccdab0: sets TLS tag word to 0x2C, walks the pending-node lists, drains the pool, restores the tag and returns the old value.
 // sub_140cd34b0  name: SoundMessageList::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: processMessages stops popping the message list when this returns true)
-// sub_140cd34b0  name: SoundMessageList::IsEmpty  // src: COMMUNITY (CrashLogger; the code agrees: processMessages stops popping the message list when this returns true)
 unsigned int BSAudioManager::ProcessMessages() {
     SKD_FN(140ccdab0);
     TagScope_140ccdab0 g;  // src: GUESS (medium) (RAII guard for TLS tag)

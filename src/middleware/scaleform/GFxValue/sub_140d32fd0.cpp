@@ -6,6 +6,7 @@
 #include "types/GASFunctionRef.h"
 #include <windows.h>
 #include <string.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d32fd0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -101,7 +102,7 @@ extern "C" char sub_140d32fd0(GFxASCharacter* self, GASFunctionRef* function, St
     c.v70 = (long long)environment;
     c.v7c = firstArgument;
     c.p50 = (char*)&self->unk98;
-    c.vt = DAT_141a23588;
+    c.vt = GASFnCall_vftable;
     c.v68 = 0;
     c.v58 = 0;
     c.v60 = 0;
@@ -110,7 +111,7 @@ extern "C" char sub_140d32fd0(GFxASCharacter* self, GASFunctionRef* function, St
     void* obj = function->Function;
     (*(void (**)(void*, void*, long long, long long))(*(char**)obj + 0x50))(obj, &c, (long long)function->LocalFrame, 0);
     char functionFlags = c.v68;
-    c.vt = DAT_141a23588;
+    c.vt = GASFnCall_vftable;
     if ((functionFlags & 2) == 0) {
         Struct_140d32fd0_v21* releasedFunction = (Struct_140d32fd0_v21*)c.v58;
         if (releasedFunction) {

@@ -54,13 +54,13 @@ extern "C" ConnectRequest* sub_14138d3c0(Client* client, const char* const* host
     unsigned short portNumber = *port;
     const char* pathText = *path;
     const char* hostText = *host;
-    self->vtbl = DAT_141afd3e0;
+    self->vtbl = bnet_Job_vftable;
     self->unk008 = nullptr;
     self->unk010 = false;
     self->unk011 = false;
     bnet_Subscription_ctor(&self->operationVtbl);
-    self->vtbl = DAT_141b004c0;
-    self->operationVtbl = DAT_141b004f8;
+    self->vtbl = bnet_NotificationConnectJob_vftable;
+    self->operationVtbl = bnet_NotificationConnectJob_vftable_for_Observable;
     self->client = client;
     FixedString_ctor_60a70(&self->host, hostText);
     FixedString_ctor_60a70(&self->path, pathText);

@@ -19,7 +19,7 @@ extern "C" long long sub_14128d6b0() {
     try {
         Slot s;
         *(__m128i*)&s = _mm_setzero_si128();
-        bnet_OwnedPointer_assign_8b860(DAT_143351380, &s);
+        bnet_OwnedPointer_assign_8b860(g_bnet_Logger_pCallback, &s);
         long long r = s.fn ? s.fn(s.ctx) : 0;
         g_bnet_Logger_Start_flag = 0;
         return r;

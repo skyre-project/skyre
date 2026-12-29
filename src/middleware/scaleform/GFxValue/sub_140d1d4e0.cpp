@@ -32,7 +32,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a28d10* sub_140d1d4e0(GVClass_141a28d10* self, char flags) {
-    *(void**)self = DAT_141a28d10;
+    *(void**)self = GASGlobalContext_vftable;
     GHashSetBase_dtor_1c880(((Struct_140d1d4e0_self*)self)->unk560);
     GVClass_141a290c0* unk550 = self->unk550;
     if (unk550) {

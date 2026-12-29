@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASAsBroadcasterProto::GASAsBroadcasterProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASAsBroadcasterProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db89d0: object init (vtable/field setup, refcounted member swap, two sub-init calls); returns a1
@@ -65,8 +66,8 @@ extern "C" char* sub_140db89d0(Struct_140db89d0_a1* self, void** stringContext /
     char buffer[56];
     unsigned char flags;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a346c0;
-    self->unk20 = DAT_141a34708;
+    self->unk00 = GASAsBroadcaster_vftable;
+    self->unk20 = GASAsBroadcaster_vftable_GASObjectInterface;
     if (self->unk30 == nullptr) {
         long long* v8 = (long long*)(*(char**)stringContext + 0x280);
         flags = 3;
@@ -92,15 +93,15 @@ extern "C" char* sub_140db89d0(Struct_140db89d0_a1* self, void** stringContext /
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a347b0;
-    self->unk20 = DAT_141a347f8;
-    self->unk68 = DAT_141a348a0;
+    self->unk00 = GASPrototype_GASAsBroadcaster_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASAsBroadcaster_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASAsBroadcaster_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a348a8;
     self->unk20 = DAT_141a348f0;
     self->unk68 = DAT_141a34998;
     GASPrototypeBase_InitFunctionMembers((unsigned long long)&self->unk68, (long long)self, (long long*)stringContext,
-                                         (long long*)DAT_141a34660, (unsigned long long)&flags);
+                                         (long long*)GASAsBroadcaster_FunctionTable, (unsigned long long)&flags);
     return (char*)self;
 }

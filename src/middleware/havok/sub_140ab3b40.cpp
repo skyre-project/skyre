@@ -35,10 +35,10 @@ extern "C" void sub_140ab3b40() {
     int count, v5, reloadedCount;
     long long nodeIndex;
 
-    unk10 = (Struct_140ab3b40*)*(char**)DAT_14325b800;
+    unk10 = (Struct_140ab3b40*)*(char**)hkSingletonInitList;
     count = 0;
     a.count = 0;
-    listTail = (void**)DAT_14325b800;
+    listTail = (void**)hkSingletonInitList;
     a.data = 0;
     a.cap = 0x80000000u;
     if (!unk10) goto L16;

@@ -57,11 +57,11 @@ extern "C" void sub_1413d41d0(Struct_1413d41d0_self* self, void* arg) {
     s.c = 0;
     s.sso = 0;
     s.pad = 0;
-    unsigned long long n = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20(&s, DAT_141b588fc, n);
+    unsigned long long n = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20(&s, str_DoubleQuote, n);
     FixedString_Append_d4c70(&s, arg);
-    n = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20(&s, DAT_141b588fc, n);
+    n = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20(&s, str_DoubleQuote, n);
     void* p = &s.sso;
     if (s.e != (unsigned long long)s.p)
         p = s.p;

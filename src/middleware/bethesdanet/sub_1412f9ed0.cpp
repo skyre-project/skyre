@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::~Task_1412f9ed0  // src: GUESS (confidence: medium) (destroys two 0x40-byte lists and the task list base)
 // sub_1412f9ed0: ctor tail — init vector at +0xF8 (2 x 0x40), set vtable at +0xE8, tail-call sub_1413825b0.
 
@@ -22,7 +23,7 @@ extern "C" void sub_1412f9ed0(Struct_1412f9ed0_a1* a1) {
     } catch (...) {
         throw;
     }
-    a1->unkE8 = DAT_141ae63e8;
+    a1->unkE8 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)a1);
     return;
 }

@@ -32,7 +32,7 @@ extern "C" char* sub_141361350(Struct_141361350_self* self, char flags) {
         self->unk23048 = 0;
         self->unk23050 = 0;
     }
-    self->unk00 = DAT_141af6960;
+    self->unk00 = bnet_Mods_DownloadCollectionRequest_Base_vftable;
     void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
     if (f)
         f(self->unk23028);

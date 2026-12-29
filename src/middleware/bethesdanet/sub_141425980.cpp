@@ -97,7 +97,7 @@ extern "C" uint64_t* sub_141425980(Struct_141425980_a1* self, void* a2, unsigned
             v10 = url + 4;
         }
         bnet_Request_ctor_d39a0(self, 1, v10, 1, 0, 0);
-        *(uint64_t*)self = (uint64_t)DAT_141b06038;
+        *(uint64_t*)self = (uint64_t)bnet_HttpRequest_bool_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         ((uint64_t*)self)[0x4605] = a4[0];
         ((uint64_t*)self)[0x4606] = a4[1];

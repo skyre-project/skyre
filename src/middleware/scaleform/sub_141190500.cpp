@@ -6,12 +6,12 @@ extern "C" char DAT_1433408c0[];
 extern "C" void* DAT_1433408b0;
 
 extern "C" void* sub_141190500() {
-    *(unsigned long long*)DAT_1433408c0 = 0;
-    unsigned long long* p = (unsigned long long*)(DAT_1433408c0 + 8);
+    *(unsigned long long*)Scaleform_HeapPT_PageTableMem = 0;
+    unsigned long long* p = (unsigned long long*)(Scaleform_HeapPT_PageTableMem + 8);
     for (int k = 0; k < 0x1000; ++k, p += 2) {
         p[0] = 0;
         p[1] = 0;
     }
-    Scaleform_HeapPT_GlobalPageTable = DAT_1433408c0;
-    return DAT_1433408c0;
+    Scaleform_HeapPT_GlobalPageTable = Scaleform_HeapPT_PageTableMem;
+    return Scaleform_HeapPT_PageTableMem;
 }

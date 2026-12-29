@@ -21,8 +21,8 @@ extern "C" void sub_1414062c0(void* object /* src: GUESS (low) */, char* a2) {
         if (!((char*)self)[0x220])
             bnet_impl_detail_FixedString_Append(object, str_Comma, 1);
         ((char*)self)[0x220] = 0;
-        bnet_impl_detail_FixedString_Append(object, DAT_141b588fc, 1);
+        bnet_impl_detail_FixedString_Append(object, str_DoubleQuote, 1);
         AppendEscaped_06110(a2, object);
-        bnet_impl_detail_FixedString_Append(object, DAT_141b588fc, 1);
+        bnet_impl_detail_FixedString_Append(object, str_DoubleQuote, 1);
     }
 }

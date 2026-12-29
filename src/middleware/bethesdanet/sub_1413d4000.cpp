@@ -16,5 +16,5 @@ extern char DAT_141a30db8[];  // "identity"
 extern "C" void sub_1413d4000(void* req) {
     void* key = sub_1412fc600(bnet_GetLibrarySettings());
     bnet_Request_AddHeader_Pair(req, DAT_1420d61d8, str_identity);
-    bnet_Request_AddHeader_Text(req, DAT_1420d61c0, &key);
+    bnet_Request_AddHeader_Text(req, g_pwszHeaderBNetKey, &key);
 }

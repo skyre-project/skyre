@@ -236,7 +236,7 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* a1, Struct_140a94cc0_a2* a2) {
                 const char* nameEnd = it->c_str() + it->size;
                 childValue = (char*)Json_Value_find((long long**)a2, nameStart, nameEnd);
                 if (!childValue) {
-                    childValue = DAT_14325a7f0;
+                    childValue = Json_Value_nullRef;
                 }
                 Json_StyledWriter_writeCommentBeforeValue((Writer*)a1, childValue);
                 {

@@ -1,6 +1,7 @@
 // name: bnet::Mods::CompleteUploadRequest::CompleteUploadRequest  // src: GUESS (confidence: medium) (the address is "/ugcmods/v2/upload/complete")
 // Constructs the request that tells the server that all parts of an upload have arrived. The session is passed by value and released here.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 using UploadId = bnet::FixedString<1>;  // how long it may be does not matter here
 constexpr int kModsService = 10;
@@ -24,7 +25,7 @@ static __forceinline void WriteBody(bnet::Request* self, const UploadId* uploadI
 
 extern "C" bnet::Request* sub_14134c460(bnet::Request* self, msvc::SharedPointer* session, const UploadId* uploadId, bnet::OwnedPointer* callback) {
     bnet::SessionParameter parameter(session);
-    bnet::ConstructJsonRequest(self, DAT_141af2038, kModsService, "/ugcmods/v2/upload/complete", kPost, false, false, callback, bnet_Request_AddAgentHeader_4a520);
+    bnet::ConstructJsonRequest(self, bnet_HttpRequest_void_t_vftable, kModsService, "/ugcmods/v2/upload/complete", kPost, false, false, callback, bnet_Request_AddAgentHeader_4a520);
     bnet::SetVtbl(self, DAT_141af25c0);
     bnet_Request_AddStandardHeaders(self);
     bnet::SetSession(self, session);

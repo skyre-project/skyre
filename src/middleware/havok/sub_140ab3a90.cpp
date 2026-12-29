@@ -12,7 +12,7 @@ extern "C" void* DAT_14325a898;
 extern "C" void* DAT_14325a8a0;
 
 extern "C" __int64 sub_140ab3a90() {
-    if (DAT_14325ba68) {
+    if (hkBaseSystemIsInitialized) {
         hkReferencedObject_setLockMode(0);
         hkBaseSystem_quitSingletons();
         if (hkSocket_s_platformNetInitialized && DAT_1420be150) {
@@ -22,11 +22,11 @@ extern "C" __int64 sub_140ab3a90() {
         if (hkSingleton_hkError_s_instance)
             RefCountedObject_Release(hkSingleton_hkError_s_instance);
         hkSingleton_hkError_s_instance = 0;
-        if (DAT_14325a8a0)
-            RefCountedObject_Release(DAT_14325a8a0);
-        DAT_14325a8a0 = 0;
+        if (hkSingleton_hkFileSystem_s_instance)
+            RefCountedObject_Release(hkSingleton_hkFileSystem_s_instance);
+        hkSingleton_hkFileSystem_s_instance = 0;
         hkBaseSystem_quitThread();
-        DAT_14325ba68 = 0;
+        hkBaseSystemIsInitialized = 0;
     }
     return 0;
 }

@@ -20,12 +20,12 @@ extern "C" volatile long long DAT_1433513f8;  // the number of players
 extern "C" void operator_delete_sized(void* block, size_t bytes);  // 1415a743c: operator delete
 
 extern "C" Player* sub_141304440(Player* self, unsigned flags) {
-    self->vtbl = DAT_141ae7ab0;
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 0, "Player was destroyed (%zu left)", DAT_1433513f8 - 1);
+    self->vtbl = bnet_Player_vftable;
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 0, "Player was destroyed (%zu left)", g_bnet_PlayerCount - 1);
     if (self->unk010.count)
         self->unk010.count->Release();
-    self->vtbl = DAT_141ae7aa8;
-    _InterlockedExchangeAdd64(&DAT_1433513f8, -1);
+    self->vtbl = bnet_Player_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_PlayerCount, -1);
     if (flags & 1)
         operator_delete_sized(self, sizeof(Player));
     return self;

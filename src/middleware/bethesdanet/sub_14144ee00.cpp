@@ -30,7 +30,7 @@ extern "C" void FixedText512_Format(const void* request, const char* format, ...
 static __forceinline bool Invalid(const JsonReadContext* context) {
     const char* requestName = (const char*)context->request + 0x10;
     *context->error = kErrorInvalid;
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in %s", requestName);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in %s", requestName);
     return false;
 }
 
@@ -55,6 +55,6 @@ extern "C" bool sub_14144ee00(const JsonReadContext* context, const char* name, 
     }
     FixedText512_Format(context->request, "%s: \"%s\" not found in JSON", context->converter, name);
     *context->error = kErrorMissing;
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in %s: \"%s\" not found", context->converter, name);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "JSON response error in %s: \"%s\" not found", context->converter, name);
     return false;
 }

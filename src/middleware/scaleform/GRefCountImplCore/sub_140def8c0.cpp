@@ -67,7 +67,7 @@ extern "C" void* sub_140def8c0(GFxDisplayContext* a1) {
     GFxDisplayContext* p = a1;
     *(void**)&p->pParentMatrix = g_MapMenu_GetVisibleRect_vector;
     p->pParentMatrix3D = 0;
-    *(void**)&p->pParentCxform = DAT_1420cd868;
+    *(void**)&p->pParentCxform = GRenderer_Cxform_Identity;
     p->Is3D = 0;
     p->pViewMatrix3D = 0;
     p->pPerspectiveMatrix3D = 0;

@@ -43,7 +43,7 @@ extern "C" void bnet_Request_AddHeader_d4890(void* self, void* a);  // 1413d4890
 
 extern "C" void* sub_141373ff0(Struct_14134b2f0* self, void* a2, Struct_141373ff0_a3* object /* src: GUESS (low) */, unsigned long long* a4) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UpdateFirstPartyEntitlements, 1, 0, 1);
-    self->unk00 = DAT_141af2038;
+    self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];

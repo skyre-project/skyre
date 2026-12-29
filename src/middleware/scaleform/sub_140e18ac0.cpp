@@ -37,7 +37,7 @@ extern "C" void crt_global_delete();  // 141177a80
 // Object teardown: resets vtables, releases child list/members, optionally frees (flags a2).
 extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* a1, char a2) {
     Struct_140e18ac0_self* self = a1;
-    self->unk00 = DAT_141a3e110;
+    self->unk00 = GFxFontResource_vftable;
     if (self->unk40 == 0) {
         void* o = self->unk48;
         if (o)
@@ -62,7 +62,7 @@ extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* a1, char a2) {
     void* r = self->unk18;
     if (r)
         RefCountImpl_Release(r);
-    self->unk00 = DAT_141a2b938;
+    self->unk00 = GFxResource_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             GMemoryHeap* g = GMemory_pGlobalHeap;

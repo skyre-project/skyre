@@ -33,7 +33,7 @@ extern "C" long long sub_140c016d0(char* a1, Opaque_140c016d0_a2* a2) {
         result = rr;
         if (rr == 0) {
             char* v6 = hkClass_getDeclaredMember(a1, (char*)(long long)(rr + 2));
-            Struct_140c016d0_r19* r19 = (Struct_140c016d0_r19*)hkClass_getMember_b19d0(DAT_14325b2a0, 4);
+            Struct_140c016d0_r19* r19 = (Struct_140c016d0_r19*)hkClass_getMember_b19d0(hkClassMemberClass, 4);
             result = (long long)r19;
             *(v6 + r19->unk1E) = 0x19;
         }

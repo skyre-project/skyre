@@ -1,6 +1,7 @@
 // name: bnet::Task::`scalar deleting destructor'_WithProxy  // src: GUESS (confidence: low) (drops the shared pointer at +0x60 and the owned object at +0x30 and by the flag frees the task)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141392d80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,8 +40,8 @@ extern "C" void* sub_141392d80(Struct_141392d80_self* self, char flags) {
     volatile Struct_141392d80_v5* unk10 = (Struct_141392d80_v5*)self->unk10;
     if (unk10 && _InterlockedExchangeAdd((volatile long*)&unk10->unk0C, -1) == 1)
         (*(void (**)(void*))(*(char**)unk10 + 8))((void*)unk10);
-    self->unk00 = DAT_141b00440;
-    _InterlockedExchangeAdd64(&DAT_143356648, -1);
+    self->unk00 = bnet_NotificationConnection_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_NotificationConnectionCount, -1);
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x88);
     return self;

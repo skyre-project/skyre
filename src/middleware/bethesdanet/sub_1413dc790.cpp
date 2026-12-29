@@ -2,6 +2,7 @@
 // Destroys an operation that uploads data. Its statistics go to the log if there are any.
 #include "bnet_b_async_operation.h"
 #include "bnet_b_weak_ptr.h"
+#include "global_names.h"
 
 struct Optional18 {  // an optional value that needs a destructor
     char unk00[0x18];  // 00
@@ -61,9 +62,9 @@ extern "C" void sub_1413dc790(UploadOperation* self) {
     if (self->sender.count)
         msvc::ReleaseWeak(self->sender.count);
     self->listenerVtbl = DAT_141b0c6d0;
-    self->async.vtbl = DAT_141ae8920;
+    self->async.vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach(&self->async);
     CRT_EHVectorDestructorIterator(self->unk0F0, sizeof(self->unk0F0[0]), 2, std_vector_dtor_0a340);
-    self->lockVtbl = DAT_141ae63e8;
+    self->lockVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
 }

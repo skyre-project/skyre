@@ -2,6 +2,7 @@
 // sub_141421ed0: destructor-style teardown; resets vtables, tears down sub-objects, releases refcounted ptr at +0x48.
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141421ed0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -52,10 +53,10 @@ extern "C" void* sub_141421ed0(Struct_141421ed0_p* p) {
         volatile Struct_141421ed0_v* v = (Struct_141421ed0_v*)*(volatile long**)&p->unk48;
         if (v && _InterlockedExchangeAdd((volatile long*)&v->unk0C, -1) == 1)
             (*(void (**)(volatile long*))(*(char**)v + 8))(&v->unk00);
-        p->unk18 = DAT_141ae8920;
+        p->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
         bnet_Subscription_Detach((char*)&p->unk18);
-        *(void**)p = DAT_141afd3e0;
-        return DAT_141afd3e0;
+        *(void**)p = bnet_Job_vftable;
+        return bnet_Job_vftable;
     } catch (...) {
         throw;
     }

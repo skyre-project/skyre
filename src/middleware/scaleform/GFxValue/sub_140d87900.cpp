@@ -4,6 +4,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a2e8f0.h"
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d87900_stringContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -107,8 +108,8 @@ extern "C" GVClass_141a2e8f0* sub_140d87900(void* self, GASEnvironment* environm
     if (!result)
         return result;
     GASObject_ctor_10f50((void**)result, (char*)environment);
-    *(char**)result = DAT_141a2e8f0;
-    result->unk20 = DAT_141a2e938;
+    *(char**)result = GASLoadVarsObject_vftable;
+    result->unk20 = GASLoadVarsObject_vftable_GASObjectInterface;
     char* protoObj = (char*)GASGlobalContext_GetPrototype((char*)*stringContext, 0x1f);
     GASObject_Set_proto(&result->unk20, (long long*)stringContext, protoObj);
     GASAsBroadcaster_InitializeInstance_b95c0((long long*)stringContext, &result->unk20);

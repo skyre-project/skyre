@@ -2,6 +2,7 @@
 // sub_140a8fc10: Json::CharReaderBuilder::validate(Json::Value* invalid) const
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140a8fc10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -173,7 +174,7 @@ extern "C" bool sub_140a8fc10(Struct_140a8fc10_a1* a1, JsonValue* a2) {
                 const char* p2 = cur->c_str();
                 long long* found = Json_Value_find((long long**)settings, p2, p1 + cur->size);
                 if (!found) {
-                    found = (long long*)DAT_14325a7f0;
+                    found = (long long*)Json_Value_nullRef;
                 }
                 unsigned long long* copied = Json_Value_ctor_7bad0(tempVal, (unsigned long long*)found);
                 const char* q1 = cur->c_str();

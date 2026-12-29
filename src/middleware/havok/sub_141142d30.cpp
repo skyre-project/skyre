@@ -134,12 +134,12 @@ __forceinline int ThreadInitEpoch() {
 
 // the function-local static null edge, initialised on first use
 __forceinline void EnsureNullEdge() {
-    if (DAT_14333ae40 > ThreadInitEpoch()) {
-        crt_Init_thread_header(&DAT_14333ae40);
-        if (DAT_14333ae40 == -1) {
-            DAT_14333ae30.triangle = nullptr;
-            DAT_14333ae30.index = 0;
-            crt_Init_thread_footer(&DAT_14333ae40);
+    if (hkgpMeshBase_Edge_null_guard > ThreadInitEpoch()) {
+        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
+        if (hkgpMeshBase_Edge_null_guard == -1) {
+            hkgpMeshBase_Edge_null_e.triangle = nullptr;
+            hkgpMeshBase_Edge_null_e.index = 0;
+            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
         }
     }
 }
@@ -223,7 +223,7 @@ extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (h
         location->coordinates = kVec4_Zero_copy2;
         location->inside = false;
         location->pseudoNormal = kVec4_Zero_copy2;
-        none.edge = DAT_14333ae30;
+        none.edge = hkgpMeshBase_Edge_null_e;
         scratch.build.feature.type = 0;
         location->feature = none;
         location->normal = kVec4_Zero_copy2;
@@ -231,7 +231,7 @@ extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (h
         location->squaredDistance = 3.40282e+38f;
         location->inside = false;
         EnsureNullEdge();
-        scratch.build.feature.edge = DAT_14333ae30;
+        scratch.build.feature.edge = hkgpMeshBase_Edge_null_e;
         location->feature = scratch.build.feature;
         return;
     }
@@ -241,7 +241,7 @@ extern "C" void sub_141142d30(const Struct_141142d30_mesh* mesh /* src: GUESS (h
     EnsureNullEdge();
     location->inside = false;
     location->projection = unsetProjection;
-    none.edge = DAT_14333ae30;
+    none.edge = hkgpMeshBase_Edge_null_e;
     location->feature = none;
     location->coordinates = policy.coordinates;
     location->squaredDistance = policy.bestDistance;

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: InitHkClassEnumDescriptor  // src: GUESS (confidence: medium) (static initializer passing "hkClassEnum" name, objectSize 0x28, and enum/member tables to the hkClas)
 // sub_1400cb390 -- static-initializer thunk: build the Havok class descriptor "hkClassEnum"
 // by calling the hkClass constructor helper (sub_140ab1660) on the global at 0x14325b250.
@@ -12,7 +13,7 @@ extern "C" char DAT_1420bd1a0[];
 extern "C" char DAT_14325b250[];
 
 extern "C" void sub_1400cb390(void) {
-  hkClass_ctor(DAT_14325b250,
+  hkClass_ctor(hkClassEnumClass,
       "hkClassEnum",
       0,
       0x28,

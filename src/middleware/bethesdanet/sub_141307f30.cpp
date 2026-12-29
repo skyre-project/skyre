@@ -60,11 +60,11 @@ extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(lk);
     if (lk)
         ((void (*)(void*))bnet_SharedMutex_unlock_shared)(lk);
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 0)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)g_bnet_ResultFromCoreError_int) <= 0)
-            bnet_Log_BDK_Internal(nullptr, "User was destroyed (%zu left)", DAT_1433514b0 - 1);
-        if (bnet_Logger_GoesToReport(nullptr, g_bnet_ResultFromCoreError_int))
-            bnet_ReportLog_bdk_internal(nullptr, "User was destroyed (%zu left)", DAT_1433514b0 - 1);
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 0)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)g_bnet_LogCategory_BdkInternal) <= 0)
+            bnet_Log_BDK_Internal(nullptr, "User was destroyed (%zu left)", g_bnet_UserCount - 1);
+        if (bnet_Logger_GoesToReport(nullptr, g_bnet_LogCategory_BdkInternal))
+            bnet_ReportLog_bdk_internal(nullptr, "User was destroyed (%zu left)", g_bnet_UserCount - 1);
     }
     void (*fn0)(void*) = *(void (**)(void*))(&self->unkC0);
     if (fn0)
@@ -92,7 +92,7 @@ extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
         if (_InterlockedExchangeAdd((volatile long*)&rc->unk0C, -1) == 1)
             (*(void (**)(void*))(*(char**)rc + 8))(rc);
     }
-    *(void**)self = DAT_141ae83a8;
-    _InterlockedExchangeAdd64((volatile long long*)&DAT_1433514b0, -1);
-    return DAT_141ae83a8;
+    *(void**)self = bnet_User_CounterBase_vftable;
+    _InterlockedExchangeAdd64((volatile long long*)&g_bnet_UserCount, -1);
+    return bnet_User_CounterBase_vftable;
 }

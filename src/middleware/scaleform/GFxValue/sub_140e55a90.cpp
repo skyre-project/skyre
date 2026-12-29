@@ -16,10 +16,10 @@ extern "C" void GFxTextStyleManager_dtor(void* p);  // 140e34760
 
 extern "C" void* sub_140e55a90(GVClass_141a3f640* self, char a2) {
     GVClass_141a3f640* p = self;
-    *(void**)p = DAT_141a3f640;
-    p->unk20 = DAT_141a3f688;
+    *(void**)p = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable;
+    p->unk20 = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_20;
     char* sub = (char*)&p->unk88;
-    *(void**)sub = DAT_141a3f730;
+    *(void**)sub = GASPrototype_GASStyleSheetObject_GASEnvironment_vftable_88;
     GASPrototypeBase_dtor((Rec*)sub);
     GFxTextStyleManager_dtor(&p->unk68);
     GASObject_dtor((char*)p);

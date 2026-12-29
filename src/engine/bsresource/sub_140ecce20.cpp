@@ -148,7 +148,7 @@ extern "C" bool sub_140ecce20(Struct_140ecce20_dst* dst /* src: GUESS (medium) *
             Opaque_140ecce20_srcMid* srcMid = (Opaque_140ecce20_srcMid*)&((Struct_140ecce20_src_el*)src)[(unsigned long long)mid];  // src: GUESS (medium)
             cp12((char*)parentEntry, (char*)srcMid);
         }
-        BTree_ShiftEntriesUp(src, idx, mid);
+        BSResource_BPlusTree_ShiftEntriesUp(src, idx, mid);
         *(unsigned*)&((Struct_140ecce20_src_el*)src)[idx].unk00 = key[0];
         *(unsigned*)&((Struct_140ecce20_src_el*)src)[idx].unk04 = key[1];
         *(unsigned*)&((Struct_140ecce20_src_el*)src)[idx].unk08 = key[2];

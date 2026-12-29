@@ -33,7 +33,7 @@ extern "C" unsigned int sub_1412bd630(unsigned long long a1, unsigned long long 
     BSPlatform_LogOperationResult_Stripped();
     void* result = BSPlatform_BSAsyncRequestMap_Find(a1);
     if (result) {
-        Struct_1412bd630_v5* typedRequest = (Struct_1412bd630_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217e940, 0);
+        Struct_1412bd630_v5* typedRequest = (Struct_1412bd630_v5*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         Struct_1412bd630_v6* boolRequest = (Struct_1412bd630_v6*)typedRequest;
         if (typedRequest && typedRequest->unk80) {
             unsigned long long resultValue[3];

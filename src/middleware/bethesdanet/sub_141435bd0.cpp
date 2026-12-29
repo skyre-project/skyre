@@ -1,5 +1,6 @@
 // name: bnet::Task::`scalar deleting destructor'_141435bd0  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members; by the flag frees 0x68 bytes)
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141435bd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,8 +25,8 @@ extern "C" char DAT_141ae8920[];
 extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, char a2) {
-    *(void**)self = DAT_141b164c8;
-    self->unk18 = DAT_141b16500;
+    *(void**)self = bnet_TerminateNotificationsOperation_vftable;
+    self->unk18 = bnet_TerminateNotificationsOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     void (*f)(void*) = *(void (**)(void*))(&self->unk60);
     if (f)
@@ -39,9 +40,9 @@ extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, char a2) {
                 (*(void (**)(volatile long*))(*(char**)rc + 8))(rc);
         }
     }
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if (a2 & 1)
         ((void (*)(char*, int))operator_delete_sized)((char*)self, 0x68);
     return self;

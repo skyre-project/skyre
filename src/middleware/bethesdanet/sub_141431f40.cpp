@@ -83,9 +83,9 @@ extern "C" StepsOperation* sub_141431f40(StepsOperation* self, msvc::SharedPoint
     bnet::CopyShared(&share, session);
     const float stepWeight = 1.0f / CountSteps(hasExtraStep);
     bnet_SessionStepsBase_ctor(self, &share, unk, ((Callback*)callback->object)->unk0098, stepWeight);
-    self->vtbl = DAT_141b15c58;
-    self->secondVtbl = DAT_141b15ca8;
-    self->async.vtbl = DAT_141b15cb8;
+    self->vtbl = bnet_SessionSteps_vftable;
+    self->secondVtbl = bnet_SessionSteps_vftable_for_IJobCollection;
+    self->async.vtbl = bnet_SessionSteps_vftable_for_Observable;
     bnet_SharedMutex_ctor(self->lock);
     self->callback = *callback;
     *callback = {};

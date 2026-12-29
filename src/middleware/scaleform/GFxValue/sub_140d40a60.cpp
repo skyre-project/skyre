@@ -20,7 +20,7 @@ extern "C" void** sub_140d40a60(GVClass_141a2ac20* self, char flags) {
     if (v) RefCountImpl_Release(v);
     v = self->unk18;
     if (v) RefCountImpl_Release(v);
-    self->unk10 = GFxLoader_vftable;
+    self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

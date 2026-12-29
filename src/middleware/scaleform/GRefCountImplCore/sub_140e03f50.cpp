@@ -18,7 +18,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void** sub_140e03f50(GFxLineStyle* self, char flags) {
     GFxFillStyle* complexFill = self->pComplexFill;
-    ((void**)self)[0] = DAT_141a3c850;
+    ((void**)self)[0] = GFxLineStyle_vftable;
     if (complexFill) {
         if ((complexFill->Type & 0x10) != 0) {
             Opaque_140e03f50_v5* unk08 = (Opaque_140e03f50_v5*)(complexFill->RawColor);

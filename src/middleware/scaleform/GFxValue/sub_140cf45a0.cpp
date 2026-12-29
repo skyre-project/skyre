@@ -6,6 +6,7 @@
 #include "types/GFxFunctionHandler.h"
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140cf45a0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -84,8 +85,8 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
     Struct_140cf45a0_v11* object = functionMemory;
     if (object) {
         GASFunctionObject_ctor_16220((char*)object, (char*)&environment->unkF0);
-        object->unk00 = DAT_141a235b8;
-        object->unk20 = DAT_141a23640;
+        object->unk00 = GASUserDefinedFunctionObject_vftable;
+        object->unk20 = GASUserDefinedFunctionObject_vftable_GASObjectInterface;
         if (pfc)
             RefCountImpl_AddRef((char*)pfc);
         object->unk68 = pfc;

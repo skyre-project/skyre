@@ -66,7 +66,7 @@ struct CallbackObj {
 
 extern "C" unsigned long long sub_1412a5a10(void** a1, int a2, Struct_1412a5a10_a3* object /* src: GUESS (low) */) {
     unsigned long long handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(DAT_1433516e0)) {
+    if (*a1 && *((unsigned char*)*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         int copy = a2;
         CallbackObj cb;
         cb.doc_id = a2;
@@ -82,7 +82,7 @@ extern "C" unsigned long long sub_1412a5a10(void** a1, int a2, Struct_1412a5a10_
         req.count = 1;
 
         ResultObj res;
-        sub_1413199c0(&res, DAT_1433516e0, &req, &cb);
+        sub_1413199c0(&res, g_BSPlatform_BNetUser, &req, &cb);
 
         if (cb.f_e8) {
             cb.f_e8(cb.f_e0);

@@ -10,6 +10,7 @@
 #include "types/hkpShapeRayBundleCastInput.h"
 #include "types/hkpShapeRayBundleCastOutput.h"
 #include "types/hkpShapeRayCastInput.h"
+#include "global_names.h"
 
 namespace {
 struct MoppCode {  // hkpMoppCode  src: HAVOK_SDK (names)
@@ -150,9 +151,9 @@ extern "C" QueryBundle* hkpMoppRayBundleVirtualMachine_QueryBundle_assign(QueryB
 
 extern "C" void sub_140b92e60(Machine* self, const QueryInt* query /* src: HAVOK_SDK */, const unsigned char* commands /* src: HAVOK_SDK */,
                               QueryBundle* fQuery /* src: HAVOK_SDK */, int chunkId /* src: HAVOK_SDK */) {
-    if (!DAT_1432654f2) {
-        hkpProcessFlyingColors(&DAT_1432654f2);
-        if (!DAT_1432654f2)
+    if (!HK_flyingcolors_mopp_rayBundle) {
+        hkpProcessFlyingColors(&HK_flyingcolors_mopp_rayBundle);
+        if (!HK_flyingcolors_mopp_rayBundle)
             return;
     }
     alignas(16) QueryInt local;

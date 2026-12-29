@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: AddApiKeyHeader  // src: GUESS (confidence: medium) (sets the header X-BNET-Key to one of three texts, by the platform of the client library)
 // Adds the header X-BNET-Key to a request: each platform has its own key.
 struct Client;
@@ -15,5 +16,5 @@ extern "C" void sub_1413d3de0(HttpRequest* request) {
     const int platform = bnet_LibrarySettings_GetPlatform(bnet_GetLibrarySettings());
     const char* key = platform == 4 ? DAT_1420d6230 : platform == 7 ? DAT_1420d6228
                                                                     : DAT_1420d6220;
-    bnet_Request_AddHeader_FixedString(request, &DAT_1420d61c0, &key);
+    bnet_Request_AddHeader_FixedString(request, &g_pwszHeaderBNetKey, &key);
 }

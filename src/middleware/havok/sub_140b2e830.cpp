@@ -14,7 +14,7 @@ extern "C" char DAT_1419e57a0[];
 extern "C" void hkDefaultBuiltinTypeRegistry_init(void* p);  // 140b2ed10
 
 extern "C" hkDefaultBuiltinTypeRegistry* sub_140b2e830(void) {
-    if (!DAT_143270910 || !DAT_143270918 || !DAT_143270908)
+    if (!hkSingleton_hkVtableClassRegistry_s_instance || !hkSingleton_hkDefaultClassNameRegistry_s_instance || !hkSingleton_hkTypeInfoRegistry_s_instance)
         return 0;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = value->heap;

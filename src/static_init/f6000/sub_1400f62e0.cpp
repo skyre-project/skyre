@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" char DAT_143351430[];
 extern "C" char DAT_143351420[];
@@ -13,6 +14,6 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 
 extern "C" int sub_1400f62e0(void) {
     crt_memset(DAT_143351430, 0, 0x60);
-    _mm_store_si128((__m128i*)DAT_143351420, _mm_setzero_si128());
+    _mm_store_si128((__m128i*)g_bnet_AssertCallback, _mm_setzero_si128());
     return crt_atexit(dtor_1417b7f80);
 }

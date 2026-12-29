@@ -48,13 +48,13 @@ static __forceinline void Construct(Callback* self) {
 }
 
 static __forceinline unsigned long long Start(AccountManager* self, int kind, msvc::Function* onResult) {
-    if (!self->platform || !self->platform->unk0a || !bnet_Account_IsLoggedIn(DAT_1433516e0))
+    if (!self->platform || !self->platform->unk0a || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return bnet::kNoOperation;
     int linkType = LinkTypeOf(kind);
     Callback callback;
     Construct(&callback);
     bnet::AsyncOperationProxy proxy;
-    bnet_Account_IsLinked(&proxy, DAT_1433516e0, &linkType, &callback);
+    bnet_Account_IsLinked(&proxy, g_BSPlatform_BNetUser, &linkType, &callback);
     callback.callable.Reset();
     unsigned long long operation = proxy.operation;
     if (operation != bnet::kNoOperation) {

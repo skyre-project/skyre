@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Legal::ListUnacceptedLegalDocumentsRequest::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141b02548: destroys the object and by the flag frees it; class as in its named functions)
 // sub_1413a4f70: scalar-deleting-style dtor; installs vtables, runs member cleanups, returns this.
 
@@ -33,19 +34,19 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
 extern "C" char* sub_1413a4f70(Struct_1413a4f70_self* self, char flags) {
-    *(void**)self = DAT_141b02548;
-    self->unk18 = DAT_141b02598;
-    self->unk120 = DAT_141b025a8;
+    *(void**)self = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
+    self->unk18 = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
+    self->unk120 = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
     self->unk140 = self->unk08;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*v4)(void*) = *(void (**)(void*))(&self->unk158);
     if (v4)
         v4(self->unk150);
     self->unk150 = nullptr;
-    self->unk120 = DAT_141ae8920;
+    self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    self->unkE0 = DAT_141ae63e8;
+    self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
     if (flags & 1)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x170);

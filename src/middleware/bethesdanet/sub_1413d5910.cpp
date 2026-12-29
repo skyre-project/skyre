@@ -78,7 +78,7 @@ template <class... Numbers>
 static __forceinline void FormatFirstLine(Line* line, const char* format, const HttpRequest* self, Numbers... numbers) {
     bnet::WideString<1024> buffer;
     const wchar_t* address = bnet_Request_GetUrlText(self, &buffer)->Get();
-    const wchar_t* method = DAT_1420d61a0[self->method];
+    const wchar_t* method = g_HttpMethodNames[self->method];
     FixedString_ctor_d7180(line, format, numbers..., method, address, self->vtbl->GetPath(self));
     if (buffer.first)
         bnet::Free(buffer.first);
@@ -120,7 +120,7 @@ static __forceinline bool IsEqual(const bnet::WideString<kRoom>* text, const wch
 }
 
 static __forceinline bool IsSecret(const bnet::WideString<48>* name) {
-    return IsEqual(name, DAT_1420d61c0) || IsEqual(name, DAT_1420d61c8) || IsEqual(name, DAT_1420d61f0) || IsEqual(name, L"X-Client-API-key") ||
+    return IsEqual(name, g_pwszHeaderBNetKey) || IsEqual(name, g_pwszHeaderSessionToken) || IsEqual(name, DAT_1420d61f0) || IsEqual(name, L"X-Client-API-key") ||
            IsEqual(name, L"x-access-token") || IsEqual(name, L"X-Server-API-Key") || IsEqual(name, L"X-Server-Private-Key") ||
            IsEqual(name, L"x-server-key") || IsEqual(name, L"Authorization");
 }

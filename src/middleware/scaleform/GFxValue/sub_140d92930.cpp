@@ -379,10 +379,10 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
     case 0: {
         Xf xf;
         GFxMatrix2D_SetIdentity(xf.m);
-        xf.m[4] = *(unsigned long long*)DAT_14183f3d0;
+        xf.m[4] = *(unsigned long long*)kDefaultScalePercentXY;
         xf.c94 = 0;
         xf.m[3] = 0;
-        memcpy(xf.c93, DAT_14183f3d0, 16);
+        memcpy(xf.c93, kDefaultScalePercentXY, 16);
         xf.a = 0;
         memset(xf.c96, 0, 16);
         Scaleform_GFx_TextField_UpdateAndGetGeomData(v4, (int*)&xf, 0);
@@ -392,10 +392,10 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
     case 1: {
         Xf xf;
         GFxMatrix2D_SetIdentity(xf.m);
-        xf.m[4] = *(unsigned long long*)DAT_14183f3d0;
+        xf.m[4] = *(unsigned long long*)kDefaultScalePercentXY;
         xf.c94 = 0;
         xf.m[3] = 0;
-        memcpy(xf.c93, DAT_14183f3d0, 16);
+        memcpy(xf.c93, kDefaultScalePercentXY, 16);
         xf.a = 0;
         memset(xf.c96, 0, 16);
         Scaleform_GFx_TextField_UpdateAndGetGeomData(v4, (int*)&xf, 0);

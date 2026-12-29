@@ -22,14 +22,14 @@ extern "C" long long sub_14117d8a0(long long a1) {
     void* result;
     if (!Scaleform_HeapPT_GlobalPageTable && !Scaleform_HeapPT_GlobalRoot) {
         GHeapGlobalPageTable_Init();
-        GSysAllocWrapper_ctor(DAT_14333fe00, (void*)a1);
-        GHeapStarter_ctor(DAT_14333ff68, DAT_14333fe00, 0x8000, 0x2000);
-        GHeapBookkeeper_ctor(DAT_143340030, DAT_14333fe00, 0x8000);
+        GSysAllocWrapper_ctor(g_GHeap_SysAllocWrapper, (void*)a1);
+        GHeapStarter_ctor(g_GHeap_Starter, g_GHeap_SysAllocWrapper, 0x8000, 0x2000);
+        GHeapBookkeeper_ctor(DAT_143340030, g_GHeap_SysAllocWrapper, 0x8000);
         GLock_ctor(DAT_143340688, 0);
         result = Scaleform_HeapPT_GlobalPageTable;
         _mm_store_si128((__m128i*)DAT_1433406b0, _mm_setzero_si128());
-        *(void**)Scaleform_HeapPT_GlobalPageTable = DAT_14333ff68;
-        Scaleform_HeapPT_GlobalRoot = (long long)DAT_14333fe00;
+        *(void**)Scaleform_HeapPT_GlobalPageTable = g_GHeap_Starter;
+        Scaleform_HeapPT_GlobalRoot = (long long)g_GHeap_SysAllocWrapper;
     }
     return (long long)result;
 }

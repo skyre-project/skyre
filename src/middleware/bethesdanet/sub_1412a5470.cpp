@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_1412a5470(void** a1, unsigned char a2, Struct_
         bnet_Legal_MakeFormatName(&vec, 1);
 
         ResultObj res;
-        bnet_Legal_StartListLegalDocuments(&res, DAT_1433516e0, &vec, a2, &cb);
+        bnet_Legal_StartListLegalDocuments(&res, g_BSPlatform_BNetUser, &vec, a2, &cb);
 
         if (vec.ptr) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

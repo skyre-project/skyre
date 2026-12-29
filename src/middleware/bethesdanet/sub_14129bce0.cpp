@@ -22,7 +22,7 @@ extern "C" FixedString* BSFixedString_assign_b11e0(FixedString* self, const Fixe
 
 extern "C" bool sub_14129bce0(void* self, FixedString* result) {
     for (unsigned i = 0; i < kRowCount; ++i) {
-        const Row* row = &DAT_143351560[i];
+        const Row* row = &g_BSPlatform_CuratedListIds[i];
         if (row->platform == BSPlatform_GetPlatformKind() && row->setting == g_pBSPlatform_BSBethesdaPlatform->setting) {
             BSFixedString_assign_b11e0(result, &row->text);
             return true;

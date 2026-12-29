@@ -16,7 +16,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e2e950(GFxFontLib* self) {
     Struct_140e2e950* impl = (Struct_140e2e950*)self->pImpl;
-    *(void**)self = DAT_141a3ebd8;
+    *(void**)self = GFxFontLib_vftable;
     if (impl) {
         char* unk00 = (char*)impl->unk00;
         __int64 unk08 = impl->unk08;

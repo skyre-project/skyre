@@ -161,7 +161,7 @@ extern "C" unsigned long long sub_1412a3d10(char* a1, void** a2) {
             cb1.vtbl = &vtbl_141ad4928;
 
             FutureResult fut1;
-            sub_141323400(&fut1, DAT_1433516e0, &cb1);
+            sub_141323400(&fut1, g_BSPlatform_BNetUser, &cb1);
         }
 
         FutureResult fut2;
@@ -180,7 +180,7 @@ extern "C" unsigned long long sub_1412a3d10(char* a1, void** a2) {
             cb2.f_19f0 = 0;
             cb2.vtbl = &vtbl_141ad7d80;
 
-            bnet_Account_StartExternalAuthenticate(&fut2, DAT_1433516e0, sp.ptr, &cb2);
+            bnet_Account_StartExternalAuthenticate(&fut2, g_BSPlatform_BNetUser, sp.ptr, &cb2);
         }
 
         result = fut2.handle;

@@ -78,10 +78,10 @@ __forceinline void Fail(long long* a3, char* a4, const char* msg, const char* lo
     *(char*)(a4 + 0x10) = 0;
     unsigned long long n = bnet_StringLength(msg);
     FixedString_Append_8baf0(a4, msg, n);
-    if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
             bnet_Log_BDK_Internal(1, logmsg);
-        if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+        if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
             bnet_ReportLog_bdk_internal(1, logmsg);
     }
 }

@@ -162,11 +162,11 @@ extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned lon
             Struct_1412e2220_ctx* ctx = (Struct_1412e2220_ctx*)bnet_GetGlobalContext();
             bnet_Network_StartRequest(ctx->unk1A70, object, &scopedTask);
         } else {
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 4) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 4)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 4) {
                     bnet_Log_BDK_Internal((void*)4, "contentId cannot be null or empty.");
                 }
-                if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)4, "contentId cannot be null or empty.");
                 }
             }

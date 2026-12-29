@@ -2,6 +2,7 @@
 // Formats a message of wide characters, with a prefix in front and a line break at the end, and gives it to the log's sink.
 #include <stdarg.h>
 #include <stddef.h>
+#include "global_names.h"
 
 struct LogSink {
     struct Vtbl {
@@ -27,5 +28,5 @@ extern "C" void sub_14128e540(int unk1, int unk2, const wchar_t* prefix, size_t 
     char text[kRoom];
     bnet_WideToUtf8(text, kRoom, wideText, kRoom);
     const char* start = text;
-    DAT_143351380->vtbl->Write(DAT_143351380, &unk1, &unk2, &start);
+    g_bnet_Logger_pCallback->vtbl->Write(g_bnet_Logger_pCallback, &unk1, &unk2, &start);
 }

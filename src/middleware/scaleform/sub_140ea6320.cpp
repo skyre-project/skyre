@@ -51,10 +51,10 @@ struct HidCaps {
 }
 
 extern "C" int sub_140ea6320(int a1, const uint8_t* a2, uint16_t a3) {
-    Struct_140ea6320_cur* cur = (Struct_140ea6320_cur*)DAT_14327f870;
+    Struct_140ea6320_cur* cur = (Struct_140ea6320_cur*)g_PadDevices;
     while (*(uint64_t*)cur == 0 || cur->unk08 != a1) {
         ++cur;
-        if ((char*)cur >= DAT_1432807b0)
+        if ((char*)cur >= g_PadDeviceThreads)
             return 0x8001002D;
     }
 

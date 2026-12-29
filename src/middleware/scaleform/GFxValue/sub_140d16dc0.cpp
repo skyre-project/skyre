@@ -6,6 +6,7 @@
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
 #include "types/GASCFunctionObject.h"
+#include "global_names.h"
 extern "C" char DAT_141a28558[];
 extern "C" char DAT_141a285e0[];
 
@@ -36,8 +37,8 @@ extern "C" void sub_140d16dc0(GASFnCall* self) {
         if (v8) {
             GASObject_ctor_10f50(v8, (char*)self->Env);
             v8->pFunction = 0;
-            *(void**)v8 = DAT_141a28558;
-            v8->objectInterfaceVtable = DAT_141a285e0;
+            *(void**)v8 = GASCFunctionObject_vftable;
+            v8->objectInterfaceVtable = GASCFunctionObject_vftable_GASObjectInterface;
         } else {
             v8 = 0;
         }

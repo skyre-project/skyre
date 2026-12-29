@@ -34,13 +34,13 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" void GArray_GFxStaticTextSnapshotData_CharRef_dtor(char* r);  // 140dcfdc0
 
 extern "C" GVClass_141a37e20* sub_140dcfeb0(GVClass_141a37e20* self, char flags) {
-    *(void**)self = DAT_141a37e20;
-    self->unk20 = DAT_141a37e68;
+    *(void**)self = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_20;
     Struct_140dcfeb0_v4* unk90 = (Struct_140dcfeb0_v4*)((Struct_140dcfeb0_a1*)self)->unk90;
-    unk90->unk00 = DAT_141a37f10;
+    unk90->unk00 = GASPrototype_GASTextSnapshotObject_GASEnvironment_vftable_90;
     GASPrototypeBase_dtor((Rec*)unk90);
-    *(void**)self = DAT_141a37d30;
-    self->unk20 = DAT_141a37d78;
+    *(void**)self = GASTextSnapshotObject_vftable;
+    self->unk20 = GASTextSnapshotObject_vftable_GASObjectInterface;
     GArray_GFxStaticTextSnapshotData_CharRef_dtor((char*)((Struct_140dcfeb0_a1*)self)->unk68);
     GASObject_dtor((char*)self);
     if ((flags & 1) != 0) {

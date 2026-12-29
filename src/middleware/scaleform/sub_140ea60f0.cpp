@@ -1,13 +1,14 @@
 // name: libScePad::GetFeatureReport  // src: GUESS (confidence: medium) (passes a buffer to HidD_GetFeature; 140ea5cf0 does the same with HidD_SetFeature)
 // Asks a pad for one of its feature reports. The first byte of `report` is its number. Returns 0 or an error.
 #include "sce_pad_hid.h"
+#include "global_names.h"
 
 extern "C" bool libScePad_HasWrongChecksum(unsigned char header, const void* report, unsigned size);  // 140ea4b20: is the checksum wrong?
 
 static __forceinline HANDLE FileOfDevice(int handle) {
     for (int i = 0; i < pad::kMaxDevices; ++i) {
-        if (DAT_14327f870[i].report && DAT_14327f870[i].handle == handle)
-            return DAT_14327f870[i].file;
+        if (g_PadDevices[i].report && g_PadDevices[i].handle == handle)
+            return g_PadDevices[i].file;
     }
     return nullptr;
 }

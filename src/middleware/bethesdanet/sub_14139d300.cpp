@@ -65,7 +65,7 @@ extern "C" void* sub_14139d300(void** a1, void** a2, unsigned long long a3, unsi
     state = 1;
     StrBuf tmp = {0, 0, 0, 0, 0};
     long long* idStr;
-    EH(idStr = FixedString_FixedString_Format_9deb0(&tmp, DAT_141af4438, a3));
+    EH(idStr = FixedString_FixedString_Format_9deb0(&tmp, str_FormatLlu, a3));
     EH(bnet_Url_AppendParameter(req, str_currencyId, cstr(idStr)));
     if (tmp.ptr) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

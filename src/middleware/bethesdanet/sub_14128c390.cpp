@@ -24,17 +24,17 @@ extern "C" char DAT_1420d4ff0[];
 extern "C" char DAT_143351350[];
 
 extern "C" void* sub_14128c390(void* a1, int a2) {
-    void* result = bnet_std_Functional_assign_Move(DAT_143351380, a1);
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk00 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk04 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk08 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk0C = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk10 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk14 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk18 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk1C = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk20 = a2;
-    ((Struct_14128c390_DAT_1420d4ff0*)DAT_1420d4ff0)->unk24 = a2;
+    void* result = bnet_std_Functional_assign_Move(g_bnet_Logger_pCallback, a1);
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk00 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk04 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk08 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk0C = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk10 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk14 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk18 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk1C = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk20 = a2;
+    ((Struct_14128c390_DAT_1420d4ff0*)g_bnet_LogCategoryLevels)->unk24 = a2;
     *(unsigned char*)g_bnet_Logger_Start_flag = 1;
     return result;
 }

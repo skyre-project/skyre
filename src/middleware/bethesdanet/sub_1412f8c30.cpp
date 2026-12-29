@@ -1,4 +1,5 @@
-// name: bnet::UserProcessor::UserProcessor  // src: GUESS (confidence: medium) (constructor for object with vtables at +0/+0x18, sub-objects at +0xE0/+0xE8, array at +0xF8; returns this)
+#include "global_names.h"
+// name: bnet::CompositeJob::CompositeJob  // src: FO4_PDB (confidence: medium) (the thread safe Composite with a job queue, runs all its jobs)
 // sub_1412f8c30: constructor for object with vtables at +0/+0x18, sub-objects at +0xE0/+0xE8, array at +0xF8; returns this.
 
 namespace {
@@ -32,12 +33,12 @@ extern "C" char DAT_141ae6588[];
 extern "C" void* sub_1412f8c30(void* self) {
     Struct_1412f8c30_p* p = (Struct_1412f8c30_p*)self;
     bnet_TaskList_ctor(p);
-    p->unk00 = DAT_141ae6418;
-    p->unk18 = DAT_141ae6468;
+    p->unk00 = bnet_implComposite_ThreadSafe_vftable;
+    p->unk18 = bnet_implComposite_ThreadSafe_vftable_for_IJobCollection;
     bnet_SharedMutex_ctor(&p->unkE0);
-    p->unk00 = DAT_141ae64a8;
-    p->unk18 = DAT_141ae64f8;
-    p->unkE8 = DAT_141ae6478;
+    p->unk00 = bnet_Composite_ThreadSafe_vftable;
+    p->unk18 = bnet_Composite_ThreadSafe_vftable_for_IJobCollection;
+    p->unkE8 = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
     p->unkF0 = 0;
     EHVectorConstructorIterator(&p->unkF8, 0x40, 2, bnet_JobShard_ctor_f9660, bnet_JobShard_dtor_f9f20);
     p->unk00 = DAT_141ae6538;

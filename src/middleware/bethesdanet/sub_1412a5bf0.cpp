@@ -59,7 +59,7 @@ extern "C" unsigned sub_1412a5bf0(void* a1, void* a2) {
         self->unk10 = 0;
     }
     char* ga = *(char**)a1;
-    if (!ga || !ga[0xa] || !bnet_Account_IsLoggedIn(DAT_1433516e0)) {
+    if (!ga || !ga[0xa] || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         return 5;
     }
     CbFunctor f;

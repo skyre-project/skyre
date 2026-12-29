@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Task::~Task_141479ab0  // src: GUESS (confidence: medium) (sets the vtables of a task class, ends its subscription and releases its members)
 
 namespace {
@@ -22,8 +23,8 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 
 // Destructor-like teardown: installs vtables, releases two callback slots, returns final vtable.
 extern "C" void* sub_141479ab0(Struct_141479ab0_self* self) {
-    *(void**)self = DAT_141b1f3a0;
-    self->unk18 = DAT_141b1f3d8;
+    *(void**)self = bnet_Socket_ReceiveOperation_vftable;
+    self->unk18 = bnet_Socket_ReceiveOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     void (*f2)(void*) = *(void (**)(void*))(&self->unk90);
     if (f2)
@@ -33,8 +34,8 @@ extern "C" void* sub_141479ab0(Struct_141479ab0_self* self) {
     if (f3)
         f3(self->unk50);
     self->unk50 = nullptr;
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(void**)self = DAT_141afd3e0;
-    return DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
+    return bnet_Job_vftable;
 }

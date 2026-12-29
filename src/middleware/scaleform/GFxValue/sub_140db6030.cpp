@@ -30,10 +30,10 @@ extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a33e28* sub_140db6030(GVClass_141a33e28* self, char a2) {
-    *(char**)self = DAT_141a33d30;
-    self->unk20 = DAT_141a33d78;
+    *(char**)self = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
     Struct_140db6030_v* v = (Struct_140db6030_v*)((Struct_140db6030_self*)self)->unk70;
-    v->unk00 = DAT_141a33e20;
+    v->unk00 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)v);
     GASObject_dtor((char*)self);
     if (a2 & 1) {

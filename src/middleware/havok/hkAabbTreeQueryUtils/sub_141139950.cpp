@@ -79,7 +79,7 @@ extern "C" int sub_141139950(const Struct_141139950_tree* tree /* src: GUESS (hi
     const __m128 grow = _mm_add_ps(_mm_set1_ps(radius), cast->halfExtents);
     const __m128 flat = _mm_cmpeq_ps(kVec4_Zero_copy2, direction);
     const __m128 divisor = WithW(_mm_or_ps(_mm_and_ps(flat, kVec4_1_copy3), _mm_andnot_ps(flat, direction)), kVec4_1_copy3);
-    const __m128 inverse = _mm_or_ps(_mm_andnot_ps(flat, FastReciprocal(divisor)), _mm_and_ps(flat, DAT_141a98810));
+    const __m128 inverse = _mm_or_ps(_mm_andnot_ps(flat, FastReciprocal(divisor)), _mm_and_ps(flat, kVec4_HugeInverseOfZero));
 
     while (true) {
         const __m128 upper = _mm_add_ps(Dequantize(node->upper, tree), grow);

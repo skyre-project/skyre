@@ -390,5 +390,5 @@ extern "C" long long sub_1410f26e0(hkgpConvexHull* a1, float a2, int* a3) {
     }
 
     sub_1410f2fa0((char*)a1);
-    return hkgpConvexHull_buildIndices(a1, DAT_141a11ef0, false);
+    return hkgpConvexHull_buildIndices(a1, kFloat_0p99999, false);
 }

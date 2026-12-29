@@ -17,8 +17,8 @@ extern "C" char DAT_141a2a6e0[];  // vtable of GFxStateBag
 extern "C" char DAT_141a2b938[];  // vtable of GFxResource
 
 extern "C" MovieDefObject* sub_140d7d2a0(MovieDefObject* self, unsigned flags) {
-    self->stateBagVtbl = GFxLoader_vftable;
-    self->vtbl = DAT_141a2b938;
+    self->stateBagVtbl = GFxStateBag_vftable;
+    self->vtbl = GFxResource_vftable;
     gfx::FinishDelete(self, flags, sizeof(MovieDefObject));
     return self;
 }

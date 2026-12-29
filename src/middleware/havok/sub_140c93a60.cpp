@@ -3,6 +3,7 @@
 // the triangle, 1 if on an edge or a corner. `feature` may be null.
 #include <stddef.h>
 #include "havok_sphere_agents.h"
+#include "global_names.h"
 
 using namespace hksimd;
 
@@ -84,7 +85,7 @@ extern "C" int sub_140c93a60(const __m128* point, const clib::hkVector4f* vertic
         return kInside;
     }
 
-    const CornerTable before = DAT_141a1b1d8, after = DAT_141a1b1d8 + 2;
+    const CornerTable before = hkpCollideTriangleUtil_vertexToEdgeLut, after = hkpCollideTriangleUtil_vertexToEdgeLut + 2;
     const int action = DAT_141a1b1d0[positive];
     if (action < 0) {
         const int opposite = action + 8;

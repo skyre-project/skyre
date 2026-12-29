@@ -40,8 +40,8 @@ extern "C" void bnet_SharedMutex_ctor(void** lock);  // 1413821d0: InitializeSRW
 extern "C" void bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(bnet::AsyncOperationProxy* self);  // 1412ed570
 
 static __forceinline void Construct(Connection* self, User* user) {
-    self->vtbl = DAT_141b00440;
-    _InterlockedExchangeAdd64(&DAT_143356648, 1);
+    self->vtbl = bnet_NotificationConnection_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_NotificationConnectionCount, 1);
     self->self.object = nullptr;
     self->self.count = nullptr;
     self->vtbl = DAT_141b00448;

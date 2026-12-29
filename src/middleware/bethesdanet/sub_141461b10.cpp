@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::LockedReference::~LockedReference  // src: GUESS (confidence: medium) (sets derived vtable, calls base dtor LockedReference::Reset, restores base vtable, returns it)
 // sub_141461b10: sets derived vtable, calls base dtor sub_141465ce0, restores base vtable, returns it.
 extern "C" void sub_141465ce0(void*);
@@ -6,11 +7,11 @@ extern "C" char DAT_141b1cc40[];
 
 extern "C" void* sub_141461b10(void** a1) {
     try {
-        *a1 = DAT_141b1cc50;
+        *a1 = bnet_AsyncOperationHost_vftable;
         sub_141465ce0(a1);
     } catch (...) {
         throw;
     }
-    *a1 = DAT_141b1cc40;
-    return DAT_141b1cc40;
+    *a1 = bnet_AsyncOperationHost_Base_vftable;
+    return bnet_AsyncOperationHost_Base_vftable;
 }

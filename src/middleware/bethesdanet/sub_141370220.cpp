@@ -2,6 +2,7 @@
 // Destructor: resets vptr, releases callback slot at +0x23028, runs member dtor at +0x21fb8, tail-calls base dtor.
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
@@ -15,7 +16,7 @@ struct MemberGuard {
 }
 
 extern "C" void sub_141370220(Struct_141328320* a1) {
-    a1->unk00 = DAT_141af9da0;
+    a1->unk00 = bnet_Mods_UploadPartRequest_Base_vftable;
     void (*f)(void*) = *(void (**)(void*))(&a1->unk23030);
     if (f)
         f(a1->unk23028);

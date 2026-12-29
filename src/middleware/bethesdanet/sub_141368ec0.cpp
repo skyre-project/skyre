@@ -15,7 +15,7 @@ extern "C" char str_141b0d650[];
 extern "C" void* sub_141368ec0(Struct_14134dc00* self, int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7) {
     try {
         bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-        self->unk00 = DAT_141af5fe0;
+        self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         self->unk23028 = *(void**)a5;
         self->unk23030 = *((void**)a5 + 1);

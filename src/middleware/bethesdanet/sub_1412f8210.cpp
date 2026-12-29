@@ -20,13 +20,13 @@ extern "C" bnet::OwnedPointer* sub_1412f8210(bnet::OwnedPointer* self, void* tar
     if (room >= sizeof(Callable)) {
         self->object = buffer;
         self->deleter = DestroyObject_fd0a0;
-        buffer->vtable = DAT_141ae6c68;
+        buffer->vtable = bnet_std_Functional_UpdateUser_vftable;
         return self;
     }
     bnet::LogFunctorAllocation(sizeof(Callable));
     Callable* callable = (Callable*)g_bnet_ModDetails_dtor_pItem(sizeof(Callable));
     self->object = callable;
-    callable->vtable = DAT_141ae6c68;
+    callable->vtable = bnet_std_Functional_UpdateUser_vftable;
     self->deleter = bnet_DeleteObject_f7d60;
     return self;
 }

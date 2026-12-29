@@ -50,7 +50,7 @@ extern "C" void* sub_1411a3f40(Struct_1411a3f40_a1* a1p, char a2) {
         a1->unk10 = 0;
         a1->unk18 = 0;
     }
-    a1->unk00 = DAT_141ab9490;
+    a1->unk00 = GRenderTarget_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             void* mgr = GMemory_pGlobalHeap;

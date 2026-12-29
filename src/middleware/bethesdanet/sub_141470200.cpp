@@ -166,7 +166,7 @@ extern "C" char* sub_141470200(Struct_141470200_a1* a1, long long* a2, int a3, l
 
     Struct_141470200_sub* sub = (Struct_141470200_sub*)&a1->unk148;
     sub->unk00 = vtbl_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
     sub->unk00 = vtbl_141ae7aa0;
     sub->unk08 = 0;
     sub->unk10 = 0;

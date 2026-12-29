@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::CustomData::Container::`scalar deleting destructor'  // src: GUESS (confidence: medium) (deleting destructor; member dtors at +0x10, vptr store, sized delete if flags&1)
 // sub_141458d10: deleting destructor; member dtors at +0x10, vptr store, sized delete if flags&1.
 
@@ -18,7 +19,7 @@ extern "C" char DAT_141b10480[];
 extern "C" void* sub_141458d10(Struct_141458d10_a1* a1, int a2) {
     bnet_FixedVector_clear_59c40(&a1->unk10);
     std_vector_dtor_59ba0(&a1->unk10);
-    a1->unk00 = DAT_141b10480;
+    a1->unk00 = bnet_CustomData_Value_vftable;
     if ((a2 & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x2830);
     return a1;

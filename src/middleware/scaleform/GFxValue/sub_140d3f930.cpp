@@ -496,6 +496,6 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
     if (a1->pLevel0Def) GFxResource_Release_07fb0((void**)(*(void**)&a1->pLevel0Def));
     GFxMovieRoot_dtor_3f110((long long*)&a1->MovieLevels);
     if (a1->MemContext) RefCountImpl_Release(a1->MemContext);
-    a1->unk10 = GFxLoader_vftable;
+    a1->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
 }

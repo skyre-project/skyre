@@ -29,10 +29,10 @@ struct Manager {
 }
 
 extern "C" void sub_140e13fd0() {
-    if (!DAT_143276810)
+    if (!GThreadList_pRunningThreads)
         return;
 
-    Manager* mgr = (Manager*)DAT_143276810;
+    Manager* mgr = (Manager*)GThreadList_pRunningThreads;
     LockObj* lock = mgr->lock;
     if (WaitForSingleObject(lock->hEvent, INFINITE) == 0) {
         ++lock->count;
@@ -44,7 +44,7 @@ extern "C" void sub_140e13fd0() {
 
     GMutexImpl_Unlock((char*)mgr->lock, mgr->subObj8);
 
-    Manager* volatile ptr = (Manager*)DAT_143276810;
+    Manager* volatile ptr = (Manager*)GThreadList_pRunningThreads;
     ptr = ptr;
     Manager* p = ptr;
     if (p) {
@@ -67,5 +67,5 @@ extern "C" void sub_140e13fd0() {
         }
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);
     }
-    DAT_143276810 = nullptr;
+    GThreadList_pRunningThreads = nullptr;
 }

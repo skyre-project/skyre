@@ -72,7 +72,7 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
     self->unk10 = 0x20001;
     self->unk00 = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    self->unk00 = DAT_141a2aa40;
+    self->unk00 = GFxTask_vftable;
     self->unk14 = 0;
     self->unk00 = DAT_141a2ad28;
     self->unk18 = 0;

@@ -6,6 +6,7 @@
 #include "types/GASFnCall.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
@@ -33,7 +34,7 @@ extern "C" void sub_140da6770(GASFnCall* fnCall) {
     char* pointObject = GASValue_ToObject(v4, (char*)fnCall->Env);
     GASEnvironment* environment = fnCall->Env;
     if (!pointObject) {
-        GASRectangleObject_SetProperties_a9970(v3, (void**)(Struct_140db5180**)&environment->StringContext_pContext, DAT_143276610);
+        GASRectangleObject_SetProperties_a9970(v3, (void**)(Struct_140db5180**)&environment->StringContext_pContext, g_GASRectangle_NaNValues);
         return;
     }
 

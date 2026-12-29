@@ -3,6 +3,7 @@
 #include "types/Struct_14119b590.h"
 #include <math.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void* png_malloc(char* ctx, unsigned size);  // 1411a6f40
 extern "C" unsigned int DAT_141ab8c68[];
@@ -109,7 +110,7 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
         } else {
             for (i = 0; i < num; i++) {
                 ((void**)(ctx->unk2B8))[i] = png_malloc((char*)ctx, 0x200);
-                unsigned int v = ((unsigned int)i * DAT_141ab8c68[shift]) >> 4;
+                unsigned int v = ((unsigned int)i * png_gamma_shift[shift]) >> 4;
                 for (int j = 0; j < 256; j++) {
                     uint16_t val = pow((double)v / 65535.0, g) * 65535.0 + 0.5;
                     ((uint16_t**)(ctx->unk2B8))[i][j] = val;
@@ -123,7 +124,7 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
             ctx->unk2C8 = png_malloc((char*)ctx, num * 8);
             for (i = 0; i < num; i++) {
                 ((void**)(ctx->unk2C8))[i] = png_malloc((char*)ctx, 0x200);
-                unsigned int v = ((unsigned int)i * DAT_141ab8c68[shift]) >> 4;
+                unsigned int v = ((unsigned int)i * png_gamma_shift[shift]) >> 4;
                 for (int j = 0; j < 256; j++) {
                     uint16_t val = pow((double)v / 65535.0, g) * 65535.0 + 0.5;
                     ((uint16_t**)(ctx->unk2C8))[i][j] = val;
@@ -140,7 +141,7 @@ extern "C" void sub_14119b590(Struct_14119b590* ctx) {
             ctx->unk2C0 = png_malloc((char*)ctx, num * 8);
             for (i = 0; i < num; i++) {
                 ((void**)(ctx->unk2C0))[i] = png_malloc((char*)ctx, 0x200);
-                unsigned int v = ((unsigned int)i * DAT_141ab8c68[shift]) >> 4;
+                unsigned int v = ((unsigned int)i * png_gamma_shift[shift]) >> 4;
                 for (int j = 0; j < 256; j++) {
                     uint16_t val = pow((double)v / 65535.0, g) * 65535.0 + 0.5;
                     ((uint16_t**)(ctx->unk2C0))[i][j] = val;

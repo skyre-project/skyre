@@ -54,7 +54,7 @@ extern "C" unsigned long long sub_1412cadf0(unsigned long long unusedArg /* src:
     ((void (*)(unsigned long long, unsigned long long, void*))BSPlatform_LogOperationResult_Stripped)(unk00, unk18, (char*)&callbackParams->unk20);
     void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(unk00);
     if (asyncRequestMap) {
-        Struct_1412cadf0_v8* typedRequest = (Struct_1412cadf0_v8*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_142189c10, 0);
+        Struct_1412cadf0_v8* typedRequest = (Struct_1412cadf0_v8*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentCollection_TypeDescriptor, 0);
         if (typedRequest && typedRequest->unk80) {
             int status = BSPlatform_GetBNetResultFromError(unk18);
             CtxBuf ctxBuf;

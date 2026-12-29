@@ -99,7 +99,7 @@ extern "C" GVClass_141a9ca20* sub_141180c10(GVClass_141a9ca20* self, char flags 
         void* obj20 = (self->unk20);  // src: GUESS (low)
         ((GMemoryHeap*)obj20)->vtbl->Release((GMemoryHeap*)obj20);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    self->unk10 = GFxLoader_vftable;
+    self->unk10 = GFxStateBag_vftable;
     GRefCountImplCore_dtor_f3100(self);
     if (flags & 1) {
         if (!(flags & 4)) {

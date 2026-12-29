@@ -17,7 +17,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GASActionBuffer* sub_140d1d250(GASActionBuffer* self, char flags) {
-    *(void**)self = DAT_141a28cb0;
+    *(void**)self = GASActionBuffer_vftable;
     Struct_140d1c1c0* unk30 = (Struct_140d1c1c0*)self->unk30;
     if (--unk30->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)unk30);

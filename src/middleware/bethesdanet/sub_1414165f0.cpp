@@ -119,11 +119,11 @@ __forceinline void SetErrorText(Struct_1414165f0_self* self, const char* text) {
 }
 
 __forceinline void LogError(const char* text) {
-    if (bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1))
+    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1))
         return;
-    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+    if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
         bnet_Log_BDK_Internal(1, text);
-    if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+    if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
         bnet_ReportLog_bdk_internal(1, text);
 }
 

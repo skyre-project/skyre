@@ -3,6 +3,7 @@
 // sub_140dbcaf0: constructor, base init + vtable setup + zeroed fields + vfunc(+0x68) dispatch; returns this
 #include "types/Struct_140dbcaf0.h"
 #include "types/GASDate.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dbcaf0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,8 +21,8 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 
 extern "C" GASDate* sub_140dbcaf0(GASDate* self, Struct_140dbcaf0* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
-    *(void**)self = DAT_141a35058;
-    self->unk20 = DAT_141a350a0;
+    *(void**)self = GASDate_vftable;
+    self->unk20 = GASDate_vftable_GASObjectInterface;
     self->Date = 0;
     self->Time = 0;
     self->JDate = 0;

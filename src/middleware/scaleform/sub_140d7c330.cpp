@@ -2,6 +2,7 @@
 // Destructor-style ctor/dtor body: resets vtables, detaches member at +0x40, calls virtual +0x10 on member at +0x28.
 #include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "types/GFxMovieDataDef.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d7c330_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -35,8 +36,8 @@ extern "C" char DAT_141a2b938[];
 
 extern "C" void* sub_140d7c330(GFxMovieDataDef* a1) {
     GFxMovieDataDef* p = a1;
-    (*(void**)p) = DAT_141a2ddb8;
-    (((Struct_140d7c330_p_2*)p)->unk20) = DAT_141a2de38;
+    (*(void**)p) = GFxMovieDataDef_vftable;
+    (((Struct_140d7c330_p_2*)p)->unk20) = GFxMovieDataDef_vftable_GFxResourceReport;
     GFxMovieDataDef__LoadTaskData* q = p->pData;
     if ((int)q->LoadState <= 1) {
         *(unsigned char*)&q->LoadingCanceled = 1;
@@ -47,7 +48,7 @@ extern "C" void* sub_140d7c330(GFxMovieDataDef* a1) {
     char* obj = (char*)(*(void**)&p->ResourceKey);
     if (obj)
         (*(void (**)(void*, void*))(*(char**)obj + 0x10))(obj, (((Struct_140d7c330_p_2*)p)->unk30));
-    (((Struct_140d7c330_p_2*)p)->unk20) = DAT_141a2dc28;
-    (*(void**)p) = DAT_141a2b938;
-    return DAT_141a2b938;
+    (((Struct_140d7c330_p_2*)p)->unk20) = GFxResourceReport_vftable;
+    (*(void**)p) = GFxResource_vftable;
+    return GFxResource_vftable;
 }

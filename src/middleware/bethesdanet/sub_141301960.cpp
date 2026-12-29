@@ -52,10 +52,10 @@ extern "C" int sub_141301960(char* String1) {
         else if (!stri(String1, "tr"))
             return 0x10;
         else {
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 3)
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 3)
                     bnet_Log_BDK_Internal((void*)3, "LanguageStringToEnum: Unknown language: %s", String1);
-                if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int))
+                if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)3, "LanguageStringToEnum: Unknown language: %s", String1);
             }
             return 0x11;

@@ -7,6 +7,7 @@
 #include "types/Struct_140ddf870.h"
 #include "types/Struct_140dddd70.h"
 #include "types/GASBitmapFilterCtorFunction.h"
+#include "global_names.h"
 
 namespace {
 // Struct_releaseRef_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -92,7 +93,7 @@ struct Struct_140dddd70_v7 {
 static_assert(sizeof(Struct_140dddd70_v7) == 0x110, "Struct_140dddd70_v7 layout");
 }
 extern "C" char DAT_141a39c88[], DAT_141a39d10[], DAT_141a399a8[], DAT_141a399f0[], DAT_141a39a98[],
-    DAT_141a39ae0[], DAT_141a39b88[], DAT_141a39b90[], DAT_141a39bd8[], DAT_141a39c80[];
+    GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20[], GASPrototype_GASBitmapFilterObject_vftable_108[], GASBitmapFilterProto_vftable[], GASBitmapFilterProto_vftable_20[], GASBitmapFilterProto_vftable_108[];
 extern "C" void GASCFunctionObject_ctor_16080(void* obj, void* ctx, void*);  // 140d16080
 extern "C" void* GASGlobalContext_GetPrototype(void* a2, int v);  // 140d27de0
 extern "C" void GASObject_ctor_10ff0(void* obj, void* ctx);  // 140d10ff0
@@ -153,8 +154,8 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     if (v7) {
         char* v8 = (char*)GASGlobalContext_GetPrototype(a2, 1);
         GASObject_ctor_10ff0(v7, &ctx);
-        v7->unk00 = DAT_141a399a8;
-        v7->unk20 = DAT_141a399f0;
+        v7->unk00 = GASBitmapFilterObject_vftable;
+        v7->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
         v7->unk70 = 0;
         v7->unk74 = 0x40a00000;
         v7->unk78 = 0x40a00000;
@@ -185,13 +186,13 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
         s->unk20 = 0;
         s->unk28 = 0;
         s->unk38 = 0;
-        v7->unk00 = DAT_141a39a98;
-        v7->unk20 = DAT_141a39ae0;
-        s->unk00 = DAT_141a39b88;
+        v7->unk00 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
+        v7->unk20 = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
+        s->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
         GASObject_SetConstMemberRaw(s, v7, &ctx, a1);
-        v7->unk00 = DAT_141a39b90;
-        v7->unk20 = DAT_141a39bd8;
-        s->unk00 = DAT_141a39c80;
+        v7->unk00 = GASBitmapFilterProto_vftable;
+        v7->unk20 = GASBitmapFilterProto_vftable_20;
+        s->unk00 = GASBitmapFilterProto_vftable_108;
         addRef((char*)v7);
     } else {
         v7 = 0;

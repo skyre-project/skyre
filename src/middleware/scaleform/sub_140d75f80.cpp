@@ -24,13 +24,13 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void* sub_140d75f80(void) {
     char* tls = (char*)__readgsqword(0x58);
     Struct_140d75f80_blk* blk = (Struct_140d75f80_blk*)((char**)tls)[(unsigned long long)g_tls_index];
-    if (DAT_143276600 <= blk->unk2A08)
-        return DAT_1420cd890;
-    crt_Init_thread_header(&DAT_143276600);
-    if (DAT_143276600 != -1)
-        return DAT_1420cd890;
-    *(void**)DAT_1420cd890 = DAT_141a2d378;
+    if (GDefaultAcquireInterface_guard <= blk->unk2A08)
+        return g_GDefaultAcquireInterface;
+    crt_Init_thread_header(&GDefaultAcquireInterface_guard);
+    if (GDefaultAcquireInterface_guard != -1)
+        return g_GDefaultAcquireInterface;
+    *(void**)g_GDefaultAcquireInterface = DAT_141a2d378;
     crt_atexit((void (*)(void))sub_1417b1550);
-    crt_Init_thread_footer(&DAT_143276600);
-    return DAT_1420cd890;
+    crt_Init_thread_footer(&GDefaultAcquireInterface_guard);
+    return g_GDefaultAcquireInterface;
 }

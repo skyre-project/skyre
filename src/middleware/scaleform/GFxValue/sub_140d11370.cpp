@@ -29,7 +29,6 @@ extern "C" char DAT_141a28288[];
 extern "C" char DAT_141a28330[];
 
 // sub_140d11370  name: GASObjectProto::GASObjectProto  // src: COMMUNITY (CrashLogger; the code agrees: GASObject base constructor then installs vtables)
-// sub_140d11370  name: GASObjectProto::GASObjectProto  // src: COMMUNITY (CrashLogger; the code agrees: GASObject base constructor then installs vtables)
 extern "C" void* sub_140d11370(GASObjectProto* objectProto, void* stringContext, void* a3) {
     Struct_140d11370_self* self = (Struct_140d11370_self*)objectProto;
     GASObject_ctor_11080(objectProto, stringContext, a3);

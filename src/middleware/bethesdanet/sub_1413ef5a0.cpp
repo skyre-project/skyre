@@ -46,7 +46,7 @@ extern "C" int DAT_1420d5040;  // the internal channel's number
 
 static __forceinline void ReportInvalid(const JsonContext* context) {
     *context->error = kErrorInvalid;
-    const int& channel = g_bnet_ResultFromCoreError_int;
+    const int& channel = g_bnet_LogCategory_BdkInternal;
     if (bnet_Logger_IsMuted(channel, kError))
         return;
     if (bnet::IsLogged(channel, kError))
@@ -57,7 +57,7 @@ static __forceinline void ReportInvalid(const JsonContext* context) {
 
 static __forceinline void ReportNotFound(const JsonContext* context, const char* key) {
     *context->error = kErrorNotFound;
-    const int& channel = g_bnet_ResultFromCoreError_int;
+    const int& channel = g_bnet_LogCategory_BdkInternal;
     if (bnet_Logger_IsMuted(channel, kError))
         return;
     if (bnet::IsLogged(channel, kError))

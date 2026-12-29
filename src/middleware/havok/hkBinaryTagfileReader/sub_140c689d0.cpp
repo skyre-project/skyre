@@ -61,7 +61,7 @@ extern "C" char* sub_140c689d0(Struct_140c689d0_a1* object /* src: GUESS (low) *
 
     if (object->unk50 == (object->unk54 & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&object->unk48, 8);
-    ((void**)object->unk48)[object->unk50] = DAT_1419bfc31;
+    ((void**)object->unk48)[object->unk50] = str_Empty_21;
     ++object->unk50;
 
     if (object->unk50 == (object->unk54 & 0x3FFFFFFF))

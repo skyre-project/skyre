@@ -2,6 +2,7 @@
 // Constructor of the operations of a session. The session is passed by value and released here.
 #include <intrin.h>
 #include "bnet_shared_ptr.h"
+#include "global_names.h"
 
 struct Operation {
     const void* vtbl;                   // 00
@@ -15,9 +16,9 @@ extern "C" volatile long long DAT_1433513f0;  // how many operations there are
 extern "C" msvc::SharedPointer* bnet_User_GetSession_Locked_05930(void* session, msvc::SharedPointer* result);  // 141305930
 
 extern "C" Operation* sub_141303b60(Operation* self, msvc::SharedPointer* session) {
-    self->vtbl = DAT_141ae7a98;
-    _InterlockedIncrement64(&DAT_1433513f0);
-    self->vtbl = DAT_141ae7aa0;
+    self->vtbl = bnet_Operation_CounterBase_vftable;
+    _InterlockedIncrement64(&g_bnet_OperationCount);
+    self->vtbl = bnet_Operation_vftable;
     bnet::CopyShared(&self->session, session);
     bnet_User_GetSession_Locked_05930(session->object, &self->unk18);
     if (session->count)

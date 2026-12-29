@@ -1,6 +1,7 @@
 // name: GASStringCtorFunction::CreateNewObject  // src: SCALEFORM_SDK (slot 15 of GASStringCtorFunction's vtable 141a335f0 in the GFx 3.3.94 library)
 // sub_140db32c0: allocate 0x70-byte object, construct it, run vfunc init chain, return it (or null path)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db32c0_v2: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -66,8 +67,8 @@ extern "C" void** sub_140db32c0(void* a1, Struct_140db32c0_a2* a2) {
         if (r) {
             v5 = (Struct_140db32c0_v5*)r;
             GASObject_ctor_10f50((void**)v5, (char*)a2);
-            ((void**)v5)[0] = DAT_141a33310;
-            *(void**)&v5->unk20 = DAT_141a33358;
+            ((void**)v5)[0] = GASStringObject_vftable;
+            *(void**)&v5->unk20 = GASStringObject_vftable_GASObjectInterface;
             Struct_140db32c0_d* d = (Struct_140db32c0_d*)((Struct_140db32c0_v2*)(*v2))->unk10;
             ((void**)v5)[0xD] = d;
             ++d->unk10;

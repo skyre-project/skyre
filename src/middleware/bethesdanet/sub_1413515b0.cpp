@@ -127,11 +127,11 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* a1, void** a2, Struct_14134
         int err = ((int (*)(char*, const char*, void*))FindJsonMemberDefault)(v7, "platform.response", &respNode);
         if (err) {
             (*(void (**)(char*, const char*))(*(void***)a1 + 6))((char*)a1, "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in CreateReleaseNotesRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CreateReleaseNotesRequest: \"platform.response\" not found");
                 }
             }

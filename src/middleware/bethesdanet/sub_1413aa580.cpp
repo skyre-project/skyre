@@ -18,7 +18,7 @@ extern "C" float sub_1413aa580(Struct_1413aa580_self* self) {
     if ((*(unsigned char (**)(void*))(*(char**)o + 0x30))(o))
         return kFloat_1_copy10;
     float r = self->unk28;
-    if (r > DAT_141869dec)
-        return DAT_141869dec;
+    if (r > kMaxUnfinishedProgress)
+        return kMaxUnfinishedProgress;
     return r;
 }

@@ -10,8 +10,8 @@ extern "C" void GASBitmapFilterObject_dtor(char* a);  // 140ddd750
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" GVClass_141a3af00* sub_140de53e0(GVClass_141a3af00* self, char flags) {
-    *(char**)self = DAT_141a3af00;
-    self->unk20 = DAT_141a3af48;
+    *(char**)self = GASColorMatrixFilterObject_vftable;
+    self->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

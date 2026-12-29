@@ -7,8 +7,8 @@ extern "C" char DAT_141b211e0[];
 
 extern "C" void** sub_14147f170(void** a1) {
     void** r = (void**)g_bnet_ModDetails_dtor_pItem(16);
-    *r = DAT_141b211c0;
+    *r = bnet_std_Functional_SecureSocket_OnTcpConnected_Base_vftable;
     r[1] = *a1;
-    *r = DAT_141b211e0;
+    *r = bnet_std_Functional_SecureSocket_OnTcpConnected_vftable;
     return r;
 }

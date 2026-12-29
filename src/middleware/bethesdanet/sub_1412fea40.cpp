@@ -128,11 +128,11 @@ struct RequestHolder {
 extern "C" void sub_1412fea40(Struct_1412fea40_a1* a1) {
     a1->unkB960 = 1;
 
-    if (!bnet_Logger_IsMuted(DAT_143351354, 1)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)DAT_143351354) <= 1) {
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 1)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkEngineState) <= 1) {
             bnet_Log_BDK_Engine_State((void*)1, "BDK Running");
         }
-        if (bnet_Logger_GoesToReport(1, DAT_143351354)) {
+        if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkEngineState)) {
             bnet_ReportLog_bdk_engine_state((void*)1, "BDK Running");
         }
     }

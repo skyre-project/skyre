@@ -28,7 +28,7 @@ extern "C" Operation* sub_141324660(Operation* result, unsigned long long user, 
     ((bnet::Callback<bnet::OwnedPointer>*)callback.object)->params.userData = (void*)user;
     msvc::SharedPointer session;
     bnet_UserRegistry_Find(&session, user);
-    if (DAT_143358f98 == session.object) {
+    if (g_bnet_Account_NoSession == session.object) {
         bnet_MakeOperation_AndQueueCallback_1f2c0(result, bnet::user_request::kNoSession, &callback);
     } else {
         auto* list = (TaskList*)((char*)bnet_GetGlobalContext()->service + kTaskListOffset);

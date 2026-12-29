@@ -15,7 +15,7 @@ extern "C" GFxImageResource* sub_140df3da0(GFxImageResource* self, char flags) {
     void* imageInfo = self->pImageInfo;
     if (imageInfo)
         GRefCountNTSImpl_Release(imageInfo);
-    *(void**)self = DAT_141a2b938;
+    *(void**)self = GFxResource_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);

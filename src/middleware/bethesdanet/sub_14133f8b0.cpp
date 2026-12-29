@@ -24,7 +24,7 @@ extern "C" unsigned long long bnet_ResultFromCommonError(int status, int code); 
 extern "C" unsigned long long bnet_ResultFromHttpStatus(int status, int code, const void* errorBody);  // 141341ed0: ResultFromHttpStatus
 
 static __forceinline void LogError(LogLevel level, const char* text, int status, int code) {
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, level, text, status, code);
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, level, text, status, code);
 }
 
 extern "C" unsigned long long sub_14133f8b0(int status, int code, const void* errorBody) {

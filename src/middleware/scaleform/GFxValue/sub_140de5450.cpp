@@ -13,12 +13,12 @@ extern "C" char DAT_141a3af00[];
 extern "C" char DAT_141a3af48[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GVClass_141a3b0e8* sub_140de5450(GVClass_141a3b0e8* self, char a2) {
-    *(void**)self = DAT_141a3aff0;
-    self->unk20 = DAT_141a3b038;
-    self->unk108 = DAT_141a3b0e0;
+    *(void**)self = GASPrototype_GASColorMatrixFilterObject_vftable;
+    self->unk20 = GASPrototype_GASColorMatrixFilterObject_vftable_20;
+    self->unk108 = GASPrototype_GASColorMatrixFilterObject_vftable_108;
     GASPrototypeBase_dtor((Rec*)&self->unk108);
-    *(void**)self = DAT_141a3af00;
-    self->unk20 = DAT_141a3af48;
+    *(void**)self = GASColorMatrixFilterObject_vftable;
+    self->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {

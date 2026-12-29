@@ -62,9 +62,9 @@ void* complete(void** self /* src: GUESS (medium) */, void** out /* src: GUESS (
 void report_missing(void** self /* src: GUESS (medium) */, const char* what /* src: GUESS (medium) */,
                     const char* log /* src: GUESS (medium) */) {
     ((ErrorFn)(*(void***)self)[0x30 / 8])(self, what);
-    if (!bnet_Logger_IsMuted(*(int*)g_bnet_ResultFromCoreError_int, 1)) {
-        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(*(unsigned*)g_bnet_ResultFromCoreError_int) <= 1) bnet_Log_BDK_Internal((void*)1, log);
-        if (bnet_Logger_GoesToReport(1, *(int*)g_bnet_ResultFromCoreError_int)) bnet_ReportLog_bdk_internal((void*)1, log);
+    if (!bnet_Logger_IsMuted(*(int*)g_bnet_LogCategory_BdkInternal, 1)) {
+        if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(*(unsigned*)g_bnet_LogCategory_BdkInternal) <= 1) bnet_Log_BDK_Internal((void*)1, log);
+        if (bnet_Logger_GoesToReport(1, *(int*)g_bnet_LogCategory_BdkInternal)) bnet_ReportLog_bdk_internal((void*)1, log);
     }
 }
 }  // namespace

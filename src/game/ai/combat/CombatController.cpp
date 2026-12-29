@@ -524,7 +524,6 @@ bool CombatController::IsSearching() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140561330: checks quest/alias condition on target and reference handles
 // sub_1406cb9d0  name: Character::IsMeleeAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 1 to 5, the melee states)
-// sub_1406cb9d0  name: Character::IsMeleeAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 1 to 5, the melee states)
 bool CombatController::CheckTargetValidity() {
     SKD_FN(140561330);
     if (this->stoppedCombat)

@@ -2,6 +2,7 @@
 // Lets the service work until all jobs have ended, then stops the queue and goes on to the next state.
 #include <intrin.h>
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct JobList {
     struct Vtbl {
@@ -41,7 +42,7 @@ extern "C" void bnet_Network_Update(Engine* self);  // 141348180: lets the servi
 extern "C" bool HasPendingWorkItems(void* workItems);  // 141383070: some are still there
 
 extern "C" void sub_1412fed60(Engine* self) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, "BDK Terminating Jobs");
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, "BDK Terminating Jobs");
     bnet_Network_Update(self);
     Queue* queue = &self->queue;
     JobList* jobs = queue->vtbl->GetJobs(queue);

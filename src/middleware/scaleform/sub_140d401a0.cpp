@@ -49,8 +49,8 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void* sub_140d401a0(Struct_140d401a0_a1* self) {
     self->unk00 = DAT_141a2ab68;
     if ((signed char)((char*)self)[8] >= 0) {
-        self->unk00 = DAT_141a28d18;
-        return DAT_141a28d18;
+        self->unk00 = GASExecuteTag_vftable;
+        return GASExecuteTag_vftable;
     }
     Struct_140d401a0_v2* object = (Struct_140d401a0_v2*)*(void***)((Struct_140d401a0_a1_2*)self)->unk09;
     if (object) {
@@ -70,9 +70,9 @@ extern "C" void* sub_140d401a0(Struct_140d401a0_a1* self) {
         }
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->unk00);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
-        self->unk00 = DAT_141a28d18;
-        return DAT_141a28d18;
+        self->unk00 = GASExecuteTag_vftable;
+        return GASExecuteTag_vftable;
     }
-    self->unk00 = DAT_141a28d18;
-    return DAT_141a28d18;
+    self->unk00 = GASExecuteTag_vftable;
+    return GASExecuteTag_vftable;
 }

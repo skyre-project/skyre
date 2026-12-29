@@ -2,6 +2,7 @@
 // sub_141378020: cloned from sub_141377ee0 (same instruction shape; address references re-pointed by shapeclone.py)
 // Ctor-like: vtbl1 store, sub_141376c50 call, optional cleanup callback, vtbl2 store; returns this.
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" void bnet_DownloadRequest_ctor_76c50(void** self, void* a2, void* a3);  // 141376c50
 extern "C" char DAT_141afbab8[];
@@ -23,8 +24,8 @@ extern "C" void** sub_141378020(void** self, void* download /* src: GUESS (mediu
         CleanupHolder h;
         void* r = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &h.val);
         bnet_DownloadRequest_ctor_76c50(self, download, r);
-        self[0] = DAT_141afbab8;
+        self[0] = bnet_PlainRequest_void_t_Base_vftable;
     }
-    self[0] = DAT_141afbb40;
+    self[0] = bnet_PlainRequest_void_t_vftable;
     return self;
 }

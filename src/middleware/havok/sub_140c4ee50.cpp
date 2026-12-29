@@ -3,6 +3,7 @@
 // nothing to write.
 #include <intrin.h>
 #include "havok_spline_data.h"
+#include "global_names.h"
 
 extern "C" void hkaSplineCompressedAnimation_writeZeros(int count, clib::hkArrayOf<uint8_t>* data);  // 140c4ec20: writeZeros
 extern "C" void hkaSplineCompressedAnimation_writeAlignQuaternion(int quantization, clib::hkArrayOf<uint8_t>* data);  // 140c4ecf0: writeAlignQuaternion
@@ -20,10 +21,10 @@ extern "C" void sub_140c4ee50(hkaSplineCompressedAnimation* self, uint8_t mask, 
     constexpr uint8_t kIsConstant = 0x0F;
     if (mask & kIsSpline) {
         hkaSplineCompressedAnimation_writeAlignQuaternion(quantization, &self->data);
-        const int packedBytes = DAT_141a15d98[quantization];
+        const int packedBytes = hkaSplineCompressedAnimation_bytesPerQuaternion_size[quantization];
         for (int i = 0; i <= lastPoint; ++i) WritePacked(self, quantization, packedBytes, points->items[i]);
     } else if (mask & kIsConstant) {
         hkaSplineCompressedAnimation_writeAlignQuaternion(quantization, &self->data);
-        WritePacked(self, quantization, DAT_141a15d98[quantization], *mean);
+        WritePacked(self, quantization, hkaSplineCompressedAnimation_bytesPerQuaternion_size[quantization], *mean);
     }
 }

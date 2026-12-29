@@ -1,6 +1,7 @@
 // name: GEvent::~GEvent  // src: SCALEFORM_SDK (matching code (stage callgraph, score 0.824))
 // Destructor: sets vptrs, destroys members at +0x50 and +0x28, then tail-calls base dtor sub_140d74ab0.
 #include "types/GVClass_141a2d3c0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d749c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,6 +24,6 @@ extern "C" void sub_140d749c0(GVClass_141a2d3c0* self) {
     self->unk18 = DAT_141a2d3d8;
     GWaitConditionImpl_dtor(((Struct_140d749c0_self*)self)->unk50);
     GMutex_dtor(((Struct_140d749c0_self*)self)->unk28);
-    self->unk18 = DAT_141a2d350;
+    self->unk18 = GAcquireInterface_vftable;
     GWaitable_dtor(self);
 }

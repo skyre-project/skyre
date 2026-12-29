@@ -247,7 +247,7 @@ void Main_LoadIniFile(char* path);
 void DumpUserName(const char* className);
 void* GarbageCollector_ctor_4d900(void*);
 void* sub_140648cf0(void*);
-void* sub_140605670(void*);
+void* DownloadAll_ctor(void*);
 void* ScriptEventSource_ctor(void*);
 void* sub_140a67f20(void*);
 void* sub_14060fc00(void*);
@@ -697,7 +697,7 @@ bool Main::Init_140652ab0() {
     EmptyFunction_b0d30();
     if (!g_pGarbageCollector) g_pGarbageCollector = GarbageCollector_ctor_4d900(g_GarbageCollector);
     if (!g_GlobalSingleton_ctor_ptr) g_GlobalSingleton_ctor_ptr = sub_140648cf0(g_GlobalSingleton);
-    if (!g_InitSingletonObject_ptr) g_InitSingletonObject_ptr = sub_140605670(g_Main_Init_data_17);
+    if (!g_pDownloadAll) g_pDownloadAll = DownloadAll_ctor(g_Main_Init_data_17);
     if (!g_pInstalledContent) g_pInstalledContent = ScriptEventSource_ctor(g_InstalledContent);
     if (!g_Main_Init_ptr) g_Main_Init_ptr = sub_140a67f20(g_SingletonManager);
     if (!g_Main_ptr) g_Main_ptr = sub_14060fc00(g_Main_Init_data_16);

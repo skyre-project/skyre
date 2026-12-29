@@ -197,7 +197,7 @@ extern "C" void sub_140d64a60(unsigned* a1, Struct_140d64a60_a2* a2, unsigned sh
                     unsigned idx = tag - 0x3e8;
                     fn = idx > 9 ? 0 : ((void**)g_GFx_ApplyAlphaBleed_data)[idx];
                 } else {
-                    fn = ((void**)DAT_1420ce060)[tag];
+                    fn = ((void**)GFx_SWF_TagLoaderTable)[tag];
                 }
                 if (fn)
                     ((void (*)(char*, unsigned*))fn)((char*)a2, v37);

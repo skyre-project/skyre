@@ -9,7 +9,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140e55b20(GVClass_141a3f538* self /* src: EXE (the objects of vtable 141a3f538 this stores) */, char flags) {
-    self->__vftable = DAT_141a3f538;
+    self->__vftable = GFxASCSSFileLoader_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if (flags & 1) {
         if (!(flags & 4)) {

@@ -10,6 +10,7 @@
 #include "types/GASMouseCtorFunction.h"
 #include "types/GASValue.h"
 #include "types/GASCFunctionObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dc1600_a: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -216,8 +217,8 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         Struct_140dc1600_v16* prototype = (Struct_140dc1600_v16*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0(pthis, (void**)&stringContext);
-        pthis->unk00 = DAT_141a35bc0;
-        pthis->unk20 = DAT_141a35c08;
+        pthis->unk00 = GASMouse_vftable;
+        pthis->unk20 = GASMouse_vftable_GASObjectInterface;
         if (pthis->unk30 == 0) {
             unsigned char mode = 3;
             Var tag;
@@ -237,9 +238,9 @@ extern "C" GASFunctionRef* sub_140dc1600(GASFunctionRef* functionRef, Struct_140
         pthis->unk88 = 0;
         pthis->unk90 = 0;
         pthis->unkA0 = 0;
-        pthis->unk00 = DAT_141a35cb0;
-        pthis->unk20 = DAT_141a35cf8;
-        pthis->unk68 = DAT_141a35da0;
+        pthis->unk00 = GASPrototype_GASMouse_GASEnvironment_vftable;
+        pthis->unk20 = GASPrototype_GASMouse_GASEnvironment_vftable_20;
+        pthis->unk68 = GASPrototype_GASMouse_GASEnvironment_vftable_68;
         GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&stringContext, functionRef);
         unsigned char b1 = 1;
         pthis->unk00 = DAT_141a35da8;

@@ -65,14 +65,14 @@ extern "C" long long sub_141128c20(__m128* a1, Struct_141128c20_a2* planes /* sr
                     int unk14 = out.i1;
                     int unk10 = out.i0;
                     __m128 endProduct = _mm_mul_ps(_mm_sub_ps(*lineEnd, intersection), *(__m128*)(*(char**)planes + offset));
-                    if (hsum3(endProduct) > *(float*)DAT_1419e3fa0) {
+                    if (hsum3(endProduct) > *(float*)kNegFloatEpsilon) {
                         *lineEnd = intersection;
                         ((Struct_141128c20_a5*)lineEnd)->unk10 = unk10;
                         ((Struct_141128c20_a5*)lineEnd)->unk14 = unk14;
                         ((Struct_141128c20_a5*)lineEnd)->unk18 = unk18;
                     }
                     __m128 startProduct = _mm_mul_ps(_mm_sub_ps(*lineStart, intersection), *(__m128*)(*(char**)planes + offset));
-                    if (hsum3(startProduct) > *(float*)DAT_1419e3fa0) {
+                    if (hsum3(startProduct) > *(float*)kNegFloatEpsilon) {
                         *lineStart = intersection;
                         ((Struct_141128c20_a5*)lineStart)->unk10 = unk10;
                         ((Struct_141128c20_a5*)lineStart)->unk14 = unk14;

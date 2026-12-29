@@ -170,11 +170,11 @@ extern "C" char sub_141306510(SharedPtr* a1) {
     tmp.ptr = v1->ptr;
     tmp.rep = r2;
 
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
 
     ReqObj req;
-    req.vtbl = DAT_141ae7a98;
-    req.vtbl = DAT_141ae7aa0;
+    req.vtbl = bnet_Operation_CounterBase_vftable;
+    req.vtbl = bnet_Operation_vftable;
     req.ptr = nullptr;
     req.rep = nullptr;
 

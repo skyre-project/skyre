@@ -112,13 +112,13 @@ extern "C" char sub_140a8cae0(char* a1) {
 #define CUR() ((JVal*)GetLastSegmentedElement(a1))
 #define BEGIN (*(const char**)&((Struct_140a8cae0_a1*)a1)->unk70)
 #define CURRENT (*(const char**)&((Struct_140a8cae0_a1*)a1)->unk80)
-    int depth = DAT_14325a800;
+    int depth = Json_stackDepth_g;
     if (depth >= 0x3E8) {
         JStr msg;
         std_string_ctor_0cb60((long long*)&msg, "Exceeded stackLimit in readValue().");
         Json_throwLogicError(&msg);
     }
-    DAT_14325a800 = depth + 1;
+    Json_stackDepth_g = depth + 1;
 
     Tok tok;
     if (((Struct_140a8cae0_a1*)a1)->unkB8) {
@@ -246,7 +246,7 @@ extern "C" char sub_140a8cae0(char* a1) {
         *(const char**)&((Struct_140a8cae0_a1*)a1)->unk88 = CURRENT;
         ((Struct_140a8cae0_a1*)a1)->unk90 = (char*)CUR();
     }
-    DAT_14325a800 -= 1;
+    Json_stackDepth_g -= 1;
     return ok;
 #undef CUR
 #undef BEGIN

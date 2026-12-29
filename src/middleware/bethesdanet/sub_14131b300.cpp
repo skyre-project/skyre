@@ -15,7 +15,7 @@ extern "C" void** sub_14131b300(void* a1, void** out /* src: GUESS (medium) */) 
     } catch (...) {
         throw;
     }
-    *memory = DAT_141aea390;
+    *memory = bnet_GogExternalAuthInfo_vftable;
     *out = memory;
     out[1] = (void*)bnet_DeleteObject_1a490;
     return out;

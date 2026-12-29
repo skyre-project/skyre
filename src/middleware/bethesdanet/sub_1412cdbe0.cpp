@@ -3,6 +3,7 @@
 // passed by value and released here.
 #include "bs_mod_categories.h"
 #include "msvc_shared_ptr.h"
+#include "global_names.h"
 
 struct KnownCategory {
     BSString name;                      // 00
@@ -21,7 +22,7 @@ extern "C" void sub_1412ccb50(const ModCategories* self);  // gives them the nam
 extern "C" void sub_1412cdbe0(Capture* self, int error, msvc::SharedPointer* answer) {
     bool isRead = error == 0 && BSPlatform_CategoryTranslations_Load(self->categories, (const Answer*)answer->object);
     if (!isRead) {
-        for (const KnownCategory* known = DAT_143356180; (long long)known < (long long)DAT_143356360; ++known) {
+        for (const KnownCategory* known = g_DefaultModCategories; (long long)known < (long long)g_bnet_bAllocatorSet; ++known) {
             const char* key = TextOf(known->key.text);
             const char* name = TextOf(known->name.text);
             ModCategories* categories = self->categories;

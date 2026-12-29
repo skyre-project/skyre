@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASCFunctionObject::GASCFunctionObject  // src: SCALEFORM_SDK (called from a matched function 0.846, 1 matched callees agree; declared GASCFunctionObject::GASCFunctionObject(GASStringContext *))
 // sub_140d16040: ctor - base init via sub_140d10ff0, set vptr, zero +0x68, store +0x20 table, return this
 
@@ -19,7 +20,7 @@ extern "C" char DAT_141a285e0[];
 extern "C" Obj* sub_140d16040(Obj* self, void** src) {
     GASObject_ctor_10ff0(self, src);
     ((Struct_140d16040_self*)self)->unk68 = 0;
-    *(void**)self = DAT_141a28558;
-    ((Struct_140d16040_self*)self)->unk20 = DAT_141a285e0;
+    *(void**)self = GASCFunctionObject_vftable;
+    ((Struct_140d16040_self*)self)->unk20 = GASCFunctionObject_vftable_GASObjectInterface;
     return self;
 }

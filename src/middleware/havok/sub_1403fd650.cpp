@@ -77,9 +77,9 @@ extern "C" void sub_1403fd650() {
     Struct_1403fd650_q* q = (Struct_1403fd650_q*)v2->heap->blockAlloc(0x10);
     q->unk08 = 0x1ffff;
     q->unk00 = HavokStreambufFactory_vftable;
-    if (DAT_14325a8a0)
-        RefCountedObject_Release(DAT_14325a8a0);
-    DAT_14325a8a0 = q;
+    if (hkSingleton_hkFileSystem_s_instance)
+        RefCountedObject_Release(hkSingleton_hkFileSystem_s_instance);
+    hkSingleton_hkFileSystem_s_instance = q;
 
     char Buffer[296];
     GetCurrentDirectoryA(0x104, Buffer);

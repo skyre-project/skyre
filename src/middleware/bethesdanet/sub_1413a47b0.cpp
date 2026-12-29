@@ -81,8 +81,8 @@ __forceinline void Destroy(UserOperation* operation) {
         operation->user.count->Release();
     if (operation->session.count)
         operation->session.count->Release();
-    operation->vtbl = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, -1);
+    operation->vtbl = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1);
 }
 
 // The callback for the HTTP answer: no operation, answer or error yet.
@@ -110,9 +110,9 @@ extern "C" LegalDocumentsRequest* sub_1413a47b0(LegalDocumentsRequest* self, msv
                                                 void** list, bnet::OwnedPointer* callback) {
     bnet_StepsOperation_ctor(self);
     bnet_Subscription_ctor(&self->operation);
-    self->vtbl = DAT_141b02548;
-    self->taskOwnerVtbl = DAT_141b02598;
-    self->operation.vtbl = DAT_141b025a8;
+    self->vtbl = bnet_Legal_ListUnacceptedLegalDocumentsRequest_vftable;
+    self->taskOwnerVtbl = bnet_Legal_ListUnacceptedRequest_vftable_for_IJobCollection;
+    self->operation.vtbl = bnet_Legal_ListUnacceptedRequest_vftable_for_Observable;
     self->list = *list;
     self->callback = *callback;
     callback->object = nullptr;

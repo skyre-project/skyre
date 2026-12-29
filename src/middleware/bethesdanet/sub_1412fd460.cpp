@@ -1,6 +1,7 @@
 // name: bnet::Engine::Pump  // src: EXE (its message: "BDK Pump() Recurse [%d] detected")
 // Lets the service do its work. A callback may call this again; from the third level on a warning is logged.
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Service;
 struct Engine {
@@ -15,10 +16,10 @@ extern "C" void bnet_ReportLog_bdk_engine_state(int level, const char* text, ...
 extern "C" void bnet_Service_Update(Service* self);  // 1412fd140
 
 extern "C" void sub_1412fd460(Engine* self) {
-    ++DAT_143356638;
-    if (DAT_143356638 > 2)
-        bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 3, "BDK Pump() Recurse [%d] detected", DAT_143356638);
+    ++g_bnet_PumpDepth;
+    if (g_bnet_PumpDepth > 2)
+        bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 3, "BDK Pump() Recurse [%d] detected", g_bnet_PumpDepth);
     if (self->service)
         bnet_Service_Update(self->service);
-    --DAT_143356638;
+    --g_bnet_PumpDepth;
 }

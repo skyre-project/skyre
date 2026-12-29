@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASBitmapDataProto::GASBitmapDataProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASBitmapDataProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dac390: constructs object a1 (vtables at +0/+0x20/+0x78, refcounted ptr at +0x30), runs two init helpers.
@@ -75,15 +76,15 @@ extern "C" char* sub_140dac390(Struct_140dac390_a1* self, void** stringContext /
     unsigned char buffer[32];
     unsigned char flags;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a32270;
-    self->unk20 = DAT_141a322b8;
+    self->unk00 = GASBitmapData_vftable;
+    self->unk20 = GASBitmapData_vftable_GASObjectInterface;
     self->unk68 = 0;
     self->unk70 = 0;
     if (!self->unk30) {
         char* p3 = (char*)*stringContext + 0x280;
         flags = 3;
         buffer[0] = 0xa;
-        (*(void (**)(char*, void**, char*, unsigned char*, unsigned char*))((Struct_140dac390_DAT_141a322b8*)DAT_141a322b8)->unk50)((char*)&self->unk20, stringContext, p3, buffer, &flags);
+        (*(void (**)(char*, void**, char*, unsigned char*, unsigned char*))((Struct_140dac390_DAT_141a322b8*)GASBitmapData_vftable_GASObjectInterface)->unk50)((char*)&self->unk20, stringContext, p3, buffer, &flags);
         GASValue_dtor((char*)buffer);
     }
     if (pprototype)

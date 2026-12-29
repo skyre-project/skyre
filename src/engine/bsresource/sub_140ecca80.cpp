@@ -9,7 +9,6 @@ struct Struct_140ecca80_entry12 {
 };
 static_assert(sizeof(Struct_140ecca80_entry12) == 0x10, "Struct_140ecca80_entry12 layout");
 }
-// sub_140ecca80  name: BTree::ShiftEntriesUp  // src: GUESS (confidence: medium) (memmoves tail of 12-byte and 8-byte arrays up one slot; sole named caller is BTree::InsertEntry)
 // sub_140ecca80: shift tail elements up by one slot: memmove over the 12-byte
 // array and the 8-byte array (count = param_3 - param_2). Invalid-parameter path
 // sets errno = EINVAL and calls _invalid_parameter_noinfo.

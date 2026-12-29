@@ -3,6 +3,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a33310.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 struct Struct_140db2da0_v4;
@@ -42,8 +43,8 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 
 extern "C" void** sub_140db2da0(GVClass_141a33310* self, GASEnvironment* environment /* src: GUESS (medium) */) {
     GASObject_ctor_10f50((void**)self, environment);
-    ((void**)self)[0] = DAT_141a33310;
-    self->unk20 = DAT_141a33358;
+    ((void**)self)[0] = GASStringObject_vftable;
+    self->unk20 = GASStringObject_vftable_GASObjectInterface;
     Struct_140db2da0_v4* unk10 = ((Struct_140db2da0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk10;
     self->unk68 = unk10;
     ++unk10->unk10;

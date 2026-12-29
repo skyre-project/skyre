@@ -101,7 +101,7 @@ extern "C" unsigned long long sub_1412a5cf0(void* a1, StdFunc* a2) {
     unsigned long long result = ~0ull;
 
     Struct_1412a5cf0_p0* p0 = (Struct_1412a5cf0_p0*)*(void**)a1;
-    if (p0 && *(unsigned char*)&p0->unk0A != 0 && bnet_Account_IsLoggedIn(DAT_1433516e0)) {
+    if (p0 && *(unsigned char*)&p0->unk0A != 0 && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         CallbackFrame cb;
         cb.callable_vft = vtbl_141ad8b80;
         cb.fn_ptr = &cb.callable_vft;
@@ -119,7 +119,7 @@ extern "C" unsigned long long sub_1412a5cf0(void* a1, StdFunc* a2) {
         cb.vft = vtbl_141ad8310;
 
         ReqResult req;
-        sub_141325c60(&req, DAT_1433516e0, *((int*)a1 + 2), &cb);
+        sub_141325c60(&req, g_BSPlatform_BNetUser, *((int*)a1 + 2), &cb);
 
         void (*inner_dtor)(void*) = (void (*)(void*))((unsigned long long*)&cb.f_d0)[1];
         if (inner_dtor) {

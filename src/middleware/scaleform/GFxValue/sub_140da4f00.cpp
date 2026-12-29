@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a31270.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140da4f00_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -33,8 +34,8 @@ extern "C" char* sub_140da4f00(void* self, GASEnvironment* environment) {
     GVClass_141a31270* colorTransform = (GVClass_141a31270*)result;
     if (result) {
         GASObject_ctor_10f50((void**)colorTransform, environment);
-        *(void**)colorTransform = DAT_141a31270;
-        colorTransform->unk20 = DAT_141a312b8;
+        *(void**)colorTransform = GASColorTransformObject_vftable;
+        colorTransform->unk20 = GASColorTransformObject_vftable_GASObjectInterface;
         GRenderer_Cxform_ctor((char*)((Struct_140da4f00_v4*)colorTransform)->unk68);
         char* v5 = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x10);
         GASObject_Set_proto(&colorTransform->unk20, (long long*)&environment->StringContext_pContext, v5);

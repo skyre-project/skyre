@@ -58,10 +58,10 @@ extern "C" unsigned long long* sub_1414603d0(Struct_1414603d0_a1* a1, Struct_141
         unsigned long long src = (unsigned long long)&a2->unk20;
         if (src == 0) {
             if (len) {
-                if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 3)
                         bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
-                    if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+                    if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
                         bnet_ReportLog_bdk_memory(3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr);
                 }
             }

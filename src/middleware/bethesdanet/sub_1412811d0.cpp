@@ -56,17 +56,17 @@ extern "C" char* sub_1412811d0(char* self, Struct_1412811d0_other* other) {
         }
     } else if (n) {
         bool r;
-        EHC(r = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3));
+        EHC(r = bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3));
         if (!r) {
             bool b;
             EHC(b = bnet_Logger_IsStarted());
             if (b) {
                 int lvl;
-                EHC(lvl = (int)bnet_Logger_GetCategoryLevel((char*)(u64)g_BSPlatform_BNet_FillContentInfo_index));
+                EHC(lvl = (int)bnet_Logger_GetCategoryLevel((char*)(u64)g_bnet_LogCategory_BdkMemory));
                 if (lvl <= 3) EHC(bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr));
             }
             bool c;
-            EHC(c = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index));
+            EHC(c = bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory));
             if (c) EHC(bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr));
         }
     }

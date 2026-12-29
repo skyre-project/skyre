@@ -24,7 +24,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140df16d0(Struct_140df16d0_self* a1, char a2) {
     Struct_140df16d0_self* self = a1;
-    self->unk00 = DAT_141a3bc70;
+    self->unk00 = GFxMeshCacheManager_vftable;
     void* p = self->unk30;
     if (p) {
         ListNode_Remove(p);

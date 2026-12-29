@@ -41,7 +41,7 @@ extern "C" void* sub_140dd35a0(GFxIMEManager* a1) {
     self->unk10 = 0x1b;
     self->unk00 = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    self->unk00 = DAT_141a389d0;
+    self->unk00 = GFxIMEManager_vftable;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140dd35a0_p* p = (Struct_140dd35a0_p*)mm->vtbl->Alloc_A(mm, 0x30, 0);
     if (p) {

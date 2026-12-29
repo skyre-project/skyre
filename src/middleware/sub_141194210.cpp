@@ -74,7 +74,7 @@ extern "C" unsigned long long sub_141194210(Struct_141193720* self, unsigned lon
         unsigned int blockSize = (unk18 + 1) << (unsigned char)minAlignShift;
         Size = blockSize;
         if (v12 > blockSize) {
-            void* memory = GHeapAllocEngine_Alloc_93770(self, v12, 1ULL << (unsigned char)((unsigned char)minAlignShift + (unsigned char)((const int*)DAT_141ab79e0)[unk18]));
+            void* memory = GHeapAllocEngine_Alloc_93770(self, v12, 1ULL << (unsigned char)((unsigned char)minAlignShift + (unsigned char)((const int*)kGHeapTinyAlignSizeIndex)[unk18]));
             void* resizedMemory = memory;
             if (memory) {
                 if (blockSize < v12) v12 = blockSize;

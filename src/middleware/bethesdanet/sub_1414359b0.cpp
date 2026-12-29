@@ -2,6 +2,7 @@
 // Makes an operation of a session: keeps the session and a copy of the callback, which gets the operation's number.
 #include "bnet_b_async_operation.h"
 #include "bnet_shared_ptr.h"
+#include "global_names.h"
 
 struct Callback;
 struct CallbackVtbl {
@@ -30,8 +31,8 @@ extern "C" char DAT_141b16500[];
 extern "C" SessionOperation* sub_1414359b0(SessionOperation* self, msvc::SharedPointer* session, void* const* unk50, const Callback* callback) {
     bnet::ConstructBase(&self->base);
     bnet::Construct(&self->base.async);
-    self->base.vtbl = DAT_141b164c8;
-    self->base.async.vtbl = DAT_141b16500;
+    self->base.vtbl = bnet_TerminateNotificationsOperation_vftable;
+    self->base.async.vtbl = bnet_TerminateNotificationsOperation_vftable_for_Observable;
     bnet::CopyShared(&self->session, session);
     self->unk50 = *unk50;
     callback->vtbl->MakeCopy(callback, &self->callback);

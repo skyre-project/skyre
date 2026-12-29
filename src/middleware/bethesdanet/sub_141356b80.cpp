@@ -2,6 +2,7 @@
 // sub_141356b80: destructor – vptr store, callback release at +0x23028/+0x23030, member dtor +0x21fb8, base dtor tail-call.
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 extern "C" char DAT_141af4878[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
@@ -14,7 +15,7 @@ struct MemberGuard {
 extern "C" void sub_141356b80(Struct_141328320* self) {
     {
         MemberGuard g{(void**)&self->unk21FB8};
-        self->unk00 = DAT_141af4878;
+        self->unk00 = bnet_Mods_LookupContentRequest_Base_vftable;
         void (*f)(void*) = *(void (**)(void*))(&self->unk23030);
         if (f)
             f(self->unk23028);

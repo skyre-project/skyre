@@ -32,9 +32,9 @@ extern "C" char DAT_141b10678[];
 
 extern "C" void* sub_1414093c0(Struct_1414093c0_a1* a1) {
     Struct_1414093c0_r* r = (Struct_1414093c0_r*)g_bnet_ModDetails_dtor_pItem(0x18);
-    r->unk00 = DAT_141b10480;
+    r->unk00 = bnet_CustomData_Value_vftable;
     _ReadWriteBarrier();
-    r->unk00 = DAT_141b10678;
+    r->unk00 = bnet_CustomData_UInt64Value_vftable;
     r->unk08 = a1->unk08;
     r->unk10 = a1->unk10;
     return r;

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::BSAsyncRequestMap::Remove  // src: GUESS (confidence: medium) (takes the request of a key out of the global map under its lock and destroys it)
 // sub_1412b2ef0 -- erase `key` from the global ordered map under its critical section: destroy the
 // stored object (virtual deleting dtor, flag 1), compute the in-order successor (kept by the
@@ -23,7 +24,7 @@ extern "C" TNode* std_Tree_Extract_b3c30(void*, TNode*);  // 1412b3c30
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 namespace {
 __forceinline TNode* lower_bound(unsigned long long key) {
-    TNode* head = DAT_1433516e8;
+    TNode* head = g_BSAsyncRequestMap;
     TNode* best = head;
     TNode* n = head->parent;
     while (!n->isnil) {
@@ -60,18 +61,18 @@ __forceinline TNode* Next(TNode* p) {
 }
 }
 extern "C" unsigned int sub_1412b2ef0(unsigned long long key) {
-    EnterCriticalSection(DAT_1433516f8);
+    EnterCriticalSection(g_BSAsyncRequestMap_Lock);
     bool removed = false;
     TNode* it = lower_bound(key);
-    if (it != DAT_1433516e8) {
+    if (it != g_BSAsyncRequestMap) {
         void** v = (void**)it->val;
         if (v != 0) ((void (*)(void*, int))(*(void***)v)[0])(v, 1);
         TNode* nx = Next(it);
         (void)nx;
-        TNode* node = std_Tree_Extract_b3c30(&DAT_1433516e8, it);
+        TNode* node = std_Tree_Extract_b3c30(&g_BSAsyncRequestMap, it);
         operator_delete_sized(node, 0x30);
         removed = true;
     }
-    LeaveCriticalSection(DAT_1433516f8);
+    LeaveCriticalSection(g_BSAsyncRequestMap_Lock);
     return (bool)(removed);
 }

@@ -10,7 +10,7 @@ extern "C" void GString_ctor_fc9d0(void*);  // 140cfc9d0
 extern "C" void* sub_140df7540(GFxLoadStates* a1) {
     (*(void**)a1) = GRefCountImplCore_vftable;
     a1->RefCount = 1;
-    (*(void**)a1) = DAT_141a3c2f8;
+    (*(void**)a1) = GFxLoadStates_vftable;
     a1->pBindStates = 0;
     a1->pLog = 0;
     a1->pParseControl = 0;

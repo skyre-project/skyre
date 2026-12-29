@@ -67,15 +67,15 @@ __forceinline void PushArr(char* a1, void* v) {
 extern "C" unsigned char* sub_140b97c10(hkpHavokSnapshot__ConvertListener* self, void** objectPtr /* src: GUESS (medium) */, void** classPtr /* src: GUESS (medium) */) {
     char isSubclass;
     unsigned char* result;
-    if (*hkClass_isSuperClass(DAT_143271520, &isSubclass, *classPtr) && *classPtr != (void*)DAT_143271620) {
+    if (*hkClass_isSuperClass(hkpMeshShapeClass, &isSubclass, *classPtr) && *classPtr != (void*)hkpStorageMeshShapeClass) {
         void* v6 = *objectPtr;
         hkpStorageMeshShape* storageMeshShape = hkpStorageMeshShape_ctor_28510(NewObj(0x90), v6);
         PushArr((char*)self, storageMeshShape);
         *objectPtr = storageMeshShape;
-        *classPtr = DAT_143271620;
+        *classPtr = hkpStorageMeshShapeClass;
     }
-    if (!*hkClass_isSuperClass(DAT_143271790, &isSubclass, *classPtr) || *classPtr == (void*)DAT_143271960) {
-        result = hkClass_isSuperClass(DAT_143262830, &isSubclass, *classPtr);
+    if (!*hkClass_isSuperClass(hkpExtendedMeshShapeClass, &isSubclass, *classPtr) || *classPtr == (void*)hkpStorageExtendedMeshShapeClass) {
+        result = hkClass_isSuperClass(hkpSampledHeightFieldShapeClass, &isSubclass, *classPtr);
         if (*result) {
             void* heightField = *objectPtr;
             if (((unsigned char*)heightField)[0x2D] != 2)
@@ -103,6 +103,6 @@ extern "C" unsigned char* sub_140b97c10(hkpHavokSnapshot__ConvertListener* self,
     PushArr((char*)self, storageExtendedMeshShape);
     result = (unsigned char*)((ArrData*)&self->objects)->data;
     *objectPtr = storageExtendedMeshShape;
-    *classPtr = DAT_143271960;
+    *classPtr = hkpStorageExtendedMeshShapeClass;
     return result;
 }

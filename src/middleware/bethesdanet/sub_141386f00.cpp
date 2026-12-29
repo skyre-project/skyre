@@ -37,7 +37,7 @@ struct OperationQueue {
     OperationTarget target;             // 18
 };
 extern "C" char DAT_141afdfb0[];  // vtable of the proxy
-extern "C" Operation* bnet_SessionOperation_ctor(void* memory, msvc::SharedPointer* session);  // 141386490: constructor
+extern "C" Operation* bnet_UserProcessor_ctor_86490(void* memory, msvc::SharedPointer* session);  // 141386490: constructor
 extern "C" void bnet_DeleteTask_860c0(void* operation);  // 1413860c0: deletes it
 
 static __forceinline void Construct(OperationProxy* self, LinkedPart* target) {
@@ -56,7 +56,7 @@ extern "C" OperationProxy* sub_141386f00(OperationQueue* self, OperationProxy* r
     void* memory = g_bnet_ModDetails_dtor_pItem(sizeof(Operation));
     msvc::SharedPointer share;
     bnet::CopyShared(&share, session);
-    Operation* operation = bnet_SessionOperation_ctor(memory, &share);
+    Operation* operation = bnet_UserProcessor_ctor_86490(memory, &share);
     Construct(result, operation ? &operation->linked : nullptr);
     bnet::OwnedPointer owner = {operation, bnet_DeleteTask_860c0};
     self->target.vtbl->Add(&self->target, &owner);

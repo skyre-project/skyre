@@ -164,11 +164,11 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* a1, unsigned lo
         if (FindJsonMemberDefault(jsonRoot, "platform.response", &respNode)) {
             (*reinterpret_cast<void (**)(unsigned long long*, const char*)>(*a1 + 0x30))(
                 a1, "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_ResultFromCoreError_int)))) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
                     bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in GetContentRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in GetContentRequest: \"platform.response\" not found");
                 }
             }

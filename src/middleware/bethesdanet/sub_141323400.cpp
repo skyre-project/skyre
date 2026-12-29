@@ -91,7 +91,7 @@ extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned l
         ((Struct_141323400_p*)v19.p)->unk4B8 = a2;
         KeyRef keyRef;
         bnet_UserRegistry_Find(&keyRef, a2);
-        if (DAT_143358f98 == keyRef.key) {
+        if (g_bnet_Account_NoSession == keyRef.key) {
             bnet_MakeErrorResult_AndQueueCallback_da290(object, 0x3000000000000ULL, &v19);
             relCtrl(keyRef.ctrl);
             if (v19.fn)
@@ -111,8 +111,8 @@ extern "C" void** sub_141323400(void** object /* src: GUESS (low) */, unsigned l
             Struct_141323400_v22* sessionOperation = (Struct_141323400_v22*)SessionOperation_ctor_b36a0(mem, operation, &v32, &v19);
             relCtrl((char*)v29[4]);
             relCtrl((char*)v29[2]);
-            v29[0] = DAT_141ae7a98;
-            _InterlockedExchangeAdd64(&DAT_1433513f0, -1);
+            v29[0] = bnet_Operation_CounterBase_vftable;
+            _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1);
             Struct_141323400_mgr* mgr = (Struct_141323400_mgr*)*(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70);
             void* arg = sessionOperation ? (void*)&sessionOperation->unk120 : 0;
             bnet_AsyncOperationProxy_ctor_ed4b0(object, arg);

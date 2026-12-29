@@ -1,4 +1,4 @@
-// name: ReadJsonUnsigned64  // src: GUESS (confidence: medium) (sub_14140b010 reads a member of kind 4 with it; the text is read with strtoull, base 10)
+// name: bnet::JsonNode::ReadInt64  // src: GUESS (confidence: high) (the signed twin of ReadUInt64, reads with _strtoi64)
 // sub_1413e68c0: reads a member of a JSON object that holds a whole number into *value. Returns the parser's error, 20 if the
 // number has a point, 0 if there is none.
 #include "bnet_b_fixed_string.h"

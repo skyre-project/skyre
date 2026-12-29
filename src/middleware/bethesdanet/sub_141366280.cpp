@@ -160,10 +160,10 @@ extern "C" Struct_141366280_result* sub_141366280(Struct_141366280_request* self
 
     if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(response), "platform.response", &platformResponse)) {
         SetErrorText(self, "\"platform.response\" not found in Json");
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkInternal) <= 1)
                 bnet_Log_BDK_Internal(1, "JSON response error in UpdateContentRequest: \"platform.response\" not found");
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                 bnet_ReportLog_bdk_internal(1, "JSON response error in UpdateContentRequest: \"platform.response\" not found");
         }
         Finish(self, out, 0x1000000010001LL);

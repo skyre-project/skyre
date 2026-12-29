@@ -10,7 +10,6 @@ struct Opaque_140e37760_oldData;
 
 // Opaque_140e37760_reserved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e37760_reserved;
-// sub_140e37760  name: BSTArrayBase::Resize  // src: GUESS (confidence: medium) (rounds capacity to multiple of 4, realloc/free via MemoryManager vtable, updates data and cap fields)
 // Resize a pointer+capacity array via the MemoryManager vtable (alloc/realloc/free by count).
 extern "C" GMemoryHeap* DAT_143275ae0;
 

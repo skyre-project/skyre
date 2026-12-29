@@ -1,6 +1,7 @@
 // name: bnet::Task::~Task_WithOwned28_1413909c0  // src: GUESS (confidence: medium) (sets its vtable, releases the owned object at +0x28 and sets the task base vtable)
 // Teardown: swap vptr to derived then base, invoke optional callback at +0x30 on +0x28, clear +0x28.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413909c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -17,13 +18,13 @@ extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_1413909c0(Struct_1413909c0_self* self) {
     try {
-        *(void**)self = DAT_141b006c0;
+        *(void**)self = bnet_BaseCallbackJob_Job_vftable;
         void (*fn)(void*) = *(void (**)(void*))self->unk30;
         if (fn)
             fn(self->unk28);
         self->unk28 = 0;
-        *(void**)self = DAT_141afd3e0;
-        return DAT_141afd3e0;
+        *(void**)self = bnet_Job_vftable;
+        return bnet_Job_vftable;
     } catch (...) {
         throw;
     }

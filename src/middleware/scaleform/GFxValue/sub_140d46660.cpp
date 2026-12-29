@@ -195,7 +195,7 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
 
                         ctx.field_20 = GFxCharacter_GetView3D((char*)node, 1);
                         ctx.field_18 = GFxCharacter_GetPerspective3D((char*)node, 1);
-                        ctx.vftable = DAT_1420cd868;
+                        ctx.vftable = GRenderer_Cxform_Identity;
 
                         ReleaseRef(*(RefObject**)&state->unk20);
 

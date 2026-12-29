@@ -1,4 +1,4 @@
-// name: bnet::SessionOperation::SessionOperation  // src: GUESS (confidence: medium) (constructor of the object that 141385f00 deletes)
+// name: bnet::UserProcessor::UserProcessor  // src: FO4_PDB (confidence: medium) (runs session refresh and heartbeat of one user, with the timers at +0x178)
 // Constructs an operation that waits for two others and knows its session by a weak pointer. The session is passed by value and released here.
 #include "bnet_shared_ptr.h"
 #include "bs_bnet_operation.h"
@@ -66,37 +66,37 @@ extern "C" void EHVectorConstructorIterator(void* array, size_t size, size_t cou
 static __forceinline bnet::LinkOwner* NewLinkOwner() {
     bnet::LinkOwner* owner = (bnet::LinkOwner*)g_bnet_ModDetails_dtor_pItem(sizeof(bnet::LinkOwner));
     owner->uses = 1;
-    owner->vtbl = (const bnet::LinkOwner::Vtbl*)DAT_141ae87c8;
+    owner->vtbl = (const bnet::LinkOwner::Vtbl*)bnet_impl_SharedMutex_vftable;
     bnet_CriticalSection_ctor(owner->lock);
     return owner;
 }
 
 static __forceinline void ConstructBases(SessionOperation* self) {
     bnet_TaskList_ctor(self);
-    self->vtbl = DAT_141ae6418;
-    self->vtbl018 = DAT_141ae6468;
+    self->vtbl = bnet_implComposite_ThreadSafe_vftable;
+    self->vtbl018 = bnet_implComposite_ThreadSafe_vftable_for_IJobCollection;
     bnet_SharedMutex_ctor(self->lock0e0);
-    self->vtbl = DAT_141ae64a8;
-    self->vtbl018 = DAT_141ae64f8;
-    self->vtbl0e8 = DAT_141ae6478;
+    self->vtbl = bnet_Composite_ThreadSafe_vftable;
+    self->vtbl018 = bnet_Composite_ThreadSafe_vftable_for_IJobCollection;
+    self->vtbl0e8 = bnet_ProducerConsumerQueue_Job_ThreadSafe_vftable;
     self->unk0f0 = 0;
     EHVectorConstructorIterator(self->sections, sizeof(Section), 2, bnet_JobShard_ctor_f9660, bnet_JobShard_dtor_f9f20);
     self->vtbl = DAT_141ae6538;
     self->vtbl018 = DAT_141ae6588;
-    self->vtbl178 = DAT_141afdf70;
+    self->vtbl178 = bnet_UserTimers_Base_vftable;
     self->link.target = nullptr;
     self->link.owner = NewLinkOwner();
     self->link.linkedBy = nullptr;
-    self->vtbl198 = DAT_141afdfe8;
-    _InterlockedExchangeAdd64(&DAT_143351408, 1);
+    self->vtbl198 = bnet_UserProcessor_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_UserProcessorCount, 1);
 }
 
 extern "C" SessionOperation* sub_141386490(SessionOperation* self, msvc::SharedPointer* session) {
     ConstructBases(self);
-    self->vtbl = DAT_141afdff0;
-    self->vtbl018 = DAT_141afe040;
-    self->vtbl178 = DAT_141afe050;
-    self->vtbl198 = DAT_141afe090;
+    self->vtbl = bnet_UserProcessor_vftable;
+    self->vtbl018 = bnet_UserProcessor_vftable_for_IJobCollection;
+    self->vtbl178 = bnet_UserProcessor_vftable_for_UserTimers;
+    self->vtbl198 = bnet_UserProcessor_vftable_for_CounterBase;
     msvc::SharedPointer share;
     bnet::CopyShared(&share, session);
     std_weak_ptr_ctor(&self->session, &share);

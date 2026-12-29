@@ -69,7 +69,7 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 
 extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* a3, SP* a4) {
     bnet_Request_ctor_d39a0(result, 10, str_ugcmodsV1PartnerVerifiedCreator, 1, 0, 0);
-    result->unk00 = DAT_141afa0d0;
+    result->unk00 = bnet_Mods_VerifiedCreatorCheckRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&result->unk21FB8);
     result->unk23028 = a4->p;
     result->unk23030 = a4->c;

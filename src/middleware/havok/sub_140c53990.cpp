@@ -33,11 +33,11 @@ static_assert(sizeof(PackedQuat) == 0x6, "PackedQuat layout");
 __forceinline void InitUnpackScale() {
     unsigned char** tlsArray = (unsigned char**)__readgsqword(0x58);
     unsigned char* tlsBlock = tlsArray[g_tls_index];
-    if (DAT_143272f90 > ((Struct_InitUnpackScale_tlsBlock*)tlsBlock)->unk2A08) {
-        crt_Init_thread_header(&DAT_143272f90);
-        if (DAT_143272f90 == -1) {
+    if (hkQuaternion_UnpackSmallestThree48_guard > ((Struct_InitUnpackScale_tlsBlock*)tlsBlock)->unk2A08) {
+        crt_Init_thread_header(&hkQuaternion_UnpackSmallestThree48_guard);
+        if (hkQuaternion_UnpackSmallestThree48_guard == -1) {
             DAT_143272f8c = DAT_141a162c0;
-            crt_Init_thread_footer(&DAT_143272f90);
+            crt_Init_thread_footer(&hkQuaternion_UnpackSmallestThree48_guard);
         }
     }
 }

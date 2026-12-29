@@ -154,11 +154,11 @@ extern "C" void** sub_14136c7c0(unsigned long long* a1, void** a2, char* a3) {
         int findRes = ((int (*)(char*, const char*, char**))(void*)FindJsonMemberDefault)(v8, "platform.response", &jsonNode);
         if (findRes) {
             (*(void (**)(unsigned long long*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in UnpublishContentRequest: \"platform.response\" not found");
                 }
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in UnpublishContentRequest: \"platform.response\" not found");
                 }
             }

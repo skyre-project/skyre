@@ -39,7 +39,7 @@ struct Str {
 }
 
 extern "C" void sub_14128c3f0(int a1, int a2, const char* a3, const char* a4, va_list_t a5) {
-    if (!DAT_143351380) return;
+    if (!g_bnet_Logger_pCallback) return;
     long long prefixLength = 0;
     char buffer[112];
     buffer[0] = 0;
@@ -47,7 +47,7 @@ extern "C" void sub_14128c3f0(int a1, int a2, const char* a3, const char* a4, va
     const char* logLevelName = GetLogLevelName(a1);
     bnet_FixedString_Format_8d8e0(prefixStorage, str_Log, a3, logLevelName);
     long long prefixEnd = prefixLength;
-    if (DAT_1420d4ff0[g_bnet_WebSocketJob_CheckReceiveFrame_index]) {
+    if (g_bnet_LogCategoryLevels[g_bnet_WebSocketJob_CheckReceiveFrame_index]) {
         char buf[0x800];
         SafeStringCopy(buffer, buf, 0x800);
         unsigned long long lineLength = prefixEnd + (long long)bnet_FormatText_Thunk(buf + prefixEnd, 0x800 - prefixEnd, a4, a5);
@@ -59,7 +59,7 @@ extern "C" void sub_14128c3f0(int a1, int a2, const char* a3, const char* a4, va
         int logger = a1;
         int copy = a2;
         char* savedBuf = buf;
-        (*(void (**)(void*, int*, int*, char**))(*(char**)DAT_143351380 + 8))(DAT_143351380, &logger, &copy, &savedBuf);
+        (*(void (**)(void*, int*, int*, char**))(*(char**)g_bnet_Logger_pCallback + 8))(g_bnet_Logger_pCallback, &logger, &copy, &savedBuf);
     } else {
         Str s;
         s.ptr = 0;
@@ -75,6 +75,6 @@ extern "C" void sub_14128c3f0(int a1, int a2, const char* a3, const char* a4, va
         int copy = a2;
         int logger = a1;
         char* savedSso = sso;
-        (*(void (**)(void*, int*, int*, char**))(*(char**)DAT_143351380 + 8))(DAT_143351380, &logger, &copy, &savedSso);
+        (*(void (**)(void*, int*, int*, char**))(*(char**)g_bnet_Logger_pCallback + 8))(g_bnet_Logger_pCallback, &logger, &copy, &savedSso);
     }
 }

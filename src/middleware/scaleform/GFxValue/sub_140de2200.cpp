@@ -4,6 +4,7 @@
 #include "types/GASBlurFilterCtorFunction.h"
 #include "types/GASObject.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140de2200_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -35,8 +36,8 @@ extern "C" GASObject* sub_140de2200(GASBlurFilterCtorFunction* a1, GASEnvironmen
     void** v4 = (void**)result;
     if (result) {
         GASBitmapFilterObject_ctor(result, a2, 1, 1);
-        *v4 = DAT_141a3a678;
-        v4[4] = DAT_141a3a6c0;
+        *v4 = GASBlurFilterObject_vftable;
+        v4[4] = GASBlurFilterObject_vftable_GASObjectInterface;
         return (GASObject*)v4;
     }
     return (GASObject*)result;

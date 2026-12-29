@@ -241,14 +241,14 @@ extern "C" long long sub_141261810(Struct_141261810_a1* a1, Struct_141261810_a2*
                 FixedString_Append_71270((char*)&tempStr, str, l);
                 slen = tempStr.len;
             } else {
-                if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                         bnet_Logger_Log_bnet_BdkMemoryLogT(
                             (void*)3,
                             "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                             "Appending FixedString with nullptr");
                     }
-                    if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                    if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                         bnet_ReportLog_bdk_memory(
                             (void*)3,
                             "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
@@ -274,14 +274,14 @@ extern "C" long long sub_141261810(Struct_141261810_a1* a1, Struct_141261810_a2*
             } else {
                 unsigned long long next_sz = vec.size + 1;
                 if (next_sz > 4) {
-                    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+                    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                             bnet_Logger_Log_bnet_BdkMemoryLogT(
                                 (void*)3,
                                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                                 "FixedVector size exceeded original capacity, memory will be allocated");
                         }
-                        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                             bnet_ReportLog_bdk_memory(
                                 (void*)3,
                                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
@@ -343,14 +343,14 @@ extern "C" long long sub_141261810(Struct_141261810_a1* a1, Struct_141261810_a2*
     unsigned int v10 = a1->unk10;
     unsigned int mapped10 = 1;
     unsigned int idx1 = 0;
-    unsigned int* p1 = DAT_1420d4ed0;
+    unsigned int* p1 = g_SearchSortToBNetSortMap;
     while (*p1 != v10) {
         ++idx1;
         p1 += 2;
         if (idx1 >= 0x10)
             goto after_loop1;
     }
-    mapped10 = DAT_1420d4ed0[idx1 * 2 + 1];
+    mapped10 = g_SearchSortToBNetSortMap[idx1 * 2 + 1];
 after_loop1:
     bool z0 = a2->unk04 == 0;
     a2->unk00 = mapped10;
@@ -368,14 +368,14 @@ after_loop1:
 
     unsigned int v18 = a1->unk18;
     unsigned long long mapped18 = 1;
-    unsigned long long* p2 = DAT_1420d4f50;
+    unsigned long long* p2 = g_SearchKindToBNetKindMap;
     while (*(unsigned int*)p2 != v18) {
         ++idx2;
         p2 += 2;
         if (idx2 >= 4)
             goto after_loop2;
     }
-    mapped18 = DAT_1420d4f50[idx2 * 2 + 1];
+    mapped18 = g_SearchKindToBNetKindMap[idx2 * 2 + 1];
 after_loop2:
     bool z18 = a2->unk18 == 0;
     a2->unk10 = mapped18;

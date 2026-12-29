@@ -69,7 +69,7 @@ extern "C" void* sub_141463680(void* self, char flags) {
                 (*(void (**)(void*))(unk20->unk00)->unk08)(unk20);
         }
     }
-    p->unk00 = DAT_141afd3e0;
+    p->unk00 = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x190);
     return self;

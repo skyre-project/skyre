@@ -28,8 +28,8 @@ extern "C" char DAT_141a3fce8[];
 
 extern "C" void* sub_140e6c1a0(Struct_140e6c1a0_a1* self, volatile long* ptexture /* src: GUESS (medium) */, int targetWidth /* src: GUESS (medium) */, int targetHeight /* src: GUESS (medium) */) {
     self->unk00 = GRefCountImplCore_vftable;
-    self->unk00 = DAT_141a3fc60;
-    self->unk10 = DAT_141a3fc98;
+    self->unk00 = GImageInfoBaseImpl_vftable;
+    self->unk10 = GImageInfoBaseImpl_vftable_GTexture_ChangeHandler;
     self->unk08 = 1;
     if (ptexture)
         _InterlockedExchangeAdd(ptexture + 2, 1);
@@ -37,8 +37,8 @@ extern "C" void* sub_140e6c1a0(Struct_140e6c1a0_a1* self, volatile long* ptextur
     if (ptexture)
         (*(void (**)(void*, void*))(*(char**)ptexture + 0x50))((void*)ptexture, &self->unk10);
     self->unk20 = 1;
-    self->unk00 = DAT_141a3fcb0;
-    self->unk10 = DAT_141a3fce8;
+    self->unk00 = GImageInfo_vftable;
+    self->unk10 = GImageInfo_vftable_GTexture_ChangeHandler;
     self->unk28 = 0;
     self->unk30 = targetWidth;
     self->unk34 = targetHeight;

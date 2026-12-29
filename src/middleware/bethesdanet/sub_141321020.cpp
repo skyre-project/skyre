@@ -27,7 +27,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141321020(bnet::AsyncOperationProxy* r
                                                     void* userName /* src: GUESS (medium) */, void* password /* src: GUESS (medium) */,
                                                     const Source* source /* src: GUESS (high) */) {
     return StartQueued<Struct_141321020_answer>(
-        result, user, source, bnet_MakeOperation_AndQueueCallback_1f0b0, DAT_143358f98,
+        result, user, source, bnet_MakeOperation_AndQueueCallback_1f0b0, g_bnet_Account_NoSession,
         [userName, password](const msvc::SharedPointer* session, bnet::OwnedPointer* callback) {
             QueuingService* service = ServiceOf();  // src: GUESS (high)
             List* list = ListOfService();  // src: GUESS (high)

@@ -24,7 +24,7 @@ extern "C" char str_141b0d650[];
 
 extern "C" void* sub_141368430(Struct_141368430_self* self, int a2, void* a3, int a4, void* a5, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-    self->unk00 = DAT_141af5c30;
+    self->unk00 = bnet_Mods_ListCollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = *(unsigned long long*)a5;
     self->unk23030 = *((unsigned long long*)a5 + 1);

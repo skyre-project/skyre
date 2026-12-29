@@ -43,13 +43,13 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140ddd7c0(Struct_140ddd7c0_p* self, char flags) {
     GASObject* p = (GASObject*)self;
-    p->__vftable = DAT_141a39a98;
-    p->objectInterfaceVtable = DAT_141a39ae0;
+    p->__vftable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable;
+    p->objectInterfaceVtable = GASPrototype_GASBitmapFilterObject_GASEnvironment_vftable_20;
     Struct_140ddd7c0_q* q = (Struct_140ddd7c0_q*)((Struct_140ddd7c0_p_2*)p)->unk108;
-    q->unk00 = DAT_141a39b88;
+    q->unk00 = GASPrototype_GASBitmapFilterObject_vftable_108;
     GASPrototypeBase_dtor((Rec*)q);
-    p->__vftable = DAT_141a399a8;
-    p->objectInterfaceVtable = DAT_141a399f0;
+    p->__vftable = GASBitmapFilterObject_vftable;
+    p->objectInterfaceVtable = GASBitmapFilterObject_vftable_GASObjectInterface;
     GASObject_dtor(p);
     if (flags & 1) {
         if (!(flags & 4)) {

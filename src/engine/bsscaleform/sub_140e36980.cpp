@@ -60,13 +60,13 @@ enum State { kSelectors,
              kError };  // src: GUESS (high)
 }  // namespace
 
-extern "C" Token* CSSLexer_GetNextToken(Lexer* self, Token* token);  // 140e34e40: GetNextToken
+extern "C" Token* CSSTokenizer_GetNextToken(Lexer* self, Token* token);  // 140e34e40: GetNextToken
 extern "C" void sub_140e37800(gfx::ArrayData* array, void* heapOwner, unsigned long long capacity);  // Reserve
 
 namespace {
 __forceinline Token NextToken(Lexer& lexer) {
     Token token;  // src: GUESS (high)
-    return *CSSLexer_GetNextToken(&lexer, &token);
+    return *CSSTokenizer_GetNextToken(&lexer, &token);
 }
 
 // The next token that is not a space; only one space is skipped.

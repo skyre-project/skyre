@@ -74,7 +74,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     const wchar_t* v19 = L"application/json";
 
     bnet_Request_ctor_d39a0(object, 0x10, str_logout, 1, 0, 1);
-    self->unk00 = DAT_141af2038;
+    self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = pay[0];
     self->unk23030 = pay[1];
@@ -100,7 +100,7 @@ extern "C" void* sub_141435630(void* object /* src: GUESS (low) */, void* out /*
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     ReleaseCB(src[4]);
     ReleaseCB(src[2]);
-    *(char**)out = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, -1);
+    *(char**)out = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, -1);
     return object;
 }

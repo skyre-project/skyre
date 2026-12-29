@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ab0ae0: type-tagged size/count computation (dispatch on byte +0x18) using a 24-byte-stride short table at DAT_1420bdd60.
 #include "types/Struct_140cbaa00.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ab0ae0_DAT_1420bdd60_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -25,7 +26,7 @@ extern "C" int sub_140ab0ae0(Struct_140cbaa00* p1) {
             elementCount = 1;
         else
             elementCount = hkClassMember_getCstyleArraySize(p1);
-        elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)DAT_1420bdd60)[(unsigned long long)p1->unk19].unk00;
+        elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(unsigned long long)p1->unk19].unk00;
         return elementSize * elementCount;
     }
     if (unk18 == 0x19) {
@@ -40,13 +41,13 @@ extern "C" int sub_140ab0ae0(Struct_140cbaa00* p1) {
     bool known = (unk18 >= 1 && unk18 <= 0x12) || (unk18 >= 0x14 && unk18 <= 0x16) ||
                  (unk18 >= 0x1a && unk18 <= 0x1e) || (unk18 >= 0x20 && unk18 <= 0x22);
     if (!known) return -1;
-    elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)DAT_1420bdd60)[(unsigned long long)unk18].unk00;
+    elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(unsigned long long)unk18].unk00;
     elementSize = elementSize;
     elementSize = hkClassMember_getCstyleArraySize(p1);
     if (elementSize == 0)
         elementCount = 1;
     else
         elementCount = hkClassMember_getCstyleArraySize(p1);
-    elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)DAT_1420bdd60)[(unsigned long long)unk18].unk00;
+    elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(unsigned long long)unk18].unk00;
     return elementSize * elementCount;
 }

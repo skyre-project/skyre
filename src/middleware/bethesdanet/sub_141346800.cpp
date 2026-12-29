@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "bnet_callback.h"
 #include "msvc_shared_ptr.h"
+#include "global_names.h"
 
 struct Slot {
     char bytes[0x448];
@@ -96,7 +97,7 @@ extern "C" void sub_141346800(Network* self) {
     bnet_CriticalSection_dtor(self->lockB790);
     ReleaseWeak(self->weakOwner);
     bnet_BlockAllocator_dtor(self->unkb620);
-    self->vtblB618 = DAT_141af1a50;
+    self->vtblB618 = bnet_impl_IPool_vftable;
     StopThreads(self);
     self->ownedB500.Reset();
     self->ownedB490.Reset();
@@ -108,9 +109,9 @@ extern "C" void sub_141346800(Network* self) {
     if (self->hasUnk0740)
         self->hasUnk0740 = false;
     CRT_EHVectorDestructorIterator(self->locks06c0, sizeof(Lock), 2, bnet_JobShard_dtor_46a30);
-    self->vtbl06b0 = DAT_141af1a90;
+    self->vtbl06b0 = bnet_IProducerConsumerQueue_BaseCallback_vftable;
     StopWinsock(self);
     bnet_CriticalSection_dtor(self->lock0680);
     bnet_Buffer_Close_46420(self->unk0018);
-    self->vtbl08 = DAT_141af1a68;
+    self->vtbl08 = bnet_IHttpConnectionProvider_vftable;
 }

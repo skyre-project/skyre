@@ -15,7 +15,7 @@ extern "C" char DAT_141b21068[];
 
 extern "C" void* sub_14147f2b0(void** a1) {
     Struct_14147f2b0_r* r = (Struct_14147f2b0_r*)((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x10);
-    r->unk00 = DAT_141b21068;
+    r->unk00 = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
     r->unk08 = *a1;
     return r;
 }

@@ -97,7 +97,7 @@ extern "C" void* sub_141380f00(
     void* a6,
     int a7,
     void** a8) {
-    bnet_Request_ctor_d39a0(a1, 6, DAT_1420d6008, 1, 0, 1);
+    bnet_Request_ctor_d39a0(a1, 6, g_pszTelemetryEventsPath, 1, 0, 1);
     a1->unk00 = vtbl_141aed4d8;
     char* rbx = (char*)&a1->unk21FB8;
     JsonWriter_ctor_ffec0(rbx);

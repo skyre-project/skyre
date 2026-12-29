@@ -98,7 +98,6 @@ struct KeyDesc {
 }
 
 // sub_140d27ac0  name: GASEnvironment::GetLog  // src: COMMUNITY (CrashLogger; the code agrees: result is used as log for warnings)
-// sub_140d27ac0  name: GASEnvironment::GetLog  // src: COMMUNITY (CrashLogger; the code agrees: result is used as log for warnings)
 extern "C" void sub_140dc57e0(GASFnCall* a1) {
     unsigned char* res = (unsigned char*)((*(void**)(uint64_t*)&a1->Result));
     GASValue_DropRefs(res);

@@ -446,7 +446,7 @@ extern "C" void BGSAudio_KillSDM();  // 1405596c0
 extern "C" void BSAudioManager_ApplyPendingPlatformSettings(void);  // 14055a070
 extern "C" void TESAudio_KillSDM();  // 1405e8720
 extern "C" void BNETRequester_dtor(char* p);  // 1405f3ca0
-extern "C" void sub_140600cb0(char* a1);
+extern "C" void VerletSimulation_dtor(char* a1);  // 140600cb0
 extern "C" void sub_140605710(char* a1);
 extern "C" void JobListManager_Kill();  // 14060e7f0
 extern "C" void BNetLogin_Shutdown();  // 14060f4b0
@@ -1827,9 +1827,9 @@ void Main::Shutdown() {
         sub_140648d70(g_GlobalSingleton_ctor_ptr);
         g_GlobalSingleton_ctor_ptr = nullptr;
     }
-    if (g_InitSingletonObject_ptr) {
-        sub_140605710(g_InitSingletonObject_ptr);
-        g_InitSingletonObject_ptr = nullptr;
+    if (g_pDownloadAll) {
+        sub_140605710(g_pDownloadAll);
+        g_pDownloadAll = nullptr;
     }
     if (g_pInstalledContent) {
         VCall0(g_pInstalledContent, 0);
@@ -1914,7 +1914,7 @@ void Main::Shutdown() {
     BGSLocalizedStrings_KillSDM();
 
     if (g_ActorProcessManager_ctor_ptr) {
-        sub_140600cb0(g_ActorProcessManager_ctor_ptr);
+        VerletSimulation_dtor(g_ActorProcessManager_ctor_ptr);
         g_ActorProcessManager_ctor_ptr = nullptr;
     }
     BGSAIOperationsMeter_pInstance = nullptr;

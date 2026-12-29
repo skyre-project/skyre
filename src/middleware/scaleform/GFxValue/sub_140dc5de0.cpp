@@ -5,6 +5,7 @@
 #include "types/Struct_140d17a90.h"
 #include "types/GASCFunctionObject.h"
 #include "types/GASSelectionCtorFunction.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dc5de0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -113,8 +114,8 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         prototype = (Struct_140dc5de0_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&stringContext);
-        pthis->unk00 = DAT_141a36760;
-        pthis->unk20 = DAT_141a367a8;
+        pthis->unk00 = GASSelection_vftable;
+        pthis->unk20 = GASSelection_vftable_GASObjectInterface;
         if (pthis->unk30 == 0) {
             *(unsigned char*)&flags = 3;
             *(unsigned char*)&v20[0] = 0xA;
@@ -142,9 +143,9 @@ extern "C" GASFunctionRef* sub_140dc5de0(GASFunctionRef* functionRef, Struct_140
         pthis->unk88 = 0;
         pthis->unk90 = 0;
         pthis->unkA0 = 0;
-        pthis->unk00 = DAT_141a36850;
-        pthis->unk20 = DAT_141a36898;
-        pthis->unk68 = DAT_141a36940;
+        pthis->unk00 = GASPrototype_GASSelection_GASEnvironment_vftable;
+        pthis->unk20 = GASPrototype_GASSelection_GASEnvironment_vftable_20;
+        pthis->unk68 = GASPrototype_GASSelection_GASEnvironment_vftable_68;
         GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&stringContext, functionRef);
         *(unsigned char*)&flagsOrObject = 1;
         pthis->unk00 = DAT_141a36948;

@@ -21,6 +21,6 @@ extern "C" float sub_1413a52b0(Progress* self) {
     Operation* operation = (Operation*)((char*)self - sizeof(Operation));
     if (operation->vtbl->IsFinished(operation))
         return kFloat_1_copy10;
-    const float highest = DAT_141869dec;
+    const float highest = kMaxUnfinishedProgress;
     return self->fraction > highest ? highest : self->fraction;
 }

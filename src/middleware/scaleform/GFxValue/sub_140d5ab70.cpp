@@ -28,6 +28,6 @@ extern "C" void* sub_140d5ab70(GASEnvironment* self) {
         --remaining;
     } while (remaining);
     GASPagedStack_GASValue_32_dtor(&self->Stack);
-    *(void**)self = DAT_141a2b958;
-    return DAT_141a2b958;
+    *(void**)self = GFxLogBase_GASEnvironment_vftable;
+    return GFxLogBase_GASEnvironment_vftable;
 }

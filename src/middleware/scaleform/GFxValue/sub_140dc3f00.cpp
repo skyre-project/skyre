@@ -3,11 +3,12 @@
 #include "types/GVClass_141a36850.h"
 #include "gfx_action_object.h"
 #include "gfx_object.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a36850[], DAT_141a36898[], DAT_141a36940[];
 
 extern "C" GVClass_141a36850* sub_140dc3f00(GVClass_141a36850* self, unsigned flags) {
-    gfx::DestroyPrototypePart(self, 0x68, DAT_141a36850, DAT_141a36898, DAT_141a36940);
+    gfx::DestroyPrototypePart(self, 0x68, GASPrototype_GASSelection_GASEnvironment_vftable, GASPrototype_GASSelection_GASEnvironment_vftable_20, GASPrototype_GASSelection_GASEnvironment_vftable_68);
     GASObject_dtor(self);  // ~GASObject
     gfx::FinishDelete(self, flags, 0xA8);
     return self;

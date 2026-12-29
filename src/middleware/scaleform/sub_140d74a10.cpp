@@ -1,6 +1,7 @@
 // name: GSemaphore::~GSemaphore  // src: SCALEFORM_SDK (matching code (stage gap, score 0.824))
 // sub_140d74a10: derived-class dtor; resets vptrs, destroys members at +0x50/+0x28, tail-calls base dtor
 #include "types/GVClass_141a2d400.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d74a10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,10 +21,10 @@ extern "C" char DAT_141a2d350[];
 
 extern "C" void sub_140d74a10(GVClass_141a2d400* self) {
     GVClass_141a2d400* p = self;
-    *(void**)p = DAT_141a2d400;
-    p->unk18 = DAT_141a2d418;
+    *(void**)p = GSemaphore_vftable;
+    p->unk18 = GSemaphore_vftable_GAcquireInterface;
     GWaitConditionImpl_dtor(((Struct_140d74a10_p*)p)->unk50);
     GMutex_dtor(((Struct_140d74a10_p*)p)->unk28);
-    p->unk18 = DAT_141a2d350;
+    p->unk18 = GAcquireInterface_vftable;
     GWaitable_dtor(self);
 }

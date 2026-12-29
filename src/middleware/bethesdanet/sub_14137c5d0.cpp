@@ -1,6 +1,7 @@
 // name: bnet::Messages::ListRequest::ListRequest  // src: GUESS (confidence: medium) (the address begins with "/cms/v2/message")
 // Constructs a request for messages in the language of the session. The session is passed by value and released here.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 struct MessageFilter;
 struct Address {
@@ -20,7 +21,7 @@ extern "C" bnet::Request* sub_14137c5d0(bnet::Request* self, msvc::SharedPointer
     bnet::SessionParameter parameter(session);
     Address address;
     const char* path = bnet_Messages_ListUrl(&address, filter)->text.Get();
-    bnet::ConstructJsonRequest(self, DAT_141afc710, kService, path, 0, false, false, callback, bnet_Request_AddAgentHeader_7d6a0);
+    bnet::ConstructJsonRequest(self, bnet_Messages_ListRequest_Base_vftable, kService, path, 0, false, false, callback, bnet_Request_AddAgentHeader_7d6a0);
     ((bnet::Vector<char>*)&address)->FreeBlock();
     bnet::SetVtbl(self, DAT_141afc798);
     bnet_Request_AddStandardHeaders(self);

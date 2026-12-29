@@ -10,8 +10,8 @@ extern "C" char DAT_141a399f0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GASBitmapFilterObject* sub_140ddd8c0(GASBitmapFilterObject* self, char flags) {
-    *(void**)self = DAT_141a399a8;
-    self->unk20 = DAT_141a399f0;
+    *(void**)self = GASBitmapFilterObject_vftable;
+    self->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
     GASObject_dtor((char*)self);
     if (flags & 1) {
         if (!(flags & 4)) {

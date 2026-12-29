@@ -847,7 +847,6 @@ unsigned long long BSGraphics::VolumetricLightingUpdateConstants(Struct_1415312d
 // locals: src: GUESS (confidence: high) (named from their use)
 // static
 // sub_141015790  name: GetDepthStencilTarget_MAIN  // src: COMMUNITY (CrashLogger; the code agrees: returns 0, used as the main depth-stencil target index)
-// sub_141015790  name: GetDepthStencilTarget_MAIN  // src: COMMUNITY (CrashLogger; the code agrees: returns 0, used as the main depth-stencil target index)
 int BSGraphics::RenderImageSpaceEffect(void* blend__p, int source, unsigned int target) {
     SKD_FN(1415466e0);
     WaterBlend* blend = (WaterBlend*)blend__p;

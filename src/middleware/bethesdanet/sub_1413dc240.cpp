@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413dc240: search UTF-16 string (ptr,len) for global needle; write match {ptr,index} to out struct
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" int crt_memcmp(const void* a, const void* b, size_t n);  // 1415a9804
 extern "C" long long DAT_1420d6240;
@@ -20,12 +21,12 @@ extern "C" StrRef* sub_1413dc240(StrRef* self /* src: GUESS (medium) */, StrRef*
     char* cursor = address->p;
     long long byteLength = 2 * textLength;
     char* textEnd = address->p + 2 * textLength;
-    const void* v8 = DAT_1420d6238;
-    size_t v9 = (size_t)(2 * DAT_1420d6240);
+    const void* v8 = g_pwszSchemeSeparator;
+    size_t v9 = (size_t)(2 * g_uiSchemeSeparatorLength);
     long long markLength = (long long)(v9 >> 1);
     if (textLength >= markLength) {
         char* lastStart = textEnd - 2 * markLength;
-        if (!crt_memcmp(v4, DAT_1420d6238, v9))
+        if (!crt_memcmp(v4, g_pwszSchemeSeparator, v9))
             goto found;
         while (cursor != lastStart) {
             cursor += 2;

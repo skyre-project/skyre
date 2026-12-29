@@ -2,6 +2,7 @@
 // Destroys a request; bit 0 of flags: also frees it.
 #include <stddef.h>
 #include "bnet_containers.h"
+#include "global_names.h"
 
 struct JsonRequest {
     const void* vtbl;                   // 00000
@@ -17,7 +18,7 @@ extern "C" void bnet_Request_dtor_283c0(JsonRequest* self);  // 1413283c0: destr
 extern "C" void operator_delete_sized(void* block, size_t bytes);  // 1415a743c: operator delete
 
 extern "C" JsonRequest* sub_14136c160(JsonRequest* self, unsigned flags) {
-    self->vtbl = DAT_141af2bd8;
+    self->vtbl = bnet_Mods_CollectionRequest_Base_vftable;
     self->callback.Reset();
     bnet_TextBuffers_Clear(self->body);
     bnet_Request_dtor_283c0(self);

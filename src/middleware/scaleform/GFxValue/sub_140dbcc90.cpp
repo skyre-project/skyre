@@ -3,6 +3,7 @@
 // sub_140dbcc90: object init (vtable setup, conditional sub-init, refcount swap, field zeroing, two sub-inits); returns a1.
 #include <string.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dbcc90_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -79,8 +80,8 @@ extern "C" char* sub_140dbcc90(Struct_140dbcc90_a1* self, long long** stringCont
     unsigned char flags;
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a35058;
-    self->unk20 = DAT_141a350a0;
+    self->unk00 = GASDate_vftable;
+    self->unk20 = GASDate_vftable_GASObjectInterface;
     if (self->unk30 == 0) {
         long long* v8 = (long long*)((char*)*stringContext + 0x280);
         flags = 3;
@@ -111,9 +112,9 @@ extern "C" char* sub_140dbcc90(Struct_140dbcc90_a1* self, long long** stringCont
         rbx->unk20 = 0;
         rbx->unk28 = 0;
         rbx->unk38 = 0;
-        self->unk00 = DAT_141a35148;
-        self->unk20 = DAT_141a35190;
-        rbx->unk00 = DAT_141a35238;
+        self->unk00 = GASPrototype_GASDate_GASEnvironment_vftable;
+        self->unk20 = GASPrototype_GASDate_GASEnvironment_vftable_20;
+        rbx->unk00 = GASPrototype_GASDate_GASEnvironment_vftable_98;
         GASObject_SetConstMemberRaw((char*)rbx, (char*)self, stringContext, constructor);
         flags = 1;
         self->unk00 = DAT_141a35240;

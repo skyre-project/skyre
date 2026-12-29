@@ -68,10 +68,10 @@ extern "C" void** sub_14127f6b0(void** self, char* a2, Struct_14127f6b0_a3* obje
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_4;
         deleter = (void*)DestroyObject_84e50;
     } else {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(0, "bnet_std::Functional - allocation! (%zu)", 0x58u);
-            if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory(0, "bnet_std::Functional - allocation! (%zu)", 0x58u);
         }
         curObject = (Struct_14127f6b0_v4*)g_bnet_ModDetails_dtor_pItem(0x58);

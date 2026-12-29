@@ -157,7 +157,7 @@ __forceinline void Finish(AsyncRequest* request, Params* params) {
 extern "C" void sub_14129c820(void* self, Params* params) {
     BSPlatform_LogOperationResult_Stripped(params->operationId, params->error, &params->response);
     if (AsyncRequestBase* base = BSPlatform_BSAsyncRequestMap_Find(params->operationId)) {
-        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217be20, 0))
+        if (AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentArray_TypeDescriptor, 0))
             Finish(request, params);
         BSPlatform_BSAsyncRequestMap_Remove(params->operationId);
     }

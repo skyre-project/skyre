@@ -68,9 +68,9 @@ __forceinline void vcall60(void* obj, void* arg) {
 }
 
 extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
-    ((void**)self)[0] = DAT_141a29f00;
-    self->__vftable_GFxLogBase = DAT_141a2a1c0;
-    self->unk98 = DAT_141a2a1d0;
+    ((void**)self)[0] = GFxASCharacter_vftable;
+    self->__vftable_GFxLogBase = GFxASCharacter_vftable_GFxLogBase;
+    self->unk98 = GFxASCharacter_vftable_GASObjectInterface;
     Struct_140d30720* unkD0 = (Struct_140d30720*)self->unkD0;
     if (unkD0)
         unkD0->unk08 = 0;

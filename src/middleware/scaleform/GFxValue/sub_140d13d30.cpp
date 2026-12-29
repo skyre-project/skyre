@@ -226,11 +226,11 @@ extern "C" char sub_140d13d30(GASObject* a1, GASEnvironment* a2, GASString* a3, 
     // one-time static init guard (registers the member-table destructor)
     {
         Struct_140d13d30_tls* tls = (Struct_140d13d30_tls*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
-        if (DAT_1432765c0 > tls->unk2A08) {
-            crt_Init_thread_header(&DAT_1432765c0);
-            if (DAT_1432765c0 == -1) {
+        if (GASObject_SetMember_guard > tls->unk2A08) {
+            crt_Init_thread_header(&GASObject_SetMember_guard);
+            if (GASObject_SetMember_guard == -1) {
                 crt_atexit(GASValue_Destroy_GASValue_On);
-                crt_Init_thread_footer(&DAT_1432765c0);
+                crt_Init_thread_footer(&GASObject_SetMember_guard);
             }
         }
     }

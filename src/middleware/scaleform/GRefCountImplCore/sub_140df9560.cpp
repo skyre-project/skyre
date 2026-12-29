@@ -35,11 +35,11 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* sub_140df9560(Struct_140df9560_a1* object /* src: GUESS (low) */, GFxSubImageResourceInfo* subImageResourceInfo) {
     char** tlsArr = (char**)__readgsqword(0x58);
     Struct_140df9560_tlsBase* tlsBase = (Struct_140df9560_tlsBase*)tlsArr[g_tls_index];
-    if (DAT_1432766f0 > tlsBase->unk2A08) {
-        crt_Init_thread_header(&DAT_1432766f0);
-        if (DAT_1432766f0 == -1) {
+    if (GFxSubImageResourceCreator_CreateResourceData_guard > tlsBase->unk2A08) {
+        crt_Init_thread_header(&GFxSubImageResourceCreator_CreateResourceData_guard);
+        if (GFxSubImageResourceCreator_CreateResourceData_guard == -1) {
             crt_atexit(sub_1417b16a0);
-            crt_Init_thread_footer(&DAT_1432766f0);
+            crt_Init_thread_footer(&GFxSubImageResourceCreator_CreateResourceData_guard);
         }
     }
     (*(void (**)(void*, char*))(*(char**)DAT_1420ce000 + 8))(DAT_1420ce000, (char*)subImageResourceInfo);

@@ -111,7 +111,7 @@ extern "C" void GWaitConditionImpl_NotifyAll(void* waitCondition);  // 140e14720
 
 static __forceinline TagLoader FindTagLoader(unsigned type) {
     if (type < kSwfTagTypes)
-        return DAT_1420ce060[type];
+        return GFx_SWF_TagLoaderTable[type];
     const unsigned playerType = type - kFirstPlayerTag;
     return playerType < kPlayerTagTypes ? g_GFx_ApplyAlphaBleed_data[playerType] : nullptr;
 }

@@ -33,10 +33,10 @@ extern "C" void** sub_1413329f0(void** self, void** a2, void** out /* src: GUESS
         out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_52;
         return self;
     }
-    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
-        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
+    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
+        if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 0)
             bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
-        if (bnet_Logger_GoesToReport(nullptr, g_BSPlatform_BNet_FillContentInfo_index))
+        if (bnet_Logger_GoesToReport(nullptr, g_bnet_LogCategory_BdkMemory))
             bnet_ReportLog_bdk_memory(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
     }
     copy = (void**)g_bnet_ModDetails_dtor_pItem(0x18);

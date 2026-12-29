@@ -67,7 +67,7 @@ extern "C" char* sub_140e474a0(GFxTextDocView* self, void* doc, GFxFontManager* 
     self->pEditorKit = nullptr;
     self->Filter = GRefCountImplCore_vftable;
     self->Filter_RefCount = 1;
-    self->Filter = DAT_141a2f218;
+    self->Filter = GFxTextFilter_vftable;
     resetFormat((char*)self);
     if (log) RefCountImpl_AddRef(log);
     *(void**)&self->pLog = log;

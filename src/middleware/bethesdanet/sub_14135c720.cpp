@@ -4,6 +4,7 @@
 #include "types/Struct_141328320.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_141af58c8[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
@@ -19,7 +20,7 @@ struct Guard {
 
 extern "C" char* sub_14135c720(Struct_141328320* self, char flags) {
     Guard g = {(char*)self};
-    self->unk00 = DAT_141af58c8;
+    self->unk00 = bnet_Mods_GetUploadStatusRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
     if (function)
         function(self->unk23028);

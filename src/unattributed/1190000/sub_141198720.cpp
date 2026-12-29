@@ -34,7 +34,6 @@ extern "C" int png_warning_a16f0(PngReadContext* a, const char* s);  // 1411a16f
 extern "C" void png_read_transform_info(char* a, PngInfo* b);  // 1411a01a0
 
 // sub_1411a2360  name: png_get_valid  // src: COMMUNITY (CrashLogger; the code agrees: returns info valid mask and given flag, used by png_read_png)
-// sub_1411a2360  name: png_get_valid  // src: COMMUNITY (CrashLogger; the code agrees: returns info valid mask and given flag, used by png_read_png)
 extern "C" void sub_141198720(Struct_141198720* png_ptr /* src: GUESS (medium) */, PngInfo* info_ptr /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (medium) */) {
     Opaque_141198720_v10_slot* v10_slot;
     unsigned long long trans_arg;  // src: GUESS (low)

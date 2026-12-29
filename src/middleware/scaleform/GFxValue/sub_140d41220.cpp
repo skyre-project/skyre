@@ -32,7 +32,7 @@ extern "C" GFxMoviePreloadTask* sub_140d41220(GFxMoviePreloadTask* self, char fl
     void* loadStates = self->pLoadStates;
     if (loadStates)
         RefCountImpl_Release(loadStates);
-    *(void**)self = DAT_141a2aa40;
+    *(void**)self = GFxTask_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
     if (flags & 1) {
         if (!(flags & 4)) {

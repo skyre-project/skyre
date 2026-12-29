@@ -139,7 +139,7 @@ static __forceinline void SkipDocuments(SessionLogin* self) {
 
 static __forceinline void RequestToken(SessionLogin* self) {
     bnet::TemporaryPointer callback;
-    callback.object = bnet::NewCallback<TokenCallback>(DAT_141ae9230, {DAT_141b15e00, bnet_std_detail_FunctionImpl_DestroyInBuffer_34900}, self);
+    callback.object = bnet::NewCallback<TokenCallback>(bnet_Callback_FixedString_40_vftable, {DAT_141b15e00, bnet_std_detail_FunctionImpl_DestroyInBuffer_34900}, self);
     callback.deleter = bnet_DeleteObject_0b6e0;
     msvc::SharedPointer session;
     bnet_unknown_GetShared(&self->session, &session);

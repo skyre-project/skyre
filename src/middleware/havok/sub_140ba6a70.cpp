@@ -18,7 +18,7 @@ extern "C" hkpFirstPersonGun* sub_140ba6a70(hkpFirstPersonGun* self, void* unuse
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)self = hkpFirstPersonGun_vftable;
     self->type = 0;
-    hkStringPtr_ctor_a76e0(&self->name, DAT_1419bfc31, a3, a4);
+    hkStringPtr_ctor_a76e0(&self->name, str_Empty_21, a3, a4);
     self->keyboardKey = 0x71;
     self->listeners.data = 0;
     self->listeners.size = 0;

@@ -71,7 +71,7 @@ extern "C" long long* sub_141319d50(long long* object /* src: GUESS (low) */, un
         ((Struct_141319d50_ptr*)u20.ptr)->unk4C0 = a2;
         Out out;
         bnet_UserRegistry_Find(&out, a2);
-        if (DAT_143358f58 == out.ptr) {
+        if (g_bnet_Legal_NoSession == out.ptr) {
             bnet_client_MakeErrorResult_19700(object, 0x3000000000000LL, (long long*)&u20);
         } else {
             unsigned int state = bnet_User_GetState_Locked((long long)out.ptr);

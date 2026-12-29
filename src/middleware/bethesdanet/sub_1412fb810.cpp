@@ -52,18 +52,18 @@ extern "C" void sub_1412f7fc0(void* p);
 
 extern "C" long long sub_1412fb810(char* a1) {
     int result = 1;
-    if (_InterlockedCompareExchange8(&DAT_143356600, 1, 0))
+    if (_InterlockedCompareExchange8(&g_bnet_Library_bCreated, 1, 0))
         return 1;
     char* allocatorPair[2];
     char* defaultStorage[6];
     sub_14128a960((char*)allocatorPair, a1);
     if (!allocatorPair[0] || !allocatorPair[1]) {
-        char* defaultPair = sub_14128a980((char*)defaultStorage, DAT_1417c8d60, DAT_1417c8d58);
+        char* defaultPair = sub_14128a980((char*)defaultStorage, import_malloc, import_free);
         sub_14128a9b0((char*)allocatorPair, defaultPair);
     }
-    if (!DAT_143356360) {
+    if (!g_bnet_bAllocatorSet) {
         sub_14128a9b0((char*)&g_bnet_ModDetails_dtor_pItem, (char*)allocatorPair);
-        DAT_143356360 = 1;
+        g_bnet_bAllocatorSet = 1;
         result = 0;
     }
     if (result == 1)
@@ -90,8 +90,8 @@ extern "C" long long sub_1412fb810(char* a1) {
     bnet_SharedMutex_ctor((char*)&object->unk1A68);
     object->unk1A70 = 0;
     object->unk1A78 = 0;
-    void (*function)(void*) = DAT_143356610;
-    DAT_143356610 = sub_1412f7fc0;
+    void (*function)(void*) = g_bnet_Library_pfnDelete;
+    g_bnet_Library_pfnDelete = sub_1412f7fc0;
     void* memory = g_bnet_Library_Create_ptr;
     g_bnet_Library_Create_ptr = object;
     if (function) {

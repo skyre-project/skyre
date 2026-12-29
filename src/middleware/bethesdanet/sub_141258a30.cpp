@@ -45,10 +45,10 @@ extern "C" void* sub_141258a30(void* a1, Struct_141258a30_src* src) {
     char* p = (char*)&src->unk10;
     unsigned long long n = src->unk08;
     if (p == 0) {
-        if (n && !bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+        if (n && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
                 bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
                 bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
         }
         return a1;

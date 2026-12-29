@@ -62,7 +62,7 @@ extern "C" __int64 sub_141188040(Struct_141188040_a1* self /* src: GUESS (medium
         unsigned int blendState = 0;
         if (unk720 < 0xF)
             blendState = unk720;
-        ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141188040_renderer_h*)renderer)->unk3D8)[(long long)DAT_141aafc58[blendState]], &v13, -1);
+        ((void (*)(void*, void*, void*, int))(*(ID3D11DeviceContext_vtbl**)obj)->OMSetBlendState)(obj, ((void**)((Struct_141188040_renderer_h*)renderer)->unk3D8)[(long long)kBlendModeToBlendStateIndex[blendState]], &v13, -1);
     }
 
     if (*(unsigned int*)self == 1) {

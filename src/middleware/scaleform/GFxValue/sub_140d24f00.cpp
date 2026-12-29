@@ -4,6 +4,7 @@
 #include "gfx_environment.h"
 #include "gfx_gc.h"
 #include "gfx_local.h"
+#include "global_names.h"
 
 using gfx::ActionStringNode;
 using gfx::Environment;
@@ -166,12 +167,12 @@ extern "C" bool sub_140d24f00(Environment* self, const gfx::GetVarParams* params
         Reset(params->owner);
     if (params->newTarget)
         *params->newTarget = nullptr;
-    const char* delimiters = *text == '.' ? DAT_1420cd010 : kDotDelimiters;
+    const char* delimiters = *text == '.' ? g_pszGASSlashPathDelimiters : kDotDelimiters;
     if (*text == '/') {
         GASValue_SetAsCharacter(&current, (*(void* (***)(void*, int level))self->target)[kGetRootMovie](self->target, 0));
         ++text;
         --size;
-        delimiters = DAT_1420cd010;
+        delimiters = g_pszGASSlashPathDelimiters;
         isFound = true;
         if (params->owner)
             GASValue_assign(params->owner, &current);
@@ -225,13 +226,13 @@ extern "C" bool sub_140d24f00(Environment* self, const gfx::GetVarParams* params
             isFound = true;
         }
 
-        const bool hasSlashes = path.delimiters == DAT_1420cd010;
+        const bool hasSlashes = path.delimiters == g_pszGASSlashPathDelimiters;
         if (delimiter == (hasSlashes ? ':' : '.')) {  // what follows is a variable
             path.delimiters = kDotDelimiters;
             if (params->newTarget && current.type == gfx::kCharacter)
                 *params->newTarget = GASValue_ToASCharacter(&current, self);
         } else if (delimiter == '/') {
-            path.delimiters = DAT_1420cd010;
+            path.delimiters = g_pszGASSlashPathDelimiters;
         }
         isFirst = false;
     }

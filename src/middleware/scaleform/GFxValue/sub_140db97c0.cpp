@@ -3,6 +3,7 @@
 // sub_140db97c0: builds a 0x80-byte call frame, dispatches vslot 0x50 on *a4, releases two refcounted slots, then calls sub_140d0be30.
 #include "types/GASAsBroadcaster.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db97c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -39,14 +40,14 @@ extern "C" void sub_140db97c0(GASAsBroadcaster* self, void* environment, void* p
     f.a3 = pthis;
     f.p48 = &f.v14;
     *(unsigned char*)f.v14 = 0;
-    f.vt = DAT_141a23588;
+    f.vt = GASFnCall_vftable;
     f.a2 = environment;
     f.v17 = 0;
     f.lo = 0;
     f.hi = 0;
     (*(void (**)(void*, void*, void*, void*, char))(*(char**)method[0] + 0x50))(method[0], &f.vt, method[1], nullptr, *(unsigned char*)f.v14);
     unsigned char resultFlags = f.v17;
-    f.vt = DAT_141a23588;
+    f.vt = GASFnCall_vftable;
     if ((resultFlags & 2) == 0) {
         Struct_140db97c0_p* p = (Struct_140db97c0_p*)f.lo;
         if (p) {

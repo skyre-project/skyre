@@ -64,7 +64,7 @@ extern "C" void* sub_140e9bd40(Struct_140e9bd40_self* a1, void* path /* src: GUE
         if (fileMemory) {
             fileMemory->unk00 = GRefCountImplCore_vftable;
             fileMemory->unk08 = 1;
-            fileMemory->unk00 = DAT_141a40808;
+            fileMemory->unk00 = GUnopenedFile_vftable;
         } else {
             newFile = 0;
         }

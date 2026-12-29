@@ -29,7 +29,7 @@ extern "C" int sub_14128dce0(long long* object /* src: GUESS (low) */, const cha
             unsigned long long v13 = savedResult + 1;
             if (v13 > 0x80) {
                 if (!((unsigned char (*)(char*))&sub_141258690)((char*)3)) {
-                    if (DAT_143351380 && DAT_1420d4ff0[g_BSPlatform_BNet_FillContentInfo_index] <= 3)
+                    if (g_bnet_Logger_pCallback && g_bnet_LogCategoryLevels[g_bnet_LogCategory_BdkMemory] <= 3)
                         bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_FixedStringSizeExceededOriginalCapacity);
                     if (((unsigned char (*)(char*))&sub_1412584b0)((char*)3))
                         bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_FixedStringSizeExceededOriginalCapacity);

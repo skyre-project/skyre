@@ -72,7 +72,7 @@ __forceinline Callback* MakeAnswerCallback(LoginRequest* request) {
     bnet::ClearResponse(&callback->params.response);
     callback->params.userData = nullptr;
     callback->hasAnswer = false;
-    callback->vtbl = DAT_141ae91c0;
+    callback->vtbl = bnet_Callback_SessionAuthResult_vftable;
     return callback;
 }
 

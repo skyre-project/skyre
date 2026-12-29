@@ -134,7 +134,7 @@ struct BSDynamicTriShape;
 struct BSFaceGenMorphDataHead;
 extern "C" long long* BSFaceGenMorphDataHead_GetDynamicMorph(BSFaceGenMorphDataHead*, void*, void*);  // 140438730
 extern "C" void BSFaceGenMorph_Apply(void*, BSDynamicTriShape*, float);  // 140436ff0
-extern "C" void ProcessSlotByType(void*, BSDynamicTriShape*, float);  // 140437020
+extern "C" void BSFaceGenMorph_ApplyToBase(void*, BSDynamicTriShape*, float);  // 140437020
 // 140437020
 namespace {
 struct Tmp {
@@ -344,7 +344,7 @@ bool BSFaceGenMorphDataHead::ApplyDynamicMorph(Struct_140ef51b0* key /* src: GUE
         if (useAlt == 0)
             BSFaceGenMorph_Apply(entry, value, scale);
         else
-            ProcessSlotByType(entry, value, scale);
+            BSFaceGenMorph_ApplyToBase(entry, value, scale);
         found = true;
     }
     return found;  // src: GUESS (low)

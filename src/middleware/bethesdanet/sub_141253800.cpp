@@ -1,4 +1,5 @@
-// name: BSPlatform::BSBethesdaPlatform::SetOnlineFlag  // src: GUESS (confidence: low) (conditional set of global flag byte with dirty-compare return value)
+#include "global_names.h"
+// name: BSPlatform::BSBethesdaPlatform::ForceProdEnvironment  // src: GUESS (confidence: medium) (sets the flag that picks the environment PROD instead of the setting sEnvironment:Bethesda.net)
 // sub_141253800: conditional set of global flag byte with dirty-compare return value
 
 namespace {
@@ -13,16 +14,16 @@ static_assert(sizeof(Struct_141253800_a1) == 0x48, "Struct_141253800_a1 layout")
 extern "C" char DAT_143351200;
 extern "C" unsigned char sub_14127b930(void*);
 
-extern "C" bool sub_141253800(Struct_141253800_a1* self /* src: GUESS (medium) */, bool isOnline /* src: GUESS (medium) */) {
-    unsigned char v = DAT_143351200;
+extern "C" bool sub_141253800(Struct_141253800_a1* self /* src: GUESS (medium) */, bool force /* src: GUESS (medium) */) {
+    unsigned char v = g_bBethesdaNetForceProdEnvironment;
     unsigned char d = v;
-    if (v == isOnline) return d != v;
-    if (!isOnline) {
-        DAT_143351200 = 0;
+    if (v == force) return d != v;
+    if (!force) {
+        g_bBethesdaNetForceProdEnvironment = 0;
         return d != 0;
     }
     if (!*(char*)&self->unk09 || !self->unk40) return d != v;
-    if (!sub_14127b930(self->unk40)) return d != (unsigned char)DAT_143351200;
-    DAT_143351200 = isOnline;
-    return d != isOnline;
+    if (!sub_14127b930(self->unk40)) return d != (unsigned char)g_bBethesdaNetForceProdEnvironment;
+    g_bBethesdaNetForceProdEnvironment = force;
+    return d != force;
 }

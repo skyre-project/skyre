@@ -70,12 +70,12 @@ extern "C" bnet_task::Operation* sub_14147c140(Struct_14147c140_self* self /* sr
     Struct_14147c140_library* library = *self->library;  // src: GUESS (high)
     Struct_14147c140_task* task = (Struct_14147c140_task*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_14147c140_task));  // src: GUESS (high)
     void* unk1A0 = library->unk1A0;  // src: GUESS (high)
-    task->vtbl = DAT_141afd3e0;
+    task->vtbl = bnet_Job_vftable;
     task->error = 0;
     task->flags = 0;
     bnet_Subscription_ctor(&task->operation);
-    task->vtbl = DAT_141b1f400;
-    task->operation.vtbl = DAT_141b1f438;
+    task->vtbl = bnet_Socket_SendOperation_vftable;
+    task->operation.vtbl = bnet_Socket_SendOperation_vftable_for_Observable;
     task->unk40 = unk1A0;
     callback->vtbl->Clone(callback, &task->callback);
     task->unk58 = *unk4;

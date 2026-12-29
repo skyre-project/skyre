@@ -30,7 +30,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" long long sub_140e0a500(GFxStaticTextCharacter* dispatcher /* src: GUESS (low) */, unsigned long long* table /* src: GUESS (medium) */) {
     unsigned i = 0;  // src: GUESS (low)
     Ctx140e0a500 record;  // src: GUESS (medium) local record table
-    record.vt = DAT_141a2f218;
+    record.vt = GFxTextFilter_vftable;
     record.v8 = 1;
     record.v9 = 0x80100000;
     record.v10 = 0xFF104040;

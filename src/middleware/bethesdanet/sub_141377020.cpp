@@ -45,7 +45,7 @@ extern "C" void* sub_141377020(Struct_14134dc00* self, Struct_141377020_a2* obje
                                object->unk20810 != 0 || object->unk209F8 != 0;
         bnet_Request_ctor_d3800(self, object->unk08, object->unk10, object->unk18,
                                 object->unk00, false, hasLargeHeaders, true);
-        self->unk00 = DAT_141afb810;
+        self->unk00 = bnet_DownloadRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         self->unk23028 = a3[0];
         self->unk23030 = a3[1];

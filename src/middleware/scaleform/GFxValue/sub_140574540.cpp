@@ -2,6 +2,7 @@
 // Goes on after the answer to a login: the player is in, has to accept documents first, or has to enter an e-mail address.
 #include <stddef.h>
 #include "shared_result.h"
+#include "global_names.h"
 
 namespace {
 enum Error : int {
@@ -43,7 +44,7 @@ extern "C" void sub_140574540(LoginMenu* self, SharedResult<Answer>* answer, boo
     case kEmailNeeded:
         self->isEmailScreen = true;
         self->isLoggedIn = false;
-        ContentMenu_SetDefaultEmail(self, DAT_1420bb348);
+        ContentMenu_SetDefaultEmail(self, sDeveloperEmail_Bethesda_net);
         *isError = false;
         break;
     }

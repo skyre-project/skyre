@@ -25,18 +25,18 @@ extern "C" void* sub_140ab8180(hkDefaultError* self, void* what, int id, void* d
     Buffer[0x7FF] = 0;
     void* result = ((void* (*)(void*, void*))self->errorFunction)(Buffer, self->errorObject);
     if (stackTrace) {
-        void* v10 = DAT_14325b9b0;
+        void* v10 = hkSingleton_hkStackTracer_s_instance;
         if (!v10) {
             v10 = hkStackTracer_getSharedInstance();
-            if (DAT_14325b9b0)
-                RefCountedObject_Release(DAT_14325b9b0);
-            DAT_14325b9b0 = v10;
+            if (hkSingleton_hkStackTracer_s_instance)
+                RefCountedObject_Release(hkSingleton_hkStackTracer_s_instance);
+            hkSingleton_hkStackTracer_s_instance = v10;
         }
         result = (void*)hkStackTracer_getStackTrace(v10, trace, 0x14);
         int savedResult = (int)(long long)result;
         if (savedResult > 2) {
             ((void* (*)(const char*, void*))self->errorFunction)(str_StackTraceIs, self->errorObject);
-            return hkStackTracer_dumpStackTrace(DAT_14325b9b0, traceBuffer, savedResult - 2,
+            return hkStackTracer_dumpStackTrace(hkSingleton_hkStackTracer_s_instance, traceBuffer, savedResult - 2,
                                                 self->errorFunction, self->errorObject);
         }
     }

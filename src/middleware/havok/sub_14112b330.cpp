@@ -101,7 +101,7 @@ extern "C" void* sub_14112b330(Assembler* self, Opaque_14112b330_a2* a2, hkpMopp
 
     self->dirs[3].dir = kVec4_0_1_1_0;
     self->dirs[4].dir = DAT_141a98c30;
-    self->dirs[5].dir = DAT_141a09ed0;
+    self->dirs[5].dir = kVec4_1_1_0_0;
     self->dirs[3].weight = 0x3E4CCCCD;
     self->dirs[4].weight = 0x3E4CCCCD;
     self->dirs[5].weight = 0x3E4CCCCD;

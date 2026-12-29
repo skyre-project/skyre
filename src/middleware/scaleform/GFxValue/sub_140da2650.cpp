@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASMatrixProto::GASMatrixProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASMatrixProto)
 // sub_140da2650: constructs object at a1 (vtable installs, field zeroing, sub-object init calls); returns a1.
 
@@ -40,8 +41,8 @@ extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long
 extern "C" char* sub_140da2650(Struct_140da2650_a1* self, void** stringContext /* src: GUESS (medium) */, char* prototype /* src: GUESS (medium) */, void* constructor /* src: GUESS (medium) */) {
     unsigned char flags;
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a30df8;
-    self->unk20 = DAT_141a30e40;
+    self->unk00 = GASMatrixObject_vftable;
+    self->unk20 = GASMatrixObject_vftable_GASObjectInterface;
     GASObject_Set_proto(&self->unk20, (long long*)stringContext, prototype);
     self->unk80 = 0;
     self->unk70 = 0;
@@ -50,9 +51,9 @@ extern "C" char* sub_140da2650(Struct_140da2650_a1* self, void** stringContext /
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a30ee8;
-    self->unk20 = DAT_141a30f30;
-    self->unk68 = DAT_141a30fd8;
+    self->unk00 = GASPrototype_GASMatrixObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a30fe0;

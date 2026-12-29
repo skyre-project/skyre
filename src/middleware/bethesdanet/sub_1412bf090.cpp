@@ -219,14 +219,14 @@ extern "C" int64_t sub_1412bf090(uint64_t** a1, const char* object /* src: GUESS
         if (object) {
             uint64_t len = bnet_StringLength(object);
             FixedString_Append_71270(str_buf, object, len);
-        } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+        } else if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                     "Appending FixedString with nullptr");
             }
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

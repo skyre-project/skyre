@@ -11,7 +11,7 @@ extern "C" bnet::Operation* sub_1412e62a0(bnet::Operation* result, int language,
     if (!bnet_Library_IsRunning())
         return bnet::FailCuratedLists(result, bnet::kNotRunning, callback);
     if (!sub_14128f330(language)) {
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 4, "Invalid Language.");
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 4, "Invalid Language.");
         return bnet::FailCuratedLists(result, kInvalidLanguage, callback);
     }
     return bnet::RequestCuratedLists(result, language, options, callback);

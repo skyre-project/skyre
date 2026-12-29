@@ -1,6 +1,7 @@
 // name: bnet::TelemetryEventsRequest::TelemetryEventsRequest  // src: GUESS (confidence: medium) (its body is {"events": [...]} with the events of 1412f5890)
 // Constructs the request that tells the server that the game was started or stopped, that somebody has signed in or out, or that the game still runs.
 #include "bnet_b_request.h"
+#include "global_names.h"
 
 struct JsonWriter;
 using ValueText = bnet::FixedString<0x710>;
@@ -95,7 +96,7 @@ static __forceinline void WriteBody(JsonWriter* json, TelemetryEvent event, cons
 
 extern "C" bnet::Request* sub_1413816e0(bnet::Request* self, TelemetryEvent event, const void* unk2, const char* persistentUuid, const char* buid,
                                         const char* token, const EventValues* values, bnet::OwnedPointer* callback) {
-    bnet::ConstructJsonRequest(self, DAT_141aed4d8, kTelemetryService, DAT_1420d6008, kPost, false, true, callback, bnet_Request_AddAgentHeader_81ab0);
+    bnet::ConstructJsonRequest(self, bnet_HttpRequest_Callback_Telemetry_EventResponse_vftable, kTelemetryService, g_pszTelemetryEventsPath, kPost, false, true, callback, bnet_Request_AddAgentHeader_81ab0);
     bnet::SetVtbl(self, DAT_141afd108);
     bnet_Request_AddMaskedField_d4330(self, "persistent_uuid");
     bnet_Request_AddMaskedField_d4330(self, "buid");

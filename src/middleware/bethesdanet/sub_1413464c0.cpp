@@ -2,6 +2,7 @@
 // ctor: sets vtable, constructs 2x0x40-byte array at +0x10 (dtor sub_141346a30); returns vtable ptr
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413464c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,6 +24,6 @@ extern "C" void* sub_1413464c0(Struct_1413464c0_self* self) {
     } catch (...) {
         throw;
     }
-    self->unk00 = DAT_141af1a90;
-    return DAT_141af1a90;
+    self->unk00 = bnet_IProducerConsumerQueue_BaseCallback_vftable;
+    return bnet_IProducerConsumerQueue_BaseCallback_vftable;
 }

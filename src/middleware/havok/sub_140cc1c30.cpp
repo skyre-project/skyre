@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140cc1c30: scan a range for '#', match against a 6-entry keyword table (float out) or parse the tail as a float.
 #include "types/hkSubString.h"
+#include "global_names.h"
 extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" float hkString_atof(const char* a1);  // 140aa5ad0
 extern "C" char* hkSubString_equals_bb490(char* self, char* out, char* key);  // 140abb490
@@ -24,11 +25,11 @@ extern "C" long long sub_140cc1c30(hkSubString* str /* src: FO4_PDB */ /* name s
             ++cursor;
         }
         if (hit) {
-            char** srcCursor = DAT_141a1edc8;
+            char** srcCursor = kSpecialFloatNames;
             int index = 0;
             while (!*hkSubString_equals_bb490((char*)str, &isEqual, *srcCursor)) {
                 ++index;
-                if (++srcCursor >= DAT_141a1edc8 + 6)
+                if (++srcCursor >= kSpecialFloatNames + 6)
                     return 1;
             }
             *(unsigned int*)valueOut = DAT_141a1edb0[index];

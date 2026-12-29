@@ -52,9 +52,9 @@ extern "C" void sub_140b92430(MoppQueryCtx* a1, MoppState* a2, const uint8_t* a3
     LocalState localBlock;
     MoppState& localState = localBlock.s;
 
-    if (!DAT_1432654f1) {
-        hkpProcessFlyingColors(&DAT_1432654f1);
-        if (!DAT_1432654f1)
+    if (!HK_flyingcolors_mopp_obb) {
+        hkpProcessFlyingColors(&HK_flyingcolors_mopp_obb);
+        if (!HK_flyingcolors_mopp_obb)
             return;
     }
 

@@ -70,12 +70,12 @@ static __forceinline GMemoryHeap* CreateMovieHeap(const char* fileUrl, unsigned 
 extern "C" MovieDataDef* sub_140d7b320(MovieDataDef* self, const ResourceKey* key, int movieType, const char* fileUrl, GMemoryHeap* heap,
                                        unsigned char isDebugHeap, size_t memoryArena) {
     constexpr size_t kLoadTaskDataSize = 0x1E8;
-    self->vtbl = DAT_141a2b938;
+    self->vtbl = GFxResource_vftable;
     self->refCount = 1;
     self->library = nullptr;
     self->id = kNoResourceId;
-    self->vtbl = DAT_141a2ddb8;
-    self->movieDefVtbl = DAT_141a2de38;
+    self->vtbl = GFxMovieDataDef_vftable;
+    self->movieDefVtbl = GFxMovieDataDef_vftable_GFxResourceReport;
     GFxResourceKey_ctor_068f0(&self->key, key);
     self->movieType = movieType;
     self->loadData = nullptr;

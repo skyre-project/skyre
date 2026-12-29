@@ -11,9 +11,9 @@ static_assert(sizeof(Operation) == 0x38, "Operation layout");
 extern "C" Operation* sub_14138cb20() {
     Operation* self = (Operation*)g_bnet_ModDetails_dtor_pItem(sizeof(Operation));
     *self = {};
-    self->vtbl = DAT_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
-    self->vtbl = DAT_141ae7aa0;
+    self->vtbl = bnet_Operation_CounterBase_vftable;
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
+    self->vtbl = bnet_Operation_vftable;
     self->session.object = nullptr;
     self->session.count = nullptr;
     self->callback.object = nullptr;

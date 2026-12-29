@@ -2,6 +2,7 @@
 // sub_140e137d0: construct object at a1 from parameter block a2 (base ctor, vtables, field copy, optional virtual init).
 #include "types/GThread.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e137d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -52,8 +53,8 @@ extern "C" void* sub_140e137d0(GThread* thread, Struct_140e137d0_src* a2) {
     Struct_140e137d0_self* self = (Struct_140e137d0_self*)thread;
     Struct_140e137d0_src* src = a2;
     GWaitable_ctor((void**)thread, 1);
-    self->unk00 = DAT_141a3dc80;
-    self->unk18 = DAT_141a3dcb8;
+    self->unk00 = GThread_vftable;
+    self->unk18 = GThread_vftable_GAcquireInterface;
     self->unk30 = 0;
     self->unk48 = 0;
     self->unk50 = 0;

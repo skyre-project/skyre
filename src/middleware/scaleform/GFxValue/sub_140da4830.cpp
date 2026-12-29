@@ -2,6 +2,7 @@
 // sub_140da4830: constructs AS3 ColorTransform class/instance traits and registers its default numeric properties
 #include <stddef.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_RegSlot_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -102,8 +103,8 @@ extern "C" char* sub_140da4830(Struct_140da4830_a1* self, long long* stringConte
     unsigned long long* str;
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a31270;
-    self->unk20 = DAT_141a312b8;
+    self->unk00 = GASColorTransformObject_vftable;
+    self->unk20 = GASColorTransformObject_vftable_GASObjectInterface;
     GRenderer_Cxform_ctor((char*)&self->unk68);
     GASObject_Set_proto(&self->unk20, stringContext, prototype);
 
@@ -115,9 +116,9 @@ extern "C" char* sub_140da4830(Struct_140da4830_a1* self, long long* stringConte
     sub->unk20 = 0;
     sub->unk28 = 0;
     sub->unk38 = 0;
-    self->unk00 = DAT_141a31360;
-    self->unk20 = DAT_141a313a8;
-    sub->unk00 = DAT_141a31450;
+    self->unk00 = GASPrototype_GASColorTransformObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASColorTransformObject_vftable_20;
+    sub->unk00 = GASPrototype_GASColorTransformObject_vftable_88;
     GASObject_SetConstMemberRaw((char*)sub, (char*)self, (long long**)stringContext, constructor);
 
     tag = 6;

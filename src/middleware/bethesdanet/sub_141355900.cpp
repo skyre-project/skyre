@@ -105,10 +105,10 @@ extern "C" void** sub_141355900(uint64_t* a1, void** a2, Struct_14134a900* a3) {
         char* root = bnet_HttpResponse_GetJson((char*)a3);
         if (FindJsonNode(root, "platform.response", (char*)&jsonNode)) {
             (*(void (**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
-            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1)
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in SearchCollectionRequest: \"platform.response\" not found");
-                if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
+                if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in SearchCollectionRequest: \"platform.response\" not found");
             }
             (*(void (**)(uint64_t*, void**, long long))(*a1 + 0x20))(a1, a2, 0x1000000010001LL);

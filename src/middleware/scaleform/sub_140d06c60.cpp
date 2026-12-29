@@ -20,7 +20,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 
 extern "C" void sub_140d06c60(GFxResourceLib* self) {
-    ((void**)self)[0] = DAT_141a27a10;
+    ((void**)self)[0] = GFxResourceLib_vftable;
     if (self->pWeakLib) {
         GFxResourceWeakLib_UnpinAll(self->pWeakLib);
         RefCountImpl_Release(self->pWeakLib);

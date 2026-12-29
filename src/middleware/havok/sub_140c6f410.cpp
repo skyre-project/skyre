@@ -73,7 +73,7 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* a1, void** a2) {
     int state = a1->unkB0;
     if (state == 2) {
         hkXmlStreamParser_advance_c0c70(a1);
-        *a2 = DAT_1419bfc31;
+        *a2 = str_Empty_21;
         return 0;
     }
     if (state != 1) {
@@ -83,7 +83,7 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* a1, void** a2) {
     Reader_pushBlock(a1);
     int tok = hkXmlStreamParser_advance_c0c70(a1);
     if (tok == 3) {
-        *a2 = DAT_1419bfc31;
+        *a2 = str_Empty_21;
         return (unsigned int)Reader_popBlock(a1);
     }
 

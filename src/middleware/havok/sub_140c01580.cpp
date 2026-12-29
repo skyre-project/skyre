@@ -51,7 +51,7 @@ extern "C" void sub_140c01580(char* classInOut /* name src: FO4_PDB */, Map* upd
     if ((flags & 1) == 0) {
         do {
             hkMapBase_insert_a6a60(updateFlagFromClass, hkContainerHeapAllocator_s_alloc, (unsigned long long)classInOut, flags | 1);
-            hkClassMember* hasVtblMem = hkClass_getMemberByName(DAT_143272fa0, "hasVtable");
+            hkClassMember* hasVtblMem = hkClass_getMemberByName(hkClassVersion1Class, "hasVtable");
             char* cur = classInOut;
             int offset = hasVtblMem->offset;
             while (hkClass_getParent_b16e0(cur) != 0) {
@@ -59,7 +59,7 @@ extern "C" void sub_140c01580(char* classInOut /* name src: FO4_PDB */, Map* upd
                 cur = (char*)hkClass_getParent_b16e0(cur);
             }
             if (*(cur + offset) != 0) {
-                hkClassMember* numImplMem = hkClass_getMemberByName(DAT_143272fa0, "numImplementedInterfaces");
+                hkClassMember* numImplMem = hkClass_getMemberByName(hkClassVersion1Class, "numImplementedInterfaces");
                 unsigned short numOff = numImplMem->offset;
                 *(int*)(cur + numOff) += 1;
             }

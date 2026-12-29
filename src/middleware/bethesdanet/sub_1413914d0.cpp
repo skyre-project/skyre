@@ -48,8 +48,8 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" void** sub_1413914d0(Struct_1413914d0_self* self) {
-    *(char**)self = DAT_141b004c0;
-    self->unk18 = DAT_141b004f8;
+    *(char**)self = bnet_NotificationConnectJob_vftable;
+    self->unk18 = bnet_NotificationConnectJob_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
     void (*cb)(char*) = *(void (**)(char*))(&self->unk330);
     if (cb)
@@ -77,8 +77,8 @@ extern "C" void** sub_1413914d0(Struct_1413914d0_self* self) {
         self->unk50 = nullptr;
         self->unk58 = nullptr;
     }
-    self->unk18 = DAT_141ae8920;
+    self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    *(char**)self = DAT_141afd3e0;
-    return (void**)DAT_141afd3e0;
+    *(char**)self = bnet_Job_vftable;
+    return (void**)bnet_Job_vftable;
 }

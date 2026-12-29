@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14136f9e0: vtable reset, callback release at +0x23028/+0x23030, member teardown, optional sized free (flags&1)
 #include "types/Struct_14134b620.h"
+#include "global_names.h"
 extern "C" char DAT_141af34b8[];
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
@@ -9,7 +10,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_14136f9e0(Struct_14134b620* self, char flags) {
     try {
-        self->unk00 = DAT_141af34b8;
+        self->unk00 = bnet_Mods_CreateReleaseNotesRequest_Base_vftable;
         void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
         if (function)
             function(self->unk23028);

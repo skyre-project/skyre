@@ -136,7 +136,7 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
             }
             goto done;
         }
-        __m128 n = _mm_xor_ps(_mm_xor_ps(_mm_mul_ps(delta, inv), _mm_and_ps(local, DAT_1419e6b60)), kMask_AllS);
+        __m128 n = _mm_xor_ps(_mm_xor_ps(_mm_mul_ps(delta, inv), _mm_and_ps(local, kMask_AllS_copy4)), kMask_AllS);
         __m128* rot = b->transform;
         cp->normal = _mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(n, n, 0x55), rot[1]),
                                            _mm_mul_ps(_mm_shuffle_ps(n, n, 0x00), rot[0])),

@@ -66,6 +66,6 @@ extern "C" unsigned long long sub_1413419e0(int status, int code) {
     if (!group)
         return kNotHandled;
     if (group->text)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, group->logLevel, group->text, status, code);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, group->logLevel, group->text, status, code);
     return group->result;
 }

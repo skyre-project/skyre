@@ -9,7 +9,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Scalar deleting destructor: reset vtable, base dtor, optional virtual dispatch / sized free.
 extern "C" void** sub_140d41670(GVClass_141a2aa40* a1 /* src: EXE (the objects of vtable 141a2aa40 this stores) */, char a2) {
-    a1->__vftable = DAT_141a2aa40;
+    a1->__vftable = GFxTask_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {

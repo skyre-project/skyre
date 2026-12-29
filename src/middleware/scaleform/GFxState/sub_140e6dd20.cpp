@@ -128,7 +128,7 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
             unk58 = (Struct_140e6dd20_v12*)unkFE0;
         } while (unkFE0);
     }
-    self->FrameHandler = DAT_141a3bc78;
-    self->FontDisposer = DAT_141a3fd60;
-    return DAT_141a3fd60;
+    self->FrameHandler = GRendererEventHandler_vftable;
+    self->FontDisposer = GFxFontResource_DisposeHandler_vftable;
+    return GFxFontResource_DisposeHandler_vftable;
 }

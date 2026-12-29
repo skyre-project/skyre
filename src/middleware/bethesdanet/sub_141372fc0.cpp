@@ -52,7 +52,7 @@ extern "C" char* sub_141372fc0(Struct_14134dc00* self, void** a2, void* a3, void
     void* v16;
 
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
-    self->unk00 = DAT_141afa730;
+    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];

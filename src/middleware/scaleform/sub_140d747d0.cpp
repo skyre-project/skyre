@@ -1,5 +1,6 @@
 #include "types/GSemaphore.h"
 #include "types/GVClass_141a3dc40.h"
+#include "global_names.h"
 // name: GSemaphore::GSemaphore  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.833, 3 matched callees agree; declared GSemaphore::GSemaphore(int,bool))
 // sub_140d747d0: object init; sets vptrs at +0x0/+0x18, inits sub-objects at +0x28/+0x50, stores a2 at +0x20, zeroes +0x24, returns this.
 
@@ -26,8 +27,8 @@ extern "C" char DAT_141a2d418[];
 extern "C" void* sub_140d747d0(GSemaphore* self, int maxValue, unsigned char multiWait) {
     Struct_140d747d0_p* p = (Struct_140d747d0_p*)self;
     GWaitable_ctor((void**)self, multiWait);
-    p->unk00 = DAT_141a2d400;
-    p->unk18 = DAT_141a2d418;
+    p->unk00 = GSemaphore_vftable;
+    p->unk18 = GSemaphore_vftable_GAcquireInterface;
     GMutex_ctor(&p->unk28, 1, 0);
     GWaitCondition_ctor(&p->unk50);
     p->unk20 = maxValue;

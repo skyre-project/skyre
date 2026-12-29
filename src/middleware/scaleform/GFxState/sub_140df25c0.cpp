@@ -9,14 +9,14 @@ extern "C" char DAT_141a3bce0[];
 extern "C" char DAT_141a2a6e0[];
 
 extern "C" GFxLoader* sub_140df25c0(GFxLoader* self /* src: SCALEFORM_SDK (vtable 141a3bce0 objects: the Include GFxLoader layout, size 0x20) */, char flags) {
-    ((void**)self)[0] = DAT_141a3bce0;
+    ((void**)self)[0] = GFxLoader_vftable;
     GFxLoaderImpl* impl = self->pImpl;
     if (impl)
         RefCountImpl_Release(impl);
     GFxResourceLib* lib = self->pStrongResourceLib;
     if (lib)
         RefCountImpl_Release(lib);
-    ((void**)self)[0] = GFxLoader_vftable;
+    ((void**)self)[0] = GFxStateBag_vftable;
     if (flags & 1)
         ((void (*)(void*, int))operator_delete_sized)(self, 0x20);
     return self;

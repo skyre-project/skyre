@@ -54,7 +54,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_140d06990(Struct_140d06990_self_2* self, bool a2) {
     *(void* volatile*)self = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    *(void**)self = DAT_141a27a10;
+    *(void**)self = GFxResourceLib_vftable;
     self->unk18 = 0;
     ((char*)self)[0x20] = a2;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
@@ -62,7 +62,7 @@ extern "C" void* sub_140d06990(Struct_140d06990_self_2* self, bool a2) {
     if (v4) {
         v4->unk00 = GRefCountImplCore_vftable;
         v4->unk08 = 1;
-        v4->unk00 = DAT_141a27a18;
+        v4->unk00 = GFxResourceWeakLib_vftable;
         GLock_ctor(&v4->unk18, 0);
         v4->unk40 = 0;
         v4->unk48 = 0;

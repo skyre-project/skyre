@@ -97,7 +97,7 @@ extern "C" void sub_141398960(Struct_141398960_client* self /* src: GUESS (high)
     Struct_141398960_lambda* lambda = (Struct_141398960_lambda*)callback.callableBuffer;  // src: GUESS (high)
     lambda->session = captured;
     captured = {};
-    lambda->vtbl = DAT_141b00cb8;
+    lambda->vtbl = bnet_std_Functional_OnNotificationResponse_vftable;
     callback.callable.object = lambda;
     callback.callable.deleter = DestroyObject_98720;
     callback.params.operationId = ~0ull;

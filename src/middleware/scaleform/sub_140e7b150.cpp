@@ -59,7 +59,7 @@ extern "C" void libpadGiantUnlock();  // 140ea4a30
 extern "C" int sub_140e7b150(unsigned int a1, void* a2) {
     Struct_140e7b150_out* out = (Struct_140e7b150_out*)a2;
     void* v5;
-    if (!DAT_1432768f6[0])
+    if (!g_bScePadInitialized[0])
         return 0x80920005;
     if (!a2)
         return 0x80920001;

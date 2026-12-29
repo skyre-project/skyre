@@ -44,7 +44,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char a2) {
     Struct_140df1590_self* self = a1;
-    self->unk00 = DAT_141a3bcb0;
+    self->unk00 = GFxMeshCache_vftable;
     {
         void* obj = self->unk10;
         (*(void (**)(void*, int))(*(char**)obj + 0x30))(obj, 0);
@@ -77,7 +77,7 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char a2) {
             } while (next);
         }
     }
-    self->unk20 = DAT_141a2dc10;
+    self->unk20 = GMemoryHeap_LimitHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
     if (a2 & 1) {
         if (!(a2 & 4)) {

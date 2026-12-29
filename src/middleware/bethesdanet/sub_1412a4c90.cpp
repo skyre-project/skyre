@@ -72,7 +72,7 @@ struct CallbackFrame {
 extern "C" uint64_t sub_1412a4c90(uint64_t* a1, uint64_t a2) {
     StdFuncArgGuard arg_guard{a2};
     uint64_t handle = 0xFFFFFFFFFFFFFFFFULL;
-    if (*a1 && *(uint8_t*)(*a1 + 0xA) && bnet_Account_IsLoggedIn(DAT_1433516e0)) {
+    if (*a1 && *(uint8_t*)(*a1 + 0xA) && bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser)) {
         CallbackFrame cb;
         cb.callable_vtbl = vtbl_141ad89a0;
         cb.fn_arg = &cb.callable_vtbl;
@@ -90,7 +90,7 @@ extern "C" uint64_t sub_1412a4c90(uint64_t* a1, uint64_t a2) {
 
         unsigned int externalAccountKind = sub_1412b4e70();
         ReqResult req;
-        bnet_Account_IsAccountLinkable(&req, DAT_1433516e0, externalAccountKind, &cb);
+        bnet_Account_IsAccountLinkable(&req, g_BSPlatform_BNetUser, externalAccountKind, &cb);
 
         if (cb.fn_ptr) {
             cb.fn_ptr(cb.fn_arg);

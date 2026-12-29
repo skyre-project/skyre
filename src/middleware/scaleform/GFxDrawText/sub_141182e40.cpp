@@ -3,6 +3,7 @@
 #include "types/GFxDrawText__Filter.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141182e40_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -38,7 +39,7 @@ struct Blob {
 extern "C" void sub_141182e40(GFxDrawText__Filter* self /* src: GUESS (high) */) {
     (self->unk0C) = 0x42C80000;
     Blob blob;  // src: GUESS (medium)
-    blob.vt = DAT_141a2f218;
+    blob.vt = GFxTextFilter_vftable;
     *(unsigned long long*)((Struct_141182e40_self_2*)self)->unk04 = 0;
     self->unk14 = 0x80;
     (self->unk10) = 0xFF000000;

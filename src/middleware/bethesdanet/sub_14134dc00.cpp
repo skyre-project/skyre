@@ -57,7 +57,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void
     Struct_14134dc00_v10* controlBlock;
 
     bnet_Request_ctor_d39a0(self, 0xA, str_ugcmodsV2Collection_2, 1, 0, 0);
-    self->unk00 = DAT_141af2bd8;
+    self->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];

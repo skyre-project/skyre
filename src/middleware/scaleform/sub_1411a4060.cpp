@@ -38,7 +38,7 @@ extern "C" GVClass_141ab94c8* sub_1411a4060(GVClass_141ab94c8* self, char flags)
         self->unk10 = 0;
         self->unk18 = 0;
     }
-    *(void**)self = DAT_141ab9430;
+    *(void**)self = GTexture_vftable;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);

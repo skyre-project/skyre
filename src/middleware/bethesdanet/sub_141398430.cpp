@@ -120,7 +120,7 @@ extern "C" void sub_141398430(Struct_141398430_a1* a1) {
             }
         }
 
-        bnet_NotificationUser_NotifyError((char*)a1, DAT_141b134a0, 0xFFFF, 0x7000000000002ULL, "Notification Resumed");
+        bnet_NotificationUser_NotifyError((char*)a1, kInternalNotificationSystem, 0xFFFF, 0x7000000000002ULL, "Notification Resumed");
         FixedVector_clear_9b8d0(reinterpret_cast<long long*>(&arr));
 
         char* cur = arr.begin;

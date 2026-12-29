@@ -30,9 +30,9 @@ extern "C" void* bnet_DeleteObject_08bb0(void* p);  // 141408bb0
 extern "C" void** sub_14140b560(Struct_14140b560_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     try {
         Struct_14140b560_v* v = (Struct_14140b560_v*)g_bnet_ModDetails_dtor_pItem(0x18);
-        v->unk00 = DAT_141b10480;
+        v->unk00 = bnet_CustomData_Value_vftable;
         v->unk08 = self->unk08;
-        v->unk00 = DAT_141b105b8;
+        v->unk00 = bnet_CustomData_BoolValue_vftable;
         ((char*)v)[0x10] = ((char*)self)[0x10];
         *out = v;
         out[1] = (void*)bnet_DeleteObject_08bb0;

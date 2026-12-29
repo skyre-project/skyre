@@ -2,6 +2,7 @@
 // sub_141793400: flush loop over 0x48-byte records at DAT_143220b48 (count DAT_143220b58), then teardown calls.
 #include "public_slots.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141793400_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
@@ -20,9 +21,9 @@ extern "C" unsigned int DAT_143220b58;
 
 extern "C" void sub_141793400(void) {
   try {
-    Struct_141793400_rbx* rbx = (Struct_141793400_rbx*)DAT_143220b48;
+    Struct_141793400_rbx* rbx = (Struct_141793400_rbx*)g_BNetLogin_Waiters;
     if (rbx) {
-      unsigned int n = DAT_143220b58;
+      unsigned int n = g_BNetLogin_WaitersSize;
       if (n) {
         do {
           void* v4 = rbx->unk38;
@@ -35,11 +36,11 @@ extern "C" void sub_141793400(void) {
           --n;
         } while (n);
       }
-      BSTArrayHeapAllocator_Deallocate((void**)&DAT_143220b48);
-      DAT_143220b58 = 0;
+      BSTArrayHeapAllocator_Deallocate((void**)&g_BNetLogin_Waiters);
+      g_BNetLogin_WaitersSize = 0;
     }
-    BSTArrayBase_dtor_e0ca0((void*)&DAT_143220b58);
-    BSTArrayHeapAllocator_dtor((void*)&DAT_143220b48);
+    BSTArrayBase_dtor_e0ca0((void*)&g_BNetLogin_WaitersSize);
+    BSTArrayHeapAllocator_dtor((void*)&g_BNetLogin_Waiters);
   } catch (...) {
     throw;
   }

@@ -102,7 +102,7 @@ static __forceinline void* NewClearSession(msvc::SharedPointer* session) {
     callback.callable = {};
     bnet::ClearResult(&callback.params);
     callback.hasAnswer = false;
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* const unk50 = nullptr;
     msvc::SharedPointer handed = *session;
     *session = {};

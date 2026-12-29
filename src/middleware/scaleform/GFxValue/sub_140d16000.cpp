@@ -8,6 +8,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" void** GASObject_ctor_10f50(GASObject* self, char* ctx);  // 140d10f50
 extern "C" char DAT_141a28558[];
@@ -16,7 +17,7 @@ extern "C" char DAT_141a285e0[];
 extern "C" void** sub_140d16000(GASCFunctionObject* self, GASEnvironment* ctx /* src: SCALEFORM_SDK (declared GASEnvironment *) */) {
     GASObject_ctor_10f50(self, (char*)ctx);
     self->pFunction = 0;
-    *(void**)self = DAT_141a28558;
-    self->objectInterfaceVtable = DAT_141a285e0;
+    *(void**)self = GASCFunctionObject_vftable;
+    self->objectInterfaceVtable = GASCFunctionObject_vftable_GASObjectInterface;
     return (void**)self;
 }

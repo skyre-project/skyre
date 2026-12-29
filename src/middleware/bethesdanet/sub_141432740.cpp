@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::SessionSteps::`scalar deleting destructor'  // src: GUESS (confidence: medium) (vtable-setting teardown of a polymorphic object; optional delete (size 0x1b8) when flag&1; returns this)
 // sub_141432740: vtable-setting teardown of a polymorphic object; optional delete (size 0x1b8) when flag&1; returns this.
 
@@ -23,9 +24,9 @@ extern "C" void bnet_SessionStepsBase_dtor(char* self);  // 1414321a0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" char* sub_141432740(Struct_141432740_self* self, char flag) {
-    *(void**)self = DAT_141b15c58;
-    self->unk18 = DAT_141b15ca8;
-    self->unk120 = DAT_141b15cb8;
+    *(void**)self = bnet_SessionSteps_vftable;
+    self->unk18 = bnet_SessionSteps_vftable_for_IJobCollection;
+    self->unk120 = bnet_SessionSteps_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
     void (*fn)(void*) = *(void (**)(void*))(&self->unk1A0);
     if (fn)

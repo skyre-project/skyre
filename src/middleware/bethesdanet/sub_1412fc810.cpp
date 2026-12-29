@@ -17,20 +17,20 @@ extern char* DAT_143356608;
 extern int DAT_143357f90;
 }
 extern "C" void* sub_1412fc810(void) {
-    if (DAT_143357f90 > _Init_thread_epoch) {
-        _Init_thread_header(&DAT_143357f90);
-        if (DAT_143357f90 == -1) {
+    if (bnet_GetLibrarySettings_guard > _Init_thread_epoch) {
+        _Init_thread_header(&bnet_GetLibrarySettings_guard);
+        if (bnet_GetLibrarySettings_guard == -1) {
             try {
-                memset(DAT_143356700, 0, 0x1890);
-                bnet_LibrarySettings_ctor(DAT_143356700);
+                memset(bnet_GetLibrarySettings_settings, 0, 0x1890);
+                bnet_LibrarySettings_ctor(bnet_GetLibrarySettings_settings);
                 atexit(dtor_1417b8780);
             } catch (...) {
-                _Init_thread_abort(&DAT_143357f90);
+                _Init_thread_abort(&bnet_GetLibrarySettings_guard);
                 throw;
             }
-            _Init_thread_footer(&DAT_143357f90);
+            _Init_thread_footer(&bnet_GetLibrarySettings_guard);
         }
     }
-    if (g_bnet_Library_Create_ptr == 0) return DAT_143356700;
+    if (g_bnet_Library_Create_ptr == 0) return bnet_GetLibrarySettings_settings;
     return g_bnet_Library_Create_ptr + 0x1c0;
 }

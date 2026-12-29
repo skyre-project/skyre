@@ -4,6 +4,7 @@
 #include "types/GVClass_141a3ebc8.h"
 #include "gfx_hash.h"
 #include "gfx_object.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a3ebc8[];
 extern "C" void GArrayPagedBase_ClearAndRelease_25250(void* paths);  // 140e25250: GArrayPagedBase::ClearAndRelease
@@ -12,7 +13,7 @@ extern "C" void GRasterizer_dtor(void* member);  // 140e2c480
 extern "C" void GRectPacker_dtor(void* member);  // 140e2c540
 
 extern "C" GVClass_141a3ebc8* sub_140e2c730(GVClass_141a3ebc8* self, unsigned flags) {
-    self->__vftable = DAT_141a3ebc8;
+    self->__vftable = GFxFontGlyphPacker_vftable;
     gfx::FreeHashTable<0x30>(&self->unk218);
     GArrayPagedBase_ClearAndRelease_25250(&self->unk1D0);
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk1B0);

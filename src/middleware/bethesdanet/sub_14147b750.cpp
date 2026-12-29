@@ -1,4 +1,4 @@
-// name: bnet::SocketOperation::StartSend  // src: GUESS (confidence: medium) (Allocates and initialises a 0x98-byte callback record, links it into obj+0x18's list, returns a2)
+// name: bnet::SocketOperation::StartReceive  // src: GUESS (confidence: high) (makes the operation whose update calls Winsock's recv)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Allocates and initialises a 0x98-byte callback record, links it into obj+0x18's list, returns a2.
 #include <windows.h>

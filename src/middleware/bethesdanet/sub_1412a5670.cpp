@@ -41,7 +41,7 @@ extern "C" unsigned sub_1412a5670(void* a1, Arr* a2) {
     char* obj = *(char**)a1;
     if (!obj || !obj[0xa])
         return 5;
-    if (!bnet_Account_IsLoggedIn(DAT_1433516e0))
+    if (!bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v10 (f), class 25
     typedef Impl f_ff_t;

@@ -16,7 +16,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void** sub_140e157e0(GBufferedFile* self, char flags) {
     bool z = self->pFile == 0;
-    *(void**)self = DAT_141a3ddb0;
+    *(void**)self = GBufferedFile_vftable;
     if (!z)
         GBufferedFile_FlushBuffer(self);
     if (self->pBuffer)

@@ -1,6 +1,7 @@
-// name: scePadSetLightBar_Impl  // src: GUESS (confidence: low) (puts new light bar colours into the output report and queues it for the controller)
+// name: scePadSetVolumeGain_Impl  // src: GUESS (confidence: high) (puts the speaker, headset and microphone volume into the output report)
 #include "types/Struct_140ea30f0.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140ea3850_dev: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -75,8 +76,8 @@ extern "C" int sub_140ea3850(unsigned int a1, const unsigned char* a2) {
         }
         if (a2[1] != 0xFF) {
             ((unsigned char*)pkt)[1] |= 0x30;
-            ((unsigned char*)pkt)[0x13] = DAT_141a40c20[a2[1]];
-            ((unsigned char*)pkt)[0x14] = DAT_141a40c20[a2[1]];
+            ((unsigned char*)pkt)[0x13] = kPadHeadsetVolumeTable[a2[1]];
+            ((unsigned char*)pkt)[0x14] = kPadHeadsetVolumeTable[a2[1]];
         }
         if (a2[3] != 0xFF) {
             ((unsigned char*)pkt)[1] |= 0x40;
@@ -91,8 +92,8 @@ extern "C" int sub_140ea3850(unsigned int a1, const unsigned char* a2) {
         }
         if (a2[1] != 0xFF) {
             ((unsigned char*)pkt)[1] |= 0x30;
-            ((unsigned char*)pkt)[0x13] = DAT_141a40c20[a2[1]];
-            ((unsigned char*)pkt)[0x14] = DAT_141a40c20[a2[1]];
+            ((unsigned char*)pkt)[0x13] = kPadHeadsetVolumeTable[a2[1]];
+            ((unsigned char*)pkt)[0x14] = kPadHeadsetVolumeTable[a2[1]];
         }
         if (a2[3] != 0xFF) {
             ((unsigned char*)pkt)[1] |= 0x40;

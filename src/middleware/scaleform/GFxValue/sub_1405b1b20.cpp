@@ -42,7 +42,7 @@ extern "C" void sub_1405b1b20(Opaque_1405b1b20_a1* unusedArg /* src: GUESS (low)
         BSSystemDir_MakeDir(f.v12 ? (void*)f.v12 : (void*)str_Empty_19);
         Opaque_1405b1b20_v7* v7 = (Opaque_1405b1b20_v7*)(g_pszMods);
         BSGameDataSystemUtility* dataUtility = (BSGameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-        FormatString_27190(DAT_143211208, "%s%s/", &dataUtility->modsStagingDirectory, v7);
+        FormatString_27190(g_strModsStagingPath, "%s%s/", &dataUtility->modsStagingDirectory, v7);
     } catch (...) {
         throw;
     }

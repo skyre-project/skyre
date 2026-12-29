@@ -15,9 +15,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Ctor/dtor-style init for object at self; conditional virtual release or free based on flags.
 extern "C" GVClass_141a2e488* sub_140d855b0(GVClass_141a2e488* self, unsigned char flags) {
-    *(char**)self = DAT_141a2e488;
-    self->objectInterfaceVtable = DAT_141a2e4f8;
-    self->unk70 = DAT_141a2e5a0;
+    *(char**)self = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
+    self->unk70 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)&self->unk70);
     GHashSetBase_dtor_854c0((char*)&self->unk68);
     GASObject_dtor((char*)self);

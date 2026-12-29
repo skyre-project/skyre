@@ -388,15 +388,15 @@ extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    if (DAT_14333ae40 > boot_tls2a08) {
-                        crt_Init_thread_header(&DAT_14333ae40);
-                        if (DAT_14333ae40 == -1) {
-                            *(unsigned long long*)&DAT_14333ae30 = 0;
-                            ((int*)&DAT_14333ae30)[2] = 0;
-                            crt_Init_thread_footer(&DAT_14333ae40);
+                    if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
+                        if (hkgpMeshBase_Edge_null_guard == -1) {
+                            *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
+                            ((int*)&hkgpMeshBase_Edge_null_e)[2] = 0;
+                            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
                         }
                     }
-                    qctx.m50 = DAT_14333ae30;
+                    qctx.m50 = hkgpMeshBase_Edge_null_e;
                     hkgpMesh_locate(objB, n->unk20, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;
@@ -409,15 +409,15 @@ extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    if (DAT_14333ae40 > boot_tls2a08) {
-                        crt_Init_thread_header(&DAT_14333ae40);
-                        if (DAT_14333ae40 == -1) {
-                            *(unsigned long long*)&DAT_14333ae30 = 0;
-                            ((int*)&DAT_14333ae30)[2] = 0;
-                            crt_Init_thread_footer(&DAT_14333ae40);
+                    if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
+                        if (hkgpMeshBase_Edge_null_guard == -1) {
+                            *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
+                            ((int*)&hkgpMeshBase_Edge_null_e)[2] = 0;
+                            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
                         }
                     }
-                    qctx.m50 = DAT_14333ae30;
+                    qctx.m50 = hkgpMeshBase_Edge_null_e;
                     hkgpMesh_locate(objA, n->unk20, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;
@@ -432,19 +432,19 @@ extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */
                     __m128 v1 = _mm_add_ps(v0, *(__m128*)((Struct_141140bb0_n*)f->unk18)->unk20);
                     edgeMapStorage = v1;
                     __m128 v2 = *(__m128*)((Struct_141140bb0_n*)f->unk20)->unk20;
-                    edgeMapStorage = _mm_mul_ps(_mm_add_ps(v2, v1), DAT_1419eb2f0);
+                    edgeMapStorage = _mm_mul_ps(_mm_add_ps(v2, v1), kVec4_OneThird);
                     qctx.m0 = kVec4_Zero_copy2;
                     qctx.m1 = kVec4_Zero_copy2;
                     qctx.m2 = kVec4_Zero_copy2;
-                    if (DAT_14333ae40 > boot_tls2a08) {
-                        crt_Init_thread_header(&DAT_14333ae40);
-                        if (DAT_14333ae40 == -1) {
-                            *(unsigned long long*)&DAT_14333ae30 = 0;
-                            ((int*)&DAT_14333ae30)[2] = 0;
-                            crt_Init_thread_footer(&DAT_14333ae40);
+                    if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                        crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
+                        if (hkgpMeshBase_Edge_null_guard == -1) {
+                            *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
+                            ((int*)&hkgpMeshBase_Edge_null_e)[2] = 0;
+                            crt_Init_thread_footer(&hkgpMeshBase_Edge_null_guard);
                         }
                     }
-                    qctx.m50 = DAT_14333ae30;
+                    qctx.m50 = hkgpMeshBase_Edge_null_e;
                     hkgpMesh_locate(objB, &edgeMapStorage, &qctx, true);
                     if (!qctx.hit)
                         goto next_p;

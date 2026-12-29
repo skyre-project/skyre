@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkpRayCastQueryJobQueueUtils::registerWithJobQueue  // src: GUESS (confidence: medium) (fills the job type table with its pop and finish functions and registers it for job type 8)
 extern "C" __int64 hkJobQueue_registerJobHandler(__int64, int, void*);  // 140bf9680
 extern "C" void hkpRayCastQueryJobQueueUtils_popRayCastQueryJob();  // 141124990
@@ -29,17 +30,17 @@ struct Desc {
 // Builds a 2-entry descriptor and fills the 8-slot dispatch table at DAT_14333adc0, then calls sub_140bf9680.
 extern "C" __int64 sub_14110c760(__int64 a1) {
     Desc v4;
-    v4.p = &DAT_14333adc0[0];
+    v4.p = &hkpRayCastQueryJobQueueUtils_processFuncs[0];
     v4.n = 8;
     v4.f0 = (void*)&hkpRayCastQueryJobQueueUtils_popRayCastQueryJob;
     v4.f1 = (void*)&hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob;
-    DAT_14333adc0[0] = (void*)&hkCpuShapeRayCastJob;
-    DAT_14333adc0[1] = (void*)&hkCpuWorldRayCastJob;
-    DAT_14333adc0[2] = (void*)&hkCpuKdTreeBuildJobFast;
-    DAT_14333adc0[3] = (void*)&hkCpuKdTreeBuildFastDistributedJob;
-    DAT_14333adc0[4] = (void*)&hkCpuKdTreeBuildFastDistributedSubJob;
-    DAT_14333adc0[5] = (void*)&hkCpuKdTreeBuildSetupJob;
-    DAT_14333adc0[6] = (void*)&hkCpuKdTreeBuildCoordinatorJob;
-    DAT_14333adc0[7] = (void*)&hkCpuAutoRayBundleJob;
+    hkpRayCastQueryJobQueueUtils_processFuncs[0] = (void*)&hkCpuShapeRayCastJob;
+    hkpRayCastQueryJobQueueUtils_processFuncs[1] = (void*)&hkCpuWorldRayCastJob;
+    hkpRayCastQueryJobQueueUtils_processFuncs[2] = (void*)&hkCpuKdTreeBuildJobFast;
+    hkpRayCastQueryJobQueueUtils_processFuncs[3] = (void*)&hkCpuKdTreeBuildFastDistributedJob;
+    hkpRayCastQueryJobQueueUtils_processFuncs[4] = (void*)&hkCpuKdTreeBuildFastDistributedSubJob;
+    hkpRayCastQueryJobQueueUtils_processFuncs[5] = (void*)&hkCpuKdTreeBuildSetupJob;
+    hkpRayCastQueryJobQueueUtils_processFuncs[6] = (void*)&hkCpuKdTreeBuildCoordinatorJob;
+    hkpRayCastQueryJobQueueUtils_processFuncs[7] = (void*)&hkCpuAutoRayBundleJob;
     return hkJobQueue_registerJobHandler(a1, 3, &v4);
 }

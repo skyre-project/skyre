@@ -2,6 +2,7 @@
 // Stops both queues, marks the engine as terminated and tells all workers.
 #include <intrin.h>
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct Queue {
     struct Vtbl {
@@ -35,7 +36,7 @@ static __forceinline void StopOnce(Queue* queue) {
 }
 
 extern "C" void sub_1412ff260(Engine* self) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 1, "BDK Terminate Now!");
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 1, "BDK Terminate Now!");
     StopOnce(&self->queueB7c0);
     StopOnce(&self->queueD828);
     self->state = kTerminated;

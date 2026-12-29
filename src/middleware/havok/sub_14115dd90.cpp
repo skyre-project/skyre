@@ -205,7 +205,7 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
                           &rays[batchIndex[1]].origin, &rays[batchIndex[1]].invDir,
                           &rays[batchIndex[2]].origin, &rays[batchIndex[2]].invDir,
                           &rays[batchIndex[3]].origin, &rays[batchIndex[3]].invDir,
-                          DAT_1420d2f18[n]);
+                          kActiveRayMaskByCount[n]);
             collectors[0] = HitCollectorOf(&queries[0]);
             collectors[1] = HitCollectorOf(&queries[1]);
             collectors[2] = HitCollectorOf(&queries[2]);

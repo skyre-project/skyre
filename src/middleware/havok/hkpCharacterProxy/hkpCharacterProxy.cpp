@@ -335,7 +335,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
                         float f = dot3(forceProduct);
                         if (approachVelocity < 0.0f)
                             f = f - approachVelocity;
-                        if (f < *(float*)DAT_1419e3fa0) {
+                        if (f < *(float*)kNegFloatEpsilon) {
                             f = f * this->characterMass;
                             totalImpulse = _mm_add_ps(impulseVector, _mm_mul_ps(_mm_set1_ps(f), contactNormal));
                         }

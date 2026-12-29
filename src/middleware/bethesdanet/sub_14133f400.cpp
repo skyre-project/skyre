@@ -50,6 +50,6 @@ extern "C" unsigned long long sub_14133f400(int status, int code, const void* re
     if (result != kNotHandled)
         return result;
     if (status < kHttpInternalServerError)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Cross Progression error not handled, status: %04d, code: %05d", status, code);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Cross Progression error not handled, status: %04d, code: %05d", status, code);
     return bnet_ResultFromHttpStatus(status, code, request);
 }

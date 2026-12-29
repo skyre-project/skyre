@@ -252,11 +252,11 @@ char* SSPIChannelHandler::Construct_1414812c0(void* a2__p, void* provider /* src
     self->unk1240->unk78 = self->unk180;
 
     if (*dll_slot == nullptr) {
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_ResultFromCoreError_int) <= 3) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_LogCategory_BdkInternal) <= 3) {
                 bnet_Log_BDK_Internal((void*)3, "Security DLL Secur32.dll not found");
             }
-            if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)3, "Security DLL Secur32.dll not found");
             }
         }

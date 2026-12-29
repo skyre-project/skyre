@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d85340: initialise object at a1 (vtable setup, ref-swap of a3 into +0x30, sub-object init via sub_140d13210/sub_140d13360).
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d85340_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -73,8 +74,8 @@ extern "C" char* sub_140d85340(Struct_140d85340_a1* self, void** stringContext /
     unsigned char* flags = &propertyFlags;
     char buffer[32];
     GASObject_ctor_10ff0((Obj*)self, stringContext);
-    self->unk00 = DAT_141a2e370;
-    self->unk20 = DAT_141a2e3e0;
+    self->unk00 = GASMovieClipLoader_vftable;
+    self->unk20 = GASMovieClipLoader_vftable_GASObjectInterface;
     self->unk68 = NULL;
     if (self->unk30 == NULL) {
         long long globalContext = *(long long*)stringContext;
@@ -102,9 +103,9 @@ extern "C" char* sub_140d85340(Struct_140d85340_a1* self, void** stringContext /
     self->unk90 = NULL;
     self->unk98 = NULL;
     self->unkA8 = NULL;
-    self->unk00 = DAT_141a2e488;
-    self->unk20 = DAT_141a2e4f8;
-    self->unk70 = DAT_141a2e5a0;
+    self->unk00 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_20;
+    self->unk70 = GASPrototype_GASMovieClipLoader_GASEnvironment_vftable_70;
     GASObject_SetConstMemberRaw((char*)&self->unk70, (char*)self, (long long**)stringContext, constructor);
     *flags = 1;
     self->unk00 = DAT_141a2e5a8;

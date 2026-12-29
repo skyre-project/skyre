@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <xmmintrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14115c1f0_tree: the AABB tree object; src: SHAPE (unk<offset>, known prefix only)
@@ -170,7 +171,7 @@ extern "C" void sub_14115c1f0(Struct_14115c1f0_tree* tree /* src: GUESS (high) *
         localFractions[i] = ((const float*)fractions)[i];
     }
 
-    rayBundle.unk60 = DAT_1420d2f18[bundle->unkC0];
+    rayBundle.unk60 = kActiveRayMaskByCount[bundle->unkC0];
     sub_14113ac50(tree, tree->unk10, 0, &rayBundle, collectorPtrs, localFractions);
 
     for (int i = 0; i < 4; ++i)

@@ -3,6 +3,7 @@
 // sub_140dbfbf0: ctor-like init; base ctor, set vptrs at +0 and +0x20, virtual call on sub-object at +0x20 with ctx+0xF0.
 #include "types/GASEnvironment.h"
 #include "types/GASMouse.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dbfbf0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -19,8 +20,8 @@ extern "C" char DAT_141a35c08[];
 
 extern "C" void** sub_140dbfbf0(GASMouse* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, environment);
-    ((void**)self)[0] = DAT_141a35bc0;
-    self->unk20 = DAT_141a35c08;
+    ((void**)self)[0] = GASMouse_vftable;
+    self->unk20 = GASMouse_vftable_GASObjectInterface;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x1b);
     (*(void (**)(void*, char*, void*))((Struct_140dbfbf0_unk20*)self->unk20)->unk68)(&self->unk20, (char*)&environment->StringContext_pContext, (void*)prototype);
     return (void**)self;

@@ -77,7 +77,7 @@ extern "C" long long sub_140d86ef0(GASFnCall* fnCall) {
             GASStringNode_ReleaseNode((Obj*)stringNode);
     }
 
-    visitorStorage[0] = DAT_141a23598;
+    visitorStorage[0] = GASObjectInterface_MemberVisitor_vftable;
     result = (unsigned int)_InterlockedExchangeAdd(
         (volatile long*)&((Struct_140d86ef0_xFFFFFFFFFFFFFFFCull*)(v10 & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1);
     if ((int)result == 1) {

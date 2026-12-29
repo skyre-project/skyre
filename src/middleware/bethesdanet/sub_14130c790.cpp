@@ -1,6 +1,7 @@
 // name: bnet::Operation::Operation_Copy  // src: GUESS (confidence: medium) (copy constructor for a dual-smart-pointer object with base instance counter)
 // sub_14130c790: copy constructor for a dual-smart-pointer object with base instance counter
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" char vtbl_141ae7a98[];
 extern "C" char vtbl_141ae7aa0[];
@@ -31,7 +32,7 @@ struct Base {
     void* vtbl;
 
     __forceinline Base() : vtbl(vtbl_141ae7a98) {
-        _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
+        _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
     }
 };
 
@@ -49,7 +50,7 @@ struct Derived : Base {
 
 extern "C" void* sub_14130c790(Derived* self, const Derived* other) {
     self->vtbl = vtbl_141ae7a98;
-    _InterlockedExchangeAdd64(&DAT_1433513f0, 1);
+    _InterlockedExchangeAdd64(&g_bnet_OperationCount, 1);
     self->vtbl = vtbl_141ae7aa0;
 
     self->p1.ptr = nullptr;

@@ -1,6 +1,7 @@
 // name: GASFnCall::~GASFnCall  // src: SCALEFORM_SDK (called from a matched function 0.775, 2 matched callees agree; declared GASFnCall::~GASFnCall(void))
 // sub_140cf3380: class dtor-like cleanup; resets vtable, releases handles at +0x18/+0x20 (flags +0x28), returns final vtable.
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140cf3380_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -26,7 +27,7 @@ extern "C" char DAT_141a23588[];
 extern "C" char DAT_141a23578[];
 
 extern "C" void* sub_140cf3380(GASFnCall* self) {
-    *(char**)self = DAT_141a23588;
+    *(char**)self = GASFnCall_vftable;
     if (((unsigned char)self->ThisFunctionRef_Flags & 2) == 0) {
         Struct_140cf3380_p* p = (Struct_140cf3380_p*)self->ThisFunctionRef_Function;
         if (p) {
@@ -49,6 +50,6 @@ extern "C" void* sub_140cf3380(GASFnCall* self) {
         }
     }
     self->ThisFunctionRef_LocalFrame = nullptr;
-    *(char**)self = DAT_141a23578;
-    return DAT_141a23578;
+    *(char**)self = GFxLogBase_GASFnCall_vftable;
+    return GFxLogBase_GASFnCall_vftable;
 }

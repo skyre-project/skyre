@@ -1,6 +1,7 @@
 // name: destructor  // src: GUESS (confidence: medium) (detaches the observer, destroys the members in reverse order and ends with the base class's destructor)
 // Destroys an operation that other threads may still point to.
 #include "bnet_containers.h"
+#include "global_names.h"
 
 struct Tracked {  // an object that pointers to it are told about when it goes away
     const void* vtbl;                   // 00
@@ -39,9 +40,9 @@ extern "C" void sub_1413cb690(Operation* self) {
     bnet_Subscription_Detach(&self->tracked);
     self->unk170.Reset();
     bnet_Operation_dtor_03f90(self->unk148);
-    self->tracked.vtbl = DAT_141ae8920;
+    self->tracked.vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach(&self->tracked);
     CRT_EHVectorDestructorIterator(self->pointers, sizeof(self->pointers[0]), 2, std_vector_dtor_0a340);
-    self->memberVtbl = DAT_141ae63e8;
+    self->memberVtbl = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor(self);
 }

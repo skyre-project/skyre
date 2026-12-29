@@ -59,7 +59,7 @@ extern "C" void sub_14113aa90(Struct_14113aa90_a1* a1, const __m128* a2, const _
     safeDelta = _mm_shuffle_ps(safeDelta, _mm_unpackhi_ps(safeDelta, kVec4_1_copy3), 0xC4);
     __m128 rcp = _mm_rcp_ps(safeDelta);
     __m128 nr = _mm_sub_ps(_mm_add_ps(rcp, rcp), _mm_mul_ps(_mm_mul_ps(rcp, safeDelta), rcp));
-    __m128 invDelta = _mm_or_ps(_mm_andnot_ps(zeroMask, nr), _mm_and_ps(zeroMask, DAT_141a98810));
+    __m128 invDelta = _mm_or_ps(_mm_andnot_ps(zeroMask, nr), _mm_and_ps(zeroMask, kVec4_HugeInverseOfZero));
 
     do {
         int skipIdx = ((Struct_14113aa90_skipNode*)node)->unk2C;

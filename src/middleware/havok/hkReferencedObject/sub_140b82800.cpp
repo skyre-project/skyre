@@ -279,7 +279,7 @@ extern "C" void sub_140b82800(void* a1, hkpConstraintInstance* a2) {
     if (curAtoms->unk00 == 0x19) {
         uint8_t mask = ((hkpEntity*)a2->entities[1])->responseModifierFlags | ((hkpEntity*)a2->entities[0])->responseModifierFlags;
         uint32_t idx = (uint8_t)(mask - (mask & b48)) & 7;
-        info.v4 += DAT_1419f6470[idx];
+        info.v4 += hkpResponseModifier_tableOfAdditionalSchemaSizes[idx];
     }
 
     int32_t* isl = (int32_t*)a2->owner;

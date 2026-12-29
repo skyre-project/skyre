@@ -1,6 +1,7 @@
 // name: GASValue::ToInt32  // src: GUESS (confidence: medium) (the integer it holds, else the number cut to 32 bits)
 // Converts a Val to uint32: tag 4 returns the stored int; otherwise evaluates via sub_140d0e090 and casts double to uint32 with modular wrap.
 #include <math.h>
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -29,7 +30,7 @@ extern "C" unsigned int sub_140d0dfc0(Val* a1, char* a2) {
     if (!(v < DAT_1419b6988) && !(DAT_1419b6978 < v))
         return (unsigned int)(int)v;
     double f = crt_floor(fabs(v));
-    long long r = crt_fmod(f, DAT_141a27d28);
+    long long r = crt_fmod(f, kDouble_4294967296);
     if (0.0 > v)
         return -(int)r;
     return r;

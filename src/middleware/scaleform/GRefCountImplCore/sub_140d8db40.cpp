@@ -2,6 +2,7 @@
 // sub_140d8db40: constructor for 0x78-byte object (two vtables, sub-objects at +0x60/+0x68, field init); returns this.
 #include "types/GFxEditTextCharacterDef.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d8db40_p_3: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -69,11 +70,11 @@ extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
 
 extern "C" void* sub_140d8db40(GFxEditTextCharacterDef* a1) {
     GFxEditTextCharacterDef* p = a1;
-    (*(void**)p) = DAT_141a2b938;
+    (*(void**)p) = GFxResource_vftable;
     (p->RefCount) = 1;
     (p->pLib) = 0;
     (*(int*)&p->Id) = 0x40000;
-    (*(void**)p) = DAT_141a2f288;
+    (*(void**)p) = GFxEditTextCharacterDef_vftable;
     (*(int*)&p->pFont) = 0;
     (((Struct_140d8db40_p_3*)p)->unk28) = 0;
     (*(unsigned long long*)&p->FontId) = 0;

@@ -2,6 +2,7 @@
 // Puts a vertex into an edge: each triangle at the edge becomes two. Returns the edge from the new vertex to the corner opposite the old edge.
 #include "havok_gp_mesh.h"
 #include "crt_static_once.h"
+#include "global_names.h"
 
 using havok::GpEdge;
 using havok::GpTriangle;
@@ -19,11 +20,11 @@ __forceinline void Bind(GpTriangle* triangle, int index, uintptr_t link) {
         other->links[havok::IndexOfLink(link)] = havok::LinkTo(triangle, index);
 }
 __forceinline const GpEdge& NoEdge() {
-    InitStaticOnce(&DAT_14333ae40, [] {
-        DAT_14333ae30.triangle = nullptr;
-        DAT_14333ae30.index = 0;
+    InitStaticOnce(&hkgpMeshBase_Edge_null_guard, [] {
+        hkgpMeshBase_Edge_null_e.triangle = nullptr;
+        hkgpMeshBase_Edge_null_e.index = 0;
     });
-    return DAT_14333ae30;
+    return hkgpMeshBase_Edge_null_e;
 }
 }
 

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASImeProto::GASImeProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASImeProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dd1850: init object at a1 (vtables, zeroed state fields, helper calls), returns a1
@@ -55,8 +56,8 @@ extern "C" void* sub_140dd1850(Struct_140dd1850_a1* self, long long* stringConte
     char buffer[56];
     unsigned char flags;
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
-    self->unk00 = DAT_141a384e0;
-    self->unk20 = DAT_141a38528;
+    self->unk00 = GASIme_vftable;
+    self->unk20 = GASIme_vftable_GASObjectInterface;
     if (!self->unk30) {
         long long* v8 = (long long*)(*stringContext + 0x280);
         flags = 3;
@@ -83,9 +84,9 @@ extern "C" void* sub_140dd1850(Struct_140dd1850_a1* self, long long* stringConte
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a385d0;
-    self->unk20 = DAT_141a38618;
-    self->unk68 = DAT_141a386c0;
+    self->unk00 = GASPrototype_GASIme_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASIme_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASIme_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a386c8;

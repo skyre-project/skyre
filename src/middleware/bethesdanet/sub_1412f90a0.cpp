@@ -92,7 +92,7 @@ extern "C" void* bnet_ServerTable_ServerTable_FromSettings(char* a1, char* a2); 
 extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void sub_141345670(char* a1, void* a2, void* a3, char* a4, void* a5, void* a6);
-extern "C" void* bnet_UserProcessor_ctor(void* self);  // 1412f8c30
+extern "C" void* bnet_CompositeJob_ctor(void* self);  // 1412f8c30
 extern "C" long long bnet_Thread_Start(void* self, unsigned long long affinity, int priority, const char* name);  // 141385700
 extern "C" bool bnet_Thread_WaitUntilReady_B7C0(char* a1);  // 1412fd640
 extern "C" bool bnet_Thread_WaitUntilReady_D828(char* a1);  // 1412fd520
@@ -122,7 +122,7 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2,
     CRT_EHVectorDestructorIterator(tmp.raw, 0x448, 0x14, (void (*)(void*))bnet_ServerAddress_dtor);
 
     a1->unkB7B8 = a4->unk30;
-    bnet_UserProcessor_ctor(&a1->unkB7C0);
+    bnet_CompositeJob_ctor(&a1->unkB7C0);
     a1->unkB7C0 = vtbl_141ae65f8;
     a1->unkB7D8 = vtbl_141ae6648;
 
@@ -166,7 +166,7 @@ extern "C" char* sub_1412f90a0(Struct_1412f90a0_a1* a1, Struct_1412f90a0_a2* a2,
     a1->unkCD18 = 0;
     a1->unkCD20 = 0;
 
-    bnet_UserProcessor_ctor(&a1->unkD828);
+    bnet_CompositeJob_ctor(&a1->unkD828);
     a1->unkD828 = vtbl_141ae6658;
     a1->unkD840 = vtbl_141ae66a8;
     int prio2 = a4->unk148;

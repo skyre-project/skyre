@@ -27,8 +27,8 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
 extern "C" void sub_141291fe0(Struct_141291fe0_a1* self /* src: GUESS (medium) */) {
-    if (DAT_1420d50e0 > 0)
-        self->unk04 = DAT_1420d50e0;
+    if (iBethesdaEntitlementsProductId_Bethesda_net > 0)
+        self->unk04 = iBethesdaEntitlementsProductId_Bethesda_net;
     struct {
         BSStr a;
         unsigned b;

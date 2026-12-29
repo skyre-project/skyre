@@ -2,6 +2,7 @@
 // Builds a functional from a lambda that captured a shared pointer, in the caller's buffer or on the heap. The shared pointer
 // moves. The class has no RTTI.
 #include "bnet_callable.h"
+#include "global_names.h"
 
 extern "C" char DAT_141b00c98[];  // vtables of the callable's base class and of the callable
 extern "C" char DAT_141b00cb8[];
@@ -14,6 +15,6 @@ extern "C" bnet::OwnedPointer* sub_14138c280(bnet::OwnedPointer* self, msvc::Sha
         callable->captured = *lambda;
         lambda->object = nullptr;
         lambda->count = nullptr;
-        callable->vtbl = DAT_141b00cb8;
+        callable->vtbl = bnet_std_Functional_OnNotificationResponse_vftable;
     });
 }

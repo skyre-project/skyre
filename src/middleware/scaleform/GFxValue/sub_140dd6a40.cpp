@@ -30,6 +30,6 @@ extern "C" void* sub_140dd6a40(Struct_140dd6a40_p* p) {
     g = GMemory_pGlobalHeap;
     g->vtbl->Free(g, p->unk40);
     GArrayDataBase_dtor_d6910(&p->unk28);
-    p->unk00 = DAT_141a2b938;
-    return DAT_141a2b938;
+    p->unk00 = GFxResource_vftable;
+    return GFxResource_vftable;
 }

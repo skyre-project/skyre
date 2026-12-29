@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASBooleanProto::GASBooleanProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASBooleanProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db5d20: constructs an object at a1 (vtables, guarded sub-init, refcount swap on a3, field reset, two sub-inits); returns a1.
@@ -63,8 +64,8 @@ extern "C" char* sub_140db5d20(Struct_140db5d20_a1* self, long long** stringCont
 
     GASObject_ctor_10ff0((Obj*)self, (void**)stringContext);
     self->unk68 = 0;
-    self->unk00 = DAT_141a33c40;
-    self->unk20 = DAT_141a33c88;
+    self->unk00 = GASBooleanObject_vftable;
+    self->unk20 = GASBooleanObject_vftable_GASObjectInterface;
     if (self->unk30 == nullptr) {
         v8 = (long long*)((char*)*stringContext + 0x280);  // byte offset (retail: add r8,0x280); *a2 + 0x280 on a long long* was +0x1400
         flags = 3;
@@ -90,9 +91,9 @@ extern "C" char* sub_140db5d20(Struct_140db5d20_a1* self, long long** stringCont
     self->unk90 = 0;
     self->unk98 = 0;
     self->unkA8 = 0;
-    self->unk00 = DAT_141a33d30;
-    self->unk20 = DAT_141a33d78;
-    self->unk70 = DAT_141a33e20;
+    self->unk00 = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
+    self->unk70 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
     GASObject_SetConstMemberRaw((char*)&self->unk70, (char*)self, stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a33e28;

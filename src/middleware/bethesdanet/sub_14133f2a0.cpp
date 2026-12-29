@@ -17,10 +17,10 @@ extern "C" unsigned long long sub_14133f2a0(int status, int errorCode, const voi
     if (result != kNotHandled)
         return result;
     if (status == kNonAuthoritative) {
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Accounts error 203, status: %04d, code: %05d", status, errorCode);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Accounts error 203, status: %04d, code: %05d", status, errorCode);
         return 0x1000000000000;
     }
     if (status < kServerError)
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Accounts error not handled, status: %04d, code: %05d", status, errorCode);
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Accounts error not handled, status: %04d, code: %05d", status, errorCode);
     return bnet_ResultFromHttpStatus(status, errorCode, errorBody);
 }

@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dae910: ctor-style init; base call, vptr/field stores, two vfunc dispatches on a1+0x20, returns a1
 #include "types/GVClass_141a327d8.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dae910_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -23,8 +24,8 @@ extern "C" void** sub_140dae910(GVClass_141a327d8* self, char* environment /* sr
     char* stringContext = environment;
     GASObject_ctor_10f50((void**)self, environment);
     stringContext += 0xf0;
-    *(void**)self = DAT_141a327d8;
-    self->unk20 = DAT_141a32820;
+    *(void**)self = GASPointObject_vftable;
+    self->unk20 = GASPointObject_vftable_GASObjectInterface;
     unsigned long long r = GASGlobalContext_GetPrototype(*(char**)stringContext, 0xE);
     GASObject_Set_proto(&self->unk20, (long long*)stringContext, (char*)r);
     unsigned char propertyFlags = 0;

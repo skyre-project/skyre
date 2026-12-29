@@ -34,7 +34,7 @@ extern "C" void* sub_140d1c340(GASGlobalContext* self, GFxMovieRoot* proot, void
     p->unk08 = 1;
     p->unk00 = DAT_141a28d08;
     GASStringBuiltinManager_ctor(&p->unk10, strMgr);
-    p->unk00 = DAT_141a28d10;
+    p->unk00 = GASGlobalContext_vftable;
     p->unk500 = 0;
     p->unk508 = 0;
     p->unk510 = 0;

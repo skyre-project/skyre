@@ -3,6 +3,7 @@
 // sub_140dd16a0: ctor-style init; base ctor, store two vtable-ish pointers, keyed lookup at ctx+0xF0, virtual init call on embedded sub-object at +0x20.
 #include "types/GASEnvironment.h"
 #include "types/GASIme.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dd16a0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -19,8 +20,8 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 
 extern "C" void** sub_140dd16a0(GASIme* self, GASEnvironment* environment) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
-    ((void**)self)[0] = DAT_141a384e0;
-    self->unk20 = DAT_141a38528;
+    ((void**)self)[0] = GASIme_vftable;
+    self->unk20 = GASIme_vftable_GASObjectInterface;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0x16);
     (*(void (**)(void*, char*, unsigned long long))((Struct_140dd16a0_unk20*)self->unk20)->unk68)(&self->unk20, (char*)&environment->StringContext_pContext, prototype);
     return (void**)self;

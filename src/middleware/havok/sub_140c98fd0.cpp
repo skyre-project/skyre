@@ -3,11 +3,12 @@
 // sub_140c98fd0: SIMD triangle Voronoi edge test updating barycentric weights in a3
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" signed char DAT_141a1b1d8[];
 
 extern "C" int sub_140c98fd0(__m128* a1, __m128* a2, float* a3) {
-    signed char* cursor = DAT_141a1b1d8;
+    signed char* cursor = hkpCollideTriangleUtil_vertexToEdgeLut;
     __m128* srcCursor = a2;
     int64_t remaining = 3;
     do {

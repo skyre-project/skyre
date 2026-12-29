@@ -66,7 +66,7 @@ extern "C" void** sub_14138ac90(void** a1, Struct_14127e0a0* object /* src: GUES
         newCallback->unk4C8 = 0;
         newCallback->unk78 = object->unk78;
         newCallback->unk4C0 = object->unk4C0;
-        newCallback->unk00 = DAT_141b00498;
+        newCallback->unk00 = bnet_Callback_NotificationListSystemResult_vftable;
         a1[0] = newCallback;
         a1[1] = (void*)bnet_DeleteObject_8bad0;
         return a1;

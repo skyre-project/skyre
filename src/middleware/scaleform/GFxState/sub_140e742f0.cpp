@@ -19,7 +19,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void** sub_140e742f0(GFxFontMap* self /* src: SCALEFORM_SDK (vtable 141a3fe80 objects: the Include GFxFontMap layout) */) {
     GFxFontMapImpl* impl;
     impl = (GFxFontMapImpl*)self->pImpl;
-    *(void**)self = DAT_141a3fe80;
+    *(void**)self = GFxFontMap_vftable;
     if (impl) {
         GHashSetBase_Clear_74270(impl);
         GMemoryHeap* s = GMemory_pGlobalHeap;

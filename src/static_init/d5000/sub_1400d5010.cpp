@@ -15,7 +15,7 @@ extern "C" char DAT_143261c40[];
 extern "C" char DAT_1432624f0[];
 
 extern "C" void sub_1400d5010(void) {
-  hkClass_ctor(DAT_143261c40,
+  hkClass_ctor(hkpBvTreeShapeClass,
       "hkpBvTreeShape",
       hkpShapeClass,
       0x28,

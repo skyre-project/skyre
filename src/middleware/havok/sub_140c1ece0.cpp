@@ -10,7 +10,7 @@ extern "C" char* DAT_143271430;
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" char* sub_140c1ece0() {
-    char* g = DAT_143271430;
+    char* g = hkMemoryExceptionTestingUtil_s_instance;
     if (g) {
         hkMemoryRouter* p = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = p->heap;
@@ -21,9 +21,9 @@ extern "C" char* sub_140c1ece0() {
     char* result = (char*)obj2->blockAlloc(0x3C);
     if (result) {
         result = sub_140c1ecb0(result);
-        DAT_143271430 = result;
+        hkMemoryExceptionTestingUtil_s_instance = result;
     } else {
-        DAT_143271430 = 0;
+        hkMemoryExceptionTestingUtil_s_instance = 0;
     }
     return result;
 }

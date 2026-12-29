@@ -2,6 +2,7 @@
 // The library calls this with a new session, or an error. The user gets the session; an error only counts while the user is signed in.
 #include <intrin.h>
 #include "bnet_callback.h"
+#include "global_names.h"
 
 using Params = bnet::CallbackParams<bnet::OwnedPointer>;
 struct User;
@@ -25,7 +26,7 @@ extern "C" void sub_141387c30(const Callable* self, Params* params) {
     long long error = params->error;
     bool hasSession = bnet_Session_IsLoggedIn_Locked(self->user);
     if (params->error == 0) {
-        bnet::Log(DAT_1420d5044, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 0, "User - SessionRefresh: Session refreshed");
+        bnet::Log(g_bnet_LogCategory_BdkUser, bnet_Log_BDK_User, bnet_ReportLog_bdk_user, 0, "User - SessionRefresh: Session refreshed");
         bnet_Session_SetAuthInfo_Locked(self->user, &params->answer);
     } else if (error != kCancelled && hasSession) {
         bnet::InlineString<250> text;

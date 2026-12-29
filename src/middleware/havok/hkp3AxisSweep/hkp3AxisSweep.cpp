@@ -1105,7 +1105,7 @@ void hkp3AxisSweep::set32BitOffsetAndScale(void* offLow__p, void* offHigh__p, vo
     *(__m128*)a1->unkA0 = *scale;
     __m128 lo = *offLow;
     *(__m128*)a1->unk50 = lo;
-    *(__m128*)a1->unk60 = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)DAT_141a10040), span), lo);
+    *(__m128*)a1->unk60 = _mm_add_ps(_mm_mul_ps(_mm_loadu_ps((const float*)kVec4_Inv65532), span), lo);
 
     __m128 zero = _mm_setzero_ps();
     __m128 vone = _mm_set_ss(one);

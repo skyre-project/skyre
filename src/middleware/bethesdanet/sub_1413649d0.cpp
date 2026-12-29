@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Mods::MediaUploadRequest::Base::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141af7628: destroys the object and by the flag frees it; class named after the one behind it, MediaUploadRequest)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1413649d0: object teardown; sets vtable, runs+clears callback at +0x23028/+0x23030, cleans members, optional sub_1415a743c(this,0x23040) when flag bit0 set.
@@ -18,7 +19,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413649d0(Struct_1413649d0_a1* self, char flags) {
-    *(void**)self = DAT_141af7628;
+    *(void**)self = bnet_Mods_MediaUploadRequest_Base_vftable;
     void (*function)(void*) = *(void (**)(void*))self->unk23030;
     if (function)
         function(self->unk23028);

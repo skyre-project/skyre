@@ -1,6 +1,7 @@
 // name: scePadSetLightBar  // src: FO4_PDB (scePadSetLightBar, obj ?, loose hash (mnemonics + operand kinds), unique on both sides)
 // Sets the colour of a DualShock 4 controller's light bar. Colours that are too dark in all three channels are refused.
 #include "sce_pad_status.h"
+#include "global_names.h"
 
 struct LightBarColor {
     unsigned char red;
@@ -14,7 +15,7 @@ extern "C" int sub_140e7bc50(int handle, const LightBarColor* color) {
     const unsigned kInvalidColor = 0x80920006;
     const int kMinBrightness = 13;
 
-    if (!DAT_1432768f6)
+    if (!g_bScePadInitialized)
         return kScePadNotInitialized;
     if (!color)
         return kScePadInvalidArgument;

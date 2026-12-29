@@ -199,7 +199,7 @@ extern "C" void sub_141188870(GVClass_141ab7768* self /* src: GUESS (medium) */,
         if (unk720 < 0xF)
             idx = unk720;
         vslot<void (*)(void*, long long, void*, unsigned)>(ctx, 0x118)(
-            ctx, ((long long*)((Struct_141188870_self_h*)self)->unk3D8)[DAT_141aafc58[idx]], destination, 0xFFFFFFFFu);
+            ctx, ((long long*)((Struct_141188870_self_h*)self)->unk3D8)[kBlendModeToBlendStateIndex[idx]], destination, 0xFFFFFFFFu);
     }
     self->unk718 = 1;
     self->unk71C = 1;

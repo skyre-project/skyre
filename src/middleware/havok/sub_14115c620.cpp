@@ -3,6 +3,7 @@
 // collector per ray, then writes back the hit counts and the closest hit fractions.
 #include <cstddef>
 #include <xmmintrin.h>
+#include "global_names.h"
 
 namespace {
 // one ray of the bundle command, 0x30 bytes; src: SHAPE (hkpWorldRayCastInput-like: from, to, flag, filter info)
@@ -168,7 +169,7 @@ extern "C" void sub_14115c620(Struct_14115c620_tree* tree /* src: GUESS (high) *
     hitFractions[2] = inFractions[2];
     hitFractions[3] = inFractions[3];
 
-    rays.activeRays = DAT_1420d2f18[bundle->numActiveRays];
+    rays.activeRays = kActiveRayMaskByCount[bundle->numActiveRays];
     sub_14113ac70(tree, tree->unk10, nullptr, &rays, castCollectors, hitFractions);
 
     for (int i = 0; i < 4; ++i)

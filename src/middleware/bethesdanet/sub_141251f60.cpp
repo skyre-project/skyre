@@ -61,7 +61,7 @@ extern "C" char* sub_141251f60(MemoryManager* self, unsigned char fromCK) {
     *(void**)self = vtbl_141acd4c0;
     *(unsigned short*)((Struct_141251f60_self*)self)->unk09 = 0;  // +9 platform enabled, +0xA BDK initialised
     ((Struct_141251f60_self*)self)->unk0B = fromCK;
-    ((Struct_141251f60_self*)self)->unk0C = DAT_143351200;
+    ((Struct_141251f60_self*)self)->unk0C = g_bBethesdaNetForceProdEnvironment;
     *(unsigned short*)((Struct_141251f60_self*)self)->unk0D = 0;
     // sub_141291d20(self + 0x10), inlined
     self->allowOtherContextAllocs = nullptr;
@@ -95,6 +95,6 @@ extern "C" char* sub_141251f60(MemoryManager* self, unsigned char fromCK) {
     ((Struct_141251f60_self*)self)->unkE8 = 0;
     ((Struct_141251f60_self*)self)->unkF0 = 0;
     ((Struct_141251f60_self*)self)->unk130 = 0;
-    DAT_143351200 = 0;
+    g_bBethesdaNetForceProdEnvironment = 0;
     return ((char*)self);
 }

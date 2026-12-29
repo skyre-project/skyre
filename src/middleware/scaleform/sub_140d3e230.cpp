@@ -76,7 +76,7 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
     ((unsigned long long*)self)[4] = (unsigned long long)pqueueEntry;
     ((unsigned long long*)self)[1] = 0;
     ((unsigned long long*)self)[2] = 0;
-    ((unsigned long long*)self)[0] = (unsigned long long)DAT_141a2ada0;
+    ((unsigned long long*)self)[0] = (unsigned long long)GFxLoadQueueEntryMT_LoadXML_vftable;
     ((unsigned long long*)self)[5] = 0;
     ((unsigned long long*)self)[6] = 0;
 
@@ -122,7 +122,7 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
         void* unk18 = (void*)((unsigned long long*)self)[6];
         unk30 = (unsigned long long)unk98;
         loadTask->unk00 = GRefCountImplCore_vftable;
-        loadTask->unk00 = DAT_141a2aa40;
+        loadTask->unk00 = GFxTask_vftable;
         loadTask->unk08 = 1;
         loadTask->unk10 = 0x20001;
         loadTask->unk00 = DAT_141a2ad88;

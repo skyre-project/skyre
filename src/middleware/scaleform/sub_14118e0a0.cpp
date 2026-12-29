@@ -288,7 +288,7 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* a1, float* a2, void* a3) {
         if (mode < 0xF) {
             v30 = mode;
         }
-        int idx = DAT_141aafc58[v30];
+        int idx = kBlendModeToBlendStateIndex[v30];
         void* blendState = ((void**)((Struct_14118e0a0_a1_h*)a1)->unk3D8)[idx];
         ((void (*)(char*, void*, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)ctx6)->OMSetBlendState)(ctx6, blendState, &v77, 0xFFFFFFFF);
     }

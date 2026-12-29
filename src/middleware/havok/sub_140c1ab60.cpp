@@ -2,6 +2,7 @@
 // Goes once through the elements of Havok's constraint solver and corrects the velocities of the bodies after each of them.
 #include <string.h>
 #include "havok_jacobian_solver.h"
+#include "global_names.h"
 
 using namespace jacobians;
 
@@ -74,7 +75,7 @@ namespace {
 template <class Row>
 __forceinline void SolveRow(Position& at, Bodies on, const hkpSolverInfo& info, Step step) {
     Solve(at.As<Row>(), on, info, step, at.results);
-    at.Skip(sizeof(Row), DAT_1420c8aa8[(int)at.ElementType()]);
+    at.Skip(sizeof(Row), g_hkpSolverResultsPerSchemaType[(int)at.ElementType()]);
 }
 
 __forceinline Bodies ReadBodies(Position& at, Body* bodies) {

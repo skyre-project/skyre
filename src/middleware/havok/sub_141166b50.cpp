@@ -163,7 +163,7 @@ extern "C" int sub_141166b50(Query* query /* src: GUESS (high) */, __m128* direc
                     break;
                 }
 
-                const float epsilon = DAT_1419f6ab8;
+                const float epsilon = kFloat_1em7;
                 float low = epsilon;
                 float high = kFloat_3p40282e38;
                 work.list = nullptr;

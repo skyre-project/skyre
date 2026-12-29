@@ -53,12 +53,12 @@ extern "C" void* sub_14147fb60(void* a1, void* a2, void* a3, void* a4, void* buf
                                unsigned long long* timeoutPtr /* src: GUESS (medium) */, void* onDone /* src: GUESS (medium) */) {
     Struct_14147fb60_v* v = (Struct_14147fb60_v*)g_bnet_ModDetails_dtor_pItem(0x10D8);
     __m128i v12 = _mm_loadu_si128((const __m128i*)bufferPtr);
-    v->unk00 = DAT_141afd3e0;
+    v->unk00 = bnet_Job_vftable;
     v->unk08 = 0;
     v->unk10 = 0;
     bnet_Subscription_ctor(&v->unk18);
-    v->unk00 = DAT_141b20b78;
-    v->unk18 = DAT_141b20bb0;
+    v->unk00 = bnet_SecureSocket_SendOp_vftable;
+    v->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
     v->unk40 = a1;
     v->unk48 = a2;
     v->unk50 = a3;

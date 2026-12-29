@@ -70,7 +70,7 @@ extern "C" hkaDefaultAnimatedReferenceFrame* sub_140c50e60(hkaDefaultAnimatedRef
 
     alignas(16) void* ostream[4];
     __m128 prevVec = _mm_setzero_ps();
-    hkaDefaultAnimatedReferenceFrame_extractMotion(a2, &DAT_14325a8b0, &prevVec, (__m128*)ostream);
+    hkaDefaultAnimatedReferenceFrame_extractMotion(a2, &hkQsTransformIdentity, &prevVec, (__m128*)ostream);
     __m128 curVec = *(__m128*)ostream;
     prevVec = curVec;
 

@@ -44,6 +44,6 @@ extern "C" void* sub_1411a3e60(Struct_1411a3e60_self* a1) {
         self->unk10 = 0;
         self->unk18 = 0;
     }
-    self->unk00 = DAT_141ab9430;
-    return DAT_141ab9430;
+    self->unk00 = GTexture_vftable;
+    return GTexture_vftable;
 }

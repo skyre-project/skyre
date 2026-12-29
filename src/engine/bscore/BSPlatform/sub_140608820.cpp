@@ -97,7 +97,7 @@ extern "C" unsigned sub_140608820(InstalledContent* ctx /* src: GUESS (low) */, 
     }
     n = arr.size;
     if (n) {
-        sub_1406057e0(g_InitSingletonObject_ptr, &arr);
+        sub_1406057e0(g_pDownloadAll, &arr);
         ret = 0;
     } else {
         ret = 7;

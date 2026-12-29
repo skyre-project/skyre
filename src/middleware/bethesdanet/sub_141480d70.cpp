@@ -1,10 +1,11 @@
-// name: (unknown) request constructor  // src: GUESS (confidence: low) (sub_141484ec0 makes it in a block of 0x258 bytes and pushes it into the connection's queue; its neighbours sub_141480fc0 / sub_1414810d0 build their kin)
+// name: bnet::SecureSocket::ConnectTask::ConnectTask  // src: GUESS (confidence: medium) (keeps host and port of the TLS connect)
 // sub_141480d70: constructs a request of the connection's library at `memory`: the base parts (sub_1413a4710, the operation
 // sub_141390450), its vtables, the connection's parts, and the text (with its terminating zero). A task of the library is started
 // for it (sub_14147b200) with a callback of its own (a lambda that knows the request); the request keeps the operation. Then it
 // keeps a clone of the caller's callback, which gets the operation's id, and the runner. Returns the request.
 #include "bnet_b_callback_copy.h"
 #include "bnet_fixed_string.h"
+#include "global_names.h"
 
 namespace {
 // Opaque_141480d70_part, Opaque_141480d70_operation: only passed on; src: SHAPE
@@ -82,9 +83,9 @@ extern "C" Request* sub_141480d70(Request* memory /* src: GUESS (high) */, Opaqu
     Request* const self = memory;  // src: GUESS (high)
     bnet_StepsOperation_ctor(self);
     bnet_Subscription_ctor((void**)&self->operationVtbl);
-    self->vtbl = DAT_141b20af0;
-    self->vtbl18 = DAT_141b20b40;
-    self->operationVtbl = DAT_141b20b50;
+    self->vtbl = bnet_SecureSocket_ConnectOp_vftable;
+    self->vtbl18 = bnet_SecureSocket_ConnectOp_vftable_for_IJobCollection;
+    self->operationVtbl = bnet_SecureSocket_ConnectOp_vftable_for_Observable;
     self->unk148 = unk1A0;
     self->unk150 = unk1B0;
     self->unk158 = unk1C0;
@@ -98,7 +99,7 @@ extern "C" Request* sub_141480d70(Request* memory /* src: GUESS (high) */, Opaqu
     Callback own;  // src: GUESS (high)
     Struct_141480d70_lambda* lambda = (Struct_141480d70_lambda*)own.callableBuffer;  // src: GUESS (high)
     lambda->request = self;
-    lambda->vtbl = DAT_141b211e0;
+    lambda->vtbl = bnet_std_Functional_SecureSocket_OnTcpConnected_vftable;
     own.callable.object = lambda;
     own.callable.deleter = DestroyObject_86c00;
     own.params.operationId = ~0ull;

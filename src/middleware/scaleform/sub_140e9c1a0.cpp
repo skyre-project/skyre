@@ -59,7 +59,7 @@ extern "C" char sub_140e9c1a0(GSysFile* self, GString* path, unsigned flags, uns
         Struct_140e9c1a0_v14* fileMemory = (Struct_140e9c1a0_v14*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x10u, (const void*)0u);
         if (fileMemory) {
             fileMemory->unk00 = GRefCountImplCore_vftable;
-            fileMemory->unk00 = DAT_141a40808;
+            fileMemory->unk00 = GUnopenedFile_vftable;
             fileMemory->unk08 = 1;
         } else {
             fileMemory = 0;

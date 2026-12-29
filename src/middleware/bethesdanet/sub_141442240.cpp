@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Catalog::ListContentsRequest::Base::`scalar deleting destructor'  // src: GUESS (confidence: medium) (slot 0 of the vtable 141b18628: destroys the object and by the flag frees it; class named after the one behind it, ListContentsRequest)
 // sub_141442240: vtable-set, flush callback slot, member teardown, optional free (a2&1).
 
@@ -17,7 +18,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141442240(Struct_141442240_a1* self, char flags) {
-    *(void**)self = DAT_141b18628;
+    *(void**)self = bnet_Catalog_ListContentsRequest_Base_vftable;
     void (*fn)(void*) = *(void (**)(void*))self->unk23030;
     if (fn)
         fn(self->unk23028);

@@ -13,7 +13,7 @@ extern "C" void bnet_Request_AddAgentHeader_4ffd0(void* self);  // 14134ffd0
 
 extern "C" char* sub_141357580(Struct_14134dc00* self, int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-    self->unk00 = DAT_141af30b0;
+    self->unk00 = bnet_Mods_ContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     const wchar_t* copy = a5;
     self->unk23028 = *(void**)copy;

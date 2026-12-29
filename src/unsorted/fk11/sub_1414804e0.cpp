@@ -109,7 +109,7 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 14
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" void* bnet_DeleteObject_7e2c0(void* a1);  // 14147e2c0
-extern "C" void* bnet_SecureSocket_SendTask_ctor(char* self, void* a2, void* a3, void* a4, void* a5, void* a6, __m128i* a7, void** a8, void* a9, void** a10);  // 1414810d0
+extern "C" void* bnet_SecureSocket_ReceiveTask_ctor_810d0(char* self, void* a2, void* a3, void* a4, void* a5, void* a6, __m128i* a7, void** a8, void* a9, void** a10);  // 1414810d0
 
 namespace {
 
@@ -161,7 +161,7 @@ struct TaskObj {
     }
     static void operator delete(void*, int) {}
     __forceinline TaskObj(void* a2, void* a3, void* a4, void* a5, void* a6, __m128i a7, void** a8, void* a9, void** a10) {
-        bnet_SecureSocket_SendTask_ctor((char*)this, a2, a3, a4, a5, a6, &a7, a8, a9, a10);
+        bnet_SecureSocket_ReceiveTask_ctor_810d0((char*)this, a2, a3, a4, a5, a6, &a7, a8, a9, a10);
     }
 };
 

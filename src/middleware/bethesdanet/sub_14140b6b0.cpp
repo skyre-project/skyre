@@ -31,9 +31,9 @@ extern "C" void* bnet_DeleteObject_08c70(void* a1);  // 141408c70
 extern "C" long long* sub_14140b6b0(Struct_14140b6b0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */) {
     try {
         Struct_14140b6b0_p* p = (Struct_14140b6b0_p*)(*(void* (**)(unsigned long long)) & g_bnet_ModDetails_dtor_pItem)(0x18);
-        p->unk00 = DAT_141b10480;
+        p->unk00 = bnet_CustomData_Value_vftable;
         p->unk08 = self->unk08;
-        p->unk00 = DAT_141b10648;
+        p->unk00 = bnet_CustomData_Int64Value_vftable;
         p->unk10 = self->unk10;
         *out = (long long)p;
         out[1] = (long long)bnet_DeleteObject_08c70;

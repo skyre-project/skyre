@@ -2,6 +2,7 @@
 // The messages of the day have arrived. The first one's text is kept and given to the function that waits; then the request is forgotten.
 #include "bs_async_request.h"
 #include "bs_game_types.h"
+#include "global_names.h"
 
 struct Message {
     char unk0000[0x1528];               // 0000
@@ -28,7 +29,7 @@ extern "C" void BSPlatform_LogOperationResult_Stripped(unsigned long long operat
 extern "C" void sub_14127ca90(MessageOfTheDay* self, unsigned long long operation, const Messages* messages, long long error,
                               const bnet::HttpResponseInfo* response) {
     BSPlatform_LogOperationResult_Stripped(operation, error, response);
-    FinishAsyncRequest(operation, DAT_14217bb30, [=](AsyncRequest* request) {
+    FinishAsyncRequest(operation, BSAsyncRequest_u64_char_const_ptr_TypeDescriptor, [=](AsyncRequest* request) {
         BNetResult result = BSPlatform_GetBNetResultFromError(error);
         if (messages && result == (BNetResult)0 && messages->size != 0)
             BSString_Set_0d710(&self->text, messages->Front()->text.Get(), 0);

@@ -18,7 +18,7 @@ extern "C" void* sub_140dd6e30(GFxButtonCharacterDef* self, char flags) {
     GConstructorMov_GFxButtonAction_DestructArray(p->ButtonActions_Data, p->ButtonActions_Size);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p->ButtonActions_Data);
     GArrayDataBase_dtor_d6910(&p->unk28);
-    (*(void**)p) = DAT_141a2b938;
+    (*(void**)p) = GFxResource_vftable;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);

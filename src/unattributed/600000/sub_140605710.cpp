@@ -48,5 +48,5 @@ extern "C" void sub_140605710(Struct_140605670* self /* src: GUESS (medium) */) 
         ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)ownedAt40)->DeleteThis)(ownedAt40, ownedAt40 != (void*)base);
         base->unk38 = 0;
     }
-    g_InitSingletonObject_ptr = 0;
+    g_pDownloadAll = 0;
 }

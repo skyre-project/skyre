@@ -4,6 +4,7 @@
 #include "types/GImageInfo.h"
 #include "types/GImageInfoBase.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a2b938[];
 extern "C" char DAT_141a3be78[];
@@ -11,7 +12,7 @@ extern "C" char* GFxResourceKey_ctor_06980(char* a);  // 140d06980
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" GFxImageResource* sub_140df33b0(GFxImageResource* self, GImageInfo* pimage, int use) {
-    *(void* volatile*)&(*(void**)self) = (void*)DAT_141a2b938;
+    *(void* volatile*)&(*(void**)self) = (void*)GFxResource_vftable;
     (*(int*)&self->RefCount) = 1;
     self->pLib = 0;
     (*(void**)self) = DAT_141a3be78;

@@ -42,7 +42,7 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void* sub_1413b9480(Struct_14134dc00* self, Struct_1413b9480_a2* object /* src: GUESS (low) */, void** a3) {
     try {
         bnet_Request_ctor_d39a0(self, 4, str_v1DeviceAuth, 1, 0, 1);
-        self->unk00 = DAT_141b063d0;
+        self->unk00 = bnet_Account_DeviceAuthRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         self->unk23028 = a3[0];
         self->unk23030 = a3[1];

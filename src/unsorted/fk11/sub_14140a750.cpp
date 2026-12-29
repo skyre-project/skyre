@@ -92,11 +92,11 @@ extern "C" void sub_14140a750(Opaque_14140a750_a1* root /* src: GUESS (low) */, 
     } else {
         *outCode = 0x1000000010001ULL;
         FixedText512_Format((char*)errorBuf, "Key \"%s\" not found in node", (char*)keyName);
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: \"%s\" not found", (char*)keyName);
             }
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: \"%s\" not found", (char*)keyName);
             }
         }

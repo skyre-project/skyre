@@ -25,13 +25,13 @@ extern "C" void crt_global_delete();  // 141177a80
 // Scalar deleting destructor: close handle, base dtor, conditional free.
 extern "C" void* sub_140e13ca0(void* self, char flags) {
     Struct_140e13ca0_p* p = (Struct_140e13ca0_p*)self;
-    p->unk00 = DAT_141a3dc80;
-    p->unk18 = DAT_141a3dcb8;
+    p->unk00 = GThread_vftable;
+    p->unk18 = GThread_vftable_GAcquireInterface;
     void* h = p->unk48;
     if (h)
         CloseHandle(h);
     p->unk48 = 0;
-    p->unk18 = DAT_141a2d350;
+    p->unk18 = GAcquireInterface_vftable;
     GWaitable_dtor(self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

@@ -2,6 +2,7 @@
 // sub_1413ccb90: vtable store, call stored callback, teardown members, optional free (a2&1); returns this.
 #include "types/Struct_141328320.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141b09e98[];
 
@@ -11,7 +12,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413ccb90(void* self, char a2) {
     Struct_141328320* p = (Struct_141328320*)self;
-    p->unk00 = DAT_141b09e98;
+    p->unk00 = bnet_Entitlements_ListRequest_Base_vftable;
     void (*fp)(void*) = *(void (**)(void*))(&p->unk23030);
     if (fp)
         fp(p->unk23028);

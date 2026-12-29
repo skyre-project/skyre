@@ -28,15 +28,15 @@ struct FixedString {
 extern "C" void sub_140600970(int result, void*, const char* message) {
     if (result == 0)
         SetMessageOfTheDay(message);
-    if (DAT_1420b4c48 != kUnknownChecksum)
+    if (g_uiMarketplaceCurrentHash != kUnknownChecksum)
         return;
     const bool isAvailable = ((char*)g_pBSPlatform_BSBethesdaPlatform)[0x0A] != 0;
-    if (!isAvailable || !sub_1412566f0(g_pBSPlatform_BSBethesdaPlatform, &DAT_143211b48))
+    if (!isAvailable || !sub_1412566f0(g_pBSPlatform_BSBethesdaPlatform, &g_strMarketplaceHashKey))
         return;
     FixedString text;
-    if (sub_1412565f0(g_pBSPlatform_BSBethesdaPlatform, DAT_143211b48, &text.text)) {
-        BSCRC32_GenerateCRC_e2240(&DAT_1420b4c48, text.text, 0);
-        if (DAT_1420b4c48 != DAT_1420b4c58)
+    if (sub_1412565f0(g_pBSPlatform_BSBethesdaPlatform, g_strMarketplaceHashKey, &text.text)) {
+        BSCRC32_GenerateCRC_e2240(&g_uiMarketplaceCurrentHash, text.text, 0);
+        if (g_uiMarketplaceCurrentHash != uiMarketplaceUpdatedHash_General)
             MainMenu_SendMenuProperties_On_5b110();
     }
 }

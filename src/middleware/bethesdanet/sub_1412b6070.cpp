@@ -2,6 +2,7 @@
 // sub_1412b6070: Bethesda.net error code description lookup and lazy scatter-table initialization
 #include <stdint.h>
 #include <string.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412b6070_DAT_143354438: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -557,9 +558,9 @@ extern "C" const char* sub_1412b6070(int a1) {
     long long v2 = a1;
     int epoch = boot_tls2a08;
 
-    if (DAT_143354420 > epoch) {
-        crt_Init_thread_header(&DAT_143354420);
-        if (DAT_143354420 == -1) {
+    if (BSPlatform_GetErrorDescription_table_guard > epoch) {
+        crt_Init_thread_header(&BSPlatform_GetErrorDescription_table_guard);
+        if (BSPlatform_GetErrorDescription_table_guard == -1) {
             Struct_1412b6070_base* base = (Struct_1412b6070_base*)DAT_1433539b0;
             base->unk00 = 0;
             base->unk08 = "The Bethesda.net operation completed successfully.";
@@ -895,20 +896,20 @@ extern "C" const char* sub_1412b6070(int a1) {
             base->unkA40 = 0xA8;
             base->unkA50 = 0xA9;
             base->unkA60 = 0xBE;
-            crt_Init_thread_footer(&DAT_143354420);
+            crt_Init_thread_footer(&BSPlatform_GetErrorDescription_table_guard);
         }
     }
 
-    if (DAT_143355c58 > epoch) {
-        crt_Init_thread_header(&DAT_143355c58);
-        if (DAT_143355c58 == -1) {
-            memset(DAT_143354438, 0, 0x1820);
-            *(unsigned long long*)&((Struct_1412b6070_DAT_143354438*)DAT_143354438)->unk04 = 0;
-            ((Struct_1412b6070_DAT_143354438*)DAT_143354438)->unk10 = DAT_1420d5dc0;
-            ((Struct_1412b6070_DAT_143354438*)DAT_143354438)->unk0C = 0;
-            ((Struct_1412b6070_DAT_143354438*)DAT_143354438)->unk1818 = 0;
+    if (BSPlatform_GetErrorDescription_map_guard > epoch) {
+        crt_Init_thread_header(&BSPlatform_GetErrorDescription_map_guard);
+        if (BSPlatform_GetErrorDescription_map_guard == -1) {
+            memset(BSPlatform_GetErrorDescription_map, 0, 0x1820);
+            *(unsigned long long*)&((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk04 = 0;
+            ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk10 = DAT_1420d5dc0;
+            ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk0C = 0;
+            ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk1818 = 0;
             crt_atexit(BSTHashMap_Clear_On_b83a0);
-            crt_Init_thread_footer(&DAT_143355c58);
+            crt_Init_thread_footer(&BSPlatform_GetErrorDescription_map_guard);
         }
     }
 
@@ -917,7 +918,7 @@ extern "C" const char* sub_1412b6070(int a1) {
         char* p = DAT_1433539b0;
         long long count = 0xA7;
         do {
-            ErrorTextTable_SetText_b73f0(DAT_143354438, (int*)p, (unsigned long long*)(p + 8));
+            ErrorTextTable_SetText_b73f0(BSPlatform_GetErrorDescription_map, (int*)p, (unsigned long long*)(p + 8));
             p += 0x10;
             --count;
         } while (count);
@@ -926,16 +927,16 @@ extern "C" const char* sub_1412b6070(int a1) {
     unsigned int hash;
     BSCRC32_CRC_4Bytes(&hash, v2);
 
-    char* table = (char*)((Struct_1412b6070_DAT_143354438*)DAT_143354438)->unk1818;
+    char* table = (char*)((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk1818;
     if (!table)
         return BNetErrorCodeToString(v2);
 
-    unsigned int mask = ((Struct_1412b6070_DAT_143354438*)DAT_143354438)->unk04 - 1;
+    unsigned int mask = ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk04 - 1;
     Struct_1412b6070_entry* entry = (Struct_1412b6070_entry*)(table + 0x18ULL * (hash & mask));
     if (!entry->unk10)
         return BNetErrorCodeToString(v2);
 
-    void* sentinel = ((Struct_1412b6070_DAT_143354438*)DAT_143354438)->unk10;
+    void* sentinel = ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk10;
     while (entry->unk00 != (int)v2) {
         entry = (Struct_1412b6070_entry*)entry->unk10;
         if (entry == sentinel)

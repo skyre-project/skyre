@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <xmmintrin.h>
 #include "types/hkpTriangleShape.h"
+#include "global_names.h"
 
 namespace {
 // TriangleShape: the vertices of hkpTriangleShape (the class header only has padding there); src: SHAPE
@@ -23,5 +24,5 @@ extern "C" void sub_140b44420(const hkpTriangleShape* self, clib::hkVector4f* ce
     __m128 sum = _mm_add_ps(_mm_load_ps(&triangle->vertices[1].x), _mm_load_ps(&triangle->vertices[0].x));
     _mm_store_ps(&centreOut->x, sum);
     sum = _mm_add_ps(_mm_load_ps(&triangle->vertices[2].x), sum);
-    _mm_store_ps(&centreOut->x, _mm_mul_ps(sum, DAT_1419eb2f0));
+    _mm_store_ps(&centreOut->x, _mm_mul_ps(sum, kVec4_OneThird));
 }

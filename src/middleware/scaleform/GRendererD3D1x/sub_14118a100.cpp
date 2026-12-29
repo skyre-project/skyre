@@ -169,7 +169,7 @@ __forceinline void SetBlendState(void* context, void* state) {
 }
 
 __forceinline void* LastPassBlendState(void* const* states, unsigned blendMode) {
-    return states[DAT_141aafc58[blendMode < kBlendTypeCount ? blendMode : 0]];
+    return states[kBlendModeToBlendStateIndex[blendMode < kBlendTypeCount ? blendMode : 0]];
 }
 
 __forceinline void UpdateConstants(void* context, void* buffer, const void* data) {
@@ -297,7 +297,7 @@ extern "C" void sub_14118a100(Renderer* self /* src: GUESS (high) */, Texture* s
 
         alignas(16) float constants[0x20];  // src: GUESS (high)
         memset(constants, 0x80, sizeof(constants));
-        const Uniforms* const uniforms = DAT_1420d3520[shader];  // src: GUESS (high)
+        const Uniforms* const uniforms = g_GRendererD3D1x_PixelShaderUniforms[shader];  // src: GUESS (high)
         if (uniforms->colorAdd >= 0) {
             if (pass == lastPass) {
                 const float* transform = params->colorTransform;  // src: GUESS (high)
@@ -356,9 +356,9 @@ extern "C" void sub_14118a100(Renderer* self /* src: GUESS (high) */, Texture* s
         }
         UpdateConstants(self->context, self->pixelConstants, constants);
         UpdateConstants(self->context, self->vertexConstants, self->vertexConstantData);
-        current->vtbl->Bind(current, DAT_1420d3520[shader]->textureStage, 1, 1, false);
-        if (DAT_1420d3520[shader]->sourceStage >= 0)
-            original->vtbl->Bind(original, DAT_1420d3520[shader]->sourceStage, 1, 1, false);
+        current->vtbl->Bind(current, g_GRendererD3D1x_PixelShaderUniforms[shader]->textureStage, 1, 1, false);
+        if (g_GRendererD3D1x_PixelShaderUniforms[shader]->sourceStage >= 0)
+            original->vtbl->Bind(original, g_GRendererD3D1x_PixelShaderUniforms[shader]->sourceStage, 1, 1, false);
 
         const Vertex quad[4] = {{left, top, u0, v0}, {right, top, u1, v0}, {left, bottom, u0, v1}, {right, bottom, u1, v1}};  // src: GUESS (high)
         Vertex* const vertices = D3D1xRenderer_LockVertices(&self->vertices, 4, sizeof(Vertex));  // src: GUESS (high)

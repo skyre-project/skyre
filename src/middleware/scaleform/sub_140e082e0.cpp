@@ -19,7 +19,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140e082e0(Struct_140e082e0_self* self, char a2) {
     GFxStaticTextCharacterDef_dtor(&self->unk48);
-    self->unk00 = DAT_141a2b938;
+    self->unk00 = GFxResource_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;

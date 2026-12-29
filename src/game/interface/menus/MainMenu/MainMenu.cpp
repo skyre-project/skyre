@@ -1010,7 +1010,7 @@ void MainMenu::AdvanceMovie(float interval /* src: GUESS (high) */, uint32_t cur
     if (!Upsell_IsAvailable((MainMenu*)g_ReleaseHeldObjectAndClearGlobal_pMainMenu))
         MainMenu_LoadLogoMovie();
     sub_140610590(((char*)g_InitGlobalManager_ptr));
-    sub_140605a40(g_InitSingletonObject_ptr);
+    sub_140605a40(g_pDownloadAll);
 }
 
 // sub_140958690  name: MainMenu::Accept  // src: COMMONLIB (vtable slot 0x1: void Accept(CallbackProcessor* a_processor) override)

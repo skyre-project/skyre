@@ -61,7 +61,7 @@ struct Cb {
 extern "C" long long sub_1412d3900(unsigned long long a1, int a2, Struct_1412d3900_a3* a3) {
     long long result = (long long)BSPlatform_BSAsyncRequestMap_Find(a1);
     if (result) {
-        Struct_1412d3900_p* p = (Struct_1412d3900_p*)__RTDynamicCast((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217e940, 0);
+        Struct_1412d3900_p* p = (Struct_1412d3900_p*)__RTDynamicCast((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         if (p) {
             char* obj = p->unk80;
             if (obj) {

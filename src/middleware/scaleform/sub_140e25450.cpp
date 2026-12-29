@@ -24,7 +24,7 @@ extern "C" void sub_140e25450(GFxShapeBase* self) {
     self->unk48 = 0;
     self->unk50 = 0;
     void* unk20 = self->unk20;
-    *(char**)self = DAT_141a3e628;
+    *(char**)self = GFxShapeBase_vftable;
     if (unk20)
         GFxMeshCache_AddShapeToKillList(unk20, self);
     void** unk30 = (void**)self->unk30;

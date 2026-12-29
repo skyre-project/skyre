@@ -65,7 +65,7 @@ extern "C" void bnet_Mods_CreateContentRequest_WriteContent(void* self, void* a)
 
 extern "C" void* sub_14134f820(Struct_14134dc00* self, void** a2, void* contentInfo /* src: GUESS (medium) */, void** a4) {
     bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Content_2, 1, 0, 0);
-    self->unk00 = DAT_141af30b0;
+    self->unk00 = bnet_Mods_ContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&(*(unsigned char*)&self->unk21FB8));
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];

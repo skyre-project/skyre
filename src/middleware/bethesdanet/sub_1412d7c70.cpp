@@ -11,6 +11,6 @@ extern "C" void sub_1412d7c70(void* a, const char* fmt, ...) {
     if (DAT_1420d503c) {
         va_list ap;
         va_start(ap, fmt);
-        bnet_Logger_Write(a, g_bnet_ResultFromCoreError_int, "BDK Internal", fmt, ap);
+        bnet_Logger_Write(a, g_bnet_LogCategory_BdkInternal, "BDK Internal", fmt, ap);
     }
 }

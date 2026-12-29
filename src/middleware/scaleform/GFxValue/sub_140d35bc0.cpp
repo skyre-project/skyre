@@ -3,6 +3,7 @@
 #include <string.h>
 #include "gfx_action_object.h"
 #include "gfx_hash.h"
+#include "global_names.h"
 
 namespace {
 struct StandardMember {
@@ -41,7 +42,7 @@ extern "C" void sub_140d35bc0(GlobalContext* self) {
     gfx::HashTable** table = &self->standardMembers;
     if (!*table || (*table)->entryCount < kMinCapacity)
         GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(table, table, kMinCapacity);
-    for (const StandardMember* member = DAT_1420cd0b0; member->name; ++member) {
+    for (const StandardMember* member = GFxASCharacter_MemberTable; member->name; ++member) {
         const unsigned flags = member->isCaseInsensitive ? kIsStandardMemberInAnyCase : kIsStandardMember;
         gfx::ActionStringNode* name = GASStringManager_CreateConstStringNode(stringManager, member->name, strlen(member->name), flags);
         ++name->refCount;

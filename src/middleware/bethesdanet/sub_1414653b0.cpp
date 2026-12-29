@@ -16,7 +16,7 @@ extern "C" void sub_14145cfd0(char* a);
 
 extern "C" void** sub_1414653b0(Struct_1414653b0_a1* a1, void** a2) {
     void** v4 = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-    v4[0] = DAT_141b1d890;
+    v4[0] = bnet_std_Functional_IsHttpReplyComplete_vftable;
     v4[1] = a1->unk08;
     a2[0] = v4;
     a2[1] = (void*)bnet_DeleteObject_5d000;

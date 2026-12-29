@@ -70,9 +70,9 @@ extern "C" void sub_1414621c0(Struct_1414621c0_self* self) {
                 (*(void (**)(volatile long*))(*(char**)controlBlock + 8))(controlBlock);
         }
     }
-    ((void**)self)[0x24] = DAT_141ae8920;
+    ((void**)self)[0x24] = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)((void**)self + 0x24));
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
-    ((void**)self)[0x1C] = DAT_141ae63e8;
+    ((void**)self)[0x1C] = bnet_IProducerConsumerQueue_Job_vftable;
     return bnet_TaskList_dtor((void**)self);
 }

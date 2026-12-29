@@ -1,4 +1,4 @@
-// name: InitSingletonObject  // src: GUESS (confidence: low) (returns self after zeroing fields, storing self in a global, and constructing a sub-object at +0xa8)
+// name: DownloadAll::DownloadAll  // src: GUESS (confidence: medium) (clears the object, keeps it as the instance and sets empty callbacks)
 // sub_140605670: init global/object fields, construct member at +0xa8, call sub_140605bc0 with stack scratch; returns a1.
 #include "types/Struct_140605670.h"
 #include "skd_ints.h"
@@ -26,7 +26,7 @@ extern "C" Struct_140605670* sub_140605670(Struct_140605670* self /* src: GUESS 
     };
     try {
         Frame f;  // src: GUESS (low) local frame for the scratch buffers
-        g_InitSingletonObject_ptr = (long long)self;
+        g_pDownloadAll = (long long)self;
         self->unk40 = nullptr;
         self->unk80 = nullptr;
         self->unkA0 = 0;

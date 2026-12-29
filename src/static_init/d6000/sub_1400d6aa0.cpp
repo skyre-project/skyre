@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: InitHkpCompressedSampledHeightFieldShapeClass  // src: GUESS (confidence: high) (builds hkClass descriptor via sub_140ab1660 using literal class name "hkpCompressedSampledHeightFiel)
 // sub_1400d6aa0 -- static-initializer thunk: build the Havok reflection class descriptor "hkpCompressedSampledHeightFieldShape"
 // by calling the hkClass constructor helper (sub_140ab1660) on its global descriptor.
@@ -14,7 +15,7 @@ extern "C" char DAT_143262830[];
 extern "C" void sub_1400d6aa0(void) {
   hkClass_ctor(DAT_143262730,
       "hkpCompressedSampledHeightFieldShape",
-      DAT_143262830,
+      hkpSampledHeightFieldShapeClass,
       0x90,
       0,
       0,

@@ -35,7 +35,7 @@ extern "C" void* sub_140e2e8b0(GFxFontLib* a1) {
     p->SType = 0x13;
     (*(void**)p) = GRefCountImplCore_vftable;
     p->RefCount = 1;
-    (*(void**)p) = DAT_141a3ebd8;
+    (*(void**)p) = GFxFontLib_vftable;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
     Struct_140e2e8b0_r* r = (Struct_140e2e8b0_r*)mm->vtbl->Alloc_A(mm, 0x18, 0);
     if (r) {

@@ -124,7 +124,7 @@ extern "C" uint64_t sub_1412a4600(char* a1, Struct_1412a4600_a2* a2) {
         cb.vtbl = vtbl_141ad7ed8;
 
         ReqResult req;
-        bnet_Account_Retrieve(&req, DAT_1433516e0, sp.ptr, &cb);
+        bnet_Account_Retrieve(&req, g_BSPlatform_BNetUser, sp.ptr, &cb);
 
         if (cb.inner_fn) {
             cb.inner_fn(cb.inner_arg);

@@ -235,6 +235,6 @@ LABEL_12:
         __m128 stereoConstants = kVec4_1;
         if (idx < 0xF)
             stencilValue = idx;
-        ((void (*)(char*, uint64_t, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)reloadedContext)->OMSetBlendState)(reloadedContext, ((uint64_t*)((Struct_14118daa0_self_h*)self)->unk3D8)[DAT_141aafc58[stencilValue]], &stereoConstants, 0xFFFFFFFFU);
+        ((void (*)(char*, uint64_t, __m128*, uint32_t))(*(ID3D11DeviceContext_vtbl**)reloadedContext)->OMSetBlendState)(reloadedContext, ((uint64_t*)((Struct_14118daa0_self_h*)self)->unk3D8)[kBlendModeToBlendStateIndex[stencilValue]], &stereoConstants, 0xFFFFFFFFU);
     }
 }

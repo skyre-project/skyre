@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include "types/GFxFontResource.h"
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e18360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -31,7 +32,7 @@ struct ItemArr {
 }
 extern "C" void* sub_140e18360(Struct_140e18360_self* self) {
     bool zf = self->unk40 == 0;
-    self->unk00 = DAT_141a3e110;
+    self->unk00 = GFxFontResource_vftable;
     if (zf) {
         void* unk48 = self->unk48;
         if (unk48)
@@ -56,6 +57,6 @@ extern "C" void* sub_140e18360(Struct_140e18360_self* self) {
     void* unk18 = self->unk18;
     if (unk18)
         RefCountImpl_Release(unk18);
-    self->unk00 = DAT_141a2b938;
-    return DAT_141a2b938;
+    self->unk00 = GFxResource_vftable;
+    return GFxResource_vftable;
 }

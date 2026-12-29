@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_1406061a0_DAT_143220818) == 0x98, "Struct_1406061a0_
 // sub_1406061a0: bump counter at g+0x90; if g+0x80 object non-null, vcall slot 2 with (&int, &int64); else return g.
 extern "C" void* DAT_143220818;
 extern "C" long long sub_1406061a0(int code /* src: GUESS (low) */, s64 param /* src: GUESS (low) */) {
-    ++((Struct_1406061a0_DAT_143220818*)g_InitSingletonObject_ptr)->unk90;
-    long long owner = (long long)g_InitSingletonObject_ptr;  // src: GUESS (medium) global object, returned when no callback
-    char* handler = ((Struct_1406061a0_DAT_143220818*)g_InitSingletonObject_ptr)->unk80;  // src: GUESS (low) object at +0x80
+    ++((Struct_1406061a0_DAT_143220818*)g_pDownloadAll)->unk90;
+    long long owner = (long long)g_pDownloadAll;  // src: GUESS (medium) global object, returned when no callback
+    char* handler = ((Struct_1406061a0_DAT_143220818*)g_pDownloadAll)->unk80;  // src: GUESS (low) object at +0x80
     if (handler) {
         long long paramCopy = param;  // src: GUESS (medium) passed by pointer to the callee
         int codeCopy = code;  // src: GUESS (medium) passed by pointer to the callee

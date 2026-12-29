@@ -2,6 +2,7 @@
 // Teardown for object at this: set vtable, optional callback on +0x23028, sub-teardowns, conditional free (flag bit 0).
 #include "types/Struct_14134b620.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
@@ -10,7 +11,7 @@ extern "C" char DAT_141af30b0[];
 
 extern "C" char* sub_14136de50(Struct_14134b620* self, char flag) {
     try {
-        self->unk00 = DAT_141af30b0;
+        self->unk00 = bnet_Mods_ContentRequest_Base_vftable;
         void (*fn)(void*) = *(void (**)(void*))(&self->unk23030);
         if (fn)
             fn(self->unk23028);

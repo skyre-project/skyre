@@ -75,9 +75,9 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     GMemoryHeap* mm;
 
     self->__vftable = GRefCountImplCore_vftable;
-    self->__vftable = DAT_141a3be38;
-    self->unk10 = DAT_141a3be40;
-    self->unk20 = DAT_141a3be68;
+    self->__vftable = GFxLoaderImpl_vftable;
+    self->unk10 = GFxLoaderImpl_vftable_GFxStateBag;
+    self->unk20 = GFxLoaderImpl_vftable_GFxLogBase;
     self->RefCount = 1;
     self->pStateBag = 0;
     t = src->unk30;
@@ -96,9 +96,9 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     if (stateBag) {
         stateBag->unk00 = GRefCountImplCore_vftable;
         stateBag->unk08 = 1;
-        stateBag->unk00 = DAT_141a2aa70;
-        stateBag->unk10 = DAT_141a2aa78;
-        stateBag->unk20 = DAT_141a2aaa0;
+        stateBag->unk00 = GFxStateBagImpl_vftable;
+        stateBag->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
+        stateBag->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
         stateBag->unk28 = 0;
         stateBag->unk30 = 0;
         GLock_ctor(&stateBag->unk38, 0);

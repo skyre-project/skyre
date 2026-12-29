@@ -59,7 +59,7 @@ extern "C" Step* sub_14145f040(msvc::SharedPointer* factory /* src: GUESS (high)
                                void* const* job /* src: GUESS (high) */) {
     Step* const step = (Step*)g_bnet_ModDetails_dtor_pItem(sizeof(Step));  // src: GUESS (high)
     bnet::MessageCallback callback;  // src: GUESS (high)
-    bnet::ConstructCallback(&callback, vtbl_141b1ca78, {DAT_141b1db28, DestroyObject_6b6e0}, *job);
+    bnet::ConstructCallback(&callback, vtbl_141b1ca78, {bnet_std_Functional_WebSocket_OnHandshakeSent_vftable, DestroyObject_6b6e0}, *job);
     msvc::SharedPointer share;  // src: GUESS (high)
     bnet::CopyShared(&share, factory);
 

@@ -57,7 +57,7 @@ extern "C" void sub_140e252e0(GFxConstShapeWithStyles* constShapeWithStyles) {
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->pLineStyles);
     void* unk20 = (self->pMeshCache);
-    (*(void**)self) = DAT_141a3e628;
+    (*(void**)self) = GFxShapeBase_vftable;
     if (unk20)
         GFxMeshCache_AddShapeToKillList(unk20, constShapeWithStyles);
     void* unk30 = (self->pPreTessMesh);

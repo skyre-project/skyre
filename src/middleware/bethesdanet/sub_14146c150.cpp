@@ -49,14 +49,14 @@ extern "C" void sub_14146c150(FixedString32* self, const wchar_t* src, size_t co
             w.buf[w.len] = 0;
         }
     } else if (count) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 3) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                     "Appending FixedString with nullptr");
             }
-            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(
                     (void*)3,
                     "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
@@ -67,14 +67,14 @@ extern "C" void sub_14146c150(FixedString32* self, const wchar_t* src, size_t co
 
     size_t req = bnet_WideToUtf8(nullptr, 0, w.buf, count);
     if (req == (size_t)-1) {
-        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 4)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 4) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 4)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 4) {
                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                     (void*)4,
                     "FixedString Error: StringUtil::WCharToChar() count failed: Dump: %ls",
                     w.buf);
             }
-            if (bnet_Logger_GoesToReport(4, g_BSPlatform_BNet_FillContentInfo_index)) {
+            if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkMemory)) {
                 bnet_ReportLog_bdk_memory(
                     (void*)4,
                     "FixedString Error: StringUtil::WCharToChar() count failed: Dump: %ls",
@@ -92,14 +92,14 @@ extern "C" void sub_14146c150(FixedString32* self, const wchar_t* src, size_t co
         self->len = newLen;
 
         if (bnet_WideToUtf8(self->buf, req + 1, w.buf, count) == (size_t)-1) {
-            if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 4)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_BSPlatform_BNet_FillContentInfo_index) <= 4) {
+            if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 4)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 4) {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(
                         (void*)4,
                         "FixedString Error: StringUtil::WCharToChar() failed: Dump: %ls",
                         w.buf);
                 }
-                if (bnet_Logger_GoesToReport(4, g_BSPlatform_BNet_FillContentInfo_index)) {
+                if (bnet_Logger_GoesToReport(4, g_bnet_LogCategory_BdkMemory)) {
                     bnet_ReportLog_bdk_memory(
                         (void*)4,
                         "FixedString Error: StringUtil::WCharToChar() failed: Dump: %ls",

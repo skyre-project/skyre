@@ -30,7 +30,7 @@ extern "C" int sub_1412a6280(long long* a1, unsigned* a2) {
     *a2 = 0;
     Struct_1412a6280_v3* v3 = (Struct_1412a6280_v3*)*a1;
     unsigned v11 = 2;
-    if (!v3 || !v3->unk0A || !bnet_Account_IsLoggedIn(DAT_1433516e0))
+    if (!v3 || !v3->unk0A || !bnet_Account_IsLoggedIn(g_BSPlatform_BNetUser))
         return 5;
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v8 (f), class 25
     typedef Func f_ff_t;

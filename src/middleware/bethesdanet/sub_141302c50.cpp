@@ -8,6 +8,6 @@ extern "C" void move_constructor_03770(void* self, void* a1);  // 141303770
 extern "C" void* sub_141302c50(void* a1) {
     void* v2 = g_bnet_ModDetails_dtor_pItem(0x2c0);
     move_constructor_03770(v2, a1);
-    *(void**)v2 = DAT_141ae7b00;
+    *(void**)v2 = bnet_Callback_void_t_Message_vftable;
     return v2;
 }

@@ -25,15 +25,15 @@ extern "C" void* sub_1413af930(void** self, void** a2, void** out /* src: GUESS 
     void* fv;
     unsigned char rv;
     if (a4 < 0x10) {
-        rv = bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0);
+        rv = bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0);
         if (rv)
             goto skip;
         if (!bnet_Logger_IsStarted())
             goto alloc;
-        if ((int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) > 0)
+        if ((int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) > 0)
             goto alloc;
         bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10u);
-        rv = bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index);
+        rv = bnet_Logger_GoesToReport(0, g_bnet_LogCategory_BdkMemory);
         if (!rv)
             goto skip;
         bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10u);
@@ -42,7 +42,7 @@ extern "C" void* sub_1413af930(void** self, void** a2, void** out /* src: GUESS 
         *self = copy;
         copy[0] = DAT_141b044a0;
         copy[1] = *a2;
-        copy[0] = DAT_141b044c0;
+        copy[0] = bnet_std_Functional_SessionQuickCreate_OnLoggedIn_vftable;
         fv = (void*)bnet_DeleteObject_af8b0;
         self[1] = fv;
         return self;
@@ -55,7 +55,7 @@ extern "C" void* sub_1413af930(void** self, void** a2, void** out /* src: GUESS 
         out[0] = DAT_141b044a0;
         out[1] = *a2;
         self[1] = (void*)DestroyObject_b0010;
-        out[0] = DAT_141b044c0;
+        out[0] = bnet_std_Functional_SessionQuickCreate_OnLoggedIn_vftable;
         return self;
     }
 }

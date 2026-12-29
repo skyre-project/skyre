@@ -49,7 +49,7 @@ extern "C" void** sub_141463580(void** self, char flags) {
         p->unk20 = 0;
         p->unk28 = 0;
     }
-    *self = DAT_141afd3e0;
+    *self = bnet_Job_vftable;
     if (flags & 1)
         operator_delete_sized(self, 0x8c0);
     return self;

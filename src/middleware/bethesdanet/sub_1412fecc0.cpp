@@ -1,6 +1,7 @@
 // name: bnet::Service::TerminateJobQueues  // src: GUESS (confidence: medium) (logs "BDK Terminating Job Queues")
 // Runs the service until it is empty, then, if the part at +d828 is done as well, ends the job queues.
 #include "bnet_support.h"
+#include "global_names.h"
 
 struct JobQueues {
     struct Vtbl {
@@ -24,7 +25,7 @@ extern "C" void bnet_Network_Update(Service* self);  // 141348180: runs the serv
 extern "C" void bnet_Network_SignalStop(Service* self);  // 141348890: tells every job that it is over
 
 extern "C" void sub_1412fecc0(Service* self) {
-    bnet::Log(DAT_143351354, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, "BDK Terminating Job Queues");
+    bnet::Log(g_bnet_LogCategory_BdkEngineState, bnet_Log_BDK_Engine_State, bnet_ReportLog_bdk_engine_state, 0, "BDK Terminating Job Queues");
     bnet_Network_Update(self);
     if (!self->jobQueues.vtbl->IsDone(&self->jobQueues))
         return;

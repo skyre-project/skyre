@@ -233,8 +233,8 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
         case 12: {
             int idx = v8[1];
             ++v8;
-            b50.v[1] = matA.r[DAT_1420c4658[idx + 1]];
-            b50.v[0] = matA.r[DAT_1420c4658[idx + 2]];
+            b50.v[1] = matA.r[kAxisModulo3[idx + 1]];
+            b50.v[0] = matA.r[kAxisModulo3[idx + 2]];
             b50.v[2] = matB.r[idx];
             hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, a4);
             __m128 tmp0 = b50.v[0];

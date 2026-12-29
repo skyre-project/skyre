@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: scePadReadState  // src: GUESS (confidence: medium) (checks library and handle and copies the last state of the controller into 0x78 bytes; the gamepad's Poll calls it)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e7b860: validates global flag, queries sub-object state and fills a 0x69-byte output record at a2.
@@ -126,7 +127,7 @@ extern "C" unsigned int sub_140e7b860(unsigned int a1, Struct_140e7b860_a2* obje
         char v15_room[0x10];
     };  // stackobj: retail rsp0+0x18 next 0x8 room 0x10; sub_140ea4b80 touches 0x4 through it
     Struct_140e7b860_v16* v16;
-    if (!DAT_1432768f6)
+    if (!g_bScePadInitialized)
         return 0x80920005;
     if (!object)
         return 0x80920001;

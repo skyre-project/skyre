@@ -3,6 +3,7 @@
 #include "types/GASEnvironment.h"
 #include "types/GVClass_141a30860.h"
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a30860[];
 extern "C" char DAT_141a308a8[];
@@ -14,8 +15,8 @@ extern "C" void* GRefCountWeakSupportImpl_CreateWeakProxy(void* p);  // 140cf31f
 
 extern "C" void** sub_140d9ff50(GVClass_141a30860* self, GASEnvironment* ctx, void* object /* src: GUESS (low) */) {
     GASObject_ctor_10f50((void**)self, ctx);
-    ((void**)self)[0] = DAT_141a30860;
-    self->unk20 = DAT_141a308a8;
+    ((void**)self)[0] = GASColorObject_vftable;
+    self->unk20 = GASColorObject_vftable_GASObjectInterface;
     void* weakProxy;
     if (object)
         weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy(object);

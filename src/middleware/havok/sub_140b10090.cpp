@@ -226,7 +226,7 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
                     else
                         lifo3->stack.cur = next3;
 
-                    hkaRagdollInstance_getPoseModelSpace((long long)v49_ptr, (long long)v27, &DAT_14325a8b0);
+                    hkaRagdollInstance_getPoseModelSpace((long long)v49_ptr, (long long)v27, &hkQsTransformIdentity);
 
                     int32_t v29 = v8->bones.size;
                     hkMemoryRouter* lifo4 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

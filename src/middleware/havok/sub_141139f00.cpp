@@ -67,7 +67,7 @@ extern "C" int sub_141139f00(
 
     __m128 rcp = _mm_rcp_ps(safeDir);
     __m128 nr = _mm_sub_ps(_mm_add_ps(rcp, rcp), _mm_mul_ps(_mm_mul_ps(rcp, safeDir), rcp));
-    __m128 invDir = _mm_or_ps(_mm_andnot_ps(zeroMask, nr), _mm_and_ps(zeroMask, DAT_141a98810));
+    __m128 invDir = _mm_or_ps(_mm_andnot_ps(zeroMask, nr), _mm_and_ps(zeroMask, kVec4_HugeInverseOfZero));
 
     for (;;) {
         uint16_t skipIdx = node->skipIdx;

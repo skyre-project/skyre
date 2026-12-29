@@ -1,5 +1,6 @@
 // name: bnet::AsyncTask::`scalar deleting destructor'_141392200  // src: GUESS (confidence: medium) (sets the vtable 141afd3e0, destroys the object and by the flag frees 0x40 bytes; class from vtable of the task base class)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141392200_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,12 +19,12 @@ extern "C" char DAT_141afd3e0[];
 
 // Destructor-style thunk: reset vtable, invoke optional callback, reset vtable, conditional sized free.
 extern "C" void* sub_141392200(Struct_141392200_self* self, unsigned char flags) {
-    *(void**)self = DAT_141b006c0;
+    *(void**)self = bnet_BaseCallbackJob_Job_vftable;
     void (*fn)(void*) = *(void (**)(void*))(&self->unk30);
     if (fn)
         fn(self->unk28);
     self->unk28 = nullptr;
-    *(void**)self = DAT_141afd3e0;
+    *(void**)self = bnet_Job_vftable;
     if (flags & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x40);
     return self;

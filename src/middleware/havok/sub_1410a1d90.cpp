@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_1410a1d90_a1) == 0x38, "Struct_1410a1d90_a1 layout")
 
 extern "C" void HavokWorkerThreadInfo_ctor(void* p);  // 1410e4c60
 extern "C" void hkJobQueueHwSetup_ctor(void* p);  // 140bf84e0
-extern "C" hkJobQueue* hkJobQueue_ctor(void* obj, void* p);
+extern "C" hkJobQueue* hkJobQueue_ctor(void* obj, void* p);  // 140bf8530
 extern "C" void RegisterPhysicsJobs(void* p);  // 1410e4a20
-extern "C" void hkpCollideAndSolveJobs_registerWithJobQueue(void* p);  // 1410e4b50
+extern "C" void hkbBehaviorJobQueueUtils_registerWithJobQueue(void* p);  // 1410e4b50
 extern "C" __int64 hkJobQueueHwSetup_dtor(void* p);  // 140bfa080
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned int DAT_14325a844;
@@ -80,7 +80,7 @@ extern "C" __int64 sub_1410a1d90(Struct_1410a1d90_a1* a1, unsigned int* a2) {
         n = hkJobQueue_ctor(n, &s.a);
     a1->unk28 = n;
     RegisterPhysicsJobs(n);
-    hkpCollideAndSolveJobs_registerWithJobQueue(a1->unk28);
+    hkbBehaviorJobQueueUtils_registerWithJobQueue(a1->unk28);
     __int64 result = hkJobQueueHwSetup_dtor(&s.a);
     s.zero = 0;
     if (s.count >= 0) {

@@ -101,7 +101,7 @@ extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14
 extern "C" long long** InventoryChanges_RemoveGold(char* a1, long long* a2, unsigned int a3, long long* a4);  // 140239cd0
 extern "C" __int64 ItemList_GetSelectedItem(char* a1);  // 140905290
 extern "C" void BSTEventSource_SendEvent_054c0(char* a1, void* a2);  // 1409054c0
-extern "C" char* InventoryMenuEventSource_GetSingleton();  // 140905840
+extern "C" char* TimesBartered_QEventSource();  // 140905840
 extern "C" void ItemList_FillItemReference(void* a1, void* a2);  // 140940270
 extern "C" void* InventoryListUtils_GetTransferExtra(void* a1, unsigned int a2, unsigned int a3);  // 140941290
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(char* a, void* b);  // 14098dea0
@@ -201,7 +201,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
                 __int64 item = ItemList_GetSelectedItem((char*)menu->unk30);
                 ItemList_FillItemReference(&menu->unk60, (void*)item);
             }
-            char* mgr = InventoryMenuEventSource_GetSingleton();
+            char* mgr = TimesBartered_QEventSource();
             BSTEventSource_SendEvent_054c0(mgr, &v37);
         }
     } else {
@@ -235,7 +235,7 @@ extern "C" void sub_1409014e0(FxDelegateArgs* self) {
             ItemList_FillItemReference(&menu->unk60, (void*)item);
         }
         __int64 v38;
-        char* mgr = InventoryMenuEventSource_GetSingleton();
+        char* mgr = TimesBartered_QEventSource();
         BSTEventSource_SendEvent_054c0(mgr, &v38);
     }
 

@@ -34,9 +34,9 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void** sub_141409f60(Struct_141409f60_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     try {
         Struct_141409f60_p* p = (Struct_141409f60_p*)g_bnet_ModDetails_dtor_pItem(0x18);
-        p->unk00 = DAT_141b10480;
+        p->unk00 = bnet_CustomData_Value_vftable;
         p->unk08 = self->unk08;
-        p->unk00 = DAT_141b105e8;
+        p->unk00 = bnet_CustomData_Int32Value_vftable;
         p->unk10 = self->unk10;
         *out = p;
         out[1] = (void*)bnet_DeleteObject_08bf0;

@@ -9,7 +9,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GFxMeshCache_AddShapeToKillList(void* a, void* b);  // 140df1ac0
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GFxShapeBase* sub_140e25890(GFxShapeBase* p, char flags) {
-    *(void**)p = DAT_141a3e628;
+    *(void**)p = GFxShapeBase_vftable;
     void* v4 = p->unk20;
     if (v4)
         GFxMeshCache_AddShapeToKillList(v4, p);

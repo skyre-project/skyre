@@ -4,6 +4,7 @@
 #include "bnet_b_fixed_string.h"
 #include "bnet_callback.h"
 #include "bnet_wide_string.h"
+#include "global_names.h"
 
 extern "C" const wchar_t* DAT_1420d61a0[];  // the names of the methods
 
@@ -145,7 +146,7 @@ extern "C" void sub_1413e1ca0(const Response* response, Request* request) {
     const char* body = response->body;
     const int bodyLength = response->bodyLength;
     const char* headers = TextOf(&json);
-    const wchar_t* method = DAT_1420d61a0[request->method];
+    const wchar_t* method = g_HttpMethodNames[request->method];
     const wchar_t* pathText = written->Get();
     FixedString_FixedString_Format_e2540(&message, "\"url\" : \"%ls%ls\", \"method\" : \"%ls\", \"headers\": { %s }, \"body\" : %.*s ", pathText,
                                          request->vtbl->GetHost(request), method, headers, bodyLength, body);

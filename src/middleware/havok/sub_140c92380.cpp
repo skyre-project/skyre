@@ -130,7 +130,7 @@ extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a
             signVec = _mm_shuffle_ps(signVec, signVec, 0);
 
             __m128 v31 = _mm_xor_ps(
-                _mm_and_ps(_mm_add_ps(_mm_mul_ps(sel, signVec), axis), (*(__m128*)DAT_1419e6b60)),
+                _mm_and_ps(_mm_add_ps(_mm_mul_ps(sel, signVec), axis), (*(__m128*)kMask_AllS_copy4)),
                 a4[1]);
             a4[1] = v31;
 
@@ -198,7 +198,7 @@ extern "C" int64_t sub_140c92380(__m128* a1, Struct_140c92380_a2* a2, uint8_t* a
             uint8_t flagLow = (signBits >> 28) & 8;
 
             __m128 v45 = _mm_xor_ps(
-                _mm_and_ps(_mm_add_ps(_mm_mul_ps(sel, negSign), axis), (*(__m128*)DAT_1419e6b60)),
+                _mm_and_ps(_mm_add_ps(_mm_mul_ps(sel, negSign), axis), (*(__m128*)kMask_AllS_copy4)),
                 *a4);
             *a4 = v45;
 

@@ -13,7 +13,7 @@ extern "C" void GHashSetBase_Clear_74270(void* p);  // 140e74270
 
 extern "C" GFxFontMap* sub_140e74350(GFxFontMap* self /* src: SCALEFORM_SDK (vtable 141a3fe80 objects: the Include GFxFontMap layout, size 0x20) */, char flags) {
     GFxFontMapImpl* impl = (GFxFontMapImpl*)self->pImpl;
-    ((void**)self)[0] = DAT_141a3fe80;
+    ((void**)self)[0] = GFxFontMap_vftable;
     if (impl) {
         GHashSetBase_Clear_74270(impl);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, impl);

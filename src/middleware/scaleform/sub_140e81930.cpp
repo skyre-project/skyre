@@ -2,6 +2,7 @@
 // sub_140e81930: Where the glyph that starts at `start` in the compacted font data ends: after its bounds (four numbers of 15 bits),
 // the number of its contours, and each contour: its start point, then either the place of an equal contour (reused) or its edges.
 #include "gfx_paged_array.h"
+#include "global_names.h"
 
 namespace {
 
@@ -43,7 +44,7 @@ extern "C" unsigned sub_140e81930(const FontCompactor* self /* src: GUESS (high)
         pos += (unsigned)GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30(&self->bytes, pos, &edgesOrReference);
         if ((edgesOrReference & 1) == 0) {  // its own edges; else the place of an equal contour
             for (unsigned edges = (unsigned)edgesOrReference >> 1; edges != 0; --edges)
-                pos += 1 + DAT_141a3df20[bytes[pos] & 0xF];
+                pos += 1 + GFxPathDataDecoder_EdgeSizes[bytes[pos] & 0xF];
         }
     }
     return pos;

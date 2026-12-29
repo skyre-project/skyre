@@ -52,7 +52,7 @@ extern "C" GFxMovieDefImpl__BindTaskData* sub_140d7afc0(GFxMovieDefImpl__BindTas
     *(void**)&self->pHeap = pheap;
     *(void**)self = GRefCountImplCore_vftable;
     self->RefCount = 1;
-    *(void**)self = DAT_141a2de60;
+    *(void**)self = GFxMovieDefImpl_BindTaskData_vftable;
     if (pdataDef)
         GFxResource_AddRef_077d0(pdataDef);
     *(void**)&self->pDataDef = pdataDef;

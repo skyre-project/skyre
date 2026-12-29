@@ -12,9 +12,9 @@ extern "C" char DAT_14190d2a8[];
 
 extern "C" void** sub_1417acdd0() {
   try {
-    if (((DAT_1420bc748 >> 6) & 1) != 0) {
-      GFxValue_ObjectInterface_ObjectRelease((void*)DAT_1420bc740, (char*)&DAT_1420bc740, (int*)DAT_1420bc750);
-      DAT_1420bc740 = 0;
+    if (((g_JournalInputMapping_RemapValue_Type >> 6) & 1) != 0) {
+      GFxValue_ObjectInterface_ObjectRelease((void*)g_JournalInputMapping_RemapValue_pObjectInterface, (char*)&g_JournalInputMapping_RemapValue_pObjectInterface, (int*)g_JournalInputMapping_RemapValue_Value);
+      g_JournalInputMapping_RemapValue_pObjectInterface = 0;
     }
   } catch (...) {
     throw;

@@ -140,7 +140,7 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* a1, int a2, GASValue* 
         if (p148[0xb]) {
             GFxVal newVal;
             newVal.data[0] = 0;
-            const char* name = DAT_1420cd0b0[idx * 2];
+            const char* name = GFxASCharacter_MemberTable[idx * 2];
             size_t len = strlen(name);
             Struct_140ddb3b0_movieRoot* movieRoot = (Struct_140ddb3b0_movieRoot*)env->unkF0;
             char* pool = movieRoot->unk4F8;

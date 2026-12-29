@@ -118,7 +118,7 @@ extern "C" bool sub_1405703d0(Client* self, EventPtr event /* src: GUESS (high) 
         case kResult5D:
             self->loginAgain = true;
             self->loggedIn = false;
-            ContentMenu_SetDefaultEmail(self, DAT_1420bb348);
+            ContentMenu_SetDefaultEmail(self, sDeveloperEmail_Bethesda_net);
             *keepEvent = false;
             break;
         }

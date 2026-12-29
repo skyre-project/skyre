@@ -4,6 +4,7 @@
 #include "types/GASArrayCtorFunction.h"
 #include <stddef.h>
 #include "types/GASCFunctionObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d6a930_DAT_141a2c480_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -75,14 +76,14 @@ extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long lo
     GASCFunctionObject_ctor_16080((void**)self, (void**)stringContext, (void*)GASArrayCtorFunction_GlobalCtor);
     ((void**)self)[0] = DAT_141a2c950;
     self->unk20 = DAT_141a2c9d8;
-    const char* v4 = *(const char**)DAT_141a2c480;
+    const char* v4 = *(const char**)GASArray_SortFlagTable;
     if (v4) {
         size_t i = 0;
         do {
             alignas(8) unsigned char v12_ff[0x20];  // frame_fix: retail frame object v12 (v12), class 20
             typedef unsigned char v12_ff_t[16];
             v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
-            Struct_140d6a930_e* e = (Struct_140d6a930_e*)&((Struct_140d6a930_DAT_141a2c480_el*)DAT_141a2c480)[i];
+            Struct_140d6a930_e* e = (Struct_140d6a930_e*)&((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i];
             ((Struct_140d6a930_v12*)v12)->unk08 = e->unk08;
             Struct_140d6a930_v8* globalContext = (Struct_140d6a930_v8*)*(char**)stringContext;
             char propertyFlags = 3;
@@ -99,7 +100,7 @@ extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long lo
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             GASValue_dtor((char*)v12);
             ++i;
-            v4 = ((Struct_140d6a930_DAT_141a2c480_el*)DAT_141a2c480)[i].unk00;
+            v4 = ((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i].unk00;
         } while (v4);
     }
     return (unsigned long long*)self;

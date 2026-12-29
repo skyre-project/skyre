@@ -86,7 +86,7 @@ extern "C" void sub_140e2c900(void* a1, void* a2, void* object /* src: GUESS (lo
             v13->unk10 = a1;
             v13->unk00 = GRefCountImplCore_vftable;
             v13->unk08 = 1;
-            v13->unk00 = DAT_141a3ebc8;
+            v13->unk00 = GFxFontGlyphPacker_vftable;
             v13->unk18 = 0x30;
             v13->unk1C = 3;
             v13->unk20 = 0x400;

@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include "havok_mopp_commands.h"
 #include "havok_object.h"
+#include "global_names.h"
 
 using namespace mopp;
 
@@ -29,9 +30,9 @@ extern "C" bool DAT_1432654f8;  // whether the check below has passed
 extern "C" int hkpProcessFlyingColors(bool* isAllowed);  // 140c28270: hkpProcessFlyingColors
 
 extern "C" void sub_140b94e00(Machine* self, const State* state, Code code) {
-    if (!DAT_1432654f8) {
-        hkpProcessFlyingColors(&DAT_1432654f8);
-        if (!DAT_1432654f8)
+    if (!HK_flyingcolors_mopp_sphere) {
+        hkpProcessFlyingColors(&HK_flyingcolors_mopp_sphere);
+        if (!HK_flyingcolors_mopp_sphere)
             return;
     }
     State own;

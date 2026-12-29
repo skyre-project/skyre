@@ -57,7 +57,7 @@ extern "C" long long* sub_1413a93a0(long long* a1, long long* out /* src: GUESS 
     long long unk08;
 
     Struct_1413a93a0_self* self = (Struct_1413a93a0_self*)g_bnet_ModDetails_dtor_pItem(0xCB0);
-    self->unk00 = DAT_141b03460;
+    self->unk00 = bnet_detail_CallbackImpl_1_SessionUpgradeResult_vftable;
 
     if (a1[1]) {
         void* obj = (void*)a1[1];
@@ -101,7 +101,7 @@ extern "C" long long* sub_1413a93a0(long long* a1, long long* out /* src: GUESS 
     self->unkCA8 = 0;
     self->unk78 = a1[0xF];
     self->unkCA0 = a1[0x194];
-    self->unk00 = DAT_141b03478;
+    self->unk00 = bnet_Callback_SessionUpgradeResult_vftable;
 
     *out = (long long)self;
     out[1] = (long long)bnet_DeleteObject_a6b10;

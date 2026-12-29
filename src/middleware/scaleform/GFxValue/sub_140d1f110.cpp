@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Reconstructed: builds a 0x20-stride object-stack entry, dispatches on a2 (0x55 vs other) and calls a vtable slot 0x40 on the resolved object.
 #include "types/GASExecutionContext.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d1f110_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -112,7 +113,7 @@ LABEL_12: {
     visitorStorage[2] = (long long*)self + 8;
     (*(void (**)(void*, void*, void*, int, long long))(*(char**)enumeratedObject + 0x40))(
         (void*)enumeratedObject, (void*)(environmentPointer + 0xF0), visitorStorage, 0xB, 0);
-    visitorStorage[0] = DAT_141a23598;
+    visitorStorage[0] = GASObjectInterface_MemberVisitor_vftable;
 }
     GASValue_dtor(v17);
     GASValue_dtor(buffer);

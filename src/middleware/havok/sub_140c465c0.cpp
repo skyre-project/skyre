@@ -23,7 +23,7 @@ extern "C" bool* sub_140c465c0(const havok::VectorN* self, bool* result) {
     }
     constexpr int kAllLanes = 0xF;
     const __m128 last = self->elements[numVectors - 1];
-    const __m128 cleared = _mm_and_ps(last, hkVector4Comparison_s_maskFromBits[DAT_141a12c48[numUsedLanes]]);
+    const __m128 cleared = _mm_and_ps(last, hkVector4Comparison_s_maskFromBits[kLastRowMaskByUsedLanes[numUsedLanes]]);
     const __m128 isClose = _mm_cmple_ps(hksimd::Abs(_mm_sub_ps(cleared, last)), _mm_set1_ps(0.001f));
     *result = _mm_movemask_ps(isClose) == kAllLanes;
     return result;

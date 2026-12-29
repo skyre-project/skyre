@@ -2,6 +2,7 @@
 // Lets two bodies collide at a point, with friction. Returns the impulse along the normal, 0 if they already part fast enough.
 #include <stddef.h>
 #include "havok_simd.h"
+#include "global_names.h"
 
 using namespace hksimd;
 
@@ -97,9 +98,9 @@ static __forceinline __m128 SlidingImpulse(const SimpleConstraintInfo& info, Col
 }
 
 extern "C" float sub_140c27ce0(const SimpleConstraintInfo* info, CollideParams* params, BodyVelocity* velocityA, BodyVelocity* velocityB) {
-    if (!DAT_143271438) {
-        hkpProcessFlyingColors(&DAT_143271438);
-        if (!DAT_143271438) return 0.0f;
+    if (!HK_flyingcolors_constraintutil) {
+        hkpProcessFlyingColors(&HK_flyingcolors_constraintutil);
+        if (!HK_flyingcolors_constraintutil) return 0.0f;
     }
     __m128 velocity;
     hkSimpleConstraintUtil_getPointVelocity(info, velocityA, velocityB, &velocity);

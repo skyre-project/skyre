@@ -40,7 +40,7 @@ extern "C" void JsonWriter_EndObject(char* self);  // 1413010b0
 
 extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* a3, void* a4, void** a5) {
     bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
-    self->unk00 = DAT_141afa730;
+    self->unk00 = bnet_Mods_PurchaseRequest_Base_vftable;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     void** p = a5;
     self->unk23028 = p[0];

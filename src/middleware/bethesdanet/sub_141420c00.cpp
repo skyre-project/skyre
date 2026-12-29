@@ -52,11 +52,11 @@ __forceinline void CopyEntry(Struct_141420c00_entry* dst, const Struct_141420c00
 
 // Logs the warning that the inline buffer is full, unless the flag suppresses it.
 __forceinline void ReportInlineOverflow() {
-    if (bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3))
+    if (bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3))
         return;
-    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
+    if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_LogCategory_BdkMemory) <= 3)
         bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
-    if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
+    if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
         bnet_ReportLog_bdk_memory(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
 }
 

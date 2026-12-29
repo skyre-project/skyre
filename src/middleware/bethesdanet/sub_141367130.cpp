@@ -17,7 +17,7 @@ extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void*
 extern "C" void* sub_141367130(Struct_14134dc00* self, int a2, void* a3, int a4, void* a5, unsigned char a6, unsigned char a7) {
     try {
         bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
-        self->unk00 = DAT_141af80c8;
+        self->unk00 = bnet_Mods_SearchContentListRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
         void** src = (void**)a5;
         self->unk23028 = src[0];

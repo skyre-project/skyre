@@ -6,6 +6,7 @@
 #include "types/Struct_140dddd70.h"
 #include "types/GASColorMatrixFilterCtorFunction.h"
 #include "types/GASCFunctionObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_rel_a0_2: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -167,8 +168,8 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
     if (pthis) {
         unsigned long long prototype = GASGlobalContext_GetPrototype((char*)object, 0x25);
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&ctx);
-        pthis->unk00 = DAT_141a399a8;
-        pthis->unk20 = DAT_141a399f0;
+        pthis->unk00 = GASBitmapFilterObject_vftable;
+        pthis->unk20 = GASBitmapFilterObject_vftable_GASObjectInterface;
         pthis->unk70 = 0;
         pthis->unk74 = 0x40a00000u;
         pthis->unk78 = 0x40a00000u;
@@ -195,9 +196,9 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
         pthis->unk128 = 0;
         pthis->unk130 = 0;
         pthis->unk140 = 0;
-        pthis->unk00 = DAT_141a3aff0;
-        pthis->unk20 = DAT_141a3b038;
-        pthis->unk108 = DAT_141a3b0e0;
+        pthis->unk00 = GASPrototype_GASColorMatrixFilterObject_vftable;
+        pthis->unk20 = GASPrototype_GASColorMatrixFilterObject_vftable_20;
+        pthis->unk108 = GASPrototype_GASColorMatrixFilterObject_vftable_108;
         GASObject_SetConstMemberRaw((char*)&pthis->unk108, (char*)pthis, (long long**)&ctx, functionRef);
         *(unsigned char*)&flags = 0;
         pthis->unk00 = DAT_141a3b0e8;

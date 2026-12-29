@@ -51,8 +51,8 @@ extern "C" long long sub_1409a8620(FxDelegateArgs* self) {
         userEventName = (long long*)*userEventName;
     long long movieView = (long long)self->_movieView;
     DAT_1420bc738 = (long long)userEventName;
-    DAT_1420bc730 = movieView;
-    GFxValue_assign((long long*)DAT_1420bc740, (long long*)((Struct_1409a8620_v1*)value)->unk18);
+    g_JournalInputMapping_RemapMovieView = movieView;
+    GFxValue_assign((long long*)g_JournalInputMapping_RemapValue_pObjectInterface, (long long*)((Struct_1409a8620_v1*)value)->unk18);
     BSTEventSource_RegisterSink_44f40(g_Main_ctor_ptr, g_JournalInputMapping_RemapHandler);
     *((char*)((Struct_1409a8620_DAT_1431dfd78*)g_pMenuControls)->unk82) = 1;
     long long result = (long long)PlayerControls_pInstance;

@@ -23,10 +23,10 @@ extern "C" char DAT_141a33e20[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GASObject* sub_140db5ee0(GASObject* a1, char flags) {
-    a1->__vftable = DAT_141a33d30;
-    a1->objectInterfaceVtable = DAT_141a33d78;
+    a1->__vftable = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
+    a1->objectInterfaceVtable = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
     void** v4 = (void**)a1 + 0xE;
-    *v4 = DAT_141a33e20;
+    *v4 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)v4);
     GASObject_dtor(a1);
     if (flags & 1) {

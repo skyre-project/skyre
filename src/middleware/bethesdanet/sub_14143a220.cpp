@@ -155,11 +155,11 @@ extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t*
     } else {
         FixedText512_Format(a4, "%s: \"%s\" not found in JSON", fnName, "entitlement");
         *a3 = 0x0001000000010001ULL;
-        if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
-            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(g_bnet_ResultFromCoreError_int))))) <= 1) {
+        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
+            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(g_bnet_LogCategory_BdkInternal))))) <= 1) {
                 bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", fnName, "entitlement");
             }
-            if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
+            if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                 bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", fnName, "entitlement");
             }
         }

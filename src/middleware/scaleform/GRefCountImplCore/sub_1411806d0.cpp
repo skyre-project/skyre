@@ -16,9 +16,9 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void* sub_1411806d0(GFxStateBagImpl* self, void* pdelegate) {
     (*(void**)self) = GRefCountImplCore_vftable;
     self->unk08 = 1;
-    (*(void**)self) = DAT_141a2aa70;
-    self->unk10 = DAT_141a2aa78;
-    *(void**)&self->unk20 = DAT_141a2aaa0;
+    (*(void**)self) = GFxStateBagImpl_vftable;
+    self->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
+    *(void**)&self->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
     self->unk28 = 0;
     self->unk30 = 0;
     GLock_ctor((unsigned char*)&self->unk38, 0u);

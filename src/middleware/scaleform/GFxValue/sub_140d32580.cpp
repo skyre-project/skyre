@@ -4,6 +4,7 @@
 #include "types/GFxEditTextCharacter.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void* GFxASCharacter_GetGeomData(char* a1, char* a2);  // 140d33ab0
@@ -24,9 +25,9 @@ extern "C" void sub_140d32580(GFxEditTextCharacter* self) {
         v6_ff_t& v6 = *reinterpret_cast<v6_ff_t*>(v3_ff + 0x28);
         typedef __m128 v7_ff_t;
         v7_ff_t& v7 = *reinterpret_cast<v7_ff_t*>(v3_ff + 0x50);
-        __m128 k = *(const __m128*)DAT_14183f3d0;
+        __m128 k = *(const __m128*)kDefaultScalePercentXY;
         GFxMatrix2D_SetIdentity(v6);
-        v6[4] = ((const unsigned long long*)DAT_14183f3d0)[0];
+        v6[4] = ((const unsigned long long*)kDefaultScalePercentXY)[0];
         v5 = 0;
         v6[3] = 0;
         v3 = 0;

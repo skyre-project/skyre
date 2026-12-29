@@ -75,15 +75,15 @@ extern "C" void** DAT_14325a898;
      (a3 - VX(VTX(tri, (k)))) * (VY(VTX(tri, NEXT(k))) - VY(VTX(tri, (k)))))
 
 static Edge* InvalidEdge() {
-    if (DAT_14333ae58 > boot_tls2a08) {
-        crt_Init_thread_header(&DAT_14333ae58);
-        if (DAT_14333ae58 == -1) {
-            ((long long*)DAT_14333ae48)[0] = 0;
-            ((int*)DAT_14333ae48)[2] = 0;
-            crt_Init_thread_footer(&DAT_14333ae58);
+    if (hkgpTriangulatorType_Edge_null_guard > boot_tls2a08) {
+        crt_Init_thread_header(&hkgpTriangulatorType_Edge_null_guard);
+        if (hkgpTriangulatorType_Edge_null_guard == -1) {
+            ((long long*)hkgpTriangulatorType_Edge_null_e)[0] = 0;
+            ((int*)hkgpTriangulatorType_Edge_null_e)[2] = 0;
+            crt_Init_thread_footer(&hkgpTriangulatorType_Edge_null_guard);
         }
     }
-    return (Edge*)DAT_14333ae48;
+    return (Edge*)hkgpTriangulatorType_Edge_null_e;
 }
 
 extern "C" LocResult* sub_141157480(Struct_141157480_a1* a1, LocResult* a2, int a3, int a4) {

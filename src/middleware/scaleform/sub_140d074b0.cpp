@@ -113,7 +113,7 @@ union alignas(16) SlotPair {
 
 extern "C" void* sub_140d074b0(GFxResourceWeakLib* a1, int flags) {
     Struct_140d074b0_self_2* self = (Struct_140d074b0_self_2*)a1;
-    *(void**)self = DAT_141a27a18;
+    *(void**)self = GFxResourceWeakLib_vftable;
     EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d074b0_self_3*)self)->unk18);
 
     void** slot = &((Struct_140d074b0_self_3*)self)->unk40;

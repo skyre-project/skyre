@@ -89,7 +89,7 @@ extern "C" void sub_141487350(Handshake* self /* src: GUESS (high) */) {
     self->unk0104 = 0;
 
     Struct_141487350_lambda* const onHeap = (Struct_141487350_lambda*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_141487350_lambda));  // src: GUESS (high)
-    onHeap->vtbl = DAT_141b21068;
+    onHeap->vtbl = bnet_std_Functional_SecureSocket_IsTokenComplete_vftable;
     onHeap->handshake = self;
     bnet::OwnedPointer handler = {onHeap, bnet_DeleteObject_5d000};  // src: GUESS (high)
     sub_14147e120(nullptr);  // the holder it came from, emptied
@@ -97,7 +97,7 @@ extern "C" void sub_141487350(Handshake* self /* src: GUESS (high) */) {
     Callback callback;  // src: GUESS (high)
     Struct_141487350_lambda* const lambda = (Struct_141487350_lambda*)callback.callableBuffer;  // src: GUESS (high)
     lambda->handshake = self;
-    lambda->vtbl = DAT_141b21160;
+    lambda->vtbl = bnet_std_Functional_SecureSocket_OnTokenReceived_vftable;
     callback.callable.object = lambda;
     callback.callable.deleter = DestroyObject_86c20;
     callback.params.operationId = ~0ull;
@@ -110,7 +110,7 @@ extern "C" void sub_141487350(Handshake* self /* src: GUESS (high) */) {
     bnet::ClearString(&callback.params.message);
     callback.params.userData = nullptr;
     callback.hasAnswer = false;
-    callback.vtbl = DAT_141b1cae8;
+    callback.vtbl = bnet_Callback_size_t_Message_vftable;
 
     Struct_141487350_span bytes = AllBytes(&self->buffer);  // src: GUESS (high)
     bytes.data += self->received;

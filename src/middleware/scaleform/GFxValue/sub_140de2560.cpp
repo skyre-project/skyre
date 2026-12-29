@@ -8,6 +8,7 @@
 #include "types/GASFnCall.h"
 #include "types/GASBitmapFilterObject.h"
 #include "types/GASGlobalContext.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140de2560_unkF0: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -82,8 +83,8 @@ extern "C" char sub_140de2560(GASFnCall* fnCall) {
         object = (Struct_140de2560_v4*)v6;
         if (v6) {
             GASBitmapFilterObject_ctor(v6, (char*)fnCall->Env, 1, 1);
-            object->unk00 = DAT_141a3a678;
-            object->unk20 = DAT_141a3a6c0;
+            object->unk00 = GASBlurFilterObject_vftable;
+            object->unk20 = GASBlurFilterObject_vftable_GASObjectInterface;
         } else {
             object = 0;
         }

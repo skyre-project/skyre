@@ -79,7 +79,7 @@ extern "C" void* sub_140c6dc30(Struct_140c6dc30_self* a1, hkStreamReader* sr /* 
 
     if (B->size == (B->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, B, 8);
-    B->data[B->size++] = DAT_1419bfc31;
+    B->data[B->size++] = str_Empty_21;
 
     if (B->size == (B->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, B, 8);

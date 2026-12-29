@@ -1,4 +1,4 @@
-// name: Actor::ReleaseCachedSubobjects  // src: GUESS (confidence: low) (releases a global ref with atomic decrement, tears down self+0x8 and self+0x20, clears globals)
+// name: VerletSimulation::~VerletSimulation  // src: GUESS (confidence: medium) (drops the instance and frees the two arrays)
 #include "types/NiRefObject.h"
 #include <intrin.h>
 // sub_140600cb0: release cached global ref, tear down a1+0x8 / a1+0x20 subobjects, clear DAT_143211b68.

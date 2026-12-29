@@ -70,9 +70,9 @@ extern "C" long long sub_140ac8e10(Struct_140ac8e10_a1* self) {
     unsigned long long result = self->unk10;
     self->unkBC = 0;
     self->unkC0 = result;
-    (*(__m128*)&self->unk20) = *(const __m128*)DAT_14325a8b0;
-    (*(__m128*)&self->unk30) = *(const __m128*)DAT_14325a8c0;
-    *(__m128*)&self->unk40 = *(const __m128*)DAT_14325a8d0;
+    (*(__m128*)&self->unk20) = *(const __m128*)hkQsTransformIdentity;
+    (*(__m128*)&self->unk30) = *(const __m128*)hkQsTransformIdentity_rotation;
+    *(__m128*)&self->unk40 = *(const __m128*)hkQsTransformIdentity_scale;
     *(long long*)((Struct_140ac8e10_a1_2*)self)->unkB4 = 0;
     self->unkC4 = 1;
     *(unsigned*)((Struct_140ac8e10_a1_2*)self)->unkC7 = 0;

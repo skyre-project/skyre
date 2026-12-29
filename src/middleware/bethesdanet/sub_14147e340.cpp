@@ -15,8 +15,8 @@ extern "C" void bnet_Buffer_Close_61830(char* self);  // 141461830
 
 extern "C" void sub_14147e340(Struct_14147dd00* self) {
     if (self) {
-        self->unk00 = DAT_141b20b78;
-        self->unk18 = DAT_141b20bb0;
+        self->unk00 = bnet_SecureSocket_SendOp_vftable;
+        self->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
         bnet_Subscription_Detach((char*)&self->unk18);
         std_shared_ptr_dtor_84e80((void**)&self->unk10B8);
         void (*fn)(void*) = *(void (**)(void*))(&self->unk10A0);
@@ -24,9 +24,9 @@ extern "C" void sub_14147e340(Struct_14147dd00* self) {
             fn(self->unk1098);
         self->unk1098 = 0;
         bnet_Buffer_Close_61830((char*)&self->unk70);
-        self->unk18 = DAT_141ae8920;
+        self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
         bnet_Subscription_Detach((char*)&self->unk18);
-        self->unk00 = DAT_141afd3e0;
+        self->unk00 = bnet_Job_vftable;
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)((char*)self);

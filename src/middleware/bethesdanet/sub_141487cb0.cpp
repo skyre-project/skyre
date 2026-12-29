@@ -44,7 +44,7 @@ extern "C" void* sub_141487cb0(Struct_14134dc00* self, void* a2, Struct_141487cb
     const wchar_t* v10;
 
     bnet_Request_ctor_d39a0(self, 0x13, "/fulfillment/update_first_party_entitlements", 1, 0, 1);
-    self->unk00 = DAT_141af2038;
+    self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a4[0];
     self->unk23030 = a4[1];

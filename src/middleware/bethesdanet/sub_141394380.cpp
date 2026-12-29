@@ -190,17 +190,17 @@ __forceinline bnet::AsyncOperationProxy* FailAtOnce(bnet::AsyncOperationProxy* r
     FailedOperation* operation = (FailedOperation*)g_bnet_ModDetails_dtor_pItem(sizeof(FailedOperation));
     operation->error = 0;
     operation->unk10 = 0;
-    operation->vtbl = DAT_141b006c0;
+    operation->vtbl = bnet_BaseCallbackJob_Job_vftable;
     operation->unk18 = 0;
     operation->unk20 = *unk1;
     callback->vtbl->CopyTo(callback, &operation->callback);
     bnet_SharedMutex_ctor(&operation->lock);
     operation->vtbl = DAT_141b00700;
     bnet_Subscription_ctor(&operation->async);
-    operation->vtbl = DAT_141b00740;
-    operation->async.vtbl = DAT_141b00780;
+    operation->vtbl = bnet_FailedOperation_vftable;
+    operation->async.vtbl = bnet_FailedOperation_vftable_for_Observable;
 
-    bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Notifications product ID not configured");
+    bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, 1, "Notifications product ID not configured");
     ((const FailedOperationVtbl*)operation->vtbl)->SetError(operation, 0x2000000000003);
 
     void* id = operation->async.id;
@@ -251,7 +251,7 @@ __forceinline void ReplaceSocket(Connection* self, const Address* address, Setti
     callback.callable.object = functor;
     callback.callable.deleter = DestroyObject_98770;
     ClearResult(&callback);
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     void* socket = bnet_BethesdaNetClientHandle_Make_Forward(memory, &options, executor, &unk, &callback);
     if (callback.params.message.first) {
         bnet::Free(callback.params.message.first);
@@ -304,7 +304,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141394380(Connection* self, bnet::Asyn
     ConnectLambda movedAgain;
     movedAgain.MoveFrom(&moved);
     bnet::MessageCallback callback;
-    callback.vtbl = DAT_141ae7ae8;
+    callback.vtbl = bnet_detail_CallbackImpl_1_void_t_Message_vftable;
     ConnectFunctor* functor = (ConnectFunctor*)callback.callableBuffer;
     functor->lambda.MoveFrom(&movedAgain);
     functor->vtbl = DAT_141b00c78;
@@ -312,7 +312,7 @@ extern "C" bnet::AsyncOperationProxy* sub_141394380(Connection* self, bnet::Asyn
     callback.callable.deleter = bnet_std_detail_FunctionImpl_DestroyInBuffer_98730;
     sub_141391370(&movedAgain);
     ClearResult(&callback);
-    callback.vtbl = DAT_141ae7b00;
+    callback.vtbl = bnet_Callback_void_t_Message_vftable;
     bnet_BethesdaNetClient_Connect(self->socket.object, result, address, settings, unk1, &callback);
     bnet_Callback_dtor_03d50(&callback);
     sub_141391370(&moved);

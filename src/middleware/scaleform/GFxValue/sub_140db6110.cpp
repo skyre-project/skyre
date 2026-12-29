@@ -7,6 +7,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db6110_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,8 +38,8 @@ extern "C" GASBooleanObject* sub_140db6110(void* a1, GASEnvironment* a2) {
     if (v) {
         GASObject_ctor_10f50((void**)v, a2);
         v->Value = 0;
-        *(void**)v = DAT_141a33c40;
-        v->unk20 = DAT_141a33c88;
+        *(void**)v = GASBooleanObject_vftable;
+        v->unk20 = GASBooleanObject_vftable_GASObjectInterface;
         unsigned long long r = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&a2->StringContext_pContext), 5);
         (*(void (**)(void*, void*, unsigned long long))((Struct_140db6110_unk20*)v->unk20)->unk68)(&v->unk20, &a2->StringContext_pContext, r);
         return v;

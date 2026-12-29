@@ -39,8 +39,8 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char a2) {
     Struct_140d7d130_self* self = p;
-    self->unk00 = DAT_141a2ddb8;
-    self->unk20 = DAT_141a2de38;
+    self->unk00 = GFxMovieDataDef_vftable;
+    self->unk20 = GFxMovieDataDef_vftable_GFxResourceReport;
     Struct_140d7d130_obj* obj = (Struct_140d7d130_obj*)self->unk40;
     if (obj->unkD4 <= 1) {
         ((char*)obj)[0xdc] = 1;
@@ -51,8 +51,8 @@ extern "C" void* sub_140d7d130(Struct_140d7d130_self* p, char a2) {
     char* v = (char*)self->unk28;
     if (v)
         (*(void (**)(void*, void*))(*(char**)v + 0x10))(v, self->unk30);
-    self->unk20 = DAT_141a2dc28;
-    self->unk00 = DAT_141a2b938;
+    self->unk20 = GFxResourceReport_vftable;
+    self->unk00 = GFxResource_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, p);

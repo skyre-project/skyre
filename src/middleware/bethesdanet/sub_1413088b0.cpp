@@ -56,11 +56,11 @@ struct SrwShared {
 
 extern "C" void* sub_1413088b0(Struct_1413088b0_a1* a1) {
     Struct_1413088b0_tls* tls = (Struct_1413088b0_tls*)((char**)__readgsqword(0x58))[g_tls_index];
-    if (DAT_143357fd8 > tls->unk2A08) {
-        crt_Init_thread_header(&DAT_143357fd8);
-        if (DAT_143357fd8 == -1) {
+    if (bnet_User_EmptyText_guard > tls->unk2A08) {
+        crt_Init_thread_header(&bnet_User_EmptyText_guard);
+        if (bnet_User_EmptyText_guard == -1) {
             crt_atexit(dtor_1417b8960);
-            crt_Init_thread_footer(&DAT_143357fd8);
+            crt_Init_thread_footer(&bnet_User_EmptyText_guard);
         }
     }
     SrwShared g((char*)&a1->unk18);

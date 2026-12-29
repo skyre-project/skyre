@@ -38,7 +38,7 @@ extern "C" unsigned int sub_140ab8030(hkDefaultError* a1, int a2, unsigned int a
         return (unsigned int)(bool)(false);
 
     bool isError = false;
-    const char* msg = DAT_1419bfc31;
+    const char* msg = str_Empty_21;
     switch (a2) {
     case 0:
         msg = str_Report;

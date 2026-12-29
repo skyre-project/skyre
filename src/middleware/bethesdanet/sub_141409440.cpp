@@ -28,9 +28,9 @@ extern "C" char DAT_141b106a8[];
 
 extern "C" void* sub_141409440(Struct_141409440_src* src) {
     Struct_141409440_result* result = (Struct_141409440_result*)g_bnet_ModDetails_dtor_pItem(0x18);
-    result->unk00 = DAT_141b10480;
+    result->unk00 = bnet_CustomData_Value_vftable;
     unsigned int unk08 = src->unk08;
-    result->unk00 = DAT_141b106a8;
+    result->unk00 = bnet_CustomData_DoubleValue_vftable;
     result->unk08 = unk08;
     result->unk10 = src->unk10;
     return result;

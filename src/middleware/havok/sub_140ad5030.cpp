@@ -206,7 +206,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
 
     __m128 alignedUp = *hkbContext_getWorldUpWS(a4);
     float slopeCosine = vec3_dot(forwardWorld, alignedUp);
-    if (slopeCosine < DAT_1419c0f48 || slopeCosine > DAT_1419c0f44) {
+    if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
         __m128 reloadedRotation = *pelvisRotation;
         __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*a4) + 0x50)))->unk40))->unk30[0];
         __m128 product = _mm_mul_ps(reloadedRotation, reloadedUp);
@@ -350,7 +350,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
         }
         __m128 slopeDirection = vec3_norm(heelSum, zeroVector, three, half);
         slopeCosine = vec3_dot(slopeDirection, normalValue);
-        if (slopeCosine < DAT_1419c0f48 || slopeCosine > DAT_1419c0f44) {
+        if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
             __m128 reloadedRotation = *pelvisRotation;
             __m128 reloadedUp = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*a4) + 0x50)))->unk40))->unk30[0];
             *groundNormalOut = quat_inv_rotate(reloadedUp, reloadedRotation);
@@ -366,7 +366,7 @@ extern "C" __m128* sub_140ad5030(Struct_140ad4da0* self /* src: GUESS (medium) *
 
     hkbFootIkDriver_computeAxis(raycastInfo->unk34, &v159, &planeNormal);
     slopeCosine = vec3_dot(forwardWorld, planeNormal);
-    if (slopeCosine < DAT_1419c0f48 || slopeCosine > DAT_1419c0f44) {
+    if (slopeCosine < kFootIkMinSlopeCosine || slopeCosine > kFootIkMaxSlopeCosine) {
         __m128 reloadedRotation = *pelvisRotation;
         __m128 upLocalRow = *(__m128*)&((Struct_140ad5030_x40*)(*(uint64_t*)&((Struct_140ad5030_x50*)(*(uint64_t*)((int64_t)(*a4) + 0x50)))->unk40))->unk30[0];
         *groundNormalOut = quat_inv_rotate(upLocalRow, reloadedRotation);

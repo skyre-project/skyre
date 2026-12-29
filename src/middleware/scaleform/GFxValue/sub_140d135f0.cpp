@@ -4,6 +4,7 @@
 #include "types/GASEnvironment.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d135f0_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -146,7 +147,7 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
         long long unk08 = caseCheck->unk08;
         int firstArgument = (((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + 0x20 * environment->Stack_Pages_Size - 0x20;
         _mm_storeu_si128((__m128i*)&c.z0, _mm_setzero_si128());
-        c.vt = DAT_141a23588;
+        c.vt = GASFnCall_vftable;
         c.p1 = buffer;
         c.p2 = unk20;
         c.f = 0;

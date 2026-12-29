@@ -30,15 +30,15 @@ extern "C" void* DAT_143204b30;
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void BSTEventSource_UnregisterSink_45140(void* a, void* b);  // 140645140
 extern "C" void sub_1409a86a0() {
-    if (DAT_1420bc730) {
+    if (g_JournalInputMapping_RemapMovieView) {
         *((char*)((Struct_1409a86a0_DAT_1431dfd78*)g_pMenuControls)->unk82) = 0;
         *((char*)((Struct_1409a86a0_DAT_1431a5698*)PlayerControls_pInstance)->unk50) = 0;
-        if ((DAT_1420bc748 >> 6) & 1) {
-            GFxValue_ObjectInterface_ObjectRelease(DAT_1420bc740, (char*)&DAT_1420bc740, (int*)DAT_1420bc750);
-            DAT_1420bc740 = 0;
+        if ((g_JournalInputMapping_RemapValue_Type >> 6) & 1) {
+            GFxValue_ObjectInterface_ObjectRelease(g_JournalInputMapping_RemapValue_pObjectInterface, (char*)&g_JournalInputMapping_RemapValue_pObjectInterface, (int*)g_JournalInputMapping_RemapValue_Value);
+            g_JournalInputMapping_RemapValue_pObjectInterface = 0;
         }
-        DAT_1420bc748 = 0;
-        DAT_1420bc730 = 0;
+        g_JournalInputMapping_RemapValue_Type = 0;
+        g_JournalInputMapping_RemapMovieView = 0;
         BSTEventSource_UnregisterSink_45140(g_Main_ctor_ptr, g_JournalInputMapping_RemapHandler);
     }
 }

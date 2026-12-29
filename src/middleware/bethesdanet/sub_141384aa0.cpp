@@ -89,13 +89,13 @@ extern "C" unsigned short sub_141384aa0(const char* a1, unsigned short a2) {
         unsigned long long colon_len = bnet_StringLength(str_141afd6b8);
         buf.append(str_141afd6b8, colon_len);
 
-        const char* s1 = DAT_1420d6018;
+        const char* s1 = g_pszHttpScheme;
         unsigned long long n1 = bnet_StringLength(s1) + 1;
         unsigned long long m1 = buf.len + 1;
         if (bnet_MemCompare(buf.c_str(), s1, min_u64(m1, n1)) == 0) {
             result = 80;
         } else {
-            const char* s2 = DAT_1420d6020;
+            const char* s2 = g_pszHttpsScheme;
             unsigned long long n2 = bnet_StringLength(s2) + 1;
             unsigned long long m2 = buf.len + 1;
             if (bnet_MemCompare(buf.c_str(), s2, min_u64(m2, n2)) == 0) {
@@ -107,7 +107,7 @@ extern "C" unsigned short sub_141384aa0(const char* a1, unsigned short a2) {
                 if (bnet_MemCompare(buf.c_str(), s3, min_u64(m3, n3)) == 0) {
                     result = 80;
                 } else {
-                    const char* s4 = DAT_1420d6030;
+                    const char* s4 = g_pszWebSocketSecureScheme;
                     unsigned long long n4 = bnet_StringLength(s4) + 1;
                     unsigned long long m4 = buf.len + 1;
                     if (bnet_MemCompare(buf.c_str(), s4, min_u64(m4, n4)) == 0) {

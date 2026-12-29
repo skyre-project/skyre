@@ -33,7 +33,7 @@ extern "C" void* sub_140d40e00(GFxLoadQueueEntryMT_LoadMovie* a1, char flags) {
     if (unk28)
         RefCountImpl_Release(unk28);
     Opaque_140d40e00_v7* unk20 = (Opaque_140d40e00_v7*)((void*)self->pQueueEntry);
-    (*(void**)self) = DAT_141a2ad10;
+    (*(void**)self) = GFxLoadQueueEntryMT_vftable;
     if (unk20)
         GFxLoadStates_delete_40be0(unk20, 1);
     if (flags & 1) {

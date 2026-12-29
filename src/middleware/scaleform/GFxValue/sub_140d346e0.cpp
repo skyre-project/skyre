@@ -246,7 +246,7 @@ extern "C" void* GASBitmapFilterObject_CreateFromDesc(char* a1, char* a2);  // 1
 namespace {
 __forceinline void InitPropGeom(PropGeom& g) {
     GFxMatrix2D_SetIdentity(g.mat);
-    __m128 x0 = DAT_14183f3d0;
+    __m128 x0 = kDefaultScalePercentXY;
     __m128 x1 = _mm_setzero_ps();
     _mm_store_sd(&g.f40, _mm_castps_pd(x0));
     _mm_store_sd(&g.f18, _mm_castps_pd(x1));

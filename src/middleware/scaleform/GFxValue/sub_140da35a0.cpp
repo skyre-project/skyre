@@ -5,6 +5,7 @@
 #include "types/GASCFunctionObject.h"
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140da35a0_old_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -139,8 +140,8 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* a1, long long* object /
     if (pthis) {
         Struct_140da35a0_old* prototype = (Struct_140da35a0_old*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0((Obj*)pthis, (void**)&stringContext);
-        pthis->unk00 = DAT_141a30df8;
-        pthis->unk20 = DAT_141a30e40;
+        pthis->unk00 = GASMatrixObject_vftable;
+        pthis->unk20 = GASMatrixObject_vftable_GASObjectInterface;
         if (pthis->unk30 == nullptr) {
             *(unsigned char*)&flags = 3;
             *(unsigned char*)v20 = 0xA;
@@ -166,9 +167,9 @@ extern "C" long long* sub_140da35a0(Struct_140da35a0_a1* a1, long long* object /
         pthis->unk88 = 0;
         pthis->unk90 = 0;
         pthis->unkA0 = 0;
-        pthis->unk00 = DAT_141a30ee8;
-        pthis->unk20 = DAT_141a30f30;
-        pthis->unk68 = DAT_141a30fd8;
+        pthis->unk00 = GASPrototype_GASMatrixObject_GASEnvironment_vftable;
+        pthis->unk20 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_20;
+        pthis->unk68 = GASPrototype_GASMatrixObject_GASEnvironment_vftable_68;
         GASObject_SetConstMemberRaw((char*)&pthis->unk68, (char*)pthis, (long long**)&stringContext, a1);
         *(unsigned char*)&flagsOrObject = 1;
         pthis->unk00 = DAT_141a30fe0;

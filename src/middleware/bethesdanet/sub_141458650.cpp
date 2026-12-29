@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::CustomData::Container::Container_Move  // src: GUESS (confidence: medium) (ctor-like init; sets vptrs, copies dword @+8, zeroes +0x10..+0x28, calls bnet::FixedVector<>::operator=_Move, returns this)
 // sub_141458650: ctor-like init; sets vptrs, copies dword @+8, zeroes +0x10..+0x28, calls sub_141458a80, returns this
 
@@ -27,9 +28,9 @@ extern "C" char DAT_141b1a8b8[];
 extern "C" void bnet_FixedVector_bnet_CustomData_Entry_assign_Move(void*, void*);  // 141458a80
 
 extern "C" void* sub_141458650(Struct_141458650_p* p, Struct_141458650_s* s) {
-    p->unk00 = DAT_141b10480;
+    p->unk00 = bnet_CustomData_Value_vftable;
     p->unk08 = s->unk08;
-    p->unk00 = DAT_141b1a8b8;
+    p->unk00 = bnet_CustomData_Container_vftable;
     void** q = (void**)&p->unk10;
     q[0] = 0;
     q[1] = 0;

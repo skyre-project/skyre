@@ -36,7 +36,7 @@ struct EhGuard {
 extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* a2, void** a3) {
     EhGuard g{(char*)self};
     bnet_Request_ctor_d39a0(self, 1, str_accountsRecoverUsername, 1, 0, 1);
-    self->unk00 = DAT_141af2038;
+    self->unk00 = bnet_HttpRequest_void_t_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a3[0];
     self->unk23030 = a3[1];

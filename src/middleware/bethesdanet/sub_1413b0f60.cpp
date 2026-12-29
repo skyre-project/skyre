@@ -11,7 +11,7 @@ extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 
 extern "C" void sub_1413b0f60(Struct_141328320* self /* src: GUESS (medium) */) {
     if (self) {
-        self->unk00 = DAT_141b04770;
+        self->unk00 = bnet_HttpRequest_SessionAuthResult_vftable;
         void (*function)(void*) = *(void (**)(void*))(&self->unk23030);
         if (function)
             function(self->unk23028);

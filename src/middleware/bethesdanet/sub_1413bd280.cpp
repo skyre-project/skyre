@@ -4,6 +4,7 @@
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413bd280_r6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,7 +40,7 @@ extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  /
 extern "C" void* sub_1413bd280(void* object /* src: GUESS (low) */, void** a2, void** a3) {
     Struct_14134dc00* self = (Struct_14134dc00*)object;
     bnet_Request_ctor_d39a0(object, 1, DAT_1420d6110, 0, 0, 0);
-    self->unk00 = DAT_141b072d8;
+    self->unk00 = bnet_Account_QueryByEmailRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a3[0];
     self->unk23030 = a3[1];

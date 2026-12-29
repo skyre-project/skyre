@@ -58,7 +58,7 @@ extern "C" void* sub_14143e310(void* unusedArg /* src: GUESS (low) */, void* url
     f.v[3] = 0;
     f.flag = 0;
     f.v[1] = 0;
-    Struct_14143e310_v5* numberText = (Struct_14143e310_v5*)FixedString_FixedString_Format_9deb0(f.v, DAT_141af4438, catalogId);
+    Struct_14143e310_v5* numberText = (Struct_14143e310_v5*)FixedString_FixedString_Format_9deb0(f.v, str_FormatLlu, catalogId);
     char* unk00 = numberText->unk00;
     if (numberText->unk10 == (unsigned long long)numberText->unk00)
         unk00 = (char*)&numberText->unk20;

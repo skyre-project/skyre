@@ -50,7 +50,7 @@ extern "C" bnet::OwnedPointer* sub_141430330(bnet::OwnedPointer* result /* src: 
         *error = kNotFound;
         message->Clear();
         FixedString_Append_8baf0(message, kAccountNotFound, bnet_StringLength(kAccountNotFound));
-        bnet::Log(g_bnet_ResultFromCoreError_int, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kError, "JSON response error in CreateTwitchAccountData: \"account\" not found");
+        bnet::Log(g_bnet_LogCategory_BdkInternal, bnet_Log_BDK_Internal, bnet_ReportLog_bdk_internal, kError, "JSON response error in CreateTwitchAccountData: \"account\" not found");
         result->object = nullptr;
         result->deleter = nullptr;
         return result;

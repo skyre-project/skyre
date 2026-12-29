@@ -70,7 +70,7 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* a2, u
     void* arg = (p7[2] == p7[0]) ? (void*)&url->unk20 : (void*)p7[0];
     bnet_Request_ctor_d39a0(self, 0xA, arg, 0, 0, 0);
 
-    self->unk00 = DAT_141af23b0;
+    self->unk00 = bnet_Mods_CollectionMediaRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
     (self->unk23028) = a4[0];
     (self->unk23030) = a4[1];

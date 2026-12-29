@@ -23,7 +23,7 @@ extern "C" void sub_14129b460(unsigned long long operation, long long error, con
     AsyncRequestBase* base = BSPlatform_BSAsyncRequestMap_Find(operation);
     if (!base)
         return;
-    AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14217e940, 0);
+    AsyncRequest* request = (AsyncRequest*)RTDynamicCast_a97da(base, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
     if (request) {
         BNetResult result = BSPlatform_GetBNetResultFromError(error);
         msvc::FunctionImplementation* callable = request->onResult.callable;

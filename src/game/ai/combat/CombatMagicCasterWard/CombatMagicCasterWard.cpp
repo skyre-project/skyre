@@ -256,7 +256,6 @@ void CombatMagicCasterWard::LoadGame(BGSLoadGameBuffer* buf) {
 // sub_140834660  name: CombatMagicCasterWard::CheckForHostileTarget  // src: FO4_PDB (order: between 140834610 and 140834c00; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 859, here 1225)
 // sub_140834660: checks whether any target in the actor's list satisfies proximity, LoS, or combat-state criteria
 // sub_1406cb9f0  name: Character::IsRangedAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 8 to 14, the bow states)
-// sub_1406cb9f0  name: Character::IsRangedAttackState  // src: COMMUNITY (CrashLogger; the code agrees: attack state 8 to 14, the bow states)
 bool CombatMagicCasterWard::CheckForHostileTarget(char* owner__p /* src: GUESS (medium) */, bool relaxed /* src: GUESS (low) */) {
     CombatController* owner = (CombatController*)owner__p;
     SKD_FN(140834660);

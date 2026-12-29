@@ -80,14 +80,14 @@ extern "C" DWORD sub_1413de660(void* a1, FixedVec4000* a2) {
             size_t curSize = temp.fixed_size;
             if (reqLen > curSize) {
                 if (reqLen > 0xFA0u) {
-                    if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                        if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_BSPlatform_BNet_FillContentInfo_index)))) <= 3) {
+                    if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                        if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkMemory)))) <= 3) {
                             bnet_Logger_Log_bnet_BdkMemoryLogT(
                                 reinterpret_cast<void*>(3),
                                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                                 "FixedVector size exceeded original capacity, memory will be allocated");
                         }
-                        if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                        if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                             bnet_ReportLog_bdk_memory(
                                 reinterpret_cast<void*>(3),
                                 "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
@@ -161,14 +161,14 @@ extern "C" DWORD sub_1413de660(void* a1, FixedVec4000* a2) {
                 size_t curA2Size = a2->fixed_size;
                 if (reqMb > curA2Size) {
                     if (reqMb > 0xFA0u) {
-                        if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
-                            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_BSPlatform_BNet_FillContentInfo_index)))) <= 3) {
+                        if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+                            if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkMemory)))) <= 3) {
                                 bnet_Logger_Log_bnet_BdkMemoryLogT(
                                     reinterpret_cast<void*>(3),
                                     "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",
                                     "FixedVector size exceeded original capacity, memory will be allocated");
                             }
-                            if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) {
+                            if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory)) {
                                 bnet_ReportLog_bdk_memory(
                                     reinterpret_cast<void*>(3),
                                     "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert.",

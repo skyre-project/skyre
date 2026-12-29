@@ -30,7 +30,7 @@ extern "C" void* sub_1412ef760(void* object /* src: GUESS (low) */, unsigned lon
     if (bnet_Library_IsRunning(object)) {
         Out g2;
         bnet_HttpRequest_HttpRequest_FromUrl(&g2, a2[0], a2 + 4, a3);
-        unsigned long long* queryPtr = (unsigned long long*)DAT_141afbde8;
+        unsigned long long* queryPtr = (unsigned long long*)kUnknownFileSize;
         if (a2[1]) queryPtr = a2 + 1;
         unsigned long long v19 = *(unsigned long long*)((char*)bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
         void* m = (*g_bnet_ModDetails_dtor_pItem)(0x11F0);

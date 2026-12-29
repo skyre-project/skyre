@@ -10,6 +10,7 @@
 #include "types/Struct_140d17a90.h"
 #include "types/GASCFunctionObject.h"
 #include "types/GASBooleanCtorFunction.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db66f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -134,8 +135,8 @@ extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140
         Struct_140db66f0_v8* prototype = (Struct_140db66f0_v8*)GASGlobalContext_GetPrototype((char*)object, 1);
         GASObject_ctor_10ff0(pthis, (void**)&stringContext);
         pthis->unk68 = 0;
-        pthis->unk00 = DAT_141a33c40;
-        pthis->unk20 = DAT_141a33c88;
+        pthis->unk00 = GASBooleanObject_vftable;
+        pthis->unk20 = GASBooleanObject_vftable_GASObjectInterface;
         if (pthis->unk30 == 0) {
             unsigned char mode = 3;
             v20.type = 0xA;
@@ -154,9 +155,9 @@ extern "C" GASFunctionRef* sub_140db66f0(GASFunctionRef* functionRef, Struct_140
         pthis->unk90 = 0;
         pthis->unk98 = 0;
         pthis->unkA8 = 0;
-        pthis->unk00 = DAT_141a33d30;
-        pthis->unk20 = DAT_141a33d78;
-        pthis->unk70 = DAT_141a33e20;
+        pthis->unk00 = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
+        pthis->unk20 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
+        pthis->unk70 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
         GASObject_SetConstMemberRaw((char*)&pthis->unk70, (char*)pthis, (long long**)&stringContext, functionRef);
         unsigned char b1 = 1;
         pthis->unk00 = DAT_141a33e28;

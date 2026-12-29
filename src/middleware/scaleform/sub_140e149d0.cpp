@@ -3,6 +3,7 @@
 // waiter of its "all threads finished" condition. All under the list's mutex.
 #include "gfx_hash.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 
@@ -41,7 +42,7 @@ extern "C" ThreadList* DAT_143276810;  // the one GThreadList
 extern "C" void GMutexImpl_Unlock(MutexImpl* impl, void* mutex);  // 140e14e50: GMutexImpl::Unlock
 
 extern "C" void sub_140e149d0(void* thread /* src: GUESS (high) (the GThread) */) {
-    ThreadList* const list = DAT_143276810;
+    ThreadList* const list = GThreadList_pRunningThreads;
     // GMutex::DoLock
     MutexImpl* const impl = list->mutexImpl;
     if (WaitForSingleObject(impl->handle, INFINITE) == WAIT_OBJECT_0)

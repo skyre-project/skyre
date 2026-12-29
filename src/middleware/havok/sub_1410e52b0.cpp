@@ -50,7 +50,7 @@ extern "C" void hkJobQueue_processAllJobs(char* a);  // 140bf9330
 extern "C" unsigned long long sub_1410e52b0(Struct_1410e52b0_a1* threadData /* src: GUESS (medium) */) {
     unsigned long long v10[16];
     Struct_1410e52b0_v1* unk00 = (Struct_1410e52b0_v1*)threadData->unk00;
-    TlsSetValue(DAT_14326fbc8, (LPVOID)(long long)threadData->unk18);
+    TlsSetValue(hkThreadNumber, (LPVOID)(long long)threadData->unk18);
     _mm_setcsr(_mm_getcsr() | 0x8000);
     HANDLE cur = GetCurrentThread();
     SetThreadIdealProcessor(cur, threadData->unk1C);

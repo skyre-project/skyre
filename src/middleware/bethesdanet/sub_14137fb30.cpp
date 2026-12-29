@@ -1,6 +1,7 @@
 // name: bnet::TitleStorageGetRequest::Base::Base_14137fb30  // src: GUESS (confidence: medium) (constructor: sets the vtable 141afcba0 and stores the arguments; class named after the one behind it, TitleStorageGetRequest)
 // sub_14137fb30: vtable reset + optional callback release + member dtor + tail-call base dtor
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14137fb30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,7 +32,7 @@ struct CbRelease {
 }
 
 extern "C" void sub_14137fb30(Struct_14137fb30_self* self) {
-    self->unk00 = DAT_141afcba0;
+    self->unk00 = bnet_TitleStorageGetRequest_Base_vftable;
     {
         CbRelease g = {(char*)self};
     }

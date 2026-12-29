@@ -58,11 +58,11 @@ extern "C" void sub_1413d4330(Struct_1413d4330_param_1* param_1, void* param_2) 
     s.buf[0] = 0;
     s.a0 = 0;
 
-    unsigned long long n = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20(&s, DAT_141b588fc, n);
+    unsigned long long n = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20(&s, str_DoubleQuote, n);
     FixedString_Append_d4c70(&s, param_2);
-    n = bnet_StringLength(DAT_141b588fc);
-    FixedString_Append_d4d20(&s, DAT_141b588fc, n);
+    n = bnet_StringLength(str_DoubleQuote);
+    FixedString_Append_d4d20(&s, str_DoubleQuote, n);
 
     void* src = (s.n98 != s.a8) ? s.a8 : (void*)s.buf;
 

@@ -185,7 +185,7 @@ __forceinline void AddRef(char* obj) {
 
 __forceinline void InitStackBlock(StackBlock& blk) {
     GFxMatrix2D_SetIdentity(blk.sub_obj);
-    __m128d v = DAT_14183f3d0;
+    __m128d v = kDefaultScalePercentXY;
     __m128d z = _mm_setzero_pd();
     blk.d3 = _mm_cvtsd_f64(z);
     blk.d7 = _mm_cvtsd_f64(z);

@@ -204,11 +204,11 @@ extern "C" int sub_141108a30(MtThreadStructure* tl /* src: GUESS (confidence: me
         buffer = Router()->solver->bufAlloc(&size);
         bufferCapacity = size;
         while (!buffer) {
-            const int waiting = (int)(intptr_t)TlsGetValue(DAT_14326fbc8);
-            TlsSetValue(DAT_14326fbc8, (void*)1);
+            const int waiting = (int)(intptr_t)TlsGetValue(hkThreadNumber);
+            TlsSetValue(hkThreadNumber, (void*)1);
             QueueEntry other;
             const int status = hkJobQueue_getNextJob(jobQueue, &other, kDoNotWait);
-            TlsSetValue(DAT_14326fbc8, (void*)(intptr_t)waiting);
+            TlsSetValue(hkThreadNumber, (void*)(intptr_t)waiting);
             if (status == kJobGot) {
                 // this job waits in the queue; the caller does the other one
                 hkJobQueue_addJob_f9700(jobQueue, jobInOut, kLowPriority);

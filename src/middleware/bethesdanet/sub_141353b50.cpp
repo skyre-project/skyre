@@ -1,6 +1,7 @@
 // name: bnet::BundleRequest::BundleRequest  // src: GUESS (confidence: low) (its makers build the address "/ugcmods/v2/bundle/")
 // Constructs a request that expects JSON and takes over the callback.
 #include "bnet_containers.h"
+#include "global_names.h"
 
 struct BundleRequest {
     const void* vtbl;                   // 00000
@@ -18,7 +19,7 @@ extern "C" void bnet_Request_AddHeader_49740(BundleRequest* self, const wchar_t*
 
 extern "C" BundleRequest* sub_141353b50(BundleRequest* self, int unk1, void* session, int unk2, bnet::OwnedPointer* callback, bool unk3, bool unk4) {
     bnet_Request_ctor_d39a0(self, unk1, session, unk2, unk3, unk4);
-    self->vtbl = DAT_141af3fe8;
+    self->vtbl = bnet_Mods_BundleRequest_Base_vftable;
     JsonWriter_ctor_ffec0(self->body);
     self->callback = *callback;
     callback->object = nullptr;

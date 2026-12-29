@@ -46,8 +46,8 @@ extern "C" void sub_1412f56d0(Q* object /* src: GUESS (low) */, void* a2) {
     Struct_1412f56d0_p* p = (Struct_1412f56d0_p*)bnet_GetGlobalContext();
     unsigned long long environmentName = bnet_Telemetry_GetEnvironmentName(p->unk1A70->unkD9C0);
     JsonWriter_WriteTextMember(object, str_gameEnvironment, (void*)environmentName);
-    JsonWriter_WriteTextMember(object, str_gameVersion, DAT_141ae93f8);
+    JsonWriter_WriteTextMember(object, str_gameVersion, kBdkVersion);
     sub_1412f4df0(object, str_timestamp, milliseconds);
-    JsonWriter_WriteTextMember(object, str_bdkVersion, DAT_141ae93f8);
+    JsonWriter_WriteTextMember(object, str_bdkVersion, kBdkVersion);
     JsonWriter_EndObject(object);
 }

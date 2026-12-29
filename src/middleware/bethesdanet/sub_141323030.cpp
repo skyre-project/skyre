@@ -1,6 +1,7 @@
 // name: bnet::Account::IsAccountLinkable  // src: GUESS (confidence: medium) (the request is an IsAccountLinkableRequest)
 // Asks whether a user's account can be linked with a platform.
 #include "bnet_user_request.h"
+#include "global_names.h"
 
 using bnet::user_request::Operation;
 using bnet::user_request::Source;
@@ -12,7 +13,7 @@ extern "C" void* DAT_143358f98;  // what the lookup finds for a user without a s
 
 extern "C" Operation* sub_141323030(Operation* result, unsigned long long user, int platform, const Source* source) {
     return bnet::user_request::Start<bnet::VoidAnswer>(
-        result, user, source, bnet_MakeErrorResult_AndQueueCallback_1f840, bnet::user_request::IsGlobal{DAT_143358f98},
+        result, user, source, bnet_MakeErrorResult_AndQueueCallback_1f840, bnet::user_request::IsGlobal{g_bnet_Account_NoSession},
         [=](void* memory, msvc::SharedPointer* session, bnet::OwnedPointer* callback) { return IsAccountLinkableRequest_ctor(memory, session, platform, callback); },
         bnet_DeleteObject_ede90);
 }

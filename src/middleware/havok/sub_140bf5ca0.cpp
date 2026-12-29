@@ -22,7 +22,7 @@ extern "C" long long* sub_140bf5ca0(long long* self, long long a, char flag, uns
     s->maxCycles = c;
     s->mapper = 0;
     (*(__m128*)&s->easeInCurve.x) = kVec4_0_0_1_1;
-    (*(__m128*)&s->easeOutCurve.x) = DAT_141a09ed0;
+    (*(__m128*)&s->easeOutCurve.x) = kVec4_1_1_0_0;
     if (flag != 0) {
         s->easeStatus = 1;
         *(unsigned int*)&s->weight = 0x3f800000u;

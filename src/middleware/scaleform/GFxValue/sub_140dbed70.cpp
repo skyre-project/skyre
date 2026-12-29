@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASKeyProto::GASKeyProto  // src: GUESS (confidence: high) (constructor: GASObject's, then the vtables up to GASKeyProto)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dbed70: object init (vtables, conditional sub-init, refcounted slot swap at +0x30, sub-object init calls)
@@ -94,9 +95,9 @@ extern "C" char* sub_140dbed70(Struct_140dbed70_a1* self, long long* stringConte
     self->unk88 = 0;
     self->unk90 = 0;
     self->unkA0 = 0;
-    self->unk00 = DAT_141a356c0;
-    self->unk20 = DAT_141a35708;
-    self->unk68 = DAT_141a357b0;
+    self->unk00 = GASPrototype_GASKeyObject_GASEnvironment_vftable;
+    self->unk20 = GASPrototype_GASKeyObject_GASEnvironment_vftable_20;
+    self->unk68 = GASPrototype_GASKeyObject_GASEnvironment_vftable_68;
     GASObject_SetConstMemberRaw((char*)&self->unk68, (char*)self, (long long**)stringContext, constructor);
     flags = 1;
     self->unk00 = DAT_141a357b8;

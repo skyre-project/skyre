@@ -1,5 +1,6 @@
 // name: bnet::FileDownloadRequest::`scalar deleting destructor'  // src: GUESS (confidence: medium) (releases the two functions at +0x23040 and +0x23030, destroys the base request and by the flag frees the object)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413792b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,7 +25,7 @@ extern "C" void** sub_1413792b0(void** a1, char a2) {
     if (f1)
         f1(self->unk23040);
     self->unk23040 = nullptr;
-    *a1 = DAT_141afb810;
+    *a1 = bnet_DownloadRequest_Base_vftable;
     void (*f2)(void*) = *(void (**)(void*))(&self->unk23030);
     if (f2)
         f2(self->unk23028);

@@ -28,7 +28,7 @@ struct IUIMessageData {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD IUIMessageData* DeletingDtor(unsigned int flags /* src: GUESS (medium) */);       // sub_140575b00
-    SKD_METHOD void SendConditionalMenuMessage();       // sub_14098ee00
+    SKD_METHOD void ShowFaderMenuMessage();       // sub_14098ee00
 };
 
 static_assert(sizeof(IUIMessageData) == 0x10, "IUIMessageData layout");
