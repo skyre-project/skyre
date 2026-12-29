@@ -153,7 +153,7 @@ def defined_in(t):
 
 def members(rel, blank):
     """functions whose METHOD is still called sub_<address>: that is a class member's name, not a symbol"""
-    out = set(re.findall(r"(?:[\w>]\s*::|->|\.)\s*(?:~\s*)?sub_(14[0-9a-f]{7})\b", blank))
+    out = set(re.findall(r"(?:[\w>]::|->|\.)\s*(?:~\s*)?sub_(14[0-9a-f]{7})\b", blank))
     if "/types/" in rel:
         for ln in blank.split("\n"):
             if not re.match(r"\s*extern\b", ln):
