@@ -20,6 +20,7 @@
 #include "global_names.h"  // global names
 #include "types/Struct_14018adb0.h"
 struct BSFadeNode;
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  // 140667ad0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* DAT_143242650;
@@ -97,7 +98,6 @@ extern "C" int DAT_14369ac98;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* from, void* to, int isRef);  // 1415a97da
-extern "C" void sub_140cde520(char* mm, void* ptr, bool aligned);
 namespace {
 struct NiPoint3 {
     float x, y, z;
@@ -131,11 +131,8 @@ struct Node {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
-    static void operator delete(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        }
-        sub_140cde520((char*)&MemoryManager_Instance_cbuffer, p, false);
+    static void operator delete(void* p, size_t size) {
+        operator_delete_sized(p, size);
     }
 
     __forceinline Node(unsigned short n) {

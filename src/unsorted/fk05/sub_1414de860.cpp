@@ -6,6 +6,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" char vtbl_141b2e028[];
@@ -14,7 +15,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
-extern "C" void dtor_1414de860(void* p) noexcept;
+extern "C" void BSTArray_Clear_Thunk(void* array);  // 1403ba7e0
 
 namespace {
 
@@ -39,7 +40,7 @@ struct SubArr {
         BSTArrayBase_ctor(&d);
     }
     __forceinline ~SubArr() noexcept {
-        dtor_1414de860(this);
+        BSTArray_Clear_Thunk(this);
     }
 };
 
@@ -62,8 +63,8 @@ struct LinkerProcessor {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
 
-    static __forceinline void operator delete(void* p) noexcept {
-        dtor_1414de860(p);
+    static __forceinline void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline LinkerProcessor(uint64_t a_10, uint64_t a_88)

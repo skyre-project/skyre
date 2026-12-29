@@ -25,7 +25,6 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" long long sub_1405fccb0(void* a1, void* a2, void* a3);
 extern "C" void sub_1405fd8d0(void*** a);
-extern "C" void std_Ref_count_obj_Destroy_fdbd0(void* a1);  // 1405fdbd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* a, void* b);  // 141257f70
@@ -94,8 +93,8 @@ struct RefBlock {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
 
-    static void operator delete(void* p) noexcept {
-        std_Ref_count_obj_Destroy_fdbd0(p);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline RefBlock(int in_id, const char* s1) {

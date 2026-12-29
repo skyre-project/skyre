@@ -188,8 +188,8 @@ struct DataNode {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p) {
-        MemoryManager_AutoScrapBuffer_dtor((unsigned long long*)p);
+    static void operator delete(void* p, size_t size) {
+        ((void (*)(void*, size_t))operator_delete_sized)(p, size);
     }
 
     __forceinline DataNode() : type(0xA), zero8(0), p1(), p2() {}

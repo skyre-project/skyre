@@ -400,7 +400,7 @@ struct Fn {
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
-extern "C" void sub_1415e7b50(void* self);
+extern "C" void UI_element_dtor(void* self);  // 1415e7980
 extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
 extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* self);  // 1415ea900
 extern "C" void UIContainer_SetContent(long long* self, long long content);  // 1415f1cd0
@@ -428,7 +428,7 @@ struct BaseUI {
         UI_element_ctor_e7a50(this, parent, arg3, (const float*)&tmp);
     }
     __forceinline ~BaseUI() {
-        sub_1415e7b50(this);
+        UI_element_dtor(this);
     }
 };
 

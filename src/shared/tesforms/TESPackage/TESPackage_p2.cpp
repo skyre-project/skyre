@@ -203,7 +203,6 @@ __forceinline void* ptdList(char* selfArg) {
 }
 
 }
-extern "C" void sub_14010ba50(void* p);
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
@@ -221,7 +220,7 @@ namespace {
 struct ObjA5820 {
     char pad[0x18];
     static void* operator new(size_t s) { return MemoryManager_Allocate_0b9f0(s); }
-    static void operator delete(void* p) { sub_14010ba50(p); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
     __forceinline ObjA5820() { ((char* (*)(char* a))PackageTarget_ctor)(reinterpret_cast<char*>(this)); }
 };
 
@@ -229,7 +228,7 @@ struct ObjA3370 {
     void (**vtbl)(ObjA3370*, unsigned int);
     char pad[0x10];
     static void* operator new(size_t s) { return MemoryManager_Allocate_0b9f0(s); }
-    static void operator delete(void* p) { sub_14010ba50(p); }
+    static void operator delete(void* p, size_t size) { operator_delete_sized(p, size); }
     __forceinline ObjA3370() { ((char* (*)(char* a))PackageLocation_ctor_a3370)(reinterpret_cast<char*>(this)); }
 };
 

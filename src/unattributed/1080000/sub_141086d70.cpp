@@ -12,7 +12,6 @@ struct NiObject;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void sub_140cde330(char* mm, void* ptr, bool aligned);
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141a83ef0[];
@@ -30,7 +29,7 @@ __forceinline void* MMAlloc(size_t size) {
 __forceinline void MMFree(void* p) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    sub_140cde330((char*)&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager_Instance_cbuffer.Deallocate(p, false);
 }
 
 struct TagScope {

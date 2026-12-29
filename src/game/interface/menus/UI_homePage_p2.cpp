@@ -81,6 +81,7 @@ struct Fn {
     void* self;
 };
 }
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
@@ -96,8 +97,6 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void I_bottomBar_ResetButtonComponentModes(char* a1);  // 1415e4f90
 extern "C" void sub_1415e6c50(void* self, void* arg);
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
-extern "C" void sub_1415e7590(void* self, void* ptr);
-extern "C" void sub_1415e7b50(void* self, void* ptr);
 extern "C" void UIContainer_SetContent(long long* self, long long content);  // 1415f1cd0
 extern "C" void UI_Button3_AddCallback(char* self, Fn* src);  // 1415f1e80
 extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
@@ -118,7 +117,7 @@ static __forceinline void* MMAlloc(size_t sz) {
 struct Obj90 {
     char data[0x90];
     static void* operator new(size_t sz) { return MMAlloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1415e7590(nullptr, p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline Obj90(void* parent) {
         UI_bottomBar_ctor((char*)this, parent);
     }
@@ -128,7 +127,7 @@ struct UI_image3 {
     void* vtbl;
     char pad[0xb0];
     static void* operator new(size_t sz) { return MMAlloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1415e7590(nullptr, p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline UI_image3(void* parent) {
         UI_image_ctor((char*)this, parent);
         vtbl = vtbl_141b59880;
@@ -138,7 +137,7 @@ struct UI_image3 {
 struct UI_Button3 {
     char data[0xa8];
     static void* operator new(size_t sz) { return MMAlloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1415e7b50(nullptr, p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline UI_Button3(void* parent) {
         Rect16 r = {0.0f, 0.0f, 0.0f, 0.0f};
         UI_Button3_ctor((char*)this, parent, nullptr, &r);

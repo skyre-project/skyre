@@ -54,9 +54,9 @@ struct VObj {
 };
 }  // namespace
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" SkyrimScript___A0xa72c052e__SetPositionFunctor* sub_140a50a60(void* a1, char a2);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" SkyrimVM* DAT_1421a36e0;
@@ -84,8 +84,8 @@ struct SetPositionFunctor {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
-    static void operator delete(void* p) noexcept {
-        sub_140a50a60(p, 0);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 
     __forceinline SetPositionFunctor(unsigned int a_stackId, unsigned int a_handle, float a_x, float a_y, float a_z, VObj* a_vm)

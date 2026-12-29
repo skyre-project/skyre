@@ -53,6 +53,7 @@ struct Struct_14132eea0_a2 {
 static_assert(sizeof(Struct_14132eea0_a2) == 0x18, "Struct_14132eea0_a2 layout");
 }
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
@@ -70,7 +71,6 @@ extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" char bnet_ReportAssert(void* a, void* b, void* c, unsigned d);  // 14128e9d0
 extern "C" void* sub_141335ae0(void* self, void* fn, void* ctx, int optVal, const char* defStr);
-extern "C" void CallVirtualSlot2_3bdc0(void*** a);  // 14133bdc0
 extern "C" long long std_Ref_count_obj_Destroy_3bec0(char* a1);  // 14133bec0
 extern "C" long long bnet_Mods_ListAuthoredContent(void* sp);  // 14133c8a0
 extern "C" long long sub_14133d920(char* a1);
@@ -135,8 +135,8 @@ struct RefCountBlock {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, false);
     }
-    static void operator delete(void* p) noexcept {
-        CallVirtualSlot2_3bdc0((void***)&p);
+    static void operator delete(void* p, size_t size) noexcept {
+        operator_delete_sized(p, size);
     }
 };
 

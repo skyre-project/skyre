@@ -119,9 +119,9 @@ struct Fn {
 };
 }  // namespace
 
+extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
-extern "C" void sub_1415e7b50(void* self, void* ptr);
 extern "C" void ScrollBar_StepForward(void* self);  // 1415ea7d0
 extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* self);  // 1415ea900
 extern "C" void UIContainer_SetContent(long long* self, long long content);  // 1415f1cd0
@@ -158,7 +158,7 @@ __forceinline void* mm_alloc(size_t sz) {
 struct UIImage3 {
     char pad[0xb8];
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1415e7b50(nullptr, p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline UIImage3(void* parent) {
         UI_image_ctor((char*)this, parent);
         *(void***)this = vtbl_141b59880;
@@ -168,7 +168,7 @@ struct UIImage3 {
 struct TagFieldObj {
     char pad[0x78];
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1415e7b50(nullptr, p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline TagFieldObj(void* parent) {
         __m128 r = kVec4_0_0_1_1;
         UI_element_ctor_e7a50(this, parent, 0, (const float*)&r);
@@ -186,7 +186,7 @@ struct TagFieldObj {
 struct Obj98 {
     char pad[0x98];
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1415e7b50(nullptr, p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline Obj98(void* parent, float x, float y, float w, float h) {
         V4 v = {x, y, w, h};
         sub_14160fc70((char*)this, parent, nullptr, nullptr, &v);
@@ -196,7 +196,7 @@ struct Obj98 {
 struct ObjA8 {
     char pad[0xa8];
     static void* operator new(size_t sz) { return mm_alloc(sz); }
-    static void operator delete(void* p) noexcept { sub_1415e7b50(nullptr, p); }
+    static void operator delete(void* p, size_t size) noexcept { operator_delete_sized(p, size); }
     __forceinline ObjA8(void* parent) {
         Rect16 r = {0.0f, 0.0f, 0.0f, 0.0f};
         UI_Button3_ctor((char*)this, parent, nullptr, &r);
