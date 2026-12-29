@@ -35,7 +35,7 @@ included, only a hash per function, and the check needs no game files. It needs 
 
 Two functions with the same instructions can still call different functions or use different data. For a function with
 the original's hash the check therefore also compares what each of its calls and data references points to, with a few
-hash characters per reference (`units/match_targets.csv`).
+hash characters per reference (the column `targets` of the same table).
 
 It prints which functions are newly identical, which are no longer identical (an error, exit code 1), and which
 changed without having been identical before. It is also an error when a reference pointed to the same thing as in the

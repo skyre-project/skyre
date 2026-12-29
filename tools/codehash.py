@@ -14,16 +14,16 @@ A hash of a very short function could be turned back into its code by trying eve
 fewer than MIN_BYTES bytes left after the removal therefore has no hash, only the word "small".
 
 The removed fields say WHICH function is called and WHICH data is used, so two functions with the same hash can still do
-different things. units/match_targets.csv therefore has a few hash characters for each of those fields, in their order
+different things. The column `targets` of the same table therefore has a few hash characters for each of those fields, in their order
 (refs_original, refs_ours). Our side knows the address behind a name from the names and comments of the source (Names);
 a field whose name it cannot place is left open and is not compared.
 
 Needs capstone, a disassembler: pip install capstone
 """
-import hashlib, re, struct, subprocess
+import base64, hashlib, re, struct, subprocess
 
 MIN_BYTES = 24
-REF_CHARS = 3                                      # per field; one wrong target in 4,096 stays unseen
+REF_CHARS = 2                                      # per field; one wrong target in 4,096 stays unseen
 OPEN = "." * REF_CHARS                             # a field that is not compared
 HASH_CHARS = 12                                    # 48 bits: enough to tell functions apart, and no more
 IMAGE = 0x140000000
@@ -172,7 +172,8 @@ def original(va, code, limit=None):
 
 
 def _ref(va, o, target):
-    return hashlib.sha256(("%x;%x;%s" % (va, o, target if isinstance(target, str) else "%x" % target)).encode()).hexdigest()[:REF_CHARS]
+    d = hashlib.sha256(("%x;%x;%s" % (va, o, target if isinstance(target, str) else "%x" % target)).encode()).digest()
+    return base64.urlsafe_b64encode(d)[:REF_CHARS].decode()
 
 
 def _refs(va, kinds, refs, place):

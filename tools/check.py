@@ -25,7 +25,7 @@ What it does
 --match also compares each function with the original, by the hashes in units/match_hashes.csv (tools/codehash.py says how
 they are made). It needs no game files, only capstone, a disassembler: pip install capstone. A function that was identical
 to the original and no longer is, is an error; every other change of the compiled code is only listed. For functions with
-the original's code it also compares what their calls and data references point to (units/match_targets.csv).
+the original's code it also compares what their calls and data references point to.
 
 Exit code 0 = identical (or nothing to build), 1 = differences or units/units.csv out of step (tools/units.py), 2 = a unit failed to compile, 3 = setup error.
 With --match: 0 = no function stopped being like the original, 1 = at least one did, or units/units.csv is out of step.
@@ -474,9 +474,7 @@ class Original:
         self.hash = {int(r["va"], 16): r["hash"] for r in rows("match_hashes.csv")}
         self.tls = {r["variable"]: int(r["offset"], 16) for r in rows("tls_offsets.csv")}
         self.state = {int(r["va"], 16): r.get("match") for r in rows("units.csv")}
-        self.targets, self.names = {}, None
-        if base.read("units/match_targets.csv") or head_read("units/match_targets.csv"):
-            self.targets = {int(r["va"], 16): r["targets"] for r in rows("match_targets.csv")}
+        self.targets, self.names = {int(r["va"], 16): r["targets"] for r in rows("match_hashes.csv") if r.get("targets")}, None
 
     def functions(self, objs):
         """{address: hash of our code} of all functions in these objects. After the hash of a function with the original's
