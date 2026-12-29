@@ -214,7 +214,7 @@ class Names:
     """which addresses the names in our object files stand for, by what the source says"""
 
     def __init__(self, root):
-        self.names, self.methods, self.imports = {}, {}, {}
+        self.names, self.methods, self.imports, self.objects = {}, {}, {}, {}
 
         def lines(pattern, where):
             r = subprocess.run(["git", "-C", root, "grep", "-hE", pattern, "--", where], capture_output=True)
@@ -245,7 +245,7 @@ class Names:
     def add_object(self, path):
         """the functions that an object file itself gives an address"""
         for a, n in ALT_RE.findall(open(path, "rb").read().decode("latin1")):
-            self.names.setdefault(n.rstrip("\0"), set()).add(int(a, 16))
+            self.objects.setdefault(n.rstrip("\0"), set()).add(int(a, 16))
 
     def places(self, ref):
         """(name, distance) -> the addresses it can stand for; empty if not known"""
@@ -260,7 +260,7 @@ class Names:
         if m:
             a = int(m.group(1), 16) + add
             return [] if DATA <= a < IMPORTS_END else [a]         # the original's side has the names of imports, not their place
-        s = self.names.get(n)
+        s = self.names.get(n) or self.objects.get(n)
         if s is None and n[:1] == "?":
             m = re.match(r"\?(\w+)@(\w+)@", n)
             c = re.match(r"\?\?([01])(\w+)@", n)
