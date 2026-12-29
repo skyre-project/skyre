@@ -40,12 +40,13 @@ struct Vec3i {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140f2aac0(Struct_140f2aac0_a1* object /* src: GUESS (low) */) {
     float unk134 = object->unk134;
-    float v3 = object->unkB4 - object->unkB0;
-    float v4 = object->unkD8 - object->unkD4;
-    object->unkB8 = v3;
-    object->unkDC = v4;
+    float deltaPos = object->unkB4 - object->unkB0;
+    float deltaVel = object->unkD8 - object->unkD4;
+    object->unkB8 = deltaPos;
+    object->unkDC = deltaVel;
 
     Vec3f fA;
     Vec3f fB;
@@ -67,26 +68,26 @@ extern "C" bool sub_140f2aac0(Struct_140f2aac0_a1* object /* src: GUESS (low) */
         iA.z = 0;
     }
 
-    float shiftedMin = v3 - object->unk1D0;
+    float shiftedMin = deltaPos - object->unk1D0;
     fB.y = shiftedMin;
-    if (shiftedMin >= v3) {
-        fB.x = v3;
+    if (shiftedMin >= deltaPos) {
+        fB.x = deltaPos;
         fB.z = shiftedMin;
         iB.x = 0;
         iB.y = 1;
         iB.z = 2;
     } else {
         fB.x = shiftedMin;
-        fB.z = v3;
+        fB.z = deltaPos;
         iB.x = 1;
         iB.y = 2;
         iB.z = 0;
     }
 
     if (fB.x > fA.z) {
-        if (v4 * object->unk24C + fB.x > fA.z)
+        if (deltaVel * object->unk24C + fB.x > fA.z)
             return false;
-        float t = (fA.z - fB.x) / v4;
+        float t = (fA.z - fB.x) / deltaVel;
         if (t > object->unk250) {
             object->unk250 = t;
             object->unk218 = 0x400;
@@ -96,9 +97,9 @@ extern "C" bool sub_140f2aac0(Struct_140f2aac0_a1* object /* src: GUESS (low) */
             (*(Vec3i*)&object->unk240) = iB;
         }
     } else if (fB.z < fA.x) {
-        if (v4 * object->unk24C + fB.z < fA.x)
+        if (deltaVel * object->unk24C + fB.z < fA.x)
             return false;
-        float t = (fA.x - fB.z) / v4;
+        float t = (fA.x - fB.z) / deltaVel;
         if (t > object->unk250) {
             object->unk250 = t;
             object->unk218 = 0x400;

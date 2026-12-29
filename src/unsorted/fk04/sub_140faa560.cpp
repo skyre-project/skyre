@@ -44,7 +44,7 @@ extern "C" void* NiColorKey_GenInterp(void* out, float t, const char* keys, int 
 extern "C" bool sub_140faa560(
     NiPSysColorModifier* self,
     u64 a2,
-    Struct_140faa560_a3* a3,
+    Struct_140faa560_a3* input /* src: GUESS (low) */,
     u64 a4,
     u64 a5,
     Vec4* outBuf) {
@@ -53,13 +53,13 @@ extern "C" bool sub_140faa560(
     (void)a5;
 
     Vec4* dst = outBuf;
-    float* src = (float*)a3->unk90;
+    float* src = (float*)input->unk90;
     if (!dst) {
         return true;
     }
 
     Struct_140faa560_curve* curve = (Struct_140faa560_curve*)*(uintptr_t*)&self->colorData;
-    uint16_t count = a3->unk7C;
+    uint16_t count = input->unk7C;
     uint8_t loop = curve->unk24;
     Opaque_140faa560_keys* keys = (Opaque_140faa560_keys*)curve->unk18;
     uint32_t type = curve->unk10;

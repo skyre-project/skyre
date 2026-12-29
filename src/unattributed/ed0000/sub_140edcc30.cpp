@@ -26,6 +26,7 @@ struct Map {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140edcc30(Map* m /* src: GUESS (high) */, unsigned long long* key /* src: GUESS (high) */, u64* val /* src: GUESS (high) */) {
     unsigned hv;  // src: GUESS (medium) (hash of key, out param of sub_140ce25f0)
     Entry* base;  // src: GUESS (high) (table storage, m->entries)
@@ -66,9 +67,9 @@ extern "C" unsigned int sub_140edcc30(Map* m /* src: GUESS (high) */, unsigned l
             freeE = c;
         } while (!freeE);
         m->freeCount = cnt - 1;
-        unsigned h2;  // src: GUESS (medium) (hash of the displaced entry's key)
-        BSCRC32_CRC_8Bytes(&h2, slot->key);
-        Entry* home = base + (h2 & (m->cap - 1));  // src: GUESS (high) (home slot of displaced entry)
+        unsigned occupantHash;  // src: GUESS (medium) (hash of the displaced entry's key)
+        BSCRC32_CRC_8Bytes(&occupantHash, slot->key);
+        Entry* home = base + (occupantHash & (m->cap - 1));  // src: GUESS (high) (home slot of displaced entry)
         if (slot == home) {
             Entry* nx = slot->next;  // src: GUESS (medium) (saved chain link)
             freeE->key = *key;

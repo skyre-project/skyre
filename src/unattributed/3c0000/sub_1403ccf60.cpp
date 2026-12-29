@@ -28,6 +28,7 @@ __declspec(dllimport) int* __cdecl _errno(void);
 __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1403ccf60(Table* self /* src: GUESS (high) */) {
     unsigned oldCap = self->capacity;  // src: GUESS (high) old capacity before growth
     Entry* old = self->entries;  // src: GUESS (high) old storage, freed at end
@@ -78,9 +79,9 @@ extern "C" void sub_1403ccf60(Table* self /* src: GUESS (high) */) {
                         } while (!freeSlot);
                         self->freeCount = fc - 1;
                     }
-                    unsigned h2;
-                    BSCRC32_CRC_8Bytes(&h2, slot->k);
-                    Entry* home = &tbl[(self->capacity - 1) & h2];
+                    unsigned homeHash;
+                    BSCRC32_CRC_8Bytes(&homeHash, slot->k);
+                    Entry* home = &tbl[(self->capacity - 1) & homeHash];
                     if (slot == home) {
                         if (!freeSlot) {
                             *_errno() = 22;

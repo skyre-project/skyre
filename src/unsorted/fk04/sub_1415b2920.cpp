@@ -3,33 +3,33 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" uint64_t sub_1415b2920(const uint8_t* p1, const uint8_t* p2, const uint8_t* limit) {
-    const uint8_t* const start = p1;
+extern "C" uint64_t sub_1415b2920(const uint8_t* leftCursor /* src: GUESS (medium) */, const uint8_t* rightCursor /* src: GUESS (medium) */, const uint8_t* limit) {
+    const uint8_t* const start = leftCursor;
 
-    while (p1 < limit - 7) {
-        uint64_t diff = *(const uint64_t*)p2 ^ *(const uint64_t*)p1;
+    while (leftCursor < limit - 7) {
+        uint64_t diff = *(const uint64_t*)rightCursor ^ *(const uint64_t*)leftCursor;
         if (!diff) {
-            p1 += 8;
-            p2 += 8;
+            leftCursor += 8;
+            rightCursor += 8;
         } else {
             unsigned long idx;
             volatile int zero = 0;
             (void)zero;
             _BitScanForward64(&idx, diff);
-            return (p1 - start) + (idx >> 3);
+            return (leftCursor - start) + (idx >> 3);
         }
     }
 
-    if (p1 < limit - 3 && *(const uint32_t*)p2 == *(const uint32_t*)p1) {
-        p1 += 4;
-        p2 += 4;
+    if (leftCursor < limit - 3 && *(const uint32_t*)rightCursor == *(const uint32_t*)leftCursor) {
+        leftCursor += 4;
+        rightCursor += 4;
     }
-    if (p1 < limit - 1 && *(const uint16_t*)p2 == *(const uint16_t*)p1) {
-        p1 += 2;
-        p2 += 2;
+    if (leftCursor < limit - 1 && *(const uint16_t*)rightCursor == *(const uint16_t*)leftCursor) {
+        leftCursor += 2;
+        rightCursor += 2;
     }
-    if (p1 < limit && *p2 == *p1) {
-        p1 += 1;
+    if (leftCursor < limit && *rightCursor == *leftCursor) {
+        leftCursor += 1;
     }
-    return (uint32_t)(p1 - start);
+    return (uint32_t)(leftCursor - start);
 }

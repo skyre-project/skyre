@@ -3,6 +3,6 @@
 #include "types/TESObjectLIGH.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectLIGH* sub_14027596c(BGSDestructibleObjectForm* a1, char a2) {
-    return (TESObjectLIGH*)(SKD_DERIVED(TESObjectLIGH, a1)->DeletingDtor(a2));
+extern "C" TESObjectLIGH* sub_14027596c(BGSDestructibleObjectForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectLIGH*)(SKD_DERIVED(TESObjectLIGH, subobject)->DeletingDtor(deleteFlags));
 }

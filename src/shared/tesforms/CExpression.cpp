@@ -391,39 +391,40 @@ int CExpression::GetOperator(const char* query /* src: GUESS (medium) */) {
 }
 
 // sub_14032e960  name: CExpression::Eval  // src: LE_MAP (?Eval@CExpression@@QAENPBDPAVTESObjectREFR@@1PAVScript@@PAVScriptLocals@@H_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14032e960: RPN script expression evaluator
-double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, int a7, char a8) {
+double CExpression::Eval(const void* exprSource /* src: GUESS (medium) */, TESObjectREFR* refObject /* src: GUESS (medium) */, TESObjectREFR* contextRef /* src: GUESS (medium) */, Script* activeScript /* src: GUESS (medium) */, ScriptLocals* localVars /* src: GUESS (medium) */, int length /* src: GUESS (medium) */, char isLenient /* src: GUESS (medium) */) {
     SKD_FN(14032e960);
-    int* a1 = (int*)this;
-    EvalState* state = (EvalState*)a1;
+    int* evaluator = (int*)this;
+    EvalState* state = (EvalState*)evaluator;
     unsigned int op = 0x10;
     StackVal res;
     res.isFloat = false;
     res.d = 0.0;
 
     StackVal rhs;
-    rhs.ll = (long long)a2;
-    *(long long*)&rhs.isFloat = (long long)a2;
+    rhs.ll = (long long)exprSource;
+    *(long long*)&rhs.isFloat = (long long)exprSource;
 
-    if (!a7 || state->err != 0)
+    if (!length || state->err != 0)
         return 0.0;
 
     state->top = -1;
-    if (a7 > 0x200) {
+    if (length > 0x200) {
         state->err = 1;
         DebugLog_Printf("%s", g_pszExpressionErrorOUTOFMEMORY);
         return 0.0;
     }
 
     char exprBuf[0x260];
-    size_t len = a7;
-    ((void* (*)(void* dst, const void* src, size_t size))crt_memcpy)(exprBuf, a2, len);
+    size_t len = length;
+    ((void* (*)(void* dst, const void* src, size_t size))crt_memcpy)(exprBuf, exprSource, len);
     exprBuf[len] = 0;
 
     Opaque_14032e960_pExpr* pExpr = (Opaque_14032e960_pExpr*)exprBuf;
     char token[64];
 
-    unsigned int adv = ((__int64 (*)(int* a1, char** a2, char* a3, unsigned* a4, char a5, long long* a6))CExpression_GetNextToken)(a1, (char**)&pExpr, token, &op, a8, (long long*)&rhs);
+    unsigned int adv = ((__int64 (*)(int* evaluator, char** exprSource, char* refObject, unsigned* contextRef, char activeScript, long long* localVars))CExpression_GetNextToken)(evaluator, (char**)&pExpr, token, &op, isLenient, (long long*)&rhs);
     while (adv != 0) {
         unsigned int curOp = op;
         char* curPtr = *(char**)&rhs;
@@ -679,7 +680,7 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
                 if (!lhs.isFloat) {
                     if (!rhs.isFloat) {
                         if (rhs.i == 0) {
-                            if (!a8) {
+                            if (!isLenient) {
                                 state->err = 4;
                                 DebugLog_Printf("%s", g_pszExpressionErrorDIVIDEBYZERO);
                                 return 0.0;
@@ -694,7 +695,7 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
                     } else {
                         double div;
                         if (rhs.d == 0.0) {
-                            if (!a8) {
+                            if (!isLenient) {
                                 state->err = 4;
                                 DebugLog_Printf("%s", g_pszExpressionErrorDIVIDEBYZERO);
                                 return 0.0;
@@ -712,7 +713,7 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
                 } else {
                     if (!rhs.isFloat) {
                         if (rhs.i == 0) {
-                            if (!a8) {
+                            if (!isLenient) {
                                 state->err = 4;
                                 DebugLog_Printf("%s", g_pszExpressionErrorDIVIDEBYZERO);
                                 return 0.0;
@@ -727,7 +728,7 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
                     } else {
                         double div;
                         if (rhs.d == 0.0) {
-                            if (!a8) {
+                            if (!isLenient) {
                                 state->err = 4;
                                 DebugLog_Printf("%s", g_pszExpressionErrorDIVIDEBYZERO);
                                 return 0.0;
@@ -751,10 +752,10 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
                 break;
             }
         } else {
-            char c0 = token[0];
-            char c1 = token[1];
+            char firstChar = token[0];
+            char secondChar = token[1];
             bool isInt = false;
-            if (((unsigned char)(c0 - '0') <= 9 || c0 == '-') && (c1 != 0 || c0 != '-')) {
+            if (((unsigned char)(firstChar - '0') <= 9 || firstChar == '-') && (secondChar != 0 || firstChar != '-')) {
                 isInt = true;
                 for (const char* p = &token[1]; *p != 0 && isInt; ++p) {
                     if ((unsigned char)(*p - '0') > 9)
@@ -766,10 +767,10 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
                 res.i = atol(token);
             } else {
                 bool isFlt = false;
-                if (((unsigned char)(c0 - '0') <= 9 || (unsigned char)(c0 - '-') <= 1) &&
-                    (c1 != 0 || (unsigned char)(c0 - '-') > 1)) {
+                if (((unsigned char)(firstChar - '0') <= 9 || (unsigned char)(firstChar - '-') <= 1) &&
+                    (secondChar != 0 || (unsigned char)(firstChar - '-') > 1)) {
                     isFlt = true;
-                    bool seenDot = (c0 == '.');
+                    bool seenDot = (firstChar == '.');
                     for (const char* p = &token[1]; *p != 0 && isFlt; ++p) {
                         char ch = *p;
                         if ((unsigned char)(ch - '0') <= 9 || (ch == '.' && !seenDot)) {
@@ -783,12 +784,12 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
                     res.isFloat = true;
                     res.d = atof(token);
                 } else {
-                    a7 = 0;
+                    length = 0;
                     res.isFloat = true;
-                    if (a8) {
-                        Script_GetValue(&res.d, curPtr, (unsigned int*)&a7, a3, a4, a5, a6, a8);
+                    if (isLenient) {
+                        Script_GetValue(&res.d, curPtr, (unsigned int*)&length, refObject, contextRef, activeScript, localVars, isLenient);
                     } else {
-                        if (!Script_GetValue(&res.d, token, (unsigned int*)&a7, a3, a4, a5, a6, 0)) {
+                        if (!Script_GetValue(&res.d, token, (unsigned int*)&length, refObject, contextRef, activeScript, localVars, 0)) {
                             state->err = 5;
                             DebugLog_Printf("%s", (*(const char**)&g_pszExpressionErrorSYNTAX));
                             return 0.0;
@@ -808,7 +809,7 @@ double CExpression::Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, S
         if (!adv)
             break;
         *(char**)&rhs = curPtr + adv;
-        adv = ((__int64 (*)(int* a1, char** a2, char* a3, unsigned* a4, char a5, long long* a6))CExpression_GetNextToken)(a1, (char**)&pExpr, token, &op, a8, (long long*)&rhs);
+        adv = ((__int64 (*)(int* evaluator, char** exprSource, char* refObject, unsigned* contextRef, char activeScript, long long* localVars))CExpression_GetNextToken)(evaluator, (char**)&pExpr, token, &op, isLenient, (long long*)&rhs);
     }
 
     if (state->top == -1) {

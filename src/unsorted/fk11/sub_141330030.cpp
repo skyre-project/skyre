@@ -190,17 +190,18 @@ struct RawItem {
 };
 }  // namespace
 
-extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* a2) {
-    ((void(__fastcall*)(uint64_t, uint64_t, void*))BSPlatform_LogOperationResult_Stripped)(a2->unk00, a2->unk18, &a2->unk20);
-    Opaque_141330030_reqBase* reqBase = (Opaque_141330030_reqBase*)BSPlatform_BSAsyncRequestMap_Find(a2->unk00);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* response /* src: GUESS (low) */) {
+    ((void(__fastcall*)(uint64_t, uint64_t, void*))BSPlatform_LogOperationResult_Stripped)(response->unk00, response->unk18, &response->unk20);
+    Opaque_141330030_reqBase* reqBase = (Opaque_141330030_reqBase*)BSPlatform_BSAsyncRequestMap_Find(response->unk00);
     if (reqBase) {
         Struct_141330030_req* req = (Struct_141330030_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_14217be20, 0);
         if (req) {
-            unsigned int res = BSPlatform_GetBNetResultFromError((const void*)a2->unk18);
+            unsigned int res = BSPlatform_GetBNetResultFromError((const void*)response->unk18);
             unsigned int resArg = res;
             {
                 UserContentArray arr;
-                Struct_141330030_listPtr* listPtr = (Struct_141330030_listPtr*)a2->unk08;
+                Struct_141330030_listPtr* listPtr = (Struct_141330030_listPtr*)response->unk08;
                 if (!res && listPtr) {
                     RawItem* cur = (RawItem*)listPtr->unk28;
                     RawItem* end = cur + ((RawItem*)listPtr->unk30 - cur);
@@ -217,8 +218,8 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* a2) 
                             pair[0] = (uint64_t)strPtr;
                             pair[1] = len;
                             tmp16 = _mm_loadu_si128((const __m128i*)pair);
-                            __m128i arg16 = tmp16;
-                            if (bnet_IsForThisPlatform(&arg16)) {
+                            __m128i textPair = tmp16;
+                            if (bnet_IsForThisPlatform(&textPair)) {
                                 uint64_t subCount = pField[0xDA];
                                 Struct_141330030_subCur* subCur = (Struct_141330030_subCur*)pField[0xD7];
                                 if ((uint64_t*)subCur == (uint64_t*)pField[0xD8]) {
@@ -254,18 +255,18 @@ extern "C" void sub_141330030(Opaque_141330030_a1* a1, Struct_141330030_a2* a2) 
                 }
                 void* callable = req->unk80;
                 if (callable) {
-                    uint64_t keyArg = a2->unk00;
+                    uint64_t keyArg = response->unk00;
                     resArg = res;
                     (*(void(__fastcall**)(void*, unsigned int*, uint64_t*, UserContentArray*))(*(uint64_t*)callable + 0x10))(
                         callable, &resArg, &keyArg, &arr);
                 }
             }
         }
-        BSPlatform_BSAsyncRequestMap_Remove(a2->unk00);
+        BSPlatform_BSAsyncRequestMap_Remove(response->unk00);
     }
-    void(__fastcall * deleter)(uint64_t) = (void(__fastcall*)(uint64_t))a2->unk10;
+    void(__fastcall * deleter)(uint64_t) = (void(__fastcall*)(uint64_t))response->unk10;
     if (deleter) {
-        deleter(a2->unk08);
+        deleter(response->unk08);
     }
-    a2->unk08 = 0;
+    response->unk08 = 0;
 }

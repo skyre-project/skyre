@@ -2,6 +2,6 @@
 // sub_14125b000: tail-call wrapper around sub_14125b7a0 with default args (-1, 0, nullptr)
 extern "C" void* BSPlatform_ContentId_Set(int* a1, int a2, int a3, const char* a4);  // 14125b7a0
 
-extern "C" void* sub_14125b000(int* a1) {
-    return BSPlatform_ContentId_Set(a1, -1, 0, nullptr);
+extern "C" void* sub_14125b000(int* contentId /* src: GUESS (medium) */) {
+    return BSPlatform_ContentId_Set(contentId, -1, 0, nullptr);
 }

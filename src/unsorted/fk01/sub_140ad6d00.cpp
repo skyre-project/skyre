@@ -18,22 +18,23 @@ __forceinline float SafeAcos(float x) {
 }
 }  // namespace
 
-extern "C" void sub_140ad6d00(float a1, __m128* a2, __m128* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140ad6d00(float fraction /* src: GUESS (low) */, __m128* fromQuat /* src: GUESS (low) */, __m128* toQuat /* src: GUESS (low) */) {
     __m128 q;
     __m128 axis;
 
-    if (a1 < 1.0f) {
-        hkQuaternionf_setShortestRotation(&q, a2, a3);
+    if (fraction < 1.0f) {
+        hkQuaternionf_setShortestRotation(&q, fromQuat, toQuat);
 
         __m128 wVec = _mm_shuffle_ps(q, q, 0xFF);
         float absW = fabsf(_mm_cvtss_f32(wVec));
 
-        float scaledAngle = (SafeAcos(absW) * 2.0f) * a1;
+        float scaledAngle = (SafeAcos(absW) * 2.0f) * fraction;
         float fullAngle = SafeAcos(absW) * 2.0f;
 
         if (fullAngle > 0.0f) {
-            __m128 v3 = q;
-            __m128 sq = _mm_mul_ps(v3, v3);
+            __m128 quatCopy = q;
+            __m128 sq = _mm_mul_ps(quatCopy, quatCopy);
             __m128 sum = _mm_add_ss(
                 _mm_shuffle_ps(sq, sq, 0xAA),
                 _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq));
@@ -49,15 +50,15 @@ extern "C" void sub_140ad6d00(float a1, __m128* a2, __m128* a3) {
                 _mm_mul_ss(half, rsqrt),
                 _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(lenSq, rsqrt), rsqrt)));
             __m128 invLen = _mm_andnot_ps(isZero, nr);
-            __m128 normAxis = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0x00), v3);
+            __m128 normAxis = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0x00), quatCopy);
 
-            if ((_mm_movemask_ps(_mm_cmplt_ps(v3, _mm_setzero_ps())) & 8) != 0)
+            if ((_mm_movemask_ps(_mm_cmplt_ps(quatCopy, _mm_setzero_ps())) & 8) != 0)
                 normAxis = _mm_xor_ps(normAxis, kMask_AllS);
 
             axis = normAxis;
             hkQuaternion_setAxisAngle(&q, &axis, scaledAngle);
 
-            __m128 v = *a2;
+            __m128 v = *fromQuat;
             __m128 rot = q;
             __m128 prod = _mm_mul_ps(v, rot);
             __m128 v_yzx = _mm_shuffle_ps(v, v, 0xC9);
@@ -88,13 +89,13 @@ extern "C" void sub_140ad6d00(float a1, __m128* a2, __m128* a3) {
 
             __m128 rsqrt2 = _mm_rsqrt_ss(resLenSq);
             __m128 isZero2 = _mm_cmpeq_ss(resLenSq, zero);
-            __m128 nr2 = _mm_mul_ss(
+            __m128 invLenRefined = _mm_mul_ss(
                 _mm_mul_ss(half, rsqrt2),
                 _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(resLenSq, rsqrt2), rsqrt2)));
-            __m128 invLen2 = _mm_andnot_ps(isZero2, nr2);
-            *a3 = _mm_mul_ps(_mm_shuffle_ps(invLen2, invLen2, 0x00), res);
+            __m128 invLen2 = _mm_andnot_ps(isZero2, invLenRefined);
+            *toQuat = _mm_mul_ps(_mm_shuffle_ps(invLen2, invLen2, 0x00), res);
         } else {
-            *a3 = *a2;
+            *toQuat = *fromQuat;
         }
     }
 }

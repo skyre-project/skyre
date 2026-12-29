@@ -583,6 +583,7 @@ __forceinline void xform2(const float* m2, const float* vp, const float* in, flo
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx, const float* matrixIn, const char* cxform, char nextFrame, const Struct_140e2fcd0_tfParam* tfParam, Struct_140e2fcd0_hl* hl) {
     u8 text3d = 0;
     float maxRaster = 1.25f;
@@ -664,23 +665,23 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
     // height ratio
     float hr;
     {
-        float m2[6] = {matrix[0], matrix[1], 0.0f, matrix[3], matrix[4], 0.0f};
-        float in01[2] = {0.0f, 1.0f};
-        float p01[2];
-        GMatrix2D_Transform(m2, p01, in01);
-        float in10[2] = {1.0f, 0.0f};
-        float p10[2];
-        GMatrix2D_Transform(m2, p10, in10);
-        float dx = p10[0] - 0.0f;
-        float dy = p10[1] - 0.0f;
+        float heightMatrix[6] = {matrix[0], matrix[1], 0.0f, matrix[3], matrix[4], 0.0f};
+        float unitY[2] = {0.0f, 1.0f};
+        float transformedY[2];
+        GMatrix2D_Transform(heightMatrix, transformedY, unitY);
+        float unitX[2] = {1.0f, 0.0f};
+        float transformedX[2];
+        GMatrix2D_Transform(heightMatrix, transformedX, unitX);
+        float dx = transformedX[0] - 0.0f;
+        float dy = transformedX[1] - 0.0f;
         float d = crt_sqrtf(dy * dy + dx * dx);
         float dist;
         if (d == 0.0f) {
-            float ax = p01[0] - 0.0f;
-            float ay = p01[1] - 0.0f;
+            float ax = transformedY[0] - 0.0f;
+            float ay = transformedY[1] - 0.0f;
             dist = crt_sqrt((double)(ay * ay + ax * ax));
         } else {
-            dist = ((p01[0] - p10[0]) * dy - (p01[1] - p10[1]) * dx) / d;
+            dist = ((transformedY[0] - transformedX[0]) * dy - (transformedY[1] - transformedX[1]) * dx) / d;
         }
         hr = (float)fabs(dist) * (ctx->unkD4 * 20.0f);
         if (hr < 0.001f)
@@ -727,15 +728,15 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
             float T = self->unk30;
             float R = self->unk34;
             float B = self->unk38;
-            float a1[2] = {L, T}, a2[2] = {R, T}, a3[2] = {R, B};
-            float p11[2], p12[2], p13[2], p21[2], p22[2], p23[2];
-            xform2(src, vpGeom, a1, p11);
+            float topLeft[2] = {L, T}, a2[2] = {R, T}, a3[2] = {R, B};
+            float oldTopLeft[2], p12[2], p13[2], p21[2], p22[2], p23[2];
+            xform2(src, vpGeom, topLeft, oldTopLeft);
             xform2(src, vpGeom, a2, p12);
             xform2(src, vpGeom, a3, p13);
-            xform2(matrix, vpCtx, a1, p21);
+            xform2(matrix, vpCtx, topLeft, p21);
             xform2(matrix, vpCtx, a2, p22);
             xform2(matrix, vpCtx, a3, p23);
-            float d = (distL1(p12, p22) + distL1(p11, p21)) + distL1(p13, p23);
+            float d = (distL1(p12, p22) + distL1(oldTopLeft, p21)) + distL1(p13, p23);
             changed = d > 0.3f;
         } else {
             changed = false;
@@ -1007,10 +1008,10 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                             brk = true;
                     }
                     if (!skip && !brk && it.ulStyle) {
-                        u16 f2 = ((Struct_140e2fcd0_g*)g)->unk06;
-                        if (!(f2 & 0x100))
+                        u16 glyphFlags = ((Struct_140e2fcd0_g*)g)->unk06;
+                        if (!(glyphFlags & 0x100))
                             hasUnderline = 1;
-                        if (f2 & 0x200)
+                        if (glyphFlags & 0x200)
                             skip = true;
                     }
                     if (!skip && !brk) {
@@ -1072,8 +1073,8 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                                 u32 c = it.color;
                                 u32 tc[2];
                                 GRenderer_Cxform_Transform(cxform, tc, &c);
-                                u32 c2 = tc[0];
-                                ((void (*)(char*, u32*))vtbl(renderer)[SlotOf(GRenderer, LineStyleColor) / 8])(renderer, &c2);  // class: GUESS (confidence: medium) (read, not recorded)
+                                u32 lineColor = tc[0];
+                                ((void (*)(char*, u32*))vtbl(renderer)[SlotOf(GRenderer, LineStyleColor) / 8])(renderer, &lineColor);  // class: GUESS (confidence: medium) (read, not recorded)
                                 ((void (*)(char*, const void*, u32, u32, void*))vtbl(renderer)[SlotOf(GRenderer, SetVertexData) / 8])(  // class: GUESS (confidence: medium) (read, not recorded)
                                     renderer, str_Space, 5, 1, 0);
                                 ((void (*)(char*, u32, u32))vtbl(renderer)[SlotOf(GRenderer, DrawLineStrip) / 8])(renderer, 0, 4);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1163,22 +1164,22 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                             for (int k = 0; k < 6; ++k)
                                 tmp[k] = inv[k];
                             GMatrix2D_SetInverse(inv, tmp);
-                            float o1[2];
-                            GMatrix2D_Transform(dir, o1, off);
-                            o1[0] = crt_floorf(o1[0] + 0.5f);
-                            o1[1] = crt_floorf(o1[1] + 0.5f);
+                            float snappedPoint[2];
+                            GMatrix2D_Transform(dir, snappedPoint, off);
+                            snappedPoint[0] = crt_floorf(snappedPoint[0] + 0.5f);
+                            snappedPoint[1] = crt_floorf(snappedPoint[1] + 0.5f);
                             float t[2];
-                            GMatrix2D_Transform(inv, t, o1);
+                            GMatrix2D_Transform(inv, t, snappedPoint);
                             off[0] = crt_floorf(t[0] + 0.5f);
                             off[1] = crt_floorf(t[1] + 0.5f);
-                            o1[1] = o1[1] + 1.0f;
-                            o1[0] = o1[0] + 1.0f;
-                            float t2[2];
-                            GMatrix2D_Transform(inv, t2, o1);
-                            o1[0] = crt_floorf(t2[0] + 0.5f);
-                            o1[1] = crt_floorf(t2[1] + 0.5f);
-                            pw = o1[0] - off[0];
-                            uh = o1[1] - off[1];
+                            snappedPoint[1] = snappedPoint[1] + 1.0f;
+                            snappedPoint[0] = snappedPoint[0] + 1.0f;
+                            float farCorner[2];
+                            GMatrix2D_Transform(inv, farCorner, snappedPoint);
+                            snappedPoint[0] = crt_floorf(farCorner[0] + 0.5f);
+                            snappedPoint[1] = crt_floorf(farCorner[1] + 0.5f);
+                            pw = snappedPoint[0] - off[0];
+                            uh = snappedPoint[1] - off[1];
                             offx = off[0];
                             offy = off[1];
                             newLine = false;

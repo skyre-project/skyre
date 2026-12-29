@@ -37,17 +37,18 @@ struct QueuedItem {
 };
 }
 
-extern "C" void sub_1406f49f0(AIProcess* a1, Actor* a2) {
-    HighProcessData* p10 = a1->high;
-    if (!p10)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1406f49f0(AIProcess* process /* src: GUESS (medium) */, Actor* actor /* src: GUESS (medium) */) {
+    HighProcessData* highProcess = process->high;
+    if (!highProcess)
         return;
 
-    if (!Actor_IsTalking(a2)) {
-        Struct_1406f49f0_v4* v4 = (Struct_1406f49f0_v4*)*(long long*)&a1->high;
-        unsigned int* countPtr = (unsigned int*)((long long)v4 + 0x250);
+    if (!Actor_IsTalking(actor)) {
+        Struct_1406f49f0_v4* greetState = (Struct_1406f49f0_v4*)*(long long*)&process->high;
+        unsigned int* countPtr = (unsigned int*)((long long)greetState + 0x250);
         unsigned int count = *countPtr;
         if (count != 0) {
-            QueuedItem** base = (QueuedItem**)v4->unk240;
+            QueuedItem** base = (QueuedItem**)greetState->unk240;
             QueuedItem* item = *base;
             if (count == 1) {
                 if (base)
@@ -57,11 +58,11 @@ extern "C" void sub_1406f49f0(AIProcess* a1, Actor* a2) {
                 --*countPtr;
             }
             if (item) {
-                TESTopic* v9 = (TESTopic*)(item->f8);
-                if (v9) {
-                    a1->ProcessGreet(a2, v9, (TESTopicInfo*)item->f10, 0, 0, 0, 0);
+                TESTopic* topic = (TESTopic*)(item->f8);
+                if (topic) {
+                    process->ProcessGreet(actor, topic, (TESTopicInfo*)item->f10, 0, 0, 0, 0);
                 } else {
-                    AIProcess_ProcessGreet_f45c0(a1, a2, item->f0, item->f4, (TESForm*)g_pPlayer, 0, 0, 0, 0, 0);
+                    AIProcess_ProcessGreet_f45c0(process, actor, item->f0, item->f4, (TESForm*)g_pPlayer, 0, 0, 0, 0, 0);
                 }
             }
             operator_delete_sized(item, 0x18);
@@ -69,5 +70,5 @@ extern "C" void sub_1406f49f0(AIProcess* a1, Actor* a2) {
         }
     }
 
-    a1->ProcessGreet(a2, 0, 0, 0, 0, 0, 0);
+    process->ProcessGreet(actor, 0, 0, 0, 0, 0, 0);
 }

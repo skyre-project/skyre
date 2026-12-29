@@ -23,13 +23,13 @@ extern "C" char* Actor_QMovementControllerNPC(Actor* a);  // 1406a51b0
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* DAT_1431dfb70;
 
-extern "C" char sub_14037b150(SCRIPT_PARAMETER* params /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, unsigned* off /* src: GUESS (low) */) {
+extern "C" char sub_14037b150(SCRIPT_PARAMETER* params /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* self /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, unsigned* off /* src: GUESS (low) */) {
     TESForm* actor = 0;  // src: GUESS (medium) set only when the byte at self+0x1a is 0x3e
     int iSprint /* name src: FO4_PDB */ = 0;  // name was: sprint (GUESS medium) parsed sprint flag
     if (self->formType == 0x3e)
         actor = self;
     if (actor) {
-        if (Script_ParseParameters(params, (char*)data, off, self, a4, a5, a6, &iSprint)) {
+        if (Script_ParseParameters(params, (char*)data, off, self, secondRef, scriptObj, locals, &iSprint)) {
             if (*(long long*)Actor_QMovementControllerNPC((Actor*)self)) {
                 Struct_14037b150_holder* holder = (Struct_14037b150_holder*)Actor_QMovementControllerNPC((Actor*)self);  // src: GUESS (medium)
                 char* controller = (char*)holder->unk00;  // src: GUESS (medium)

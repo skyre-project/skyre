@@ -23,8 +23,8 @@ struct HandleEntry {
 extern "C" HandleEntry DAT_1421a4280[];
 extern "C" uint32_t DAT_143230774;
 
-extern "C" bool sub_140999c00(const uint32_t* a1) {
-    uint32_t h = *a1;
+extern "C" bool sub_140999c00(const uint32_t* handle /* src: GUESS (medium) */) {
+    uint32_t h = *handle;
     uint32_t idx = h & 0xFFFFF;
     HandleEntry* entry = &BSPointerHandleManager_5_HandleEntries[idx];
     uint32_t f = entry->flags;

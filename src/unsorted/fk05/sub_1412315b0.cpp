@@ -75,14 +75,14 @@ __forceinline void ReadEntry(Stream* s, Entry* e) {
 
 }  // namespace
 
-extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* a2) {
+extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* stream /* src: GUESS (medium) */) {
     uint32_t count = 0;
-    a2->vtbl->ReadUInt(a2, &count);
+    stream->vtbl->ReadUInt(stream, &count);
 
     if (count == self->agentsA.size) {
         for (uint32_t i = 0; i < count; ++i) {
             Entry* dst = (Entry*)((char*)(*(void**)&self->agentsA) + ((uint64_t)i << 6));
-            ReadEntry(a2, dst);
+            ReadEntry(stream, dst);
         }
     } else {
         Entry dummy;
@@ -90,13 +90,13 @@ extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* a2) {
         dummy.p.y = 0.0f;
         dummy.p.z = 0.0f;
         for (uint32_t i = 0; i < count; ++i) {
-            ReadEntry(a2, &dummy);
+            ReadEntry(stream, &dummy);
         }
     }
 
-    MovementCorrection_Read(&self->unkD4, (PathingStreamLoadGame*)a2);
-    NiTransform_LoadBinary_32a30(a2, &self->accumulatedTweenTransform);
-    NiTransform_LoadBinary_32a30(a2, &self->accumulatedInputTransform);
+    MovementCorrection_Read(&self->unkD4, (PathingStreamLoadGame*)stream);
+    NiTransform_LoadBinary_32a30(stream, &self->accumulatedTweenTransform);
+    NiTransform_LoadBinary_32a30(stream, &self->accumulatedInputTransform);
 
     if (!NiPoint3_IsOk((NiPoint3*)&self->unk80)) {
         *(float*)&self->unk80 = 0.0f;
@@ -111,9 +111,9 @@ extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* a2) {
         self->unk8C = 1.0f;
     }
 
-    NiTransform_LoadBinary_32a30(a2, &self->unk90);
-    a2->vtbl->ReadFloat(a2, &self->stateLastFrameSpeedVector.x);
-    a2->vtbl->ReadFloat(a2, &self->stateLastFrameSpeedVector.y);
-    a2->vtbl->ReadFloat(a2, &self->stateLastFrameSpeedVector.z);
-    a2->vtbl->ReadFloat(a2, &self->stateLastFrameRotationSpeed);
+    NiTransform_LoadBinary_32a30(stream, &self->unk90);
+    stream->vtbl->ReadFloat(stream, &self->stateLastFrameSpeedVector.x);
+    stream->vtbl->ReadFloat(stream, &self->stateLastFrameSpeedVector.y);
+    stream->vtbl->ReadFloat(stream, &self->stateLastFrameSpeedVector.z);
+    stream->vtbl->ReadFloat(stream, &self->stateLastFrameRotationSpeed);
 }

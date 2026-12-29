@@ -23,40 +23,40 @@ extern "C" char GASObject_SetMember(GASObject* a1, GASEnvironment* a2, void* a3,
 
 #pragma intrinsic(strcmp)
 
-extern "C" char sub_140da5ab0(float* a1, Opaque_140da5ab0_a2* a2, s64* a3, Val* a4, Opaque_140da5ab0_a5* a5) {  // src: GUESS (confidence: low) (read off the code: a1 -> float*)
-    const char* name = *(const char**)(*a3);
-    float* self = a1;
+extern "C" char sub_140da5ab0(float* colorTransform /* src: GUESS (medium) */, Opaque_140da5ab0_a2* environment /* src: GUESS (medium) */, s64* propertyName /* src: GUESS (medium) */, Val* source /* src: GUESS (medium) */, Opaque_140da5ab0_a5* flags /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: colorTransform -> float*)
+    const char* name = *(const char**)(*propertyName);
+    float* self = colorTransform;
 
     if (strcmp(name, "redMultiplier") == 0) {
-        self[0x12] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x12] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "greenMultiplier") == 0) {
-        self[0x14] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x14] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "blueMultiplier") == 0) {
-        self[0x16] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x16] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "alphaMultiplier") == 0) {
-        self[0x18] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x18] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "redOffset") == 0) {
-        self[0x13] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x13] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "greenOffset") == 0) {
-        self[0x15] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x15] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "blueOffset") == 0) {
-        self[0x17] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x17] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "alphaOffset") == 0) {
-        self[0x19] = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        self[0x19] = GASValue_ToNumber(source, (GASEnvironment*)environment);
         return 1;
     }
     if (strcmp(name, "rgb") == 0) {
@@ -68,10 +68,10 @@ extern "C" char sub_140da5ab0(float* a1, Opaque_140da5ab0_a2* a2, s64* a3, Val* 
         unsigned int g = 0;
         unsigned int b = 0;
 
-        double d = GASValue_ToNumber(a4, (GASEnvironment*)a2);
+        double d = GASValue_ToNumber(source, (GASEnvironment*)environment);
         uint64_t bits = *(uint64_t*)&d;
         if ((bits & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL || (bits & 0x000FFFFFFFFFFFFFULL) == 0) {
-            uint32_t c = (uint32_t)(int64_t)GASValue_ToNumber(a4, (GASEnvironment*)a2);
+            uint32_t c = (uint32_t)(int64_t)GASValue_ToNumber(source, (GASEnvironment*)environment);
             b = (uint8_t)c;
             r = (uint8_t)(c >> 16);
             g = (uint8_t)(c >> 8);
@@ -83,5 +83,5 @@ extern "C" char sub_140da5ab0(float* a1, Opaque_140da5ab0_a2* a2, s64* a3, Val* 
         return 1;
     }
 
-    return GASObject_SetMember((GASObject*)a1, (GASEnvironment*)a2, a3, (const GASValue*)a4, (const GASPropFlags*)a5);
+    return GASObject_SetMember((GASObject*)colorTransform, (GASEnvironment*)environment, propertyName, (const GASValue*)source, (const GASPropFlags*)flags);
 }

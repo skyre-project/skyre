@@ -242,23 +242,24 @@ struct NodeInfo {
 
 }  // namespace
 
-extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* pathRequest /* src: GUESS (low) */, Struct_140503a30_a1* resultPath /* src: GUESS (low) */) {
     uint8_t result = 0;
-    if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&a1->unk00->unk10))
+    if (!BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580((char*)&pathRequest->unk00->unk10))
         return result;
 
     RefPtr meshRef;
     uint16_t triIdx = 0xFFFF;
-    if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&a1->unk00->unk10, &meshRef.p, &triIdx)) {
-        Struct_140503a30_obj* obj = (Struct_140503a30_obj*)a1->unk00;
+    if (BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)&pathRequest->unk00->unk10, &meshRef.p, &triIdx)) {
+        Struct_140503a30_obj* obj = (Struct_140503a30_obj*)pathRequest->unk00;
         float radius = (obj->unk104 + obj->unk100) * kFloat_0p5_copy3;
         float* pos1 = &obj->unk10;
-        float x2 = obj->unk58;
-        float y2 = obj->unk5C;
-        float z2 = obj->unk60;
-        float dz = z2 - pos1[2];
-        float dy = y2 - pos1[1];
-        float dx = x2 - pos1[0];
+        float targetX = obj->unk58;
+        float targetY = obj->unk5C;
+        float targetZ = obj->unk60;
+        float dz = targetZ - pos1[2];
+        float dy = targetY - pos1[1];
+        float dx = targetX - pos1[0];
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
         float nx = 0.0f;
         float ny, nz;
@@ -274,9 +275,9 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a
         }
 
         Vec3 targetPos;
-        targetPos.x = x2 - nx * radius;
-        targetPos.y = y2 - ny * radius;
-        targetPos.z = z2 - nz * radius;
+        targetPos.x = targetX - nx * radius;
+        targetPos.y = targetY - ny * radius;
+        targetPos.z = targetZ - nz * radius;
 
         float rem = radius - dist;
         __m128 mask = _mm_load_ss((const float*)kMask_AllA);
@@ -296,7 +297,7 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a
             float remSqAbs = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(rem * rem), mask));
             if (hdistSq <= remSqAbs) {
                 Guard75 g75;
-                Guard69 g69(&hitPos, (char*)&a1->unk00->unk10);
+                Guard69 originGuard(&hitPos, (char*)&pathRequest->unk00->unk10);
 
                 NodeInfo node;
                 Struct_140503a30_m* m = (Struct_140503a30_m*)meshRef.p;
@@ -305,33 +306,33 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a
 
                 uint16_t* triPtr = (uint16_t*)((char*)m->unk28 + ((size_t)triIdx << 4));
                 float* verts = (float*)m->unk10;
-                size_t i0 = (size_t)triPtr[0] * 3;
-                size_t i1 = (size_t)triPtr[1] * 3;
-                size_t i2 = (size_t)triPtr[2] * 3;
+                size_t vertexIndexA = (size_t)triPtr[0] * 3;
+                size_t vertexIndexB = (size_t)triPtr[1] * 3;
+                size_t vertexIndexC = (size_t)triPtr[2] * 3;
                 float third = kFloat_0p333333;
-                float cx = (verts[i1] + verts[i0] + verts[i2]) * third;
-                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;
-                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;
+                float cx = (verts[vertexIndexB] + verts[vertexIndexA] + verts[vertexIndexC]) * third;
+                float cy = (verts[vertexIndexB + 1] + verts[vertexIndexA + 1] + verts[vertexIndexC + 1]) * third;
+                float cz = (verts[vertexIndexB + 2] + verts[vertexIndexA + 2] + verts[vertexIndexC + 2]) * third;
                 node.cx = cx;
                 node.cy = cy;
                 node.cz = cz;
 
-                Struct_140503a30_obj* curObj = (Struct_140503a30_obj*)a1->unk00;
+                Struct_140503a30_obj* curObj = (Struct_140503a30_obj*)pathRequest->unk00;
                 Vec3 startPos;
                 startPos.x = curObj->unk10;
                 startPos.y = curObj->unk14;
                 startPos.z = curObj->unk18;
 
-                if (!BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)g69.buf))
-                    g69.flag |= 2;
+                if (!BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)originGuard.buf))
+                    originGuard.flag |= 2;
 
                 ScrapArrayGuard arr56;
                 void* navGlobal = BSPathingCellManager_pInstance;
                 absRem = absRem + absRem;
-                ((BSPathingCellManager*)navGlobal)->FindConnectedNavmeshesForLocation3(g69.buf, absRem, &arr56.a);
+                ((BSPathingCellManager*)navGlobal)->FindConnectedNavmeshesForLocation3(originGuard.buf, absRem, &arr56.a);
 
                 ScrapArrayGuard arr61;
-                Guard72 g72((char*)a1->unk00, &arr56.a, &arr61.a);
+                Guard72 searchGuard((char*)pathRequest->unk00, &arr56.a, &arr61.a);
 
                 ScrapArrayGuard arr48;
                 arr48.reserve(0x20, 0x20);
@@ -339,7 +340,7 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a
                 ScrapArrayGuard arr53;
                 arr53.reserve(0x20, 0x18);
 
-                g72.flt248 = absRem;
+                searchGuard.flt248 = absRem;
 
                 Vec3 endPos;
                 *(uint64_t*)&endPos.x = 0;
@@ -349,29 +350,29 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a
                 float ex, ey, ez;
                 bool checkRange = true;
 
-                if (NavMeshSearchMaxCost_BuildNodePath((char*)g72.q, (uint64_t*)&node, (char*)g69.buf, (char*)&arr48.a, (char*)&arr53.a)) {
+                if (NavMeshSearchMaxCost_BuildNodePath((char*)searchGuard.q, (uint64_t*)&node, (char*)originGuard.buf, (char*)&arr48.a, (char*)&arr53.a)) {
                     Struct_140503a30_lastElem* lastElem = (Struct_140503a30_lastElem*)((char*)arr48.a.data + ((size_t)(arr48.a.size - 1) << 5));
                     endMesh = (char*)lastElem->unk00;
                     ex = lastElem->unk10;
                     ey = lastElem->unk14;
                     ez = lastElem->unk18;
-                    if (!(g69.flag & 2)) {
+                    if (!(originGuard.flag & 2)) {
                         ex = hitPos.x;
                         ey = hitPos.y;
                         ez = hitPos.z;
                     }
                 } else if (arr48.a.size != 0) {
-                    Struct_140503a30_fallback* fallback = (Struct_140503a30_fallback*)g72.ptr198;
+                    Struct_140503a30_fallback* fallback = (Struct_140503a30_fallback*)searchGuard.ptr198;
                     endMesh = (char*)fallback->unk08;
                     ex = fallback->unk18;
                     ey = fallback->unk1C;
                     ez = fallback->unk20;
                 } else {
                     checkRange = false;
-                    Struct_140503a30_o* o = (Struct_140503a30_o*)a1->unk00;
+                    Struct_140503a30_o* o = (Struct_140503a30_o*)pathRequest->unk00;
                     if (o->unk10C < dist) {
                         RefPtr oRef((RefObj*)o);
-                        result = BSPathing_Pathfind(BSPathing_pInstance, &oRef.p, a2);
+                        result = BSPathing_Pathfind(BSPathing_pInstance, &oRef.p, resultPath);
                     }
                 }
 
@@ -379,19 +380,19 @@ extern "C" uint8_t sub_140503a30(Struct_140503a30_a1* a1, Struct_140503a30_a1* a
                     endPos.x = ex;
                     endPos.y = ey;
                     endPos.z = ez;
-                    Struct_140503a30_o* o = (Struct_140503a30_o*)a1->unk00;
+                    Struct_140503a30_o* o = (Struct_140503a30_o*)pathRequest->unk00;
                     float maxD = o->unk10C;
                     float minD = o->unk108;
-                    float dSq = (ey - y2) * (ey - y2) + (ex - x2) * (ex - x2) + (ez - z2) * (ez - z2);
+                    float dSq = (ey - targetY) * (ey - targetY) + (ex - targetX) * (ex - targetX) + (ez - targetZ) * (ez - targetZ);
                     if (dSq >= minD * minD && dSq <= maxD * maxD) {
-                        Opaque_140503a30_outObj* outObj = (Opaque_140503a30_outObj*)a2->unk00;
-                        Opaque_140503a30_m1* m1 = (Opaque_140503a30_m1*)BSNavmesh_QNavmeshInfo(node.mesh);
-                        sub_1404fae40((char*)outObj, &startPos.x, m1);
-                        outObj = (Opaque_140503a30_outObj*)a2->unk00;
-                        Opaque_140503a30_m2* m2 = (Opaque_140503a30_m2*)BSNavmesh_QNavmeshInfo(endMesh);
-                        sub_1404fae40((char*)outObj, &endPos.x, m2);
-                        BSPathingSolution_SetLoadedVirtualNodeIndices((char*)a2->unk00, nullptr, (char*)1);
-                        result = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, a1->unk00, a2->unk00, &startPos.x, &endPos.x, &arr48.a, &arr53.a);
+                        Opaque_140503a30_outObj* outObj = (Opaque_140503a30_outObj*)resultPath->unk00;
+                        Opaque_140503a30_m1* startNavInfo = (Opaque_140503a30_m1*)BSNavmesh_QNavmeshInfo(node.mesh);
+                        sub_1404fae40((char*)outObj, &startPos.x, startNavInfo);
+                        outObj = (Opaque_140503a30_outObj*)resultPath->unk00;
+                        Opaque_140503a30_m2* endNavInfo = (Opaque_140503a30_m2*)BSNavmesh_QNavmeshInfo(endMesh);
+                        sub_1404fae40((char*)outObj, &endPos.x, endNavInfo);
+                        BSPathingSolution_SetLoadedVirtualNodeIndices((char*)resultPath->unk00, nullptr, (char*)1);
+                        result = BSPathing_PathSmoother_SplitWaterAndLedges(BSPathing_pInstance, pathRequest->unk00, resultPath->unk00, &startPos.x, &endPos.x, &arr48.a, &arr53.a);
                     }
                 }
             }

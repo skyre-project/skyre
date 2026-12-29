@@ -47,27 +47,28 @@ __forceinline unsigned GetRawType(int* var) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a58a80(NativeFunction1* a1, unsigned* a2, Opaque_140a58a80_a3* a3, unsigned a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140a58a80(NativeFunction1* boundFunction /* src: GUESS (medium) */, unsigned* objectVar /* src: GUESS (medium) */, Opaque_140a58a80_a3* callContext /* src: GUESS (medium) */, unsigned typeId /* src: GUESS (medium) */, unsigned long long* resultVar /* src: GUESS (medium) */, BSScript__StackFrame* callFrame /* src: GUESS (medium) */) {
+    unsigned base = BSScript_Stack_GetPageForFrame(callFrame->parent, callFrame);
     int val;
-    unsigned arg0;
-    if (a6->size > 0) {
-        int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, base);
+    unsigned firstArg;
+    if (callFrame->size > 0) {
+        int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, 0, base);
         if (GetRawType(var) == 3u)
             val = var[2];
         else
             val = 0;
-        arg0 = (val < 0) ? 0u : (unsigned)val;
+        firstArg = (val < 0) ? 0u : (unsigned)val;
     } else {
-        arg0 = 0;
+        firstArg = 0;
     }
 
     typedef void(__fastcall * MethodFn)(void*, unsigned, long long, unsigned);
-    MethodFn fn = (MethodFn)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    MethodFn fn = (MethodFn)boundFunction->stub;  // src: GUESS (confidence: low) (read off the code: member none)
     bool ok = true;
-    long long obj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(a2);
+    long long obj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(objectVar);
     if (obj) {
-        fn(a3, a4, obj, arg0);
+        fn(callContext, typeId, obj, firstArg);
     } else {
         ok = false;
     }
@@ -75,7 +76,7 @@ extern "C" unsigned int sub_140a58a80(NativeFunction1* a1, unsigned* a2, Opaque_
     unsigned long long* defVar = (unsigned long long*)BSScript_GetNoneVariable();
     {
         ScopedVariant tmp(defVar);
-        BSScript_Variable_Assign(a5, &tmp.v.q0);
+        BSScript_Variable_Assign(resultVar, &tmp.v.q0);
     }
     return (unsigned int)(bool)(ok);
 }

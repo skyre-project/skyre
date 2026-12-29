@@ -28,8 +28,8 @@ struct TreeNode {
 
 extern "C" TreeNode** DAT_14369b048;
 
-extern "C" bool sub_1415e3a50(u64 a1) {
-    if (a1 == 0xFFFFFFFFFFFFFFFFULL)
+extern "C" bool sub_1415e3a50(u64 target /* src: GUESS (low) */) {
+    if (target == 0xFFFFFFFFFFFFFFFFULL)
         return true;
 
     TreeNode* head = *g_pTreeNode;
@@ -37,7 +37,7 @@ extern "C" bool sub_1415e3a50(u64 a1) {
     TreeNode* cur = head->parent;
 
     while (!cur->isNil) {
-        if (cur->key >= a1) {
+        if (cur->key >= target) {
             best = cur;
             cur = cur->left;
         } else {
@@ -45,7 +45,7 @@ extern "C" bool sub_1415e3a50(u64 a1) {
         }
     }
 
-    if (best == head || a1 < best->key)
+    if (best == head || target < best->key)
         best = head;
 
     if (best != head)

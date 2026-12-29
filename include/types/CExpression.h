@@ -14,7 +14,7 @@ struct CExpression {
     SKD_METHOD char* InfixToPostfix(const void* input /* src: GUESS (medium) */, unsigned* inputLen /* src: GUESS (medium) */); // sub_14032e240
     SKD_METHOD __int64 GetNextToken(void* cursor__p, char* outBuf /* src: GUESS (medium) */, unsigned* outCount /* src: GUESS (medium) */, char countEnabled /* src: GUESS (medium) */, long long* counter /* src: GUESS (medium) */); // sub_14032e580
     SKD_METHOD int GetOperator(const char* query /* src: GUESS (medium) */); // sub_14032e8e0
-    SKD_METHOD double Eval(const void* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, int a7, char a8); // sub_14032e960
+    SKD_METHOD double Eval(const void* exprSource /* src: GUESS (medium) */, TESObjectREFR* refObject /* src: GUESS (medium) */, TESObjectREFR* contextRef /* src: GUESS (medium) */, Script* activeScript /* src: GUESS (medium) */, ScriptLocals* localVars /* src: GUESS (medium) */, int length /* src: GUESS (medium) */, char isLenient /* src: GUESS (medium) */); // sub_14032e960
     SKD_METHOD char* Construct_14032e200();             // sub_14032e200
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

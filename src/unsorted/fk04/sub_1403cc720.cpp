@@ -41,12 +41,12 @@ struct SlotEntry {
 };
 }
 
-extern "C" bool sub_1403cc720(_A0xf44e5ea0__InitWornVisitor* a1, void* container /* src: GUESS (medium) */, Struct_1403cc720_a3* entryObject /* src: GUESS (medium) */) {
+extern "C" bool sub_1403cc720(_A0xf44e5ea0__InitWornVisitor* visitor /* src: GUESS (medium) */, void* container /* src: GUESS (medium) */, Struct_1403cc720_a3* entryObject /* src: GUESS (medium) */) {
     (void)container;
     if (*((unsigned char*)entryObject->unk1A) != 0x29)
         return true;
 
-    Struct_1403cc720_v3* unk18 = (Struct_1403cc720_v3*)((Struct_1403cc720_a1*)a1)->unk18;
+    Struct_1403cc720_v3* unk18 = (Struct_1403cc720_v3*)((Struct_1403cc720_a1*)visitor)->unk18;
     if (!unk18)
         return true;
 

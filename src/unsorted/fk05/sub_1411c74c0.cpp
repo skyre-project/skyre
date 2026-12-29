@@ -117,15 +117,15 @@ struct IntScrapArray : ScrapAlloc, ArrayBase {
 
 }  // namespace
 
-extern "C" bool sub_1411c74c0(Struct_1411c74c0* a1) {
-    unsigned int count10 = a1->unk10;
+extern "C" bool sub_1411c74c0(Struct_1411c74c0* path /* src: GUESS (low) */) {
+    unsigned int count10 = path->unk10;
     ScrapArray arr1(count10);
-    bool res = sub_1411c6ca0(a1, &arr1);
+    bool res = sub_1411c6ca0(path, &arr1);
     if (res) {
-        unsigned int count14 = a1->unk14;
+        unsigned int count14 = path->unk14;
         IntScrapArray idxArr(count14);
 
-        for (unsigned int k = 0; k < a1->unk14; ++k) {
+        for (unsigned int k = 0; k < path->unk14; ++k) {
             ((unsigned int*)idxArr.data)[k] = k;
         }
 
@@ -173,18 +173,18 @@ extern "C" bool sub_1411c74c0(Struct_1411c74c0* a1) {
             }
         }
 
-        for (unsigned int i = 0; i < a1->unk14; ++i) {
+        for (unsigned int i = 0; i < path->unk14; ++i) {
             unsigned int idx = ((unsigned int*)idxArr.data)[i];
-            PathSmoother_ComputeTangentLengths((char*)a1, &arr1.data[idx], &arr1.data[idx + 1]);
+            PathSmoother_ComputeTangentLengths((char*)path, &arr1.data[idx], &arr1.data[idx + 1]);
         }
 
-        for (unsigned int j = 0; j < a1->unk10; ++j) {
+        for (unsigned int j = 0; j < path->unk10; ++j) {
             NodeElem* elem = &arr1.data[j];
             float s = elem->scale;
             float sz_val = s * elem->z;
             float sy_val = s * elem->y;
             float sx_val = s * elem->x;
-            char* dstBase = ((Struct_1411c74c0_unk08*)a1->unk08)->unk90;
+            char* dstBase = ((Struct_1411c74c0_unk08*)path->unk08)->unk90;
             float* dst = (float*)(dstBase + j * 0x48 + 0x38);
             dst[0] = sx_val;
             dst[1] = sy_val;

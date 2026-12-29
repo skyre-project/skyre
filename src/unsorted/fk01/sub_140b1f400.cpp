@@ -18,78 +18,78 @@ static_assert(sizeof(Struct_140b1f400_a1) == 0x60, "Struct_140b1f400_a1 layout")
 }
 
 extern "C" void sub_140b1f400(
-    Struct_140b1f400_a1* a1,
-    Struct_140aff450* a2,
-    int32_t* a3,
-    int32_t a4,
-    Opaque_140b1f400_a5* a5,
-    bool a6,
-    bool a7,
-    bool a8) {
+    Struct_140b1f400_a1* owner /* src: GUESS (low) */,
+    Struct_140aff450* descriptor /* src: GUESS (low) */,
+    int32_t* valueSlot /* src: GUESS (low) */,
+    int32_t index /* src: GUESS (low) */,
+    Opaque_140b1f400_a5* storage /* src: GUESS (low) */,
+    bool markDirty /* src: GUESS (low) */,
+    bool clampToRange /* src: GUESS (low) */,
+    bool isRead /* src: GUESS (low) */) {
     int32_t val;
-    switch ((uint8_t)a2->unk22) {
+    switch ((uint8_t)descriptor->unk22) {
     case 1:
-        if (a8) {
-            *a3 = *reinterpret_cast<uint8_t*>(a5) != 0;
+        if (isRead) {
+            *valueSlot = *reinterpret_cast<uint8_t*>(storage) != 0;
         } else {
-            bool newVal = (*a3 != 0);
-            uint8_t oldVal = *reinterpret_cast<uint8_t*>(a5);
-            *reinterpret_cast<bool*>(a5) = newVal;
-            if (a6) {
+            bool newVal = (*valueSlot != 0);
+            uint8_t oldVal = *reinterpret_cast<uint8_t*>(storage);
+            *reinterpret_cast<bool*>(storage) = newVal;
+            if (markDirty) {
                 if ((oldVal != 0) != newVal)
-                    a1->unk5C = 1;
+                    owner->unk5C = 1;
             }
         }
         return;
 
     case 3:
     case 4:
-        if (a8) {
-            val = *reinterpret_cast<int8_t*>(a5);
+        if (isRead) {
+            val = *reinterpret_cast<int8_t*>(storage);
             break;
         }
-        *reinterpret_cast<uint8_t*>(a5) = *a3;
+        *reinterpret_cast<uint8_t*>(storage) = *valueSlot;
         return;
 
     case 5:
     case 6:
-        if (a8) {
-            val = *reinterpret_cast<int16_t*>(a5);
+        if (isRead) {
+            val = *reinterpret_cast<int16_t*>(storage);
             break;
         }
-        *reinterpret_cast<uint16_t*>(a5) = *a3;
+        *reinterpret_cast<uint16_t*>(storage) = *valueSlot;
         return;
 
     case 7:
     case 8:
-        if (a8) {
-            val = *reinterpret_cast<int32_t*>(a5);
+        if (isRead) {
+            val = *reinterpret_cast<int32_t*>(storage);
             break;
         }
-        *reinterpret_cast<int32_t*>(a5) = *a3;
+        *reinterpret_cast<int32_t*>(storage) = *valueSlot;
         return;
 
     case 11:
-        if (a8) {
-            val = *reinterpret_cast<float*>(a5);
+        if (isRead) {
+            val = *reinterpret_cast<float*>(storage);
             break;
         }
-        *reinterpret_cast<float*>(a5) = *a3;
+        *reinterpret_cast<float*>(storage) = *valueSlot;
         return;
 
     default:
         return;
     }
 
-    if (a7) {
-        int32_t maxVal = ((int32_t*)a1->unk48)[a4];
-        int32_t minVal = ((int32_t*)a1->unk40)[a4];
+    if (clampToRange) {
+        int32_t maxVal = ((int32_t*)owner->unk48)[index];
+        int32_t minVal = ((int32_t*)owner->unk40)[index];
         if (val < minVal) {
-            *a3 = minVal;
+            *valueSlot = minVal;
             return;
         }
         if (val > maxVal)
             val = maxVal;
     }
-    *a3 = val;
+    *valueSlot = val;
 }

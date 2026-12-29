@@ -94,21 +94,21 @@ __forceinline int WriteBool(Stream* s, bool val) {
 
 }  // namespace
 
-extern "C" int sub_1414c3be0(Array* a1, SaveCtx* a2) {
-    uint32_t count = a1->size;
+extern "C" int sub_1414c3be0(Array* entries /* src: GUESS (medium) */, SaveCtx* saveCtx /* src: GUESS (medium) */) {
+    uint32_t count = entries->size;
     if (!count)
         return 1;
 
-    Entry* it = a1->data;
+    Entry* it = entries->data;
     Entry* end = it + count;
     if (it == end)
         return 1;
 
-    bool ok = a2->ok;
+    bool ok = saveCtx->ok;
     for (;;) {
         if (ok) {
-            Stream* s = a2->stream;
-            Opaque_1414c3be0_ctx8* ctx8 = (Opaque_1414c3be0_ctx8*)a2->unk8;
+            Stream* s = saveCtx->stream;
+            Opaque_1414c3be0_ctx8* ctx8 = (Opaque_1414c3be0_ctx8*)saveCtx->unk8;
             int err = WriteDword(s, it->key->unk80);
             BSScript__Internal__IFuncCallQuery* val = (BSScript__Internal__IFuncCallQuery*)it->val;
             if (!err && !WriteBool(s, val != nullptr) && (!val || BSScript_Internal_IFuncCallQuery_WriteQuery(val, s, ctx8))) {
@@ -119,7 +119,7 @@ extern "C" int sub_1414c3be0(Array* a1, SaveCtx* a2) {
         } else {
             ok = false;
         }
-        a2->ok = ok;
+        saveCtx->ok = ok;
         int res = (unsigned char)ok;
         if (res != 1)
             return res;

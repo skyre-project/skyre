@@ -105,7 +105,7 @@ struct TargetObj {
 
 }  // namespace
 
-extern "C" TargetObj* sub_141246fa0(TargetObj* a1, const TargetObj* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) TargetObj(*a2);
+extern "C" TargetObj* sub_141246fa0(TargetObj* dest /* src: GUESS (high) */, const TargetObj* src /* src: GUESS (high) */) {
+    __assume(dest != nullptr);
+    return new (dest) TargetObj(*src);
 }

@@ -1,7 +1,7 @@
 // name: MapEnumToOrdinal  // src: GUESS (confidence: low) (switch maps 0..11 to 1..12, default returns 12; shape only, no caller names)
 // Maps enum values 0..11 (and default) to 1..12 via a switch jump table.
-extern "C" int sub_1412b43b0(int a1) {
-    switch (a1) {
+extern "C" int sub_1412b43b0(int kind /* src: GUESS (medium) */) {
+    switch (kind) {
     case 0:
         return 1;
     case 1:

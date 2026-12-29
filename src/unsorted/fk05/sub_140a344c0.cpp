@@ -47,15 +47,16 @@ struct Variant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a344c0(NativeFunction1* a1, int* a2, Opaque_140a344c0_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int tag = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned long long arg0 = sub_1409fdfd0((unsigned long long*)a6, 0, tag);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140a344c0(NativeFunction1* nativeFunction /* src: GUESS (low) */, int* baseVar /* src: GUESS (low) */, Opaque_140a344c0_a3* vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariable /* src: GUESS (low) */, BSScript__StackFrame* frame /* src: GUESS (low) */) {
+    unsigned int tag = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    unsigned long long payload = sub_1409fdfd0((unsigned long long*)frame, 0, tag);
     void (*fn)(void*, unsigned int, __int64, unsigned long long) =
-        *(void (**)(void*, unsigned int, __int64, unsigned long long))(&a1->stub);
+        *(void (**)(void*, unsigned int, __int64, unsigned long long))(&nativeFunction->stub);
     bool res = true;
-    __int64 target = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(a2);
+    __int64 target = BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(baseVar);
     if (target) {
-        fn(a3, a4, target, arg0);
+        fn(vm, stackId, target, payload);
     } else {
         res = false;
     }
@@ -72,7 +73,7 @@ extern "C" unsigned int sub_140a344c0(NativeFunction1* a1, int* a2, Opaque_140a3
 
     {
         Variant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-        BSScript_Variable_Assign(a5, &tmp.type);
+        BSScript_Variable_Assign(outVariable, &tmp.type);
     }
 
     return (unsigned int)(bool)(res);

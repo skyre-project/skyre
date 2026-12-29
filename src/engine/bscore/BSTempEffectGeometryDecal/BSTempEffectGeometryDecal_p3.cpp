@@ -252,6 +252,7 @@ struct FixedStrTemp {
 }
 
 // sub_1404ab410  name: BSTempEffectGeometryDecal::DecalProjection  // src: FO4_PDB (?DecalProjection@BSTempEffectGeometryDecal@@QEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 21.1, gap 21.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404ab410: decal geometry extraction, skinning, clipping, and BSDynamicTriShape creation
 void BSTempEffectGeometryDecal::DecalProjection() {
     SKD_FN(1404ab410);
@@ -262,44 +263,44 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     if (((u64(__fastcall*)(char*))(*(const BSGeometry_vtbl**)attachedGeom)->AsDynamicTriShape)((char*)attachedGeom) != 0)  // class: GUESS (confidence: medium) (read, not recorded)
         return;
 
-    NiSkinInstance* v3 = this->attachedGeometry->skinInstance;
-    Opaque_1404ab410_skinInstance* skinInstance = (Opaque_1404ab410_skinInstance*)v3->boneMatrices;  // src: GUESS (medium)
+    NiSkinInstance* skinBinding = this->attachedGeometry->skinInstance;
+    Opaque_1404ab410_skinInstance* skinInstance = (Opaque_1404ab410_skinInstance*)skinBinding->boneMatrices;  // src: GUESS (medium)
     if (!skinInstance)
         return;
 
-    Struct_1404ab410_v4* v4 = (Struct_1404ab410_v4*)v3;
-    if (((char*(__fastcall*)(u64*))(*(const NiSkinInstance_vtbl**)v3)->GetRTTI)((u64*)v3) != BSDismemberSkinInstance_ms_RTTI)  // class: GUESS (confidence: medium) (read, not recorded)
-        v4 = nullptr;
+    Struct_1404ab410_v4* dismemberInstance = (Struct_1404ab410_v4*)skinBinding;
+    if (((char*(__fastcall*)(u64*))(*(const NiSkinInstance_vtbl**)skinBinding)->GetRTTI)((u64*)skinBinding) != BSDismemberSkinInstance_ms_RTTI)  // class: GUESS (confidence: medium) (read, not recorded)
+        dismemberInstance = nullptr;
 
-    NiSkinPartition* v5 = v3->skinPartition;
-    uint32_t numPartitions = v5->numPartitions;  // src: GUESS (medium)
+    NiSkinPartition* partitionSet = skinBinding->skinPartition;
+    uint32_t numPartitions = partitionSet->numPartitions;  // src: GUESS (medium)
 
     BSGeometry* src38 = this->attachedGeometry;
-    __m128 r01 = _mm_loadu_ps((const float*)&src38->world);
-    __m128 r12 = _mm_loadu_ps(&src38->world.rotate.entry[1][1]);
-    float m22 = src38->world.rotate.entry[2][2];
+    __m128 worldRowA = _mm_loadu_ps((const float*)&src38->world);
+    __m128 worldRowB = _mm_loadu_ps(&src38->world.rotate.entry[1][1]);
+    float worldZz = src38->world.rotate.entry[2][2];
 
-    float m00 = _mm_cvtss_f32(r01);
-    float m01 = _mm_cvtss_f32(_mm_shuffle_ps(r01, r01, 0x55));
-    float m02 = _mm_cvtss_f32(_mm_shuffle_ps(r01, r01, 0xaa));
-    float m10 = _mm_cvtss_f32(_mm_shuffle_ps(r01, r01, 0xff));
-    float m11 = _mm_cvtss_f32(r12);
-    float m12 = _mm_cvtss_f32(_mm_shuffle_ps(r12, r12, 0x55));
-    float m20 = _mm_cvtss_f32(_mm_shuffle_ps(r12, r12, 0xaa));
-    float m21 = _mm_cvtss_f32(_mm_shuffle_ps(r12, r12, 0xff));
+    float worldXx = _mm_cvtss_f32(worldRowA);
+    float worldXy = _mm_cvtss_f32(_mm_shuffle_ps(worldRowA, worldRowA, 0x55));
+    float worldXz = _mm_cvtss_f32(_mm_shuffle_ps(worldRowA, worldRowA, 0xaa));
+    float worldYx = _mm_cvtss_f32(_mm_shuffle_ps(worldRowA, worldRowA, 0xff));
+    float worldYy = _mm_cvtss_f32(worldRowB);
+    float worldYz = _mm_cvtss_f32(_mm_shuffle_ps(worldRowB, worldRowB, 0x55));
+    float worldZx = _mm_cvtss_f32(_mm_shuffle_ps(worldRowB, worldRowB, 0xaa));
+    float worldZy = _mm_cvtss_f32(_mm_shuffle_ps(worldRowB, worldRowB, 0xff));
 
     float inv[9];
-    inv[0] = (m11 * m22) - (m21 * m12);
-    inv[1] = (m02 * m21) - (m01 * m22);
-    inv[2] = (m01 * m12) - (m02 * m11);
-    inv[3] = (m20 * m12) - (m10 * m22);
-    inv[4] = (m00 * m22) - (m20 * m02);
-    inv[5] = (m10 * m02) - (m00 * m12);
-    inv[6] = (m10 * m21) - (m20 * m11);
-    inv[7] = (m20 * m01) - (m00 * m21);
-    inv[8] = (m00 * m11) - (m10 * m01);
+    inv[0] = (worldYy * worldZz) - (worldZy * worldYz);
+    inv[1] = (worldXz * worldZy) - (worldXy * worldZz);
+    inv[2] = (worldXy * worldYz) - (worldXz * worldYy);
+    inv[3] = (worldZx * worldYz) - (worldYx * worldZz);
+    inv[4] = (worldXx * worldZz) - (worldZx * worldXz);
+    inv[5] = (worldYx * worldXz) - (worldXx * worldYz);
+    inv[6] = (worldYx * worldZy) - (worldZx * worldYy);
+    inv[7] = (worldZx * worldXy) - (worldXx * worldZy);
+    inv[8] = (worldXx * worldYy) - (worldYx * worldXy);
 
-    float det = (m01 * inv[3] + m00 * inv[0]) + (m02 * inv[6]);
+    float det = (worldXy * inv[3] + worldXx * inv[0]) + (worldXz * inv[6]);
     float absDet = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(det), kMask_AllA));
     if (absDet > kFloat_1em6_copy2) {
         float invDet = kFloat_1_copy10 / det;
@@ -307,57 +308,57 @@ void BSTempEffectGeometryDecal::DecalProjection() {
             inv[i] *= invDet;
     }
 
-    float a00 = this->rotation.entry[0][0];
-    float a01 = this->rotation.entry[0][1];
-    float a02 = this->rotation.entry[0][2];
-    float a10 = this->rotation.entry[1][0];
-    float a11 = this->rotation.entry[1][1];
-    float a12 = this->rotation.entry[1][2];
-    float a20 = this->rotation.entry[2][0];
-    float a21 = this->rotation.entry[2][1];
-    float a22 = this->rotation.entry[2][2];
+    float localXx = this->rotation.entry[0][0];
+    float localXy = this->rotation.entry[0][1];
+    float localXz = this->rotation.entry[0][2];
+    float localYx = this->rotation.entry[1][0];
+    float localYy = this->rotation.entry[1][1];
+    float localYz = this->rotation.entry[1][2];
+    float localZx = this->rotation.entry[2][0];
+    float localZy = this->rotation.entry[2][1];
+    float localZz = this->rotation.entry[2][2];
 
-    float o00 = (inv[1] * a10 + inv[0] * a00) + inv[2] * a20;
-    float o10 = (inv[3] * a00 + inv[4] * a10) + inv[5] * a20;
-    float o20 = (inv[6] * a00 + inv[7] * a10) + inv[8] * a20;
+    float outXx = (inv[1] * localYx + inv[0] * localXx) + inv[2] * localZx;
+    float outYx = (inv[3] * localXx + inv[4] * localYx) + inv[5] * localZx;
+    float outZx = (inv[6] * localXx + inv[7] * localYx) + inv[8] * localZx;
 
-    float o01 = (inv[1] * a11 + inv[0] * a01) + inv[2] * a21;
-    float o11 = (inv[3] * a01 + inv[4] * a11) + inv[5] * a21;
-    float o21 = (inv[6] * a01 + inv[7] * a11) + inv[8] * a21;
+    float outXy = (inv[1] * localYy + inv[0] * localXy) + inv[2] * localZy;
+    float outYy = (inv[3] * localXy + inv[4] * localYy) + inv[5] * localZy;
+    float outZy = (inv[6] * localXy + inv[7] * localYy) + inv[8] * localZy;
 
-    float o02 = (inv[1] * a12 + inv[0] * a02) + inv[2] * a22;
-    float o12 = (inv[3] * a02 + inv[4] * a12) + inv[5] * a22;
-    float o22 = (inv[6] * a02 + inv[7] * a12) + inv[8] * a22;
+    float outXz = (inv[1] * localYz + inv[0] * localXz) + inv[2] * localZz;
+    float outYz = (inv[3] * localXz + inv[4] * localYz) + inv[5] * localZz;
+    float outZz = (inv[6] * localXz + inv[7] * localYz) + inv[8] * localZz;
 
-    this->rotation.entry[0][0] = o00;
-    this->rotation.entry[0][1] = o01;
-    this->rotation.entry[0][2] = o02;
-    this->rotation.entry[1][0] = o10;
-    this->rotation.entry[1][1] = o11;
-    this->rotation.entry[1][2] = o12;
-    this->rotation.entry[2][0] = o20;
-    this->rotation.entry[2][1] = o21;
-    this->rotation.entry[2][2] = o22;
+    this->rotation.entry[0][0] = outXx;
+    this->rotation.entry[0][1] = outXy;
+    this->rotation.entry[0][2] = outXz;
+    this->rotation.entry[1][0] = outYx;
+    this->rotation.entry[1][1] = outYy;
+    this->rotation.entry[1][2] = outYz;
+    this->rotation.entry[2][0] = outZx;
+    this->rotation.entry[2][1] = outZy;
+    this->rotation.entry[2][2] = outZz;
 
-    u64* prop2 = (u64*)v3->skinData;
-    u64* v45 = (u64*)*(u64*)&((NiSkinData*)prop2)->boneData;
-    if (!v45 || !*(u64*)&((Struct_1404ab410_v45*)v45)->unk48)
+    u64* prop2 = (u64*)skinBinding->skinData;
+    u64* skinBones = (u64*)*(u64*)&((NiSkinData*)prop2)->boneData;
+    if (!skinBones || !*(u64*)&((Struct_1404ab410_v45*)skinBones)->unk48)
         return;
 
-    uint32_t numVerts = v5->vertexCount;  // src: GUESS (medium)
+    uint32_t numVerts = partitionSet->vertexCount;  // src: GUESS (medium)
     uint16_t totalTris = 0;
     bool anyActive = false;
 
     bool* partActive = (bool*)ScrapAlloc(numPartitions);  // src: GUESS (medium)
-    Struct_1404ab410_partitions* partitions = (Struct_1404ab410_partitions*)v5->partitions.unk00;
+    Struct_1404ab410_partitions* partitions = (Struct_1404ab410_partitions*)partitionSet->partitions.unk00;
 
     if (numPartitions) {
         u64 off4 = 0;
         uint16_t* pTriCount = (uint16_t*)&partitions->unk3A;
         for (uint32_t i = 0; i < numPartitions; ++i) {
             uint8_t active = 1;
-            if (v4) {
-                active = *(uint8_t*)(v4->unk90 + off4);
+            if (dismemberInstance) {
+                active = *(uint8_t*)(dismemberInstance->unk90 + off4);
             }
             if (active) {
                 anyActive = true;
@@ -491,18 +492,18 @@ void BSTempEffectGeometryDecal::DecalProjection() {
             uint16_t nextVertIdx = 0;
 
             for (uint32_t i = 0; i < curIndices; i += 3) {
-                uint16_t i0 = idxBuf[i + 0];
-                uint16_t i1 = idxBuf[i + 1];
-                uint16_t i2 = idxBuf[i + 2];
+                uint16_t firstVert = idxBuf[i + 0];
+                uint16_t secondVert = idxBuf[i + 1];
+                uint16_t thirdVert = idxBuf[i + 2];
 
-                __m128 p0 = _mm_loadu_ps(&posBuf[i0 * 4]);
-                __m128 p1 = _mm_loadu_ps(&posBuf[i1 * 4]);
-                __m128 p2 = _mm_loadu_ps(&posBuf[i2 * 4]);
+                __m128 firstPos = _mm_loadu_ps(&posBuf[firstVert * 4]);
+                __m128 secondPos = _mm_loadu_ps(&posBuf[secondVert * 4]);
+                __m128 thirdPos = _mm_loadu_ps(&posBuf[thirdVert * 4]);
 
-                __m128 d1 = _mm_sub_ps(p1, p0);
-                __m128 d2 = _mm_sub_ps(p2, p0);
-                __m128 d1s = _mm_shuffle_ps(d1, d1, 0xc9);
-                __m128 d2s = _mm_shuffle_ps(d2, d2, 0xd2);
+                __m128 firstEdge = _mm_sub_ps(secondPos, firstPos);
+                __m128 secondEdge = _mm_sub_ps(thirdPos, firstPos);
+                __m128 d1s = _mm_shuffle_ps(firstEdge, firstEdge, 0xc9);
+                __m128 d2s = _mm_shuffle_ps(secondEdge, secondEdge, 0xd2);
                 __m128 cross = _mm_sub_ps(
                     _mm_mul_ps(d2s, d1s),
                     _mm_mul_ps(_mm_shuffle_ps(d1s, d1s, 0xc9), _mm_shuffle_ps(d2s, d2s, 0xd2)));
@@ -512,36 +513,36 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                 __m128 dotV = _mm_set1_ps(dot);
 
                 if ((_mm_movemask_ps(_mm_cmplt_ps(dotV, _mm_setzero_ps())) & 7) == 7) {
-                    __m128 u2 = _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)&uvwBuf[i2 * 3]), _mm_set_ss(uvwBuf[i2 * 3 + 2]));
-                    __m128 u1 = _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)&uvwBuf[i1 * 3]), _mm_set_ss(uvwBuf[i1 * 3 + 2]));
-                    __m128 u0 = _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)&uvwBuf[i0 * 3]), _mm_set_ss(uvwBuf[i0 * 3 + 2]));
+                    __m128 thirdUvw = _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)&uvwBuf[thirdVert * 3]), _mm_set_ss(uvwBuf[thirdVert * 3 + 2]));
+                    __m128 secondUvw = _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)&uvwBuf[secondVert * 3]), _mm_set_ss(uvwBuf[secondVert * 3 + 2]));
+                    __m128 firstUvw = _mm_movelh_ps(_mm_loadl_pi(_mm_setzero_ps(), (const __m64*)&uvwBuf[firstVert * 3]), _mm_set_ss(uvwBuf[firstVert * 3 + 2]));
 
-                    if (BSTempEffectGeometryDecal_TriangleIntersectsDecal(&u0, &u1, &u2)) {
-                        uint16_t r0 = remapBuf[i0];
-                        if (r0 == 0xffff) {
+                    if (BSTempEffectGeometryDecal_TriangleIntersectsDecal(&firstUvw, &secondUvw, &thirdUvw)) {
+                        uint16_t mappedFirst = remapBuf[firstVert];
+                        if (mappedFirst == 0xffff) {
                             ++outVertCount;
-                            remapBuf[i0] = nextVertIdx;
+                            remapBuf[firstVert] = nextVertIdx;
                             outIdxBuf[outIdxCount++] = nextVertIdx++;
                         } else {
-                            outIdxBuf[outIdxCount++] = r0;
+                            outIdxBuf[outIdxCount++] = mappedFirst;
                         }
 
-                        uint16_t r1 = remapBuf[i1];
-                        if (r1 == 0xffff) {
+                        uint16_t mappedSecond = remapBuf[secondVert];
+                        if (mappedSecond == 0xffff) {
                             ++outVertCount;
-                            remapBuf[i1] = nextVertIdx;
+                            remapBuf[secondVert] = nextVertIdx;
                             outIdxBuf[outIdxCount++] = nextVertIdx++;
                         } else {
-                            outIdxBuf[outIdxCount++] = r1;
+                            outIdxBuf[outIdxCount++] = mappedSecond;
                         }
 
-                        uint16_t r2 = remapBuf[i2];
-                        if (r2 == 0xffff) {
+                        uint16_t mappedThird = remapBuf[thirdVert];
+                        if (mappedThird == 0xffff) {
                             ++outVertCount;
-                            remapBuf[i2] = nextVertIdx;
+                            remapBuf[thirdVert] = nextVertIdx;
                             outIdxBuf[outIdxCount++] = nextVertIdx++;
                         } else {
-                            outIdxBuf[outIdxCount++] = r2;
+                            outIdxBuf[outIdxCount++] = mappedThird;
                         }
                     }
                 }

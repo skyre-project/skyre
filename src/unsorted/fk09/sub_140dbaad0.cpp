@@ -46,18 +46,19 @@ extern "C" bool IsLeapYear_bd660(int year);  // 140dbd660
 
 extern "C" int DAT_141a34d80[2][12];
 
-extern "C" void sub_140dbaad0(Struct_140db9d40* a1) {
-    if (!GASFnCall_CheckThisPtr((GASFnCall*)a1, 0x23)) {
-        GASFnCall_ThisPtrError(a1, "Date", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140dbaad0(Struct_140db9d40* call /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((GASFnCall*)call, 0x23)) {
+        GASFnCall_ThisPtrError(call, "Date", 0, 0);
         return;
     }
 
-    GASDateObj* obj = (GASDateObj*)a1->unk10;
-    if (a1->unk38 >= 1) {
-        Val* arg0 = (Val*)GASFnCall_Arg(a1, 0);
-        int month = GASValue_ToNumber(arg0, (GASEnvironment*)a1->unk30);
-        GASDateProto_DateGetDate(a1);
-        int curDay = GASValue_ToNumber(a1->unk08, (GASEnvironment*)a1->unk30);
+    GASDateObj* obj = (GASDateObj*)call->unk10;
+    if (call->unk38 >= 1) {
+        Val* firstSlot = (Val*)GASFnCall_Arg(call, 0);
+        int month = GASValue_ToNumber(firstSlot, (GASEnvironment*)call->unk30);
+        GASDateProto_DateGetDate(call);
+        int curDay = GASValue_ToNumber(call->unk08, (GASEnvironment*)call->unk30);
 
         GASDate* d = obj ? &obj->d : (GASDate*)0x20;
         int prevDays = 0;
@@ -77,7 +78,7 @@ extern "C" void sub_140dbaad0(Struct_140db9d40* a1) {
         d->day = newDay;
         d->time += 86400000LL * (int64_t)(newDay - oldDay);
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)a1->unk08;
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->unk08;
         GASValue_DropRefs(res);
         res->unk00 = 0;
     }

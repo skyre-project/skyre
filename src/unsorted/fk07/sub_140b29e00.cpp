@@ -37,39 +37,40 @@ __forceinline float sse_min(float a, float b) {
 }
 }
 
-extern "C" void sub_140b29e00(Struct_140b29e00_a1* object /* src: GUESS (low) */, Struct_140b29e00_a2* sequence /* src: GUESS (medium) */, long long* a3) {
-    float v8;
-    float v9;
-    hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(object, &v9, &v8);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140b29e00(Struct_140b29e00_a1* object /* src: GUESS (low) */, Struct_140b29e00_a2* sequence /* src: GUESS (medium) */, long long* resultRecord /* src: GUESS (low) */) {
+    float blendOutDuration;
+    float blendInDuration;
+    hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(object, &blendInDuration, &blendOutDuration);
 
     float t = -1.0f;
     switch ((int)(signed char)object->unk8D) {
     case 0:
-        if (v9 == 0.0f) {
-            hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, 1.0f, a3);
+        if (blendInDuration == 0.0f) {
+            hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, 1.0f, resultRecord);
             return;
         }
-        t = sse_min(object->unk78 / v9, 1.0f);
+        t = sse_min(object->unk78 / blendInDuration, 1.0f);
         break;
     case 1:
         break;
     default:
-        if (v8 == 0.0f) {
+        if (blendOutDuration == 0.0f) {
             t = sse_max(1.0f, 0.0f);
         } else {
             float diff = sse_max(object->unk7C - object->unk78, 0.0f);
-            t = sse_max(diff / v8, 0.0f);
+            t = sse_max(diff / blendOutDuration, 0.0f);
         }
         break;
     }
 
     if (t != -1.0f) {
-        hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, t, a3);
+        hkbGeneratorOutput_Blend(sequence->unk00, sequence->unk08, t, resultRecord);
         return;
     }
 
     long long* first = (long long*)sequence->unk00;
-    if (a3 != first) {
-        CopyRecordDataPlanes_Thunk(first, a3);
+    if (resultRecord != first) {
+        CopyRecordDataPlanes_Thunk(first, resultRecord);
     }
 }

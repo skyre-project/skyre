@@ -126,7 +126,7 @@ extern "C" void* sub_140b3b520(void* self);
 extern "C" char* hkpListShape_ctor_3ffa0(char* a1, char* a2, int a3, int a4);  // 140b3ffa0
 extern "C" char* hkpCollectionCollectionAgent3_process(const CollInput* a1, void* a2, char* a3, void* a4, void* a5);  // 140c33280
 
-extern "C" char* sub_140c345b0(const CollInput* a1, Opaque_140c345b0_a2* a2, Opaque_140c345b0_a3* a3, Opaque_140c345b0_a4* a4, Opaque_140c345b0_a5* a5) {
+extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */, Opaque_140c345b0_a2* outList /* src: GUESS (low) */, Opaque_140c345b0_a3* cachePtr /* src: GUESS (low) */, Opaque_140c345b0_a4* scratchA /* src: GUESS (low) */, Opaque_140c345b0_a5* scratchB /* src: GUESS (low) */) {
     Struct_140c345b0_tls* tls = (Struct_140c345b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c345b0_cur* cur = (Struct_140c345b0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -136,19 +136,19 @@ extern "C" char* sub_140c345b0(const CollInput* a1, Opaque_140c345b0_a2* a2, Opa
         tls->unk08 = (uint64_t)cur + 0x10;
     }
 
-    const u64* body0 = (u64*)a1->bodyA;
+    const u64* body0 = (u64*)collData->bodyA;
     CollInput localInput;
     localInput.bodyA = body0;
-    localInput.f08 = a1->f08;
-    localInput.bodyB = a1->bodyB;
-    localInput.f18 = a1->f18;
-    localInput.f20 = a1->f20;
-    localInput.f30 = a1->f30;
-    localInput.f40 = a1->f40;
-    localInput.f50 = a1->f50;
-    localInput.f60 = a1->f60;
-    localInput.f70 = a1->f70;
-    localInput.f80 = a1->f80;
+    localInput.f08 = collData->f08;
+    localInput.bodyB = collData->bodyB;
+    localInput.f18 = collData->f18;
+    localInput.f20 = collData->f20;
+    localInput.f30 = collData->f30;
+    localInput.f40 = collData->f40;
+    localInput.f50 = collData->f50;
+    localInput.f60 = collData->f60;
+    localInput.f70 = collData->f70;
+    localInput.f80 = collData->f80;
 
     uint64_t shapePtr = *body0;
 
@@ -172,7 +172,7 @@ extern "C" char* sub_140c345b0(const CollInput* a1, Opaque_140c345b0_a2* a2, Opa
     ShapeContainer container;
     Opaque_140c345b0_newShape* newShape = (Opaque_140c345b0_newShape*)hkpListShape_ctor_3ffa0((char*)&container, (char*)&shapePtr, 1, 0);
 
-    const Struct_140c345b0_origBody* origBody = (Struct_140c345b0_origBody*)a1->bodyA;
+    const Struct_140c345b0_origBody* origBody = (Struct_140c345b0_origBody*)collData->bodyA;
     if ((const uint64_t)origBody->unk18 == 0) {
         const __m128* srcTf = (const __m128*)&origBody->unk30[0];
         tempBody.transform[0] = _mm_loadu_ps((const float*)&srcTf[0]);
@@ -188,7 +188,7 @@ extern "C" char* sub_140c345b0(const CollInput* a1, Opaque_140c345b0_a2* a2, Opa
     localInput.bodyB = origBody;
     tempBody.shapeKey = 0xFFFFFFFF;
 
-    char* result = hkpCollectionCollectionAgent3_process(&localInput, a2, (char*)a3, a4, a5);
+    char* result = hkpCollectionCollectionAgent3_process(&localInput, outList, (char*)cachePtr, scratchA, scratchB);
 
     int cap = container.arr.capAndFlags & 0x3FFFFFFF;
     if (container.arr.capAndFlags < 0) {

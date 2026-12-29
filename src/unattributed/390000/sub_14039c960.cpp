@@ -28,6 +28,7 @@ struct Obj39C960 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14039c960(const Obj39C960* lhs /* src: GUESS (low) */, const Obj39C960* rhs /* src: GUESS (low) */) {
     uint32_t nElems = lhs->numElems;  // src: GUESS (medium)
     bool diff = false;  // src: GUESS (medium)
@@ -35,9 +36,9 @@ extern "C" bool sub_14039c960(const Obj39C960* lhs /* src: GUESS (low) */, const
         for (uint32_t i = 0; i < nElems; ++i) {  // src: GUESS (medium)
             if (diff)
                 break;
-            const Elem38* e2 = &rhs->elems[i];  // src: GUESS (medium)
-            const Elem38* e1 = &lhs->elems[i];  // src: GUESS (medium)
-            diff = e1->w0 != e2->w0 || e1->w1 != e2->w1 || e1->w2 != e2->w2 || e1->b6 != e2->b6 || e2->f[0] != e1->f[0] || e2->f[1] != e1->f[1] || e2->f[2] != e1->f[2] || e2->f[3] != e1->f[3] || e2->f[4] != e1->f[4] || e2->f[5] != e1->f[5] || e2->f[6] != e1->f[6] || e2->f[7] != e1->f[7] || e2->f[8] != e1->f[8] || e2->f[9] != e1->f[9] || e2->f[10] != e1->f[10] || e2->f[11] != e1->f[11];
+            const Elem38* rightElem = &rhs->elems[i];  // src: GUESS (medium)
+            const Elem38* leftElem = &lhs->elems[i];  // src: GUESS (medium)
+            diff = leftElem->w0 != rightElem->w0 || leftElem->w1 != rightElem->w1 || leftElem->w2 != rightElem->w2 || leftElem->b6 != rightElem->b6 || rightElem->f[0] != leftElem->f[0] || rightElem->f[1] != leftElem->f[1] || rightElem->f[2] != leftElem->f[2] || rightElem->f[3] != leftElem->f[3] || rightElem->f[4] != leftElem->f[4] || rightElem->f[5] != leftElem->f[5] || rightElem->f[6] != leftElem->f[6] || rightElem->f[7] != leftElem->f[7] || rightElem->f[8] != leftElem->f[8] || rightElem->f[9] != leftElem->f[9] || rightElem->f[10] != leftElem->f[10] || rightElem->f[11] != leftElem->f[11];
         }
     } else {
         diff = true;

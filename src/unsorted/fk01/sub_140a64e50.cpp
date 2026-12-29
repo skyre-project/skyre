@@ -78,41 +78,42 @@ __forceinline unsigned int GetRawType(const unsigned int* var) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a64e50(NativeFunction2* a1, int* a2, Opaque_140a64e50_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned int count = a6->size;
-    bool arg0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140a64e50(NativeFunction2* boundFunction /* src: GUESS (medium) */, int* targetVar /* src: GUESS (medium) */, Opaque_140a64e50_a3* callContext /* src: GUESS (medium) */, unsigned int typeId /* src: GUESS (medium) */, unsigned long long* resultVar /* src: GUESS (medium) */, BSScript__StackFrame* callFrame /* src: GUESS (medium) */) {
+    unsigned int base = BSScript_Stack_GetPageForFrame(callFrame->parent, callFrame);
+    unsigned int count = callFrame->size;
+    bool firstFlag;
     if (count != 0) {
-        Struct_140a64e50_v* v = (Struct_140a64e50_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, base);
+        Struct_140a64e50_v* v = (Struct_140a64e50_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, 0, base);
         if (GetRawType((const unsigned int*)v) == 5u) {
-            arg0 = v->unk08 != 0;
-            count = a6->size;
+            firstFlag = v->unk08 != 0;
+            count = callFrame->size;
         } else {
-            arg0 = false;
-            count = a6->size;
+            firstFlag = false;
+            count = callFrame->size;
         }
     } else {
-        arg0 = false;
+        firstFlag = false;
     }
 
-    bool arg1;
+    bool secondFlag;
     if (count > 1u) {
-        Struct_140a64e50_v* v = (Struct_140a64e50_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)1, base);
+        Struct_140a64e50_v* v = (Struct_140a64e50_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, (void*)1, base);
         if (GetRawType((const unsigned int*)v) == 5u) {
-            arg1 = v->unk08 != 0;
+            secondFlag = v->unk08 != 0;
         } else {
-            arg1 = false;
+            secondFlag = false;
         }
     } else {
-        arg1 = false;
+        secondFlag = false;
     }
 
     typedef void (*CallbackFn)(void*, unsigned int, long long, unsigned int, bool);
-    CallbackFn fn = (CallbackFn)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    CallbackFn fn = (CallbackFn)boundFunction->stub;  // src: GUESS (confidence: low) (read off the code: member none)
     bool ok = true;
-    long long obj = BSScript_TypeTraits_TESWeather_ExtractFromVariable(a2);
+    long long obj = BSScript_TypeTraits_TESWeather_ExtractFromVariable(targetVar);
     if (obj) {
-        fn(a3, a4, obj, arg0, arg1);
+        fn(callContext, typeId, obj, firstFlag, secondFlag);
     } else {
         ok = false;
     }
@@ -130,7 +131,7 @@ extern "C" unsigned int sub_140a64e50(NativeFunction2* a1, int* a2, Opaque_140a6
 
     {
         Variant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-        BSScript_Variable_Assign(a5, &tmp.type);
+        BSScript_Variable_Assign(resultVar, &tmp.type);
     }
 
     return (unsigned int)(bool)(ok);

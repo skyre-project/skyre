@@ -10,6 +10,6 @@ struct Opaque_140d8e980_a1;
 // the second argument is passed on as the full register value, so it is declared 64-bit; src: GUESS (medium) (rdx is not written by the thunk)
 extern "C" void* GFxEditTextCharacter_delete(Opaque_140d8e980_a1* a1, unsigned long long a2);
 
-extern "C" void* sub_140d8e540(Opaque_140d8e540_a1* a1 /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (medium) (passed through unchanged, rdx is not written) */) {
-    return GFxEditTextCharacter_delete((Opaque_140d8e980_a1*)((char*)a1 - 0x98), a2);
+extern "C" void* sub_140d8e540(Opaque_140d8e540_a1* subobject /* src: GUESS (high) */, unsigned long long deleteFlags /* src: GUESS (medium) (passed through unchanged, rdx is not written) */) {
+    return GFxEditTextCharacter_delete((Opaque_140d8e980_a1*)((char*)subobject - 0x98), deleteFlags);
 }

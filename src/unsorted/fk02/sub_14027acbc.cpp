@@ -3,6 +3,6 @@
 #include "types/TESObjectACTI.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectACTI* sub_14027acbc(BGSKeywordForm* a1, char a2) {
-    return (TESObjectACTI*)SKD_DERIVED(TESObjectACTI, a1)->DeletingDtor(a2);
+extern "C" TESObjectACTI* sub_14027acbc(BGSKeywordForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectACTI*)SKD_DERIVED(TESObjectACTI, subobject)->DeletingDtor(deleteFlags);
 }

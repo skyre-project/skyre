@@ -6,7 +6,7 @@
 #include "types/Actor.h"
 #include <stdint.h>
 
-extern "C" uint64_t sub_140350b60(Actor* self, float a2) {
+extern "C" uint64_t sub_140350b60(Actor* self, float amount /* src: GUESS (medium) */) {
     typedef uint64_t (*VFunc)(void*, float, bool);
-    return ((unsigned long long (*)(void*, float, bool))(*(const Actor_vtbl**)self)->DamageObject)(self, a2, true);
+    return ((unsigned long long (*)(void*, float, bool))(*(const Actor_vtbl**)self)->DamageObject)(self, amount, true);
 }

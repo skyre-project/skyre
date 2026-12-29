@@ -107,9 +107,9 @@ struct Entry {
 
 }  // namespace
 
-extern "C" long long sub_141363ea0(Struct_141363ea0_a1* a1, Struct_141363ea0_a2* a2) {
+extern "C" long long sub_141363ea0(Struct_141363ea0_a1* client /* src: GUESS (medium) */, Struct_141363ea0_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_141363ea0_pSpan* pSpan = (Struct_141363ea0_pSpan*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_141363ea0_pSpan* pSpan = (Struct_141363ea0_pSpan*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedBuf buf;
     const char* cur = (const char*)pSpan->unk00;
@@ -143,9 +143,9 @@ extern "C" long long sub_141363ea0(Struct_141363ea0_a1* a1, Struct_141363ea0_a2*
         }
     }
 
-    Entry entry(a2->unk0C, a2->unk10, buf.data, buf.len);
+    Entry entry(reply->unk0C, reply->unk10, buf.data, buf.len);
 
-    Struct_141363ea0_dst* dst = (Struct_141363ea0_dst*)a1->unk23028;
+    Struct_141363ea0_dst* dst = (Struct_141363ea0_dst*)client->unk23028;
     dst->unkD0 = entry.a;
     dst->unkD4 = entry.b;
 
@@ -159,8 +159,8 @@ extern "C" long long sub_141363ea0(Struct_141363ea0_a1* a1, Struct_141363ea0_a2*
     dst->unk2F8 = 0;
     FixedString_Append_8baf0(&dst->unk2E8, entry.s2.data, entry.s2.len);
 
-    Struct_141363ea0_vtbl* vtbl = (Struct_141363ea0_vtbl*)*(void***)a1;
+    Struct_141363ea0_vtbl* vtbl = (Struct_141363ea0_vtbl*)*(void***)client;
     long long r = ((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        a1, a2->unk0C, a2->unk10);
-    return ((long long (*)(void*, long long))vtbl->unk30)(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return ((long long (*)(void*, long long))vtbl->unk30)(client, r);
 }

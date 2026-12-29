@@ -94,14 +94,14 @@ __forceinline void PushVertex(PagedVerts* path, float x, float y) {
 
 }  // namespace
 
-extern "C" void sub_140e83cf0(TessContext* a1, CompoundShape* a2, int a3, Opaque_140e83cf0_a4* a4, char a5) {
-    PagedVerts* path = &a1->path;
+extern "C" void sub_140e83cf0(TessContext* context /* src: GUESS (low) */, CompoundShape* shape /* src: GUESS (low) */, int styleFilter /* src: GUESS (low) */, Opaque_140e83cf0_a4* outline /* src: GUESS (low) */, char a5) {
+    PagedVerts* path = &context->path;
     path->size = 0;
     path->flag20 = 0;
 
-    for (uint32_t i = 0; i < a2->numPaths; ++i) {
-        ShapePathInfo* info = &a2->pathPages[i >> 6][i & 0x3F];
-        if (a3 >= 0 && info->style != a3)
+    for (uint32_t i = 0; i < shape->numPaths; ++i) {
+        ShapePathInfo* info = &shape->pathPages[i >> 6][i & 0x3F];
+        if (styleFilter >= 0 && info->style != styleFilter)
             continue;
         if (info->numVerts == 0)
             continue;
@@ -124,7 +124,7 @@ extern "C" void sub_140e83cf0(TessContext* a1, CompoundShape* a2, int a3, Opaque
             }
             if (path->size != 0) {
                 GStrokePath_ClosePolygon(path, a5 ^ 1);
-                StrokePath_BuildOutline(a1, a4, a5);
+                StrokePath_BuildOutline(context, outline, a5);
                 path->size = 0;
                 path->flag20 = 0;
             }
@@ -139,6 +139,6 @@ extern "C" void sub_140e83cf0(TessContext* a1, CompoundShape* a2, int a3, Opaque
 
     if (path->size > 1) {
         GStrokePath_ClosePolygon(path, a5 ^ 1);
-        StrokePath_BuildOutline(a1, a4, a5);
+        StrokePath_BuildOutline(context, outline, a5);
     }
 }

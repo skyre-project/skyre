@@ -212,28 +212,29 @@ struct ResultObj {
 };
 }
 
-extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* a2, Struct_14127c200_a3* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: GUESS (low) */, Struct_14127c200_a3* callback /* src: GUESS (low) */) {
     (void)a1;
-    StdFuncGuard func_guard{(uint64_t)a3};
-    uint64_t v6 = ~0ULL;
+    StdFuncGuard func_guard{(uint64_t)callback};
+    uint64_t resultHandle = ~0ULL;
 
     Struct_14127c200_g* g = (Struct_14127c200_g*)g_pBSPlatform_BSBethesdaPlatform;
-    if (!g || !g->unk0A || a2->unk10 == 0)
-        return v6;
+    if (!g || !g->unk0A || request->unk10 == 0)
+        return resultHandle;
 
     ReqObj req;
     Struct_14127c200_req_base* req_base = (Struct_14127c200_req_base*)req.data;
 
-    uint64_t v8 = sub_1412b4b20();
+    uint64_t nameText = sub_1412b4b20();
     if (req_base->unk150) {
-        Struct_14127c200_v10* v10 = (Struct_14127c200_v10*)bnet_Optional_value_84170((char*)&req_base->unk40);
-        v10->unk08 = 0;
-        v10->unk10 = 0;
-        FixedString_Assign_OrWarn_70690((char*)v10, (char*)v8);
+        Struct_14127c200_v10* optionalName = (Struct_14127c200_v10*)bnet_Optional_value_84170((char*)&req_base->unk40);
+        optionalName->unk08 = 0;
+        optionalName->unk10 = 0;
+        FixedString_Assign_OrWarn_70690((char*)optionalName, (char*)nameText);
     } else {
         req_base->unk48 = 0;
         req_base->unk50 = 0;
-        FixedString_Assign_OrWarn_70690((char*)&req_base->unk40, (char*)v8);
+        FixedString_Assign_OrWarn_70690((char*)&req_base->unk40, (char*)nameText);
         req_base->unk150 = 1;
     }
 
@@ -252,7 +253,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* a2, Struct_14127c
     if (!req_base->unk28)
         req_base->unk28 = 1;
 
-    uint32_t count = a2->unk10;
+    uint32_t count = request->unk10;
     req_base->unk30 = count;
     if (!req_base->unk38)
         req_base->unk38 = 1;
@@ -263,10 +264,10 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* a2, Struct_14127c
     fv.v.end = nullptr;
     fv.v.count = 0;
 
-    uint64_t* cur = count ? (uint64_t*)a2->unk00 : nullptr;
+    uint64_t* cur = count ? (uint64_t*)request->unk00 : nullptr;
     while (true) {
-        uint32_t cur_cnt = a2->unk10;
-        uint64_t* end_ptr = cur_cnt ? ((uint64_t*)a2->unk00 + cur_cnt) : nullptr;
+        uint32_t cur_cnt = request->unk10;
+        uint64_t* end_ptr = cur_cnt ? ((uint64_t*)request->unk00 + cur_cnt) : nullptr;
         if (cur == end_ptr)
             break;
 
@@ -388,8 +389,8 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* a2, Struct_14127c
         fn2(((Struct_14127c200_cb_buf*)cb_buf)->unk08);
     ((Struct_14127c200_cb_buf*)cb_buf)->unk08 = nullptr;
 
-    v6 = res.handle;
-    if (v6 != ~0ULL) {
+    resultHandle = res.handle;
+    if (resultHandle != ~0ULL) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         uint64_t* mem = (uint64_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88, 0, false);
@@ -399,27 +400,27 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* a2, Struct_14127c
             *mem = (uint64_t)vtbl_141ad1920;
             Struct_14127c200_a3* dst_fn = (Struct_14127c200_a3*)(mem + 9);
             dst_fn->unk38 = 0;
-            uint64_t src_fn = a3->unk38;
+            uint64_t src_fn = callback->unk38;
             if (src_fn) {
-                if (src_fn != (uint64_t)a3) {
+                if (src_fn != (uint64_t)callback) {
                     dst_fn->unk38 = src_fn;
-                    a3->unk38 = 0;
+                    callback->unk38 = 0;
                 } else {
                     dst_fn->unk38 = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)src_fn + 8))(src_fn, (uint64_t*)dst_fn);
-                    uint64_t src_fn2 = a3->unk38;
+                    uint64_t src_fn2 = callback->unk38;
                     if (src_fn2) {
-                        bool ne = (src_fn2 != (uint64_t)a3);
+                        bool ne = (src_fn2 != (uint64_t)callback);
                         (*(void (**)(uint64_t, bool))(*(uint64_t*)src_fn2 + 0x20))(src_fn2, ne);
-                        a3->unk38 = 0;
+                        callback->unk38 = 0;
                     }
                 }
             }
         } else {
             mem = nullptr;
         }
-        BSPlatform_BSAsyncRequestMap_Add(v6, (unsigned long long)mem);
-        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)v6, "bnet::Mods::SearchDefaultContent", 0, 0);
+        BSPlatform_BSAsyncRequestMap_Add(resultHandle, (unsigned long long)mem);
+        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)resultHandle, "bnet::Mods::SearchDefaultContent", 0, 0);
     }
 
-    return v6;
+    return resultHandle;
 }

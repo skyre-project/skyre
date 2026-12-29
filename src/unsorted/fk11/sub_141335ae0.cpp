@@ -136,47 +136,48 @@ struct EhGuard {
 
 }  // namespace
 
-extern "C" void* sub_141335ae0(uint64_t* a1, Struct_141335ae0_v7* a2, Struct_141335ae0_a3* a3, unsigned int a4, const char* a5) {
-    u64 v5 = a4;
-    Struct_141335ae0_v7* v7 = a2;
-    uint64_t* v8 = a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_141335ae0_v7* request /* src: GUESS (low) */, Struct_141335ae0_a3* config /* src: GUESS (low) */, unsigned int a4, const char* defaultText /* src: GUESS (low) */) {
+    u64 optCopy = a4;
+    Struct_141335ae0_v7* requestCopy = request;
+    uint64_t* objectCopy = object;
 
-    BSFixedString_ctor_b0f90((char**)a1, a5);
-    EhGuard g0(a1);
+    BSFixedString_ctor_b0f90((char**)object, defaultText);
+    EhGuard g0(object);
 
-    uint64_t* rbx_8 = v8 + 1;
+    uint64_t* rbx_8 = objectCopy + 1;
     rbx_8[7] = 0;
-    void* fn_obj = v7->unk38;
+    void* fn_obj = requestCopy->unk38;
     if (fn_obj) {
         rbx_8[7] = (*(uint64_t (**)(void*, void*))(*(uint64_t*)fn_obj))(fn_obj, rbx_8);
     }
     EhGuard g1(rbx_8);
 
-    sub_1413357b0(v8 + 9, a3);
-    EhGuard g2(v8 + 9);
+    sub_1413357b0(objectCopy + 9, config);
+    EhGuard g2(objectCopy + 9);
 
-    Struct_141335ae0_arr1* arr1 = (Struct_141335ae0_arr1*)(v8 + 0xD9);
+    Struct_141335ae0_arr1* arr1 = (Struct_141335ae0_arr1*)(objectCopy + 0xD9);
     BSTArrayHeapAllocator_ctor((char*)arr1);
     EhGuard g3(((char*)arr1));
     BSTArrayBase_ctor((char*)&arr1->unk10);
-    v8[0xDD] = 1;
+    objectCopy[0xDD] = 1;
 
-    Struct_141335ae0_arr2* arr2 = (Struct_141335ae0_arr2*)(v8 + 0xDE);
+    Struct_141335ae0_arr2* arr2 = (Struct_141335ae0_arr2*)(objectCopy + 0xDE);
     BSTArrayHeapAllocator_ctor((char*)arr2);
     EhGuard g4(((char*)arr2));
     BSTArrayBase_ctor((char*)&((Struct_141335ae0_arr2_2*)arr2)->unk10);
-    v8[0xE1] = 0;
-    *((uint32_t*)v8 + 0x1C4) = 0;
+    objectCopy[0xE1] = 0;
+    *((uint32_t*)objectCopy + 0x1C4) = 0;
 
-    Struct_141335ae0_opt* opt = (Struct_141335ae0_opt*)(v8 + 0xF);
+    Struct_141335ae0_opt* opt = (Struct_141335ae0_opt*)(objectCopy + 0xF);
     if (opt->unk08) {
-        *(uint64_t*)bnet_Optional_Get_Checked(opt) = v5;
+        *(uint64_t*)bnet_Optional_Get_Checked(opt) = optCopy;
     } else {
-        opt->unk00 = v5;
+        opt->unk00 = optCopy;
         opt->unk08 = 1;
     }
 
-    uint64_t req = a3->unk378;
+    uint64_t req = config->unk378;
     if (req > (uint64_t)kInt32_100) {
         {
             IAllocatorFunctor func;
@@ -185,13 +186,13 @@ extern "C" void* sub_141335ae0(uint64_t* a1, Struct_141335ae0_v7* a2, Struct_141
             BSTArrayBase_SetAllocSize(&((Struct_141335ae0_arr2_2*)arr2)->unk10, &func.vptr, arr2->unk08, req, 0x10);
         }
 
-        const char** cur = (const char**)a3->unk360;
+        const char** cur = (const char**)config->unk360;
         const char** end;
-        if (cur == (const char**)a3->unk368) {
-            cur = (const char**)((uint64_t*)a3 + 0x70);
-            end = cur + a3->unk378;
+        if (cur == (const char**)config->unk368) {
+            cur = (const char**)((uint64_t*)config + 0x70);
+            end = cur + config->unk378;
         } else {
-            end = cur + a3->unk378;
+            end = cur + config->unk378;
         }
 
         if (cur != end) {
@@ -213,7 +214,7 @@ extern "C" void* sub_141335ae0(uint64_t* a1, Struct_141335ae0_v7* a2, Struct_141
         }
 
         uint64_t target_sz = kInt32_100;
-        Struct_141335ae0_fvec* fvec = (Struct_141335ae0_fvec*)(v8 + 0x75);
+        Struct_141335ae0_fvec* fvec = (Struct_141335ae0_fvec*)(objectCopy + 0x75);
         if (fvec->unk00 != fvec->unk08) {
             BSTArrayBase_Resize_34750(fvec, target_sz, fvec);
             fvec->unk18 = (int64_t)(fvec->unk08 - fvec->unk00) >> 3;
@@ -248,12 +249,12 @@ extern "C" void* sub_141335ae0(uint64_t* a1, Struct_141335ae0_v7* a2, Struct_141
         }
     }
 
-    *((uint32_t*)v8 + 0x1C4) += kInt32_100;
-    void* fn_obj2 = v7->unk38;
+    *((uint32_t*)objectCopy + 0x1C4) += kInt32_100;
+    void* fn_obj2 = requestCopy->unk38;
     if (fn_obj2) {
-        (*(void (**)(void*, unsigned int))(*(uint64_t*)fn_obj2 + 0x20))(fn_obj2, fn_obj2 != (void*)v7);
-        v7->unk38 = nullptr;
+        (*(void (**)(void*, unsigned int))(*(uint64_t*)fn_obj2 + 0x20))(fn_obj2, fn_obj2 != (void*)requestCopy);
+        requestCopy->unk38 = nullptr;
     }
 
-    return v8;
+    return objectCopy;
 }

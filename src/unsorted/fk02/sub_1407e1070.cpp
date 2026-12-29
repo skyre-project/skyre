@@ -6,6 +6,6 @@
 
 struct BeamProjectile;
 
-extern "C" BeamProjectile* sub_1407e1070(IAnimationGraphManagerHolder* self, char a2) {
-    return (BeamProjectile*)SKD_DERIVED(BeamProjectile, self)->DeletingDtor(a2);
+extern "C" BeamProjectile* sub_1407e1070(IAnimationGraphManagerHolder* self, char deleteFlags /* src: GUESS (high) */) {
+    return (BeamProjectile*)SKD_DERIVED(BeamProjectile, self)->DeletingDtor(deleteFlags);
 }

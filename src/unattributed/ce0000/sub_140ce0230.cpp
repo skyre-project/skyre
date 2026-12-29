@@ -49,6 +49,7 @@ static __forceinline void rotateRight(N** root, N* x) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ce0230(N** root /* src: GUESS (medium) */, N* n /* src: GUESS (medium) */, N** out /* src: GUESS (medium) */) {
     if (*root == 0) {
         n->left = 0;
@@ -94,12 +95,12 @@ extern "C" void sub_140ce0230(N** root /* src: GUESS (medium) */, N* n /* src: G
             if (isRed(u)) {
                 cur->pc |= 1;
                 u->pc |= 1;
-                N* p2 = parentOf(g);  // src: GUESS (low)
-                if (p2 == 0) break;
-                g->pc = (u64)p2;
-                if (p2->pc & 1) break;
+                N* grandparent = parentOf(g);  // src: GUESS (low)
+                if (grandparent == 0) break;
+                g->pc = (u64)grandparent;
+                if (grandparent->pc & 1) break;
                 x = g;
-                cur = p2;
+                cur = grandparent;
                 continue;
             }
             if (x == cur->right) {
@@ -117,12 +118,12 @@ extern "C" void sub_140ce0230(N** root /* src: GUESS (medium) */, N* n /* src: G
             if (isRed(u)) {
                 cur->pc |= 1;
                 u->pc |= 1;
-                N* p2 = parentOf(g);  // src: GUESS (low)
-                if (p2 == 0) break;
-                g->pc = (u64)p2;
-                if (p2->pc & 1) break;
+                N* grandparent = parentOf(g);  // src: GUESS (low)
+                if (grandparent == 0) break;
+                g->pc = (u64)grandparent;
+                if (grandparent->pc & 1) break;
                 x = g;
-                cur = p2;
+                cur = grandparent;
                 continue;
             }
             if (x == cur->left) {

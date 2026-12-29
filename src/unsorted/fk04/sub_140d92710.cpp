@@ -31,8 +31,8 @@ __forceinline int CompareEntry(const RangeEntry& e, int64_t key) {
 
 }  // namespace
 
-extern "C" RangeIter* sub_140d92710(RangeTable* a1, RangeIter* a2, s64 a3) {
-    uint64_t count = a1->size;
+extern "C" RangeIter* sub_140d92710(RangeTable* sortedEntries /* src: GUESS (medium) */, RangeIter* position /* src: GUESS (medium) */, s64 key /* src: GUESS (medium) */) {
+    uint64_t count = sortedEntries->size;
     int64_t clamped = 0;
     u64 lo = 0;
     u64 last = count - 1;
@@ -42,7 +42,7 @@ extern "C" RangeIter* sub_140d92710(RangeTable* a1, RangeIter* a2, s64 a3) {
     if (last != 0) {
         while (hi != static_cast<uint64_t>(-1)) {
             foundIdx = (hi + lo) >> 1;
-            int cmp = CompareEntry(a1->data[foundIdx], a3);
+            int cmp = CompareEntry(sortedEntries->data[foundIdx], key);
             if (cmp == 0)
                 goto finish;
             if (cmp >= 0)
@@ -54,7 +54,7 @@ extern "C" RangeIter* sub_140d92710(RangeTable* a1, RangeIter* a2, s64 a3) {
         }
     }
 
-    if (lo == hi && CompareEntry(a1->data[lo], a3) == 0) {
+    if (lo == hi && CompareEntry(sortedEntries->data[lo], key) == 0) {
         foundIdx = lo;
     } else {
         foundIdx = -1;
@@ -62,16 +62,16 @@ extern "C" RangeIter* sub_140d92710(RangeTable* a1, RangeIter* a2, s64 a3) {
 
 finish:
     if (foundIdx == -1) {
-        a2->table = nullptr;
-        a2->index = -1;
+        position->table = nullptr;
+        position->index = -1;
     } else {
-        a2->table = a1;
+        position->table = sortedEntries;
         if (foundIdx >= 0) {
             clamped = foundIdx;
             if (static_cast<uint64_t>(foundIdx) >= count)
                 clamped = last;
         }
-        a2->index = clamped;
+        position->index = clamped;
     }
-    return a2;
+    return position;
 }

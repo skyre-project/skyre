@@ -3,6 +3,6 @@
 #include "types/MainMenu.h"
 #include "skd_derived.h"
 
-extern "C" MainMenu* sub_14095e344(BSTEventSinkT<BSSystemEvent>* a1, unsigned int a2) {
-    return (MainMenu*)SKD_DERIVED(MainMenu, a1)->DeletingDtor(a2);
+extern "C" MainMenu* sub_14095e344(BSTEventSinkT<BSSystemEvent>* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return (MainMenu*)SKD_DERIVED(MainMenu, subobject)->DeletingDtor(deleteFlags);
 }

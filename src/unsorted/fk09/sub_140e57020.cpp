@@ -31,9 +31,9 @@ struct EmbeddedArena {
 };
 }  // namespace
 
-extern "C" void sub_140e57020(Struct_140e57020_a1* a1, unsigned int* a2) {
-    if (GMsgFormat_NextFormatter(a1)) {
-        EmbeddedArena* arena = (EmbeddedArena*)&a1->unk1E0;
+extern "C" void sub_140e57020(Struct_140e57020_a1* formatter /* src: GUESS (medium) */, unsigned int* number /* src: GUESS (medium) */) {
+    if (GMsgFormat_NextFormatter(formatter)) {
+        EmbeddedArena* arena = (EmbeddedArena*)&formatter->unk1E0;
         do {
             char* mem;
             if (arena->rem >= 0x60) {
@@ -52,9 +52,9 @@ extern "C" void sub_140e57020(Struct_140e57020_a1* a1, unsigned int* a2) {
                     h = GMemory_pGlobalHeap;
                 mem = (*(char* (**)(void*, size_t, size_t))(*(uintptr_t*)h + 0x48))(h, 0x60, 8);
             }
-            Opaque_140e57020_obj* obj = (Opaque_140e57020_obj*)(mem ? (char*)GLongFormatter_GLongFormatter_UInt(mem, a1, *a2) : 0);
-            GMsgFormat_AddFormatter(a1, obj, 1);
-        } while (GMsgFormat_NextFormatter(a1));
+            Opaque_140e57020_obj* obj = (Opaque_140e57020_obj*)(mem ? (char*)GLongFormatter_GLongFormatter_UInt(mem, formatter, *number) : 0);
+            GMsgFormat_AddFormatter(formatter, obj, 1);
+        } while (GMsgFormat_NextFormatter(formatter));
     }
-    ++((char*)a1)[9];
+    ++((char*)formatter)[9];
 }

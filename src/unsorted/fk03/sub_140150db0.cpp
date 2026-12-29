@@ -4,8 +4,8 @@
 #include "types/MagicItem.h"
 #include <stdint.h>
 
-extern "C" bool sub_140150db0(const MagicItem* a1) {
-    const QueuedFile* p = a1->preloadedItem;
+extern "C" bool sub_140150db0(const MagicItem* item /* src: GUESS (high) */) {
+    const QueuedFile* p = item->preloadedItem;
     if (p)
         return (const uint32_t)p->taskState == 5;
     return false;

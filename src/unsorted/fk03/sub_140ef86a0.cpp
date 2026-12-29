@@ -3,10 +3,10 @@
 #include "types/NiTimeController.h"
 #include <stdint.h>
 
-extern "C" unsigned int sub_140ef86a0(const NiTimeController* a1) {
+extern "C" unsigned int sub_140ef86a0(const NiTimeController* node /* src: GUESS (medium) */) {
     unsigned int count = 0;
-    while (a1) {
-        a1 = a1->next;
+    while (node) {
+        node = node->next;
         ++count;
     }
     return count;

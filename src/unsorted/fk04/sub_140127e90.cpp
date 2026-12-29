@@ -33,7 +33,7 @@ struct ListNode {
 extern "C" ListNode* DAT_14369aea8;
 extern "C" uint64_t DAT_14369acd0;
 
-extern "C" void sub_140127e90(Struct_140127e90_a1* a1) {
+extern "C" void sub_140127e90(Struct_140127e90_a1* record /* src: GUESS (low) */) {
     ListNode* cur = g_pListNode_2;
     Opaque_140127e90_val* val;
     if (cur) {
@@ -47,12 +47,12 @@ extern "C" void sub_140127e90(Struct_140127e90_a1* a1) {
     not_found:
         val = nullptr;
     }
-    a1->unk10 = val;
-    a1->unk0C = 1;
+    record->unk10 = val;
+    record->unk0C = 1;
     if (val) {
         u64 id = g_InitStaticBuffer200_ptr;
-        a1->unk20 = id;
+        record->unk20 = id;
         g_InitStaticBuffer200_ptr = id + 1;
-        a1->unk18 = 2;
+        record->unk18 = 2;
     }
 }

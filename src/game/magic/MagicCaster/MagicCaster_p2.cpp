@@ -261,6 +261,7 @@ extern "C" bool BSSoundHandle_SetPosition_c99c0(void*, float, float, float);  //
 extern "C" bool BSSoundHandle_Play(void*);  // 140cc95d0
 
 // sub_1405caca0  name: MagicCaster::FindTargets  // src: COMMONLIB (CommonLibSSE-po3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405caca0 -- MagicCaster: acquire the cast target / location for the current spell (by delivery type),
 // collect area targets, apply every effect to them and fire the projectiles.
 //
@@ -387,10 +388,10 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                     if (h && Pathing_pInstance->FindClosestPointOnNavmesh(&h, pos, (FindTriangleForLocationFilterCheckDeltaZ*)&filter, pt)) {
                         char loc[0x30];  // rbp+0x330
                         BSPathingLocation_ctor_b6810(loc, pt, (char**)&h);
-                        Arr0 a0;  // rbp+0x00
-                        BSTArrayHeapAllocator_ctor((char*)&a0.data);
-                        BSTArrayBase_ctor((char*)&a0.size);
-                        a0.u18 = 0;
+                        Arr0 avoidNodes;  // rbp+0x00
+                        BSTArrayHeapAllocator_ctor((char*)&avoidNodes.data);
+                        BSTArrayBase_ctor((char*)&avoidNodes.size);
+                        avoidNodes.u18 = 0;
                         struct {  // rbp+0xc8
                             float p[3];
                             unsigned pad;
@@ -402,7 +403,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                         col.p[0] = ((Struct_1405caca0_ctxActor*)ctxActor)->unk54;
                         col.p[1] = ((Struct_1405caca0_ctxActor*)ctxActor)->unk58;
                         col.p[2] = ((Struct_1405caca0_ctxActor*)ctxActor)->unk5C;
-                        col.arr = &a0;
+                        col.arr = &avoidNodes;
                         col.actor = ctxActor;
                         col.r = ((FnF)(*(const ReachSource_vtbl**)((char*)((Struct_1405caca0_ctxActor*)ctxActor)->unkC0))->GetReach)((char*)((Struct_1405caca0_ctxActor*)ctxActor)->unkC0);  // class: GUESS (confidence: low) (placeholder: class not known)
                         col.maxR = 512.0f;
@@ -419,7 +420,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                         BSPathingLocation_ctor_b65c0(out228);
                         char search[0x1a0];  // rbp+0x390
                         NavMeshSearchFitSphere_ctor(search);
-                        if (NavMeshSearchFitSphere_FindClosestLocationForSphere(search, loc, 512.0f, maxDist, out228, (char*)&a0, true, false)) {
+                        if (NavMeshSearchFitSphere_FindClosestLocationForSphere(search, loc, 512.0f, maxDist, out228, (char*)&avoidNodes, true, false)) {
                             pos[0] = ((clib::NiPoint3*)out228)->x;
                             pos[1] = ((clib::NiPoint3*)out228)->y;
                             pos[2] = ((clib::NiPoint3*)out228)->z;
@@ -429,16 +430,16 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                         }
                         NavMeshSearchFitSphere_dtor_ea9e0(search);
                         BSPathingLocation_dtor_b6ab0(out228);
-                        if (a0.data) {
-                            BSTArrayHeapAllocator_Deallocate((char*)&a0.data);
-                            a0.size = 0;
+                        if (avoidNodes.data) {
+                            BSTArrayHeapAllocator_Deallocate((char*)&avoidNodes.data);
+                            avoidNodes.size = 0;
                         }
-                        if (a0.data) {
-                            BSTArrayHeapAllocator_Deallocate((char*)&a0.data);
-                            a0.size = 0;
+                        if (avoidNodes.data) {
+                            BSTArrayHeapAllocator_Deallocate((char*)&avoidNodes.data);
+                            avoidNodes.size = 0;
                         }
-                        BSTArrayBase_dtor_e0ca0((char*)&a0.size);
-                        BSTArrayHeapAllocator_dtor((char*)&a0.data);
+                        BSTArrayBase_dtor_e0ca0((char*)&avoidNodes.size);
+                        BSTArrayHeapAllocator_dtor((char*)&avoidNodes.data);
                         BSPathingLocation_dtor_b6ab0(loc);
                     } else {
                         ok = wide ? false : true;
@@ -577,11 +578,11 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                 char* spell;
                 unsigned u18;
                 unsigned pad;
-            } a8;
-            a8.magicTarget = mt;
-            a8.ctxActor = ctxActor;
-            a8.spell = (char*)spell;
-            a8.u18 = 0;
+            } resultsCollector;
+            resultsCollector.magicTarget = mt;
+            resultsCollector.ctxActor = ctxActor;
+            resultsCollector.spell = (char*)spell;
+            resultsCollector.u18 = 0;
             for (unsigned i = 0; i < n; ++i) {
                 char* effect = ((char**)spell->effects.data)[i];
                 if (EffectItem_GetArea(effect) > 0) {
@@ -699,7 +700,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                             ad.spell = (char*)spell;
                             ad.effect = effect;
                             ad.extra = extra;
-                            ad.a8 = &a8;
+                            ad.a8 = &resultsCollector;
                             ad.pt[0] = ((clib::NiPoint3*)NiPoint3_ZERO)->x;
                             ad.pt[1] = ((clib::NiPoint3*)NiPoint3_ZERO)->y;
                             ad.pt[2] = ((clib::NiPoint3*)NiPoint3_ZERO)->z;
@@ -720,7 +721,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                 if (spell->GetSpellType() == 8)
                     break;
             }
-            MagicTarget_ResultsCollector_ReportResults((char*)&a8);
+            MagicTarget_ResultsCollector_ReportResults((char*)&resultsCollector);
             if (scrap.data) {
                 char** p = scrap.data;
                 for (unsigned long long k = scrap.size; k; --k, ++p) {
@@ -744,13 +745,13 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                 char* who = 0;  // rbp-0x18
                 char* src = (char*)self->GetCasterObjectReference((Actor**)&who);
                 CombatController* node = 0;
-                float f6, f7;
+                float heading, f7;
                 if (who) {
                     node = (CombatController*)(((Actor*)who)->combatController);
-                    f6 = ((float (*)(char*, int))(*(const Actor_vtbl**)who)->GetHeading)(who, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+                    heading = ((float (*)(char*, int))(*(const Actor_vtbl**)who)->GetHeading)(who, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                     f7 = Actor_GetAngleX(who);
                 } else {
-                    f6 = ((TESObjectREFR*)src)->data.angle.z;
+                    heading = ((TESObjectREFR*)src)->data.angle.z;
                     f7 = ((TESObjectREFR*)src)->data.angle.x;
                 }
                 if (!e) {
@@ -777,7 +778,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
                 int area = EffectItem_GetArea((char*)e);
                 unsigned char b = self->GetIsDualCasting();
                 BGSProjectile* proj = (BGSProjectile*)EffectSetting_GetProjectile(es, b);
-                if (!self->FireProjectile(proj, (TESObjectREFR*)src, node, pos, f6, f7, area, spec)) {
+                if (!self->FireProjectile(proj, (TESObjectREFR*)src, node, pos, heading, f7, area, spec)) {
                     ok = false;
                     break;
                 }

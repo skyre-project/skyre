@@ -20,7 +20,7 @@ struct Struct_140c5ab70_a1 {
 static_assert(sizeof(Struct_140c5ab70_a1) == 0x10, "Struct_140c5ab70_a1 layout");
 }
 
-extern "C" int64_t sub_140c5ab70(Struct_140c5ab70_a1* a1, Struct_140c5ab70_a2* a2) {
-    void* obj = a1->unk00;
-    return ((long long (*)(void*, void*, void*))(*(const hkDataObjectImpl_vtbl**)obj)->assign_17)(obj, a1->unk08, a2->unk00);
+extern "C" int64_t sub_140c5ab70(Struct_140c5ab70_a1* wrapper /* src: GUESS (medium) */, Struct_140c5ab70_a2* argPair /* src: GUESS (medium) */) {
+    void* obj = wrapper->unk00;
+    return ((long long (*)(void*, void*, void*))(*(const hkDataObjectImpl_vtbl**)obj)->assign_17)(obj, wrapper->unk08, argPair->unk00);
 }

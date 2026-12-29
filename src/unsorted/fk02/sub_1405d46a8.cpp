@@ -3,6 +3,6 @@
 #include "types/FindEffectKeywordOnTargetFunctor.h"
 #include "skd_derived.h"
 
-extern "C" FindEffectKeywordOnTargetFunctor* sub_1405d46a8(MagicItemFindKeywordFunctor* a1, char a2) {
-    return (FindEffectKeywordOnTargetFunctor*)SKD_DERIVED(FindEffectKeywordOnTargetFunctor, a1)->DeletingDtor(a2);
+extern "C" FindEffectKeywordOnTargetFunctor* sub_1405d46a8(MagicItemFindKeywordFunctor* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (FindEffectKeywordOnTargetFunctor*)SKD_DERIVED(FindEffectKeywordOnTargetFunctor, subobject)->DeletingDtor(deleteFlags);
 }

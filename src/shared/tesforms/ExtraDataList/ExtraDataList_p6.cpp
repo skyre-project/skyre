@@ -167,6 +167,7 @@ struct LockGuard {
 }
 
 // sub_1401749e0  name: ExtraDataList::SaveGame  // src: LE_MAP (?SaveGame@ExtraDataList@@QAEXPAVBGSSaveFormBuffer@@@Z, matched by unique string "Unknown extra data type %i found in ExtraDataLis...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401749e0 -- ExtraDataList::SaveGame(buffer): serialise every extra-data entry of the list that is selected
 // by the buffer's save mask (buffer+0x1b) and the per-type mask table (DAT_142076db0) into the save buffer.
 // The list is read-locked (+0x18) throughout. Each written entry starts with its type byte and a type-specific
@@ -206,7 +207,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
             unsigned char typeByte = type;  // src: GUESS (medium)
             unsigned long long acc = 0;  // src: GUESS (low) uVar9
             unsigned acc10 = 0;  // src: GUESS (low) uVar10
-            char* p11;  // src: GUESS (low)
+            char* fieldPtr;  // src: GUESS (low)
             unsigned pos;  // src: GUESS (low)
             W(&typeByte, 1, 1);
             switch (type) {
@@ -218,7 +219,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
             case 0x18:
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
                 W((char*)&((Struct_1401749e0_n*)n)->unk18, 0xc, 4);
-                p11 = n + 0x24;
+                fieldPtr = n + 0x24;
                 goto write4;
             case 0x19: {
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
@@ -270,7 +271,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
             case 0x54:
             case 0x96:
             case 0x9c:
-                p11 = (char*)&((Struct_1401749e0_n*)n)->unk10;
+                fieldPtr = (char*)&((Struct_1401749e0_n*)n)->unk10;
                 goto write1;
             default:
                 SaveGameWarning("Unknown extra data type %i found in ExtraDataList::SaveGame", type);
@@ -284,7 +285,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
                 break;
             case 0x24:
-                p11 = (char*)&((Struct_1401749e0_n*)n)->unk10;
+                fieldPtr = (char*)&((Struct_1401749e0_n*)n)->unk10;
                 goto write2;
             case 0x2a: {
                 char* o = *(char**)&((Struct_1401749e0_n*)n)->unk10;  // src: GUESS (low)
@@ -292,7 +293,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 W(*(char**)&((Struct_1401749e0_n*)n)->unk10 + 0x10, 1, 1);
                 WF(*(void**)&((Struct_1401749e0_x10*)(((Struct_1401749e0_n*)n)->unk10))->unk08);
                 W(*(char**)&((Struct_1401749e0_n*)n)->unk10 + 0x14, 4, 4);
-                p11 = *(char**)&((Struct_1401749e0_n*)n)->unk10 + 0x18;
+                fieldPtr = *(char**)&((Struct_1401749e0_n*)n)->unk10 + 0x18;
                 goto write4;
             }
             case 0x2b:
@@ -308,10 +309,10 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk18);
                 char* o = *(char**)&((Actor*)ctx)->data.objectReference;  // src: GUESS (low)
-                unsigned v98 = *(unsigned*)&((Struct_1401749e0_1401749e0_2*)o)->unk68;  // src: GUESS (low)
-                W(&v98, 4, 4);
+                unsigned changeFlags = *(unsigned*)&((Struct_1401749e0_1401749e0_2*)o)->unk68;  // src: GUESS (low)
+                W(&changeFlags, 4, 4);
                 unsigned saved = *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B;  // src: GUESS (low)
-                *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B = v98;
+                *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B = changeFlags;
                 ((TESForm*)o)->SaveGame((BGSSaveFormBuffer*)buf);
                 *(unsigned*)&((Struct_1401749e0_a0_2*)buf)->unk1B = saved;
                 break;
@@ -348,7 +349,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 break;
             case 0x3e:
                 WF(ExtraPoison_QPoison(n));
-                p11 = (char*)&((Struct_1401749e0_n*)n)->unk18;
+                fieldPtr = (char*)&((Struct_1401749e0_n*)n)->unk18;
                 goto write4;
             case 0x44: {
                 ExtraFriendHits_RemoveOldHits(n);
@@ -370,9 +371,9 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 break;
             case 0x4f:
                 W((char*)&((Struct_1401749e0_n*)n)->unk10, 1, 1);
-                p11 = n + 0x11;
+                fieldPtr = n + 0x11;
             write1:
-                W(p11, 1, 1);
+                W(fieldPtr, 1, 1);
                 break;
             case 0x53:
                 W((char*)&((Struct_1401749e0_n*)n)->unk20, 4, 4);
@@ -426,11 +427,11 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                             inner = *(unsigned*)&((Struct_1401749e0_ent*)(*ent))->unk10;
                         BGSSaveGameBuffer_SaveVariableSizedValue(buf, inner);
                         if (inner != 0) {
-                            long long o2 = 0;  // src: GUESS (low)
+                            long long savedObject = 0;  // src: GUESS (low)
                             u64 k = inner;  // src: GUESS (low)
                             do {
-                                WF(FLD<void*>(*(char**)*ent, o2));
-                                o2 += 8;
+                                WF(FLD<void*>(*(char**)*ent, savedObject));
+                                savedObject += 8;
                                 k--;
                             } while (k != 0);
                         }
@@ -441,21 +442,21 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 break;
             }
             case 0x5d: {
-                unsigned v78;  // src: GUESS (low)
+                unsigned causeId;  // src: GUESS (low)
                 if (*(void**)&((Struct_1401749e0_n*)n)->unk10 == 0) {
-                    v78 = 0xffffffff;
-                    W(&v78, 4, 4);
+                    causeId = 0xffffffff;
+                    W(&causeId, 4, 4);
                 } else {
-                    v78 = *(unsigned*)&((Struct_1401749e0_x10*)(((Struct_1401749e0_n*)n)->unk10))->unk10;
-                    W(&v78, 4, 4);
+                    causeId = *(unsigned*)&((Struct_1401749e0_x10*)(((Struct_1401749e0_n*)n)->unk10))->unk10;
+                    W(&causeId, 4, 4);
                 }
                 break;
             }
             case 0x6a:
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
-                p11 = (char*)&((Struct_1401749e0_n*)n)->unk18;
+                fieldPtr = (char*)&((Struct_1401749e0_n*)n)->unk18;
             write4:
-                W(p11, 4, 4);
+                W(fieldPtr, 4, 4);
                 break;
             case 0x6c: {
                 unsigned char tb;  // src: GUESS (low)
@@ -467,12 +468,12 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 W(&tb, 1, 1);
                 if (*(char**)&((Struct_1401749e0_n*)n)->unk10 != 0) {
                     long long saved = (long long)buf->GetForm();  // src: GUESS (low)
-                    BSExtraData* x19 = (BSExtraData*)BaseExtraList_GetExtraByType(this, 0x19);  // src: GUESS (low)
-                    if (x19 != 0)
-                        acc = *(unsigned long long*)&((Struct_1401749e0_x19*)x19)->unk10;
+                    BSExtraData* packageExtra = (BSExtraData*)BaseExtraList_GetExtraByType(this, 0x19);  // src: GUESS (low)
+                    if (packageExtra != 0)
+                        acc = *(unsigned long long*)&((Struct_1401749e0_x19*)packageExtra)->unk10;
                     *(unsigned long long*)&((Struct_1401749e0_a0_2*)buf)->unk28 = acc;
-                    char* o2 = *(char**)&((Struct_1401749e0_n*)n)->unk10;  // src: GUESS (low)
-                    ((VF1)(*(const SavedExtraObject_vtbl**)o2)->Save)(o2, buf);  // class: GUESS (confidence: low) (placeholder: class not known)
+                    char* savedObject = *(char**)&((Struct_1401749e0_n*)n)->unk10;  // src: GUESS (low)
+                    ((VF1)(*(const SavedExtraObject_vtbl**)savedObject)->Save)(savedObject, buf);  // class: GUESS (confidence: low) (placeholder: class not known)
                     *(long long*)&((Struct_1401749e0_a0_2*)buf)->unk28 = saved;
                 }
                 break;
@@ -569,9 +570,9 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 break;
             case 0x9b:
                 WF(*(void**)&((Struct_1401749e0_n*)n)->unk10);
-                p11 = (char*)&((Struct_1401749e0_n*)n)->unk18;
+                fieldPtr = (char*)&((Struct_1401749e0_n*)n)->unk18;
             write2:
-                W(p11, 2, 2);
+                W(fieldPtr, 2, 2);
                 break;
             case 0x9f:
                 W(n + 0x14, 2, 2);
@@ -584,7 +585,7 @@ void ExtraDataList::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
             case 0x2f:
             case 0x55:
             case 0x59:
-                p11 = (char*)&((Struct_1401749e0_n*)n)->unk10;
+                fieldPtr = (char*)&((Struct_1401749e0_n*)n)->unk10;
                 goto write4;
             case 0xa0:
                 sub_14018b220(n, buf);

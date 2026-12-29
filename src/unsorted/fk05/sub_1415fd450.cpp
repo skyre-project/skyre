@@ -119,9 +119,9 @@ __forceinline void CallScrollDown(void* list) {
 
 }  // namespace
 
-extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* a2) {
-    Struct_1415fd450_target* target = (Struct_1415fd450_target*)a2->target;
-    if (target && (unsigned)(a2->type - 3) <= 1) {
+extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* uiEvent /* src: GUESS (low) */) {
+    Struct_1415fd450_target* target = (Struct_1415fd450_target*)uiEvent->target;
+    if (target && (unsigned)(uiEvent->type - 3) <= 1) {
         Opaque_1415fd450_list* list = (Opaque_1415fd450_list*)target->unk30;
         if (list) {
             long long data = CallGetSelectedData(list);
@@ -136,18 +136,18 @@ extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* a2) {
             sub_1415c1cc0(3, "UIMenuOK", 0, 0);
         }
     } else {
-        int type = a2->type;
+        int type = uiEvent->type;
         if (type == 1) {
             if (target)
                 UI_Button3_Activate((UIButtonControl*)target);
         } else if (type == 0xE) {
             int curIdx = (self->unk68);
-            int newIdx = a2->index;
-            if (a2->subType == 2) {
+            int newIdx = uiEvent->index;
+            if (uiEvent->subType == 2) {
                 if (curIdx != newIdx) {
                     void* oldList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[(unsigned)curIdx];
                     (*(void (**)(void*, bool))(*(uintptr_t*)oldList + 0xC0))(oldList, false);
-                    unsigned next = a2->index;
+                    unsigned next = uiEvent->index;
                     self->unk68 = next;
                     void* newList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[next];
                     (*(void (**)(void*, bool))(*(uintptr_t*)newList + 0xC0))(newList, true);
@@ -159,7 +159,7 @@ extern "C" void sub_1415fd450(UI_homePage* self, UIEvent* a2) {
                 if (curIdx != newIdx) {
                     void* oldList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[(unsigned)curIdx];
                     (*(void (**)(void*, bool))(*(uintptr_t*)oldList + 0xC0))(oldList, false);
-                    unsigned next = a2->index;
+                    unsigned next = uiEvent->index;
                     self->unk68 = next;
                     void* newList = ((void***)((*(uintptr_t*)&self->scrollingLists.data)))[next];
                     (*(void (**)(void*, bool))(*(uintptr_t*)newList + 0xC0))(newList, true);

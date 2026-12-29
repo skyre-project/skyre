@@ -66,10 +66,10 @@ struct LockGuard {
 };
 }  // namespace
 
-extern "C" void sub_1413996d0(Struct_1413996d0_a1* a1, u64 a2) {
-    LockGuard guard((char*)&a1->unk1358);
+extern "C" void sub_1413996d0(Struct_1413996d0_a1* owner /* src: GUESS (low) */, u64 handle /* src: GUESS (low) */) {
+    LockGuard guard((char*)&owner->unk1358);
 
-    Struct_1413996d0_arr* arr = (Struct_1413996d0_arr*)&a1->unk1360;
+    Struct_1413996d0_arr* arr = (Struct_1413996d0_arr*)&owner->unk1360;
     char* begin = (char*)arr->unk00;
     char* end = (char*)arr->unk08;
     uint64_t count = arr->unk18;
@@ -83,11 +83,11 @@ extern "C" void sub_1413996d0(Struct_1413996d0_a1* a1, u64 a2) {
 
     char* cur = begin;
     if (begin == end) {
-        cur = (char*)&a1->unk1380;
+        cur = (char*)&owner->unk1380;
     }
 
     for (; cur != searchEnd; cur += 0x20) {
-        if (*reinterpret_cast<uint64_t*>(cur) == a2) {
+        if (*reinterpret_cast<uint64_t*>(cur) == handle) {
             break;
         }
     }

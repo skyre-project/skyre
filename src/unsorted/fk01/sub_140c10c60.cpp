@@ -11,8 +11,8 @@ struct Elem {
 };
 }  // namespace
 
-extern "C" Elem* sub_140c10c60(Opaque_140c10c60_a1* a1, Elem* begin, Elem* end, uint16_t key) {
-    (void)a1;
+extern "C" Elem* sub_140c10c60(Opaque_140c10c60_a1* context /* src: GUESS (medium) */, Elem* begin, Elem* end, uint16_t key) {
+    (void)context;
     while (static_cast<intptr_t>((end - begin) * sizeof(Elem)) > 0x40) {
         Elem* mid = begin + ((end - begin) >> 1);
         if (mid->key < key) {

@@ -110,13 +110,14 @@ struct Entry {
 
 }  // namespace
 
-extern "C" __int64 sub_141436c60(Struct_141436c60_a1* a1, Struct_141436c60_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_141436c60(Struct_141436c60_a1* client /* src: GUESS (medium) */, Struct_141436c60_a2* reply /* src: GUESS (medium) */) {
     long long out[3];
-    Struct_141436c60_v4* v4 = (Struct_141436c60_v4*)bnet_HttpResponse_GetErrorMessage(a2, out);
+    Struct_141436c60_v4* bodySpan = (Struct_141436c60_v4*)bnet_HttpResponse_GetErrorMessage(reply, out);
 
     Buf512 buf;
-    const char* p = (const char*)v4->unk00;
-    const char* end = p + v4->unk08;
+    const char* p = (const char*)bodySpan->unk00;
+    const char* end = p + bodySpan->unk08;
     bool esc = false;
 
     for (; p != end; ++p) {
@@ -159,16 +160,16 @@ extern "C" __int64 sub_141436c60(Struct_141436c60_a1* a1, Struct_141436c60_a2* a
     }
 
     {
-        Entry e(a2->unk0C, a2->unk10, buf);
-        Struct_141436c60_dst* dst = (Struct_141436c60_dst*)a1->unk23028;
+        Entry e(reply->unk0C, reply->unk10, buf);
+        Struct_141436c60_dst* dst = (Struct_141436c60_dst*)client->unk23028;
         dst->unk98 = e.a;
         dst->unk9C = e.b;
         ((Buf512*)((Struct_141436c60_dst_2*)dst)->unkA0)->assign_move(e.s1);
         ((Buf512*)((Struct_141436c60_dst_2*)dst)->unk2B0)->assign_copy(e.s2);
     }
 
-    Struct_141436c60_vtbl* vtbl = (Struct_141436c60_vtbl*)*(void**)a1;
+    Struct_141436c60_vtbl* vtbl = (Struct_141436c60_vtbl*)*(void**)client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

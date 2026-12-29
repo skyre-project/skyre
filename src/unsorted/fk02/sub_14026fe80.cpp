@@ -3,6 +3,6 @@
 #include "types/TESFurniture.h"
 #include "skd_derived.h"
 
-extern "C" TESFurniture* sub_14026fe80(BGSDestructibleObjectForm* a1, char a2) {
-    return (TESFurniture*)SKD_DERIVED(TESFurniture, a1)->DeletingDtor(a2);
+extern "C" TESFurniture* sub_14026fe80(BGSDestructibleObjectForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESFurniture*)SKD_DERIVED(TESFurniture, subobject)->DeletingDtor(deleteFlags);
 }

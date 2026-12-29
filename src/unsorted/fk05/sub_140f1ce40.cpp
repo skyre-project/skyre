@@ -38,14 +38,15 @@ static __forceinline void WriteStream(void* ctx, const void* data, uint32_t byte
 
 }  // namespace
 
-extern "C" void sub_140f1ce40(const Struct_140f1ce40_a1* a1, NiStream* a2, const ElemDesc* a3, uint32_t a4, uint16_t a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140f1ce40(const Struct_140f1ce40_a1* source /* src: GUESS (low) */, NiStream* stream /* src: GUESS (low) */, const ElemDesc* descriptors /* src: GUESS (low) */, uint32_t descriptorCount /* src: GUESS (low) */, uint16_t elementCount /* src: GUESS (low) */) {
     uint32_t elemSize4 = 4;
-    WriteStream(a2, a1, 4, &elemSize4, 1);
+    WriteStream(stream, source, 4, &elemSize4, 1);
 
     const ElemDesc* ptrs[32];
     uint32_t count = 0;
-    for (; count < a4; ++a3) {
-        ptrs[count++] = a3;
+    for (; count < descriptorCount; ++descriptors) {
+        ptrs[count++] = descriptors;
     }
 
     for (uint32_t i = 0; i < count; ++i) {
@@ -70,7 +71,7 @@ extern "C" void sub_140f1ce40(const Struct_140f1ce40_a1* a1, NiStream* a2, const
 
     for (uint32_t i = 1; i < count; ++i) {
         uint32_t off = ptrs[i]->offset;
-        if (off > prev->offset + (uint32_t)a5 * prev->stride) {
+        if (off > prev->offset + (uint32_t)elementCount * prev->stride) {
             prev = ptrs[i];
             groupStart[numGroups] = i;
             groupOffset[numGroups] = off;
@@ -80,9 +81,9 @@ extern "C" void sub_140f1ce40(const Struct_140f1ce40_a1* a1, NiStream* a2, const
     groupStart[numGroups] = count;
 
     elemSize4 = 4;
-    WriteStream(a2, &groupCount, 4, &elemSize4, 1);
+    WriteStream(stream, &groupCount, 4, &elemSize4, 1);
     elemSize4 = 4;
-    WriteStream(a2, groupOffset, 4 * groupCount, &elemSize4, 1);
+    WriteStream(stream, groupOffset, 4 * groupCount, &elemSize4, 1);
 
     uint32_t compSizes[32];
     for (uint32_t g = 0; g < groupCount; ++g) {
@@ -144,17 +145,17 @@ extern "C" void sub_140f1ce40(const Struct_140f1ce40_a1* a1, NiStream* a2, const
         }
 
         elemSize4 = numComps;
-        uint32_t sz4 = 4;
-        WriteStream(a2, &elemSize4, 4, &sz4, 1);
-        sz4 = 4;
-        WriteStream(a2, compSizes, 4 * elemSize4, &sz4, 1);
+        uint32_t elementSize = 4;
+        WriteStream(stream, &elemSize4, 4, &elementSize, 1);
+        elementSize = 4;
+        WriteStream(stream, compSizes, 4 * elemSize4, &elementSize, 1);
 
         uint32_t n = elemSize4;
-        const char* baseData = (const char*)a1->unk08 + ptrs[start]->offset;
+        const char* baseData = (const char*)source->unk08 + ptrs[start]->offset;
         uint32_t strideSum = 0;
         for (uint32_t m = 0; m < n; ++m) {
             strideSum += compSizes[m];
         }
-        WriteStream(a2, baseData, strideSum * a5, compSizes, n);
+        WriteStream(stream, baseData, strideSum * elementCount, compSizes, n);
     }
 }

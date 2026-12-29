@@ -3,6 +3,6 @@
 #include "types/TESClass.h"
 #include "skd_derived.h"
 
-extern "C" TESClass* sub_1403b2bf4(TESFullName* self, char a2) {
-    return (TESClass*)SKD_DERIVED(TESClass, self)->DeletingDtor(a2);
+extern "C" TESClass* sub_1403b2bf4(TESFullName* self, char deleteFlags /* src: GUESS (high) */) {
+    return (TESClass*)SKD_DERIVED(TESClass, self)->DeletingDtor(deleteFlags);
 }

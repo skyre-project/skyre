@@ -3,6 +3,6 @@
 #include "types/TESEyes.h"
 #include "skd_derived.h"
 
-extern "C" TESEyes* sub_1403b3294(TESFullName* a1, char a2) {
-    return (TESEyes*)SKD_DERIVED(TESEyes, a1)->DeletingDtor(a2);
+extern "C" TESEyes* sub_1403b3294(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESEyes*)SKD_DERIVED(TESEyes, subobject)->DeletingDtor(deleteFlags);
 }

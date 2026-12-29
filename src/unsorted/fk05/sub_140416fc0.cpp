@@ -23,9 +23,9 @@ struct NiColor {
 };
 }  // namespace
 
-extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* a2, BGSLightingTemplate* a3, float a4, NiColor (*a5)[2],
-                              NiColor* a6,
-                              float* a7) {
+extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* lighting /* src: GUESS (medium) */, BGSLightingTemplate* previousLighting /* src: GUESS (medium) */, float blend /* src: GUESS (medium) */, NiColor (*a5)[2],
+                              NiColor* specularColor /* src: GUESS (medium) */,
+                              float* fresnel /* src: GUESS (medium) */) {
     for (unsigned int i = 0; i < 7; ++i) {
         unsigned int axis = i >> 1;
         unsigned int dir = i & 1;
@@ -33,7 +33,7 @@ extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* a2, BGSLightingTem
         NiColor* def;
         if (i == 6) {
             def = (NiColor*)&self->ambientSpecularTint.red;  // src: GUESS (confidence: low) (read off the code: member none)
-            dst = a6;
+            dst = specularColor;
         } else {
             dst = &a5[axis][dir];
             def = (NiColor*)(&self->directionalAmbientColors) + axis * 2 + dir;
@@ -42,12 +42,12 @@ extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* a2, BGSLightingTem
         BGSLightingTemplate* cell = self->extLightingOverride;
         TESObjectCELL* sky = (TESObjectCELL*)(*(void**)&g_tes->interiorCell);
 
-        if (!a2 && !cell && !sky) {
+        if (!lighting && !cell && !sky) {
             *dst = *def;
         } else {
             unsigned int c = 0;
-            if (a2) {
-                c = BGSLightingTemplate_GetDataDirectionalAmbientColor(a2, (char*)(uintptr_t)i);
+            if (lighting) {
+                c = BGSLightingTemplate_GetDataDirectionalAmbientColor(lighting, (char*)(uintptr_t)i);
             } else if (cell) {
                 c = BGSLightingTemplate_GetDataDirectionalAmbientColor(cell, (char*)(uintptr_t)i);
             } else if (sky) {
@@ -58,10 +58,10 @@ extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* a2, BGSLightingTem
             dst->b = (float)(unsigned char)((c >> 16) & 0xFF) * (1.0f / 255.0f);
         }
 
-        if (a4 > 0.0f && (a3 || g_tes->interiorCell)) {
+        if (blend > 0.0f && (previousLighting || g_tes->interiorCell)) {
             NiColor prev;
-            if (a3) {
-                unsigned int c = BGSLightingTemplate_GetDataDirectionalAmbientColor(a3, (char*)(uintptr_t)i);
+            if (previousLighting) {
+                unsigned int c = BGSLightingTemplate_GetDataDirectionalAmbientColor(previousLighting, (char*)(uintptr_t)i);
                 prev.r = (float)(unsigned char)(c & 0xFF) * (1.0f / 255.0f);
                 prev.g = (float)(unsigned char)((c >> 8) & 0xFF) * (1.0f / 255.0f);
                 prev.b = (float)(unsigned char)((c >> 16) & 0xFF) * (1.0f / 255.0f);
@@ -85,32 +85,32 @@ extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* a2, BGSLightingTem
 
             NiColor cur = *dst;
             NiColor out;
-            out.r = (cur.r - prev.r) * a4 + prev.r;
-            out.g = (cur.g - prev.g) * a4 + prev.g;
-            out.b = (cur.b - prev.b) * a4 + prev.b;
+            out.r = (cur.r - prev.r) * blend + prev.r;
+            out.g = (cur.g - prev.g) * blend + prev.g;
+            out.b = (cur.b - prev.b) * blend + prev.b;
             *dst = out;
         }
     }
 
-    *a7 = 1.0f;
+    *fresnel = 1.0f;
     BGSLightingTemplate* cell = self->extLightingOverride;  // src: GUESS (confidence: low) (read off the code: cell -> BGSLightingTemplate)
-    if (!a2 && !cell && !g_tes->interiorCell) {
-        *a7 = self->ambientSpecularFresnel;
-    } else if (a2) {
-        *a7 = BGSLightingTemplate_GetDataAmbientFresnel(a2);
+    if (!lighting && !cell && !g_tes->interiorCell) {
+        *fresnel = self->ambientSpecularFresnel;
+    } else if (lighting) {
+        *fresnel = BGSLightingTemplate_GetDataAmbientFresnel(lighting);
     } else if (cell) {
-        *a7 = BGSLightingTemplate_GetDataAmbientFresnel(cell);
+        *fresnel = BGSLightingTemplate_GetDataAmbientFresnel(cell);
     } else {
         TESObjectCELL* sky = (TESObjectCELL*)(*(void**)&g_tes->interiorCell);  // src: GUESS (confidence: low) (read off the code: sky -> TESObjectCELL)
         if (sky) {
-            *a7 = TESObjectCELL_GetDataAmbientFresnel(sky);
+            *fresnel = TESObjectCELL_GetDataAmbientFresnel(sky);
         }
     }
 
-    if (a4 > 0.0f && (a3 || g_tes->interiorCell)) {
+    if (blend > 0.0f && (previousLighting || g_tes->interiorCell)) {
         float prev;
-        if (a3) {
-            prev = BGSLightingTemplate_GetDataAmbientFresnel(a3);
+        if (previousLighting) {
+            prev = BGSLightingTemplate_GetDataAmbientFresnel(previousLighting);
         } else {
             TESObjectCELL* sky = (TESObjectCELL*)(*(void**)&g_tes->interiorCell);
             if (!sky) {
@@ -124,6 +124,6 @@ extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* a2, BGSLightingTem
                 }
             }
         }
-        *a7 = (*a7 - prev) * a4 + prev;
+        *fresnel = (*fresnel - prev) * blend + prev;
     }
 }

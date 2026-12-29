@@ -43,10 +43,11 @@ extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce
 extern "C" void* ScaleformImageEntry_assign(void* a1, const void* a2);  // 1411739e0
 extern "C" void BSTScatterTable_Grow_73c50(void* self);  // 141173c50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1411736b0(Table* self, const uint32_t* key, const Value* val) {
-    unsigned h1;
-    BSCRC32_CRC_4Bytes(&h1, *key);
-    unsigned hash = h1;
+    unsigned keyHash;
+    BSCRC32_CRC_4Bytes(&keyHash, *key);
+    unsigned hash = keyHash;
 
     for (;;) {
         Entry* table = self->entries;
@@ -86,9 +87,9 @@ extern "C" bool sub_1411736b0(Table* self, const uint32_t* key, const Value* val
                 self->freeCount = fc - 1;
             }
             if (freeEntry) {
-                unsigned h2;
-                BSCRC32_CRC_4Bytes(&h2, slot->key);
-                Entry* natural = &table[h2 & (self->size - 1)];
+                unsigned occupantHash;
+                BSCRC32_CRC_4Bytes(&occupantHash, slot->key);
+                Entry* natural = &table[occupantHash & (self->size - 1)];
                 if (slot == natural) {
                     Entry* oldNext = slot->next;
                     freeEntry->key = *key;

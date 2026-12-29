@@ -57,9 +57,10 @@ extern "C" __int64 UploadStateFromText(__int64 a1, const char* a2);  // 141401e8
 extern "C" bool ReadJsonDate(const void* a1, const char* a2, void* a3, bool a4);  // 141448540
 extern "C" bool ReadJsonUInt64(const void* a1, const char* a2, void* a3, bool a4, bool a5);  // 141448b90
 
-extern "C" bool sub_1413ffeb0(Opaque_1413ffeb0_a1* object /* src: GUESS (low) */, Struct_1413ffeb0_a2* a2, Struct_1413ffeb0_a3* out /* src: GUESS (medium) */, Opaque_1413ffeb0_a4* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_1413ffeb0(Opaque_1413ffeb0_a1* object /* src: GUESS (low) */, Struct_1413ffeb0_a2* result /* src: GUESS (low) */, Struct_1413ffeb0_a3* out /* src: GUESS (medium) */, Opaque_1413ffeb0_a4* extra /* src: GUESS (low) */) {
     const char* name = "ConvertGetUploadStatusResponse";
-    void* v7[4];
+    void* stringContext[4];
     void* plainContext[4];
     void* listContext[4];
     void* dateContext[4];
@@ -68,57 +69,57 @@ extern "C" bool sub_1413ffeb0(Opaque_1413ffeb0_a1* object /* src: GUESS (low) */
     listContext[0] = (void*)name;
     listContext[1] = object;
     listContext[2] = out;
-    listContext[3] = a4;
+    listContext[3] = extra;
 
-    v7[0] = (void*)name;
-    v7[1] = object;
-    v7[2] = out;
-    v7[3] = a4;
+    stringContext[0] = (void*)name;
+    stringContext[1] = object;
+    stringContext[2] = out;
+    stringContext[3] = extra;
 
     plainContext[0] = (void*)name;
     plainContext[1] = object;
     plainContext[2] = out;
-    plainContext[3] = a4;
+    plainContext[3] = extra;
 
     dateContext[0] = (void*)name;
     dateContext[1] = object;
     dateContext[2] = out;
-    dateContext[3] = a4;
+    dateContext[3] = extra;
 
     lastContext[0] = (void*)name;
     lastContext[1] = object;
     lastContext[2] = out;
-    lastContext[3] = a4;
+    lastContext[3] = extra;
 
     out->unk00 = 0;
 
-    if (!ReadJsonString_edc60(v7, "upload_id", a2, 0, 0))
+    if (!ReadJsonString_edc60(stringContext, "upload_id", result, 0, 0))
         return false;
-    if (!ReadJsonString_ee900(v7, "upload_type", &a2->unk120, false, false))
+    if (!ReadJsonString_ee900(stringContext, "upload_type", &result->unk120, false, false))
         return false;
 
     Src source;
     source.d[0] = 0;
     source.d[1] = 0;
     if (!bnet_JsonNode_ReadStringView(object, "upload_error", source.d))
-        UnescapeJsonText_f07a0(&source, &a2->unk180, 0, 0);
+        UnescapeJsonText_f07a0(&source, &result->unk180, 0, 0);
 
-    if (!ReadJsonString_ee900(v7, "filename", &a2->unk1E0, false, false))
+    if (!ReadJsonString_ee900(stringContext, "filename", &result->unk1E0, false, false))
         return false;
-    if (!ReadJsonString_ee180(v7, "slot_name", &a2->unk240, 0, 0))
+    if (!ReadJsonString_ee180(stringContext, "slot_name", &result->unk240, 0, 0))
         return false;
-    if (!ReadJsonList_e9450((char**)listContext, "hardware_platforms", (void (*)(unsigned long long, long long, void*, void*))ConvertHardwarePlatforms, &a2->unk280, 0, 0))
+    if (!ReadJsonList_e9450((char**)listContext, "hardware_platforms", (void (*)(unsigned long long, long long, void*, void*))ConvertHardwarePlatforms, &result->unk280, 0, 0))
         return false;
-    if (!bnet_Json_ReadString_Required(v7, "content_id", &a2->unk338, false, false))
+    if (!bnet_Json_ReadString_Required(stringContext, "content_id", &result->unk338, false, false))
         return false;
-    if (!bnet_Json_ReadString_Required(v7, "note_id", &a2->unk2F0, false, false))
+    if (!bnet_Json_ReadString_Required(stringContext, "note_id", &result->unk2F0, false, false))
         return false;
-    if (!ReadJsonDate(dateContext, "stime", &a2->unk380, false))
+    if (!ReadJsonDate(dateContext, "stime", &result->unk380, false))
         return false;
-    if (!ReadJsonUInt64(plainContext, "upload_size", &a2->unk388, 0, 0))
+    if (!ReadJsonUInt64(plainContext, "upload_size", &result->unk388, 0, 0))
         return false;
-    if (!ReadJsonUInt64(plainContext, "parts_total", &a2->unk390, 0, 0))
+    if (!ReadJsonUInt64(plainContext, "parts_total", &result->unk390, 0, 0))
         return false;
 
-    return ReadJsonEnum_ed6a0((char*)lastContext, "upload_status", (unsigned char* (*)(const char**, unsigned char*))UploadStateFromText, &a2->unk2E8, 0) != 0;
+    return ReadJsonEnum_ed6a0((char*)lastContext, "upload_status", (unsigned char* (*)(const char**, unsigned char*))UploadStateFromText, &result->unk2E8, 0) != 0;
 }

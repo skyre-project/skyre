@@ -132,19 +132,19 @@ struct StrView {
 };
 }
 
-extern "C" __int64 sub_14133d380(unsigned long long a1, Struct_14133d380_a2* a2, const Opaque_14133d380_a3* a3, __int64 a4) {
+extern "C" __int64 sub_14133d380(unsigned long long requestKey /* src: GUESS (low) */, Struct_14133d380_a2* payload /* src: GUESS (low) */, const Opaque_14133d380_a3* failure /* src: GUESS (low) */, __int64 a4) {
     BSPlatform_LogOperationResult_Stripped();
-    Opaque_14133d380_req* req = (Opaque_14133d380_req*)BSPlatform_BSAsyncRequestMap_Find(a1);
+    Opaque_14133d380_req* req = (Opaque_14133d380_req*)BSPlatform_BSAsyncRequestMap_Find(requestKey);
     if (!req)
         return 0;
 
     Struct_14133d380_castReq* castReq = (Struct_14133d380_castReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14217be20, 0);
     if (castReq) {
-        unsigned int resCode = BSPlatform_GetBNetResultFromError(a3);
+        unsigned int resCode = BSPlatform_GetBNetResultFromError(failure);
         UserContentArray arr;
-        if (!resCode && a2) {
-            char* cur = (char*)a2->unk28;
-            char* end = cur + 0x59A8 * (((char*)a2->unk30 - cur) / 0x59A8);
+        if (!resCode && payload) {
+            char* cur = (char*)payload->unk28;
+            char* end = cur + 0x59A8 * (((char*)payload->unk30 - cur) / 0x59A8);
             if (cur != end) {
                 Struct_14133d380_pField* pField = (Struct_14133d380_pField*)(cur + 0xD58);
                 do {
@@ -167,17 +167,17 @@ extern "C" __int64 sub_14133d380(unsigned long long a1, Struct_14133d380_a2* a2,
                     }
                     cur += 0x59A8;
                     pField = (Struct_14133d380_pField*)&pField->unk59A8;
-                } while (cur != (char*)a2->unk28 + 0x59A8 * (((char*)a2->unk30 - (char*)a2->unk28) / 0x59A8));
+                } while (cur != (char*)payload->unk28 + 0x59A8 * (((char*)payload->unk30 - (char*)payload->unk28) / 0x59A8));
             }
         }
 
         void* fn = castReq->unk80;
         if (fn) {
-            unsigned long long keyCopy = a1;
+            unsigned long long keyCopy = requestKey;
             unsigned int resCopy = resCode;
             (*(void (**)(void*, unsigned int*, unsigned long long*, UserContentArray*))(*(uint64_t*)fn + 0x10))(
                 fn, &resCopy, &keyCopy, &arr);
         }
     }
-    return BSPlatform_BSAsyncRequestMap_Remove(a1);
+    return BSPlatform_BSAsyncRequestMap_Remove(requestKey);
 }

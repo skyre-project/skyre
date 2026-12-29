@@ -22,44 +22,45 @@ struct NiPoint3 {
 };
 }  // namespace
 
-extern "C" void sub_1408f2e50(Actor* a1, Actor* a2, float* a3, float* a4) {
-    Actor* const self_ = a1;
-    *a3 = 0.0f;
-    *a4 = 0.0f;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1408f2e50(Actor* actor /* src: GUESS (medium) */, Actor* other /* src: GUESS (medium) */, float* minDistance /* src: GUESS (medium) */, float* maxDistance /* src: GUESS (medium) */) {
+    Actor* const self_ = actor;
+    *minDistance = 0.0f;
+    *maxDistance = 0.0f;
 
-    uint32_t flags = a1->actorState1.lifeState & 0x1C0000;
+    uint32_t flags = actor->actorState1.lifeState & 0x1C0000;
     if (flags != 0 && flags != 0x140000 && !Actor_IsHovering(self_)) {
-        *a3 = fCombatFlightEffectiveDistance;
-        *a4 = fCombatFlightEffectiveDistance;
+        *minDistance = fCombatFlightEffectiveDistance;
+        *maxDistance = fCombatFlightEffectiveDistance;
         return;
     }
 
-    if (a2) {
-        NiPoint3 pt1;
-        NiPoint3 pt2;
+    if (other) {
+        NiPoint3 anticipatedActor;
+        NiPoint3 anticipatedOther;
 
-        CombatUtilities::CalculateAnticipatedLocation(self_, fCombatEffectiveDistanceAnticipateTime, &pt1.x);
-        CombatUtilities::CalculateAnticipatedLocation(a2, fCombatEffectiveDistanceAnticipateTime, &pt2.x);
-        float d0 = CombatUtilities_CalculateDistanceSquared_6a730(self_, a2);
+        CombatUtilities::CalculateAnticipatedLocation(self_, fCombatEffectiveDistanceAnticipateTime, &anticipatedActor.x);
+        CombatUtilities::CalculateAnticipatedLocation(other, fCombatEffectiveDistanceAnticipateTime, &anticipatedOther.x);
+        float directDistanceSq = CombatUtilities_CalculateDistanceSquared_6a730(self_, other);
 
-        float dx1 = self_->data.location.x - pt2.x;
-        float dy1 = self_->data.location.y - pt2.y;
-        float dz1 = self_->data.location.z - pt2.z;
-        float d1 = (dx1 * dx1 + dy1 * dy1) + dz1 * dz1;
+        float fromOtherX = self_->data.location.x - anticipatedOther.x;
+        float fromOtherY = self_->data.location.y - anticipatedOther.y;
+        float fromOtherZ = self_->data.location.z - anticipatedOther.z;
+        float fromOtherSq = (fromOtherX * fromOtherX + fromOtherY * fromOtherY) + fromOtherZ * fromOtherZ;
 
-        float dx2 = pt1.x - pt2.x;
-        float dy2 = pt1.y - pt2.y;
-        float dz2 = pt1.z - pt2.z;
-        float d2 = (dy2 * dy2 + dx2 * dx2) + dz2 * dz2;
+        float anticipatedX = anticipatedActor.x - anticipatedOther.x;
+        float anticipatedY = anticipatedActor.y - anticipatedOther.y;
+        float anticipatedZ = anticipatedActor.z - anticipatedOther.z;
+        float anticipatedSq = (anticipatedY * anticipatedY + anticipatedX * anticipatedX) + anticipatedZ * anticipatedZ;
 
-        __m128 v_d0 = _mm_set_ss(d0);
-        __m128 v_d1 = _mm_set_ss(d1);
-        __m128 v_d2 = _mm_set_ss(d2);
+        __m128 v_d0 = _mm_set_ss(directDistanceSq);
+        __m128 v_d1 = _mm_set_ss(fromOtherSq);
+        __m128 v_d2 = _mm_set_ss(anticipatedSq);
 
         __m128 vmin = _mm_min_ss(_mm_min_ss(v_d2, v_d1), v_d0);
         __m128 vmax = _mm_max_ss(_mm_max_ss(v_d2, v_d1), v_d0);
 
-        *a3 = _mm_cvtss_f32(_mm_sqrt_ss(vmin));
-        *a4 = _mm_cvtss_f32(_mm_sqrt_ss(vmax));
+        *minDistance = _mm_cvtss_f32(_mm_sqrt_ss(vmin));
+        *maxDistance = _mm_cvtss_f32(_mm_sqrt_ss(vmax));
     }
 }

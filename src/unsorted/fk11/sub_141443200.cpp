@@ -71,49 +71,49 @@ struct SubObj {
 };
 }  // namespace
 
-extern "C" void* sub_141443200(Struct_141443200_a1* a1) {
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
+extern "C" void* sub_141443200(Struct_141443200_a1* record /* src: GUESS (medium) */) {
+    record->unk00 = 0;
+    record->unk08 = 0;
+    record->unk10 = 0;
+    record->unk18 = 0;
     _ReadWriteBarrier();
 
-    ((SubObj*)&a1->unk730)->init();
-    ((SubObj*)&a1->unk7A0)->init();
-    ((SubObj*)&a1->unk800)->init();
-    ((SubObj*)&a1->unk860)->init();
-    ((SubObj*)&a1->unk8C8)->init();
-    ((SubObj*)&a1->unk930)->init();
-    ((SubObj*)&a1->unkAE0)->init();
+    ((SubObj*)&record->unk730)->init();
+    ((SubObj*)&record->unk7A0)->init();
+    ((SubObj*)&record->unk800)->init();
+    ((SubObj*)&record->unk860)->init();
+    ((SubObj*)&record->unk8C8)->init();
+    ((SubObj*)&record->unk930)->init();
+    ((SubObj*)&record->unkAE0)->init();
 
-    a1->unkB28 = 0;
-    a1->unkB30 = 0;
-    a1->unkB38 = 0;
-    a1->unkB40 = 0;
+    record->unkB28 = 0;
+    record->unkB30 = 0;
+    record->unkB38 = 0;
+    record->unkB40 = 0;
     _ReadWriteBarrier();
 
-    ((SubObj*)&a1->unkBA8)->init();
+    ((SubObj*)&record->unkBA8)->init();
 
-    a1->unkC90 = 0;
-    a1->unkC98 = 0;
-    a1->unkCA0 = 0;
-    a1->unkCA8 = 0;
+    record->unkC90 = 0;
+    record->unkC98 = 0;
+    record->unkCA0 = 0;
+    record->unkCA8 = 0;
     _ReadWriteBarrier();
 
-    a1->unkF48 = 0;
-    a1->unkF50 = 0;
-    a1->unkF58 = 0;
-    a1->unkF60 = 0;
-    a1->unkF68 = 0;
-    a1->unkF70 = 0;
-    a1->unkF78 = 0;
+    record->unkF48 = 0;
+    record->unkF50 = 0;
+    record->unkF58 = 0;
+    record->unkF60 = 0;
+    record->unkF68 = 0;
+    record->unkF70 = 0;
+    record->unkF78 = 0;
     _ReadWriteBarrier();
 
-    a1->unk1568 = 0;
-    a1->unk1570 = 0;
-    a1->unk1580 = 0;
-    a1->unk158C = 0;
-    a1->unk1590 = 0;
+    record->unk1568 = 0;
+    record->unk1570 = 0;
+    record->unk1580 = 0;
+    record->unk158C = 0;
+    record->unk1590 = 0;
 
-    return a1;
+    return record;
 }

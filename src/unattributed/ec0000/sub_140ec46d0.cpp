@@ -14,11 +14,12 @@ static_assert(sizeof(Struct_140ec46d0_hash) == 0x8, "Struct_140ec46d0_hash layou
 }
 extern "C" int crt_sprintf_s_18990(char* buf, unsigned long long size, const char* fmt, ...);  // 140118990
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140ec46d0(const Struct_140ec46d0_hash* hash /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */) {
     if (out) {
-        int b0 = (const unsigned char)hash->unk00;  // src: GUESS (low)
-        int b1 = (const unsigned char)hash->unk01;  // src: GUESS (low)
-        return crt_sprintf_s_18990(out, 0x20, "%c%02X%c%c%08X", (const unsigned char)hash->unk03, (const unsigned char)hash->unk02, b1, b0,
+        int firstByte = (const unsigned char)hash->unk00;  // src: GUESS (low)
+        int secondByte = (const unsigned char)hash->unk01;  // src: GUESS (low)
+        return crt_sprintf_s_18990(out, 0x20, "%c%02X%c%c%08X", (const unsigned char)hash->unk03, (const unsigned char)hash->unk02, secondByte, firstByte,
                                    (const unsigned int)hash->unk04);
     }
     return 0;

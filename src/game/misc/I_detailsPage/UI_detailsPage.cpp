@@ -1654,6 +1654,7 @@ long long UI_detailsPage::Shutdown() {
 }
 
 // sub_1415c8860  name: I_detailsPage::RefreshDisplay  // src: GUESS (confidence: medium) (Folder is I_detailsPage; body sets visibility, rects, sizer children, and text colors on the page's )
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415c8860: updates UI elements, layout sizers, and text formatting for a menu screen
 void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     SKD_FN(1415c8860);
@@ -1681,15 +1682,15 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     UI_Text3* objD8 = this->unkD8;
     objD8->vf8(&rectTmp);
 
-    UIImageTextureSlot* v7 = (UIImageTextureSlot*)sub_1415e3c30(((Struct_1415c8860_unk68*)this->unk68)->unk100);
+    UIImageTextureSlot* textureSlot = (UIImageTextureSlot*)sub_1415e3c30(((Struct_1415c8860_unk68*)this->unk68)->unk100);
     Struct_1415c8860_obj1A8* obj1A8 = (Struct_1415c8860_obj1A8*)this->unk1A8;
-    obj1A8->unkB0 = (long long)v7;
+    obj1A8->unkB0 = (long long)textureSlot;
 
     float w = 50.0f;
     float h = 50.0f;
-    if (v7) {
-        h = v7->height;
-        w = v7->width;
+    if (textureSlot) {
+        h = textureSlot->height;
+        w = textureSlot->width;
     }
     float rect142[4] = {0.0f, 0.0f, w, h};
     (*(void(__fastcall**)(void*, float*))(obj1A8->unk00 + 0x40))(obj1A8, rect142);
@@ -1699,8 +1700,8 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     UIImage_SetVisible(this->unk1A8, true);
     UIImage_SetVisible(this->unk1B0, false);
 
-    Struct_1415c8860_v45* v16 = (Struct_1415c8860_v45*)this->unk68;
-    if (v16->unkD5 || v16->unkE5) {
+    Struct_1415c8860_v45* itemInfo = (Struct_1415c8860_v45*)this->unk68;
+    if (itemInfo->unkD5 || itemInfo->unkE5) {
         Struct_1415c8860_node* node = (Struct_1415c8860_node*)g_pPictureRecord;
         Struct_1415c8860_val* val = nullptr;
         while (node) {
@@ -1712,18 +1713,18 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         }
         Struct_1415c8860_obj1E0* obj1E0 = (Struct_1415c8860_obj1E0*)this->unk1E0;
         obj1E0->unkB0 = val;
-        float w2 = 50.0f;
-        float h2 = 50.0f;
+        float pictureWidth = 50.0f;
+        float pictureHeight = 50.0f;
         if (val) {
-            h2 = val->unk0C;
-            w2 = val->unk08;
+            pictureHeight = val->unk0C;
+            pictureWidth = val->unk08;
         }
         rect142[0] = 0.0f;
         rect142[1] = 0.0f;
-        rect142[2] = w2;
-        rect142[3] = h2;
+        rect142[2] = pictureWidth;
+        rect142[3] = pictureHeight;
         (*(void(__fastcall**)(void*, float*))(*(uint64_t*)obj1E0 + 0x40))(obj1E0, rect142);
-    } else if (v16->unkD4) {
+    } else if (itemInfo->unkD4) {
         Struct_1415c8860_node* node = (Struct_1415c8860_node*)g_pPictureRecord;
         void* val = nullptr;
         while (node) {
@@ -1739,8 +1740,8 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
     rectTmp = kVec4_Neg5_Neg4_54_55;
     UIImage_SetRect(this->unk1E0, &rectTmp, -5.0f, -4.0f, 54.0f, 55.0f);
 
-    Struct_1415c8860_v45* v24 = (Struct_1415c8860_v45*)this->unk68;
-    if (v24->unkD5 || v24->unkE5 || v24->unkD4) {
+    Struct_1415c8860_v45* itemRecord = (Struct_1415c8860_v45*)this->unk68;
+    if (itemRecord->unkD5 || itemRecord->unkE5 || itemRecord->unkD4) {
         void* target = this->unk1E0;
         uint64_t* sizer = (uint64_t*)this->unk170;
         Struct_1415c8860_found* found = nullptr;
@@ -1776,8 +1777,8 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
         found->unk08 |= 0x800u;
     }
 
-    __m128 v144 = kVec4_0_0_55_55;
-    unsigned v151 = 0;
+    __m128 childRect = kVec4_0_0_55_55;
+    unsigned childIndex = 0;
     ScrapArrayGuard guard;
     guard.push(this->unk1B8);
     guard.push(this->unk1C0);
@@ -1786,77 +1787,77 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
 
     Ctx ctx;
     ctx.arr = &guard.arr;
-    ctx.idx = &v151;
-    ctx.rect = (float*)&v144;
+    ctx.idx = &childIndex;
+    ctx.rect = (float*)&childRect;
 
-    Struct_1415c8860_v45* v40 = (Struct_1415c8860_v45*)this->unk68;
+    Struct_1415c8860_v45* itemState = (Struct_1415c8860_v45*)this->unk68;
     float alpha30 = 0.30000001f;
-    if (v40->unkE8) {
+    if (itemState->unkE8) {
         SetupChildImageFromSource(&ctx, 4, 1.0f);
     } else {
-        SetupChildImageFromSource(&ctx, 3, v40->unkD9 ? 1.0f : alpha30);
+        SetupChildImageFromSource(&ctx, 3, itemState->unkD9 ? 1.0f : alpha30);
     }
 
-    Struct_1415c8860_v45* v45 = (Struct_1415c8860_v45*)this->unk68;
-    if (!v45->unkDB && (v45->unkCC || v45->unkE8)) {
+    Struct_1415c8860_v45* itemStatus = (Struct_1415c8860_v45*)this->unk68;
+    if (!itemStatus->unkDB && (itemStatus->unkCC || itemStatus->unkE8)) {
         SetupChildImageFromSource(&ctx, 0, ((int)this->unkD0 == 1) ? 1.0f : alpha30);
         uint32_t col = ((int)this->unkD0 == 1 && !this->unk208) ? 0xFFFFFFFFu : 0x66FFFFFFu;
-        UI_Text3* v48 = this->unkE8;
-        if (v48->unk98 != col) {
-            if (v48->debugText)
-                GRefCountNTSImpl_Release(v48->debugText);
-            v48->debugText = nullptr;
-            v48->unk98 = col;
+        UI_Text3* priceLabel = this->unkE8;
+        if (priceLabel->unk98 != col) {
+            if (priceLabel->debugText)
+                GRefCountNTSImpl_Release(priceLabel->debugText);
+            priceLabel->debugText = nullptr;
+            priceLabel->unk98 = col;
         }
     } else if (this->unkD4 > 1) {
-        SetupChildImageFromSource(&ctx, 10, v45->unkDE ? 1.0f : alpha30);
-        UI_Text3* v48 = this->unkF8;
+        SetupChildImageFromSource(&ctx, 10, itemStatus->unkDE ? 1.0f : alpha30);
+        UI_Text3* priceLabel = this->unkF8;
         uint32_t col = ((char*)this->unk68)[0xDE] ? 0xFFFFFFFFu : 0x66FFFFFFu;
-        if (v48->unk98 != col) {
-            if (v48->debugText)
-                GRefCountNTSImpl_Release(v48->debugText);
-            v48->debugText = nullptr;
-            v48->unk98 = col;
+        if (priceLabel->unk98 != col) {
+            if (priceLabel->debugText)
+                GRefCountNTSImpl_Release(priceLabel->debugText);
+            priceLabel->debugText = nullptr;
+            priceLabel->unk98 = col;
         }
     } else {
         UIImage_SetVisible(this->unk1C0, false);
-        ++v151;
+        ++childIndex;
     }
 
-    Struct_1415c8860_v45* v54 = (Struct_1415c8860_v45*)this->unk68;
-    if (v54->unkCC > 0 && v54->unkDB) {
-        UI_Text3* v55 = this->unkE8;
-        if (v55->unk98 != 0xFFFFFFFFu) {
-            if (v55->debugText)
-                GRefCountNTSImpl_Release(v55->debugText);
-            v55->debugText = nullptr;
-            v55->unk98 = 0xFFFFFFFFu;
+    Struct_1415c8860_v45* itemPricing = (Struct_1415c8860_v45*)this->unk68;
+    if (itemPricing->unkCC > 0 && itemPricing->unkDB) {
+        UI_Text3* ownedLabel = this->unkE8;
+        if (ownedLabel->unk98 != 0xFFFFFFFFu) {
+            if (ownedLabel->debugText)
+                GRefCountNTSImpl_Release(ownedLabel->debugText);
+            ownedLabel->debugText = nullptr;
+            ownedLabel->unk98 = 0xFFFFFFFFu;
         }
     }
 
     if (!*(char*)&this->unk90) {
-        Struct_1415c8860_v45* v57 = (Struct_1415c8860_v45*)this->unk68;
-        if (v57->unkDE) {
-            SetupChildImageFromSource(&ctx, 8, v57->unkE1 ? 1.0f : alpha30);
+        Struct_1415c8860_v45* itemLocked = (Struct_1415c8860_v45*)this->unk68;
+        if (itemLocked->unkDE) {
+            SetupChildImageFromSource(&ctx, 8, itemLocked->unkE1 ? 1.0f : alpha30);
         }
     }
 
-    MarketplaceContent* v58 = (MarketplaceContent*)this->unk68;
-    if (!((char*)v58)[0xE8] && v58->ReleaseScrapEntries()) {
+    MarketplaceContent* marketItem = (MarketplaceContent*)this->unk68;
+    if (!((char*)marketItem)[0xE8] && marketItem->ReleaseScrapEntries()) {
         SetupChildImageFromSource(&ctx, 4, 1.0f);
     }
 
-    for (; v151 < guard.arr.size; ++v151) {
-        Struct_1415c8860_item* item = (Struct_1415c8860_item*)guard.arr.data[v151];
+    for (; childIndex < guard.arr.size; ++childIndex) {
+        Struct_1415c8860_item* item = (Struct_1415c8860_item*)guard.arr.data[childIndex];
         item->unk9C = 0;
-        UIImage_SetVisible(guard.arr.data[v151], false);
+        UIImage_SetVisible(guard.arr.data[childIndex], false);
     }
 
-    float* r144 = (float*)&v144;
-    rect142[0] = r144[0];
-    rect142[1] = r144[1];
-    rect142[2] = r144[2];
-    rect142[3] = r144[3];
+    float* rectValues = (float*)&childRect;
+    rect142[0] = rectValues[0];
+    rect142[1] = rectValues[1];
+    rect142[2] = rectValues[2];
+    rect142[3] = rectValues[3];
     UIImage_SetRect(this->unk1C8, (__m128*)rect142, rect142[0], rect142[1], rect142[2], rect142[3]);
 
     for (int i = 0; i < (int)this->unk70.size; ++i) {
@@ -1904,235 +1905,235 @@ void UI_detailsPage::RefreshDisplay(float alpha /* src: GUESS (medium) */) {
 
     UIImage_SetVisible(this->unk1E8, false);
 
-    int v78 = this->unkD0;
-    if (v78 < this->unkD4 && this->unk88 == 0) {
-        float x0 = ((Struct_1415c8860_unk138*)this->unk138)->unk0C - 56.0f;
-        float x1 = x0 + 50.0f;
-        Struct_1415c8860_item* item = (Struct_1415c8860_item*)((char**)this->unk70.data)[v78];
+    int selectedIndex = this->unkD0;
+    if (selectedIndex < this->unkD4 && this->unk88 == 0) {
+        float highlightLeft = ((Struct_1415c8860_unk138*)this->unk138)->unk0C - 56.0f;
+        float highlightRight = highlightLeft + 50.0f;
+        Struct_1415c8860_item* item = (Struct_1415c8860_item*)((char**)this->unk70.data)[selectedIndex];
         float y = item->unk10;
         for (Struct_1415c8860_p* p = item->unk30; p; p = p->unk30)
             y += p->unk10;
-        float y0 = y + 5.0f;
-        float y1 = y0 + 55.0f;
-        rect142[0] = x0;
-        rect142[1] = y0;
-        rect142[2] = x1;
-        rect142[3] = y1;
-        UIImage_SetRect(this->unk1E8, (__m128*)rect142, x0, y0, x1, y1);
+        float highlightTop = y + 5.0f;
+        float highlightBottom = highlightTop + 55.0f;
+        rect142[0] = highlightLeft;
+        rect142[1] = highlightTop;
+        rect142[2] = highlightRight;
+        rect142[3] = highlightBottom;
+        UIImage_SetRect(this->unk1E8, (__m128*)rect142, highlightLeft, highlightTop, highlightRight, highlightBottom);
         UIImage_SetVisible(this->unk1E8, true);
     } else if (this->unk88 == 3) {
         UI_Button3* item = this->unkE0;
         float x = item->left;
-        char* p0 = ((char*)item->button3);
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)p0; p; p = p->unk30)
+        char* chainItem = ((char*)item->button3);
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->unk30)
             x += p->unk0C;
-        float x0 = x - 45.0f;
-        float x1 = x0 + 43.0f;
+        float highlightLeft = x - 45.0f;
+        float highlightRight = highlightLeft + 43.0f;
         float y = item->top;
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)p0; p; p = p->unk30)
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)chainItem; p; p = p->unk30)
             y += p->unk10;
-        float y0 = y + 8.0f;
-        float y1 = y0 + 49.5f;
-        rect142[0] = x0;
-        rect142[1] = y0;
-        rect142[2] = x1;
-        rect142[3] = y1;
-        UIImage_SetRect(this->unk1E8, (__m128*)rect142, x0, y0, x1, y1);
+        float highlightTop = y + 8.0f;
+        float highlightBottom = highlightTop + 49.5f;
+        rect142[0] = highlightLeft;
+        rect142[1] = highlightTop;
+        rect142[2] = highlightRight;
+        rect142[3] = highlightBottom;
+        UIImage_SetRect(this->unk1E8, (__m128*)rect142, highlightLeft, highlightTop, highlightRight, highlightBottom);
         UIImage_SetVisible(this->unk1E8, true);
     }
 
     UI_Text3* obj198 = this->unk198;
-    float v93 = (*(float(__fastcall**)(void*))(*(uint64_t*)obj198 + 0x58))(obj198);
-    float v94 = this->unk190->unk98 - 300.0f;
+    float titleWidth = (*(float(__fastcall**)(void*))(*(uint64_t*)obj198 + 0x58))(obj198);
+    float titleY = this->unk190->unk98 - 300.0f;
     obj198 = this->unk198;
     rect142[0] = 65.0f;
-    rect142[1] = v94;
-    rect142[2] = v93 + 115.0f;
-    rect142[3] = v94 + 140.0f;
+    rect142[1] = titleY;
+    rect142[2] = titleWidth + 115.0f;
+    rect142[3] = titleY + 140.0f;
     obj198->vf8(rect142);
 
     if (this->unk118) {
         UI_Text3* textD8 = this->unkD8;
-        float v98 = (*(float(__fastcall**)(void*))(*(uint64_t*)textD8 + 0x58))(textD8);
-        float v99 = this->unk12C;
-        if ((v99 <= 0.0f || (v99 - this->unk130) == 0.0f) && this->unk124 == 0.0f) {
-            float v100 = v98 * 0.0040000002f;
-            float diff = v98 - 1400.0f;
-            float v101 = *(float*)layoutRect;
-            float v102;
-            if (v101 == diff) {
-                v100 = 0.0f;
-                v102 = diff;
-            } else if (v100 > 0.0f) {
-                v102 = v101;
+        float textWidth = (*(float(__fastcall**)(void*))(*(uint64_t*)textD8 + 0x58))(textD8);
+        float animTime = this->unk12C;
+        if ((animTime <= 0.0f || (animTime - this->unk130) == 0.0f) && this->unk124 == 0.0f) {
+            float scrollStep = textWidth * 0.0040000002f;
+            float diff = textWidth - 1400.0f;
+            float scrollPos = *(float*)layoutRect;
+            float scrollTarget;
+            if (scrollPos == diff) {
+                scrollStep = 0.0f;
+                scrollTarget = diff;
+            } else if (scrollStep > 0.0f) {
+                scrollTarget = scrollPos;
             } else {
-                v102 = diff;
+                scrollTarget = diff;
             }
-            ((float*)layoutRect)[0] = v102;
-            ((float*)layoutRect)[1] = v101;
+            ((float*)layoutRect)[0] = scrollTarget;
+            ((float*)layoutRect)[1] = scrollPos;
             *(float*)&layoutRect->unk08 = diff;
             layoutRect->unk0C = 0;
             ((float*)layoutRect)[6] = 2.0f;
-            ((float*)layoutRect)[4] = v100;
+            ((float*)layoutRect)[4] = scrollStep;
             layoutRect->unk14 = 0;
-        } else if (v99 <= 0.0f || (v99 - this->unk130) == 0.0f) {
-            float v103 = 0.01f;
-            float v104 = *(float*)layoutRect;
+        } else if (animTime <= 0.0f || (animTime - this->unk130) == 0.0f) {
+            float easeStep = 0.01f;
+            float scrollOffset = *(float*)layoutRect;
             float v11_2 = 0.0f;
-            if (v104 == 0.0f) {
-                v103 = 0.0f;
+            if (scrollOffset == 0.0f) {
+                easeStep = 0.0f;
             } else {
-                v11_2 = v104;
+                v11_2 = scrollOffset;
             }
             ((float*)layoutRect)[0] = v11_2;
-            ((float*)layoutRect)[1] = v104;
+            ((float*)layoutRect)[1] = scrollOffset;
             *(uint64_t*)layoutRect->unk08 = 0;
             ((float*)layoutRect)[6] = 1.5f;
-            ((float*)layoutRect)[4] = v103;
+            ((float*)layoutRect)[4] = easeStep;
             layoutRect->unk14 = 0;
         }
 
-        UI_Text3* d8 = this->unkD8;
-        float y1_d8 = d8->bottom;
+        UI_Text3* titleText = this->unkD8;
+        float y1_d8 = titleText->bottom;
         float x0_d8 = 50.0f - *(float*)layoutRect;
         rect142[0] = x0_d8;
         rect142[1] = 155.0f;
-        rect142[2] = x0_d8 + v98;
+        rect142[2] = x0_d8 + textWidth;
         rect142[3] = y1_d8;
-        d8->vf8(rect142);
+        titleText->vf8(rect142);
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        uint32_t* v108 = (uint32_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x34, 0, false);
-        if (v108) {
+        uint32_t* layoutRecord = (uint32_t*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x34, 0, false);
+        if (layoutRecord) {
             const uint32_t* src = (const uint32_t*)g_MenuManager_UpdateViewportLayout_vector_4;
-            v108[0] = src[0];
-            v108[1] = src[1];
-            v108[2] = src[2];
-            v108[3] = src[3];
-            v108[4] = src[4];
-            v108[5] = src[5];
-            v108[12] = src[12];
-            v108[6] = src[6];
-            v108[7] = src[7];
-            v108[8] = src[8];
-            v108[9] = src[9];
-            ((float*)v108)[10] = ((const float*)src)[10];
-            ((float*)v108)[11] = ((const float*)src)[11];
+            layoutRecord[0] = src[0];
+            layoutRecord[1] = src[1];
+            layoutRecord[2] = src[2];
+            layoutRecord[3] = src[3];
+            layoutRecord[4] = src[4];
+            layoutRecord[5] = src[5];
+            layoutRecord[12] = src[12];
+            layoutRecord[6] = src[6];
+            layoutRecord[7] = src[7];
+            layoutRecord[8] = src[8];
+            layoutRecord[9] = src[9];
+            ((float*)layoutRecord)[10] = ((const float*)src)[10];
+            ((float*)layoutRecord)[11] = ((const float*)src)[11];
         } else {
-            v108 = nullptr;
+            layoutRecord = nullptr;
         }
-        v108[6] = 0x19;
-        v108[7] = 0x4B;
-        v108[8] = 0x3B6;
-        v108[9] = 0x190;
-        v108[12] |= 4u;
+        layoutRecord[6] = 0x19;
+        layoutRecord[7] = 0x4B;
+        layoutRecord[8] = 0x3B6;
+        layoutRecord[9] = 0x190;
+        layoutRecord[12] |= 4u;
 
-        UI_Text3* v109 = this->unkD8;
-        if ((void*)*(uint64_t*)v109 == (void*)vtbl_141b599b8) {
-            v109->unk20 = (uint64_t)v108;
-            for (int idx = 0; (size_t)idx < ((v109->childrenEnd - (uint64_t)v109->childrenBegin) >> 3); ++idx) {
-                void* ch = ((void**)v109->childrenBegin)[idx];
-                (*(void(__fastcall**)(void*, void*))(*(uint64_t*)ch + 0x50))(ch, v108);
+        UI_Text3* textNode = this->unkD8;
+        if ((void*)*(uint64_t*)textNode == (void*)vtbl_141b599b8) {
+            textNode->unk20 = (uint64_t)layoutRecord;
+            for (int idx = 0; (size_t)idx < ((textNode->childrenEnd - (uint64_t)textNode->childrenBegin) >> 3); ++idx) {
+                void* ch = ((void**)textNode->childrenBegin)[idx];
+                (*(void(__fastcall**)(void*, void*))(*(uint64_t*)ch + 0x50))(ch, layoutRecord);
             }
         } else {
-            (*(void(__fastcall**)(void*, void*))(*(uint64_t*)v109 + 0x50))(v109, v108);
+            (*(void(__fastcall**)(void*, void*))(*(uint64_t*)textNode + 0x50))(textNode, layoutRecord);
         }
     } else {
-        UI_Text3* v113 = this->unkD8;
-        if ((void*)*(uint64_t*)v113 == (void*)vtbl_141b599b8) {
-            v113->unk20 = (uint64_t)g_MenuManager_UpdateViewportLayout_vector_4;
-            for (int idx = 0; (size_t)idx < ((v113->childrenEnd - (uint64_t)v113->childrenBegin) >> 3); ++idx) {
-                void* ch = ((void**)v113->childrenBegin)[idx];
+        UI_Text3* plainTextNode = this->unkD8;
+        if ((void*)*(uint64_t*)plainTextNode == (void*)vtbl_141b599b8) {
+            plainTextNode->unk20 = (uint64_t)g_MenuManager_UpdateViewportLayout_vector_4;
+            for (int idx = 0; (size_t)idx < ((plainTextNode->childrenEnd - (uint64_t)plainTextNode->childrenBegin) >> 3); ++idx) {
+                void* ch = ((void**)plainTextNode->childrenBegin)[idx];
                 (*(void(__fastcall**)(void*, void*))(*(uint64_t*)ch + 0x50))(ch, g_MenuManager_UpdateViewportLayout_vector_4);
             }
         } else {
-            (*(void(__fastcall**)(void*, void*))(*(uint64_t*)v113 + 0x50))(v113, g_MenuManager_UpdateViewportLayout_vector_4);
+            (*(void(__fastcall**)(void*, void*))(*(uint64_t*)plainTextNode + 0x50))(plainTextNode, g_MenuManager_UpdateViewportLayout_vector_4);
         }
     }
 
-    Struct_1415c8860* v116 = this->unk178;
-    if (v116 && v116->unk78) {
-        UI_Text3* v117 = this->unkE8;
-        float w1 = v117->right - v117->left;
+    Struct_1415c8860* saleState = this->unk178;
+    if (saleState && saleState->unk78) {
+        UI_Text3* priceText = this->unkE8;
+        float priceWidth = priceText->right - priceText->left;
         float out1[2], out2[2], out3[2];
-        float v120;
-        if (v117->unkE0) {
-            void* str = &v117->unk78;
-            if (v117->unk90 >= 0x10)
+        float priceHeight;
+        if (priceText->unkE0) {
+            void* str = &priceText->unk78;
+            if (priceText->unk90 >= 0x10)
                 str = *(void**)str;
-            MeasureTextExtent(g_pGFxDrawTextManager, out1, str, w1, (const TC*)&v117->unk98);
-            v120 = out1[1];
+            MeasureTextExtent(g_pGFxDrawTextManager, out1, str, priceWidth, (const TC*)&priceText->unk98);
+            priceHeight = out1[1];
         } else {
-            void* str = &v117->unk58;
-            if (v117->unk70 >= 0x10)
+            void* str = &priceText->unk58;
+            if (priceText->unk70 >= 0x10)
                 str = *(void**)str;
-            MeasureTextExtent(g_pGFxDrawTextManager, out2, str, w1, (const TC*)&v117->unk98);
-            v120 = out2[1];
+            MeasureTextExtent(g_pGFxDrawTextManager, out2, str, priceWidth, (const TC*)&priceText->unk98);
+            priceHeight = out2[1];
         }
 
-        UI_Text3* v122 = this->unkE8;
-        float w2 = v122->right - v122->left;
-        float v125;
-        if (v122->unkE0) {
-            void* str = &v122->unk78;
-            if (v122->unk90 >= 0x10)
+        UI_Text3* priceTextMeasure = this->unkE8;
+        float pictureWidth = priceTextMeasure->right - priceTextMeasure->left;
+        float measuredWidth;
+        if (priceTextMeasure->unkE0) {
+            void* str = &priceTextMeasure->unk78;
+            if (priceTextMeasure->unk90 >= 0x10)
                 str = *(void**)str;
-            MeasureTextExtent(g_pGFxDrawTextManager, out3, str, w2, (const TC*)&v122->unk98);
-            v125 = out3[0];
+            MeasureTextExtent(g_pGFxDrawTextManager, out3, str, pictureWidth, (const TC*)&priceTextMeasure->unk98);
+            measuredWidth = out3[0];
         } else {
-            void* str = &v122->unk58;
-            if (v122->unk70 >= 0x10)
+            void* str = &priceTextMeasure->unk58;
+            if (priceTextMeasure->unk70 >= 0x10)
                 str = *(void**)str;
-            MeasureTextExtent(g_pGFxDrawTextManager, rect142, str, w2, (const TC*)&v122->unk98);
-            v125 = rect142[0];
+            MeasureTextExtent(g_pGFxDrawTextManager, rect142, str, pictureWidth, (const TC*)&priceTextMeasure->unk98);
+            measuredWidth = rect142[0];
         }
 
-        UI_Text3* v127 = this->unkE8;
-        float py = v127->top;
-        float px = v127->left;
-        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)*(char**)&v127->button3; p; p = p->unk30) {
+        UI_Text3* priceAnchor = this->unkE8;
+        float py = priceAnchor->top;
+        float px = priceAnchor->left;
+        for (Struct_1415c8860_p* p = (Struct_1415c8860_p*)*(char**)&priceAnchor->button3; p; p = p->unk30) {
             px += p->unk0C;
             py += p->unk10;
         }
 
-        Struct_1415c8860* v131 = this->unk178;
-        Struct_1415c8860_v132* v132 = (Struct_1415c8860_v132*)v131->unk58;
-        for (Struct_1415c8860_p* p = v132->unk30; p; p = p->unk30) {
+        Struct_1415c8860* saleBox = this->unk178;
+        Struct_1415c8860_v132* saleRect = (Struct_1415c8860_v132*)saleBox->unk58;
+        for (Struct_1415c8860_p* p = saleRect->unk30; p; p = p->unk30) {
             px -= p->unk0C;
             py -= p->unk10;
         }
 
         float* rTmp = (float*)&rectTmp;
         *(uint64_t*)rTmp = 0;
-        rTmp[2] = v125;
+        rTmp[2] = measuredWidth;
         rTmp[3] = 20.0f;
-        if (v132->unk00 == (void*)vtbl_141b59880) {
-            (*(uint64_t*)&v132->unk0C) = 0;
-            v132->unk14 = v125;
-            v132->unk18 = 20.0f;
+        if (saleRect->unk00 == (void*)vtbl_141b59880) {
+            (*(uint64_t*)&saleRect->unk0C) = 0;
+            saleRect->unk14 = measuredWidth;
+            saleRect->unk18 = 20.0f;
         } else {
-            (*(void(__fastcall**)(void*, __m128*))((uint64_t)v132->unk00 + 0x40))(v132, &rectTmp);
+            (*(void(__fastcall**)(void*, __m128*))((uint64_t)saleRect->unk00 + 0x40))(saleRect, &rectTmp);
         }
 
-        float cy = v120 * 0.5f + py;
-        float cx = v125 * 0.5f + px;
-        float* v136 = (float*)v131->unk58;
-        if (*(void**)v136 == (void*)vtbl_141b59880) {
-            float y1 = v136[6];
-            float y0 = v136[4];
-            float x1 = v136[5];
-            float x0 = v136[3];
-            float dy = cy - (y0 + y1) * 0.5f;
-            float dx = cx - (x0 + x1) * 0.5f;
-            v136[3] = x0 + dx;
-            v136[5] = x1 + dx;
-            v136[4] = y0 + dy;
-            v136[6] = y1 + dy;
+        float cy = priceHeight * 0.5f + py;
+        float cx = measuredWidth * 0.5f + px;
+        float* saleRectFloats = (float*)saleBox->unk58;
+        if (*(void**)saleRectFloats == (void*)vtbl_141b59880) {
+            float highlightBottom = saleRectFloats[6];
+            float highlightTop = saleRectFloats[4];
+            float highlightRight = saleRectFloats[5];
+            float highlightLeft = saleRectFloats[3];
+            float dy = cy - (highlightTop + highlightBottom) * 0.5f;
+            float dx = cx - (highlightLeft + highlightRight) * 0.5f;
+            saleRectFloats[3] = highlightLeft + dx;
+            saleRectFloats[5] = highlightRight + dx;
+            saleRectFloats[4] = highlightTop + dy;
+            saleRectFloats[6] = highlightBottom + dy;
         } else {
-            (*(void(__fastcall**)(void*, float, float))(*(uint64_t*)v136 + 0x38))(v136, cx, cy);
+            (*(void(__fastcall**)(void*, float, float))(*(uint64_t*)saleRectFloats + 0x38))(saleRectFloats, cx, cy);
         }
-        v131->unk78 = 0;
+        saleBox->unk78 = 0;
     }
 
     DescriptionBox* obj100 = this->unk100;
@@ -2242,6 +2243,7 @@ void UI_detailsPage::ProcessInput(void* input__p) {
 }
 
 // sub_1415cc240  name: UI_detailsPage::UI_detailsPage  // src: GUESS (confidence: high) (writes the page vtable to a1, initializes member arrays, and builds child text, button, image, and s)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_1415cc240: UI_detailsPage constructor
 UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     SKD_FN(1415cc240);
@@ -2305,29 +2307,29 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     sub_1415cbf60(nullptr, (char*)this->unkF0, nullptr, 0x37, 0);
     sub_1415cbf60(nullptr, (char*)this->unk110, nullptr, 0x2F, 1);
 
-    char* p100 = (char*)AllocMM(0xF8);
-    if (p100) {
+    char* descriptionBox = (char*)AllocMM(0xF8);
+    if (descriptionBox) {
         rectTmp = kVec4_2000_180_3800_1500;
-        p100 = (char*)DescriptionBox_ctor_eb390(p100, this, 0x1F4, &rectTmp);
+        descriptionBox = (char*)DescriptionBox_ctor_eb390(descriptionBox, this, 0x1F4, &rectTmp);
     } else {
-        p100 = nullptr;
+        descriptionBox = nullptr;
     }
-    this->unk100 = (DescriptionBox*)p100;
+    this->unk100 = (DescriptionBox*)descriptionBox;
 
     u64* gal = StringInternMap_GetOrInsert("GALLERY");
     UIComponent_SetLabelText(this->unk198, (const char*)gal);
     sub_1415cbf60(nullptr, (char*)this->unk198, nullptr, 0x52, 0);
 
-    char* p190 = (char*)AllocMM(0xC0);
-    if (p190)
-        p190 = ImageScroller_ctor(p190, this);
+    char* imageScroller = (char*)AllocMM(0xC0);
+    if (imageScroller)
+        imageScroller = ImageScroller_ctor(imageScroller, this);
     else
-        p190 = nullptr;
-    *(void**)&this->unk190 = p190;
+        imageScroller = nullptr;
+    *(void**)&this->unk190 = imageScroller;
 
     rectTmp = kVec4_100_100_1850_1900;
-    UI_Text3* d8 = this->unkD8;
-    d8->vf8(&rectTmp);
+    UI_Text3* titleText = this->unkD8;
+    titleText->vf8(&rectTmp);
     ClearRefD8((char*)this->unkD8);
 
     this->unk118 = 0;
@@ -2339,20 +2341,20 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     *(uint64_t*)&this->unk130 = 0;
 
     rectTmp = kVec4_100_105_1850_1905;
-    UI_Text3* e8 = this->unkE8;
-    e8->vf8(&rectTmp);
+    UI_Text3* priceText = this->unkE8;
+    priceText->vf8(&rectTmp);
 
     rectTmp = kVec4_100_105_1850_1905;
-    UI_Text3* f8 = this->unkF8;
-    f8->vf8(&rectTmp);
+    UI_Text3* ownedText = this->unkF8;
+    ownedText->vf8(&rectTmp);
 
     char* e0_68 = (char*)this->unkE0->unk68;
     rectTmp = kVec4_0_0_1850_80;
     (*(void (**)(void*, __m128*))(*(char**)e0_68 + 0x40))(e0_68, &rectTmp);
 
     rectTmp = kVec4_0_0_1850_80;
-    UI_Button3* e0 = this->unkE0;
-    e0->vf8(&rectTmp);
+    UI_Button3* actionButton = this->unkE0;
+    actionButton->vf8(&rectTmp);
 
     UI_Button3* b_e0 = this->unkE0;
     if (b_e0->unk98 != 0xFFFFFFFF) {
@@ -2376,7 +2378,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
 
     this->unk138 = AllocBoxSizer(this, 0x226, kVec4_125_1115_1921_1355, 2);
 
-    float c65 = kFloat_65;
+    float limit = kFloat_65;
     for (int i = 0; i < 4; ++i) {
         Struct_1415cc240_btn* btn = (Struct_1415cc240_btn*)AllocMM(0xA8);
         if (btn) {
@@ -2386,7 +2388,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
             btn = nullptr;
         }
         UI_Button3_SetText((char*)btn, "If you see this, there's a bug");
-        __m128 r260 = kVec4_0_0_1200_65;
+        __m128 buttonRect = kVec4_0_0_1200_65;
         void* vt = btn->unk00;
         void (*fn40)(void*, __m128*) = *(void (**)(void*, __m128*))((Struct_1415cc240_vt*)vt)->unk40;
         if (vt == vtbl_141b59cc8) {
@@ -2394,7 +2396,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
             btn->unk14 = 0x44960000;
             btn->unk18 = 0x42820000;
             float buttonValue = btn->unk58;  // src: GUESS (confidence: low)
-            float diff = c65 - buttonValue;
+            float diff = limit - buttonValue;
             float v5c = btn->unk5C;
             char* sub = (char*)btn->unk68;
             if (sub) {
@@ -2407,7 +2409,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
                 (*(void (**)(void*, void*))(*(char**)sub + 0x40))(sub, &sr);
             }
         } else {
-            fn40(btn, &r260);
+            fn40(btn, &buttonRect);
         }
 
         IAllocatorFunctor_1415cc240 af;
@@ -2441,35 +2443,35 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     float def50 = kFloat_50;
     SetupImageTex(img1B8, FindNode(g_pPictureRecord, 3), def50);
 
-    __m128 r220 = kVec4_0_0_55_55;
+    __m128 imageRect = kVec4_0_0_55_55;
     Struct_1415cc240_img1D0* p1B8 = (Struct_1415cc240_img1D0*)this->unk1B8;
     if (p1B8->unk00 == vtbl_141b59880) {
         (*(uint64_t*)&p1B8->unk0C) = 0;
         p1B8->unk14 = 0x425C0000;
         p1B8->unk18 = 0x425C0000;
     } else {
-        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1B8->unk00)->unk40)(p1B8, &r220);
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1B8->unk00)->unk40)(p1B8, &imageRect);
     }
 
     Opaque_1415cc240_tempSlot* tempSlot;
     SetParentInline(((char**)arr70->unk00)[0], (char*)this->unk140, vtbl_141b59cc8, (void**)&tempSlot);
 
-    char* s140 = (char*)this->unk140;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s140 + 0x78))(s140, ((char**)arr70->unk00)[0], 1, 0x20, 0);
-    s140 = (char*)this->unk140;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s140 + 0x78))(s140, this->unk1B8, 0, 0, 0);
+    char* imageSizer = (char*)this->unk140;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)imageSizer + 0x78))(imageSizer, ((char**)arr70->unk00)[0], 1, 0x20, 0);
+    imageSizer = (char*)this->unk140;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)imageSizer + 0x78))(imageSizer, this->unk1B8, 0, 0, 0);
 
     this->unk148 = AllocBoxSizer(this->unk138, 0x228, kVec4_0_0_1200_65, 1);
     Struct_1415cc240_img1D0* img1C0 = (Struct_1415cc240_img1D0*)AllocImage3_MM(this->unk148);
     this->unk1C0 = img1C0;
 
-    r220 = kVec4_0_0_55_55;
+    imageRect = kVec4_0_0_55_55;
     if (img1C0->unk00 == vtbl_141b59880) {
         (*(uint64_t*)&img1C0->unk0C) = 0;
         img1C0->unk14 = 0x425C0000;
         img1C0->unk18 = 0x425C0000;
     } else {
-        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1C0->unk00)->unk40)(img1C0, &r220);
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1C0->unk00)->unk40)(img1C0, &imageRect);
     }
 
     SetParentInline(((char**)arr70->unk00)[1], ((char*)this->unk148), vtbl_141b59cc8, (void**)&tempSlot);
@@ -2477,16 +2479,16 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     SetParentInline((char*)this->unkE8, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
     SetParentInline((char*)this->unkF0, ((char*)this->unk148), vtbl_141b599b8, (void**)&tempSlot);
 
-    Struct_1415cc240_s148* s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
-    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, ((char**)arr70->unk00)[1], 1, 0x20, 0);
-    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
-    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unkF8, 0, 0x410, 0xF);
-    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
-    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unk1C0, 0, 0, 0);
-    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
-    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unkF0, 0, 0x400, 0);
-    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
-    (*(void (**)(void*, void*, int, int, int))(s148->unk00)->unk78)(s148, this->unkE8, 0, 2, 5);
+    Struct_1415cc240_s148* textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, ((char**)arr70->unk00)[1], 1, 0x20, 0);
+    textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->unkF8, 0, 0x410, 0xF);
+    textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->unk1C0, 0, 0, 0);
+    textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->unkF0, 0, 0x400, 0);
+    textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    (*(void (**)(void*, void*, int, int, int))(textSizer->unk00)->unk78)(textSizer, this->unkE8, 0, 2, 5);
 
     this->unk150 = AllocBoxSizer(this->unk138, 0x229, kVec4_0_0_1200_65, 1);
     char* img1C8 = AllocImage3_MM(this->unk150);
@@ -2494,60 +2496,60 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
 
     SetupImageTex(img1C8, FindNode(g_pPictureRecord, 8), def50);
 
-    r220 = kVec4_0_0_55_55;
+    imageRect = kVec4_0_0_55_55;
     Struct_1415cc240_img1D0* p1C8 = (Struct_1415cc240_img1D0*)this->unk1C8;
     if (p1C8->unk00 == vtbl_141b59880) {
         (*(uint64_t*)&p1C8->unk0C) = 0;
         p1C8->unk14 = 0x425C0000;
         p1C8->unk18 = 0x425C0000;
     } else {
-        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1C8->unk00)->unk40)(p1C8, &r220);
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1C8->unk00)->unk40)(p1C8, &imageRect);
     }
 
     char* btn2 = ((char**)arr70->unk00)[2];
     (*(void (**)(void*, void*))(*(char**)btn2 + 0x48))(btn2, this->unk150);
-    char* s150 = ((char*)this->unk150);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s150 + 0x78))(s150, ((char**)arr70->unk00)[2], 1, 0x20, 0);
-    s150 = ((char*)this->unk150);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s150 + 0x78))(s150, this->unk1C8, 0, 0, 0);
+    char* thumbSizer = ((char*)this->unk150);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)thumbSizer + 0x78))(thumbSizer, ((char**)arr70->unk00)[2], 1, 0x20, 0);
+    thumbSizer = ((char*)this->unk150);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)thumbSizer + 0x78))(thumbSizer, this->unk1C8, 0, 0, 0);
 
     this->unk158 = AllocBoxSizer(this->unk138, 0x22A, kVec4_0_0_1200_65, 1);
     Struct_1415cc240_img1D0* img1D0 = (Struct_1415cc240_img1D0*)AllocImage3_MM(this->unk158);
     this->unk1D0 = img1D0;
 
-    r220 = kVec4_0_0_55_55;
+    imageRect = kVec4_0_0_55_55;
     if (img1D0->unk00 == vtbl_141b59880) {
         (*(uint64_t*)&img1D0->unk0C) = 0;
         img1D0->unk14 = 0x425C0000;
         img1D0->unk18 = 0x425C0000;
     } else {
-        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1D0->unk00)->unk40)(img1D0, &r220);
+        (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)img1D0->unk00)->unk40)(img1D0, &imageRect);
     }
 
     char* btn3 = ((char**)arr70->unk00)[3];
     (*(void (**)(void*, void*))(*(char**)btn3 + 0x48))(btn3, this->unk158);
-    char* s158 = ((char*)this->unk158);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s158 + 0x78))(s158, ((char**)arr70->unk00)[3], 1, 0x20, 0);
-    s158 = ((char*)this->unk158);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s158 + 0x78))(s158, this->unk1D0, 0, 0, 0);
+    char* extraSizer = ((char*)this->unk158);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)extraSizer + 0x78))(extraSizer, ((char**)arr70->unk00)[3], 1, 0x20, 0);
+    extraSizer = ((char*)this->unk158);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)extraSizer + 0x78))(extraSizer, this->unk1D0, 0, 0, 0);
 
-    float sp5 = kFloat_5_copy2;
-    char* s138 = (char*)this->unk138;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk140, 1, 0x20, 0);
-    SizerAddSpacer((char*)this->unk138, sp5);
+    float spacing = kFloat_5_copy2;
+    char* mainSizer = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)mainSizer + 0x78))(mainSizer, this->unk140, 1, 0x20, 0);
+    SizerAddSpacer((char*)this->unk138, spacing);
 
-    s138 = (char*)this->unk138;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk148, 1, 0x20, 0);
-    SizerAddSpacer((char*)this->unk138, sp5);
+    mainSizer = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)mainSizer + 0x78))(mainSizer, this->unk148, 1, 0x20, 0);
+    SizerAddSpacer((char*)this->unk138, spacing);
 
-    s138 = (char*)this->unk138;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk150, 1, 0x20, 0);
-    SizerAddSpacer((char*)this->unk138, sp5);
+    mainSizer = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)mainSizer + 0x78))(mainSizer, this->unk150, 1, 0x20, 0);
+    SizerAddSpacer((char*)this->unk138, spacing);
 
-    s138 = (char*)this->unk138;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s138 + 0x78))(s138, this->unk158, 1, 0x20, 0);
-    s138 = (char*)this->unk138;
-    (*(void (**)(void*))(*(char**)s138 + 0xB0))(s138);
+    mainSizer = (char*)this->unk138;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)mainSizer + 0x78))(mainSizer, this->unk158, 1, 0x20, 0);
+    mainSizer = (char*)this->unk138;
+    (*(void (**)(void*))(*(char**)mainSizer + 0xB0))(mainSizer);
 
     this->unk160 = AllocBoxSizer(this, 0x230, kVec4_125_260_1921_450, 1);
     this->unk168 = AllocBoxSizer(this->unk160, 0x231, kVec4_0_0_350_190, 2);
@@ -2557,7 +2559,7 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     this->unk1E0 = img1E0;
     SetupImageTex(img1E0, FindNode(g_pPictureRecord, 0x13), def50);
 
-    __m128 r210 = kVec4_Neg5_Neg4_54_55;
+    __m128 portraitRect = kVec4_Neg5_Neg4_54_55;
     Struct_1415cc240_p1E0* p1E0 = (Struct_1415cc240_p1E0*)this->unk1E0;
     if (*(void**)p1E0 == vtbl_141b59880) {
         p1E0->unk0C = 0xC0A00000;
@@ -2565,15 +2567,15 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         p1E0->unk14 = 0x42580000;
         p1E0->unk18 = 0x425C0000;
     } else {
-        (*(void (**)(void*, __m128*))(*(char**)p1E0 + 0x40))(p1E0, &r210);
+        (*(void (**)(void*, __m128*))(*(char**)p1E0 + 0x40))(p1E0, &portraitRect);
     }
 
-    e0 = this->unkE0;
-    e0->vf9(this->unk170);
-    char* s170 = (char*)this->unk170;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s170 + 0x78))(s170, this->unkE0, 0, 0, 0);
-    s170 = (char*)this->unk170;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s170 + 0x78))(s170, this->unk1E0, 0, 0, 0);
+    actionButton = this->unkE0;
+    actionButton->vf9(this->unk170);
+    char* sideSizer = (char*)this->unk170;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)sideSizer + 0x78))(sideSizer, this->unkE0, 0, 0, 0);
+    sideSizer = (char*)this->unk170;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)sideSizer + 0x78))(sideSizer, this->unk1E0, 0, 0, 0);
 
     Likes* likes = (Likes*)AllocMM(0x68);
     if (likes) {
@@ -2589,10 +2591,10 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     this->unk1F8 = likes;
     sub_1415c32d0(likes);
 
-    char* s168 = ((char*)this->unk168);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s168 + 0x78))(s168, this->unk170, 0, 0, 0);
-    s168 = ((char*)this->unk168);
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s168 + 0x78))(s168, this->unk1F8, 1, 0, 0);
+    char* headerSizer = ((char*)this->unk168);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)headerSizer + 0x78))(headerSizer, this->unk170, 0, 0, 0);
+    headerSizer = ((char*)this->unk168);
+    (*(void (**)(void*, void*, int, int, int))(*(char**)headerSizer + 0x78))(headerSizer, this->unk1F8, 1, 0, 0);
 
     char* img1D8 = AllocImage3_MM(this->unk160);
     this->unk1D8 = img1D8;
@@ -2608,26 +2610,26 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
         (*(void (**)(void*, __m128*))((Struct_1415cc240_vt*)p1D8->unk00)->unk40)(p1D8, &r1d0);
     }
 
-    UI_Text3* t110 = this->unk110;
-    t110->vf9(this->unk160);
-    char* s160 = (char*)this->unk160;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s160 + 0x78))(s160, this->unk168, 0, 0, 0);
+    UI_Text3* bookmarkText = this->unk110;
+    bookmarkText->vf9(this->unk160);
+    char* rootSizer = (char*)this->unk160;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)rootSizer + 0x78))(rootSizer, this->unk168, 0, 0, 0);
 
-    s160 = (char*)this->unk160;
-    void* vt160 = *(void**)s160;
+    rootSizer = (char*)this->unk160;
+    void* vt160 = *(void**)rootSizer;
     void (*fn98)(void*, int) = *(void (**)(void*, int))((Struct_1415cc240_vt160*)vt160)->unk98;
     if (vt160 == vtbl_141b5a398) {
-        (*(void (**)(void*, float, float, int, int, int))((Struct_1415cc240_vt160*)vt160)->unk70)(s160, 0.0f, 0.0f, 1, 0, 0);
+        (*(void (**)(void*, float, float, int, int, int))((Struct_1415cc240_vt160*)vt160)->unk70)(rootSizer, 0.0f, 0.0f, 1, 0, 0);
     } else {
-        fn98(s160, 1);
+        fn98(rootSizer, 1);
     }
 
-    s160 = (char*)this->unk160;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s160 + 0x78))(s160, this->unk1D8, 0, 0, 0);
-    s160 = (char*)this->unk160;
-    (*(void (**)(void*, void*, int, int, int))(*(char**)s160 + 0x78))(s160, this->unk110, 0, 0, 0);
-    s160 = (char*)this->unk160;
-    (*(void (**)(void*))(*(char**)s160 + 0xB0))(s160);
+    rootSizer = (char*)this->unk160;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)rootSizer + 0x78))(rootSizer, this->unk1D8, 0, 0, 0);
+    rootSizer = (char*)this->unk160;
+    (*(void (**)(void*, void*, int, int, int))(*(char**)rootSizer + 0x78))(rootSizer, this->unk110, 0, 0, 0);
+    rootSizer = (char*)this->unk160;
+    (*(void (**)(void*))(*(char**)rootSizer + 0xB0))(rootSizer);
 
     Bar* bar = (Bar*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0xD8, 0, false);
     if (bar)
@@ -2637,16 +2639,16 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     this->unk180 = bar;
     StorageSpaceBar_InitLayout((char*)bar);
 
-    Struct_1415cc240_p180* p180 = (Struct_1415cc240_p180*)this->unk180;
-    float x10 = p180->unk10;
-    float dx = kFloat_1370 - x10;
-    p180->unk10 = x10 + dx;
-    p180->unk18 = dx + p180->unk18;
+    Struct_1415cc240_p180* storageBar = (Struct_1415cc240_p180*)this->unk180;
+    float barLeft = storageBar->unk10;
+    float dx = kFloat_1370 - barLeft;
+    storageBar->unk10 = barLeft + dx;
+    storageBar->unk18 = dx + storageBar->unk18;
 
     DownloadProgressBar* dlBar = (DownloadProgressBar*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0xA0, 0, false);
     if (dlBar) {
-        __m128 r590 = kVec4_120_760_1920_815;
-        dlBar->UI_element::Construct(this, 0, (const float*)&r590);
+        __m128 barRect = kVec4_120_760_1920_815;
+        dlBar->UI_element::Construct(this, 0, (const float*)&barRect);
         *(void**)dlBar = vtbl_141b582f0;
         dlBar->unk68 = 0;
         dlBar->unk6C = 0x44D84000;
@@ -2677,34 +2679,34 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     this->unk1A8 = AllocImage3_Heap(this);
     this->unk1B0 = AllocImage3_Heap(this);
 
-    Struct_1415cc240_p178* p178 = (Struct_1415cc240_p178*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x80, 0, false);
-    if (p178)
-        p178 = (Struct_1415cc240_p178*)UI_detailsPage_OnSale_ctor(p178, this->unk148);
+    Struct_1415cc240_p178* saleWidget = (Struct_1415cc240_p178*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x80, 0, false);
+    if (saleWidget)
+        saleWidget = (Struct_1415cc240_p178*)UI_detailsPage_OnSale_ctor(saleWidget, this->unk148);
     else
-        p178 = nullptr;
-    *(void**)&this->unk178 = p178;
+        saleWidget = nullptr;
+    *(void**)&this->unk178 = saleWidget;
 
-    s148 = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
-    void* vt148 = s148->unk00;
+    textSizer = (Struct_1415cc240_s148*)(*(char**)&this->unk148);
+    void* vt148 = textSizer->unk00;
     void (*fn88)(void*, int, void*, int, int, int) = *(void (**)(void*, int, void*, int, int, int))((Struct_1415cc240_vt148*)vt148)->unk88;
     if (vt148 == vtbl_141b5a398) {
         Struct_1415cc240_item* item = (Struct_1415cc240_item*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_func_0b9b0(), 0x30, 0, false);
         if (item) {
-            item->unk00 = p178;
+            item->unk00 = saleWidget;
             (*(uint64_t*)&item->unk14) = 0;
             (*(uint64_t*)&item->unk1C) = 0;
-            item->unk28 = s148;
+            item->unk28 = textSizer;
             item->unk08 = 0;
             item->unk10 = 0;
-            *(__m128*)&item->unk14 = *(__m128*)p178->unk0C;
+            *(__m128*)&item->unk14 = *(__m128*)saleWidget->unk0C;
         } else {
             item = nullptr;
         }
         Struct_1415cc240_valSlot* valSlot = (Struct_1415cc240_valSlot*)item;
         Opaque_1415cc240_outSlot* outSlot;
-        std_vector_Insert_one((char*)&s148->unk58, (void**)&outSlot, (void**)&s148->unk58->unk08, (void**)&valSlot);
+        std_vector_Insert_one((char*)&textSizer->unk58, (void**)&outSlot, (void**)&textSizer->unk58->unk08, (void**)&valSlot);
     } else {
-        fn88(s148, 1, p178, 0, 0, 0);
+        fn88(textSizer, 1, saleWidget, 0, 0, 0);
     }
 
     struct {
@@ -2727,8 +2729,8 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     evFn.p3 = (uint8_t)(uintptr_t)this;
     evFn.obj = (char*)this;
     evFn.self = &evFn;
-    Elem16* r1 = (Elem16*)sub_1415e49d0((long long*)&evOut, 6, (long long*)&evFn, 0);
-    BSTArray_EmplaceMove((char*)&this->unk210, r1);
+    Elem16* firstHandler = (Elem16*)sub_1415e49d0((long long*)&evOut, 6, (long long*)&evFn, 0);
+    BSTArray_EmplaceMove((char*)&this->unk210, firstHandler);
     if (evOut.b)
         SharedPtrControlBlock_Decref(evOut.b);
 
@@ -2739,8 +2741,8 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     evFn.p3 = (uint8_t)(uintptr_t)this;
     evFn.obj = (char*)this;
     evFn.self = &evFn;
-    Elem16* r2 = (Elem16*)sub_1415e49d0((long long*)&evOut, 5, (long long*)&evFn, 0);
-    BSTArray_EmplaceMove((char*)&this->unk210, r2);
+    Elem16* secondHandler = (Elem16*)sub_1415e49d0((long long*)&evOut, 5, (long long*)&evFn, 0);
+    BSTArray_EmplaceMove((char*)&this->unk210, secondHandler);
     if (evOut.b)
         SharedPtrControlBlock_Decref(evOut.b);
 
@@ -2751,8 +2753,8 @@ UI_detailsPage* UI_detailsPage::Construct_1415cc240() {
     evFn.p3 = (uint8_t)(uintptr_t)this;
     evFn.obj = (char*)this;
     evFn.self = &evFn;
-    Elem16* r3 = (Elem16*)sub_1415e49d0((long long*)&evOut, 0x40, (long long*)&evFn, 0);
-    BSTArray_EmplaceMove((char*)&this->unk210, r3);
+    Elem16* thirdHandler = (Elem16*)sub_1415e49d0((long long*)&evOut, 0x40, (long long*)&evFn, 0);
+    BSTArray_EmplaceMove((char*)&this->unk210, thirdHandler);
     if (evOut.b)
         SharedPtrControlBlock_Decref(evOut.b);
 

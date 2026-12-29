@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISDisplayDepth.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISDisplayDepth* sub_141507540(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISDisplayDepth*)SKD_DERIVED(BSImagespaceShaderISDisplayDepth, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISDisplayDepth* sub_141507540(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISDisplayDepth*)SKD_DERIVED(BSImagespaceShaderISDisplayDepth, subobject)->DeletingDtor(deleteFlags);
 }

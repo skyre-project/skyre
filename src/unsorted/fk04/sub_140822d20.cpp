@@ -19,8 +19,8 @@ struct Elem32 {
 };
 }  // namespace
 
-extern "C" void* sub_140822d20(Elem32** a1, unsigned int a2, unsigned int numElements /* src: GUESS (medium) */) {
-    Elem32* p = *a1 + a2;
+extern "C" void* sub_140822d20(Elem32** table /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int numElements /* src: GUESS (medium) */) {
+    Elem32* p = *table + index;
     if (numElements) {
         size_t count = numElements;
         do {

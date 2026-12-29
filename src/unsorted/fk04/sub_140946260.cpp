@@ -65,16 +65,16 @@ struct IAllocatorFunctor {
 extern "C" int InventoryEntryData_GetSoulLevel(InventoryEntryData* a1);  // 140228bc0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
-extern "C" void sub_140946260(Struct_140946260_a1* a1, Struct_140946260_a2* a2) throw(...) {
-    if (!a1->unk50) {
-        uint32_t count = a1->unk48;
+extern "C" void sub_140946260(Struct_140946260_a1* source /* src: GUESS (low) */, Struct_140946260_a2* output /* src: GUESS (low) */) throw(...) {
+    if (!source->unk50) {
+        uint32_t count = source->unk48;
         if (count) {
-            char** it = (char**)a1->unk38;
+            char** it = (char**)source->unk38;
             char** end = it + count;
             for (; it != end; ++it) {
                 InventoryEntryData* item = (InventoryEntryData*)*(void***)(*it + 8);  // src: GUESS (confidence: low) (read off the code: item -> InventoryEntryData)
                 if (item && InventoryEntryData_GetSoulLevel(item) > 0) {
-                    Struct_140946260_arr_2* arr = (Struct_140946260_arr_2*)a2->unk00;
+                    Struct_140946260_arr_2* arr = (Struct_140946260_arr_2*)output->unk00;
                     unsigned idx;
                     {
                         IAllocatorFunctor func(((char*)arr));

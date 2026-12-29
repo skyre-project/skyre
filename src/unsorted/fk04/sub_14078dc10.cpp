@@ -16,16 +16,16 @@ struct Table {
 };
 }  // namespace
 
-extern "C" void sub_14078dc10(Table** a1, int a2, uint32_t* out /* src: GUESS (medium) */, uint32_t* a4, uint32_t* a5, uint32_t* a6) {
-    Table* t = *a1;
-    uint32_t idx = (uint32_t)(a2 - 6);
+extern "C" void sub_14078dc10(Table** table /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, uint32_t* out /* src: GUESS (medium) */, uint32_t* yComponent /* src: GUESS (medium) */, uint32_t* zComponent /* src: GUESS (medium) */, uint32_t* factor /* src: GUESS (medium) */) {
+    Table* t = *table;
+    uint32_t idx = (uint32_t)(index - 6);
     Entry12* e = &t->entries[idx];
     if (e) {
         *out = e->x;
-        *a4 = e->y;
-        *a5 = e->z;
+        *yComponent = e->y;
+        *zComponent = e->z;
     }
-    if (a6) {
-        *a6 = t->weights[idx];
+    if (factor) {
+        *factor = t->weights[idx];
     }
 }

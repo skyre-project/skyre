@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISMinifyContrast.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISMinifyContrast* sub_141507648(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISMinifyContrast*)SKD_DERIVED(BSImagespaceShaderISMinifyContrast, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISMinifyContrast* sub_141507648(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISMinifyContrast*)SKD_DERIVED(BSImagespaceShaderISMinifyContrast, subobject)->DeletingDtor(deleteFlags);
 }

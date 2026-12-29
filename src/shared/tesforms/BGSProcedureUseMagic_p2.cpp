@@ -229,6 +229,7 @@ static_assert(sizeof(Struct_140490310_holder) == 0x38, "Struct_140490310_holder 
 typedef unsigned long long u64;
 
 // sub_14048f1d0  name: BGSProcedureUseMagic::ProcessHigh  // src: FO4_PDB (order: between 14048f0f0 and 140490310; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 4040, here 4408)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // ctx = {context*, procedure data*}: ctx[0] = actor, [1] = owner, [2] = param key, +0x30 = delta time.
 // Resolves the spell (data+0x38/+0x40) and the target handle (data+0x48), equips the spell into the caster,
 // aims/turns, then runs the cast state machine (data+0x14: 1 equip, 2 start, 3 casting, 4 cooldown, 5 release,
@@ -584,10 +585,10 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     if (ok) {
                         char* sp = (char*)data->spell;
                         data->castTimer = ((float (*)(char*))vt(sp)[0x320 / 8])(sp);
-                        Struct_14048f1d0_p4* p4 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 4, (char*)key);
-                        Struct_14048f1d0_p4* p5 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 5, (char*)key);
-                        float a = p5->unk10;
-                        float b = p4->unk10;
+                        Struct_14048f1d0_p4* castDelayFirst = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 4, (char*)key);
+                        Struct_14048f1d0_p4* castDelaySecond = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 5, (char*)key);
+                        float a = castDelaySecond->unk10;
+                        float b = castDelayFirst->unk10;
                         float r = BSRandom_Float(FMin(a, b), FMax(a, b));
                         data->castTimer = FMax(r, kFloat_0p5_copy3) + data->castTimer;
                         data->castState = 3;
@@ -651,10 +652,10 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                 }
                 case 5: {
                     data->castState = 4;
-                    Struct_14048f1d0_p4* p6 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 6, (char*)key);
-                    Struct_14048f1d0_p4* p7 = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 7, (char*)key);
-                    float a = p6->unk10;
-                    float b = p7->unk10;
+                    Struct_14048f1d0_p4* releaseDelayFirst = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 6, (char*)key);
+                    Struct_14048f1d0_p4* releaseDelaySecond = (Struct_14048f1d0_p4*)BGSProcedureBase_ParameterArray_GetParam(params, 7, (char*)key);
+                    float a = releaseDelayFirst->unk10;
+                    float b = releaseDelaySecond->unk10;
                     float r = BSRandom_Float(FMin(a, b), FMax(a, b));
                     data->castTimer = FMax(r, kFloat_0p5_copy3);
                     break;

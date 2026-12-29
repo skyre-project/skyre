@@ -53,26 +53,26 @@ struct HitResult {
 
 }  // namespace
 
-extern "C" void sub_140b3b650(HitResult* a1, const HitCandidate* a2) {
-    if (!a1->rootA || ((Struct_140b3b650_a0*)a1)->unk2C > ((Struct_140b3b650_a1*)a2)->unk1C) {
-        a1->v10 = a2->v00;
-        a1->v20 = a2->v10;
+extern "C" void sub_140b3b650(HitResult* hitOut /* src: GUESS (medium) */, const HitCandidate* candidateInfo /* src: GUESS (medium) */) {
+    if (!hitOut->rootA || ((Struct_140b3b650_a0*)hitOut)->unk2C > ((Struct_140b3b650_a1*)candidateInfo)->unk1C) {
+        hitOut->v10 = candidateInfo->v00;
+        hitOut->v20 = candidateInfo->v10;
 
-        Node* curA = a2->nodeA;
+        Node* curA = candidateInfo->nodeA;
         for (Node* i = curA->parent; i; i = i->parent) {
             curA = i;
         }
-        a1->rootA = curA;
-        a1->idA = a2->nodeA->field08;
+        hitOut->rootA = curA;
+        hitOut->idA = candidateInfo->nodeA->field08;
 
-        Node* curB = a2->nodeB;
+        Node* curB = candidateInfo->nodeB;
         for (Node* j = curB->parent; j; j = j->parent) {
             curB = j;
         }
-        a1->rootB = curB;
-        a1->idB = a2->nodeB->field08;
+        hitOut->rootB = curB;
+        hitOut->idB = candidateInfo->nodeB->field08;
 
-        a1->dist08 = *(const uint32_t*)&((Struct_140b3b650_a1*)a2)->unk1C;
-        a1->v50 = a2->v20;
+        hitOut->dist08 = *(const uint32_t*)&((Struct_140b3b650_a1*)candidateInfo)->unk1C;
+        hitOut->v50 = candidateInfo->v20;
     }
 }

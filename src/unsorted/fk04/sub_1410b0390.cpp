@@ -43,20 +43,21 @@ struct Float4 {
 
 extern "C" Float4 DAT_1419ba670;
 
-extern "C" void sub_1410b0390(bhkRefObject* self, Struct_1410b0390_a2* a2) {
-    bhkConvexShape_GetCinfo(self, a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410b0390(bhkRefObject* self, Struct_1410b0390_a2* info /* src: GUESS (medium) */) {
+    bhkConvexShape_GetCinfo(self, info);
 
-    Struct_1410b0390_p1* p1 = (Struct_1410b0390_p1*)self->referencedObject;
-    const Float4* s1 = p1 ? (const Float4*)&p1->unk30 : &kVec4_Zero_copy2;
-    (*(Float4*)&a2->unk10) = *s1;
+    Struct_1410b0390_p1* primaryShape = (Struct_1410b0390_p1*)self->referencedObject;
+    const Float4* primaryVector = primaryShape ? (const Float4*)&primaryShape->unk30 : &kVec4_Zero_copy2;
+    (*(Float4*)&info->unk10) = *primaryVector;
 
-    Struct_1410b0390_p2* p2 = (Struct_1410b0390_p2*)self->referencedObject;
-    const Float4* s2 = p2 ? (const Float4*)&p2->unk40 : &kVec4_Zero_copy2;
-    (*(Float4*)&a2->unk20) = *s2;
+    Struct_1410b0390_p2* secondaryShape = (Struct_1410b0390_p2*)self->referencedObject;
+    const Float4* secondaryVector = secondaryShape ? (const Float4*)&secondaryShape->unk40 : &kVec4_Zero_copy2;
+    (*(Float4*)&info->unk20) = *secondaryVector;
 
-    hkReferencedObject* p3 = self->referencedObject;
-    if (p3)
-        a2->unk30 = hkpCylinderShape_GetCylRadius(p3);
+    hkReferencedObject* shape = self->referencedObject;
+    if (shape)
+        info->unk30 = hkpCylinderShape_GetCylRadius(shape);
     else
-        a2->unk30 = 0.0f;
+        info->unk30 = 0.0f;
 }

@@ -401,32 +401,33 @@ static __forceinline float neg_flt_max() {
 }
 }  // namespace
 
-extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS (low) */, Struct_140502030** a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS (low) */, Struct_140502030** pathOut /* src: GUESS (low) */) {
     EHGuard eh_guard;
-    Struct_140502030** v2 = a2;
+    Struct_140502030** pathSlot = pathOut;
     Struct_1404fd010_a1* curObject = object;
 
     char* refObj = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&object->unk00->unk100, &refObj);
 
-    unsigned int v114 = 3;
+    unsigned int processLevel = 3;
     Struct_1404fd010_v5* savedRefObj = (Struct_1404fd010_v5*)refObj;
     if (refObj) {
         Actor* actor = (Actor*)((((Struct_1404fd010_refObj*)refObj)->unk1A == 0x3E) ? refObj : nullptr);
         if (actor && actor->currentProcess) {
-            v114 = actor->GetProcessLevel();
+            processLevel = actor->GetProcessLevel();
         }
     }
 
-    float v127[3] = {0.0f, 0.0f, 0.0f};
+    float directionAngles[3] = {0.0f, 0.0f, 0.0f};
     if (savedRefObj) {
         char* actor = (savedRefObj->unk1A == 0x3E) ? (char*)savedRefObj : nullptr;
         if (actor) {
-            IMovementState_GetDirectionAngles((void**)(actor + 0xC0), v127);
+            IMovementState_GetDirectionAngles((void**)(actor + 0xC0), directionAngles);
         } else {
-            v127[0] = savedRefObj->unk48;
-            v127[1] = savedRefObj->unk4C;
-            v127[2] = savedRefObj->unk50;
+            directionAngles[0] = savedRefObj->unk48;
+            directionAngles[1] = savedRefObj->unk4C;
+            directionAngles[2] = savedRefObj->unk50;
         }
     }
 
@@ -438,11 +439,11 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
     arr1.cap = 0;
     BSTArrayBase_ctor((char*)&arr1.size);
     {
-        IAllocatorFunctor fn1;
-        fn1.vtbl = vtbl_1417efb40;
-        fn1.alloc = &arr1;
-        BSTArrayBase_InitialReserve(&arr1.size, (void***)&fn1, 8, 0x30);
-        fn1.vtbl = vtbl_1417e1408;
+        IAllocatorFunctor pathAllocator;
+        pathAllocator.vtbl = vtbl_1417efb40;
+        pathAllocator.alloc = &arr1;
+        BSTArrayBase_InitialReserve(&arr1.size, (void***)&pathAllocator, 8, 0x30);
+        pathAllocator.vtbl = vtbl_1417e1408;
     }
 
     PathBuilderFlight_CollectActionInfo(0x58, &refObj, &arr1, nullptr);
@@ -457,9 +458,9 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
     while (startIndex < startCount) {
         unsigned int savedStartIndex = startIndex;
         Struct_1404fd010_v12* unk00 = (Struct_1404fd010_v12*)curObject->unk00;
-        Struct_1404fd010_v13* v13 = (Struct_1404fd010_v13*)(unk148 ? (unk00->unk138 + 0x50ULL * startIndex) : (char*)&unk00->unk48);
-        Struct_1404fd010_v121* copy = (Struct_1404fd010_v121*)v13;
-        float* unk10 = (float*)&v13->unk10;
+        Struct_1404fd010_v13* pathRecord = (Struct_1404fd010_v13*)(unk148 ? (unk00->unk138 + 0x50ULL * startIndex) : (char*)&unk00->unk48);
+        Struct_1404fd010_v121* copy = (Struct_1404fd010_v121*)pathRecord;
+        float* unk10 = (float*)&pathRecord->unk10;
         float ptBase[3];
         ptBase[0] = unk10[0];
         ptBase[1] = unk10[1];
@@ -486,223 +487,223 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
             if (_InterlockedExchangeAdd((volatile long*)&pathRequest->unk08, -1) == 1)
                 (*(void(__fastcall**)(char*, int))(*(char**)heldRequest + 0x0))(heldRequest, 1);
 
-            float v18 = zOut + unkC0;
-            zOut = v18;
-            float v19 = ptBase[2];
-            if (v18 > v19) {
-                v19 = v18;
-                ptBase[2] = v18;
+            float adjustedZ = zOut + unkC0;
+            zOut = adjustedZ;
+            float resolvedZ = ptBase[2];
+            if (adjustedZ > resolvedZ) {
+                resolvedZ = adjustedZ;
+                ptBase[2] = adjustedZ;
             }
             if (unk00) {
                 if (_InterlockedExchangeAdd((volatile long*)&unk00->unk08, -1) == 1)
                     (*(void(__fastcall**)(char*, int))(*(char**)unk00 + 0x0))((char*)unk00, 1);
-                v19 = ptBase[2];
+                resolvedZ = ptBase[2];
             }
-            v13 = (Struct_1404fd010_v13*)copy;
+            pathRecord = (Struct_1404fd010_v13*)copy;
             float unk44 = copy->unk44;
             float baseZ = copy->unk18;
-            if (v19 < (baseZ - unk44) || v19 > (baseZ + unk44)) {
+            if (resolvedZ < (baseZ - unk44) || resolvedZ > (baseZ + unk44)) {
                 startIndex = savedStartIndex + 1;
                 startCount = startLimit;
                 continue;
             }
         }
 
-        float ang = BSPathingGoal_GetZAngle((float*)v13, unk10);
+        float ang = BSPathingGoal_GetZAngle((float*)pathRecord, unk10);
         __m128 sc = sincosf_a8050(ang);
         float s_val = _mm_cvtss_f32(sc);
         float c_val = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         float neg_s = -s_val;
 
-        unsigned int v25 = 0;
-        while (v25 < arr1.size) {
-            unsigned int v124 = v25;
+        unsigned int actionIndex = 0;
+        while (actionIndex < arr1.size) {
+            unsigned int savedAction = actionIndex;
             float ptCur[3];
             ptCur[0] = ptBase[0];
             ptCur[1] = ptBase[1];
             ptCur[2] = ptBase[2];
 
-            bool v26 = (v25 == arr1.size - 1) && (unk148 == 0);
-            size_t v27 = v25;
-            Struct_1404fd010_elem* elem = (Struct_1404fd010_elem*)(arr1.data + 0x30ULL * v25);
+            bool isLastAction = (actionIndex == arr1.size - 1) && (unk148 == 0);
+            size_t actionSlot = actionIndex;
+            Struct_1404fd010_elem* elem = (Struct_1404fd010_elem*)(arr1.data + 0x30ULL * actionIndex);
             float ex = elem->unk08;
             float ey = elem->unk0C;
             float ez = elem->unk10;
 
-            float v29 = ptBase[2] - ez;
-            float v30 = ptBase[1] - (ey * c_val + ex * neg_s);
-            float v122[3];
-            v122[0] = ptBase[0] - (ey * s_val + ex * c_val);
-            v122[1] = v30;
-            v122[2] = v29;
-            float v31 = v29;
+            float heightDelta = ptBase[2] - ez;
+            float offsetY = ptBase[1] - (ey * c_val + ex * neg_s);
+            float candidatePos[3];
+            candidatePos[0] = ptBase[0] - (ey * s_val + ex * c_val);
+            candidatePos[1] = offsetY;
+            candidatePos[2] = heightDelta;
+            float candidateZ = heightDelta;
 
-            if (!v26) {
-                Struct_1404fd010_v32* v32 = (Struct_1404fd010_v32*)curObject->unk00;
-                Struct_1404fd010_v136* v136 = (Struct_1404fd010_v136*)v32;
-                if (v32) {
-                    _InterlockedIncrement((volatile long*)&v32->unk08);
-                    v32 = (Struct_1404fd010_v32*)v136;
+            if (!isLastAction) {
+                Struct_1404fd010_v32* pathData = (Struct_1404fd010_v32*)curObject->unk00;
+                Struct_1404fd010_v136* pathDataRef = (Struct_1404fd010_v136*)pathData;
+                if (pathData) {
+                    _InterlockedIncrement((volatile long*)&pathData->unk08);
+                    pathData = (Struct_1404fd010_v32*)pathDataRef;
                 }
                 float v8_2 = unkC0 + unkC0;
                 float zOut2 = neg_flt_max();
-                Struct_1404fd010_v33* v33 = (Struct_1404fd010_v33*)*(char**)BSPathingLocation_GetCell((char*)&v32->unk10);
-                char* v130 = (char*)v33;
-                if (v33) {
-                    _InterlockedIncrement((volatile long*)&v33->unk08);
-                    v33 = (Struct_1404fd010_v33*)v130;
+                Struct_1404fd010_v33* pathCell = (Struct_1404fd010_v33*)*(char**)BSPathingLocation_GetCell((char*)&pathData->unk10);
+                char* heldCell = (char*)pathCell;
+                if (pathCell) {
+                    _InterlockedIncrement((volatile long*)&pathCell->unk08);
+                    pathCell = (Struct_1404fd010_v33*)heldCell;
                 }
-                Struct_1404fd010_v135* v135 = nullptr;
-                (*(void(__fastcall**)(char*, char**))(*(char**)v33 + 0x28))((char*)v33, (char**)&v135);
-                (*(void(__fastcall**)(char*, float*, float, float*))(*(char**)v135 + 0x10))((char*)v135, v122, v8_2, &zOut2);
-                if (v135) {
-                    if (_InterlockedExchangeAdd((volatile long*)&v135->unk08, -1) == 1)
-                        (*(void(__fastcall**)(char*, int))(*(char**)v135 + 0x18))((char*)v135, 1);
-                    v33 = (Struct_1404fd010_v33*)v130;
+                Struct_1404fd010_v135* resultNode = nullptr;
+                (*(void(__fastcall**)(char*, char**))(*(char**)pathCell + 0x28))((char*)pathCell, (char**)&resultNode);
+                (*(void(__fastcall**)(char*, float*, float, float*))(*(char**)resultNode + 0x10))((char*)resultNode, candidatePos, v8_2, &zOut2);
+                if (resultNode) {
+                    if (_InterlockedExchangeAdd((volatile long*)&resultNode->unk08, -1) == 1)
+                        (*(void(__fastcall**)(char*, int))(*(char**)resultNode + 0x18))((char*)resultNode, 1);
+                    pathCell = (Struct_1404fd010_v33*)heldCell;
                 }
-                if (_InterlockedExchangeAdd((volatile long*)&v33->unk08, -1) == 1)
-                    (*(void(__fastcall**)(char*, int))(*(char**)v130 + 0x0))(v130, 1);
+                if (_InterlockedExchangeAdd((volatile long*)&pathCell->unk08, -1) == 1)
+                    (*(void(__fastcall**)(char*, int))(*(char**)heldCell + 0x0))(heldCell, 1);
 
-                float v36 = zOut2 + v8_2;
-                zOut2 = v36;
-                v31 = v122[2];
-                if (v36 > v31) {
-                    v31 = v36;
-                    v122[2] = v36;
+                float adjustedHeight = zOut2 + v8_2;
+                zOut2 = adjustedHeight;
+                candidateZ = candidatePos[2];
+                if (adjustedHeight > candidateZ) {
+                    candidateZ = adjustedHeight;
+                    candidatePos[2] = adjustedHeight;
                 }
-                if (v136) {
-                    if (_InterlockedExchangeAdd((volatile long*)&v136->unk08, -1) == 1)
-                        (*(void(__fastcall**)(char*, int))(*(char**)v136 + 0x0))((char*)v136, 1);
-                    v31 = v122[2];
+                if (pathDataRef) {
+                    if (_InterlockedExchangeAdd((volatile long*)&pathDataRef->unk08, -1) == 1)
+                        (*(void(__fastcall**)(char*, int))(*(char**)pathDataRef + 0x0))((char*)pathDataRef, 1);
+                    candidateZ = candidatePos[2];
                 }
-                float unk44 = v13->unk44;
-                if (v31 < (v29 - unk44) || v31 > (unk44 + v29)) {
-                    v25 = v124 + 1;
+                float unk44 = pathRecord->unk44;
+                if (candidateZ < (heightDelta - unk44) || candidateZ > (unk44 + heightDelta)) {
+                    actionIndex = savedAction + 1;
                     unk148 = saved;
                     continue;
                 }
             }
 
-            ptCur[2] = ptCur[2] + (v31 - v29);
+            ptCur[2] = ptCur[2] + (candidateZ - heightDelta);
             {
-                Opaque_1404fd010_v38* v38 = (Opaque_1404fd010_v38*)BSPathingLocation_GetCell((char*)&curObject->unk00->unk10);
+                Opaque_1404fd010_v38* locationCell = (Opaque_1404fd010_v38*)BSPathingLocation_GetCell((char*)&curObject->unk00->unk10);
                 Rec tmp161;
-                Rec* v39 = (Rec*)BSPathingLocation_ctor_b6810((unsigned*)&tmp161, (unsigned*)v122, (char**)v38);
-                Struct_1404fd010_v40* v40 = (Struct_1404fd010_v40*)curObject->unk00;
-                unsigned char unk83 = v40->unk83;
-                BSPathingLocation_assign((Rec*)&v40->unk58, v39);
-                v40->unk83 = unk83;
+                Rec* locationRecord = (Rec*)BSPathingLocation_ctor_b6810((unsigned*)&tmp161, (unsigned*)candidatePos, (char**)locationCell);
+                Struct_1404fd010_v40* pathState = (Struct_1404fd010_v40*)curObject->unk00;
+                unsigned char unk83 = pathState->unk83;
+                BSPathingLocation_assign((Rec*)&pathState->unk58, locationRecord);
+                pathState->unk83 = unk83;
                 BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)(&tmp161));
             }
 
-            if (v114 <= 1) {
+            if (processLevel <= 1) {
                 ScrapArray arr2;
                 arr2.unk0 = nullptr;
                 arr2.data = nullptr;
                 arr2.cap = 0;
                 BSTArrayBase_ctor((char*)&arr2.size);
                 {
-                    IAllocatorFunctor fn2;
-                    fn2.vtbl = vtbl_1417efb40;
-                    fn2.alloc = &arr2;
-                    BSTArrayBase_InitialReserve(&arr2.size, (void***)&fn2, 0x20, 0xC);
-                    fn2.vtbl = vtbl_1417e1408;
+                    IAllocatorFunctor flightAllocator;
+                    flightAllocator.vtbl = vtbl_1417efb40;
+                    flightAllocator.alloc = &arr2;
+                    BSTArrayBase_InitialReserve(&arr2.size, (void***)&flightAllocator, 0x20, 0xC);
+                    flightAllocator.vtbl = vtbl_1417e1408;
                 }
                 {
-                    Struct_1404fd010_v43* v43 = (Struct_1404fd010_v43*)curObject->unk00;
-                    char* v148 = (char*)v43;
-                    if (v43)
-                        _InterlockedIncrement((volatile long*)&v43->unk08);
-                    PathBuilderFlight_GetFlightPositions(&v148, &arr2, unkC0, v127);
-                    if (v43 && _InterlockedExchangeAdd((volatile long*)&v43->unk08, -1) == 1)
-                        (*(void(__fastcall**)(char*, int))(*(char**)v43 + 0x0))((char*)v43, 1);
+                    Struct_1404fd010_v43* pathRef = (Struct_1404fd010_v43*)curObject->unk00;
+                    char* flightPathRef = (char*)pathRef;
+                    if (pathRef)
+                        _InterlockedIncrement((volatile long*)&pathRef->unk08);
+                    PathBuilderFlight_GetFlightPositions(&flightPathRef, &arr2, unkC0, directionAngles);
+                    if (pathRef && _InterlockedExchangeAdd((volatile long*)&pathRef->unk08, -1) == 1)
+                        (*(void(__fastcall**)(char*, int))(*(char**)pathRef + 0x0))((char*)pathRef, 1);
                 }
                 {
-                    Struct_1404fd010_v44* alloc = (Struct_1404fd010_v44*)((char*)*v2 + 0x90);
-                    IAllocatorFunctor fn3;
-                    fn3.vtbl = vtbl_1417e16e8;
-                    fn3.alloc = alloc;
-                    BSTArrayBase_SetAllocSize((unsigned*)&alloc->unk10, (void***)&fn3, alloc->unk08, arr2.size + 3, 0x48);
-                    fn3.vtbl = vtbl_1417e1408;
+                    Struct_1404fd010_v44* alloc = (Struct_1404fd010_v44*)((char*)*pathSlot + 0x90);
+                    IAllocatorFunctor actionAllocator;
+                    actionAllocator.vtbl = vtbl_1417e16e8;
+                    actionAllocator.alloc = alloc;
+                    BSTArrayBase_SetAllocSize((unsigned*)&alloc->unk10, (void***)&actionAllocator, alloc->unk08, arr2.size + 3, 0x48);
+                    actionAllocator.vtbl = vtbl_1417e1408;
                 }
                 {
-                    Struct_140502030* v45 = *v2;
+                    Struct_140502030* outputPath = *pathSlot;
                     Rec tmp162;
                     Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp162, &curObject->unk00->unk10);
-                    float c0 = NiPoint3_ZERO;
-                    float c1 = g_HighProcessData_ctor_float;
-                    float c2 = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v50* unk90 = (Struct_1404fd010_v50*)&v45->unk90;
-                    IAllocatorFunctor fn4;
-                    fn4.vtbl = vtbl_1417e16e8;
-                    fn4.alloc = unk90;
-                    unsigned int v51 = BSTArrayBase_AddUninitialized((unsigned*)&unk90->unk10, &fn4, unk90->unk08, 0x48);
-                    fn4.vtbl = vtbl_1417e1408;
-                    if (v51 != 0xFFFFFFFFu) {
+                    float originX = NiPoint3_ZERO;
+                    float originY = g_HighProcessData_ctor_float;
+                    float originZ = g_HighProcessData_ctor_float_2;
+                    Struct_1404fd010_v50* unk90 = (Struct_1404fd010_v50*)&outputPath->unk90;
+                    IAllocatorFunctor builderAllocator;
+                    builderAllocator.vtbl = vtbl_1417e16e8;
+                    builderAllocator.alloc = unk90;
+                    unsigned int newIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->unk10, &builderAllocator, unk90->unk08, 0x48);
+                    builderAllocator.vtbl = vtbl_1417e1408;
+                    if (newIndex != 0xFFFFFFFFu) {
                         Rec tmp163;
-                        Struct_1411b6ab0* v53 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp163, pathingLocation);
+                        Struct_1411b6ab0* locationCopy = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp163, pathingLocation);
                         float col[4];
-                        col[0] = c0;
-                        col[1] = c1;
-                        col[2] = c2;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * v51, v53, (unsigned int*)col);
-                        BSPathingLocation_dtor_b6ab0(v53);
+                        col[0] = originX;
+                        col[1] = originY;
+                        col[2] = originZ;
+                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * newIndex, locationCopy, (unsigned int*)col);
+                        BSPathingLocation_dtor_b6ab0(locationCopy);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
                 }
                 for (unsigned int i = 0; i < arr2.size; ++i) {
                     char* data = arr2.data;
-                    Opaque_1404fd010_v56* v56 = (Opaque_1404fd010_v56*)BSPathingLocation_GetCell((char*)&object->unk00->unk10);
+                    Opaque_1404fd010_v56* startCell = (Opaque_1404fd010_v56*)BSPathingLocation_GetCell((char*)&object->unk00->unk10);
                     Rec tmp166;
-                    void* v57 = BSPathingLocation_ctor_b6810((unsigned*)&tmp166, (unsigned*)(data + 0xCULL * i), (char**)v56);
-                    Struct_140502030* v58 = *a2;
+                    void* locationPtr = BSPathingLocation_ctor_b6810((unsigned*)&tmp166, (unsigned*)(data + 0xCULL * i), (char**)startCell);
+                    Struct_140502030* targetPath = *pathOut;
                     Rec tmp164;
-                    Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp164, v57);
-                    float c0 = NiPoint3_ZERO;
-                    float c1 = g_HighProcessData_ctor_float;
-                    float c2 = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v63* unk90 = (Struct_1404fd010_v63*)&v58->unk90;
-                    IAllocatorFunctor fn5;
-                    fn5.vtbl = vtbl_1417e16e8;
-                    fn5.alloc = unk90;
-                    unsigned int v64 = BSTArrayBase_AddUninitialized((unsigned*)&unk90->unk10, &fn5, unk90->unk08, 0x48);
-                    fn5.vtbl = vtbl_1417e1408;
-                    if (v64 != 0xFFFFFFFFu) {
+                    Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp164, locationPtr);
+                    float originX = NiPoint3_ZERO;
+                    float originY = g_HighProcessData_ctor_float;
+                    float originZ = g_HighProcessData_ctor_float_2;
+                    Struct_1404fd010_v63* unk90 = (Struct_1404fd010_v63*)&targetPath->unk90;
+                    IAllocatorFunctor pointAllocator;
+                    pointAllocator.vtbl = vtbl_1417e16e8;
+                    pointAllocator.alloc = unk90;
+                    unsigned int targetIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->unk10, &pointAllocator, unk90->unk08, 0x48);
+                    pointAllocator.vtbl = vtbl_1417e1408;
+                    if (targetIndex != 0xFFFFFFFFu) {
                         Rec tmp165;
-                        Struct_1411b6ab0* v66 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp165, pathingLocation);
+                        Struct_1411b6ab0* pointLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp165, pathingLocation);
                         float col[4];
-                        col[0] = c0;
-                        col[1] = c1;
-                        col[2] = c2;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * v64, v66, (unsigned int*)col);
-                        BSPathingLocation_dtor_b6ab0(v66);
+                        col[0] = originX;
+                        col[1] = originY;
+                        col[2] = originZ;
+                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * targetIndex, pointLocation, (unsigned int*)col);
+                        BSPathingLocation_dtor_b6ab0(pointLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
                     BSPathingLocation_dtor_b6ab0((Struct_1411b6ab0*)(&tmp166));
                 }
                 curObject = object;
                 {
-                    Struct_140502030* v67 = *a2;
+                    Struct_140502030* finalPath = *pathOut;
                     Rec tmp167;
                     Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp167, &curObject->unk00->unk58);
-                    float c0 = NiPoint3_ZERO;
-                    float c1 = g_HighProcessData_ctor_float;
-                    float c2 = g_HighProcessData_ctor_float_2;
-                    Struct_1404fd010_v72* unk90 = (Struct_1404fd010_v72*)&v67->unk90;
-                    IAllocatorFunctor fn6;
-                    fn6.vtbl = vtbl_1417e16e8;
-                    fn6.alloc = unk90;
-                    unsigned int v73 = BSTArrayBase_AddUninitialized((unsigned*)&unk90->unk10, &fn6, unk90->unk08, 0x48);
-                    fn6.vtbl = vtbl_1417e1408;
-                    if (v73 != 0xFFFFFFFFu) {
+                    float originX = NiPoint3_ZERO;
+                    float originY = g_HighProcessData_ctor_float;
+                    float originZ = g_HighProcessData_ctor_float_2;
+                    Struct_1404fd010_v72* unk90 = (Struct_1404fd010_v72*)&finalPath->unk90;
+                    IAllocatorFunctor trailAllocator;
+                    trailAllocator.vtbl = vtbl_1417e16e8;
+                    trailAllocator.alloc = unk90;
+                    unsigned int finalIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk90->unk10, &trailAllocator, unk90->unk08, 0x48);
+                    trailAllocator.vtbl = vtbl_1417e1408;
+                    if (finalIndex != 0xFFFFFFFFu) {
                         Rec tmp168;
-                        Struct_1411b6ab0* v75 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp168, pathingLocation);
+                        Struct_1411b6ab0* finalLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp168, pathingLocation);
                         float col[4];
-                        col[0] = c0;
-                        col[1] = c1;
-                        col[2] = c2;
-                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * v73, v75, (unsigned int*)col);
-                        BSPathingLocation_dtor_b6ab0(v75);
+                        col[0] = originX;
+                        col[1] = originY;
+                        col[2] = originZ;
+                        BSPathBuilder_ctor_03cd0(*(char**)unk90 + 0x48ULL * finalIndex, finalLocation, (unsigned int*)col);
+                        BSPathingLocation_dtor_b6ab0(finalLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
                 }
@@ -711,135 +712,135 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
                     arr2.size = 0;
                 }
                 BSTArrayBase_dtor_e0ca0(&arr2.size);
-                v2 = a2;
+                pathSlot = pathOut;
             }
 
-            v13 = (Struct_1404fd010_v13*)copy;
+            pathRecord = (Struct_1404fd010_v13*)copy;
             bool ok = true;
-            if (!v26) {
-                Struct_1404fd010_v76* v76 = (Struct_1404fd010_v76*)curObject->unk00;
+            if (!isLastAction) {
+                Struct_1404fd010_v76* pathCurrent = (Struct_1404fd010_v76*)curObject->unk00;
                 float unk44 = copy->unk44;
-                float unk60 = v76->unk60;
-                if (unk60 < (v29 - unk44) || unk60 > (unk44 + v29)) {
-                    Struct_1404fd010_v80* v80 = (Struct_1404fd010_v80*)*v2;
-                    char* unk90 = v80->unk90;
+                float unk60 = pathCurrent->unk60;
+                if (unk60 < (heightDelta - unk44) || unk60 > (unk44 + heightDelta)) {
+                    Struct_1404fd010_v80* candidatePath = (Struct_1404fd010_v80*)*pathSlot;
+                    char* unk90 = candidatePath->unk90;
                     if (unk90) {
-                        unsigned int unkA0 = v80->unkA0;
+                        unsigned int unkA0 = candidatePath->unkA0;
                         for (unsigned int k = 0; k < unkA0; ++k) {
                             BSPathingNode_dtor(unk90);
                             unk90 += 0x48;
                         }
-                        v13 = (Struct_1404fd010_v13*)copy;
-                        BSTArrayHeapAllocator_Deallocate((void**)&v80->unk90);
-                        v80->unkA0 = 0;
+                        pathRecord = (Struct_1404fd010_v13*)copy;
+                        BSTArrayHeapAllocator_Deallocate((void**)&candidatePath->unk90);
+                        candidatePath->unkA0 = 0;
                     }
-                    v80->unk88 = 0xFFFFFFFFFFFFFFFFULL;
-                    v2 = a2;
-                    v25 = v124 + 1;
+                    candidatePath->unk88 = 0xFFFFFFFFFFFFFFFFULL;
+                    pathSlot = pathOut;
+                    actionIndex = savedAction + 1;
                     unk148 = saved;
                     continue;
                 }
-                ptCur[2] = ptCur[2] + (unk60 - v122[2]);
-                Struct_1404fd010_v137* v137 = (Struct_1404fd010_v137*)v76;
-                if (v76) {
-                    _InterlockedIncrement((volatile long*)&v76->unk08);
-                    v76 = (Struct_1404fd010_v76*)curObject->unk00;
+                ptCur[2] = ptCur[2] + (unk60 - candidatePos[2]);
+                Struct_1404fd010_v137* validateRef = (Struct_1404fd010_v137*)pathCurrent;
+                if (pathCurrent) {
+                    _InterlockedIncrement((volatile long*)&pathCurrent->unk08);
+                    pathCurrent = (Struct_1404fd010_v76*)curObject->unk00;
                 }
-                ok = PathBuilderFlight_ValidateVector((char**)&v137, (float*)&v76->unk58, ptCur, unkC0);
-                if (v137) {
-                    if (_InterlockedExchangeAdd((volatile long*)&v137->unk08, -1) == 1)
-                        (*(void(__fastcall**)(char*, int))(*(char**)v137 + 0x0))((char*)v137, 1);
+                ok = PathBuilderFlight_ValidateVector((char**)&validateRef, (float*)&pathCurrent->unk58, ptCur, unkC0);
+                if (validateRef) {
+                    if (_InterlockedExchangeAdd((volatile long*)&validateRef->unk08, -1) == 1)
+                        (*(void(__fastcall**)(char*, int))(*(char**)validateRef + 0x0))((char*)validateRef, 1);
                 }
             }
 
             if (ok) {
-                if (v114 <= 1) {
-                    Struct_1404fd010_v87* v87 = (Struct_1404fd010_v87*)curObject->unk00;
-                    char* v150 = (char*)v87;
-                    if (v87)
-                        _InterlockedIncrement((volatile long*)&v87->unk08);
-                    PathBuilderFlight_PadSolution(&v150, (char**)v2, unkC0);
-                    if (v87 && _InterlockedExchangeAdd((volatile long*)&v87->unk08, -1) == 1)
-                        (*(void(__fastcall**)(char*, int))(*(char**)v87 + 0x0))((char*)v87, 1);
+                if (processLevel <= 1) {
+                    Struct_1404fd010_v87* padRef = (Struct_1404fd010_v87*)curObject->unk00;
+                    char* padSolution = (char*)padRef;
+                    if (padRef)
+                        _InterlockedIncrement((volatile long*)&padRef->unk08);
+                    PathBuilderFlight_PadSolution(&padSolution, (char**)pathSlot, unkC0);
+                    if (padRef && _InterlockedExchangeAdd((volatile long*)&padRef->unk08, -1) == 1)
+                        (*(void(__fastcall**)(char*, int))(*(char**)padRef + 0x0))((char*)padRef, 1);
                 }
-                Struct_1404fd010_v90* v88 = (Struct_1404fd010_v90*)curObject->unk00;
-                v88->unk128 = ptCur[0];
-                v88->unk12C = ptCur[1];
-                v88->unk130 = ptCur[2];
-                float ang2 = BSPathingGoal_GetZAngle((float*)v13, (float*)&v13->unk10);
-                Struct_1404fd010_v90* v90 = (Struct_1404fd010_v90*)curObject->unk00;
-                v90->unk83 = (v90->unk83 & 0xF7) | 4;
-                v90->unk48 = ang2;
-                v90->unk54 = 0;
-                curObject->unk00->unk108 = *(uint64_t*)(arr1.data + 0x30ULL * v27);
-                curObject->unk00->unk110 = *(float*)(arr1.data + 0x30ULL * v27 + 0x28);
+                Struct_1404fd010_v90* endState = (Struct_1404fd010_v90*)curObject->unk00;
+                endState->unk128 = ptCur[0];
+                endState->unk12C = ptCur[1];
+                endState->unk130 = ptCur[2];
+                float ang2 = BSPathingGoal_GetZAngle((float*)pathRecord, (float*)&pathRecord->unk10);
+                Struct_1404fd010_v90* finishState = (Struct_1404fd010_v90*)curObject->unk00;
+                finishState->unk83 = (finishState->unk83 & 0xF7) | 4;
+                finishState->unk48 = ang2;
+                finishState->unk54 = 0;
+                curObject->unk00->unk108 = *(uint64_t*)(arr1.data + 0x30ULL * actionSlot);
+                curObject->unk00->unk110 = *(float*)(arr1.data + 0x30ULL * actionSlot + 0x28);
 
                 {
-                    Struct_1404fd010_v91* alloc = (Struct_1404fd010_v91*)((char*)*v2 + 8);
-                    IAllocatorFunctor fn7;
-                    fn7.vtbl = vtbl_1418defb8;
-                    fn7.alloc = alloc;
-                    BSTArrayBase_SetAllocSize(&alloc->unk78, (void***)&fn7, (unsigned int)alloc->unk00 & 0x7FFFFFFFu, 2, 0x38);
+                    Struct_1404fd010_v91* alloc = (Struct_1404fd010_v91*)((char*)*pathSlot + 8);
+                    IAllocatorFunctor linkAllocator;
+                    linkAllocator.vtbl = vtbl_1418defb8;
+                    linkAllocator.alloc = alloc;
+                    BSTArrayBase_SetAllocSize(&alloc->unk78, (void***)&linkAllocator, (unsigned int)alloc->unk00 & 0x7FFFFFFFu, 2, 0x38);
                 }
                 {
-                    Struct_1404fd010_v92* v92 = (Struct_1404fd010_v92*)*v2;
+                    Struct_1404fd010_v92* virtualPathOut = (Struct_1404fd010_v92*)*pathSlot;
                     Rec tmp169;
                     Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp169, &curObject->unk00->unk10);
-                    Struct_1404fd010_v94* unk08 = (Struct_1404fd010_v94*)&v92->unk08;
-                    IAllocatorFunctor fn8;
-                    fn8.vtbl = vtbl_1418defb8;
-                    fn8.alloc = unk08;
-                    unsigned int v96 = BSTArrayBase_AddUninitialized(&unk08->unk78, &fn8, *(unsigned int*)unk08 & 0x7FFFFFFFu, 0x38);
-                    fn8.vtbl = vtbl_1417e1408;
-                    if (v96 != 0xFFFFFFFFu) {
+                    Struct_1404fd010_v94* unk08 = (Struct_1404fd010_v94*)&virtualPathOut->unk08;
+                    IAllocatorFunctor nodeAllocator;
+                    nodeAllocator.vtbl = vtbl_1418defb8;
+                    nodeAllocator.alloc = unk08;
+                    unsigned int virtualIndex = BSTArrayBase_AddUninitialized(&unk08->unk78, &nodeAllocator, *(unsigned int*)unk08 & 0x7FFFFFFFu, 0x38);
+                    nodeAllocator.vtbl = vtbl_1417e1408;
+                    if (virtualIndex != 0xFFFFFFFFu) {
                         Rec tmp170;
-                        Struct_1411b6ab0* v99 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp170, pathingLocation);
+                        Struct_1411b6ab0* virtualLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp170, pathingLocation);
                         char* basePtr = (*(int*)unk08 < 0) ? ((char*)&unk08->unk08) : unk08->unk08;
-                        BSVirtualPathingNode_ctor_03710(basePtr + 0x38ULL * v96, v99);
-                        BSPathingLocation_dtor_b6ab0(v99);
+                        BSVirtualPathingNode_ctor_03710(basePtr + 0x38ULL * virtualIndex, virtualLocation);
+                        BSPathingLocation_dtor_b6ab0(virtualLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
                 }
                 {
-                    Struct_1404fd010_v101* v101 = (Struct_1404fd010_v101*)*a2;
+                    Struct_1404fd010_v101* virtualTarget = (Struct_1404fd010_v101*)*pathOut;
                     Rec tmp171;
                     Struct_1411b6ab0* pathingLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp171, &curObject->unk00->unk58);
-                    Struct_1404fd010_v94* unk08 = (Struct_1404fd010_v94*)&v101->unk08;
-                    IAllocatorFunctor fn9;
-                    fn9.vtbl = vtbl_1418defb8;
-                    fn9.alloc = unk08;
-                    unsigned int v105 = BSTArrayBase_AddUninitialized(&unk08->unk78, &fn9, *(unsigned int*)unk08 & 0x7FFFFFFFu, 0x38);
-                    fn9.vtbl = vtbl_1417e1408;
-                    if (v105 != 0xFFFFFFFFu) {
+                    Struct_1404fd010_v94* unk08 = (Struct_1404fd010_v94*)&virtualTarget->unk08;
+                    IAllocatorFunctor virtualAllocator;
+                    virtualAllocator.vtbl = vtbl_1418defb8;
+                    virtualAllocator.alloc = unk08;
+                    unsigned int virtualTargetIndex = BSTArrayBase_AddUninitialized(&unk08->unk78, &virtualAllocator, *(unsigned int*)unk08 & 0x7FFFFFFFu, 0x38);
+                    virtualAllocator.vtbl = vtbl_1417e1408;
+                    if (virtualTargetIndex != 0xFFFFFFFFu) {
                         Rec tmp172;
-                        Struct_1411b6ab0* v107 = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp172, pathingLocation);
+                        Struct_1411b6ab0* virtualTargetLocation = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(&tmp172, pathingLocation);
                         char* basePtr = (*(int*)unk08 < 0) ? ((char*)&unk08->unk08) : unk08->unk08;
-                        BSVirtualPathingNode_ctor_03710(basePtr + 0x38ULL * v105, v107);
-                        BSPathingLocation_dtor_b6ab0(v107);
+                        BSVirtualPathingNode_ctor_03710(basePtr + 0x38ULL * virtualTargetIndex, virtualTargetLocation);
+                        BSPathingLocation_dtor_b6ab0(virtualTargetLocation);
                     }
                     BSPathingLocation_dtor_b6ab0(pathingLocation);
                 }
-                PathBuilderFlight_CalculateTangents((char**)a2);
+                PathBuilderFlight_CalculateTangents((char**)pathOut);
                 result = 1;
                 goto done;
             }
 
             {
-                Struct_1404fd010_v80* v80 = (Struct_1404fd010_v80*)*v2;
-                char* unk90 = v80->unk90;
+                Struct_1404fd010_v80* candidatePath = (Struct_1404fd010_v80*)*pathSlot;
+                char* unk90 = candidatePath->unk90;
                 if (unk90) {
-                    unsigned int unkA0 = v80->unkA0;
+                    unsigned int unkA0 = candidatePath->unkA0;
                     for (unsigned int k = 0; k < unkA0; ++k) {
                         BSPathingNode_dtor(unk90);
                         unk90 += 0x48;
                     }
-                    BSTArrayHeapAllocator_Deallocate((void**)&v80->unk90);
-                    v80->unkA0 = 0;
+                    BSTArrayHeapAllocator_Deallocate((void**)&candidatePath->unk90);
+                    candidatePath->unkA0 = 0;
                 }
-                v13 = (Struct_1404fd010_v13*)copy;
-                v80->unk88 = 0xFFFFFFFFFFFFFFFFULL;
-                v2 = a2;
-                v25 = v124 + 1;
+                pathRecord = (Struct_1404fd010_v13*)copy;
+                candidatePath->unk88 = 0xFFFFFFFFFFFFFFFFULL;
+                pathSlot = pathOut;
+                actionIndex = savedAction + 1;
                 unk148 = saved;
             }
         }

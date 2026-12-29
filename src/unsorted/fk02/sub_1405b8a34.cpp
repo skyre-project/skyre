@@ -4,6 +4,6 @@
 #include "skd_derived.h"
 struct KinectMenu;
 
-extern "C" void* sub_1405b8a34(BSTEventSinkT<MenuOpenCloseEvent>* a1, unsigned int a2) {
-    return SKD_DERIVED(KinectMenu, a1)->DeletingDtor(a2);
+extern "C" void* sub_1405b8a34(BSTEventSinkT<MenuOpenCloseEvent>* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return SKD_DERIVED(KinectMenu, subobject)->DeletingDtor(deleteFlags);
 }

@@ -123,9 +123,9 @@ struct ErrRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_14136b810(Struct_14136b810_a1* a1, Struct_14136b810_a2* a2) {
+extern "C" __int64 sub_14136b810(Struct_14136b810_a1* client /* src: GUESS (medium) */, Struct_14136b810_a2* reply /* src: GUESS (medium) */) {
     long long span_out[3];
-    Struct_14136b810_span* span = (Struct_14136b810_span*)bnet_HttpResponse_GetErrorMessage((char*)a2, span_out);
+    Struct_14136b810_span* span = (Struct_14136b810_span*)bnet_HttpResponse_GetErrorMessage((char*)reply, span_out);
 
     FixedStr512 tmp;
     size_t cur_len = 0;
@@ -181,9 +181,9 @@ extern "C" __int64 sub_14136b810(Struct_14136b810_a1* a1, Struct_14136b810_a2* a
     }
 
     {
-        ErrRecord rec(a2->unk0C, a2->unk10, tmp.buf, cur_len);
+        ErrRecord rec(reply->unk0C, reply->unk10, tmp.buf, cur_len);
 
-        Struct_14136b810_dst* dst = (Struct_14136b810_dst*)a1->unk23028;
+        Struct_14136b810_dst* dst = (Struct_14136b810_dst*)client->unk23028;
         dst->unk98 = rec.f0;
         dst->unk9C = rec.f4;
 
@@ -200,9 +200,9 @@ extern "C" __int64 sub_14136b810(Struct_14136b810_a1* a1, Struct_14136b810_a2* a
         FixedString_Append_8baf0((char*)dst_s2, rec.s2.buf, rec.s2.len);
     }
 
-    Struct_14136b810_vtbl* vtbl = (Struct_14136b810_vtbl*)*(void***)a1;
+    Struct_14136b810_vtbl* vtbl = (Struct_14136b810_vtbl*)*(void***)client;
     typedef __int64 (*Fn28)(void*, unsigned int, unsigned int);
     typedef __int64 (*Fn30)(void*, __int64);
-    __int64 r = ((Fn28)vtbl->unk28)(a1, a2->unk0C, a2->unk10);
-    return ((Fn30)vtbl->unk30)(a1, r);
+    __int64 r = ((Fn28)vtbl->unk28)(client, reply->unk0C, reply->unk10);
+    return ((Fn30)vtbl->unk30)(client, r);
 }

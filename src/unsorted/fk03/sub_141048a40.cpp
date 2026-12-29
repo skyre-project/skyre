@@ -15,13 +15,13 @@ static_assert(sizeof(Struct_141048a40_a1) == 0xC0, "Struct_141048a40_a1 layout")
 extern "C" void sub_14107f400(hkpAllRayHitTempCollector* a1);
 extern "C" void bhkPickData_SortHitsByDistance(void* a1);  // 1410a0670
 
-extern "C" void sub_141048a40(Struct_141048a40_a1* a1) {
-    hkpAllRayHitTempCollector* p = (hkpAllRayHitTempCollector*)a1->unkB8;
+extern "C" void sub_141048a40(Struct_141048a40_a1* holder /* src: GUESS (low) */) {
+    hkpAllRayHitTempCollector* p = (hkpAllRayHitTempCollector*)holder->unkB8;
     if (p) {
         sub_14107f400(p);
         return;
     }
-    Struct_14104be80* q = (Struct_14104be80*)a1->unkB0;
+    Struct_14104be80* q = (Struct_14104be80*)holder->unkB0;
     if (q) {
         bhkPickData_SortHitsByDistance(q);
     }

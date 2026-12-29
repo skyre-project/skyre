@@ -64,105 +64,106 @@ struct StepQuery {
 
 }  // namespace
 
-extern "C" char sub_1411c7960(const Struct_1411c7960_a1* a1, Struct_1411c7960_a2* a2) {
-    StepQuery q1;
-    Vec3 p1;
-    Vec3 p2;
-    Vec3 p3;
-    StepQuery q2;
-    Vec3 p4;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_1411c7960(const Struct_1411c7960_a1* query /* src: GUESS (low) */, Struct_1411c7960_a2* output /* src: GUESS (low) */) {
+    StepQuery walkQuery;
+    Vec3 firstPoint;
+    Vec3 secondPoint;
+    Vec3 thirdPoint;
+    StepQuery secondQuery;
+    Vec3 fourthPoint;
     StepLoc loc1;
-    StepQuery q3;
-    StepQuery q4;
+    StepQuery thirdQuery;
+    StepQuery fourthQuery;
     StepLoc loc4;
     StepLoc loc3;
     StepLoc loc2;
     char dummy;
 
-    float dist1 = a1->unk40;
-    q1.startLoc = a1;
-    float dx1 = dist1 * a1->unk34;
-    q1.endPos = &p1;
+    float dist1 = query->unk40;
+    walkQuery.startLoc = query;
+    float firstStepX = dist1 * query->unk34;
+    walkQuery.endPos = &firstPoint;
     *(uint64_t*)&loc1.pos.x = 0;
-    float dy1 = dist1 * a1->unk38;
-    float dz1 = dist1 * a1->unk3C;
+    float firstStepY = dist1 * query->unk38;
+    float firstStepZ = dist1 * query->unk3C;
     loc1.pos.z = 0.0f;
-    p1.x = dx1 + a1->unk18;
-    p1.y = dy1 + a1->unk1C;
-    p1.z = dz1 + a1->unk20;
+    firstPoint.x = firstStepX + query->unk18;
+    firstPoint.y = firstStepY + query->unk1C;
+    firstPoint.z = firstStepZ + query->unk20;
 
-    char res = CombatNavmeshSearch_WalkStraightLine(&q1, &dummy, &dummy, &loc1);
+    char res = CombatNavmeshSearch_WalkStraightLine(&walkQuery, &dummy, &dummy, &loc1);
     if (res) {
-        float dist2 = a1->unk40;
-        q1.startLoc = &loc1;
-        float dx2 = dist2 * a1->unk34;
-        q1.endPos = &p4;
+        float dist2 = query->unk40;
+        walkQuery.startLoc = &loc1;
+        float secondStepX = dist2 * query->unk34;
+        walkQuery.endPos = &fourthPoint;
         *(uint64_t*)&loc2.pos.x = 0;
-        float dy2 = dist2 * a1->unk38;
+        float secondStepY = dist2 * query->unk38;
         loc2.pos.z = 0.0f;
-        float dz2 = dist2 * a1->unk3C;
-        p4.x = dx2 + p1.x;
-        p4.y = dy2 + p1.y;
-        p4.z = dz2 + p1.z;
+        float secondStepZ = dist2 * query->unk3C;
+        fourthPoint.x = secondStepX + firstPoint.x;
+        fourthPoint.y = secondStepY + firstPoint.y;
+        fourthPoint.z = secondStepZ + firstPoint.z;
 
-        res = CombatNavmeshSearch_WalkStraightLine(&q1, &dummy, &dummy, &loc2);
+        res = CombatNavmeshSearch_WalkStraightLine(&walkQuery, &dummy, &dummy, &loc2);
         if (res) {
-            float baseX = a1->unk18;
-            float baseY = a1->unk1C;
-            float baseZ = a1->unk20;
-            float dist3 = a1->unk40;
-            q2.endPos = &p3;
-            float sx = dist3 * a1->unk28;
-            q2.startLoc = a1;
-            q1.startLoc = a1;
-            float sy = dist3 * a1->unk2C;
-            q1.endPos = &p2;
-            float sz = dist3 * a1->unk30;
+            float baseX = query->unk18;
+            float baseY = query->unk1C;
+            float baseZ = query->unk20;
+            float dist3 = query->unk40;
+            secondQuery.endPos = &thirdPoint;
+            float sx = dist3 * query->unk28;
+            secondQuery.startLoc = query;
+            walkQuery.startLoc = query;
+            float sy = dist3 * query->unk2C;
+            walkQuery.endPos = &secondPoint;
+            float sz = dist3 * query->unk30;
             *(uint64_t*)&loc3.pos.x = 0;
             loc3.pos.z = 0.0f;
             *(uint64_t*)&loc4.pos.x = 0;
             loc4.pos.z = 0.0f;
-            p2.x = baseX - sx;
-            p3.x = sx + baseX;
-            p2.y = baseY - sy;
-            p3.y = sy + baseY;
-            p2.z = baseZ - sz;
-            p3.z = sz + baseZ;
+            secondPoint.x = baseX - sx;
+            thirdPoint.x = sx + baseX;
+            secondPoint.y = baseY - sy;
+            thirdPoint.y = sy + baseY;
+            secondPoint.z = baseZ - sz;
+            thirdPoint.z = sz + baseZ;
 
-            if (!(uint8_t)CombatNavmeshSearch_WalkStraightLine(&q1, &dummy, &dummy, &loc3))
+            if (!(uint8_t)CombatNavmeshSearch_WalkStraightLine(&walkQuery, &dummy, &dummy, &loc3))
                 return 0;
-            if (!(uint8_t)CombatNavmeshSearch_WalkStraightLine(&q2, &dummy, &dummy, &loc4))
+            if (!(uint8_t)CombatNavmeshSearch_WalkStraightLine(&secondQuery, &dummy, &dummy, &loc4))
                 return 0;
 
-            float dist4 = a1->unk40 * 1.5f;
-            q4.startLoc = &loc4;
+            float dist4 = query->unk40 * 1.5f;
+            fourthQuery.startLoc = &loc4;
             loc3.f10 = 0xFFFFFFFF;
-            q4.endPos = (const Vec3*)&q2;
+            fourthQuery.endPos = (const Vec3*)&secondQuery;
             loc4.f10 = 0xFFFFFFFF;
-            float fx = dist4 * a1->unk34;
-            q3.startLoc = &loc3;
-            q3.endPos = (const Vec3*)&q1;
-            float fy = dist4 * a1->unk38;
-            float fz = dist4 * a1->unk3C;
+            float fx = dist4 * query->unk34;
+            thirdQuery.startLoc = &loc3;
+            thirdQuery.endPos = (const Vec3*)&walkQuery;
+            float fy = dist4 * query->unk38;
+            float fz = dist4 * query->unk3C;
 
-            *(float*)&q1.startLoc = fx + p2.x;
-            *(float*)&q2.startLoc = fx + p3.x;
-            *((float*)&q1.startLoc + 1) = fy + p2.y;
-            *((float*)&q2.startLoc + 1) = fy + p3.y;
-            *(float*)&q1.endPos = fz + p2.z;
-            *(float*)&q2.endPos = fz + p3.z;
+            *(float*)&walkQuery.startLoc = fx + secondPoint.x;
+            *(float*)&secondQuery.startLoc = fx + thirdPoint.x;
+            *((float*)&walkQuery.startLoc + 1) = fy + secondPoint.y;
+            *((float*)&secondQuery.startLoc + 1) = fy + thirdPoint.y;
+            *(float*)&walkQuery.endPos = fz + secondPoint.z;
+            *(float*)&secondQuery.endPos = fz + thirdPoint.z;
 
-            if (!(uint8_t)CombatNavmeshSearch_WalkStraightLine(&q3, &dummy, &dummy, &loc2))
+            if (!(uint8_t)CombatNavmeshSearch_WalkStraightLine(&thirdQuery, &dummy, &dummy, &loc2))
                 return 0;
-            if ((uint8_t)CombatNavmeshSearch_WalkStraightLine(&q4, &dummy, &dummy, &loc2)) {
+            if ((uint8_t)CombatNavmeshSearch_WalkStraightLine(&fourthQuery, &dummy, &dummy, &loc2)) {
                 float outX = loc1.pos.x;
                 float outY = loc1.pos.y;
-                a2->unk00 = loc1.f00;
-                a2->unk08 = loc1.f08;
-                a2->unk10 = loc1.f10;
-                a2->unk18 = outX;
-                a2->unk20 = loc1.pos.z;
-                a2->unk1C = outY;
+                output->unk00 = loc1.f00;
+                output->unk08 = loc1.f08;
+                output->unk10 = loc1.f10;
+                output->unk18 = outX;
+                output->unk20 = loc1.pos.z;
+                output->unk1C = outY;
                 return 1;
             }
             return 0;

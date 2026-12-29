@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderMap.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderMap* sub_141507918(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderMap*)SKD_DERIVED(BSImagespaceShaderMap, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderMap* sub_141507918(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderMap*)SKD_DERIVED(BSImagespaceShaderMap, subobject)->DeletingDtor(deleteFlags);
 }

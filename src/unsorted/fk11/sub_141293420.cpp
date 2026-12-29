@@ -79,10 +79,11 @@ struct Arg2 {
 
 }  // namespace
 
-extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */, Arg2 a2) {
-    unsigned long long key = a2.key;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */, Arg2 completion /* src: GUESS (low) */) {
+    unsigned long long key = completion.key;
     if (!BSPlatform_BSAsyncRequestMap_Find(key)) {
-        RefBlock* reference = a2.ref;
+        RefBlock* reference = completion.ref;
         if (reference) {
             if (_InterlockedExchangeAdd(&reference->uses, -1) == 1) {
                 reference->vtbl[0](reference);
@@ -94,7 +95,7 @@ extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */
         return;
     }
 
-    unsigned int status = BSPlatform_GetBNetResultFromError(a2.ptr3);
+    unsigned int status = BSPlatform_GetBNetResultFromError(completion.ptr3);
     int result;
     int curStatus;
     if (status) {
@@ -106,11 +107,11 @@ extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */
         if (marketplaceStreamRequest) {
             char unk90 = marketplaceStreamRequest->isCancelled;
             if (!unk90) {
-                Struct_141293420_p1* p1 = (Struct_141293420_p1*)a2.ptr1;
-                std_function_call_94300(&marketplaceStreamRequest->completionCallback[0], 0, (void*)key, 0, (void*)p1->unk30, (void*)p1->unk38);
+                Struct_141293420_p1* streamInfo = (Struct_141293420_p1*)completion.ptr1;
+                std_function_call_94300(&marketplaceStreamRequest->completionCallback[0], 0, (void*)key, 0, (void*)streamInfo->unk30, (void*)streamInfo->unk38);
                 unk90 = marketplaceStreamRequest->isCancelled;
                 if (!unk90) {
-                    Struct_141293420_v15* ptr1 = (Struct_141293420_v15*)a2.ptr1;
+                    Struct_141293420_v15* ptr1 = (Struct_141293420_v15*)completion.ptr1;
                     long long unk40 = ptr1->unk40;
                     bool isUnregistered = (unk40 == kInt64_0xFFFFFFFFFFFFFFFF) ? (ptr1->unk38 == 0) : (unk40 == 0);
                     unk90 = 0;

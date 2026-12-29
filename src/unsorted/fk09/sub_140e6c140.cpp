@@ -35,19 +35,19 @@ extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3fcb0[];
 extern "C" char vtbl_141a3fce8[];
 
-extern "C" void* sub_140e6c140(Struct_140e6c140_self* a1, Struct_140e6c140_a2* a2, char a3) {
-    Struct_140e6c140_self* self = a1;
+extern "C" void* sub_140e6c140(Struct_140e6c140_self* object /* src: GUESS (low) */, Struct_140e6c140_a2* source /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {
+    Struct_140e6c140_self* self = object;
     self->unk00 = vtbl_1418ef390;
     self->unk08 = 1;
     self->unk18 = 0;
     _ReadWriteBarrier();
     self->unk00 = vtbl_141a3fcb0;
     self->unk10 = vtbl_141a3fce8;
-    if (a2)
-        ++a2->unk08;
-    self->unk28 = a2;
+    if (source)
+        ++source->unk08;
+    self->unk28 = source;
     self->unk30 = 0;
-    self->unk38 = a3;
+    self->unk38 = flag;
     self->unk20 = 1;
-    return a1;
+    return object;
 }

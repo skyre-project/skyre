@@ -57,49 +57,50 @@ struct Variable {
 
 }  // namespace
 
-extern "C" Variable* sub_140a23090(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* a1, Variable* a2) {
-    SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* const self_ = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Variable* sub_140a23090(SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* functor /* src: GUESS (medium) */, Variable* outVariable /* src: GUESS (medium) */) {
+    SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* const self_ = functor;
     RefGuard ref1;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&a1->refAHandle, &ref1.p);  // src: GUESS (confidence: low) (read off the code: member none)
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&functor->refAHandle, &ref1.p);  // src: GUESS (confidence: low) (read off the code: member none)
     RefGuard ref2;
-    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&a1->refBHandle, &ref2.p);
+    BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&functor->refBHandle, &ref2.p);
 
     bool result = false;
-    TESObjectREFR* r1 = (TESObjectREFR*)(ref1.p);
-    if (r1) {
-        TESForm* r2 = (TESForm*)(ref2.p);
-        if (r2) {
-            NiAVObject* root1 = TESObjectREFR_Get3D2(r1);
-            NiAVObject* root2 = TESObjectREFR_Get3D2((TESObjectREFR*)r2);
-            TESObjectCELL* cell = (TESObjectCELL*)(*(char**)&r1->parentCell);
+    TESObjectREFR* firstRef = (TESObjectREFR*)(ref1.p);
+    if (firstRef) {
+        TESForm* secondRef = (TESForm*)(ref2.p);
+        if (secondRef) {
+            NiAVObject* root1 = TESObjectREFR_Get3D2(firstRef);
+            NiAVObject* root2 = TESObjectREFR_Get3D2((TESObjectREFR*)secondRef);
+            TESObjectCELL* cell = (TESObjectCELL*)(*(char**)&firstRef->parentCell);
             char* world = cell ? (char*)cell->GetbhkWorld() : nullptr;
 
             if (root1) {
                 if (root2) {
                     if (world) {
-                        NiAVObject* node1 = root1->GetObjectByName(&a1->refANode);
-                        NiAVObject* node2 = root2->GetObjectByName(&a1->refBNode);
+                        NiAVObject* node1 = root1->GetObjectByName(&functor->refANode);
+                        NiAVObject* node2 = root2->GetObjectByName(&functor->refBNode);
                         if (node1 && node2) {
-                            bhkUtilFunctions_CreateOrRemoveConstraint(0, (long long*)root1, (long long*)root2, node1, node2, &a1->refALocalOffset.x, &a1->refBLocalOffset.x, world, self_->isAdding);
+                            bhkUtilFunctions_CreateOrRemoveConstraint(0, (long long*)root1, (long long*)root2, node1, node2, &functor->refALocalOffset.x, &functor->refBLocalOffset.x, world, self_->isAdding);
                             result = true;
                         } else {
                             char buf[0x104];
                             if (!node1) {
                                 const char* nodeName1 = *(const char**)&self_->refANode;
-                                unsigned int formId1 = r1->formID;
-                                const char* name1 = r1->GetFormEditorID();
+                                unsigned int formId1 = firstRef->formID;
+                                const char* name1 = firstRef->GetFormEditorID();
                                 crt_sprintf_s_18990(buf, 0x104, "Reference %s (0x%08x) does not have a node named %s", name1, formId1, nodeName1);
                                 char* logger = (char*)self_->virtualMachine;
-                                ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf, a1->stackID, 2);
+                                ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf, functor->stackID, 2);
                                 result = false;
                             }
                             if (!node2) {
                                 const char* nodeName2 = *(const char**)&self_->refBNode;
-                                unsigned int formId2 = r2->formID;
-                                const char* name2 = r2->GetFormEditorID();
+                                unsigned int formId2 = secondRef->formID;
+                                const char* name2 = secondRef->GetFormEditorID();
                                 crt_sprintf_s_18990(buf, 0x104, "Reference %s (0x%08x) does not have a node named %s", name2, formId2, nodeName2);
                                 char* logger = (char*)self_->virtualMachine;
-                                ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf, a1->stackID, 2);
+                                ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf, functor->stackID, 2);
                                 result = false;
                             }
                         }
@@ -108,46 +109,46 @@ extern "C" Variable* sub_140a23090(SkyrimScript___A0xbdd43bcc__AddRemoveConstrai
                     }
                 } else {
                     char buf2[0x104];
-                    unsigned int formId2 = r2->formID;
-                    const char* name2 = r2->GetFormEditorID();
+                    unsigned int formId2 = secondRef->formID;
+                    const char* name2 = secondRef->GetFormEditorID();
                     crt_sprintf_s_18990(buf2, 0x104, "Reference %s (0x%08x) does not have 3D", name2, formId2);
                     char* logger = (char*)self_->virtualMachine;
-                    ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf2, a1->stackID, 2);
+                    ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf2, functor->stackID, 2);
                     result = false;
                 }
             } else {
                 char buf2[0x104];
-                unsigned int formId1 = r1->formID;
-                const char* name1 = r1->GetFormEditorID();
+                unsigned int formId1 = firstRef->formID;
+                const char* name1 = firstRef->GetFormEditorID();
                 crt_sprintf_s_18990(buf2, 0x104, "Reference %s (0x%08x) does not have 3D", name1, formId1);
                 char* logger = (char*)self_->virtualMachine;
-                ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf2, a1->stackID, 2);
+                ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2(buf2, functor->stackID, 2);
                 result = false;
                 if (!root2) {
-                    unsigned int formId2 = r2->formID;
-                    const char* name2 = r2->GetFormEditorID();
+                    unsigned int formId2 = secondRef->formID;
+                    const char* name2 = secondRef->GetFormEditorID();
                     crt_sprintf_s_18990(buf2, 0x104, "Reference %s (0x%08x) does not have 3D", name2, formId2);
                     char* logger2 = (char*)self_->virtualMachine;
-                    ((BSScript__IVirtualMachine*)logger2)->PostErrorToLogger_2(buf2, a1->stackID, 2);
+                    ((BSScript__IVirtualMachine*)logger2)->PostErrorToLogger_2(buf2, functor->stackID, 2);
                     result = false;
                 }
             }
         } else {
             char* logger = (char*)self_->virtualMachine;
-            ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2("Could not find second reference passed in to Add/Remove Havok Constraints", a1->stackID, 2);
+            ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2("Could not find second reference passed in to Add/Remove Havok Constraints", functor->stackID, 2);
             result = false;
         }
     } else {
         char* logger = (char*)self_->virtualMachine;
-        ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2("Could not find first reference passed in to Add/Remove Havok Constraints", a1->stackID, 2);
+        ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2("Could not find first reference passed in to Add/Remove Havok Constraints", functor->stackID, 2);
         result = false;
         if (!ref2.p) {
             char* logger2 = (char*)self_->virtualMachine;
-            ((BSScript__IVirtualMachine*)logger2)->PostErrorToLogger_2("Could not find second reference passed in to Add/Remove Havok Constraints", a1->stackID, 2);
+            ((BSScript__IVirtualMachine*)logger2)->PostErrorToLogger_2("Could not find second reference passed in to Add/Remove Havok Constraints", functor->stackID, 2);
             result = false;
         }
     }
 
-    a2->SetBool(result);
-    return a2;
+    outVariable->SetBool(result);
+    return outVariable;
 }

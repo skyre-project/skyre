@@ -100,14 +100,14 @@ struct RefPtr {
 
 }  // namespace
 
-extern "C" void sub_1404a6070(Struct_1404a6070_a1* a1, BSStr* a2, Struct_1404a6070_a3* a3) {
+extern "C" void sub_1404a6070(Struct_1404a6070_a1* descriptor /* src: GUESS (low) */, BSStr* outText /* src: GUESS (low) */, Struct_1404a6070_a3* package /* src: GUESS (low) */) {
     BSStrLocal str;
-    switch (*(uint8_t*)a1) {
+    switch (*(uint8_t*)descriptor) {
     case 0: {
-        unsigned int h = (*(uint8_t*)a1 == 0) ? *(unsigned int*)&a1->unk08 : BSUntypedPointerHandle_16_10_hNull;
+        unsigned int h = (*(uint8_t*)descriptor == 0) ? *(unsigned int*)&descriptor->unk08 : BSUntypedPointerHandle_16_10_hNull;
         RefPtr ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h, &ref.ptr);
-        int radius = a1->unk10;
+        int radius = descriptor->unk10;
         if (radius > 0) {
             FormatString_27190(&str, "%d units from ", radius);
         }
@@ -127,59 +127,59 @@ extern "C" void sub_1404a6070(Struct_1404a6070_a1* a1, BSStr* a2, Struct_1404a60
             cellName = "(none)";
             refName = "(none)";
         }
-        FormatString_27190(a2, "%s'%s' in '%s'", str.c_str(), refName, cellName);
+        FormatString_27190(outText, "%s'%s' in '%s'", str.c_str(), refName, cellName);
         break;
     }
     case 1: {
-        int count = a1->unk10;
+        int count = descriptor->unk10;
         if (count > 0) {
             FormatString_27190(&str, "%d x ", count);
         }
-        Struct_1404a6070_obj* obj = (Struct_1404a6070_obj*)((*(uint8_t*)a1 == 1) ? *(void**)((uint8_t*)a1 + 8) : nullptr);
+        Struct_1404a6070_obj* obj = (Struct_1404a6070_obj*)((*(uint8_t*)descriptor == 1) ? *(void**)((uint8_t*)descriptor + 8) : nullptr);
         if (obj) {
             unsigned int formId = obj->unk14;
             const char* prefix = str.c_str();
             const char* objName = (*(const char* (**)(void*))((uintptr_t)obj->unk00 + 0x190))(obj);
-            FormatString_27190(a2, "%s%s (%08X)", prefix, objName, formId);
+            FormatString_27190(outText, "%s%s (%08X)", prefix, objName, formId);
         } else {
-            FormatString_27190(a2, "(no object)");
+            FormatString_27190(outText, "(no object)");
         }
         break;
     }
     case 2: {
-        int val = a1->unk10;
-        if (val > 0 && *(uint8_t*)a1 == 2 && a1->unk08 != 0) {
+        int val = descriptor->unk10;
+        if (val > 0 && *(uint8_t*)descriptor == 2 && descriptor->unk08 != 0) {
             FormatString_27190(&str, " of value %d", val);
         }
         const char* suffix = str.c_str();
-        int idx = (*(uint8_t*)a1 == 2) ? a1->unk08 : 0;
-        FormatString_27190(a2, "%s%s", g_pszNONE_2[idx], suffix);
+        int idx = (*(uint8_t*)descriptor == 2) ? descriptor->unk08 : 0;
+        FormatString_27190(outText, "%s%s", g_pszNONE_2[idx], suffix);
         break;
     }
     case 3:
-        FormatString_27190(a2, "Linked Reference");
+        FormatString_27190(outText, "Linked Reference");
         break;
     case 4: {
         const char* aliasName = "<error! non-quest pkg>";
-        if (a3 && a3->unk1A == 0x4f) {
-            TESQuest* quest = (TESQuest*)a3->unk70;
+        if (package && package->unk1A == 0x4f) {
+            TESQuest* quest = (TESQuest*)package->unk70;
             if (quest) {
-                BGSBaseAlias* alias = quest->GetAliasByID(a1->unk08);
+                BGSBaseAlias* alias = quest->GetAliasByID(descriptor->unk08);
                 if (alias) {
-                    FormatString_27190(a2, "Alias: %s", (const char*)alias->aliasName.data);
+                    FormatString_27190(outText, "Alias: %s", (const char*)alias->aliasName.data);
                     break;
                 }
                 aliasName = "<NONE>";
             }
         }
-        FormatString_27190(a2, "Alias: %s", aliasName);
+        FormatString_27190(outText, "Alias: %s", aliasName);
         break;
     }
     case 5:
-        BSString_Set_0d710(a2, g_pszSpectatorThreatRef_2[a1->unk08], 0);
+        BSString_Set_0d710(outText, g_pszSpectatorThreatRef_2[descriptor->unk08], 0);
         break;
     case 6:
-        FormatString_27190(a2, "Self");
+        FormatString_27190(outText, "Self");
         break;
     default:
         break;

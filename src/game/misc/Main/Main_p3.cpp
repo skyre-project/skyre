@@ -1408,6 +1408,7 @@ void Main::Run() {
 }
 
 // sub_140654610  name: Main::Shutdown  // src: FO4_PDB (?Shutdown@Main@@SAXXZ, matched within its source file (tools: small pool), confidence: medium: score 18.9, gap 6.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140654610: main engine shutdown and singleton teardown sequence (Main::Shutdown-like; reconstructed from retail asm)
 // static
 void Main::Shutdown() {
@@ -1745,10 +1746,10 @@ void Main::Shutdown() {
     BSShaderSDM_KillSDM();
     BSBatchRenderer_KillSDM();
 
-    Struct_140eb3e80* p330 = (Struct_140eb3e80*)FileFinder_pFinder;
-    if (p330) {
-        FileFinder_dtor((char*)p330);
-        ((void (*)(void* p, unsigned long long size))operator_delete_sized)(p330, 0x18);
+    Struct_140eb3e80* fileFinder = (Struct_140eb3e80*)FileFinder_pFinder;
+    if (fileFinder) {
+        FileFinder_dtor((char*)fileFinder);
+        ((void (*)(void* p, unsigned long long size))operator_delete_sized)(fileFinder, 0x18);
     }
     if (g_pFOCollisionListener) {
         VCall18(g_pFOCollisionListener, 0);

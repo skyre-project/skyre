@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_1413188e0_p) == 0x28, "Struct_1413188e0_p layout");
 
 extern "C" void FixedString_Assign_OrWarn_70950(void* a1, long long a2);  // 141270950
 
-extern "C" void sub_1413188e0(Struct_1413188e0_a1* a1, long long a2) {
-    Struct_1413188e0_p* p = (Struct_1413188e0_p*)&a1->unk128;
+extern "C" void sub_1413188e0(Struct_1413188e0_a1* owner /* src: GUESS (low) */, long long source /* src: GUESS (low) */) {
+    Struct_1413188e0_p* p = (Struct_1413188e0_p*)&owner->unk128;
     p->unk18 = 0;
     p->unk20 = 0;
     p->unk08 = p->unk00;
-    FixedString_Assign_OrWarn_70950(p, a2);
+    FixedString_Assign_OrWarn_70950(p, source);
 }

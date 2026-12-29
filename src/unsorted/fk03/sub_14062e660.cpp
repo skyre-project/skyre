@@ -11,10 +11,10 @@ struct Elem16 {
 }
 
 // sub_14062e660: zero-initializes a range of 16-byte elements in an array buffer
-extern "C" Elem16* sub_14062e660(Elem16** a1, unsigned int a2, unsigned int a3) {
-    Elem16* result = *a1 + a2;
-    if (a3) {
-        size_t count = a3;
+extern "C" Elem16* sub_14062e660(Elem16** table /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int entries /* src: GUESS (medium) */) {
+    Elem16* result = *table + index;
+    if (entries) {
+        size_t count = entries;
         u64 zero = 0;
         do {
             result->a = zero;

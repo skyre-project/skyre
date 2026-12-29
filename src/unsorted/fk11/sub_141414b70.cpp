@@ -103,9 +103,10 @@ struct TempEntry {
 
 }  // namespace
 
-extern "C" __int64 sub_141414b70(uint64_t* a1, Struct_141414b70_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_141414b70(uint64_t* client /* src: GUESS (medium) */, Struct_141414b70_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_141414b70_r* r = (Struct_141414b70_r*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_141414b70_r* r = (Struct_141414b70_r*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     SmallBuf buf;
     const char* cur = (const char*)r->unk00;
@@ -154,9 +155,9 @@ extern "C" __int64 sub_141414b70(uint64_t* a1, Struct_141414b70_a2* a2) {
         ++cur;
     }
 
-    TempEntry tmp(a2->unk0C, a2->unk10, buf);
+    TempEntry tmp(reply->unk0C, reply->unk10, buf);
 
-    Struct_141414b70_dst* dst = (Struct_141414b70_dst*)a1[0x4605];
+    Struct_141414b70_dst* dst = (Struct_141414b70_dst*)client[0x4605];
     dst->unkD0 = tmp.f0;
     dst->unkD4 = tmp.f4;
 
@@ -170,8 +171,8 @@ extern "C" __int64 sub_141414b70(uint64_t* a1, Struct_141414b70_a2* a2) {
     dst->unk2F8 = 0;
     FixedString_Append_8baf0(&dst->unk2E8, tmp.s2.data, tmp.s2.len);
 
-    uint64_t vtbl = *a1;
-    __int64 v16 = (*(__int64(__fastcall**)(uint64_t*, uint32_t, uint32_t))(vtbl + 0x28))(
-        a1, a2->unk0C, a2->unk10);
-    return (*(__int64(__fastcall**)(uint64_t*, __int64))(vtbl + 0x30))(a1, v16);
+    uint64_t vtbl = *client;
+    __int64 dispatchResult = (*(__int64(__fastcall**)(uint64_t*, uint32_t, uint32_t))(vtbl + 0x28))(
+        client, reply->unk0C, reply->unk10);
+    return (*(__int64(__fastcall**)(uint64_t*, __int64))(vtbl + 0x30))(client, dispatchResult);
 }

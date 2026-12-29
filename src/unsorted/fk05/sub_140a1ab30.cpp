@@ -48,102 +48,103 @@ __forceinline float UnpackFloat(const VariableRaw* v) {
 }
 }  // namespace
 
-extern "C" bool sub_140a1ab30(NativeFunction9* a1, int* a2, s64 a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned int count = a6->size;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_140a1ab30(NativeFunction9* nativeFunction /* src: GUESS (low) */, int* baseVar /* src: GUESS (low) */, s64 vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariable /* src: GUESS (low) */, BSScript__StackFrame* frame /* src: GUESS (low) */) {
+    unsigned int base = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    unsigned int count = frame->size;
 
-    float f0;
+    float firstFloat;
     if (count > 0) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, nullptr, base);
-        f0 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, base);
+        firstFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f0 = 0.0f;
+        firstFloat = 0.0f;
     }
 
-    float f1;
+    float secondFloat;
     if (count > 1) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)1, base);
-        f1 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, base);
+        secondFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f1 = 0.0f;
+        secondFloat = 0.0f;
     }
 
-    float f2;
+    float thirdFloat;
     if (count > 2) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)2, base);
-        f2 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)2, base);
+        thirdFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f2 = 0.0f;
+        thirdFloat = 0.0f;
     }
 
-    float f3;
+    float fourthFloat;
     if (count > 3) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)3, base);
-        f3 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)3, base);
+        fourthFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f3 = 0.0f;
+        fourthFloat = 0.0f;
     }
 
-    float f4;
+    float fifthFloat;
     if (count > 4) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)4, base);
-        f4 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)4, base);
+        fifthFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f4 = 0.0f;
+        fifthFloat = 0.0f;
     }
 
-    float f5;
+    float sixthFloat;
     if (count > 5) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)5, base);
-        f5 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)5, base);
+        sixthFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f5 = 0.0f;
+        sixthFloat = 0.0f;
     }
 
-    float f6;
+    float seventhFloat;
     if (count > 6) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)6, base);
-        f6 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)6, base);
+        seventhFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f6 = 0.0f;
+        seventhFloat = 0.0f;
     }
 
-    float f7;
+    float eighthFloat;
     if (count > 7) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)7, base);
-        f7 = UnpackFloat(v);
-        count = a6->size;
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)7, base);
+        eighthFloat = UnpackFloat(v);
+        count = frame->size;
     } else {
-        f7 = 0.0f;
+        eighthFloat = 0.0f;
     }
 
-    float f8 = 0.0f;
+    float ninthFloat = 0.0f;
     if (count > 8) {
-        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)8, base);
-        f8 = UnpackFloat(v);
+        const VariableRaw* v = (const VariableRaw*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)8, base);
+        ninthFloat = UnpackFloat(v);
     }
 
     typedef bool(__fastcall * CallbackFn)(
         __int64, unsigned int, __int64,
         float, float, float, float, float, float, float, float, float);
 
-    CallbackFn fn = *(CallbackFn*)&a1->stub;
-    __int64 obj = BSScript_TypeTraits_BGSMessage_ExtractFromVariable(a2);
+    CallbackFn fn = *(CallbackFn*)&nativeFunction->stub;
+    __int64 obj = BSScript_TypeTraits_BGSMessage_ExtractFromVariable(baseVar);
     if (!obj)
         return false;
 
-    bool res = fn(a3, a4, obj, f0, f1, f2, f3, f4, f5, f6, f7, f8);
+    bool res = fn(vm, stackId, obj, firstFloat, secondFloat, thirdFloat, fourthFloat, fifthFloat, sixthFloat, seventhFloat, eighthFloat, ninthFloat);
 
     u64 typeSlot = 0;
     *(unsigned int*)&typeSlot = 5;
     Variant tmp{typeSlot, res ? 1ull : 0ull};
-    BSScript_Variable_Assign(a5, &tmp.type);
+    BSScript_Variable_Assign(outVariable, &tmp.type);
     return true;
 }

@@ -23,28 +23,29 @@ static_assert(sizeof(Struct_140e28f50_p) == 0x8, "Struct_140e28f50_p layout");
 }
 
 // sub_140e28f50: decodes 3 packed header integers (8-bit, 16-bit, or 32-bit) based on the low 3 bits of the first byte.
-extern "C" void sub_140e28f50(const Struct_140e28f50_a1* a1, uint32_t* a2, uint32_t* a3, uint32_t* a4) {
-    const Struct_140e28f50_p* p = (Struct_140e28f50_p*)a1->unk08;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e28f50(const Struct_140e28f50_a1* source /* src: GUESS (medium) */, uint32_t* firstOut /* src: GUESS (medium) */, uint32_t* secondOut /* src: GUESS (medium) */, uint32_t* thirdOut /* src: GUESS (medium) */) {
+    const Struct_140e28f50_p* p = (Struct_140e28f50_p*)source->unk08;
     uint8_t flags = p->unk00;
     uint8_t type;
 
     if ((flags & 1) == 0 && (type = flags & 6, type != 2)) {
         if ((flags & 7) != 0) {
             if (type == 4) {
-                const uint16_t* p16 = reinterpret_cast<const uint16_t*>((uintptr_t)&p->unk02 & ~uintptr_t(1));
-                *a2 = p16[0];
-                *a3 = p16[1];
-                *a4 = p16[2];
+                const uint16_t* wordBase = reinterpret_cast<const uint16_t*>((uintptr_t)&p->unk02 & ~uintptr_t(1));
+                *firstOut = wordBase[0];
+                *secondOut = wordBase[1];
+                *thirdOut = wordBase[2];
             } else {
-                const uint32_t* p32 = reinterpret_cast<const uint32_t*>((reinterpret_cast<uintptr_t>(p) + 4) & ~uintptr_t(3));
-                *a2 = p32[0];
-                *a3 = p32[1];
-                *a4 = p32[2];
+                const uint32_t* dwordBase = reinterpret_cast<const uint32_t*>((reinterpret_cast<uintptr_t>(p) + 4) & ~uintptr_t(3));
+                *firstOut = dwordBase[0];
+                *secondOut = dwordBase[1];
+                *thirdOut = dwordBase[2];
             }
         }
     } else {
-        *a2 = (const uint8_t)p->unk01;
-        *a3 = (const uint8_t)p->unk02;
-        *a4 = (const uint8_t)p->unk03;
+        *firstOut = (const uint8_t)p->unk01;
+        *secondOut = (const uint8_t)p->unk02;
+        *thirdOut = (const uint8_t)p->unk03;
     }
 }

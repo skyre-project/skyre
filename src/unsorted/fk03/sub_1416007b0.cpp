@@ -18,8 +18,8 @@ struct Struct_1416007b0_s {
 static_assert(sizeof(Struct_1416007b0_s) == 0x20, "Struct_1416007b0_s layout");
 }
 
-extern "C" const char* sub_1416007b0(LoadOrderEntry* a1) {
-    Struct_1416007b0_s* s = (Struct_1416007b0_s*)&a1->unk70->unk58;
+extern "C" const char* sub_1416007b0(LoadOrderEntry* entry /* src: GUESS (medium) */) {
+    Struct_1416007b0_s* s = (Struct_1416007b0_s*)&entry->unk70->unk58;
     if (s->unk18 >= 0x10)
         return (const char*)s->unk00;
     return (char*)s;

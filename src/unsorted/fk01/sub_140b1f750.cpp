@@ -18,66 +18,66 @@ static_assert(sizeof(Struct_140b1f750_a1) == 0x60, "Struct_140b1f750_a1 layout")
 }
 
 extern "C" void sub_140b1f750(
-    Struct_140b1f750_a1* a1,
-    Struct_140aff450* a2,
-    int* a3,
-    int a4,
-    void* a5,
-    bool a6,
-    bool a7,
-    bool a8) {
+    Struct_140b1f750_a1* owner /* src: GUESS (low) */,
+    Struct_140aff450* descriptor /* src: GUESS (low) */,
+    int* valueSlot /* src: GUESS (low) */,
+    int index /* src: GUESS (low) */,
+    void* storage /* src: GUESS (low) */,
+    bool markDirty /* src: GUESS (low) */,
+    bool clampToRange /* src: GUESS (low) */,
+    bool isRead /* src: GUESS (low) */) {
     bool v;
-    switch ((uint8_t)a2->unk22) {
+    switch ((uint8_t)descriptor->unk22) {
     case 1:
-        if (a8) {
-            *a3 = *(uint8_t*)a5 != 0;
+        if (isRead) {
+            *valueSlot = *(uint8_t*)storage != 0;
         } else {
-            bool nb = *a3 != 0;
-            uint8_t old = *(uint8_t*)a5;
-            *(bool*)a5 = nb;
-            if (a6 && (old != 0) != (nb != 0))
-                a1->unk5C = 1;
+            bool nb = *valueSlot != 0;
+            uint8_t old = *(uint8_t*)storage;
+            *(bool*)storage = nb;
+            if (markDirty && (old != 0) != (nb != 0))
+                owner->unk5C = 1;
         }
         return;
     case 3:
     case 4:
-        if (!a8) {
-            *(bool*)a5 = *a3 != 0;
+        if (!isRead) {
+            *(bool*)storage = *valueSlot != 0;
             return;
         }
-        v = *(uint8_t*)a5 != 0;
+        v = *(uint8_t*)storage != 0;
         break;
     case 5:
     case 6:
-        if (!a8) {
-            *(uint16_t*)a5 = *a3 != 0;
+        if (!isRead) {
+            *(uint16_t*)storage = *valueSlot != 0;
             return;
         }
-        v = *(uint16_t*)a5 != 0;
+        v = *(uint16_t*)storage != 0;
         break;
     case 7:
     case 8:
-        if (!a8) {
-            *(uint32_t*)a5 = *a3 != 0;
+        if (!isRead) {
+            *(uint32_t*)storage = *valueSlot != 0;
             return;
         }
-        v = *(uint32_t*)a5 != 0;
+        v = *(uint32_t*)storage != 0;
         break;
     case 11:
-        if (!a8) {
-            *(float*)a5 = *a3 != 0;
+        if (!isRead) {
+            *(float*)storage = *valueSlot != 0;
             return;
         }
-        v = *(float*)a5 != 0.0f;
+        v = *(float*)storage != 0.0f;
         break;
     default:
         return;
     }
 
-    if (a7) {
-        s64 idx = a4;
-        bool hi = ((int*)a1->unk48)[idx] != 0;
-        bool lo = ((int*)a1->unk40)[idx] != 0;
+    if (clampToRange) {
+        s64 idx = index;
+        bool hi = ((int*)owner->unk48)[idx] != 0;
+        bool lo = ((int*)owner->unk40)[idx] != 0;
         if ((uint8_t)v < (uint8_t)lo) {
             v = lo;
         } else {
@@ -87,5 +87,5 @@ extern "C" void sub_140b1f750(
             v = c;
         }
     }
-    *a3 = (uint8_t)v;
+    *valueSlot = (uint8_t)v;
 }

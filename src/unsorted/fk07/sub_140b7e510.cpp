@@ -33,20 +33,21 @@ static_assert(sizeof(Struct_140b7e510_self) == 0x38, "Struct_140b7e510_self layo
 
 extern "C" char vtbl_1419f6278[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140b7e510(Struct_140b7e510_self* self, Opaque_140b7e510_a2* world /* src: GUESS (medium) */, Struct_140b7e510_a3* bodyA /* src: GUESS (medium) */, Struct_140b7e510_a3* bodyB /* src: GUESS (medium) */) {
     self->unk08 = 0x1FFFF;
     self->unk10 = 1;
     self->unk00 = vtbl_1419f6278;
 
     uint16_t unkFE = bodyA->unkFE;
-    uint16_t v5 = bodyB->unkFE;
+    uint16_t minKey = bodyB->unkFE;
 
     self->unk18 = world;
     self->unk20 = bodyA;
     self->unk28 = bodyB;
-    if (unkFE < v5)
-        v5 = unkFE;
-    self->unk30 = v5;
+    if (unkFE < minKey)
+        minKey = unkFE;
+    self->unk30 = minKey;
 
     return self;
 }

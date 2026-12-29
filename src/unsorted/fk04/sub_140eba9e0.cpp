@@ -16,21 +16,22 @@ __forceinline uint8_t ExtractFlags(const Record* r) {
 }
 }  // namespace
 
-extern "C" int sub_140eba9e0(const Record* a1, const Record* a2) {
-    if ((a1->b3 & 0x7F) == 0x2A) {
-        if (ExtractFlags(a1) == ExtractFlags(a2))
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140eba9e0(const Record* left /* src: GUESS (medium) */, const Record* right /* src: GUESS (medium) */) {
+    if ((left->b3 & 0x7F) == 0x2A) {
+        if (ExtractFlags(left) == ExtractFlags(right))
             return 0;
         return 1;
     }
 
-    uint32_t k1 = a1->k;
-    uint32_t k2 = a2->k;
-    if (k1 < k2)
+    uint32_t leftKey = left->k;
+    uint32_t rightKey = right->k;
+    if (leftKey < rightKey)
         return -1;
-    if (k1 > k2)
+    if (leftKey > rightKey)
         return 1;
 
-    if (a1->b2 == a2->b2 && ExtractFlags(a1) == ExtractFlags(a2))
+    if (left->b2 == right->b2 && ExtractFlags(left) == ExtractFlags(right))
         return 0;
 
     return 1;

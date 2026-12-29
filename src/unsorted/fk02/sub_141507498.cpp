@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISCompositeLensFlare.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISCompositeLensFlare* sub_141507498(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISCompositeLensFlare*)SKD_DERIVED(BSImagespaceShaderISCompositeLensFlare, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISCompositeLensFlare* sub_141507498(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISCompositeLensFlare*)SKD_DERIVED(BSImagespaceShaderISCompositeLensFlare, subobject)->DeletingDtor(deleteFlags);
 }

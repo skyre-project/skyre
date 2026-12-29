@@ -18,14 +18,14 @@ static_assert(sizeof(Struct_140d6a410_p) == 0x10, "Struct_140d6a410_p layout");
 extern "C" char GASArraySortFunctor_dtor(GASArraySortFunctor* a1);  // 140d6b140
 extern "C" int GASArraySortFunctor_Compare(GASArraySortFunctor* a1, void* a2, void* a3);  // 140d6b410
 
-extern "C" bool sub_140d6a410(char*** a1, s64 a2, s64 a3, GASArraySortFunctor* a4) {  // src: GUESS (confidence: low) (read off the code: a4 -> GASArraySortFunctor)
+extern "C" bool sub_140d6a410(char*** elements /* src: GUESS (medium) */, s64 startIndex /* src: GUESS (medium) */, s64 endIndex /* src: GUESS (medium) */, GASArraySortFunctor* comparator /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: comparator -> GASArraySortFunctor)
     int64_t stack[80];
     int64_t* sp = stack;
-    int64_t start = a2;
-    int64_t end = a3;
+    int64_t start = startIndex;
+    int64_t end = endIndex;
 
     if ((uint64_t)(end - start) < 2) {
-        GASArraySortFunctor_dtor(a4);
+        GASArraySortFunctor_dtor(comparator);
         return true;
     }
 
@@ -33,26 +33,26 @@ extern "C" bool sub_140d6a410(char*** a1, s64 a2, s64 a3, GASArraySortFunctor* a
         ptrdiff_t i = start + 1;
         if (end - start > 9) {
             ptrdiff_t j = end - 1;
-            char** base = *a1;
+            char** base = *elements;
             s64 mid = start + (end - start) / 2;
             char* tmp = base[start];
             base[start] = base[mid];
             base[mid] = tmp;
 
-            if (GASArraySortFunctor_Compare(a4, (*a1)[j], (*a1)[i]) < 0) {
-                char** b = *a1;
+            if (GASArraySortFunctor_Compare(comparator, (*elements)[j], (*elements)[i]) < 0) {
+                char** b = *elements;
                 char* t = b[j];
                 b[j] = b[i];
                 b[i] = t;
             }
-            if (GASArraySortFunctor_Compare(a4, (*a1)[start], (*a1)[i]) < 0) {
-                char** b = *a1;
+            if (GASArraySortFunctor_Compare(comparator, (*elements)[start], (*elements)[i]) < 0) {
+                char** b = *elements;
                 char* t = b[start];
                 b[start] = b[i];
                 b[i] = t;
             }
-            if (GASArraySortFunctor_Compare(a4, (*a1)[j], (*a1)[start]) < 0) {
-                char** b = *a1;
+            if (GASArraySortFunctor_Compare(comparator, (*elements)[j], (*elements)[start]) < 0) {
+                char** b = *elements;
                 char* t = b[j];
                 b[j] = b[start];
                 b[start] = t;
@@ -62,20 +62,20 @@ extern "C" bool sub_140d6a410(char*** a1, s64 a2, s64 a3, GASArraySortFunctor* a
                 do {
                     ++i;
                     if (i >= end) {
-                        GASArraySortFunctor_dtor(a4);
+                        GASArraySortFunctor_dtor(comparator);
                         return false;
                     }
-                } while (GASArraySortFunctor_Compare(a4, (*a1)[i], (*a1)[start]) < 0);
+                } while (GASArraySortFunctor_Compare(comparator, (*elements)[i], (*elements)[start]) < 0);
 
                 do {
                     --j;
                     if (j < 0) {
-                        GASArraySortFunctor_dtor(a4);
+                        GASArraySortFunctor_dtor(comparator);
                         return false;
                     }
-                } while (GASArraySortFunctor_Compare(a4, (*a1)[start], (*a1)[j]) < 0);
+                } while (GASArraySortFunctor_Compare(comparator, (*elements)[start], (*elements)[j]) < 0);
 
-                char** b = *a1;
+                char** b = *elements;
                 char* vj = b[j];
                 if (i > j) {
                     b[j] = b[start];
@@ -98,8 +98,8 @@ extern "C" bool sub_140d6a410(char*** a1, s64 a2, s64 a3, GASArraySortFunctor* a
         } else {
             ptrdiff_t k = start;
             for (; i < end; ++i) {
-                for (; GASArraySortFunctor_Compare(a4, (*a1)[k + 1], (*a1)[k]) < 0; --k) {
-                    Struct_140d6a410_p* p = (Struct_140d6a410_p*)(*a1 + k);
+                for (; GASArraySortFunctor_Compare(comparator, (*elements)[k + 1], (*elements)[k]) < 0; --k) {
+                    Struct_140d6a410_p* p = (Struct_140d6a410_p*)(*elements + k);
                     char* t = (char*)p->unk08;
                     p->unk08 = p->unk00;
                     p->unk00 = t;
@@ -109,7 +109,7 @@ extern "C" bool sub_140d6a410(char*** a1, s64 a2, s64 a3, GASArraySortFunctor* a
                 k = i;
             }
             if (sp <= stack) {
-                GASArraySortFunctor_dtor(a4);
+                GASArraySortFunctor_dtor(comparator);
                 return true;
             }
             sp -= 2;

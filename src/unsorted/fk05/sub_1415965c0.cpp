@@ -94,21 +94,21 @@ struct Context {
 
 }  // namespace
 
-extern "C" int sub_1415965c0(Context* a1, Key* a2, Struct_1415965c0_a3* a3) {
-    RefObj* obj = (RefObj*)a3->unk00->unk28;
+extern "C" int sub_1415965c0(Context* context /* src: GUESS (low) */, Key* key /* src: GUESS (low) */, Struct_1415965c0_a3* source /* src: GUESS (low) */) {
+    RefObj* obj = (RefObj*)source->unk00->unk28;
     RefGuard guard(obj);
 
     Entry e;
     strcpy_s(e.name, 0x100, obj->name);
-    e.f108 = a2->f8;
-    e.h = a2->h;
+    e.f108 = key->f8;
+    e.h = key->h;
     e.f124 = obj->val78;
     e.f128 = obj->refCount;
 
     Opaque_1415965c0_ptr* ptr = (Opaque_1415965c0_ptr*)&e;
     BSSystemMonitor_CollectSceneGeometryStats(obj, &ptr);
 
-    Buffer* buf = a1->buf;
+    Buffer* buf = context->buf;
     Entry* dst = &buf->entries[buf->count];
     strcpy_s(dst->name, 0x100, e.name);
     dst->f108 = e.f108;
@@ -120,10 +120,10 @@ extern "C" int sub_1415965c0(Context* a1, Key* a2, Struct_1415965c0_a3* a3) {
     dst->f128 = e.f128;
 
     ++buf->count;
-    Buffer* buf2 = a1->buf;
+    Buffer* buf2 = context->buf;
     if (buf2->count == 0x40) {
-        BSSystemMonitor_SendClientMessage(a1->owner, buf2);
-        a1->buf->count = 0;
+        BSSystemMonitor_SendClientMessage(context->owner, buf2);
+        context->buf->count = 0;
     }
 
     return 1;

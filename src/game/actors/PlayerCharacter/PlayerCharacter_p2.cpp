@@ -1151,8 +1151,9 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
 }
 
 // sub_140745200  name: PlayerCharacter::Update  // src: COMMONLIB (vtable slot 0xad: virtual void Update(float a_delta))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140745200: Character / Actor main update routine
-void PlayerCharacter::Update(float a2) {
+void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
     SKD_FN(140745200);
     TagScope tagScope(0x69);
 
@@ -1196,7 +1197,7 @@ void PlayerCharacter::Update(float a2) {
         }
     }
 
-    this->UpdateTimers(a2);
+    this->UpdateTimers(deltaTime);
     this->CalculateEssentialProtected();
     iActorsDismemberedThisFrame = 0;
 
@@ -1330,12 +1331,12 @@ void PlayerCharacter::Update(float a2) {
     bool flag38 = false;
     bhkCharacterController* cell2 = (bhkCharacterController*)Actor_GetCharController((char*)this);
     if (cell2) {
-        bhkRefObject* c1 = (bhkRefObject*)sub_141066160(cell2);
+        bhkRefObject* controllerRef = (bhkRefObject*)sub_141066160(cell2);
         P nodeP = nullptr;
-        if (c1) {
-            NiCollisionObject* c2 = (NiCollisionObject*)sub_1403fca90((char*)c1->referencedObject);
-            if (c2) {
-                nodeP = (P)c2->sceneObject;
+        if (controllerRef) {
+            NiCollisionObject* collisionObject = (NiCollisionObject*)sub_1403fca90((char*)controllerRef->referencedObject);
+            if (collisionObject) {
+                nodeP = (P)collisionObject->sceneObject;
             }
         }
         TESObjectREFR* ref2 = (TESObjectREFR*)TESObjectREFR_FindReferenceFor3D(nodeP);
@@ -1478,7 +1479,7 @@ void PlayerCharacter::Update(float a2) {
         if (this->grabSpringsSize) {
             this->DestroyMouseSprings();
         }
-        this->Update_14067a7e0(a2);
+        this->Update_14067a7e0(deltaTime);
         PlayerCharacter_UpdateCamera((char*)this);
         return;
     }
@@ -1508,12 +1509,12 @@ void PlayerCharacter::Update(float a2) {
         }
 
         this->currentProcess->UpdateDetection(this);
-        unsigned char be9 = *(unsigned char*)&this->playerFlags.greetingPlayer;
-        if (be9 & 0x40) {
+        unsigned char greetFlags = *(unsigned char*)&this->playerFlags.greetingPlayer;
+        if (greetFlags & 0x40) {
             float t90c = appTimer_2 + this->greetTimer;
             this->greetTimer = t90c;
             if (t90c > kFloat_5_copy2) {
-                *(unsigned char*)&this->playerFlags.greetingPlayer = be9 & 0xbf;
+                *(unsigned char*)&this->playerFlags.greetingPlayer = greetFlags & 0xbf;
                 *(int32_t*)&this->greetTimer = 0;
             }
         }
@@ -1534,7 +1535,7 @@ void PlayerCharacter::Update(float a2) {
                 float oldAv = av->GetActorValue(0x1a);
                 float val180 = fBowZoomStaminaDrainMult;
                 BGSEntryPoint_HandleEntryPoint(0x1b, (Obj*)this, (char*)weap, &val180);
-                float delta = (kFloat_Neg1 / BSTimer_fGlobalTimeMultiplierTarget) * a2 * val180;
+                float delta = (kFloat_Neg1 / BSTimer_fGlobalTimeMultiplierTarget) * deltaTime * val180;
                 av->ModActorValue(2, 0x1a, delta);
                 if (oldAv > 0.0f && av->GetActorValue(0x1a) <= 0.0f) {
                     AIProcess_SetRegenDelay((long long)this->currentProcess, 0x1a, fBowZoomStaminaRegenDelay);
@@ -1554,29 +1555,29 @@ void PlayerCharacter::Update(float a2) {
 
         if (TES_bCollisionDisable || bDisablePlayerCollision_HAVOK) {
             if ((this->formFlags & 0x10) == 0) {
-                bhkCharacterController* c3 = (bhkCharacterController*)Actor_GetCharController((char*)this);
-                if (c3) {
+                bhkCharacterController* charController = (bhkCharacterController*)Actor_GetCharController((char*)this);
+                if (charController) {
                     float scale = kFloat_0p0142875;
                     float scaledPos[4] = {
                         this->data.location.x * scale,
                         this->data.location.y * scale,
                         this->data.location.z * scale,
                         0.0f};
-                    ((void (*)(char*, float*, bool, int))(*(bhkCharacterController_vtbl**)(c3))->SetPositionImpl)((char*)c3, scaledPos, true, 0);
-                    c3->SetLinearVelocityImpl(kVec4_Zero_copy2);
+                    ((void (*)(char*, float*, bool, int))(*(bhkCharacterController_vtbl**)(charController))->SetPositionImpl)((char*)charController, scaledPos, true, 0);
+                    charController->SetLinearVelocityImpl(kVec4_Zero_copy2);
                 }
                 TESForm_SetFlag0x10((char*)this, true);
             }
             float newPos[4];
             newPos[0] = posX;
             newPos[1] = posY;
-            newPos[2] = posZ + (this->data.location.z - posZ) * a2;
+            newPos[2] = posZ + (this->data.location.z - posZ) * deltaTime;
             (*(const PlayerCharacter_vtbl**)(this))->SetPosition(this, newPos, true);
         } else {
             TESForm_SetFlag0x10((char*)this, false);
         }
 
-        this->Update_14067a7e0(a2);
+        this->Update_14067a7e0(deltaTime);
 
         if (bBorderRegionsEnabled_General && !*(unsigned char*)&(g_tes)->runningCellTests && !*(unsigned char*)&(g_tes)->runningCellTests2) {
             bool do8650 = false;
@@ -1661,8 +1662,8 @@ void PlayerCharacter::Update(float a2) {
         ShadowSceneNode_UpdateQueuedObjectLightingStart((long long*)root, d68b0, 1, 1);
 
         if (AIProcess_GetMuzzleFlash((long long)this->currentProcess)) {
-            ReferenceEffectLightAttachment* f360 = (ReferenceEffectLightAttachment*)AIProcess_GetMuzzleFlash((long long)this->currentProcess);
-            MuzzleFlash_Update(f360, a2, (char*)this);
+            ReferenceEffectLightAttachment* muzzleFlash = (ReferenceEffectLightAttachment*)AIProcess_GetMuzzleFlash((long long)this->currentProcess);
+            MuzzleFlash_Update(muzzleFlash, deltaTime, (char*)this);
         }
         TESObjectCELL_UpdateSeenDataForPlayerLoc((float*)&this->data.location, (long long)this->parentCell);
         if (this->currentProcess) {
@@ -1689,7 +1690,7 @@ void PlayerCharacter::Update(float a2) {
         }
 
         if (this->IsTargetable()) {
-            PlayerCharacter_ShowStealthMeter((Obj*)this, a2);
+            PlayerCharacter_ShowStealthMeter((Obj*)this, deltaTime);
         }
         if (*(unsigned char*)&this->playerFlags.goToJailQueued & 2) {
             this->UpdateCrosshairs();
@@ -1697,9 +1698,9 @@ void PlayerCharacter::Update(float a2) {
         }
 
         if (!TESDataHandler_GetClearingData(g_pTESDataHandler) && ((Struct_140745200_DAT_14219e5c0*)UI_pInstance)->unk160 == 0) {
-            float t910 = appTimer_2 + this->encumberedTimer;
-            this->encumberedTimer = t910;
-            if (t910 >= fEncumberedReminderTimer_General) {
+            float encumberedElapsed = appTimer_2 + this->encumberedTimer;
+            this->encumberedTimer = encumberedElapsed;
+            if (encumberedElapsed >= fEncumberedReminderTimer_General) {
                 *(int*)&this->encumberedTimer = 0;
                 if (this->IsOverEncumbered()) {
                     SendHUDMessage_ShowHUDMessage(sOverEncumbered, nullptr, true);
@@ -1710,13 +1711,13 @@ void PlayerCharacter::Update(float a2) {
 
         TESCameraState* camState = (*(PlayerCamera**)&PlayerCamera_pInstance)->currentState;
         if (camState && camState->id >= 9u) {
-            ((void (*)(char*, float))(*(const PlayerCharacter_vtbl**)(this))->ProcessTracking)((char*)this, a2);
-            ((void (*)(char*, float))(*(const PlayerCharacter_vtbl**)(this))->ProcessEmotions)((char*)this, a2);
+            ((void (*)(char*, float))(*(const PlayerCharacter_vtbl**)(this))->ProcessTracking)((char*)this, deltaTime);
+            ((void (*)(char*, float))(*(const PlayerCharacter_vtbl**)(this))->ProcessEmotions)((char*)this, deltaTime);
         }
 
-        float ta20 = this->yieldTimer;
-        if (ta20 > 0.0f) {
-            float diff = ta20 - a2;
+        float yieldRemaining = this->yieldTimer;
+        if (yieldRemaining > 0.0f) {
+            float diff = yieldRemaining - deltaTime;
             this->yieldTimer = diff > 0.0f ? diff : 0.0f;
         }
 
@@ -1725,12 +1726,12 @@ void PlayerCharacter::Update(float a2) {
             this->currentProcess->UpdateAnimationTimers(this, mult);
         }
 
-        float ta28 = this->drawSheatheSafetyTimer;
-        if (ta28 > 0.0f) {
+        float safetyRemaining = this->drawSheatheSafetyTimer;
+        if (safetyRemaining > 0.0f) {
             float mult = VATS_GetPlayerUpdateMult(VATS_pInstance) * appTimer_2;
-            ta28 -= mult;
-            this->drawSheatheSafetyTimer = ta28;
-            if (ta28 <= 0.0f) {
+            safetyRemaining -= mult;
+            this->drawSheatheSafetyTimer = safetyRemaining;
+            if (safetyRemaining <= 0.0f) {
                 this->actorState2.weaponState &= ~0x80u;
                 this->actorState2.weaponState |= 0x60u;
                 BGSKeyword* act = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(0x51);
@@ -1752,19 +1753,19 @@ void PlayerCharacter::Update(float a2) {
         }
 
         this->UpdateControllerSprint();
-        InventoryEntryData* eq1 = (InventoryEntryData*)sub_140720700((long long)this->currentProcess);
-        InventoryEntryData* eq2 = (InventoryEntryData*)sub_140720720((long long)this->currentProcess);
-        bool diffEq = (eq1 != eq2);
-        float w2 = this->CalculateEquippedEnchantedItemCharge(eq2, 1);
-        float w1 = this->CalculateEquippedEnchantedItemCharge(eq1, 0);
-        sub_1409381c0(w1, w2, g_PlayerCharacter_flag_5, diffEq);
+        InventoryEntryData* primaryEquipped = (InventoryEntryData*)sub_140720700((long long)this->currentProcess);
+        InventoryEntryData* secondaryEquipped = (InventoryEntryData*)sub_140720720((long long)this->currentProcess);
+        bool diffEq = (primaryEquipped != secondaryEquipped);
+        float secondaryCharge = this->CalculateEquippedEnchantedItemCharge(secondaryEquipped, 1);
+        float primaryCharge = this->CalculateEquippedEnchantedItemCharge(primaryEquipped, 0);
+        sub_1409381c0(primaryCharge, secondaryCharge, g_PlayerCharacter_flag_5, diffEq);
         g_PlayerCharacter_flag_5 = 0;
     } else {
-        this->UpdateWhenAIControlledOrDead(a2);
+        this->UpdateWhenAIControlledOrDead(deltaTime);
     }
 
     if (is3d) {
-        PlayerCharacter_UpdatePlayerActions(a2);
+        PlayerCharacter_UpdatePlayerActions(deltaTime);
     }
 }
 
@@ -2276,6 +2277,7 @@ char PlayerCharacter::PopulateGraphProjectsToLoad(BSFadeNode* fadeNode /* src: G
 }
 
 // sub_14074cec0  name: PlayerCharacter::SaveGame  // src: COMMONLIB (vtable slot 0xe: void SaveGame(BGSSaveFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: low) (named from their use)
 // sub_14074cec0: PlayerCharacter::SaveGame-like -- serializes player state into the save buffer (retail asm)
 void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     SKD_FN(14074cec0);
@@ -2443,10 +2445,10 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     int val9E0 = ptr9E0 ? ptr9E0->groupID : 0;
     BGSSaveGameBuffer_SaveDataEndian(buf, &val9E0, 4u, 4u, 0u);
 
-    float f1 = GetGlobal_58c30();
-    float f2 = GetGlobal_58c40();
-    BGSSaveGameBuffer_SaveDataEndian(buf, &f1, 4u, 4u, 0u);
-    BGSSaveGameBuffer_SaveDataEndian(buf, &f2, 4u, 4u, 0u);
+    float firstGlobal = GetGlobal_58c30();
+    float secondGlobal = GetGlobal_58c40();
+    BGSSaveGameBuffer_SaveDataEndian(buf, &firstGlobal, 4u, 4u, 0u);
+    BGSSaveGameBuffer_SaveDataEndian(buf, &secondGlobal, 4u, 4u, 0u);
 
     int outA = 0;
     int outB = 0;
@@ -2620,14 +2622,14 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
         }
     }
 
-    uint8_t b90 = ((uint8_t)(char)this->playerFlags.escaping >> 6) & 1;
-    BGSSaveGameBuffer_SaveDataEndian(buf, &b90, 1u, 1u, 0u);
+    uint8_t isEscaping = ((uint8_t)(char)this->playerFlags.escaping >> 6) & 1;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &isEscaping, 1u, 1u, 0u);
 
-    uint8_t b91 = ((uint8_t)(char)this->playerFlags.goToJailQueued >> 2) & 1;
-    BGSSaveGameBuffer_SaveDataEndian(buf, &b91, 1u, 1u, 0u);
+    uint8_t isJailQueued = ((uint8_t)(char)this->playerFlags.goToJailQueued >> 2) & 1;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &isJailQueued, 1u, 1u, 0u);
 
-    uint8_t b92 = ((uint8_t)(char)this->playerFlags.attemptedYieldInCurrentCombat >> 1) & 1;
-    BGSSaveGameBuffer_SaveDataEndian(buf, &b92, 1u, 1u, 0u);
+    uint8_t isYieldAttempted = ((uint8_t)(char)this->playerFlags.attemptedYieldInCurrentCombat >> 1) & 1;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &isYieldAttempted, 1u, 1u, 0u);
 
     uint8_t b93 = ((uint8_t)(char)this->playerFlags.aiControlledFromPos >> 1) & 1;
     BGSSaveGameBuffer_SaveDataEndian(buf, &b93, 1u, 1u, 0u);
@@ -2696,8 +2698,8 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     uint8_t b99 = ((uint8_t)(char)this->playerFlags.dragonRideTargetLocked >> 1) & 1;
     BGSSaveGameBuffer_SaveDataEndian(buf, &b99, 1u, 1u, 0u);
 
-    uint8_t b100 = this->preTransformationData != nullptr;
-    BGSSaveGameBuffer_SaveDataEndian(buf, &b100, 1u, 1u, 0u);
+    uint8_t hasPreTransformation = this->preTransformationData != nullptr;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &hasPreTransformation, 1u, 1u, 0u);
 
     if (this->preTransformationData) {
         for (int j = 0; j < 4; ++j) {
@@ -2711,12 +2713,12 @@ void PlayerCharacter::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     }
 
     BGSSaveGameBuffer_SaveDataEndian(buf, &g_PlayerCharacter_LoadGame_data, 4u, 4u, 0u);
-    uint8_t b101 = g_PlayerCharacter_LoadGame_flag_2;
-    BGSSaveGameBuffer_SaveDataEndian(buf, &b101, 1u, 1u, 0u);
-    uint8_t b102 = g_PlayerCharacter_LoadGame_flag;
-    BGSSaveGameBuffer_SaveDataEndian(buf, &b102, 1u, 1u, 0u);
-    uint8_t b103 = g_PlayerCharacter_LoadGame_flag_3;
-    BGSSaveGameBuffer_SaveDataEndian(buf, &b103, 1u, 1u, 0u);
+    uint8_t loadFlagSecond = g_PlayerCharacter_LoadGame_flag_2;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &loadFlagSecond, 1u, 1u, 0u);
+    uint8_t loadFlagFirst = g_PlayerCharacter_LoadGame_flag;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &loadFlagFirst, 1u, 1u, 0u);
+    uint8_t loadFlagThird = g_PlayerCharacter_LoadGame_flag_3;
+    BGSSaveGameBuffer_SaveDataEndian(buf, &loadFlagThird, 1u, 1u, 0u);
     BGSSaveGameBuffer_SaveDataEndian(buf, &g_PlayerCharacter_ActivatePickRef_float, 4u, 4u, 0u);
 
     uint8_t b104 = ((uint8_t)(char)this->playerFlags.dragonRideTargetLocked >> 3) & 1;

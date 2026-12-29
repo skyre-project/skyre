@@ -29,18 +29,18 @@ struct Struct_1412869a0_a2 {
 static_assert(sizeof(Struct_1412869a0_a2) == 0x28, "Struct_1412869a0_a2 layout");
 }
 
-extern "C" void* sub_1412869a0(Struct_1412869a0_a1* a1, const Struct_1412869a0_a2* a2) {
-    uint32_t v2 = (const uint32_t)a2->unk08;
-    a1->unk04 = 0;
-    a1->unk00 = v2;
-    a1->unk08 = (const uint64_t)a2->unk00;
-    a1->unk10 = 0;
+extern "C" void* sub_1412869a0(Struct_1412869a0_a1* target /* src: GUESS (low) */, const Struct_1412869a0_a2* source /* src: GUESS (low) */) {
+    uint32_t v2 = (const uint32_t)source->unk08;
+    target->unk04 = 0;
+    target->unk00 = v2;
+    target->unk08 = (const uint64_t)source->unk00;
+    target->unk10 = 0;
 
-    if ((const uint8_t)a2->unk24 != 0) {
-        a1->unk04 = (const uint32_t)a2->unk20;
+    if ((const uint8_t)source->unk24 != 0) {
+        target->unk04 = (const uint32_t)source->unk20;
     }
-    if ((const uint8_t)a2->unk18 != 0) {
-        a1->unk10 = ((const int64_t)a2->unk10 / 10000000LL) * 10000000LL;
+    if ((const uint8_t)source->unk18 != 0) {
+        target->unk10 = ((const int64_t)source->unk10 / 10000000LL) * 10000000LL;
     }
-    return a1;
+    return target;
 }

@@ -93,16 +93,16 @@ struct TempStr {
 };
 }  // namespace
 
-extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */, Struct_14142f070_a2* a2, u64* out /* src: GUESS (medium) */, Struct_14142f070_a4* a4) {
+extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */, Struct_14142f070_a2* accountRecord /* src: GUESS (low) */, u64* out /* src: GUESS (medium) */, Struct_14142f070_a4* errorBuf /* src: GUESS (low) */) {
     Src source;
     TempStr s;
     s.p0 = "ConvertExternalAccountInfoResult";
     s.p1 = (long long)object;
     s.p2 = (char*)out;
-    s.p3 = (long long)a4;
+    s.p3 = (long long)errorBuf;
     *out = 0;
 
-    if (!ReadJsonString_066f0((const char**)&s.p0, "account.external_account_id", &a2->unk60, false, false)) {
+    if (!ReadJsonString_066f0((const char**)&s.p0, "account.external_account_id", &accountRecord->unk60, false, false)) {
         s.p0 = nullptr;
         return;
     }
@@ -110,19 +110,19 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
     source.a = 0;
     source.b = 0;
     if (!bnet_JsonNode_ReadStringView(object, "account.external_username", &source.a)) {
-        UnescapeJsonText_f07a0(&source, (long long*)a2, 0, 0);
+        UnescapeJsonText_f07a0(&source, (long long*)accountRecord, 0, 0);
     }
 
     source.a = 0;
     source.b = 0;
     if (!bnet_JsonNode_ReadStringView(object, "account.external_email", &source.a)) {
-        UnescapeJsonText_2d110((char**)&source, &a2->unk140, 0, 0);
+        UnescapeJsonText_2d110((char**)&source, &accountRecord->unk140, 0, 0);
     }
 
     source.a = 0;
     source.b = 0;
     if (!bnet_JsonNode_ReadStringView(object, "account.external_secondary_id", &source.a)) {
-        UnescapeJsonText_06b80((const char* const*)&source, &a2->unkD0, 0, 0);
+        UnescapeJsonText_06b80((const char* const*)&source, &accountRecord->unkD0, 0, 0);
     }
 
     s.p0 = nullptr;
@@ -136,19 +136,19 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
         UnescapeJsonText_f07a0(&source, (long long*)&s.p0, 0, 0);
         unsigned int c = bnet_ParseCountry(s.c_str());
         if (c) {
-            bool z = a2->unk264 == 0;
-            a2->unk260 = c;
+            bool z = accountRecord->unk264 == 0;
+            accountRecord->unk260 = c;
             if (z)
-                a2->unk264 = 1;
+                accountRecord->unk264 = 1;
         } else {
             *out = 0x1000000010002ULL;
-            FixedText512_Format((char*)a4, "ConvertExternalAccountInfoResult: \"%s\" not a valid country", s.c_str());
+            FixedText512_Format((char*)errorBuf, "ConvertExternalAccountInfoResult: \"%s\" not a valid country", s.c_str());
             if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (char*)&a4->unk10);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s", (char*)&errorBuf->unk10);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (char*)&a4->unk10);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s", (char*)&errorBuf->unk10);
                 }
             }
         }
@@ -158,7 +158,7 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
         g_bnet_ModDetails_dtor_ptr(s.p0);
     }
 
-    a2->unk268 = 0;
+    accountRecord->unk268 = 0;
     s.p0 = nullptr;
     s.p2 = nullptr;
     s.p3 = 0;
@@ -168,7 +168,7 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
     source.b = 0;
     if (!bnet_JsonNode_ReadStringView(object, "account.external_age_group", &source.a)) {
         UnescapeJsonText_eff90((char**)&source, (unsigned long long*)&s.p0, nullptr, nullptr);
-        a2->unk268 = bnet_ParseAgeGroup(s.c_str());
+        accountRecord->unk268 = bnet_ParseAgeGroup(s.c_str());
     }
 
     if (s.p0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -176,12 +176,12 @@ extern "C" void sub_14142f070(Opaque_14142f070_a1* object /* src: GUESS (low) */
     }
     s.p0 = nullptr;
 
-    if (a2->unk268 == 3) {
+    if (accountRecord->unk268 == 3) {
         if (!FindJsonMemberDefault((char*)object, "_links", (char*)&source)) {
             s.p0 = nullptr;
             s.p1 = 0;
             if (!bnet_JsonNode_ReadStringView((void*)source.a, "vpc_site.href", (unsigned long long*)&s.p0)) {
-                UnescapeJsonText_2d670(&s.p0, (long long)&a2->unk270, 0, 0);
+                UnescapeJsonText_2d670(&s.p0, (long long)&accountRecord->unk270, 0, 0);
             }
             s.p0 = nullptr;
         }

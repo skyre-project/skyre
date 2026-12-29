@@ -38,6 +38,6 @@ __forceinline void ClearImpl(char* a1) noexcept {
 }
 }  // namespace
 
-extern "C" void sub_1412b76a0(Opaque_1412b76a0_a1* a1) {
-    ClearImpl((char*)a1);
+extern "C" void sub_1412b76a0(Opaque_1412b76a0_a1* object /* src: GUESS (low) */) {
+    ClearImpl((char*)object);
 }

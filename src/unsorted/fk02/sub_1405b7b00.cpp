@@ -3,6 +3,6 @@
 #include "types/ModManagerMenu.h"
 #include "skd_derived.h"
 
-extern "C" ModManagerMenu* sub_1405b7b00(MenuEventHandler* a1, char a2) {
-    return (ModManagerMenu*)SKD_DERIVED(ModManagerMenu, a1)->DeletingDtor(a2);
+extern "C" ModManagerMenu* sub_1405b7b00(MenuEventHandler* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (ModManagerMenu*)SKD_DERIVED(ModManagerMenu, subobject)->DeletingDtor(deleteFlags);
 }

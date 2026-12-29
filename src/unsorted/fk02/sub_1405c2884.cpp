@@ -3,6 +3,6 @@
 #include "types/ActorMagicCaster.h"
 extern "C" ActorMagicCaster* ActorMagicCaster_dtor_c28e0(char* a1, bool a2);  // 1405c28e0
 
-extern "C" ActorMagicCaster* sub_1405c2884(char* a1, bool a2) {
-    return ActorMagicCaster_dtor_c28e0(a1 - 0x60, a2);
+extern "C" ActorMagicCaster* sub_1405c2884(char* subobject /* src: GUESS (high) */, bool deleteFlags /* src: GUESS (high) */) {
+    return ActorMagicCaster_dtor_c28e0(subobject - 0x60, deleteFlags);
 }

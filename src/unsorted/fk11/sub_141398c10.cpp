@@ -101,29 +101,30 @@ struct ScopedLock {
 };
 }  // namespace
 
-extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) */, Opaque_141398c10_a2* a2, SharedArg* a3, Opaque_141398c10_a4* a4, long long a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) */, Opaque_141398c10_a2* subscribers /* src: GUESS (low) */, SharedArg* streamRef /* src: GUESS (low) */, Opaque_141398c10_a4* config /* src: GUESS (low) */, long long a5) {
     int state = 0;
     (void)state;
     long long counterBase = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0xCCF0LL;
     void* ownerLock[2];
     Opaque_141398c10_v10* lockedOwner = (Opaque_141398c10_v10*)std_weak_ptr_lock(*(char**)object + 8, ownerLock);
-    s64 v20 = counterBase;
-    bnet_NotificationSubscribers_Subscribe(a2, lockedOwner, &v20);
+    s64 counterKey = counterBase;
+    bnet_NotificationSubscribers_Subscribe(subscribers, lockedOwner, &counterKey);
 
-    long long v17[2];
-    v17[0] = 0;
-    v17[1] = 0;
-    RefBlock* rb = a3->ref;
+    long long streamPair[2];
+    streamPair[0] = 0;
+    streamPair[1] = 0;
+    RefBlock* rb = streamRef->ref;
     if (rb) {
         _InterlockedIncrement(&rb->uses);
-        rb = a3->ref;
+        rb = streamRef->ref;
     }
-    v17[0] = a3->ptr;
-    v17[1] = (long long)rb;
+    streamPair[0] = streamRef->ptr;
+    streamPair[1] = (long long)rb;
 
-    unsigned long long v12 = sub_141418010(a2);
+    unsigned long long channelId = sub_141418010(subscribers);
     Elem element;
-    Elem* streamHolder = (Elem*)sub_141390590(&element, v17, (void*)v12, a4, (void*)a5);
+    Elem* streamHolder = (Elem*)sub_141390590(&element, streamPair, (void*)channelId, config, (void*)a5);
     {
         ScopedLock lk((char*)&object->unk1358);
         bnet_FixedVector_0x20_2_push_back(&object->unk1360, streamHolder);
@@ -133,7 +134,7 @@ extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) *
     streamHolder->ctx = nullptr;
     element.fn = nullptr;
 
-    RefBlock* reference = a3->ref;
+    RefBlock* reference = streamRef->ref;
     if (reference) {
         if (_InterlockedExchangeAdd(&reference->uses, -1) == 1) {
             reference->vtbl[0](reference);
@@ -141,5 +142,5 @@ extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) *
                 reference->vtbl[1](reference);
         }
     }
-    return a2;
+    return subscribers;
 }

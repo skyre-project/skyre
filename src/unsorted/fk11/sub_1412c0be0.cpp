@@ -164,9 +164,10 @@ struct CallbackArg {
 
 }  // namespace
 
-extern "C" uint64_t* sub_1412c0be0(Struct_1412c0be0_a1* a1, Struct_1412c0be0_a2* a2, Struct_1412c0be0_a3* a3, FuncStorage* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t* sub_1412c0be0(Struct_1412c0be0_a1* providers /* src: GUESS (low) */, Struct_1412c0be0_a2* queryOut /* src: GUESS (low) */, Struct_1412c0be0_a3* filter /* src: GUESS (low) */, FuncStorage* callback /* src: GUESS (low) */) {
     int mode = 0;
-    switch (a3->unk10) {
+    switch (filter->unk10) {
     case 2:
     case 3:
         mode = 1;
@@ -181,56 +182,56 @@ extern "C" uint64_t* sub_1412c0be0(Struct_1412c0be0_a1* a1, Struct_1412c0be0_a2*
 
     FuncStorage cbCopy;
     cbCopy.impl = nullptr;
-    if (a4->impl) {
-        cbCopy.impl = (*(void* (**)(void*, void*))(*(uint64_t*)a4->impl))(a4->impl, &cbCopy);
+    if (callback->impl) {
+        cbCopy.impl = (*(void* (**)(void*, void*))(*(uint64_t*)callback->impl))(callback->impl, &cbCopy);
     }
 
-    BSPlatform_BNet_ContentQuery_Make((uint64_t*)a2, (long long)&cbCopy, mode, a3->unk08, "Search");
+    BSPlatform_BNet_ContentQuery_Make((uint64_t*)queryOut, (long long)&cbCopy, mode, filter->unk08, "Search");
 
     uint32_t i = 0;
-    if (a1->unk18 > 0) {
+    if (providers->unk18 > 0) {
         do {
-            void* provider = *(void**)(a1->unk08 + 8ULL * i);
+            void* provider = *(void**)(providers->unk08 + 8ULL * i);
             SearchQuery query;
-            if (BSPlatform_BNet_FillCategorySearch((char*)a1, (char*)a3, (char*)&query)) {
-                uint64_t ref1 = a2->unk08;
+            if (BSPlatform_BNet_FillCategorySearch((char*)providers, (char*)filter, (char*)&query)) {
+                uint64_t ref1 = queryOut->unk08;
                 if (ref1) {
                     _InterlockedIncrement((volatile long*)(ref1 + 8));
-                    ref1 = a2->unk08;
+                    ref1 = queryOut->unk08;
                 }
-                Struct_1412c0be0_ptr1* ptr1 = (Struct_1412c0be0_ptr1*)a2->unk00;
-                CallbackArg cb1;
-                cb1.vtbl = vtbl_141adeb00;
-                cb1.p0 = (uint64_t)ptr1;
-                cb1.p1 = ref1;
-                cb1.self = &cb1;
-                uint64_t res1 = (*(uint64_t (**)(void*, SearchQuery*, CallbackArg*))(*(uint64_t*)provider + 0x30))(provider, &query, &cb1);
+                Struct_1412c0be0_ptr1* ptr1 = (Struct_1412c0be0_ptr1*)queryOut->unk00;
+                CallbackArg firstCallback;
+                firstCallback.vtbl = vtbl_141adeb00;
+                firstCallback.p0 = (uint64_t)ptr1;
+                firstCallback.p1 = ref1;
+                firstCallback.self = &firstCallback;
+                uint64_t res1 = (*(uint64_t (**)(void*, SearchQuery*, CallbackArg*))(*(uint64_t*)provider + 0x30))(provider, &query, &firstCallback);
                 {
                     Struct_1412c0be0_arr1* arr1 = (Struct_1412c0be0_arr1*)&ptr1->unk60;
-                    AllocFunctorScope fn1(((char*)arr1));
-                    unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_1412c0be0_arr1_2*)arr1)->unk10, &fn1, arr1->unk08, 8u);
+                    AllocFunctorScope firstAllocator(((char*)arr1));
+                    unsigned idx1 = BSTArrayBase_AddUninitialized(&((Struct_1412c0be0_arr1_2*)arr1)->unk10, &firstAllocator, arr1->unk08, 8u);
                     if (idx1 != 0xFFFFFFFFu) {
                         *(uint64_t*)(*(uint64_t*)arr1 + 8ULL * idx1) = res1;
                     }
                 }
                 ptr1->unk58 = res1;
 
-                uint64_t ref2 = a2->unk08;
+                uint64_t ref2 = queryOut->unk08;
                 if (ref2) {
                     _InterlockedIncrement((volatile long*)(ref2 + 8));
-                    ref2 = a2->unk08;
+                    ref2 = queryOut->unk08;
                 }
-                Struct_1412c0be0_ptr2* ptr2 = (Struct_1412c0be0_ptr2*)a2->unk00;
-                CallbackArg cb2;
-                cb2.vtbl = vtbl_141adeb38;
-                cb2.p0 = (uint64_t)ptr2;
-                cb2.p1 = ref2;
-                cb2.self = &cb2;
-                uint64_t res2 = (*(uint64_t (**)(void*, SearchQuery*, CallbackArg*))(*(uint64_t*)provider + 0x28))(provider, &query, &cb2);
+                Struct_1412c0be0_ptr2* ptr2 = (Struct_1412c0be0_ptr2*)queryOut->unk00;
+                CallbackArg secondCallback;
+                secondCallback.vtbl = vtbl_141adeb38;
+                secondCallback.p0 = (uint64_t)ptr2;
+                secondCallback.p1 = ref2;
+                secondCallback.self = &secondCallback;
+                uint64_t res2 = (*(uint64_t (**)(void*, SearchQuery*, CallbackArg*))(*(uint64_t*)provider + 0x28))(provider, &query, &secondCallback);
                 {
                     Struct_1412c0be0_arr2* arr2 = (Struct_1412c0be0_arr2*)&ptr2->unk60;
-                    AllocFunctorScope fn2(((char*)arr2));
-                    unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_1412c0be0_arr1_2*)arr2)->unk10, &fn2, arr2->unk08, 8u);
+                    AllocFunctorScope secondAllocator(((char*)arr2));
+                    unsigned idx2 = BSTArrayBase_AddUninitialized(&((Struct_1412c0be0_arr1_2*)arr2)->unk10, &secondAllocator, arr2->unk08, 8u);
                     if (idx2 != 0xFFFFFFFFu) {
                         *(uint64_t*)(*(uint64_t*)arr2 + 8ULL * idx2) = res2;
                     }
@@ -238,13 +239,13 @@ extern "C" uint64_t* sub_1412c0be0(Struct_1412c0be0_a1* a1, Struct_1412c0be0_a2*
                 ptr2->unk58 = res2;
             }
             ++i;
-        } while (i < a1->unk18);
+        } while (i < providers->unk18);
     }
 
-    if (a4->impl) {
-        (*(void (**)(void*, bool))(*(uint64_t*)a4->impl + 0x20))(a4->impl, a4->impl != (void*)a4);
-        a4->impl = nullptr;
+    if (callback->impl) {
+        (*(void (**)(void*, bool))(*(uint64_t*)callback->impl + 0x20))(callback->impl, callback->impl != (void*)callback);
+        callback->impl = nullptr;
     }
 
-    return (uint64_t*)a2;
+    return (uint64_t*)queryOut;
 }

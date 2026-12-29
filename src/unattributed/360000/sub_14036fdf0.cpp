@@ -17,11 +17,11 @@ extern "C" void* DAT_1431dfb70;
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_14219e55c;
 
-extern "C" char sub_14036fdf0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* extra3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14036fdf0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* extra3 /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     int logId = 0;  // src: GUESS (medium)
     int tmpId;  // src: GUESS (low)
     TESObjectREFR* ref = 0;  // src: GUESS (medium)
-    char ok = Script_ParseParameters(self, (char*)data, offset, extra3, a4, a5, a6, &ref);  // src: GUESS (low)
+    char ok = Script_ParseParameters(self, (char*)data, offset, extra3, secondRef, scriptObj, locals, &ref);  // src: GUESS (low)
     if (ok) {
         if (ref) {
             if ((unsigned char)(ref->formType - 0x3D) <= 9u) {

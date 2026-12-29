@@ -30,23 +30,24 @@ __forceinline Vec3 Normalize(const Vec3& v) {
 }
 }  // namespace
 
-extern "C" float* sub_14056a310(float* a1, const float* a2, const float* a3, const float* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float* sub_14056a310(float* output /* src: GUESS (medium) */, const float* firstShape /* src: GUESS (medium) */, const float* secondShape /* src: GUESS (medium) */, const float* direction /* src: GUESS (medium) */) {
     Vec3 dir;
-    dir.x = a4[0];
-    dir.y = a4[1];
-    dir.z = a4[2];
+    dir.x = direction[0];
+    dir.y = direction[1];
+    dir.z = direction[2];
 
-    Vec3 n1 = Normalize(dir);
+    Vec3 forwardNormal = Normalize(dir);
 
-    float r1 = a2[5];
-    float p1x = n1.x * r1 + a2[2];
-    float p1y = n1.y * r1 + a2[3];
-    float p1z = n1.z * r1 + a2[4];
+    float firstRadius = firstShape[5];
+    float p1x = forwardNormal.x * firstRadius + firstShape[2];
+    float p1y = forwardNormal.y * firstRadius + firstShape[3];
+    float p1z = forwardNormal.z * firstRadius + firstShape[4];
 
-    if (a2[6] * dir.x + a2[7] * dir.y + a2[8] * dir.z > 0.0f) {
-        p1x += a2[6];
-        p1y += a2[7];
-        p1z += a2[8];
+    if (firstShape[6] * dir.x + firstShape[7] * dir.y + firstShape[8] * dir.z > 0.0f) {
+        p1x += firstShape[6];
+        p1y += firstShape[7];
+        p1z += firstShape[8];
     }
 
     Vec3 negDir;
@@ -54,15 +55,15 @@ extern "C" float* sub_14056a310(float* a1, const float* a2, const float* a3, con
     negDir.y = -dir.y;
     negDir.z = -dir.z;
 
-    Vec3 n2 = Normalize(negDir);
+    Vec3 reverseNormal = Normalize(negDir);
 
-    float r2 = a3[4];
-    float p2x = n2.x * r2 + a3[1];
-    float p2y = n2.y * r2 + a3[2];
-    float p2z = n2.z * r2 + a3[3];
+    float secondRadius = secondShape[4];
+    float p2x = reverseNormal.x * secondRadius + secondShape[1];
+    float p2y = reverseNormal.y * secondRadius + secondShape[2];
+    float p2z = reverseNormal.z * secondRadius + secondShape[3];
 
-    a1[0] = p1x - p2x;
-    a1[1] = p1y - p2y;
-    a1[2] = p1z - p2z;
-    return a1;
+    output[0] = p1x - p2x;
+    output[1] = p1y - p2y;
+    output[2] = p1z - p2z;
+    return output;
 }

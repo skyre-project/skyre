@@ -1,7 +1,7 @@
 // name: GetPlatformName  // src: GUESS (confidence: medium) (switch maps platform IDs 1-8 to store/platform strings BNET, Steam, PS4, default empty)
 // sub_14143c120: platform ID to string name
-extern "C" const char* sub_14143c120(int a1) {
-    switch (a1) {
+extern "C" const char* sub_14143c120(int platformId /* src: GUESS (high) */) {
+    switch (platformId) {
     case 1:
         return "BNET";
     case 2:

@@ -36,10 +36,10 @@ extern "C" uint64_t DAT_1432565a0;
 extern "C" uint64_t DAT_1432565a8;
 extern "C" uint64_t DAT_1432565b0;
 
-extern "C" uint8_t sub_14092cef0(const u64* a1) {
+extern "C" uint8_t sub_14092cef0(const u64* key /* src: GUESS (medium) */) {
     uint8_t res = 0xFF;
     UserEvents* tbl = g_pUserEvents;
-    uint64_t v = (const uint64_t)(*a1);
+    uint64_t v = (const uint64_t)(*key);
 
     if (v == (const uint64_t)tbl->hotkey1.data)
         return 0;

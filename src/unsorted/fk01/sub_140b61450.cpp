@@ -182,9 +182,10 @@ extern "C" void* vtbl_1419eb610[];
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int DAT_14325a844;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool newStateNeedsInertia, bool oldStateNeedsInertia, hkpWorld* world) {
     hkpEntity* const self_ = (hkpEntity*)body;
-    uint64_t v33[40];
+    uint64_t motionCopy[40];
     float inertiaLocal[10];
 
     if (newStateNeedsInertia) {
@@ -213,51 +214,51 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
             hkpEntity_setCachedShapeData(self_, world, (((Struct_140b61450_a1_3*)body)->unk20));
         }
         if ((((Struct_140b61450_a1_3*)body)->unk160) != newState && newState != 1) {
-            hkpMotion_ctor_4f2f0((hkpMotion*)v33);
-            v33[0x25] = 0;
-            v33[0] = (uint64_t)vtbl_1419eb610;
+            hkpMotion_ctor_4f2f0((hkpMotion*)motionCopy);
+            motionCopy[0x25] = 0;
+            motionCopy[0] = (uint64_t)vtbl_1419eb610;
             Struct_140b61450_motion* motion = (Struct_140b61450_motion*)body->unk150;
-            crt_memcpy((char*)&((Struct_140b61450_v33*)((char*)v33 + ((char*)motion - (char*)body)))[-1].unk00[0], motion, 0x140);
+            crt_memcpy((char*)&((Struct_140b61450_v33*)((char*)motionCopy + ((char*)motion - (char*)body)))[-1].unk00[0], motion, 0x140);
             ((hkpMotion*)motion)->getInertiaLocal(inertiaLocal);
-            float angularScale = str_Empty_11[((Struct_140b61450_x19*)(&v33[0x19]))->unk03];
-            float linearScale = str_Empty_11[((Struct_140b61450_x19*)(&v33[0x19]))->unk02];
-            float mass = bhkRigidBody_GetInverseMass((hkpMotion*)v33);
+            float angularScale = str_Empty_11[((Struct_140b61450_x19*)(&motionCopy[0x19]))->unk03];
+            float linearScale = str_Empty_11[((Struct_140b61450_x19*)(&motionCopy[0x19]))->unk02];
+            float mass = bhkRigidBody_GetInverseMass((hkpMotion*)motionCopy);
             hkpRigidBody_createDynamicRigidMotion(
                 newState,
-                (float*)&v33[0xA],
-                (long long)&v33[0x12],
+                (float*)&motionCopy[0xA],
+                (long long)&motionCopy[0x12],
                 mass,
                 inertiaLocal,
-                (long long)&v33[0x14],
+                (long long)&motionCopy[0x14],
                 *(int*)&linearScale,
                 *(int*)&angularScale,
                 (char*)motion);
-            hkpMotion_getMotionStateAndVelocitiesAndDeactivationType((hkpMotion*)v33, (hkpMotion*)motion);
-            motion->unkC4 = ((Struct_140b61450_motion*)v33)->unkC4;
-            motion->unkC6 = ((Struct_140b61450_motion*)v33)->unkC6;
-            hkpKeyframedRigidMotion_dtor_66fd0((void**)v33);
+            hkpMotion_getMotionStateAndVelocitiesAndDeactivationType((hkpMotion*)motionCopy, (hkpMotion*)motion);
+            motion->unkC4 = ((Struct_140b61450_motion*)motionCopy)->unkC4;
+            motion->unkC6 = ((Struct_140b61450_motion*)motionCopy)->unkC6;
+            hkpKeyframedRigidMotion_dtor_66fd0((void**)motionCopy);
         }
     } else {
-        hkpMotion_ctor_4f2f0((hkpMotion*)v33);
-        v33[0] = (uint64_t)vtbl_1419eb610;
+        hkpMotion_ctor_4f2f0((hkpMotion*)motionCopy);
+        motionCopy[0] = (uint64_t)vtbl_1419eb610;
         char* motion = (char*)body->unk150;
-        v33[0x25] = 0;
-        crt_memcpy((char*)&((Struct_140b61450_v33_b*)((char*)v33 + (motion - (char*)body)))[-1].unk00[0], motion, 0x140);
+        motionCopy[0x25] = 0;
+        crt_memcpy((char*)&((Struct_140b61450_v33_b*)((char*)motionCopy + (motion - (char*)body)))[-1].unk00[0], motion, 0x140);
         hkpKeyframedRigidMotion* fixedRigidMotion;
         if (newState == 5) {
             if (motion)
                 fixedRigidMotion = (hkpKeyframedRigidMotion*)hkpFixedRigidMotion_ctor_68f30((long long*)motion, body->unk1A0, body->unk1E0);
             else
                 fixedRigidMotion = 0;
-            hkpPrismaticConstraintData_ctor_4f6a0(&fixedRigidMotion->motionState, &v33[4]);
-            fixedRigidMotion->deactivationIntegrateCounter = ((Struct_140b61450_v33_c*)(&v33[2]))->unk01;
-            float invDelta = *((float*)&v33[0xF] + 1);
+            hkpPrismaticConstraintData_ctor_4f6a0(&fixedRigidMotion->motionState, &motionCopy[4]);
+            fixedRigidMotion->deactivationIntegrateCounter = ((Struct_140b61450_v33_c*)(&motionCopy[2]))->unk01;
+            float invDelta = *((float*)&motionCopy[0xF] + 1);
             if (invDelta != 0.0f) {
                 float t;
                 if (world)
                     t = hkpWorld_getCurrentPsiTime((char*)world);
                 else
-                    t = (kFloat_1_copy10 / invDelta) + *((float*)&v33[0xD] + 1);
+                    t = (kFloat_1_copy10 / invDelta) + *((float*)&motionCopy[0xD] + 1);
                 hkSweptTransformUtil_freezeMotionState_02dc0(t, (Swept*)&fixedRigidMotion->motionState);
             }
         } else {
@@ -265,7 +266,7 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
                 fixedRigidMotion = (hkpKeyframedRigidMotion*)hkpKeyframedRigidMotion_ctor_66f80((hkpMaxSizeMotion*)motion, body->unk1A0, body->unk1E0);
             else
                 fixedRigidMotion = 0;
-            hkpMotion_getMotionStateAndVelocitiesAndDeactivationType((hkpMotion*)v33, fixedRigidMotion);
+            hkpMotion_getMotionStateAndVelocitiesAndDeactivationType((hkpMotion*)motionCopy, fixedRigidMotion);
         }
         if (oldStateNeedsInertia) {
             void*** tls = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -274,19 +275,19 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
             hkpMotion_ctor_4f2f0(newMotion);
             newMotion->savedMotion = 0;
             *(void***)newMotion = vtbl_1419eb610;
-            uint32_t* cursor = (uint32_t*)&v33[1];
+            uint32_t* cursor = (uint32_t*)&motionCopy[1];
             uint16_t memSizeAndFlags = newMotion->memSizeAndFlags;
             int remaining = 0x14;
-            ptrdiff_t newMotionOffset = (char*)newMotion - (char*)&v33[1];
+            ptrdiff_t newMotionOffset = (char*)newMotion - (char*)&motionCopy[1];
             do {
-                uint32_t v26 = cursor[-1];
+                uint32_t wordA = cursor[-1];
                 --remaining;
-                uint32_t v27 = cursor[0];
-                uint32_t v28 = cursor[1];
+                uint32_t wordB = cursor[0];
+                uint32_t wordC = cursor[1];
                 *(uint32_t*)((char*)cursor + newMotionOffset) = cursor[-2];
-                *(uint32_t*)&((Struct_140b61450_cursor*)((char*)cursor + newMotionOffset))->unk04 = v26;
-                *(uint32_t*)&((Struct_140b61450_cursor*)((char*)cursor + newMotionOffset))->unk08 = v27;
-                *(uint32_t*)&((Struct_140b61450_cursor*)((char*)cursor + newMotionOffset))->unk0C = v28;
+                *(uint32_t*)&((Struct_140b61450_cursor*)((char*)cursor + newMotionOffset))->unk04 = wordA;
+                *(uint32_t*)&((Struct_140b61450_cursor*)((char*)cursor + newMotionOffset))->unk08 = wordB;
+                *(uint32_t*)&((Struct_140b61450_cursor*)((char*)cursor + newMotionOffset))->unk0C = wordC;
                 cursor += 4;
             } while (remaining > 0);
             newMotion->memSizeAndFlags = memSizeAndFlags;
@@ -295,27 +296,27 @@ extern "C" void sub_140b61450(Struct_140b61450_a1_2* body, int newState, bool ne
             fixedRigidMotion->savedQualityTypeIndex = (int8_t)(((Struct_140b61450_a1_3*)body)->unk4A);
             hkpEntity_setCachedShapeData(self_, world, (((Struct_140b61450_a1_3*)body)->unk20));
         } else {
-            fixedRigidMotion->setStoredMotion((hkpMaxSizeMotion*)v33[0x25]);
-            fixedRigidMotion->savedQualityTypeIndex = v33[0x26];
+            fixedRigidMotion->setStoredMotion((hkpMaxSizeMotion*)motionCopy[0x25]);
+            fixedRigidMotion->savedQualityTypeIndex = motionCopy[0x26];
         }
         self_->solverData = 0;
         (((Struct_140b61450_a1_3*)body)->unk4A) = (newState != 5);
-        hkpKeyframedRigidMotion_dtor_66fd0((void**)v33);
+        hkpKeyframedRigidMotion_dtor_66fd0((void**)motionCopy);
     }
 
     (((Struct_140b61450_a1_3*)body)->unk30) = (char*)body->unk170;
     if (world) {
-        uint32_t r9 = world->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
-        uint32_t r10 = (((Struct_140b61450_a1_3*)body)->unk161);
+        uint32_t worldCounter = world->dynamicsStepInfo.solverInfo.deactivationIntegrateCounter;
+        uint32_t bodyCounter = (((Struct_140b61450_a1_3*)body)->unk161);
         uint32_t rdx = world->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[1];
-        uint32_t r8 = world->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
-        if ((uint8_t)(r9 & 3) < (uint8_t)(r10 & 3))
-            r8 = ~r8;
-        r8 <<= 14;
-        if ((int)r9 < (int)r10)
+        uint32_t flagMaskLow = world->dynamicsStepInfo.solverInfo.deactivationNumInactiveFramesSelectFlag[0];
+        if ((uint8_t)(worldCounter & 3) < (uint8_t)(bodyCounter & 3))
+            flagMaskLow = ~flagMaskLow;
+        flagMaskLow <<= 14;
+        if ((int)worldCounter < (int)bodyCounter)
             rdx = ~rdx;
         rdx <<= 14;
-        (((Struct_140b61450_a1_3*)body)->unk162) = ((((Struct_140b61450_a1_3*)body)->unk162) & 0x3FFF) | (uint16_t)r8;
+        (((Struct_140b61450_a1_3*)body)->unk162) = ((((Struct_140b61450_a1_3*)body)->unk162) & 0x3FFF) | (uint16_t)flagMaskLow;
         (((Struct_140b61450_a1_3*)body)->unk164) = ((((Struct_140b61450_a1_3*)body)->unk164) & 0x3FFF) | (uint16_t)rdx;
     }
 }

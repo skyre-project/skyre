@@ -34,7 +34,7 @@ extern "C" char str_141842068[];
 extern "C" char str_141841ff0[];
 extern "C" char str_141842030[];
 
-extern "C" char sub_14037b3a0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* extra4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
+extern "C" char sub_14037b3a0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* extra4 /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
     TESObjectREFR* target = 0;  // src: GUESS (medium) (actor ref, only set when form type matches)
     unsigned icontrolsType /* name src: FO4_PDB */ = 2;  // name was: mode (GUESS medium) (parsed mode, 0..2)
     // only actor refs (form type 0x3e) can have controls toggled
@@ -44,7 +44,7 @@ extern "C" char sub_14037b3a0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
         ConsoleLog_PrintLine(g_pConsoleLog, str_ToggleControlsDrivenMustBeCalledOnAnActor);
         return 1;
     }
-    if (!Script_ParseParameters(self, (char*)data, off, ref, extra4, a5, ctx, &icontrolsType)) {
+    if (!Script_ParseParameters(self, (char*)data, off, ref, extra4, scriptObj, ctx, &icontrolsType)) {
         ConsoleLog_PrintLine(g_pConsoleLog, str_ToggleControlsDrivenCouldNotParseParameters);
         return 1;
     }

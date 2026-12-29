@@ -40,6 +40,7 @@ struct ControllerObj {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b18b80(ControllerObj* self) {
     if (!self->f68 && !self->f70) {
         TargetObj* t = self->target;
@@ -71,12 +72,12 @@ extern "C" void sub_140b18b80(ControllerObj* self) {
             if (time > entries[i].start && time <= entries[i].end) {
                 self->activeIndex = idx;
                 if (entries[idx].hidden) {
-                    TargetObj* t2 = self->target;
-                    if (t2) {
-                        t2->f10 = 0;
-                        t2->f18 = 0;
-                        t2->f20 = 0;
-                        t2->f28 = 0xFFFF;
+                    TargetObj* hiddenTarget = self->target;
+                    if (hiddenTarget) {
+                        hiddenTarget->f10 = 0;
+                        hiddenTarget->f18 = 0;
+                        hiddenTarget->f20 = 0;
+                        hiddenTarget->f28 = 0xFFFF;
                     }
                     self->visible = false;
                 }

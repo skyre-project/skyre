@@ -22,10 +22,10 @@ struct Struct_1412b1c20_a1 {
 static_assert(sizeof(Struct_1412b1c20_a1) == 0x20, "Struct_1412b1c20_a1 layout");
 }
 
-extern "C" char* sub_1412b1c20(Struct_1412b1c20_a1* a1) {
-    uint64_t base = a1->unk00;
-    size_t offset = a1->unk18 * 0x948ULL;
-    if (base != a1->unk08)
+extern "C" char* sub_1412b1c20(Struct_1412b1c20_a1* container /* src: GUESS (low) */) {
+    uint64_t base = container->unk00;
+    size_t offset = container->unk18 * 0x948ULL;
+    if (base != container->unk08)
         return (char*)(base + offset);
-    return (char*)((Struct_1412b1c20_a1_2*)a1)->unk20 + offset;
+    return (char*)((Struct_1412b1c20_a1_2*)container)->unk20 + offset;
 }

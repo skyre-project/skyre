@@ -3,6 +3,6 @@
 #include "types/TESGrass.h"
 #include "skd_derived.h"
 
-extern "C" TESGrass* sub_140270884(TESModel* a1, char a2) {
-    return (TESGrass*)SKD_DERIVED(TESGrass, a1)->DeletingDtor(a2);
+extern "C" TESGrass* sub_140270884(TESModel* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESGrass*)SKD_DERIVED(TESGrass, subobject)->DeletingDtor(deleteFlags);
 }

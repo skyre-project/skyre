@@ -177,6 +177,7 @@ extern "C" char* Scaleform_Render_Text_DocView_CreateHighlighterManager(char* a1
 extern "C" void* sub_140e51c30(char* a1);
 extern "C" __int64 GFxTextHighlighter_CreateNewHighlighter(Struct_140e76030* a1, __int64 a2);  // 140e76280
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     self->unk00 = vtbl_1418ef390;
     self->unk08 = 1;
@@ -228,13 +229,13 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     fmt.v28 = 0;
 
     Struct_140194b90* loadTask = (Struct_140194b90*)*(char**)&task->unk10;
-    int* v9 = &fmt.v20;
+    int* stateRef = &fmt.v20;
     int* sharedState = (int*)((Struct_140e505a0_unk10*)loadTask->unk10)->unk38;
     if (sharedState) {
-        v9 = sharedState;
+        stateRef = sharedState;
     }
 
-    unsigned* textFormat = GFxTextAllocator_AllocateTextFormat((char*)self->unk20, v9);
+    unsigned* textFormat = GFxTextAllocator_AllocateTextFormat((char*)self->unk20, stateRef);
     Struct_140e3c730* unk10 = (Struct_140e3c730*)self->unk10;
     if (unk10) {
         if ((unk10->unk00)-- == 1) {
@@ -290,16 +291,16 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
         GRefCountNTSImpl_Release(fmt.v23);
     }
 
-    Struct_140e505a0_p22* p22 = (Struct_140e505a0_p22*)(fmt.v22[0] & ~3ULL);
-    if (_InterlockedExchangeAdd((volatile long*)&p22->unk08, -1) == 1) {
+    Struct_140e505a0_p22* secondBase = (Struct_140e505a0_p22*)(fmt.v22[0] & ~3ULL);
+    if (_InterlockedExchangeAdd((volatile long*)&secondBase->unk08, -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, p22);
+        ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, secondBase);
     }
 
-    Struct_140e505a0_p21* p21 = (Struct_140e505a0_p21*)(fmt.v21[0] & ~3ULL);
-    if (_InterlockedExchangeAdd((volatile long*)&p21->unk08, -1) == 1) {
+    Struct_140e505a0_p21* firstBase = (Struct_140e505a0_p21*)(fmt.v21[0] & ~3ULL);
+    if (_InterlockedExchangeAdd((volatile long*)&firstBase->unk08, -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
-        ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, p21);
+        ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, firstBase);
     }
 
     return self;

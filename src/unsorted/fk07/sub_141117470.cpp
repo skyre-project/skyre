@@ -16,6 +16,6 @@ struct S24 {
 };
 }  // namespace
 
-extern "C" void sub_141117470(Struct_141117470_a1* a1, const S24* a2) {
-    *(S24*)a1->unk10 = *a2;
+extern "C" void sub_141117470(Struct_141117470_a1* targetHolder /* src: GUESS (low) */, const S24* valueIn /* src: GUESS (low) */) {
+    *(S24*)targetHolder->unk10 = *valueIn;
 }

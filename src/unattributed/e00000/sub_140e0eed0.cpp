@@ -68,6 +68,7 @@ struct Buf {
 inline unsigned char Clamp255(unsigned int v) { return v <= 0xff ? (unsigned char)v : (unsigned char)0xff; }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140e0eed0(GFxRasterImage* image /* src: GUESS (medium) */) {
     if (image->unk10 != 1) return;
 
@@ -84,18 +85,18 @@ extern "C" void sub_140e0eed0(GFxRasterImage* image /* src: GUESS (medium) */) {
         memset(pad + (unsigned long long)((image->height + 1) * stride), 0, stride);
         unsigned int h = image->height;  // src: GUESS (medium)
         unsigned int y = 0;  // src: GUESS (medium)
-        unsigned int y1;  // src: GUESS (medium)
+        unsigned int nextRow;  // src: GUESS (medium)
         if (h) {
             do {
-                y1 = y + 1;
-                Struct_140e0eed0_row* row = (Struct_140e0eed0_row*)(pad + (unsigned long long)(y1 * stride));  // src: GUESS (medium)
+                nextRow = y + 1;
+                Struct_140e0eed0_row* row = (Struct_140e0eed0_row*)(pad + (unsigned long long)(nextRow * stride));  // src: GUESS (medium)
                 memcpy(&row->unk04, (void*)((unsigned long long)image->pixels + (unsigned long long)(image->unk1C * y)),
                        (unsigned int)(4 * image->width));
                 row->unk00 = 0;
-                y = y1;
+                y = nextRow;
                 *(unsigned int*)((char*)row + (stride - 4)) = 0;
                 h = image->height;
-            } while (y1 < h);
+            } while (nextRow < h);
         }
         unsigned int r = 0;  // src: GUESS (medium)
         if (h) {
@@ -113,26 +114,26 @@ extern "C" void sub_140e0eed0(GFxRasterImage* image /* src: GUESS (medium) */) {
                         unsigned char* c = (unsigned char*)(base + o);  // src: GUESS (medium)
                         if (alpha >= 0x10) {
                             unsigned int w = ((unsigned short*)&((Struct_140e0eed0_DAT_1420ce310*)g_GFx_ApplyAlphaBleed_data)->unk50[0])[alpha];  // src: GUESS (medium)
-                            unsigned char m0 = px->unk00 > alpha ? (unsigned char)alpha : px->unk00;  // src: GUESS (medium)
-                            px->unk00 = (m0 * w) >> 8;
-                            unsigned char m1 = px->unk01 > alpha ? (unsigned char)alpha : px->unk01;  // src: GUESS (medium)
-                            px->unk01 = (m1 * w) >> 8;
-                            unsigned char m2 = px->unk02 > alpha ? (unsigned char)alpha : px->unk02;  // src: GUESS (medium)
-                            px->unk02 = (m2 * w) >> 8;
+                            unsigned char clampedFirst = px->unk00 > alpha ? (unsigned char)alpha : px->unk00;  // src: GUESS (medium)
+                            px->unk00 = (clampedFirst * w) >> 8;
+                            unsigned char clampedSecond = px->unk01 > alpha ? (unsigned char)alpha : px->unk01;  // src: GUESS (medium)
+                            px->unk01 = (clampedSecond * w) >> 8;
+                            unsigned char clampedThird = px->unk02 > alpha ? (unsigned char)alpha : px->unk02;  // src: GUESS (medium)
+                            px->unk02 = (clampedThird * w) >> 8;
                         } else {
                             Struct_140e0eed0_up* up = (Struct_140e0eed0_up*)(c - stride64);  // src: GUESS (medium)
                             unsigned int asum = c[stride64 + 3] + c[stride64 + 7] + c[stride64 - 1] + c[7] + c[-1] + up->unk07 + up->unk03 +
                                                 ((unsigned char*)up)[-1] + c[3];  // src: GUESS (medium)
                             if (asum) {
-                                unsigned int s0 = c[stride64 + 4] + c[4] + c[-4] + up->unk04 + up->unk00 + ((unsigned char*)up)[-4] + c[stride64] + c[0] + c[stride64 - 4];  // src: GUESS (medium)
-                                unsigned int s1 = c[stride64 + 5] + c[5] + c[-3] + up->unk05 + up->unk01 + ((unsigned char*)up)[-3] + c[stride64 + 1] + c[1] + c[stride64 - 3];  // src: GUESS (medium)
-                                unsigned int s2 = c[stride64 + 6] + c[6] + c[-2] + up->unk06 + up->unk02 + ((unsigned char*)up)[-2] + c[stride64 + 2] + c[2] + c[stride64 - 2];  // src: GUESS (medium)
-                                unsigned int v0 = (s0 << 8) / asum;  // src: GUESS (medium)
-                                unsigned int v1 = (s1 << 8) / asum;  // src: GUESS (medium)
-                                unsigned int v2 = (s2 << 8) / asum;  // src: GUESS (medium)
-                                px->unk00 = Clamp255(v0);
-                                px->unk01 = Clamp255(v1);
-                                px->unk02 = Clamp255(v2);
+                                unsigned int sumFirst = c[stride64 + 4] + c[4] + c[-4] + up->unk04 + up->unk00 + ((unsigned char*)up)[-4] + c[stride64] + c[0] + c[stride64 - 4];  // src: GUESS (medium)
+                                unsigned int sumSecond = c[stride64 + 5] + c[5] + c[-3] + up->unk05 + up->unk01 + ((unsigned char*)up)[-3] + c[stride64 + 1] + c[1] + c[stride64 - 3];  // src: GUESS (medium)
+                                unsigned int sumThird = c[stride64 + 6] + c[6] + c[-2] + up->unk06 + up->unk02 + ((unsigned char*)up)[-2] + c[stride64 + 2] + c[2] + c[stride64 - 2];  // src: GUESS (medium)
+                                unsigned int averageFirst = (sumFirst << 8) / asum;  // src: GUESS (medium)
+                                unsigned int averageSecond = (sumSecond << 8) / asum;  // src: GUESS (medium)
+                                unsigned int averageThird = (sumThird << 8) / asum;  // src: GUESS (medium)
+                                px->unk00 = Clamp255(averageFirst);
+                                px->unk01 = Clamp255(averageSecond);
+                                px->unk02 = Clamp255(averageThird);
                             }
                         }
                         ++x;

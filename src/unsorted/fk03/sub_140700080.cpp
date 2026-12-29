@@ -4,8 +4,8 @@
 #include "types/AIProcess.h"
 #include <stdint.h>
 
-extern "C" uint32_t sub_140700080(const AIProcess* a1) {
-    const HighProcessData* p = a1->high;
+extern "C" uint32_t sub_140700080(const AIProcess* owner /* src: GUESS (low) */) {
+    const HighProcessData* p = owner->high;
     if (p)
         return p->currentShoutVariation;
     return 0xFFFFFFFFu;

@@ -20,13 +20,13 @@ struct Struct_140c55370_a1 {
 static_assert(sizeof(Struct_140c55370_a1) == 0x8, "Struct_140c55370_a1 layout");
 }
 
-extern "C" void sub_140c55370(const Struct_140c55370_a1* a1, Struct_140c55370_a2* a2) {
-    if (a1->unk00) {
+extern "C" void sub_140c55370(const Struct_140c55370_a1* maskSource /* src: GUESS (low) */, Struct_140c55370_a2* outBlock /* src: GUESS (low) */) {
+    if (maskSource->unk00) {
         int i = 0;
-        __m128* p = (__m128*)&a2->unk90;
+        __m128* p = (__m128*)&outBlock->unk90;
         do {
             unsigned char shift = (unsigned char)i * 2;
-            if ((((const unsigned char)a1->unk00 >> shift) & 3) != 0) {
+            if ((((const unsigned char)maskSource->unk00 >> shift) & 3) != 0) {
                 __m128 zero = _mm_setzero_ps();
                 p[-6] = zero;
                 p[0] = zero;

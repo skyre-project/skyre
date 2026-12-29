@@ -39,11 +39,11 @@ struct LockScope {
 };
 }
 
-extern "C" long long sub_14036a6d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (high) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
+extern "C" long long sub_14036a6d0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* ref /* src: GUESS (high) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* offset /* src: GUESS (medium) */) {
     unsigned char result = 1;  // src: GUESS (medium)  // result is returned; cleared when the mount check fails
     bool canMount = false;  // src: GUESS (medium)
     Actor* actor;  // src: GUESS (high)
-    Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, ref, (long long)a4, a5, (long long)a6);
+    Script_ParseParameters((char*)self, (char*)data, (unsigned*)offset, ref, (long long)secondRef, scriptObj, (long long)locals);
     unsigned tlsIdx = g_tls_index;  // src: GUESS (medium)
     if (ref) {
         actor = 0;

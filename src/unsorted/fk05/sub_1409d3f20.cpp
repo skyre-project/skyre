@@ -75,34 +75,35 @@ struct Frame {
 
 }  // namespace
 
-extern "C" bool sub_1409d3f20(Frame* a1, Arr* a2) throw(...) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_1409d3f20(Frame* frame /* src: GUESS (low) */, Arr* output /* src: GUESS (low) */) throw(...) {
     TagScope tag(0x14);
-    BSTArray_T_SetSize(a2, a1->count);
-    SkyrimScript_ConvertHandleToVariant(&a1->f08, a1->f20, (BSScript__Internal__VirtualMachine*)a1->f28, a2->data);
-    if (a1->count > 1) {
-        SkyrimScript_ConvertHandleToVariant(&a1->f0c, a1->f20, (BSScript__Internal__VirtualMachine*)a1->f28, a2->data + 0x10);
+    BSTArray_T_SetSize(output, frame->count);
+    SkyrimScript_ConvertHandleToVariant(&frame->f08, frame->f20, (BSScript__Internal__VirtualMachine*)frame->f28, output->data);
+    if (frame->count > 1) {
+        SkyrimScript_ConvertHandleToVariant(&frame->f0c, frame->f20, (BSScript__Internal__VirtualMachine*)frame->f28, output->data + 0x10);
     }
-    if (a1->count > 2) {
-        unsigned char* dst = a2->data;
-        Opaque_1409d3f20_f28* f28 = (Opaque_1409d3f20_f28*)a1->f28;
-        char* r = (char*)BGSStoryEvent_QLocation(a1->f20, (char*)(uintptr_t)a1->f10);
-        Variant tmp((long long)r, (char*)f28);
+    if (frame->count > 2) {
+        unsigned char* dst = output->data;
+        Opaque_1409d3f20_f28* vm = (Opaque_1409d3f20_f28*)frame->f28;
+        char* r = (char*)BGSStoryEvent_QLocation(frame->f20, (char*)(uintptr_t)frame->f10);
+        Variant tmp((long long)r, (char*)vm);
         BSScript_Variable_Assign(dst + 0x20, &tmp.type);
     }
-    if (a1->count > 3) {
-        unsigned char* dst = a2->data;
-        unsigned int r = BGSStoryEvent_QValue(a1->f20, (char*)(uintptr_t)a1->f14);
+    if (frame->count > 3) {
+        unsigned char* dst = output->data;
+        unsigned int r = BGSStoryEvent_QValue(frame->f20, (char*)(uintptr_t)frame->f14);
         Variant tmp(r);
         BSScript_Variable_Assign(dst + 0x30, &tmp.type);
     }
-    if (a1->count > 4) {
-        unsigned char* dst = a2->data;
-        unsigned int r = BGSStoryEvent_QValue(a1->f20, (char*)(uintptr_t)a1->f18);
+    if (frame->count > 4) {
+        unsigned char* dst = output->data;
+        unsigned int r = BGSStoryEvent_QValue(frame->f20, (char*)(uintptr_t)frame->f18);
         Variant tmp(r);
         BSScript_Variable_Assign(dst + 0x40, &tmp.type);
     }
-    if (a1->count > 5) {
-        SkyrimScript_ReturnNone(&a1->f1c, a1->f20, a1->f28, a2->data + 0x50);
+    if (frame->count > 5) {
+        SkyrimScript_ReturnNone(&frame->f1c, frame->f20, frame->f28, output->data + 0x50);
     }
     return true;
 }

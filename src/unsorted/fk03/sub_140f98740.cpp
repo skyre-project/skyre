@@ -15,6 +15,6 @@ static_assert(sizeof(Struct_140f98740_a1) == 0x10, "Struct_140f98740_a1 layout")
 // Opaque_140f98740_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f98740_a1;
 
-extern "C" uint64_t sub_140f98740(Opaque_140f98740_a1* a1, NiStream* a2) {
-    return ((uint64_t (*)(void*, void*))(*(NiStream_vtbl**)a2)->RegisterFixedString)(a2, ((Struct_140f98740_a1*)a1)->unk08);
+extern "C" uint64_t sub_140f98740(Opaque_140f98740_a1* entry /* src: GUESS (low) */, NiStream* stream /* src: GUESS (low) */) {
+    return ((uint64_t (*)(void*, void*))(*(NiStream_vtbl**)stream)->RegisterFixedString)(stream, ((Struct_140f98740_a1*)entry)->unk08);
 }

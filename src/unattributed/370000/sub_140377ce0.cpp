@@ -16,9 +16,9 @@ extern "C" unsigned char DAT_1420d683b;
 extern "C" void* DAT_1431dfb70;
 extern "C" __declspec(thread) char consoleLog_tls600;
 
-extern "C" bool sub_140377ce0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* a3 /* src: GUESS (low) unused placeholder */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* a7 /* src: GUESS (low) unused placeholder */, unsigned* auiOffset /* name src: FO4_PDB */) {
+extern "C" bool sub_140377ce0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* reference /* src: GUESS (low) unused placeholder */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* a7 /* src: GUESS (low) unused placeholder */, unsigned* auiOffset /* name src: FO4_PDB */) {
     float lodValue = 0.0f;  // src: GUESS (medium) parsed numeric argument
-    if (!Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, a3, apContainer, apScript, apScriptLocals, &lodValue))
+    if (!Script_ParseParameters(apParameters, (char*)apCompiledParams, auiOffset, reference, apContainer, apScript, apScriptLocals, &lodValue))
         return false;
 
     unsigned char lodLevel = (unsigned char)(int)lodValue;  // src: GUESS (high) stored to LOD override global

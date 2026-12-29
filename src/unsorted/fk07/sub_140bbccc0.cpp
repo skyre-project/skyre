@@ -78,31 +78,32 @@ struct __declspec(align(16)) Elem48 {
 };
 }  // namespace
 
-extern "C" void sub_140bbccc0(BSSynchronizedClipGenerator* a1, Struct_140bbccc0_a2* a2, Opaque_140bbca40_a4* a3, Struct_140bbccc0_a4* a4) {
-    hkbClipGenerator* child = a1->clipGenerator;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140bbccc0(BSSynchronizedClipGenerator* synchClip /* src: GUESS (low) */, Struct_140bbccc0_a2* poseIn /* src: GUESS (low) */, Opaque_140bbca40_a4* ctx /* src: GUESS (low) */, Struct_140bbccc0_a4* poseOut /* src: GUESS (low) */) {
+    hkbClipGenerator* child = synchClip->clipGenerator;
     if (child && child->userData != 8) {
-        ((void (*)(void*, void**, void*, void**))(*(hkbClipGenerator_vtbl**)child)->Generate)(child, (void**)a2, a3, (void**)a4);
+        ((void (*)(void*, void**, void*, void**))(*(hkbClipGenerator_vtbl**)child)->Generate)(child, (void**)poseIn, ctx, (void**)poseOut);
         return;
     }
 
-    Struct_140bbccc0_dstObj* dstObj = (Struct_140bbccc0_dstObj*)a4->unk00;
+    Struct_140bbccc0_dstObj* dstObj = (Struct_140bbccc0_dstObj*)poseOut->unk00;
     if (dstObj->unk04 > 2) {
         int32_t count = (int16_t)dstObj->unk32;
         if (count != 0) {
-            Struct_140bbccc0_base0* s0 = a2->unk00;
-            Struct_140bbccc0_base1* s1 = s0->unk50;
-            if (s1) {
-                Struct_140bbccc0_base2* s2 = s1->unk20;
-                if (s2) {
-                    int32_t srcCount = s2->unk40;
+            Struct_140bbccc0_base0* rootA = poseIn->unk00;
+            Struct_140bbccc0_base1* rootB = rootA->unk50;
+            if (rootB) {
+                Struct_140bbccc0_base2* rootC = rootB->unk20;
+                if (rootC) {
+                    int32_t srcCount = rootC->unk40;
                     if (count < srcCount)
                         srcCount = count;
                     for (int32_t i = 0; i < srcCount; ++i) {
-                        Struct_140bbccc0_base0* base0 = a2->unk00;
+                        Struct_140bbccc0_base0* base0 = poseIn->unk00;
                         Struct_140bbccc0_base1* base1 = base0->unk50;
                         Struct_140bbccc0_base2* base2 = base1->unk20;
                         const Elem48* src = (const Elem48*)base2->unk38;
-                        Struct_140bbccc0_dstObj* dBase = (Struct_140bbccc0_dstObj*)a4->unk00;  // src: GUESS (confidence: low) (read off the code: dBase -> Struct_140bbccc0_dstObj)
+                        Struct_140bbccc0_dstObj* dBase = (Struct_140bbccc0_dstObj*)poseOut->unk00;  // src: GUESS (confidence: low) (read off the code: dBase -> Struct_140bbccc0_dstObj)
                         Elem48* dst = (Elem48*)((char*)dBase + (int16_t)dBase->unk34);
                         dst[i] = src[i];
                     }

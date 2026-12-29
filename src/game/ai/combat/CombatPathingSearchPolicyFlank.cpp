@@ -511,133 +511,134 @@ struct Guard_1408e45b0 {
 }
 
 // sub_140899e80  name: CombatPathingSearchPolicyFlank::GetNodeConnections  // src: FO4_PDB (order: between 140899c20 and 14089af30; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 4586, here 4265)
+// locals: src: GUESS (confidence: low) (named from their use)
 // Reconstructs sub_140899e80: combat/pathing target position evaluation and navmesh location selection.
-char CombatPathingSearchPolicyFlank::GetNodeConnections(Struct_1408963e0* a2, Struct_14085efd0* a3) {
+char CombatPathingSearchPolicyFlank::GetNodeConnections(Struct_1408963e0* fromNode /* src: GUESS (low) */, Struct_14085efd0* connections /* src: GUESS (low) */) {
     SKD_FN(140899e80);
-    Struct_140899e80_a1* a1 = (Struct_140899e80_a1*)this;
-    Struct_140899e80_p50* v50_ptr = (Struct_140899e80_p50*)a1->unk50;
+    Struct_140899e80_a1* policy = (Struct_140899e80_a1*)this;
+    Struct_140899e80_p50* v50_ptr = (Struct_140899e80_p50*)policy->unk50;
     float* pos_block = (float*)v50_ptr->request;  // src: GUESS (medium) (position floats at +0x58..+0x60)
-    float v6 = pos_block[22];
-    float v7 = pos_block[23];
-    float v168_saved = v7;
-    float v8 = pos_block[24];
-    float v143 = v8;
+    float goalX = pos_block[22];
+    float goalY = pos_block[23];
+    float v168_saved = goalY;
+    float goalZ = pos_block[24];
+    float goalZSaved = goalZ;
 
-    float* v9 = (float*)a1->unk18;
-    float v10 = v9[20] * fCombatFlankingStepDistanceMult;
+    float* flankData = (float*)policy->unk18;
+    float stepDistance = flankData[20] * fCombatFlankingStepDistanceMult;
     float best_radius = fCombatFlankingStepDistanceMax;  // src: GUESS (low) (clamped search radius)
-    if (v10 <= best_radius) {
-        best_radius = fsel_max(fCombatFlankingStepDistanceMin, v10);
+    if (stepDistance <= best_radius) {
+        best_radius = fsel_max(fCombatFlankingStepDistanceMin, stepDistance);
     }
 
-    uint32_t v11 = a2->unk40 & 0xF;
-    uint32_t v12 = v11 & 1;
-    uint32_t v145 = v12;
+    uint32_t nodeFlags = fromNode->unk40 & 0xF;
+    uint32_t isMirrored = nodeFlags & 1;
+    uint32_t mirrorSide = isMirrored;
 
-    uint32_t ecx_tmp = v11 >> 1;
+    uint32_t ecx_tmp = nodeFlags >> 1;
     int edx_tmp = ((~ecx_tmp & 1) * 2 - 1) * ((ecx_tmp + 1) >> 1);
-    uint64_t v13 = (uint64_t)a2->unk48;
-    u64 v132_ptr = v13;
+    uint64_t parentNode = (uint64_t)fromNode->unk48;
+    u64 v132_ptr = parentNode;
 
-    float v135 = edx_tmp;
-    float v14 = (v135 * fCombatFlankingDirectionGoalAngleOffset + v9[17]) * kFloat_0p01745329;
-    float v136_f = v14;
+    float sideSign = edx_tmp;
+    float goalAngle = (sideSign * fCombatFlankingDirectionGoalAngleOffset + flankData[17]) * kFloat_0p01745329;
+    float v136_f = goalAngle;
 
-    float a2_z = a2->unk20;
-    float v16 = a2_z - v8;
-    float a2_y = a2->unk1C;
-    float v2_sub = a2_y - v7;
-    float a2_x = a2->unk18;
-    float v10_sub = a2_x - v6;
+    float a2_z = fromNode->unk20;
+    float deltaZ = a2_z - goalZ;
+    float a2_y = fromNode->unk1C;
+    float v2_sub = a2_y - goalY;
+    float a2_x = fromNode->unk18;
+    float v10_sub = a2_x - goalX;
 
-    Vec3 v151;
-    v151.x = v10_sub;
-    v151.y = v2_sub;
-    v151.z = v16;
+    Vec3 goalOffset;
+    goalOffset.x = v10_sub;
+    goalOffset.y = v2_sub;
+    goalOffset.z = deltaZ;
 
-    Vec3 v154;
-    v154.z = a2_z - v9[9];
-    v154.y = a2_y - v9[8];
-    v154.x = a2_x - v9[7];
+    Vec3 originOffset;
+    originOffset.z = a2_z - flankData[9];
+    originOffset.y = a2_y - flankData[8];
+    originOffset.x = a2_x - flankData[7];
 
-    float dist_sq = v10_sub * v10_sub + v2_sub * v2_sub + v16 * v16;  // src: GUESS (medium) (squared distance to query point)
-    float ang0 = NiPoint3_GetZAngleFromVector(&v154.x);
+    float dist_sq = v10_sub * v10_sub + v2_sub * v2_sub + deltaZ * deltaZ;  // src: GUESS (medium) (squared distance to query point)
+    float ang0 = NiPoint3_GetZAngleFromVector(&originOffset.x);
 
-    Struct_140899e80_v23* v23 = (Struct_140899e80_v23*)a1->unk18;
-    float v24;
-    if (v12) {
-        v24 = v23->unk40 - ang0;
+    Struct_140899e80_v23* flankParams = (Struct_140899e80_v23*)policy->unk18;
+    float angleFromBase;
+    if (isMirrored) {
+        angleFromBase = flankParams->unk40 - ang0;
     } else {
-        v24 = ang0 - v23->unk40;
+        angleFromBase = ang0 - flankParams->unk40;
     }
 
     float two_pi = kFloat_6p283185;
-    while (v24 < 0.0f) {
-        v24 += two_pi;
+    while (angleFromBase < 0.0f) {
+        angleFromBase += two_pi;
     }
-    if (v24 > two_pi) {
+    if (angleFromBase > two_pi) {
         float neg_two_pi = kFloat_Neg6p283185;
         do {
-            v24 += neg_two_pi;
-        } while (v24 > two_pi);
+            angleFromBase += neg_two_pi;
+        } while (angleFromBase > two_pi);
     }
-    float v25 = fsel_max(v24, v23->unk48);
+    float clampedAngle = fsel_max(angleFromBase, flankParams->unk48);
 
-    float* v26 = (float*)a2->unk48;
-    float v30;
-    if (v26) {
+    float* parentPos = (float*)fromNode->unk48;
+    float parentHeading;
+    if (parentPos) {
         Vec3 tmp_v;
-        tmp_v.z = a2->unk20 - v26[8];
-        tmp_v.y = a2->unk1C - v26[7];
-        tmp_v.x = a2->unk18 - v26[6];
-        v30 = NiPoint3_GetZAngleFromVector(&tmp_v.x);
+        tmp_v.z = fromNode->unk20 - parentPos[8];
+        tmp_v.y = fromNode->unk1C - parentPos[7];
+        tmp_v.x = fromNode->unk18 - parentPos[6];
+        parentHeading = NiPoint3_GetZAngleFromVector(&tmp_v.x);
     } else {
-        Struct_140899e80_p50* p50 = (Struct_140899e80_p50*)a1->unk50;
-        Struct_140899e80_p168* p168 = (Struct_140899e80_p168*)p50->request;
-        v30 = p168->unk40;
+        Struct_140899e80_p50* navSearch = (Struct_140899e80_p50*)policy->unk50;
+        Struct_140899e80_p168* requestBlock = (Struct_140899e80_p168*)navSearch->request;
+        parentHeading = requestBlock->unk40;
     }
-    float v144 = v30;
+    float baseHeading = parentHeading;
 
     float inv_grid = kFloat_1_copy10 / fCombatFlankingLocationGridSize;
-    int gx = inv_grid * a2->unk18;
-    int gy = inv_grid * a2->unk1C;
-    uint64_t v164 = v11 & 0xF;
-    uint32_t v33 = (((gx << 14) | (gy & 0x3FFF)) << 4) | (uint32_t)v164;
+    int gx = inv_grid * fromNode->unk18;
+    int gy = inv_grid * fromNode->unk1C;
+    uint64_t keyFlags = nodeFlags & 0xF;
+    uint32_t cellKey = (((gx << 14) | (gy & 0x3FFF)) << 4) | (uint32_t)keyFlags;
 
-    unsigned int v167 = 0;
-    BSCRC32_CRC_4Bytes(&v167, v33);
+    unsigned int cellHash = 0;
+    BSCRC32_CRC_4Bytes(&cellHash, cellKey);
 
-    char* v34 = (char*)a1->unk48;
-    uint8_t v35 = 0;
+    char* cellTable = (char*)policy->unk48;
+    uint8_t hasCell = 0;
     uint8_t found_val = 0;
-    if (v34) {
-        uint32_t mask = a1->unk2C - 1;
-        Struct_140899e80_v36* v36 = ARRAY_ELEMENT(Struct_140899e80_v36, v34, (size_t)(v167 & mask));
-        if (v36->unk08 != nullptr) {
-            while (v36->unk00 != v33) {
-                v36 = (Struct_140899e80_v36*)v36->unk08;
-                if ((char*)v36 == (char*)a1->unk38) {
+    if (cellTable) {
+        uint32_t mask = policy->unk2C - 1;
+        Struct_140899e80_v36* cellEntry = ARRAY_ELEMENT(Struct_140899e80_v36, cellTable, (size_t)(cellHash & mask));
+        if (cellEntry->unk08 != nullptr) {
+            while (cellEntry->unk00 != cellKey) {
+                cellEntry = (Struct_140899e80_v36*)cellEntry->unk08;
+                if ((char*)cellEntry == (char*)policy->unk38) {
                     goto not_found_1;
                 }
             }
-            found_val = v36->unk05;
-            v35 = 1;
+            found_val = cellEntry->unk05;
+            hasCell = 1;
         }
     }
 not_found_1:
-    uint32_t v38 = 0;
-    uint32_t v40 = v35 ? found_val : 0;
-    uint32_t v41 = 1;
-    if (v25 > v14) {
-        v40 = 1;
+    uint32_t offsetIndex = 0;
+    uint32_t isGoalMode = hasCell ? found_val : 0;
+    uint32_t offsetCount = 1;
+    if (clampedAngle > goalAngle) {
+        isGoalMode = 1;
     }
-    uint32_t v134 = v40;
+    uint32_t savedGoalMode = isGoalMode;
 
-    Struct_140899e80_v23* v42 = (Struct_140899e80_v23*)a1->unk18;
-    float v44 = v42->unk50 * fCombatFlankingGoalCheckDistanceMult;
-    float v43 = fCombatFlankingGoalCheckDistanceMax;
-    if (v44 <= v43) {
-        v43 = fsel_max(v44, fCombatFlankingGoalCheckDistanceMin);
+    Struct_140899e80_v23* flankSettings = (Struct_140899e80_v23*)policy->unk18;
+    float checkDistance = flankSettings->unk50 * fCombatFlankingGoalCheckDistanceMult;
+    float maxCheckDistance = fCombatFlankingGoalCheckDistanceMax;
+    if (checkDistance <= maxCheckDistance) {
+        maxCheckDistance = fsel_max(checkDistance, fCombatFlankingGoalCheckDistanceMin);
     }
 
     __m128 abs_mask = kMask_AllA;
@@ -645,88 +646,88 @@ not_found_1:
     float neg_pi = kFloat_Neg3p141593;
 
     char out_buf[0x110];  // src: GUESS (low) (scratch buffer passed to sub_14085efd0)
-    Struct_14085efd0* result_out = a3;  // src: GUESS (low) (output slot, reassigned from a3)
+    Struct_14085efd0* result_out = connections;  // src: GUESS (low) (output slot, reassigned from connections)
 
-    if ((uint8_t)v40 && dist_sq < (v43 * v43)) {
-        float r54 = v42->unk54;
-        bool v45 = (r54 * r54) > dist_sq;
-        *(uint8_t*)&v167 = v45 ? 1 : 0;
+    if ((uint8_t)isGoalMode && dist_sq < (maxCheckDistance * maxCheckDistance)) {
+        float innerRadius = flankSettings->unk54;
+        bool isInsideRadius = (innerRadius * innerRadius) > dist_sq;
+        *(uint8_t*)&cellHash = isInsideRadius ? 1 : 0;
 
-        float ang1 = NiPoint3_GetZAngleFromVector(&v151.x);
-        float v47 = (ang1 + pi) - v30;
-        if (v47 != 0.0f) {
-            if (v47 < 0.0f) {
-                if (v47 <= neg_pi) {
-                    v47 += two_pi;
+        float ang1 = NiPoint3_GetZAngleFromVector(&goalOffset.x);
+        float turnDelta = (ang1 + pi) - parentHeading;
+        if (turnDelta != 0.0f) {
+            if (turnDelta < 0.0f) {
+                if (turnDelta <= neg_pi) {
+                    turnDelta += two_pi;
                 }
             } else {
-                if (v47 > pi) {
-                    v47 = two_pi - v47;
+                if (turnDelta > pi) {
+                    turnDelta = two_pi - turnDelta;
                 }
             }
         }
-        float v48 = fabs_inline(v47, abs_mask);
-        if (v45 || v48 < (fCombatFlankingMaxTurnAngleGoal * kFloat_0p01745329)) {
-            Struct_140899e80_v53* v50 = (Struct_140899e80_v53*)a1->unk10;
-            float v161[12];
-            int v163[12];
-            if (v50 && v50->unk40 != 0) {
-                sub_1411b66b0((char*)v161, (char*)&a2->unk08);
-                GuardAb0 g161{v161};
+        float turnMagnitude = fabs_inline(turnDelta, abs_mask);
+        if (isInsideRadius || turnMagnitude < (fCombatFlankingMaxTurnAngleGoal * kFloat_0p01745329)) {
+            Struct_140899e80_v53* candidateList = (Struct_140899e80_v53*)policy->unk10;
+            float fromLocation[12];
+            int candidateLocation[12];
+            if (candidateList && candidateList->unk40 != 0) {
+                sub_1411b66b0((char*)fromLocation, (char*)&fromNode->unk08);
+                GuardAb0 fromLocationGuard{fromLocation};
 
-                uint32_t v51 = a1->unk10->unk40;
+                uint32_t candidateCount = policy->unk10->unk40;
                 // ONE stack object in retail (rbp-0x60): {allocator +0, data +8, capacity +0x10, size +0x18}
                 struct ScrapArrayFull {
                     ScrapArray a;
                     unsigned int size;
                 } v148full = {{nullptr, nullptr, 0}, 0};
                 static_assert(offsetof(ScrapArrayFull, size) == 0x18, "size");
-                ScrapArray& v148 = v148full.a;
-                unsigned int& v150 = v148full.size;
-                BSTArrayBase_ctor((char*)&v150);
+                ScrapArray& sortedCandidates = v148full.a;
+                unsigned int& sortedCount = v148full.size;
+                BSTArrayBase_ctor((char*)&sortedCount);
 
                 void* functor[2];
                 functor[0] = vtbl_1417efb40;
-                functor[1] = &v148;
-                BSTArrayBase_InitialReserve(&v150, (void***)functor, v51, 8);
+                functor[1] = &sortedCandidates;
+                BSTArrayBase_InitialReserve(&sortedCount, (void***)functor, candidateCount, 8);
                 functor[0] = vtbl_1417e1408;
 
-                uint32_t v52 = 0;
-                Struct_140899e80_v53* v53 = (Struct_140899e80_v53*)a1->unk10;
-                if (v53->unk40 > 0) {
+                uint32_t candidateIndex = 0;
+                Struct_140899e80_v53* candidateSource = (Struct_140899e80_v53*)policy->unk10;
+                if (candidateSource->unk40 > 0) {
                     do {
-                        char* v54 = (char*)v53->unk30;
-                        Struct_140899e80_elem* elem = ARRAY_ELEMENT(Struct_140899e80_elem, v54, (size_t)v52);
-                        float dz = elem->unk1C - a2->unk20;
-                        float dy = elem->unk18 - a2->unk1C;
-                        float dx = elem->unk14 - a2->unk18;
-                        float v56 = dx * dx + dy * dy + dz * dz;
+                        char* candidateArray = (char*)candidateSource->unk30;
+                        Struct_140899e80_elem* elem = ARRAY_ELEMENT(Struct_140899e80_elem, candidateArray, (size_t)candidateIndex);
+                        float dz = elem->unk1C - fromNode->unk20;
+                        float dy = elem->unk18 - fromNode->unk1C;
+                        float dx = elem->unk14 - fromNode->unk18;
+                        float candidateDistSq = dx * dx + dy * dy + dz * dz;
 
-                        uint32_t v57 = 0xFFFFFFFF;
-                        if (v150 == 0) {
-                            v57 = 0;
+                        uint32_t insertIndex = 0xFFFFFFFF;
+                        if (sortedCount == 0) {
+                            insertIndex = 0;
                         } else {
-                            int v58 = 0;
-                            int v59 = (int)v150 - 1;
-                            if (v59 >= 0) {
-                                while (v57 == 0xFFFFFFFF) {
-                                    int mid = v58 + ((v59 - v58) >> 1);
-                                    float v61 = ARRAY_ELEMENT(Struct_140899e80_data_el, v148.data, (size_t)mid)->unk00;
-                                    if (v56 > v61) {
-                                        v58 = mid + 1;
-                                    } else if (v61 <= v56) {
-                                        v57 = mid;
+                            int searchLow = 0;
+                            int searchHigh = (int)sortedCount - 1;
+                            if (searchHigh >= 0) {
+                                while (insertIndex == 0xFFFFFFFF) {
+                                    int mid = searchLow + ((searchHigh - searchLow) >> 1);
+                                    float probeDistSq = ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)mid)->unk00;
+                                    if (candidateDistSq > probeDistSq) {
+                                        searchLow = mid + 1;
+                                    } else if (probeDistSq <= candidateDistSq) {
+                                        insertIndex = mid;
                                     } else {
-                                        v59 = mid - 1;
+                                        searchHigh = mid - 1;
                                     }
-                                    if (v58 > v59) {
+                                    if (searchLow > searchHigh) {
                                         break;
                                     }
                                 }
                             }
-                            if (v57 == 0xFFFFFFFF) {
-                                v57 = v58;
-                                if (v58 == -1) {
+                            if (insertIndex == 0xFFFFFFFF) {
+                                insertIndex = searchLow;
+                                if (searchLow == -1) {
                                     goto skip_insert;
                                 }
                             }
@@ -734,101 +735,101 @@ not_found_1:
                         {
                             void* ins_func[2];
                             ins_func[0] = vtbl_1417efb40;
-                            ins_func[1] = &v148;
-                            bool ok = BSTArrayBase_InsertUninitialized(&v150, ins_func, v148.data, v148.cap, v57, 8);
+                            ins_func[1] = &sortedCandidates;
+                            bool ok = BSTArrayBase_InsertUninitialized(&sortedCount, ins_func, sortedCandidates.data, sortedCandidates.cap, insertIndex, 8);
                             ins_func[0] = vtbl_1417e1408;
                             if (ok) {
-                                ARRAY_ELEMENT(Struct_140899e80_data_el, v148.data, (size_t)v57)->unk00 = v56;
-                                *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, v148.data, (size_t)v57)->unk04 = v52;
+                                ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->unk00 = candidateDistSq;
+                                *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)insertIndex)->unk04 = candidateIndex;
                             }
                         }
                     skip_insert:
-                        ++v52;
-                        v53 = (Struct_140899e80_v53*)a1->unk10;
-                    } while (v52 < v53->unk40);
+                        ++candidateIndex;
+                        candidateSource = (Struct_140899e80_v53*)policy->unk10;
+                    } while (candidateIndex < candidateSource->unk40);
                 }
 
-                v7 = v168_saved;
-                v40 = v134;
-                v41 = 1;
+                goalY = v168_saved;
+                isGoalMode = savedGoalMode;
+                offsetCount = 1;
 
-                uint32_t v64 = 0;
-                if (v150 > 0) {
+                uint32_t sortedIndex = 0;
+                if (sortedCount > 0) {
                     float thresh_angle = kFloat_0p7853982;
                     while (true) {
-                        uint32_t v65 = *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, v148.data, (size_t)v64)->unk04;
-                        char* arr_base = a1->unk10->unk30;
-                        float* v66 = (float*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, arr_base, (size_t)v65);
+                        uint32_t candidateSlot = *(uint32_t*)&ARRAY_ELEMENT(Struct_140899e80_data_el, sortedCandidates.data, (size_t)sortedIndex)->unk04;
+                        char* arr_base = policy->unk10->unk30;
+                        float* candidatePos = (float*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, arr_base, (size_t)candidateSlot);
 
-                        Vec3 v162;
-                        v162.z = v143 - v66[7];
-                        v162.y = v7 - v66[6];
-                        v162.x = v6 - v66[5];
+                        Vec3 goalToCandidate;
+                        goalToCandidate.z = goalZSaved - candidatePos[7];
+                        goalToCandidate.y = goalY - candidatePos[6];
+                        goalToCandidate.x = goalX - candidatePos[5];
 
                         Vec3 v146_v;
-                        v146_v.z = v66[7] - a2->unk20;
-                        v146_v.y = v66[6] - a2->unk1C;
-                        v146_v.x = v66[5] - a2->unk18;
+                        v146_v.z = candidatePos[7] - fromNode->unk20;
+                        v146_v.y = candidatePos[6] - fromNode->unk1C;
+                        v146_v.x = candidatePos[5] - fromNode->unk18;
 
-                        float v72 = NiPoint3_GetZAngleFromVector(&v162.x);
-                        float v73 = NiPoint3_GetZAngleFromVector(&v146_v.x);
-                        float v74 = v73 - v72;
-                        if (v74 != 0.0f) {
-                            if (v74 < 0.0f) {
-                                if (v74 <= neg_pi) {
-                                    v74 += two_pi;
+                        float goalCandidateAngle = NiPoint3_GetZAngleFromVector(&goalToCandidate.x);
+                        float nodeCandidateAngle = NiPoint3_GetZAngleFromVector(&v146_v.x);
+                        float turnAngle = nodeCandidateAngle - goalCandidateAngle;
+                        if (turnAngle != 0.0f) {
+                            if (turnAngle < 0.0f) {
+                                if (turnAngle <= neg_pi) {
+                                    turnAngle += two_pi;
                                 }
                             } else {
-                                if (v74 > pi) {
-                                    v74 = two_pi - v74;
+                                if (turnAngle > pi) {
+                                    turnAngle = two_pi - turnAngle;
                                 }
                             }
                         }
-                        float v75 = fabs_inline(v74, abs_mask);
-                        if (*(uint8_t*)&v167 != 0 || v75 < thresh_angle) {
-                            BSPathingLocation_ctor_b6950((unsigned*)v163, (unsigned*)(v66 + 5), (long long)v161);
-                            if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)v163) &&
-                                BSPathingLocation_HasNavMeshData((char*)v163) &&
-                                CombatPathBuilder_CheckNavmeshPath(a1->unk50->builder, v161, v163) &&
-                                CombatTargetLocationSearch_ReserveGoalLocation((char*)a1->unk10, v65)) {
+                        float absTurn = fabs_inline(turnAngle, abs_mask);
+                        if (*(uint8_t*)&cellHash != 0 || absTurn < thresh_angle) {
+                            BSPathingLocation_ctor_b6950((unsigned*)candidateLocation, (unsigned*)(candidatePos + 5), (long long)fromLocation);
+                            if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)candidateLocation) &&
+                                BSPathingLocation_HasNavMeshData((char*)candidateLocation) &&
+                                CombatPathBuilder_CheckNavmeshPath(policy->unk50->builder, fromLocation, candidateLocation) &&
+                                CombatTargetLocationSearch_ReserveGoalLocation((char*)policy->unk10, candidateSlot)) {
                                 NavResult nr;
                                 nr.x = 0.0f;
                                 nr.y = 0.0f;
                                 nr.z = 0.0f;
-                                BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)v163, (long long*)&nr);
+                                BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)candidateLocation, (long long*)&nr);
 
-                                float v76 = v143;
-                                float v77 = v168_saved;
+                                float goalZCopy = goalZSaved;
+                                float goalYCopy = v168_saved;
                                 Vec3 diff_v;
-                                diff_v.z = v161[2] - v76;
-                                diff_v.y = v161[1] - v77;
-                                diff_v.x = v161[0] - v6;
+                                diff_v.z = fromLocation[2] - goalZCopy;
+                                diff_v.y = fromLocation[1] - goalYCopy;
+                                diff_v.x = fromLocation[0] - goalX;
 
-                                char* v78 = a1->unk10->unk30;
-                                float v79 = NiPoint3_GetUnclampedZAngleFromVector(&diff_v.x);
-                                Struct_140899e80_elem_ptr* elem_ptr = (Struct_140899e80_elem_ptr*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, v78, (size_t)v65);
-                                float v81 = v79 - elem_ptr->unk04;
-                                if (v81 != 0.0f) {
-                                    if (v81 < 0.0f) {
-                                        if (v81 <= neg_pi) {
-                                            v81 += two_pi;
+                                char* candidateBase = policy->unk10->unk30;
+                                float diffAngle = NiPoint3_GetUnclampedZAngleFromVector(&diff_v.x);
+                                Struct_140899e80_elem_ptr* elem_ptr = (Struct_140899e80_elem_ptr*)ARRAY_ELEMENT(Struct_140899e80_arr_base_el, candidateBase, (size_t)candidateSlot);
+                                float headingError = diffAngle - elem_ptr->unk04;
+                                if (headingError != 0.0f) {
+                                    if (headingError < 0.0f) {
+                                        if (headingError <= neg_pi) {
+                                            headingError += two_pi;
                                         }
                                     } else {
-                                        if (v81 > pi) {
-                                            v81 = two_pi - v81;
+                                        if (headingError > pi) {
+                                            headingError = two_pi - headingError;
                                         }
                                     }
                                 }
-                                if (fabs_inline(v81, abs_mask) < (elem_ptr->unk08 * kFloat_0p5_copy3)) {
+                                if (fabs_inline(headingError, abs_mask) < (elem_ptr->unk08 * kFloat_0p5_copy3)) {
                                     NiPoint3_Unitize(&diff_v.x);
-                                    float* v82 = (float*)a1->unk18;
-                                    float s = v82[21];
-                                    float nx = s * diff_v.x + v6;
-                                    float ny = s * diff_v.y + v77;
-                                    float nz = s * diff_v.z + v76;
-                                    v82[13] = nx;
-                                    v82[14] = ny;
-                                    v82[15] = nz;
+                                    float* stateOut = (float*)policy->unk18;
+                                    float s = stateOut[21];
+                                    float nx = s * diff_v.x + goalX;
+                                    float ny = s * diff_v.y + goalYCopy;
+                                    float nz = s * diff_v.z + goalZCopy;
+                                    stateOut[13] = nx;
+                                    stateOut[14] = ny;
+                                    stateOut[15] = nz;
                                 }
 
                                 OutLoc ol;
@@ -837,53 +838,53 @@ not_found_1:
                                 ol.x = nr.x;
                                 ol.y = nr.y;
                                 ol.z = nr.z;
-                                result_out = a3;
+                                result_out = connections;
                                 CombatNavmeshSearchT_AddNode_5efd0((char*)result_out, (char*)&ol, out_buf);
-                                crt_memset(&a1->unk50->unk78, 0, 0xA0);
-                                BSPathingLocation_dtor_b6ab0(v163);
-                                v40 = v134;
-                                v41 = 1;
+                                crt_memset(&policy->unk50->unk78, 0, 0xA0);
+                                BSPathingLocation_dtor_b6ab0(candidateLocation);
+                                isGoalMode = savedGoalMode;
+                                offsetCount = 1;
                                 break;
                             }
-                            BSPathingLocation_dtor_b6ab0(v163);
+                            BSPathingLocation_dtor_b6ab0(candidateLocation);
                         }
-                        ++v64;
-                        if (v64 >= v150) {
-                            v40 = v134;
-                            v41 = 1;
-                            result_out = a3;
+                        ++sortedIndex;
+                        if (sortedIndex >= sortedCount) {
+                            isGoalMode = savedGoalMode;
+                            offsetCount = 1;
+                            result_out = connections;
                             break;
                         }
-                        v7 = v168_saved;
+                        goalY = v168_saved;
                     }
                 } else {
-                    result_out = a3;
+                    result_out = connections;
                 }
 
-                if (v148.data) {
-                    BSScrapArrayAllocator_Deallocate(&v148);
-                    v150 = 0;
+                if (sortedCandidates.data) {
+                    BSScrapArrayAllocator_Deallocate(&sortedCandidates);
+                    sortedCount = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&v150);
-                g161.p = nullptr;
-                BSPathingLocation_dtor_b6ab0(v161);
-                v13 = v132_ptr;
+                BSTArrayBase_dtor_e0ca0(&sortedCount);
+                fromLocationGuard.p = nullptr;
+                BSPathingLocation_dtor_b6ab0(fromLocation);
+                parentNode = v132_ptr;
             } else {
-                sub_1411b66b0((char*)v163, (char*)&a2->unk08);
-                GuardAb0 g163{v163};
+                sub_1411b66b0((char*)candidateLocation, (char*)&fromNode->unk08);
+                GuardAb0 candidateLocationGuard{candidateLocation};
 
-                void* v87 = a1->unk50;
-                int v89 = CombatPathingGoalPolicyFlank_GetClassType();
-                Opaque_140899e80_v90* v90 = (Opaque_140899e80_v90*)((CombatNavmeshSearch*)v87)->GetGoalPolicy(v89);
-                sub_1411b66b0((char*)v161, (char*)v90);
+                void* navSearchBase = policy->unk50;
+                int policyClassId = CombatPathingGoalPolicyFlank_GetClassType();
+                Opaque_140899e80_v90* goalPolicy = (Opaque_140899e80_v90*)((CombatNavmeshSearch*)navSearchBase)->GetGoalPolicy(policyClassId);
+                sub_1411b66b0((char*)fromLocation, (char*)goalPolicy);
 
-                if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)v161) &&
-                    CombatNavmeshSearch_HasReachableNavmeshPath(a1->unk50->builder, (long long)v163, v161)) {
+                if (BSPathingLocation_ResolveNavMeshInfo_b70b0((char*)fromLocation) &&
+                    CombatNavmeshSearch_HasReachableNavmeshPath(policy->unk50->builder, (long long)candidateLocation, fromLocation)) {
                     NavResult nr;
                     nr.x = 0.0f;
                     nr.y = 0.0f;
                     nr.z = 0.0f;
-                    BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)v161, (long long*)&nr);
+                    BSPathingLocation_GetFastNavMeshTriLocation((unsigned*)fromLocation, (long long*)&nr);
 
                     OutLoc ol;
                     ol.a = nr.a;
@@ -891,81 +892,81 @@ not_found_1:
                     ol.x = nr.x;
                     ol.y = nr.y;
                     ol.z = nr.z;
-                    result_out = a3;
+                    result_out = connections;
                     CombatNavmeshSearchT_AddNode_5efd0((char*)result_out, (char*)&ol, out_buf);
-                    crt_memset(&a1->unk50->unk78, 0, 0xA0);
+                    crt_memset(&policy->unk50->unk78, 0, 0xA0);
                 } else {
-                    result_out = a3;
+                    result_out = connections;
                 }
-                BSPathingLocation_dtor_b6ab0(v161);
-                g163.p = nullptr;
-                BSPathingLocation_dtor_b6ab0(v163);
-                v13 = v132_ptr;
+                BSPathingLocation_dtor_b6ab0(fromLocation);
+                candidateLocationGuard.p = nullptr;
+                BSPathingLocation_dtor_b6ab0(candidateLocation);
+                parentNode = v132_ptr;
             }
         }
     }
 
     float deg_to_rad = kFloat_0p01745329;
     if (result_out->unk18 == 0) {
-        if ((uint8_t)v40 && dist_sq < (best_radius * best_radius)) {
+        if ((uint8_t)isGoalMode && dist_sq < (best_radius * best_radius)) {
             best_radius = fsqrt_inline(dist_sq);
         }
-        float* v91 = (float*)a1->unk18;
-        float v92 = (v135 * fCombatFlankingDirectionDistanceMult + kFloat_1_copy10) * (v91[20] - v91[21]);
+        float* flankState = (float*)policy->unk18;
+        float stepScale = (sideSign * fCombatFlankingDirectionDistanceMult + kFloat_1_copy10) * (flankState[20] - flankState[21]);
         __m128 sign_mask = kMask_AllS_copy3;
-        float v93 = fneg_inline(v151.z, sign_mask);
-        float v94 = fneg_inline(v151.y, sign_mask);
-        float v95 = fneg_inline(v151.x, sign_mask);
+        float dirZ = fneg_inline(goalOffset.z, sign_mask);
+        float dirY = fneg_inline(goalOffset.y, sign_mask);
+        float dirX = fneg_inline(goalOffset.x, sign_mask);
 
         Vec3 dir_vec;
-        dir_vec.x = v95;
-        dir_vec.y = v94;
-        dir_vec.z = v93;
+        dir_vec.x = dirX;
+        dir_vec.y = dirY;
+        dir_vec.z = dirZ;
 
         float neg_deg_to_rad = kFloat_Neg0p01745329;
-        if (!(uint8_t)v40) {
-            float v96 = v154.x;
-            float v97 = v154.y;
-            float v98 = v154.z;
-            float dist = fsqrt_inline(v96 * v96 + v97 * v97 + v98 * v98);
-            float v99 = fsel_max((dist - v91[21]) / v92, 0.0f);
+        if (!(uint8_t)isGoalMode) {
+            float originX = originOffset.x;
+            float originY = originOffset.y;
+            float originZ = originOffset.z;
+            float dist = fsqrt_inline(originX * originX + originY * originY + originZ * originZ);
+            float stepRatio = fsel_max((dist - flankState[21]) / stepScale, 0.0f);
 
-            float v100 = g_BSCubeMapCamera_SetFace_float_8;
-            float v101 = g_BSCubeMapCamera_SetFace_float_7;
-            float v102 = g_BSCubeMapCamera_SetFace_float_6;
-            if (v145) {
-                v100 = fneg_inline(v100, sign_mask);
-                v101 = fneg_inline(v101, sign_mask);
-                v102 = fneg_inline(v102, sign_mask);
+            float basisX = g_BSCubeMapCamera_SetFace_float_8;
+            float basisY = g_BSCubeMapCamera_SetFace_float_7;
+            float basisZ = g_BSCubeMapCamera_SetFace_float_6;
+            if (mirrorSide) {
+                basisX = fneg_inline(basisX, sign_mask);
+                basisY = fneg_inline(basisY, sign_mask);
+                basisZ = fneg_inline(basisZ, sign_mask);
             }
-            float v103 = v101 * v96 - v102 * v97;
-            float v104 = v102 * v98 - v100 * v96;
-            float v105 = v100 * v97 - v101 * v98;
+            float crossX = basisY * originX - basisZ * originY;
+            float crossY = basisZ * originZ - basisX * originX;
+            float crossZ = basisX * originY - basisY * originZ;
 
-            float rot_deg = v135 * fCombatFlankingDirectionRotateAngleOffset + fCombatFlankingRotateAngle;
-            float rot_scale = v145 ? deg_to_rad : kFloat_Neg0p01745329;
+            float rot_deg = sideSign * fCombatFlankingDirectionRotateAngleOffset + fCombatFlankingRotateAngle;
+            float rot_scale = mirrorSide ? deg_to_rad : kFloat_Neg0p01745329;
             __m128 sc = sincosf_a8050(rot_scale * rot_deg);
             float c_val = _mm_cvtss_f32(sc);
             float s_val = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
 
-            float bx = v91[10];
-            float by = v91[11];
-            float v109 = bx * c_val + by * s_val;
-            float v110 = bx * s_val - by * c_val;
+            float bx = flankState[10];
+            float by = flankState[11];
+            float rotatedX = bx * c_val + by * s_val;
+            float rotatedY = bx * s_val - by * c_val;
 
             float one = kFloat_1_copy10;
-            float v111 = (v25 / v136_f) * fsel_min(v99, one);
-            float v112;
-            if (v99 > one) {
-                v112 = fsel_min(v99 * v99 - one, one);
+            float blendWeight = (clampedAngle / v136_f) * fsel_min(stepRatio, one);
+            float overshoot;
+            if (stepRatio > one) {
+                overshoot = fsel_min(stepRatio * stepRatio - one, one);
             } else {
-                v112 = 0.0f;
+                overshoot = 0.0f;
             }
 
-            float inv_111 = one - v111;
-            v93 = v111 * v103 - v112 * v98;
-            v94 = (v111 * v104 + inv_111 * v109) - v112 * v97;
-            v95 = (v111 * v105 + inv_111 * v110) - v112 * v96;
+            float inv_111 = one - blendWeight;
+            dirZ = blendWeight * crossX - overshoot * originZ;
+            dirY = (blendWeight * crossY + inv_111 * rotatedX) - overshoot * originY;
+            dirX = (blendWeight * crossZ + inv_111 * rotatedY) - overshoot * originX;
 
             neg_deg_to_rad = kFloat_Neg0p01745329;
             two_pi = kFloat_6p283185;
@@ -973,27 +974,27 @@ not_found_1:
         }
 
         float one = kFloat_1_copy10;
-        float len = fsqrt_inline(v94 * v94 + v95 * v95 + v93 * v93);
-        float v116, v117, v118;
+        float len = fsqrt_inline(dirY * dirY + dirX * dirX + dirZ * dirZ);
+        float unitX, v117, v118;
         if (len > kFloat_1em6_copy2) {
             float inv_len = one / len;
-            v116 = v95 * inv_len;
-            v117 = v94 * inv_len;
-            v118 = v93 * inv_len;
+            unitX = dirX * inv_len;
+            v117 = dirY * inv_len;
+            v118 = dirZ * inv_len;
             dir_vec.z = v118;
         } else {
-            v116 = 0.0f;
+            unitX = 0.0f;
             v117 = 0.0f;
             v118 = 0.0f;
             dir_vec.z = 0.0f;
         }
         dir_vec.y = v117;
-        dir_vec.x = v116;
+        dir_vec.x = unitX;
 
         float neg_one = kFloat_Neg1;
-        float v119 = v144;
-        if (v119 < kFloat_Max) {
-            float ang_d = NiPoint3_GetZAngleFromVector(&dir_vec.x) - v119;
+        float turnBase = baseHeading;
+        if (turnBase < kFloat_Max) {
+            float ang_d = NiPoint3_GetZAngleFromVector(&dir_vec.x) - turnBase;
             float sign_d = 0.0f;
             if (ang_d != 0.0f) {
                 sign_d = kFloat_1_copy10;
@@ -1012,65 +1013,65 @@ not_found_1:
             }
             float max_ang = fCombatFlankingMaxTurnAngle * kFloat_0p01745329;
             if (fabs_inline(ang_d, kMask_AllA) > max_ang) {
-                __m128 sc = sincosf_a8050(max_ang * sign_d + v119);
-                v116 = _mm_cvtss_f32(sc);
+                __m128 sc = sincosf_a8050(max_ang * sign_d + turnBase);
+                unitX = _mm_cvtss_f32(sc);
                 v117 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-                dir_vec.x = v116;
+                dir_vec.x = unitX;
                 dir_vec.y = v117;
                 v118 = 0.0f;
                 dir_vec.z = 0.0f;
             } else {
                 v118 = dir_vec.z;
                 v117 = dir_vec.y;
-                v116 = dir_vec.x;
+                unitX = dir_vec.x;
             }
         }
 
         float rad_scale = kFloat_0p01745329;
-        if (v13 != 0) {
-            int count = (uint8_t)v40 ? iCombatFlankingAngleOffsetGoalCount : iCombatFlankingAngleOffsetCount;
-            v41 = count + 1;
+        if (parentNode != 0) {
+            int count = (uint8_t)isGoalMode ? iCombatFlankingAngleOffsetGoalCount : iCombatFlankingAngleOffsetCount;
+            offsetCount = count + 1;
         }
-        if (v41 != 0) {
+        if (offsetCount != 0) {
             while (true) {
-                if (v38 != 0) {
-                    float side = (v38 & 1) ? neg_one : kFloat_1_copy10;
-                    float step_val = (float)((v38 + 1) >> 1) * fCombatFlankingAngleOffset * side;
+                if (offsetIndex != 0) {
+                    float side = (offsetIndex & 1) ? neg_one : kFloat_1_copy10;
+                    float step_val = (float)((offsetIndex + 1) >> 1) * fCombatFlankingAngleOffset * side;
                     float max_step = fCombatFlankingAngleOffsetMax;
                     float min_step = fneg_inline(max_step, sign_mask);
                     if (step_val <= max_step) {
                         max_step = fsel_max(min_step, step_val);
                     }
-                    float s_rad = (v145 > 0) ? neg_deg_to_rad : rad_scale;
+                    float s_rad = (mirrorSide > 0) ? neg_deg_to_rad : rad_scale;
                     __m128 sc = sincosf_a8050(s_rad * max_step);
                     float c_val = _mm_cvtss_f32(sc);
                     float s_val = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-                    float nx = v116 * c_val + v117 * s_val;
-                    v116 = v116 * s_val - v117 * c_val;
+                    float nx = unitX * c_val + v117 * s_val;
+                    unitX = unitX * s_val - v117 * c_val;
                     v117 = nx;
                 }
 
                 Vec3 cand_pos;
-                cand_pos.z = v118 * best_radius + a2->unk20;
-                cand_pos.y = v117 * best_radius + a2->unk1C;
-                cand_pos.x = v116 * best_radius + a2->unk18;
+                cand_pos.z = v118 * best_radius + fromNode->unk20;
+                cand_pos.y = v117 * best_radius + fromNode->unk1C;
+                cand_pos.x = unitX * best_radius + fromNode->unk18;
 
                 float ig = kFloat_1_copy10 / fCombatFlankingLocationGridSize;
                 int cx = ig * cand_pos.x;
                 int cy = cand_pos.y * ig;
-                uint32_t cand_key = (((cx << 14) | (cy & 0x3FFF)) << 4) | (uint32_t)v164;
+                uint32_t cand_key = (((cx << 14) | (cy & 0x3FFF)) << 4) | (uint32_t)keyFlags;
                 uint32_t key_slot = cand_key;
                 unsigned int hash_out = 0;
                 BSCRC32_CRC_4Bytes(&hash_out, cand_key);
 
-                char* tbl = (char*)a1->unk48;
+                char* tbl = (char*)policy->unk48;
                 if (tbl) {
-                    uint32_t mask = a1->unk2C - 1;
+                    uint32_t mask = policy->unk2C - 1;
                     Struct_140899e80_node* node = ARRAY_ELEMENT(Struct_140899e80_node, tbl, (size_t)(hash_out & mask));
                     if (node->unk08 != 0) {
                         while (*(uint32_t*)node != cand_key) {
                             node = (Struct_140899e80_node*)*(char**)&node->unk08;
-                            if ((char*)node == (char*)a1->unk38) {
+                            if ((char*)node == (char*)policy->unk38) {
                                 goto try_cand;
                             }
                         }
@@ -1080,13 +1081,13 @@ not_found_1:
             try_cand: {
                 int v163_c[12];
                 float v161_c[12];
-                sub_1411b66b0((char*)v163_c, (char*)&a2->unk08);
+                sub_1411b66b0((char*)v163_c, (char*)&fromNode->unk08);
                 GuardAb0 g163_c{v163_c};
                 BSPathingLocation_ctor_b65c0(v161_c);
                 GuardAb0 g161_c{v161_c};
 
                 if (CombatUtilities_CheckPathingLineOfSight((char*)v163_c, (long long)&cand_pos, (long long)v161_c) &&
-                    CombatPathBuilder_CheckNavmeshPath(a1->unk50->builder, v163_c, v161_c)) {
+                    CombatPathBuilder_CheckNavmeshPath(policy->unk50->builder, v163_c, v161_c)) {
                     NavResult nr;
                     nr.x = 0.0f;
                     nr.y = 0.0f;
@@ -1099,22 +1100,22 @@ not_found_1:
                     ol.x = nr.x;
                     ol.y = nr.y;
                     ol.z = nr.z;
-                    CombatNavmeshSearchT_AddNode_5efd0((char*)a3, (char*)&ol, out_buf);
+                    CombatNavmeshSearchT_AddNode_5efd0((char*)connections, (char*)&ol, out_buf);
 
                     uint8_t flags[4];
-                    flags[0] = v38;
-                    flags[1] = v40;
-                    BSTScatterTable_Insert_9c160(&a1->unk28, &key_slot, flags, &v167);
+                    flags[0] = offsetIndex;
+                    flags[1] = isGoalMode;
+                    BSTScatterTable_Insert_9c160(&policy->unk28, &key_slot, flags, &cellHash);
                 }
             }
             next_iter:
-                ++v38;
-                if (v38 >= v41) {
+                ++offsetIndex;
+                if (offsetIndex >= offsetCount) {
                     break;
                 }
                 v118 = dir_vec.z;
                 v117 = dir_vec.y;
-                v116 = dir_vec.x;
+                unitX = dir_vec.x;
                 rad_scale = kFloat_0p01745329;
             }
         }

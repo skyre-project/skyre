@@ -24,21 +24,21 @@ struct TagScope {
 };
 }
 
-extern "C" bool sub_14061f310(NiBinaryStream* a1, BGSLoadGameBuffer* a2) throw(...) {
+extern "C" bool sub_14061f310(NiBinaryStream* saveStream /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) throw(...) {
     TagScope scope(0x5B);
 
-    ((NiFile*)a1)->seek_6(0, kInt32_0);
+    ((NiFile*)saveStream)->seek_6(0, kInt32_0);
 
     char buf[0x104];
     memset(buf, 0, sizeof(buf));
 
     unsigned int len = strlen(pSaveGameHeaderString);
     int count = 1;
-    *(int*)&a1->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))a1->_readFn))((char*)a1, buf, len, &count, 1);
+    *(int*)&saveStream->_absoluteCurrentPos += (((int (*)(char*, char*, unsigned int, int*, int))saveStream->_readFn))((char*)saveStream, buf, len, &count, 1);
 
     bool match = (strcmp(buf, pSaveGameHeaderString) == 0);
     if (match) {
-        a2->Load(a1);
+        loadBuffer->Load(saveStream);
     }
     return match;
 }

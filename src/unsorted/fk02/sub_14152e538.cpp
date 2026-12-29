@@ -3,6 +3,6 @@
 #include "types/BSBloodSplatterShader.h"
 #include "skd_derived.h"
 
-extern "C" BSBloodSplatterShader* sub_14152e538(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSBloodSplatterShader*)SKD_DERIVED(BSBloodSplatterShader, a1)->DeletingDtor(a2);
+extern "C" BSBloodSplatterShader* sub_14152e538(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSBloodSplatterShader*)SKD_DERIVED(BSBloodSplatterShader, subobject)->DeletingDtor(deleteFlags);
 }

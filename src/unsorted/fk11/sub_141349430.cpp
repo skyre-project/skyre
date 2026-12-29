@@ -47,17 +47,17 @@ static_assert(sizeof(Struct_141349430_strDst) == 0x18, "Struct_141349430_strDst 
 extern "C" void* std_vector_Emplace_reallocate_44a70(void* a1, void* a2, const void* a3);  // 141344a70
 extern "C" void FixedString_Append_47460(void* a1, const char* a2, unsigned long long a3);  // 141347460
 
-extern "C" void sub_141349430(Struct_141349430_a1* a1, Struct_141349430_a2* a2) {
-    Struct_141349430_end* end = (Struct_141349430_end*)a1->unk08;
-    if (a1->unk10 != (long long)end) {
-        *(uint32_t*)end = a2->unk00;
-        end->unk08 = a2->unk08;
+extern "C" void sub_141349430(Struct_141349430_a1* list /* src: GUESS (low) */, Struct_141349430_a2* entry /* src: GUESS (low) */) {
+    Struct_141349430_end* end = (Struct_141349430_end*)list->unk08;
+    if (list->unk10 != (long long)end) {
+        *(uint32_t*)end = entry->unk00;
+        end->unk08 = entry->unk08;
         Struct_141349430_strDst* strDst = (Struct_141349430_strDst*)((long long)end + 0x10);
         strDst->unk08 = 0;
         strDst->unk10 = 0;
-        FixedString_Append_47460(strDst, (const char*)((long long)a2 + 0x20), a2->unk18);
-        a1->unk08 += 0x218;
+        FixedString_Append_47460(strDst, (const char*)((long long)entry + 0x20), entry->unk18);
+        list->unk08 += 0x218;
     } else {
-        std_vector_Emplace_reallocate_44a70(a1, end, a2);
+        std_vector_Emplace_reallocate_44a70(list, end, entry);
     }
 }

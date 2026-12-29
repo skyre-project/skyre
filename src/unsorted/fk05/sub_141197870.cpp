@@ -18,11 +18,12 @@ struct JmpBufBlock {
 };
 }
 
-extern "C" void sub_141197870(Struct_141197870* png, PngInfo* info, PngInfo* end_info, __int64 a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141197870(Struct_141197870* png, PngInfo* info, PngInfo* end_info, __int64 allocTag /* src: GUESS (low) */) {
     if (info)
-        png_info_destroy(png, info, end_info, a4);
+        png_info_destroy(png, info, end_info, allocTag);
     if (end_info)
-        png_info_destroy(png, end_info, end_info, a4);
+        png_info_destroy(png, end_info, end_info, allocTag);
 
     png_free(png, png->unk1B0);
     png_free(png, png->unk438);
@@ -70,16 +71,16 @@ extern "C" void sub_141197870(Struct_141197870* png, PngInfo* info, PngInfo* end
     png_free(png, png->unk380);
 
     JmpBufBlock saved_jmpbuf = *(JmpBufBlock*)png;
-    uint64_t f100 = png->unk100;
-    uint64_t f108 = png->unk108;
-    uint64_t f110 = png->unk110;
-    uint64_t f430 = (uint64_t)png->unk430;
+    uint64_t savedFirst = png->unk100;
+    uint64_t savedSecond = png->unk108;
+    uint64_t savedThird = png->unk110;
+    uint64_t savedLast = (uint64_t)png->unk430;
 
     memset(png, 0, 0x490);
 
-    png->unk100 = f100;
-    png->unk108 = f108;
-    png->unk110 = f110;
-    *(uint64_t*)&png->unk430 = f430;
+    png->unk100 = savedFirst;
+    png->unk108 = savedSecond;
+    png->unk110 = savedThird;
+    *(uint64_t*)&png->unk430 = savedLast;
     *(JmpBufBlock*)png = saved_jmpbuf;
 }

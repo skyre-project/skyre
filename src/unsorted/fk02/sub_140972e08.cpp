@@ -3,6 +3,6 @@
 #include "types/RaceSexMenu.h"
 #include "skd_derived.h"
 
-extern "C" RaceSexMenu* sub_140972e08(MenuEventHandler* a1, char a2) {
-    return (RaceSexMenu*)SKD_DERIVED(RaceSexMenu, a1)->DeletingDtor(a2);
+extern "C" RaceSexMenu* sub_140972e08(MenuEventHandler* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (RaceSexMenu*)SKD_DERIVED(RaceSexMenu, subobject)->DeletingDtor(deleteFlags);
 }

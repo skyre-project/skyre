@@ -79,9 +79,9 @@ struct TokenRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_14135ce50(void** a1, Struct_14135ce50_a2* a2) {
+extern "C" __int64 sub_14135ce50(void** client /* src: GUESS (medium) */, Struct_14135ce50_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_14135ce50_s* s = (Struct_14135ce50_s*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_14135ce50_s* s = (Struct_14135ce50_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr512 buf;
     unsigned long long curLen = 0;
@@ -134,8 +134,8 @@ extern "C" __int64 sub_14135ce50(void** a1, Struct_14135ce50_a2* a2) {
     }
 
     TokenRecord rec;
-    rec.f0 = a2->unk0C;
-    rec.f4 = a2->unk10;
+    rec.f0 = reply->unk0C;
+    rec.f4 = reply->unk10;
     rec.s1.len = 0;
     rec.s1.data[0] = 0;
     FixedString_Append_8baf0(&rec.s1, buf.data, curLen);
@@ -143,7 +143,7 @@ extern "C" __int64 sub_14135ce50(void** a1, Struct_14135ce50_a2* a2) {
     rec.s2.len = 0;
     rec.s2.data[0] = 0;
 
-    Struct_14135ce50_dst* dst = (Struct_14135ce50_dst*)a1[0x4605];
+    Struct_14135ce50_dst* dst = (Struct_14135ce50_dst*)client[0x4605];
     dst->unk98 = rec.f0;
     dst->unk9C = rec.f4;
 
@@ -159,8 +159,8 @@ extern "C" __int64 sub_14135ce50(void** a1, Struct_14135ce50_a2* a2) {
     dstS2->data[0] = 0;
     FixedString_Append_8baf0(dstS2, rec.s2.data, rec.s2.len);
 
-    Struct_14135ce50_vtbl* vtbl = (Struct_14135ce50_vtbl*)a1[0];
+    Struct_14135ce50_vtbl* vtbl = (Struct_14135ce50_vtbl*)client[0];
     __int64 r = (((long long (*)(void**, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void**, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void**, long long))vtbl->unk30))(client, r);
 }

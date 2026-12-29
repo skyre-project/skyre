@@ -4,6 +4,6 @@
 #include "global_names.h"  // global names
 extern "C" float DAT_1420a2a88;
 
-extern "C" unsigned int sub_14083ca20(const CombatInventoryItemMagicT* a1) {
-    return (fCombatMagicTacticalDuration <= *(const float*)((const char*)a1 + 0x38)) ? 4u : 0u;
+extern "C" unsigned int sub_14083ca20(const CombatInventoryItemMagicT* item /* src: GUESS (medium) */) {
+    return (fCombatMagicTacticalDuration <= *(const float*)((const char*)item + 0x38)) ? 4u : 0u;
 }

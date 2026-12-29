@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_141124950_a1) == 0x30, "Struct_141124950_a1 layout")
 
 extern "C" void hkSemaphoreBusyWait_release_Thunk(void*, void*);  // 140c03c60
 
-extern "C" void sub_141124950(Struct_141124950_a1* a1) {
-    volatile long* counter = (volatile long*)a1->unk28;
+extern "C" void sub_141124950(Struct_141124950_a1* syncHolder /* src: GUESS (low) */) {
+    volatile long* counter = (volatile long*)syncHolder->unk28;
     if (counter)
         _InterlockedExchangeAdd(counter, 1);
 
-    __int64 syncObj = a1->unk10;
+    __int64 syncObj = syncHolder->unk10;
     if (syncObj)
         ((void (*)(__int64, int))hkSemaphoreBusyWait_release_Thunk)(syncObj, 1);
 }

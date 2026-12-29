@@ -3,6 +3,6 @@
 #include "types/BSWaterShader.h"
 #include "skd_derived.h"
 
-extern "C" BSWaterShader* sub_14154f9b8(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSWaterShader*)(SKD_DERIVED(BSWaterShader, a1)->DeletingDtor(a2));
+extern "C" BSWaterShader* sub_14154f9b8(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSWaterShader*)(SKD_DERIVED(BSWaterShader, subobject)->DeletingDtor(deleteFlags));
 }

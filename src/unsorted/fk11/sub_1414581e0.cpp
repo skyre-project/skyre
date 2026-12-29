@@ -64,8 +64,8 @@ struct RangeGuard {
 
 }  // namespace
 
-extern "C" Elem* sub_1414581e0(Opaque_1414581e0_a1* a1, const Elem* first, const Elem* last, Elem* dst) {
-    RangeGuard guard(dst, (void*)a1);
+extern "C" Elem* sub_1414581e0(Opaque_1414581e0_a1* allocator /* src: GUESS (medium) */, const Elem* first, const Elem* last, Elem* dst) {
+    RangeGuard guard(dst, (void*)allocator);
     for (; first != last; ++first) {
         ::new ((void*)guard.cur) FullElem(*first);
         ++guard.cur;

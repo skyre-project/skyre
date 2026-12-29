@@ -180,8 +180,8 @@ struct ObjectPtr {
 
 }  // namespace
 
-extern "C" void sub_1414a0170(Struct_14149e920* a1, Struct_1414a0170_a2* a2, BSScript__ErrorLogger* a3) {
-    BSScript_Stack_DumpBaseDebugInfo(a1, a3);
+extern "C" void sub_1414a0170(Struct_14149e920* stack /* src: GUESS (low) */, Struct_1414a0170_a2* request /* src: GUESS (low) */, BSScript__ErrorLogger* logger /* src: GUESS (low) */) {
+    BSScript_Stack_DumpBaseDebugInfo(stack, logger);
 
     unsigned unkInt = 0;
     TypeInfoPtr ti;
@@ -192,7 +192,7 @@ extern "C" void sub_1414a0170(Struct_14149e920* a1, Struct_1414a0170_a2* a2, BSS
     char msg[0x400];
     char paramBuf[0x400];
 
-    Struct_1414a0170_task* task = a2->unk00;
+    Struct_1414a0170_task* task = request->unk00;
     if (task) {
         typedef bool (*GetInfoFn)(void*, unsigned*, TypeInfoPtr*, FixedStr*, ScriptVar*, ScrapVarArray*);
         GetInfoFn fn = *(GetInfoFn*)(task->unk00)->unk08;
@@ -218,12 +218,12 @@ extern "C" void sub_1414a0170(Struct_14149e920* a1, Struct_1414a0170_a2* a2, BSS
             }
             strcat_s(msg, 0x400, fnName.s);
             strcat_s(msg, 0x400, "() - (requested call)");
-            a3->RecordError(msg, 0);
+            logger->RecordError(msg, 0);
 
             for (unsigned i = 0; i < args.size; ++i) {
                 BSScript_Variable_CastToString((unsigned*)&args.data[i], paramBuf, 0x3E2, 1, 0);
                 crt_sprintf_s_18990(msg, 0x400, "\t\t\t[param %d]: %s", i, paramBuf);
-                a3->RecordError(msg, 0);
+                logger->RecordError(msg, 0);
             }
         }
     }

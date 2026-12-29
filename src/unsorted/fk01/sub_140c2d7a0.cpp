@@ -71,13 +71,13 @@ struct ConeData {
 
 }  // namespace
 
-extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* a1, const ConeData* a2, const Vec4* a3, Vec4* a4) {
-    const Vec4* basis = (const Vec4*)a1->unk68;
-    float tanA = a2->tanA;
-    Vec4 origin = a2->origin;
-    Vec4 diff = a3->sub(origin);
-    Vec4 axis = a2->axis;
-    float blend = a2->blend;
+extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* frames /* src: GUESS (low) */, const ConeData* coneParams /* src: GUESS (low) */, const Vec4* point /* src: GUESS (low) */, Vec4* result /* src: GUESS (low) */) {
+    const Vec4* basis = (const Vec4*)frames->unk68;
+    float tanA = coneParams->tanA;
+    Vec4 origin = coneParams->origin;
+    Vec4 diff = point->sub(origin);
+    Vec4 axis = coneParams->axis;
+    float blend = coneParams->blend;
 
     __m128 d_splat = axis.dot3_splat(diff);
     float diffLenSq = diff.dot3_spilled(diff);
@@ -88,7 +88,7 @@ extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* a1, const ConeData* a2, const
     _mm_store_ss(&dSq, _mm_mul_ps(d_splat, d_splat));
 
     float sideDot = basis[3].dot3_spilled(proj);
-    float extraTan = (sideDot > 0.0f) ? a2->tanPos : a2->tanNeg;
+    float extraTan = (sideDot > 0.0f) ? coneParams->tanPos : coneParams->tanNeg;
 
     float curLenSq;
     if (extraTan > 0.0f) {
@@ -108,7 +108,7 @@ extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* a1, const ConeData* a2, const
         float sumTan = extraTan + tanA;
         if ((sumTan * sumTan) * dSq >= ((curLenSq - (orthoDist * orthoDist)) - dSq)) {
             if (orthoDist == 0.0f) {
-                *a4 = origin;
+                *result = origin;
                 return;
             }
             proj = ortho.scale(orthoDist);
@@ -116,7 +116,7 @@ extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* a1, const ConeData* a2, const
     } else {
         curLenSq = diffLenSq;
         if (((tanA * tanA) + 1.0f) * dSq >= curLenSq) {
-            *a4 = origin;
+            *result = origin;
             return;
         }
     }
@@ -132,5 +132,5 @@ extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* a1, const ConeData* a2, const
         }
     }
 
-    *a4 = origin.add(proj);
+    *result = origin.add(proj);
 }

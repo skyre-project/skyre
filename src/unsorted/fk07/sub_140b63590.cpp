@@ -3,11 +3,11 @@
 #include "types/hkpHingeConstraintData.h"
 #include <stdint.h>
 
-extern "C" uint64_t sub_140b63590(hkpHingeConstraintData* a1, float a2) {
-    if (a2 < 0.0f) {
-        a1->atoms.ballSocket.inertiaStabilizationFactor = 0.0f;
+extern "C" uint64_t sub_140b63590(hkpHingeConstraintData* constraint /* src: GUESS (medium) */, float factor /* src: GUESS (medium) */) {
+    if (factor < 0.0f) {
+        constraint->atoms.ballSocket.inertiaStabilizationFactor = 0.0f;
         return 0;
     }
-    a1->atoms.ballSocket.inertiaStabilizationFactor = (a2 > 1.0f) ? 1.0f : a2;
+    constraint->atoms.ballSocket.inertiaStabilizationFactor = (factor > 1.0f) ? 1.0f : factor;
     return 0;
 }

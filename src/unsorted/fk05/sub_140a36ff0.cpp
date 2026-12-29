@@ -33,46 +33,47 @@ struct Variant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a36ff0(NativeFunction2* a1, unsigned* a2, s64 a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int idx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned int count = a6->size;
-    long long arg0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140a36ff0(NativeFunction2* nativeFunction /* src: GUESS (low) */, unsigned* baseVar /* src: GUESS (low) */, s64 vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariable /* src: GUESS (low) */, BSScript__StackFrame* frame /* src: GUESS (low) */) {
+    unsigned int idx = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    unsigned int count = frame->size;
+    long long factionObject;
     if (count) {
-        unsigned* v = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, idx);
-        arg0 = BSScript_TypeTraits_TESFaction_ExtractFromVariable(v);
-        count = a6->size;
+        unsigned* v = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, 0, idx);
+        factionObject = BSScript_TypeTraits_TESFaction_ExtractFromVariable(v);
+        count = frame->size;
     } else {
-        arg0 = 0;
+        factionObject = 0;
     }
 
-    int arg1;
+    int intArgument;
     if (count > 1) {
-        unsigned* v = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)1, idx);
+        unsigned* v = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, idx);
         unsigned t = v[0];
         if (t >= 0x10) {
             bool isObjArr = (t - 0xB) <= 4 || (t & 1) != 0;
             t = isObjArr ? 0xB : 1;
         }
         if (t == 3)
-            arg1 = v[2];
+            intArgument = v[2];
         else
-            arg1 = 0;
+            intArgument = 0;
     } else {
-        arg1 = 0;
+        intArgument = 0;
     }
 
     typedef void (*Callback)(long long, unsigned int, long long, long long, int);
-    Callback fn = (Callback)a1->stub;  // src: GUESS (confidence: low) (read off the code: member NativeFunction2)
+    Callback fn = (Callback)nativeFunction->stub;  // src: GUESS (confidence: low) (read off the code: member NativeFunction2)
     bool res = true;
-    long long selfObj = BSScript_TypeTraits_TESFaction_ExtractFromVariable(a2);
+    long long selfObj = BSScript_TypeTraits_TESFaction_ExtractFromVariable(baseVar);
     if (selfObj)
-        fn(a3, a4, selfObj, arg0, arg1);
+        fn(vm, stackId, selfObj, factionObject, intArgument);
     else
         res = false;
 
     {
         Variant tmp((unsigned long long*)BSScript_GetNoneVariable());
-        BSScript_Variable_Assign(a5, &tmp);
+        BSScript_Variable_Assign(outVariable, &tmp);
     }
 
     return (unsigned int)(bool)(res);

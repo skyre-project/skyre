@@ -24,8 +24,8 @@ struct Struct_1407232d0_p {
 static_assert(sizeof(Struct_1407232d0_p) == 0x288, "Struct_1407232d0_p layout");
 }
 
-extern "C" void* sub_1407232d0(Struct_1407232d0_a1* a1) {
-    Struct_1407232d0_p* p = a1->unk08;
+extern "C" void* sub_1407232d0(Struct_1407232d0_a1* holder /* src: GUESS (low) */) {
+    Struct_1407232d0_p* p = holder->unk08;
     if (p)
         return p->unk280;
     return 0;

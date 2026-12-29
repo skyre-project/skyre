@@ -7,12 +7,12 @@ extern "C" long long hkpMoppCodeGenerator_addCommand16(void* a1, char a2, short 
 extern "C" long long hkpMoppCodeGenerator_addCommand32(void* a1, char a2, int a3);  // 14112ebf0
 extern "C" long long hkpMoppCodeGenerator_addCommand8(void* self, char a2, char a3);  // 14112ecf0
 
-extern "C" __int64 sub_14112e540(Struct_14112c2d0* object /* src: GUESS (low) */, int a2, int a3) {
-    if (a3 >= 0) {
-        if (a3 < 0x100)
-            return hkpMoppCodeGenerator_addCommand8(object->unk20, a2 + 0x60, a3);
-        if (a3 < 0x10000)
-            return hkpMoppCodeGenerator_addCommand16(object->unk20, a2 + 0x64, a3);
+extern "C" __int64 sub_14112e540(Struct_14112c2d0* object /* src: GUESS (low) */, int cmdBase /* src: GUESS (low) */, int value /* src: GUESS (low) */) {
+    if (value >= 0) {
+        if (value < 0x100)
+            return hkpMoppCodeGenerator_addCommand8(object->unk20, cmdBase + 0x60, value);
+        if (value < 0x10000)
+            return hkpMoppCodeGenerator_addCommand16(object->unk20, cmdBase + 0x64, value);
     }
-    return hkpMoppCodeGenerator_addCommand32(object->unk20, a2 + 0x68, a3);
+    return hkpMoppCodeGenerator_addCommand32(object->unk20, cmdBase + 0x68, value);
 }

@@ -140,44 +140,44 @@ typedef void(__fastcall* GetClosestPointsFn)(void*, void*, void*, void*);
 }  // namespace
 
 extern "C" hkpMouseSpringAction* sub_140b99a40(
-    hkpMouseSpringAction* a1,
-    const __m128* a2,
-    const __m128* a3,
-    float a4,
-    float a5,
-    float a6,
-    Struct_140b99a40_a7* a7,
-    const HkArrayVoid* a8) {
-    hkpUnaryAction_ctor(a1, (char*)a7, nullptr);
-    ((*(void**)a1)) = vtbl_1419f6a78;
-    *(__m128*)&a1->positionInRbLocal = *a2;
-    *(__m128*)&a1->mousePositionInWorld = *a3;
-    a1->objectDamping = a6;
-    a1->springDamping = a4;
-    a1->springElasticity = a5;
-    a1->applyCallbacks.data = nullptr;
-    a1->applyCallbacks.size = 0;
-    a1->applyCallbacks.capacityAndFlags = 0x80000000;
-    a1->maxRelativeForce = 250.0f;
+    hkpMouseSpringAction* springAction /* src: GUESS (low) */,
+    const __m128* pivotLocal /* src: GUESS (low) */,
+    const __m128* mouseWorld /* src: GUESS (low) */,
+    float springDampingIn /* src: GUESS (low) */,
+    float springElasticityIn /* src: GUESS (low) */,
+    float objectDampingIn /* src: GUESS (low) */,
+    Struct_140b99a40_a7* ownerData /* src: GUESS (low) */,
+    const HkArrayVoid* callbackList /* src: GUESS (low) */) {
+    hkpUnaryAction_ctor(springAction, (char*)ownerData, nullptr);
+    ((*(void**)springAction)) = vtbl_1419f6a78;
+    *(__m128*)&springAction->positionInRbLocal = *pivotLocal;
+    *(__m128*)&springAction->mousePositionInWorld = *mouseWorld;
+    springAction->objectDamping = objectDampingIn;
+    springAction->springDamping = springDampingIn;
+    springAction->springElasticity = springElasticityIn;
+    springAction->applyCallbacks.data = nullptr;
+    springAction->applyCallbacks.size = 0;
+    springAction->applyCallbacks.capacityAndFlags = 0x80000000;
+    springAction->maxRelativeForce = 250.0f;
 
-    if (a8) {
-        int32_t capFlags = a1->applyCallbacks.capacityAndFlags;
-        if ((capFlags & 0x3fffffff) < a8->m_size) {
+    if (callbackList) {
+        int32_t capFlags = springAction->applyCallbacks.capacityAndFlags;
+        if ((capFlags & 0x3fffffff) < callbackList->m_size) {
             if (capFlags >= 0) {
                 typedef void (*FreeFn)(void*, void*, uint32_t);
                 (*(FreeFn*)((Struct_140b99a40_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(&hkContainerHeapAllocator_s_alloc, nullptr, (capFlags & 0x3fffffff) * 8);
             }
-            int32_t reqBytes = a8->m_size * 8;
-            *(int32_t*)&a5 = reqBytes;
+            int32_t reqBytes = callbackList->m_size * 8;
+            *(int32_t*)&springElasticityIn = reqBytes;
             typedef uint64_t* (*AllocFn)(void*, int32_t*);
-            a1->applyCallbacks.data = (*(AllocFn*)((Struct_140b99a40_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, (int32_t*)&a5);
-            a1->applyCallbacks.capacityAndFlags = (*(int32_t*)&a5) / 8;
+            springAction->applyCallbacks.data = (*(AllocFn*)((Struct_140b99a40_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(&hkContainerHeapAllocator_s_alloc, (int32_t*)&springElasticityIn);
+            springAction->applyCallbacks.capacityAndFlags = (*(int32_t*)&springElasticityIn) / 8;
         }
-        int64_t count = a8->m_size;
+        int64_t count = callbackList->m_size;
         ptrdiff_t i = 0;
-        uint64_t* dst = (uint64_t*)a1->applyCallbacks.data;
-        a1->applyCallbacks.size = count;
-        Opaque_140b99a40_src* src = (Opaque_140b99a40_src*)a8->m_data;
+        uint64_t* dst = (uint64_t*)springAction->applyCallbacks.data;
+        springAction->applyCallbacks.size = count;
+        Opaque_140b99a40_src* src = (Opaque_140b99a40_src*)callbackList->m_data;
         if ((int32_t)count > 0) {
             ptrdiff_t diff = (char*)src - (char*)dst;
             do {
@@ -188,8 +188,8 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         }
     }
 
-    Struct_140b99a40_world* world = (Struct_140b99a40_world*)a7->unk10;
-    a1->shapeKey = 0xffffffff;
+    Struct_140b99a40_world* world = (Struct_140b99a40_world*)ownerData->unk10;
+    springAction->shapeKey = 0xffffffff;
     if (world) {
         SphereShapeLocal sphere;
         hkpSphereShape_ctor((char*)&sphere, kFloat_1_copy10);
@@ -199,7 +199,7 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         xf.col0 = ident[0];
         xf.col1 = ident[1];
         xf.col2 = ident[2];
-        xf.col3 = *a3;
+        xf.col3 = *mouseWorld;
 
         CollidableLocal coll;
         coll.m_shape = &sphere;
@@ -216,7 +216,7 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         char* disp = (char*)world->unkD8;
         coll.m_allowedPenetrationDepth = kFloat_Neg1;
         coll.m_broadPhaseHandle_ownerOffset = (char*)&coll - (char*)&coll.m_broadPhaseHandle_id;
-        Struct_140b99a40_bodyColl* bodyColl = (Struct_140b99a40_bodyColl*)a7->unk20;
+        Struct_140b99a40_bodyColl* bodyColl = (Struct_140b99a40_bodyColl*)ownerData->unk20;
         coll.m_forceCollideOntoPpu = 8;
         coll.m_shapeSizeOnSpu = 0;
 
@@ -244,12 +244,12 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         collector.f2C = 0x7f7fffee;
         collector.m_earlyOutDistance = 0x7f7fffee;
 
-        fn(&coll, &a7->unk20, &input, &collector);
+        fn(&coll, &ownerData->unk20, &input, &collector);
         if (collector.m_rootCollidable != 0) {
-            a1->shapeKey = collector.m_shapeKey;
+            springAction->shapeKey = collector.m_shapeKey;
         }
     }
 
-    hkStringPtr_ctor_a77f0((unsigned long long*)&a1->name, (unsigned long long)str_1420c4758, 0);
-    return a1;
+    hkStringPtr_ctor_a77f0((unsigned long long*)&springAction->name, (unsigned long long)str_1420c4758, 0);
+    return springAction;
 }

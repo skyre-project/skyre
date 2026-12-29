@@ -26,10 +26,10 @@ struct Struct_1415f5880_a3 {
 static_assert(sizeof(Struct_1415f5880_a3) == 0x18, "Struct_1415f5880_a3 layout");
 }
 
-extern "C" bool sub_1415f5880(Struct_1415f5880_a1* object /* src: GUESS (low) */, const float* a2, Struct_1415f5880_a3* out /* src: GUESS (medium) */) {
-    float x = a2[0];
+extern "C" bool sub_1415f5880(Struct_1415f5880_a1* object /* src: GUESS (low) */, const float* point /* src: GUESS (medium) */, Struct_1415f5880_a3* out /* src: GUESS (medium) */) {
+    float x = point[0];
     if (x <= *(const float*)&object->unk14 && x >= *(const float*)&object->unk0C) {
-        float y = a2[1];
+        float y = point[1];
         if (y <= *(const float*)&object->unk18 && y >= *(const float*)&object->unk10) {
             out->unk00 = object;
             out->unk14 = object->unk50;

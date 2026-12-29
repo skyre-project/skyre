@@ -13,8 +13,8 @@ struct Struct_140b3a9a0_a1 {
 };
 }
 
-extern "C" hkSphere* /* src: LE_MAP */ sub_140b3a9a0(const hkpSphereShape* a1, void* a2) {
-    _mm_store_ps(static_cast<float*>(a2), _mm_setzero_ps());
-    ((Struct_140b3a9a0_a1*)a2)->unk0C = *(const uint32_t*)&a1->radius;
-    return (hkSphere*)a2;
+extern "C" hkSphere* /* src: LE_MAP */ sub_140b3a9a0(const hkpSphereShape* radiusSource /* src: GUESS (medium) */, void* outSphere /* src: GUESS (medium) */) {
+    _mm_store_ps(static_cast<float*>(outSphere), _mm_setzero_ps());
+    ((Struct_140b3a9a0_a1*)outSphere)->unk0C = *(const uint32_t*)&radiusSource->radius;
+    return (hkSphere*)outSphere;
 }

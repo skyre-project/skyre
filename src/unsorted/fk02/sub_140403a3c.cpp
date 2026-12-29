@@ -3,6 +3,6 @@
 #include "types/RagdollFurnitureListener.h"
 #include "skd_derived.h"
 
-extern "C" RagdollFurnitureListener* sub_140403a3c(hkpEntityListener* a1, char a2) {
-    return (RagdollFurnitureListener*)SKD_DERIVED(RagdollFurnitureListener, a1)->DeletingDtor(a2);
+extern "C" RagdollFurnitureListener* sub_140403a3c(hkpEntityListener* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (RagdollFurnitureListener*)SKD_DERIVED(RagdollFurnitureListener, subobject)->DeletingDtor(deleteFlags);
 }

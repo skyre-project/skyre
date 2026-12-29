@@ -130,27 +130,28 @@ struct OStringStream : Ostream {
 };
 }
 
-extern "C" bool sub_140a6e7c0(void* a1, Opaque_140a6e7c0_a2* a2, int* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140a6e7c0(void* a1, Opaque_140a6e7c0_a2* document /* src: GUESS (medium) */, int* a3) {
     (void)a1;
     BuilderGuard builder;
     char jsonTemp[72];
     StdString key;
 
-    Opaque_140a6e7c0_v5* v5 = (Opaque_140a6e7c0_v5*)Json_Value_ctor_7be00(jsonTemp, "None");
+    Opaque_140a6e7c0_v5* styleNode = (Opaque_140a6e7c0_v5*)Json_Value_ctor_7be00(jsonTemp, "None");
     key.size = 0;
     key.res = 0xF;
     key.buf[0] = 0;
     std_string_assign_0d1b0(key.raw, "commentStyle", 0xCu);
-    Opaque_140a6e7c0_v6* v6 = (Opaque_140a6e7c0_v6*)Json_StreamWriterBuilder_at(builder.p, &key);
-    Json_Value_assign((char*)v6, (char*)v5);
+    Opaque_140a6e7c0_v6* styleSlot = (Opaque_140a6e7c0_v6*)Json_StreamWriterBuilder_at(builder.p, &key);
+    Json_Value_assign((char*)styleSlot, (char*)styleNode);
 
-    Opaque_140a6e7c0_v7* v7 = (Opaque_140a6e7c0_v7*)Json_Value_ctor_7be00(jsonTemp, "  ");
+    Opaque_140a6e7c0_v7* indentNode = (Opaque_140a6e7c0_v7*)Json_Value_ctor_7be00(jsonTemp, "  ");
     key.size = 0;
     key.res = 0xF;
     key.buf[0] = 0;
     std_string_assign_0d1b0(key.raw, "indentation", 0xBu);
-    Opaque_140a6e7c0_v6* v8 = (Opaque_140a6e7c0_v6*)Json_StreamWriterBuilder_at(builder.p, &key);
-    Json_Value_assign((char*)v8, (char*)v7);
+    Opaque_140a6e7c0_v6* indentSlot = (Opaque_140a6e7c0_v6*)Json_StreamWriterBuilder_at(builder.p, &key);
+    Json_Value_assign((char*)indentSlot, (char*)indentNode);
 
     void* writer = Json_StreamWriterBuilder_newStreamWriter((long long)builder.p);
 
@@ -159,7 +160,7 @@ extern "C" bool sub_140a6e7c0(void* a1, Opaque_140a6e7c0_a2* a2, int* a3) {
         OStringStream oss;
         StringBuffer* sb = oss.Buffer();
 
-        (*(void(__fastcall**)(void*, void*, void*))(*(unsigned long long*)writer + 8))(writer, a2, &oss);
+        (*(void(__fastcall**)(void*, void*, void*))(*(unsigned long long*)writer + 8))(writer, document, &oss);
 
         StdString str;
         *(__m128i*)&str.size = _mm_load_si128(&kInt4_0_0_f_0);

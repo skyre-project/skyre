@@ -1,7 +1,7 @@
 // name: IsIdInSpecialSubset  // src: GUESS (confidence: low) (pure switch membership test on an int returning bool; no names or context to pin its domain)
 // sub_140992430: checks if an enum/ID value belongs to a specific subset (0x3F..0x9D)
-extern "C" bool sub_140992430(int a1) {
-    switch (a1) {
+extern "C" bool sub_140992430(int id /* src: GUESS (medium) */) {
+    switch (id) {
     case 0x3F:
     case 0x42:
     case 0x55:

@@ -180,24 +180,25 @@ struct EHGuard {
 
 }  // namespace
 
-extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* a1, __int64* a2, Struct_1413ccd30_a3* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* service /* src: GUESS (low) */, __int64* outBox /* src: GUESS (low) */, Struct_1413ccd30_a3* replyBox /* src: GUESS (low) */) {
     EHGuard eh;
-    Struct_1413ccd30_a2* resp = (Struct_1413ccd30_a2*)a2;
-    bnet_Request_KeepResponse_cd360(a1, (__int64)a3);
+    Struct_1413ccd30_a2* resp = (Struct_1413ccd30_a2*)outBox;
+    bnet_Request_KeepResponse_cd360(service, (__int64)replyBox);
     unsigned long long status = bnet_ResultFromCoreError(
-        a3->unk0C,
-        a3->unk10,
-        a3->unk1E30);
+        replyBox->unk0C,
+        replyBox->unk10,
+        replyBox->unk1E30);
 
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        ((void (*)(long long*, long long*, unsigned long long))(*(const ServiceRequest_vtbl**)a1)->SetResult)((__int64*)a1, a2, status);  // class: GUESS (confidence: low) (placeholder: class not known)
-        return a2;
+    if (bnet_HttpResponse_HasError((char*)replyBox)) {
+        ((void (*)(long long*, long long*, unsigned long long))(*(const ServiceRequest_vtbl**)service)->SetResult)((__int64*)service, outBox, status);  // class: GUESS (confidence: low) (placeholder: class not known)
+        return outBox;
     }
 
-    Opaque_1413ccd30_json* json = (Opaque_1413ccd30_json*)bnet_HttpResponse_GetJson((char*)a3);
+    Opaque_1413ccd30_json* json = (Opaque_1413ccd30_json*)bnet_HttpResponse_GetJson((char*)replyBox);
     int err = ((int(__fastcall*)(char*, const char*, void*))FindJsonMemberDefault)((char*)json, "platform.response", &resp);
     if (err) {
-        ((void (*)(long long*, const char*))(*(const ServiceRequest_vtbl**)a1)->SetError)((__int64*)a1, "\"platform.response\" not found in Json");  // class: GUESS (confidence: low) (placeholder: class not known)
+        ((void (*)(long long*, const char*))(*(const ServiceRequest_vtbl**)service)->SetError)((__int64*)service, "\"platform.response\" not found in Json");  // class: GUESS (confidence: low) (placeholder: class not known)
         if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in ListRequest: \"platform.response\" not found");
@@ -206,8 +207,8 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* a1, __int64* a2, Struct_1
                 bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ListRequest: \"platform.response\" not found");
             }
         }
-        ((void (*)(long long*, long long*, unsigned long long))(*(const ServiceRequest_vtbl**)a1)->SetResult)((__int64*)a1, a2, 0x1000000010001ULL);  // class: GUESS (confidence: low) (placeholder: class not known)
-        return a2;
+        ((void (*)(long long*, long long*, unsigned long long))(*(const ServiceRequest_vtbl**)service)->SetResult)((__int64*)service, outBox, 0x1000000010001ULL);  // class: GUESS (confidence: low) (placeholder: class not known)
+        return outBox;
     }
 
     Struct_1413ccd30_vec* vec = (Struct_1413ccd30_vec*)g_bnet_ModDetails_dtor_pItem(0x18);
@@ -279,50 +280,50 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* a1, __int64* a2, Struct_1
 
             void (*free_fn)(void*) = g_bnet_ModDetails_dtor_ptr;
 
-            Opaque_1413ccd30_p5* p5 = (Opaque_1413ccd30_p5*)((Struct_1413ccd30_item*)item)->unk368;
-            if (p5) {
+            Opaque_1413ccd30_p5* itemTail = (Opaque_1413ccd30_p5*)((Struct_1413ccd30_item*)item)->unk368;
+            if (itemTail) {
                 if (g_bnet_ModDetails_dtor_pItem && free_fn) {
-                    free_fn(p5);
+                    free_fn(itemTail);
                     free_fn = g_bnet_ModDetails_dtor_ptr;
                 }
                 ((Struct_1413ccd30_item*)item)->unk368 = 0;
                 _mm_store_si128((__m128i*)&((Struct_1413ccd30_item*)item)->unk370, _mm_setzero_si128());
             }
 
-            Opaque_1413ccd30_p4* p4 = (Opaque_1413ccd30_p4*)*(void**)&((Struct_1413ccd30_item*)item)->unk310;
-            if (p4) {
+            Opaque_1413ccd30_p4* itemMid = (Opaque_1413ccd30_p4*)*(void**)&((Struct_1413ccd30_item*)item)->unk310;
+            if (itemMid) {
                 if (g_bnet_ModDetails_dtor_pItem && free_fn) {
-                    free_fn(p4);
+                    free_fn(itemMid);
                     free_fn = g_bnet_ModDetails_dtor_ptr;
                 }
                 _mm_store_si128((__m128i*)&((Struct_1413ccd30_item*)item)->unk310, _mm_setzero_si128());
                 ((Struct_1413ccd30_item*)item)->unk320 = 0;
             }
 
-            Opaque_1413ccd30_p3* p3 = (Opaque_1413ccd30_p3*)*(void**)&((Struct_1413ccd30_item*)item)->unk270;
-            if (p3) {
+            Opaque_1413ccd30_p3* itemHead = (Opaque_1413ccd30_p3*)*(void**)&((Struct_1413ccd30_item*)item)->unk270;
+            if (itemHead) {
                 if (g_bnet_ModDetails_dtor_pItem && free_fn) {
-                    free_fn(p3);
+                    free_fn(itemHead);
                     free_fn = g_bnet_ModDetails_dtor_ptr;
                 }
                 _mm_store_si128((__m128i*)&((Struct_1413ccd30_item*)item)->unk270, _mm_setzero_si128());
                 ((Struct_1413ccd30_item*)item)->unk280 = 0;
             }
 
-            Opaque_1413ccd30_p2* p2 = (Opaque_1413ccd30_p2*)((Struct_1413ccd30_item*)item)->unk188;
-            if (p2) {
+            Opaque_1413ccd30_p2* itemBase = (Opaque_1413ccd30_p2*)((Struct_1413ccd30_item*)item)->unk188;
+            if (itemBase) {
                 if (g_bnet_ModDetails_dtor_pItem && free_fn) {
-                    free_fn(p2);
+                    free_fn(itemBase);
                     free_fn = g_bnet_ModDetails_dtor_ptr;
                 }
                 ((Struct_1413ccd30_item*)item)->unk188 = 0;
                 _mm_store_si128((__m128i*)&((Struct_1413ccd30_item*)item)->unk190, _mm_setzero_si128());
             }
 
-            Opaque_1413ccd30_p1* p1 = (Opaque_1413ccd30_p1*)*(void**)&((Struct_1413ccd30_item*)item)->unk130;
-            if (p1) {
+            Opaque_1413ccd30_p1* itemRoot = (Opaque_1413ccd30_p1*)*(void**)&((Struct_1413ccd30_item*)item)->unk130;
+            if (itemRoot) {
                 if (g_bnet_ModDetails_dtor_pItem && free_fn) {
-                    free_fn(p1);
+                    free_fn(itemRoot);
                 }
                 _mm_store_si128((__m128i*)&((Struct_1413ccd30_item*)item)->unk130, _mm_setzero_si128());
                 ((Struct_1413ccd30_item*)item)->unk140 = 0;
@@ -335,10 +336,10 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* a1, __int64* a2, Struct_1
 
             ParseConvertItem(cur, vec->unk08 - 0x530, &parse_err, &err_buf);
             if (parse_err) {
-                ((void (*)(long long*, char*))(*(const ServiceRequest_vtbl**)a1)->SetError)((__int64*)a1, err_buf.msg);  // class: GUESS (confidence: low) (placeholder: class not known)
-                ((void (*)(long long*, long long*, long long))(*(const ServiceRequest_vtbl**)a1)->SetResult)((__int64*)a1, a2, parse_err);  // class: GUESS (confidence: low) (placeholder: class not known)
+                ((void (*)(long long*, char*))(*(const ServiceRequest_vtbl**)service)->SetError)((__int64*)service, err_buf.msg);  // class: GUESS (confidence: low) (placeholder: class not known)
+                ((void (*)(long long*, long long*, long long))(*(const ServiceRequest_vtbl**)service)->SetResult)((__int64*)service, outBox, parse_err);  // class: GUESS (confidence: low) (placeholder: class not known)
                 Delete_cbcf0(vec);
-                return a2;
+                return outBox;
             }
 
             cur += 0x48;
@@ -347,8 +348,8 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* a1, __int64* a2, Struct_1
         }
     }
 
-    ((Struct_1413ccd30_unk23028*)a1->unk23028)->unk90 = status;
-    Struct_1413ccd30_target* target = (Struct_1413ccd30_target*)a1->unk23028;
+    ((Struct_1413ccd30_unk23028*)service->unk23028)->unk90 = status;
+    Struct_1413ccd30_target* target = (Struct_1413ccd30_target*)service->unk23028;
     void (*old_del)(void*) = *(void (**)(void*))((unsigned long long)&target->unk88[0]);
     *(void* (**)(void*))((unsigned long long)&target->unk88[0]) = Delete_cbcf0;
     uvec.deleter = (void* (*)(void*))old_del;
@@ -361,14 +362,14 @@ extern "C" __int64* sub_1413ccd30(Struct_1413ccd30_a1* a1, __int64* a2, Struct_1
     }
 
     target->unk4C8 = 1;
-    __int64 res_ptr = a1->unk23028;
-    a1->unk23028 = 0;
-    a2[0] = res_ptr;
-    ((Struct_1413ccd30_a2_b*)a2)->unk08 = (__int64)bnet_DeleteObject_09e30;
+    __int64 res_ptr = service->unk23028;
+    service->unk23028 = 0;
+    outBox[0] = res_ptr;
+    ((Struct_1413ccd30_a2_b*)outBox)->unk08 = (__int64)bnet_DeleteObject_09e30;
 
     if (old_del) {
         old_del(0);
     }
 
-    return a2;
+    return outBox;
 }

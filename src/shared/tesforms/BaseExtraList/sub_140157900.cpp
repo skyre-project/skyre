@@ -370,6 +370,7 @@ static __forceinline char* NewExtra(unsigned long long size, char* vt) {
     return m;
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define N(off, T) FLD<T>(n, (off))
 #define FIND(t) BaseExtraList_GetExtraByType(list, (t))
 #define ADD(x) ExtraDataList_Add(list, (x))
@@ -1027,7 +1028,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                 char* e = FLD<char**>(&((ExtraAliasInstanceArray*)n)->aliases, 0)[i];
                 if (e != 0) {
                     long long key = FLD<long long>(e, 0);
-                    long long k8 = *(long long*)&((Struct_140157900_e*)e)->unk08, k10 = *(long long*)&((Struct_140157900_e*)e)->unk10;  // retail r8 / r9
+                    long long aliasRef = *(long long*)&((Struct_140157900_e*)e)->unk08, k10 = *(long long*)&((Struct_140157900_e*)e)->unk10;  // retail r8 / r9
                     TagScope tag(0x61);
                     WLock lk((char*)&list->_lock);
                     char* x = (char*)FIND(0x88);
@@ -1039,7 +1040,7 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                             x = 0;
                         ADD(x);
                     }
-                    ExtraAliasInstanceArray_AddAlias(x, (void*)key, k8, k10);
+                    ExtraAliasInstanceArray_AddAlias(x, (void*)key, aliasRef, k10);
                 }
                 i++;
             } while (i < N(0x20, unsigned));
@@ -1176,9 +1177,9 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
     }
     case 0x9a: ExtraDataList_SetAlphaCutoff(list, (char)N(0x10, long long), N(0x11, char)); break;
     case 0x9b: {  // ExtraEnchantment
-        unsigned char c3 = N(0x1a, unsigned char);
-        s64 v18 = N(0x18, long long);
-        short s = v18;
+        unsigned char enchantFlags = N(0x1a, unsigned char);
+        s64 charge = N(0x18, long long);
+        short s = charge;
         long long v = N(0x10, long long);
         TagScope tag(0x61);
         WLock lk((char*)&list->_lock);
@@ -1194,14 +1195,14 @@ extern "C" void sub_140157900(ExtraDataList* list, BSExtraData* n) {
                     FLD<char*>(m, 0) = vtbl_1417e9fd8;
                     *(long long*)&((Struct_140157900_a0*)m)->unk10 = v;
                     *(short*)&((Struct_140157900_a0*)m)->unk18 = s;
-                    *(unsigned char*)&((Struct_140157900_a0*)m)->unk1A = c3;
+                    *(unsigned char*)&((Struct_140157900_a0*)m)->unk1A = enchantFlags;
                     e = m;
                 }
                 ADD(e);
             } else {
                 *(long long*)&((Struct_140157900_x*)x)->unk10 = v;
                 *(short*)&((Struct_140157900_x*)x)->unk18 = s;
-                *(unsigned char*)&((Struct_140157900_x*)x)->unk1A = c3;
+                *(unsigned char*)&((Struct_140157900_x*)x)->unk1A = enchantFlags;
             }
         }
         break;

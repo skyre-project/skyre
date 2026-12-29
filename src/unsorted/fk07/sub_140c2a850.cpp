@@ -67,11 +67,11 @@ struct Obj {
 
 }  // namespace
 
-extern "C" Obj* sub_140c2a850(Obj* a1, const Obj* a2) {
-    a1->hdr = a2->hdr;
+extern "C" Obj* sub_140c2a850(Obj* dstObj /* src: GUESS (low) */, const Obj* srcObj /* src: GUESS (low) */) {
+    dstObj->hdr = srcObj->hdr;
 
-    ArrData* arr = reinterpret_cast<ArrData*>(&a1->m_data);
-    int newSize = a2->m_size;
+    ArrData* arr = reinterpret_cast<ArrData*>(&dstObj->m_data);
+    int newSize = srcObj->m_size;
     int oldSize = arr->size;
     int numCopy = newSize > oldSize ? oldSize : newSize;
     int cap = arr->capacityAndFlags & 0x3FFFFFFF;
@@ -83,26 +83,26 @@ extern "C" Obj* sub_140c2a850(Obj* a1, const Obj* a2) {
     }
 
     s64 remIdx = oldSize - newSize - 1;
-    RefPtr* destroyBase = a1->m_data + newSize;
+    RefPtr* destroyBase = dstObj->m_data + newSize;
     for (; remIdx >= 0; --remIdx) {
         destroyBase[remIdx].~RefPtr();
     }
 
-    const RefPtr* src = a2->m_data;
-    RefPtr* dst = a1->m_data;
+    const RefPtr* src = srcObj->m_data;
+    RefPtr* dst = dstObj->m_data;
     for (int i = 0; i < numCopy; ++i) {
         dst[i] = src[i];
     }
 
-    const RefPtr* srcTail = a2->m_data + numCopy;
-    RefPtr* dstTail = a1->m_data + numCopy;
+    const RefPtr* srcTail = srcObj->m_data + numCopy;
+    RefPtr* dstTail = dstObj->m_data + numCopy;
     int numConstruct = newSize - numCopy;
     for (int i = 0; i < numConstruct; ++i) {
         new (&dstTail[i]) RefPtr(srcTail[i]);
     }
 
     arr->size = newSize;
-    a1->v40 = a2->v40;
-    a1->v50 = a2->v50;
-    return a1;
+    dstObj->v40 = srcObj->v40;
+    dstObj->v50 = srcObj->v50;
+    return dstObj;
 }

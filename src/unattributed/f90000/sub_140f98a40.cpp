@@ -1,11 +1,12 @@
-// name: EvaluateCubicHermite  // src: GUESS (confidence: medium) (At t=1 it returns p2, at t=0 p0, and p1/p3 act as end tangents, so it's a Hermite cubic)
+// name: EvaluateCubicHermite  // src: GUESS (confidence: medium) (At t=1 it returns thirdPoint, at t=0 firstPoint, and secondPoint/fourthPoint act as end tangents, so it's a Hermite cubic)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Evaluates a cubic polynomial in t from four control values (Bezier-style form).
 extern "C" float sub_140f98a40(float t /* src: GUESS (medium) */,
-                               float p0 /* src: GUESS (medium) */,
-                               float p1 /* src: GUESS (medium) */,
-                               float p2 /* src: GUESS (medium) */,
-                               float p3 /* src: GUESS (medium) */) {
-    float c2 = (p1 + p3) - ((p2 - p0) + (p2 - p0));  // src: GUESS (low)
-    float c1 = (p2 - p0) * 3.0f - ((p1 + p1) + p3);  // src: GUESS (low)
-    return ((((c2 * t + c1) * t + p1) * t) + p0);
+                               float firstPoint /* src: GUESS (medium) */,
+                               float secondPoint /* src: GUESS (medium) */,
+                               float thirdPoint /* src: GUESS (medium) */,
+                               float fourthPoint /* src: GUESS (medium) */) {
+    float cubicTerm = (secondPoint + fourthPoint) - ((thirdPoint - firstPoint) + (thirdPoint - firstPoint));  // src: GUESS (low)
+    float linearTerm = (thirdPoint - firstPoint) * 3.0f - ((secondPoint + secondPoint) + fourthPoint);  // src: GUESS (low)
+    return ((((cubicTerm * t + linearTerm) * t + secondPoint) * t) + firstPoint);
 }

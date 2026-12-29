@@ -7,8 +7,8 @@ extern "C" unsigned int DAT_14209ef00;
 extern "C" unsigned int DAT_14209ef18;
 extern "C" unsigned int DAT_14209ef30;
 
-extern "C" unsigned int sub_14041d3f0(int a1) {
-    switch (a1) {
+extern "C" unsigned int sub_14041d3f0(int level /* src: GUESS (medium) */) {
+    switch (level) {
     case 0:
         return iSoundLevelLoud;
     case 1:

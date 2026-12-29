@@ -42,8 +42,8 @@ struct StrBuf : BaseVec {
 };
 }  // namespace
 
-extern "C" void sub_1412bbc60(void* a1, StrBuf* a2, StrBuf* a3) {
+extern "C" void sub_1412bbc60(void* a1, StrBuf* dest /* src: GUESS (high) */, StrBuf* source /* src: GUESS (high) */) {
     (void)a1;
-    __assume(a2 != 0);
-    new (a2) StrBuf(a3);
+    __assume(dest != 0);
+    new (dest) StrBuf(source);
 }

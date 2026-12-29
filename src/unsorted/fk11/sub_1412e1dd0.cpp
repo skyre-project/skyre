@@ -112,33 +112,34 @@ extern int DAT_1420d5040;
 extern void* (*DAT_143356368)(unsigned int);
 }
 
-extern "C" void* sub_1412e1dd0(Opaque_1412e1dd0_a1* a1, unsigned long long a2, const char** a3, ObjA4* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_1412e1dd0(Opaque_1412e1dd0_a1* operation /* src: GUESS (low) */, unsigned long long userId /* src: GUESS (low) */, const char** contentPath /* src: GUESS (low) */, ObjA4* source /* src: GUESS (low) */) {
     if (!bnet_Library_IsRunning()) {
         UniqueDel tmp;
-        UniqueDel* res = a4->vtbl->get(a4, &tmp);
-        bnet_MakeOperation_AndQueueCallback_da600(a1, (void*)0x1000000000006ULL, (long long*)res);
+        UniqueDel* res = source->vtbl->get(source, &tmp);
+        bnet_MakeOperation_AndQueueCallback_da600(operation, (void*)0x1000000000006ULL, (long long*)res);
     } else {
-        UniqueDel u18;
-        a4->vtbl->get(a4, &u18);
-        ((Struct_1412e1dd0_ptr*)u18.ptr)->unk4C0 = a2;
+        UniqueDel heldObject;
+        source->vtbl->get(source, &heldObject);
+        ((Struct_1412e1dd0_ptr*)heldObject.ptr)->unk4C0 = userId;
 
-        SP sp20;
-        bnet_UserRegistry_Find((Out*)&sp20, a2);
+        SP userShared;
+        bnet_UserRegistry_Find((Out*)&userShared, userId);
 
-        SP sp24(sp20);
-        if (std_shared_ptr_ReleaseAndTest(&sp24)) {
-            if (*a3 && **a3) {
+        SP sharedCopy(userShared);
+        if (std_shared_ptr_ReleaseAndTest(&sharedCopy)) {
+            if (*contentPath && **contentPath) {
                 Opaque_1412e1dd0_mem* mem = (Opaque_1412e1dd0_mem*)g_bnet_ModDetails_dtor_pItem(0x23040);
-                SP sp21(sp20);
-                void* obj = bnet_Mods_GetContentRequest_ctor_57780(mem, &sp21, a3, (const wchar_t*)&u18);
-                UniqueDel u22(obj, (void (*)(void*))bnet_DeleteObject_d7200);
+                SP requestShared(userShared);
+                void* obj = bnet_Mods_GetContentRequest_ctor_57780(mem, &requestShared, contentPath, (const wchar_t*)&heldObject);
+                UniqueDel requestHolder(obj, (void (*)(void*))bnet_DeleteObject_d7200);
                 Struct_1412e1dd0_ctx* ctx = (Struct_1412e1dd0_ctx*)bnet_GetGlobalContext();
-                bnet_Network_StartRequest((char*)ctx->unk1A70, a1, &u22);
-                if (u22.del) {
-                    u22.del(u22.ptr);
+                bnet_Network_StartRequest((char*)ctx->unk1A70, operation, &requestHolder);
+                if (requestHolder.del) {
+                    requestHolder.del(requestHolder.ptr);
                 }
-                u22.ptr = nullptr;
-                u22.del = nullptr;
+                requestHolder.ptr = nullptr;
+                requestHolder.del = nullptr;
             } else {
                 if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 4) {
@@ -148,11 +149,11 @@ extern "C" void* sub_1412e1dd0(Opaque_1412e1dd0_a1* a1, unsigned long long a2, c
                         bnet_ReportLog_bdk_internal((void*)4, "info.contentId cannot be null or empty.");
                     }
                 }
-                bnet_MakeOperation_AndQueueCallback_da600(a1, (void*)0x1000000000001ULL, (long long*)&u18);
+                bnet_MakeOperation_AndQueueCallback_da600(operation, (void*)0x1000000000001ULL, (long long*)&heldObject);
             }
         } else {
-            bnet_MakeOperation_AndQueueCallback_da600(a1, (void*)0x3000000000000ULL, (long long*)&u18);
+            bnet_MakeOperation_AndQueueCallback_da600(operation, (void*)0x3000000000000ULL, (long long*)&heldObject);
         }
     }
-    return a1;
+    return operation;
 }

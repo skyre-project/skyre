@@ -3,6 +3,6 @@
 #include "types/BGSIdleMarker.h"
 #include "skd_derived.h"
 
-extern "C" BGSIdleMarker* sub_140391ae4(TESModel* a1, char a2) {
-    return (BGSIdleMarker*)SKD_DERIVED(BGSIdleMarker, a1)->DeletingDtor(a2);
+extern "C" BGSIdleMarker* sub_140391ae4(TESModel* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSIdleMarker*)SKD_DERIVED(BGSIdleMarker, subobject)->DeletingDtor(deleteFlags);
 }

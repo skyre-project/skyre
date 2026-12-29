@@ -21,10 +21,11 @@ struct Struct_140b69490_a1 {
 static_assert(sizeof(Struct_140b69490_a1) == 0xD8, "Struct_140b69490_a1 layout");
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140b69490(Struct_140b69490_a1* self, const float* inertiaInv) {
-    __m128 v1 = _mm_load_ss(&((Struct_140b69490_a1_2*)self)->unkDC);
+    __m128 tailValue = _mm_load_ss(&((Struct_140b69490_a1_2*)self)->unkDC);
     __m128 thirdRow = _mm_load_ss(inertiaInv + 10);
     __m128 secondRow = _mm_load_ss(inertiaInv + 5);
     __m128 firstRow = _mm_load_ss(inertiaInv);
-    *(__m128*)self->unkD0 = _mm_unpacklo_ps(_mm_unpacklo_ps(firstRow, thirdRow), _mm_unpacklo_ps(secondRow, v1));
+    *(__m128*)self->unkD0 = _mm_unpacklo_ps(_mm_unpacklo_ps(firstRow, thirdRow), _mm_unpacklo_ps(secondRow, tailValue));
 }

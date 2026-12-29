@@ -26,10 +26,11 @@ struct ScatterTable {
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSTScatterTable_Grow_7baa0(ScatterTable* self);  // 14107baa0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141079a70(ScatterTable* self, const uint64_t* key, const uint16_t* val) {
-    unsigned h1;
-    BSCRC32_CRC_8Bytes(&h1, *key);
-    unsigned hash = h1;
+    unsigned keyHash;
+    BSCRC32_CRC_8Bytes(&keyHash, *key);
+    unsigned hash = keyHash;
 
     for (;;) {
         Entry* table = self->entries;
@@ -62,13 +63,13 @@ extern "C" bool sub_141079a70(ScatterTable* self, const uint64_t* key, const uin
                 }
 
                 if (freeEntry) {
-                    unsigned h2;
-                    BSCRC32_CRC_8Bytes(&h2, slot->key);
-                    Entry* head = &table[h2 & (self->capacity - 1)];
+                    unsigned occupantHash;
+                    BSCRC32_CRC_8Bytes(&occupantHash, slot->key);
+                    Entry* head = &table[occupantHash & (self->capacity - 1)];
                     if (slot == head) {
-                        size_t k2 = *key;
+                        size_t keyCopy = *key;
                         Entry* next = slot->next;
-                        freeEntry->key = k2;
+                        freeEntry->key = keyCopy;
                         freeEntry->val = *val;
                         freeEntry->next = next;
                         slot->next = freeEntry;
@@ -77,9 +78,9 @@ extern "C" bool sub_141079a70(ScatterTable* self, const uint64_t* key, const uin
                             head = i;
                         *freeEntry = *slot;
                         head->next = freeEntry;
-                        uint64_t k2 = *key;
+                        uint64_t keyCopy = *key;
                         Entry* sent = self->sentinel;
-                        slot->key = k2;
+                        slot->key = keyCopy;
                         slot->val = *val;
                         slot->next = sent;
                     }

@@ -5,11 +5,11 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" bool sub_140b21a10(hkbCompiledExpressionSet* a1, unsigned int a2) {  // src: GUESS (confidence: low) (read off the code: a1 -> hkbCompiledExpressionSet)
-    (void)a1;
-    if (a2 <= 0x2Bu) {
+extern "C" bool sub_140b21a10(hkbCompiledExpressionSet* exprSet /* src: GUESS (medium) */, unsigned int tokenValue /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: exprSet -> hkbCompiledExpressionSet)
+    (void)exprSet;
+    if (tokenValue <= 0x2Bu) {
         s64 mask = 0xFFEFC003FE2LL;
-        if (_bittest64(&mask, static_cast<int>(a2))) {
+        if (_bittest64(&mask, static_cast<int>(tokenValue))) {
             return true;
         }
     }

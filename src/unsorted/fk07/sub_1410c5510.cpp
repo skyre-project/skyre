@@ -14,10 +14,10 @@ struct Struct_1410c5510_a1 {
 static_assert(sizeof(Struct_1410c5510_a1) == 0x24, "Struct_1410c5510_a1 layout");
 }
 
-extern "C" void* sub_1410c5510(Struct_1410c5510_a1* a1) {
+extern "C" void* sub_1410c5510(Struct_1410c5510_a1* initState /* src: GUESS (medium) */) {
     __m128 zero = _mm_setzero_ps();
-    a1->unk00 = 0x10000;
-    _mm_store_ps(&a1->unk10, zero);
-    _mm_store_ps(&a1->unk20, zero);
-    return a1;
+    initState->unk00 = 0x10000;
+    _mm_store_ps(&initState->unk10, zero);
+    _mm_store_ps(&initState->unk20, zero);
+    return initState;
 }

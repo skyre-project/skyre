@@ -4,6 +4,6 @@
 #include <stdint.h>
 #include "skd_derived.h"
 
-extern "C" MovementPlannerArbiter* sub_141226aac(IMovementPlannerSetArbitration* a1, char a2) {
-    return (MovementPlannerArbiter*)SKD_DERIVED(MovementPlannerArbiter, a1)->DeletingDtor(a2);
+extern "C" MovementPlannerArbiter* sub_141226aac(IMovementPlannerSetArbitration* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementPlannerArbiter*)SKD_DERIVED(MovementPlannerArbiter, subobject)->DeletingDtor(deleteFlags);
 }

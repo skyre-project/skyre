@@ -91,21 +91,22 @@ extern "C" int __cdecl isxdigit_a9b22(int C);  // 1415a9b22
 extern "C" char* DAT_143275ae0;
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_140e37020(Opaque_140e364b0_unused* a1, Struct_140e37020_a2* a2, CssTokenArray* a3, TargetArray* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140e37020(Opaque_140e364b0_unused* cssState /* src: GUESS (low) */, Struct_140e37020_a2* cssProperty /* src: GUESS (low) */, CssTokenArray* tokenList /* src: GUESS (low) */, TargetArray* targets /* src: GUESS (low) */) {
     void* propName;
     GString_ctor_fc9d0(&propName);
-    GString_AppendString_fde30((unsigned long long*)&propName, (void*)a2->unk08, a2->unk10);
+    GString_AppendString_fde30((unsigned long long*)&propName, (void*)cssProperty->unk08, cssProperty->unk10);
 
-    uint64_t count = a3->size;
+    uint64_t count = tokenList->size;
     if (count >= 1) {
         const char* name = (const char*)(((uintptr_t)propName & ~3ULL) + 12);
         size_t i = 0;
 
         if (strcmp(name, "color") == 0) {
-            CssToken* tokens = a3->data;
-            int t0 = tokens[0].type;
-            if (t0 != 2 || count >= 2) {
-                size_t idx = (t0 == 2) ? 1 : 0;
+            CssToken* tokens = tokenList->data;
+            int firstTokenType = tokens[0].type;
+            if (firstTokenType != 2 || count >= 2) {
+                size_t idx = (firstTokenType == 2) ? 1 : 0;
                 if (tokens[idx].type == 4 && tokens[idx].len == 7) {
                     uint32_t colorVal = 0;
                     uint16_t* p = (uint16_t*)tokens[idx].ptr + 1;
@@ -126,19 +127,19 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* a1, Struct_140e37020_a2* 
                             break;
                         }
                     }
-                    if (a4->size > 0) {
+                    if (targets->size > 0) {
                         colorVal &= 0xFFFFFF;
                         do {
-                            Struct_140e37020_target* target = (Struct_140e37020_target*)a4->data[i++];
+                            Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
                             target->unk38 &= 0xFF000000;
                             target->unk38 |= colorVal;
                             target->unk42 |= 1;
-                        } while (i < a4->size);
+                        } while (i < targets->size);
                     }
                 }
             }
         } else if (strcmp(name, "display") == 0) {
-            CssDisplayProperty_Apply(a1, a4, a3);
+            CssDisplayProperty_Apply(cssState, targets, tokenList);
         } else if (strcmp((const char*)(((uintptr_t)propName & ~3ULL) + 12), "font-family") == 0) {
             union {
                 unsigned long long buf[5];
@@ -151,7 +152,7 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* a1, Struct_140e37020_a2* 
                     if (buf[1] > 0) {
                         GStringBuffer_AppendChar(buf, 0x2C);
                     }
-                    CssToken* tokens = a3->data;
+                    CssToken* tokens = tokenList->data;
                     if (tokens[idx].type == 2) {
                         ++idx;
                         if (count < idx + 1)
@@ -175,31 +176,31 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* a1, Struct_140e37020_a2* 
                         if (idx >= count)
                             goto font_family_apply;
                         ++idx;
-                    } while (a3->data[idx - 1].type != 5);
+                    } while (tokenList->data[idx - 1].type != 5);
                 } while (idx < count);
             }
         font_family_apply:
-            if (a4->size > 0) {
+            if (targets->size > 0) {
                 do {
                     const char* s = str_Empty_19;
                     if (buf[0])
                         s = (const char*)buf[0];
-                    GFxTextFormat_SetFontList_003e0(a4->data[i++], s, -1);
-                } while (i < a4->size);
+                    GFxTextFormat_SetFontList_003e0(targets->data[i++], s, -1);
+                } while (i < targets->size);
             }
         font_family_cleanup:
             sub_140cfd1d0((char*)buf);
         } else if (crt_strcmp(name, "font-size") == 0) {
-            CssToken* tokens = a3->data;
-            int t0 = tokens[0].type;
-            if (t0 != 2 || count >= 2) {
-                uint64_t idx = (t0 == 2) ? 1 : 0;
+            CssToken* tokens = tokenList->data;
+            int firstTokenType = tokens[0].type;
+            if (firstTokenType != 2 || count >= 2) {
+                uint64_t idx = (firstTokenType == 2) ? 1 : 0;
                 if (tokens[idx].type == 3) {
                     float val = 0.0f;
                     BSScaleform_ParseFloat(&val, (unsigned short*)tokens[idx].ptr, tokens[idx].len);
-                    if (val != 0.0f && a4->size > 0) {
+                    if (val != 0.0f && targets->size > 0) {
                         do {
-                            Struct_140e37020_target* target = (Struct_140e37020_target*)a4->data[i++];
+                            Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
                             uint16_t encoded;
                             if ((double)val >= 3276.8) {
                                 encoded = 0xFFFF;
@@ -208,89 +209,89 @@ extern "C" void sub_140e37020(Opaque_140e364b0_unused* a1, Struct_140e37020_a2* 
                             }
                             target->unk42 |= 8;
                             target->unk3E = encoded;
-                        } while (i < a4->size);
+                        } while (i < targets->size);
                     }
                 }
             }
         } else if (crt_strcmp(name, "font-style") == 0) {
-            ApplyCssFontStyle(a1, a4, a3);
+            ApplyCssFontStyle(cssState, targets, tokenList);
         } else if (crt_strcmp(name, "font-weight") == 0) {
-            ProcessCssFontWeight(a1, a4, a3);
+            ProcessCssFontWeight(cssState, targets, tokenList);
         } else if (strcmp(name, "kerning") == 0) {
-            sub_140e35dc0((__int64)a1, (unsigned long long*)a4, (unsigned long long*)a3);
+            sub_140e35dc0((__int64)cssState, (unsigned long long*)targets, (unsigned long long*)tokenList);
         } else if (crt_strcmp(name, "letter-spacing") == 0) {
-            CssToken* tokens = a3->data;
-            int t0 = tokens[0].type;
-            if (t0 != 2 || count >= 2) {
-                uint64_t idx = (t0 == 2) ? 1 : 0;
+            CssToken* tokens = tokenList->data;
+            int firstTokenType = tokens[0].type;
+            if (firstTokenType != 2 || count >= 2) {
+                uint64_t idx = (firstTokenType == 2) ? 1 : 0;
                 if (tokens[idx].type == 3) {
                     float val = 0.0f;
                     BSScaleform_ParseFloat(&val, (unsigned short*)tokens[idx].ptr, tokens[idx].len);
-                    if (val != 0.0f && a4->size > 0) {
+                    if (val != 0.0f && targets->size > 0) {
                         uint16_t encoded = (uint16_t)(int)(val * 20.0f);
                         do {
-                            Struct_140e37020_target* target = (Struct_140e37020_target*)a4->data[i++];
+                            Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
                             target->unk42 |= 2;
                             target->unk3C = encoded;
-                        } while (i < a4->size);
+                        } while (i < targets->size);
                     }
                 }
             }
         } else if (crt_strcmp(name, "margin-left") == 0) {
-            CssToken* tokens = a3->data;
-            int t0 = tokens[0].type;
-            if (t0 != 2 || count >= 2) {
-                uint64_t idx = (t0 == 2) ? 1 : 0;
+            CssToken* tokens = tokenList->data;
+            int firstTokenType = tokens[0].type;
+            if (firstTokenType != 2 || count >= 2) {
+                uint64_t idx = (firstTokenType == 2) ? 1 : 0;
                 if (tokens[idx].type == 3) {
                     float val = 0.0f;
                     BSScaleform_ParseFloat(&val, (unsigned short*)tokens[idx].ptr, tokens[idx].len);
-                    if (val != 0.0f && a4->size > 0) {
+                    if (val != 0.0f && targets->size > 0) {
                         uint16_t encoded = (uint16_t)(int64_t)val;
                         do {
-                            Struct_140e37020_target* target = (Struct_140e37020_target*)a4->data[i++];
+                            Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
                             target->unk62 |= 0x10;
                             target->unk5E = encoded;
-                        } while (i < a4->size);
+                        } while (i < targets->size);
                     }
                 }
             }
         } else if (crt_strcmp(name, "margin-right") == 0) {
-            CssToken* tokens = a3->data;
-            int t0 = tokens[0].type;
-            if (t0 != 2 || count >= 2) {
-                uint64_t idx = (t0 == 2) ? 1 : 0;
+            CssToken* tokens = tokenList->data;
+            int firstTokenType = tokens[0].type;
+            if (firstTokenType != 2 || count >= 2) {
+                uint64_t idx = (firstTokenType == 2) ? 1 : 0;
                 if (tokens[idx].type == 3) {
                     float val = 0.0f;
                     BSScaleform_ParseFloat(&val, (unsigned short*)tokens[idx].ptr, tokens[idx].len);
-                    if (val != 0.0f && a4->size > 0) {
+                    if (val != 0.0f && targets->size > 0) {
                         uint16_t encoded = (uint16_t)(int64_t)val;
                         do {
-                            Struct_140e37020_target* target = (Struct_140e37020_target*)a4->data[i++];
+                            Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
                             target->unk62 |= 0x20;
                             target->unk60 = encoded;
-                        } while (i < a4->size);
+                        } while (i < targets->size);
                     }
                 }
             }
         } else if (crt_strcmp(name, "text-align") == 0) {
-            SetTextFieldAlignment(a1, (long long*)a4, (unsigned long long*)a3);
+            SetTextFieldAlignment(cssState, (long long*)targets, (unsigned long long*)tokenList);
         } else if (crt_strcmp(name, "text-decoration") == 0) {
-            ScaleformCSS_ApplyTextDecoration(a1, a4, a3);
+            ScaleformCSS_ApplyTextDecoration(cssState, targets, tokenList);
         } else if (crt_strcmp(name, "text-indent") == 0) {
-            CssToken* tokens = a3->data;
-            int t0 = tokens[0].type;
-            if (t0 != 2 || count >= 2) {
-                uint64_t idx = (t0 == 2) ? 1 : 0;
+            CssToken* tokens = tokenList->data;
+            int firstTokenType = tokens[0].type;
+            if (firstTokenType != 2 || count >= 2) {
+                uint64_t idx = (firstTokenType == 2) ? 1 : 0;
                 if (tokens[idx].type == 3) {
                     float val = 0.0f;
                     BSScaleform_ParseFloat(&val, (unsigned short*)tokens[idx].ptr, tokens[idx].len);
-                    if (val != 0.0f && a4->size > 0) {
+                    if (val != 0.0f && targets->size > 0) {
                         uint16_t encoded = (uint16_t)(int)val;
                         do {
-                            Struct_140e37020_target* target = (Struct_140e37020_target*)a4->data[i++];
+                            Struct_140e37020_target* target = (Struct_140e37020_target*)targets->data[i++];
                             target->unk62 |= 4;
                             target->unk5A = encoded;
-                        } while (i < a4->size);
+                        } while (i < targets->size);
                     }
                 }
             }

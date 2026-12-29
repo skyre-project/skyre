@@ -2291,14 +2291,15 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
 }
 
 // sub_140825f10  name: CombatInventory::UpdateInventory  // src: FO4_PDB (?UpdateInventory@CombatInventory@@IEAAXXZ, matched within its source file (tools: small pool), confidence: medium: score 11.1, gap 11.1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140825f10: synchronizes actor magic/inventory lists against current actor state
 void CombatInventory::UpdateInventory() {
     SKD_FN(140825f10);
-    CombatInventory* a1 = this;
-    CombatInventory* self = a1;
-    Struct_140825f10_actorCopy* arg1 = 0;
-    char arg2 = 0;
-    char arg3 = 0;
+    CombatInventory* inventory = this;
+    CombatInventory* self = inventory;
+    Struct_140825f10_actorCopy* chosenActor = 0;
+    char primaryFlag = 0;
+    char secondaryFlag = 0;
     uint32_t flags = 0;
 
     // retail: the set OBJECT starts at rsp+0x40 (8 unused bytes, then the scatter table at rsp+0x48). The insert
@@ -2318,23 +2319,23 @@ void CombatInventory::UpdateInventory() {
             uint64_t arrBase = *((uint64_t*)pCount - 2);
             Struct_140825f10_elem* elem = (Struct_140825f10_elem*)*(uint64_t*)(arrBase + 8ULL * i);
             uint64_t key = elem->unk10;
-            BSTScatterTable_Insert_2a7e0(&set, &key, &key, &arg1);
+            BSTScatterTable_Insert_2a7e0(&set, &key, &key, &chosenActor);
         }
         pCount += 6;
         --loopCnt;
     } while (loopCnt);
 
     CombatInventory* j = self;
-    uint32_t n1 = j->primaryItemArray.size;
-    for (uint32_t i = 0; i < n1; ++i) {
+    uint32_t primaryCount = j->primaryItemArray.size;
+    for (uint32_t i = 0; i < primaryCount; ++i) {
         void* pElem = (void*)((unsigned long long)j->primaryItemArray.data + 8ULL * i);
-        BSTScatterTable_Insert_2a7e0(&set, pElem, pElem, &arg2);
+        BSTScatterTable_Insert_2a7e0(&set, pElem, pElem, &primaryFlag);
     }
 
-    uint32_t n2 = j->secondaryItemArray.size;
-    for (uint32_t i = 0; i < n2; ++i) {
+    uint32_t secondaryCount = j->secondaryItemArray.size;
+    for (uint32_t i = 0; i < secondaryCount; ++i) {
         void* pElem = (void*)((unsigned long long)j->secondaryItemArray.data + 8ULL * i);
-        BSTScatterTable_Insert_2a7e0(&set, pElem, pElem, &arg3);
+        BSTScatterTable_Insert_2a7e0(&set, pElem, pElem, &secondaryFlag);
     }
 
     Struct_140825f10_spellList* spellList = (Struct_140825f10_spellList*)j->itemDataMap.entries;  // src: GUESS (low)
@@ -2364,12 +2365,12 @@ void CombatInventory::UpdateInventory() {
     uint32_t handle;
     if (baseForm->unkC8) {
         actor = (char*)baseForm->unkD0;
-        arg1 = (Struct_140825f10_actorCopy*)actor;
+        chosenActor = (Struct_140825f10_actorCopy*)actor;
         handle = 0;
     } else {
         handle = baseForm->unk28;
         actor = nullptr;
-        arg1 = 0;
+        chosenActor = 0;
     }
 
     struct {
@@ -2382,7 +2383,7 @@ void CombatInventory::UpdateInventory() {
     if (handle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hPair.h, &actorGuard.p);
         actor = actorGuard.p;
-        arg1 = (Struct_140825f10_actorCopy*)actor;
+        chosenActor = (Struct_140825f10_actorCopy*)actor;
     }
     char* actorCopy = actor;
     (void)actorCopy;
@@ -2427,13 +2428,13 @@ void CombatInventory::UpdateInventory() {
                         nxt->next = nullptr;
                     }
                     set.freeCount = ++freeCount;
-                    ((__int64 (*)(char* a1, __int64* a2))CombatInventory_StoreItemData)((char*)j, (__int64*)itemEntry);
+                    ((__int64 (*)(char* inventory, __int64* a2))CombatInventory_StoreItemData)((char*)j, (__int64*)itemEntry);
                     continue;
                 }
             }
         not_found_1:
             Struct_1408272b0* entry = (Struct_1408272b0*)itemEntry;
-            if (((unsigned char (*)(CombatInventory* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(j, (uint64_t)entry->object)) {
+            if (((unsigned char (*)(CombatInventory* inventory, uint64_t a2))CombatInventory_AddItem_26ba0)(j, (uint64_t)entry->object)) {
                 int count = InventoryEntryData_GetCountDelta((char*)entry);
                 Struct_140825f10_form* form = (Struct_140825f10_form*)entry->object;
                 if (entry->unk08) {
@@ -2453,7 +2454,7 @@ void CombatInventory::UpdateInventory() {
                 unsigned long long formLocal = (uint64_t)form;
                 uint64_t dummyOut;
                 j = self;
-                ((char (*)(char* a1, unsigned long long* a2, int* a3, void* a4))BSTScatterTable_Insert_2a650)((char*)((uint64_t*)self + 0x1E), &formLocal, &countLocal, &dummyOut);
+                ((char (*)(char* inventory, unsigned long long* a2, int* a3, void* a4))BSTScatterTable_Insert_2a650)((char*)((uint64_t*)self + 0x1E), &formLocal, &countLocal, &dummyOut);
                 entries = set.entries;
             }
         }
@@ -2504,11 +2505,11 @@ void CombatInventory::UpdateInventory() {
                 }
             }
         not_found_2:
-            ((unsigned char (*)(CombatInventory* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(self, gatherer.data[spellIdx]);
+            ((unsigned char (*)(CombatInventory* inventory, uint64_t a2))CombatInventory_AddItem_26ba0)(self, gatherer.data[spellIdx]);
         next_spell_2:
             ++spellIdx;
         } while (spellIdx < gatherer.size);
-        actor = (char*)arg1;
+        actor = (char*)chosenActor;
     }
 
     uint32_t raceSpellIdx = 0;
@@ -2557,7 +2558,7 @@ void CombatInventory::UpdateInventory() {
             }
         }
     not_found_3:
-        ((unsigned char (*)(CombatInventory* a1, uint64_t a2))CombatInventory_AddItem_26ba0)(self, spell);
+        ((unsigned char (*)(CombatInventory* inventory, uint64_t a2))CombatInventory_AddItem_26ba0)(self, spell);
         ++raceSpellIdx;
     }
 
@@ -2578,17 +2579,17 @@ void CombatInventory::UpdateInventory() {
                 if (cur == end)
                     break;
                 Struct_140825f10_obj* obj = (Struct_140825f10_obj*)*cur;
-                uint64_t k1 = obj->unk10;
-                uint64_t k2 = 0;
+                uint64_t primaryKey = obj->unk10;
+                uint64_t secondaryKey = 0;
                 if ((*(uint32_t (**)(uint64_t))(obj->unk00 + 0x48))((uint64_t)obj) == 2)
-                    k2 = obj->unk30;
+                    secondaryKey = obj->unk30;
 
-                uint32_t h1 = 0;
-                BSCRC32_CRC_8Bytes(&h1, k1);
+                uint32_t primaryHash = 0;
+                BSCRC32_CRC_8Bytes(&primaryHash, primaryKey);
                 if (entries3) {
-                    ScatterEntry* e = &entries3[h1 & (cap - 1)];
+                    ScatterEntry* e = &entries3[primaryHash & (cap - 1)];
                     if (e->next) {
-                        while (e->key != k1) {
+                        while (e->key != primaryKey) {
                             e = e->next;
                             if (e == sentinel3)
                                 goto check_k2;
@@ -2597,13 +2598,13 @@ void CombatInventory::UpdateInventory() {
                     }
                 }
             check_k2:
-                if (k2) {
-                    uint32_t h2 = 0;
-                    BSCRC32_CRC_8Bytes(&h2, k2);
+                if (secondaryKey) {
+                    uint32_t secondaryHash = 0;
+                    BSCRC32_CRC_8Bytes(&secondaryHash, secondaryKey);
                     if (entries3) {
-                        ScatterEntry* e = &entries3[h2 & (cap - 1)];
+                        ScatterEntry* e = &entries3[secondaryHash & (cap - 1)];
                         if (e->next) {
-                            while (e->key != k2) {
+                            while (e->key != secondaryKey) {
                                 e = e->next;
                                 if (e == sentinel3)
                                     goto keep_elem;
@@ -3258,9 +3259,9 @@ void CombatInventory::DetermineEquipment() {
 
     *((float*)object + 0x6A) = CombatUtilities_GetAttackerTargetExtents(refA, refB);
     *((float*)object + 0x6B) = CombatUtilities_GetAttackerTargetExtents_66a70(refA, refB);
-    float d80 = sub_1408f2d80(refA);
+    float refRange = sub_1408f2d80(refA);
     float max_b = *((float*)object + 0x6B);
-    *((float*)object + 0x70) = (d80 > max_b) ? d80 : max_b;
+    *((float*)object + 0x70) = (refRange > max_b) ? refRange : max_b;
 
     CombatAIFormulas_CalcEffectiveDistance(refA, refB, ((Struct_1408283a0_a1*)object)->unk1B0, ((Struct_1408283a0_a1*)object)->unk1B4);
 
@@ -3362,8 +3363,8 @@ void CombatInventory::DetermineEquipment() {
     }
 
     unsigned int index = 0;
-    unsigned int v31 = CombatInventory_DetermineEquipment_uicategoryOrderCount;
-    if (v31) {
+    unsigned int categoryCount = CombatInventory_DetermineEquipment_uicategoryOrderCount;
+    if (categoryCount) {
         while (true) {
             Struct_1408283a0_bucket* bucket = (Struct_1408283a0_bucket*)&((Struct_1408283a0_buffer_el*)buffer)[g_CombatInventory_DetermineEquipment_data[index]];
             unsigned int* pCount = &((Struct_1408283a0_bucket_2*)bucket)->unk18;
@@ -3374,9 +3375,9 @@ void CombatInventory::DetermineEquipment() {
                     if ((item->unk28 & ((CombatInventory*)object)->desiredEquipment.slotMask) == 0) {
                         unsigned int hashTmp;
                         if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0) {
-                            float v38 = ((CombatInventoryItem*)item)->GetMaxRange();
-                            if (v38 > 0.0f && *((float*)object + 0x4D) > 0.0f && v38 < *((float*)object + 0x4F) &&
-                                (v38 < *((float*)object + 0x50) ||
+                            float itemRange = ((CombatInventoryItem*)item)->GetMaxRange();
+                            if (itemRange > 0.0f && *((float*)object + 0x4D) > 0.0f && itemRange < *((float*)object + 0x4F) &&
+                                (itemRange < *((float*)object + 0x50) ||
                                  ((unsigned int (*)(char*))(*(const CombatInventoryItem_vtbl**)((char*)item))->GetCategory)((char*)item) ||
                                  item->unk18 < fCombatInventoryEquipmentMinScoreMult * *((float*)object + 0x4D))) {
                                 IAllocatorFunctor_1408283a0 f;
@@ -3408,8 +3409,8 @@ void CombatInventory::DetermineEquipment() {
                         break;
                 }
             }
-            v31 = CombatInventory_DetermineEquipment_uicategoryOrderCount;
-            if (++index >= v31)
+            categoryCount = CombatInventory_DetermineEquipment_uicategoryOrderCount;
+            if (++index >= categoryCount)
                 break;
         }
     }
@@ -3422,14 +3423,14 @@ void CombatInventory::DetermineEquipment() {
                 ((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
-                    Struct_140824bb0* v51 = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
-                    float unk08 = v51->unk08;
-                    if (ci.cost * ctx1.mult1 >= unk08 && ci.cost >= ctx1.mult2 * v51->unk0C) {
+                    Struct_140824bb0* resourceEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
+                    float unk08 = resourceEntry->unk08;
+                    if (ci.cost * ctx1.mult1 >= unk08 && ci.cost >= ctx1.mult2 * resourceEntry->unk0C) {
                         IAllocatorFunctor_1408283a0 f;
                         PushScrapArray(arr2, item, f);
                         continue;
                     }
-                    v51->unk08 = unk08 - ci.cost;
+                    resourceEntry->unk08 = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot1, (char*)item);
                 uint64_t keySlot;
@@ -3447,11 +3448,11 @@ void CombatInventory::DetermineEquipment() {
             if (FindInScatter(tbl1, item->unk10, &hashTmp) != 0) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
-                    Struct_140824bb0* v62 = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
-                    float unk08 = v62->unk08;
-                    if (unk08 != v62->unk04)
+                    Struct_140824bb0* lastResourceEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx1, (char*)item, ci.id);
+                    float unk08 = lastResourceEntry->unk08;
+                    if (unk08 != lastResourceEntry->unk04)
                         continue;
-                    v62->unk08 = unk08 - ci.cost;
+                    lastResourceEntry->unk08 = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot1, (char*)item);
                 uint64_t keySlot;
@@ -3462,14 +3463,14 @@ void CombatInventory::DetermineEquipment() {
         }
     }
 
-    float v66 = fCombatInventoryResourceRegenTime;
-    float v67 = fCombatInventoryResourceCurrentRequiredMult;
+    float regenTime = fCombatInventoryResourceRegenTime;
+    float currentRequiredMult = fCombatInventoryResourceCurrentRequiredMult;
     EquipEvalContext ctx2 = {};
     ((char* (*)(char* a))BSTArrayBase_ctor)((char*)&ctx2.arr.size);
     ctx2.target = refA;
     ctx2.owner = object;
-    ctx2.mult1 = v67;
-    ctx2.mult2 = v66;
+    ctx2.mult1 = currentRequiredMult;
+    ctx2.mult2 = regenTime;
 
     ScatterTable tbl2;
     BSTScatterTableHolder_ctor(&tbl2, object + 0x1D);
@@ -3479,14 +3480,14 @@ void CombatInventory::DetermineEquipment() {
     if (arr2.data)
         arr2.size = 0;
 
-    CombatInventory* v134 = (CombatInventory*)object;
+    CombatInventory* scoringAgent = (CombatInventory*)object;
     for (int k = 0; k < 7; ++k) {
-        CombatController_ScoreAndSortCandidates(object + 1 + k * 3, (char*)&((Struct_1408283a0_buffer_el*)buffer)[k], &v134);
+        CombatController_ScoreAndSortCandidates(object + 1 + k * 3, (char*)&((Struct_1408283a0_buffer_el*)buffer)[k], &scoringAgent);
     }
 
     unsigned int innerIndex = 0;
-    unsigned int v74 = CombatInventory_DetermineEquipment_uicategoryOrderCount;
-    if (v74) {
+    unsigned int scoreCategoryCount = CombatInventory_DetermineEquipment_uicategoryOrderCount;
+    if (scoreCategoryCount) {
         while (true) {
             Struct_1408283a0_bucket* bucket = (Struct_1408283a0_bucket*)&((Struct_1408283a0_buffer_el*)buffer)[g_CombatInventory_DetermineEquipment_data[innerIndex]];
             unsigned int* pCount = &((Struct_1408283a0_bucket_2*)bucket)->unk18;
@@ -3497,9 +3498,9 @@ void CombatInventory::DetermineEquipment() {
                     if ((item->unk28 & ((CombatInventory*)object)->currentEquipment.slotMask) == 0) {
                         unsigned int hashTmp;
                         if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0) {
-                            float v82 = ((CombatInventoryItem*)item)->GetMaxRange();
-                            if (v82 > 0.0f && *((float*)object + 0x59) > 0.0f && v82 < *((float*)object + 0x5B) &&
-                                (v82 < *((float*)object + 0x5C) ||
+                            float itemRangeScored = ((CombatInventoryItem*)item)->GetMaxRange();
+                            if (itemRangeScored > 0.0f && *((float*)object + 0x59) > 0.0f && itemRangeScored < *((float*)object + 0x5B) &&
+                                (itemRangeScored < *((float*)object + 0x5C) ||
                                  ((unsigned int (*)(char*))(*(const CombatInventoryItem_vtbl**)((char*)item))->GetCategory)((char*)item) ||
                                  item->unk18 < fCombatInventoryEquipmentMinScoreMult * *((float*)object + 0x59))) {
                                 IAllocatorFunctor_1408283a0 f;
@@ -3507,14 +3508,14 @@ void CombatInventory::DetermineEquipment() {
                             } else if (((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
                                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
-                                    Struct_140824bb0* v84 = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
-                                    float unk08 = v84->unk08;
-                                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * v84->unk0C) {
+                                    Struct_140824bb0* scoredResourceEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
+                                    float unk08 = scoredResourceEntry->unk08;
+                                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * scoredResourceEntry->unk0C) {
                                         IAllocatorFunctor_1408283a0 f;
                                         PushScrapArray(arr2, item, f);
                                         goto next_item_2;
                                     }
-                                    v84->unk08 = unk08 - ci.cost;
+                                    scoredResourceEntry->unk08 = unk08 - ci.cost;
                                 }
                                 CombatEquipment_AddItem(slot2, (char*)item);
                                 uint64_t keySlot;
@@ -3531,8 +3532,8 @@ void CombatInventory::DetermineEquipment() {
                         break;
                 }
             }
-            v74 = CombatInventory_DetermineEquipment_uicategoryOrderCount;
-            if (++innerIndex >= v74)
+            scoreCategoryCount = CombatInventory_DetermineEquipment_uicategoryOrderCount;
+            if (++innerIndex >= scoreCategoryCount)
                 break;
         }
     }
@@ -3545,14 +3546,14 @@ void CombatInventory::DetermineEquipment() {
                 ((CombatInventoryItem*)item)->CheckShouldEquip((char*)(*object))) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
-                    Struct_140824bb0* v96 = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
-                    float unk08 = v96->unk08;
-                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * v96->unk0C) {
+                    Struct_140824bb0* scoredResourceLater = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
+                    float unk08 = scoredResourceLater->unk08;
+                    if (ci.cost * ctx2.mult1 >= unk08 && ci.cost >= ctx2.mult2 * scoredResourceLater->unk0C) {
                         IAllocatorFunctor_1408283a0 f;
                         PushScrapArray(arr2, item, f);
                         continue;
                     }
-                    v96->unk08 = unk08 - ci.cost;
+                    scoredResourceLater->unk08 = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot2, (char*)item);
                 uint64_t keySlot;
@@ -3570,11 +3571,11 @@ void CombatInventory::DetermineEquipment() {
             if (FindInScatter(tbl2, item->unk10, &hashTmp) != 0) {
                 CostInfo ci = {0xFFFFFFFF, 0.0f};
                 if (((CombatInventoryItem*)item)->GetResource((void*)&ci)) {
-                    Struct_140824bb0* v108 = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
-                    float unk08 = v108->unk08;
-                    if (unk08 != v108->unk04)
+                    Struct_140824bb0* lastScoredEntry = CombatInventoryResourceManager_GetActorValueEntry((char*)&ctx2, (char*)item, ci.id);
+                    float unk08 = lastScoredEntry->unk08;
+                    if (unk08 != lastScoredEntry->unk04)
                         continue;
-                    v108->unk08 = unk08 - ci.cost;
+                    lastScoredEntry->unk08 = unk08 - ci.cost;
                 }
                 CombatEquipment_AddItem(slot2, (char*)item);
                 uint64_t keySlot;
@@ -3587,35 +3588,35 @@ void CombatInventory::DetermineEquipment() {
 
     if (*((unsigned int*)object + 0x56) || *((unsigned int*)object + 0x4A)) {
         float base = *((float*)object + 0x6A);
-        float v112 = base + *((float*)object + 0x4E);
-        float v113 = base + *((float*)object + 0x4F);
-        float v114 = base + *((float*)object + 0x5A);
-        float v115 = base + *((float*)object + 0x5B);
-        *((float*)object + 0x67) = v114;
-        float v116 = *((float*)object + 0x6B);
-        float v117 = (v113 <= scoreThreshold) ? ((v116 > v113) ? v116 : v113) : scoreThreshold;
-        *((float*)object + 0x68) = v117;
-        if (v115 <= scoreThreshold)
-            scoreThreshold = (v116 > v115) ? v116 : v115;
+        float primaryLow = base + *((float*)object + 0x4E);
+        float primaryHigh = base + *((float*)object + 0x4F);
+        float secondaryLow = base + *((float*)object + 0x5A);
+        float secondaryHigh = base + *((float*)object + 0x5B);
+        *((float*)object + 0x67) = secondaryLow;
+        float attackExtent = *((float*)object + 0x6B);
+        float primaryScoreCap = (primaryHigh <= scoreThreshold) ? ((attackExtent > primaryHigh) ? attackExtent : primaryHigh) : scoreThreshold;
+        *((float*)object + 0x68) = primaryScoreCap;
+        if (secondaryHigh <= scoreThreshold)
+            scoreThreshold = (attackExtent > secondaryHigh) ? attackExtent : secondaryHigh;
         *((float*)object + 0x69) = scoreThreshold;
-        if (v114 > v112) {
+        if (secondaryLow > primaryLow) {
             if (!overBudget) {
-                float v118 = *((float*)object + 0x4D);
-                float v119 = *((float*)object + 0x59);
+                float primaryDesired = *((float*)object + 0x4D);
+                float secondaryDesired = *((float*)object + 0x59);
                 float f2fe0 = _mm_cvtss_f32(CombatAIFormulas_CalcDesiredRangeScoreMult(refA));
-                if (v118 <= f2fe0 * v119)
+                if (primaryDesired <= f2fe0 * secondaryDesired)
                     goto label_228;
-                v117 = *((float*)object + 0x68);
+                primaryScoreCap = *((float*)object + 0x68);
             }
-            *((float*)object + 0x67) = v112;
-            *((float*)object + 0x69) = v117;
+            *((float*)object + 0x67) = primaryLow;
+            *((float*)object + 0x69) = primaryScoreCap;
         }
     label_228:
-        float v120 = *((float*)object + 0x68);
-        float v121 = *((float*)object + 0x69);
-        if (v120 > v121) {
-            *((float*)object + 0x69) = v120;
-            *((float*)object + 0x68) = v121;
+        float primaryScore = *((float*)object + 0x68);
+        float secondaryScore = *((float*)object + 0x69);
+        if (primaryScore > secondaryScore) {
+            *((float*)object + 0x69) = primaryScore;
+            *((float*)object + 0x68) = secondaryScore;
         }
     }
 

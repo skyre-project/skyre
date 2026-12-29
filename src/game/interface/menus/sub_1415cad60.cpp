@@ -450,6 +450,7 @@ struct StrGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) */, Struct_1415cad60* record /* src: GUESS (medium) */) {
     if (record && (char*)record != self->unk68) {
         sub_1415c1930(0x13u, (char*)record);
@@ -467,17 +468,17 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     self->unk130 = 0;
     self->unk90 = ((Struct_1415cad60_unk68*)self->unk68)->unkE5;
 
-    Struct_1415cad60_p0* p0 = (Struct_1415cad60_p0*)*(char**)self->unk70;
-    ClearOwnedElementVector((char**)&p0->unk78);
-    p0->unk09 = 1;
+    Struct_1415cad60_p0* firstList = (Struct_1415cad60_p0*)*(char**)self->unk70;
+    ClearOwnedElementVector((char**)&firstList->unk78);
+    firstList->unk09 = 1;
 
-    Struct_1415cad60_p1* p1 = (Struct_1415cad60_p1*)*((char**)self->unk70 + 1);
-    ClearOwnedElementVector((char**)&p1->unk78);
-    p1->unk09 = 1;
+    Struct_1415cad60_p1* secondList = (Struct_1415cad60_p1*)*((char**)self->unk70 + 1);
+    ClearOwnedElementVector((char**)&secondList->unk78);
+    secondList->unk09 = 1;
 
-    Struct_1415cad60_p2* p2 = (Struct_1415cad60_p2*)*((char**)self->unk70 + 2);
-    ClearOwnedElementVector((char**)&p2->unk78);
-    p2->unk09 = 1;
+    Struct_1415cad60_p2* thirdList = (Struct_1415cad60_p2*)*((char**)self->unk70 + 2);
+    ClearOwnedElementVector((char**)&thirdList->unk78);
+    thirdList->unk09 = 1;
 
     Struct_1415cad60* item = (Struct_1415cad60*)self->unk68;
     int price = item->unkCC;
@@ -509,9 +510,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
         Struct_1415cad60_wE8* wE8 = (Struct_1415cad60_wE8*)self->unkE8;
         if (wE8->unk98 != 0xFFFFFFFFu) {
-            void* d8 = wE8->unkD8;
-            if (d8)
-                GRefCountNTSImpl_Release(d8);
+            void* heldRef = wE8->unkD8;
+            if (heldRef)
+                GRefCountNTSImpl_Release(heldRef);
             wE8->unkD8 = nullptr;
             wE8->unk98 = 0xFFFFFFFFu;
         }
@@ -527,17 +528,17 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
             self->unk208 = 1;
             Struct_1415cad60_wE8* wE8b = (Struct_1415cad60_wE8*)self->unkE8;
             if (wE8b->unk98 != 0xFF8C979Au) {
-                void* d8 = wE8b->unkD8;
-                if (d8)
-                    GRefCountNTSImpl_Release(d8);
+                void* heldRef = wE8b->unkD8;
+                if (heldRef)
+                    GRefCountNTSImpl_Release(heldRef);
                 wE8b->unkD8 = nullptr;
                 wE8b->unk98 = 0xFF8C979Au;
             }
             Struct_1415cad60_wE8* wF0 = (Struct_1415cad60_wE8*)self->unkF0;
             if (wF0->unk98 != 0xFF14CD71u) {
-                void* d8 = wF0->unkD8;
-                if (d8)
-                    GRefCountNTSImpl_Release(d8);
+                void* heldRef = wF0->unkD8;
+                if (heldRef)
+                    GRefCountNTSImpl_Release(heldRef);
                 wF0->unkD8 = nullptr;
                 wF0->unk98 = 0xFF14CD71u;
             }
@@ -547,11 +548,11 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
             FindSizerItemFlags(self->unk148, self->unkF0)[2] &= ~0x400u;
 
-            Struct_1415cad60_w178* w178 = (Struct_1415cad60_w178*)*(char**)&self->unk178;
-            if (w178->unk00 == vtbl_141b583a0) {
-                w178->unk08 = 1;
+            Struct_1415cad60_w178* saleDisplay = (Struct_1415cad60_w178*)*(char**)&self->unk178;
+            if (saleDisplay->unk00 == vtbl_141b583a0) {
+                saleDisplay->unk08 = 1;
             } else {
-                (*(void (**)(char*, bool))(w178->unk00 + 0x28))((char*)w178, true);
+                (*(void (**)(char*, bool))(saleDisplay->unk00 + 0x28))((char*)saleDisplay, true);
             }
 
             FindSizerItemFlags(self->unk148, self->unk178)[2] &= ~0x400u;
@@ -566,11 +567,11 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         (*(void (**)(char*, bool))(w1d8->unk00)->unk28)((char*)w1d8, notCC);
 
     bool notCC2 = ((Struct_1415cad60_unk68*)self->unk68)->unkE8 == 0;
-    Struct_1415cad60_t110* w110 = self->unk110;
-    if ((char*)w110->unk00 == vtbl_141b599b8)
-        w110->unk08 = notCC2;
+    Struct_1415cad60_t110* bookmarkWidget = self->unk110;
+    if ((char*)bookmarkWidget->unk00 == vtbl_141b599b8)
+        bookmarkWidget->unk08 = notCC2;
     else
-        (*(void (**)(char*, bool))(w110->unk00)->unk28)((char*)w110, notCC2);
+        (*(void (**)(char*, bool))(bookmarkWidget->unk00)->unk28)((char*)bookmarkWidget, notCC2);
 
     Struct_1415c9cc0* curItem = (Struct_1415c9cc0*)self->unk68;
     if (!curItem->unkE8) {
@@ -583,19 +584,19 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         std_string_append_14530((u64*)&tmp, buffer, strlen(buffer));
         UI_Text_SetText((UI_Text*)(self->unk110), &tmp);
 
-        UI_Text* t110 = (UI_Text*)self->unk110;
-        if (t110->unkE0) {
-            DebugText* d8 = t110->debugText;
-            if (d8)
-                GRefCountNTSImpl_Release(d8);
-            t110->debugText = nullptr;
-            t110->unkE0 = 0;
+        UI_Text* bookmarkText = (UI_Text*)self->unk110;
+        if (bookmarkText->unkE0) {
+            DebugText* heldRef = bookmarkText->debugText;
+            if (heldRef)
+                GRefCountNTSImpl_Release(heldRef);
+            bookmarkText->debugText = nullptr;
+            bookmarkText->unkE0 = 0;
         }
         Struct_1415cad60_t110* t110b = self->unk110;
         if (t110b->unkBA) {
-            void* d8 = t110b->unkD8;
-            if (d8)
-                GRefCountNTSImpl_Release(d8);
+            void* heldRef = t110b->unkD8;
+            if (heldRef)
+                GRefCountNTSImpl_Release(heldRef);
             t110b->unkD8 = nullptr;
             *(uint16_t*)((Struct_1415cad60_t110b*)t110b)->unkB9 = 0;
         }
@@ -622,9 +623,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
     Struct_1415cad60_wD8d* wD8b = (Struct_1415cad60_wD8d*)self->unkD8;
     if (wD8b->unkA8 != kFloat_98) {
-        void* d8 = wD8b->unkD8;
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        void* heldRef = wD8b->unkD8;
+        if (heldRef)
+            GRefCountNTSImpl_Release(heldRef);
         wD8b->unkD8 = nullptr;
         *(uint32_t*)&wD8b->unkA8 = 0x42C40000u;
     }
@@ -652,9 +653,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     Struct_1415cad60_wD8d* wD8d = (Struct_1415cad60_wD8d*)self->unkD8;
     if (measured > kFloat_1795) {
         if (wD8d->unkA8 != kFloat_80) {
-            void* d8 = wD8d->unkD8;
-            if (d8)
-                GRefCountNTSImpl_Release(d8);
+            void* heldRef = wD8d->unkD8;
+            if (heldRef)
+                GRefCountNTSImpl_Release(heldRef);
             wD8d->unkD8 = nullptr;
             *(uint32_t*)&wD8d->unkA8 = 0x42A00000u;
         }
@@ -675,9 +676,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         }
     } else {
         if (wD8d->unkA8 != kFloat_98) {
-            void* d8 = wD8d->unkD8;
-            if (d8)
-                GRefCountNTSImpl_Release(d8);
+            void* heldRef = wD8d->unkD8;
+            if (heldRef)
+                GRefCountNTSImpl_Release(heldRef);
             wD8d->unkD8 = nullptr;
             *(uint32_t*)&wD8d->unkA8 = 0x42C40000u;
         }
@@ -709,9 +710,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         UI_Text* authorWidget = (UI_Text*)((Struct_1415cad60_unkE0*)self->unkE0)->unk68;
         UI_Text_SetText(authorWidget, &tmp);
         if (authorWidget->unkE0) {
-            DebugText* d8 = authorWidget->debugText;
-            if (d8)
-                GRefCountNTSImpl_Release(d8);
+            DebugText* heldRef = authorWidget->debugText;
+            if (heldRef)
+                GRefCountNTSImpl_Release(heldRef);
             authorWidget->debugText = nullptr;
             authorWidget->unkE0 = 0;
         }
@@ -732,18 +733,18 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
     self->unk92 = ((Struct_1415cad60_unk68*)self->unk68)->unkDF;
     I_detailsPage_SetFocusedSlot(self->unk190, 0);
-    Struct_1415cad60_w190* w190 = (Struct_1415cad60_w190*)self->unk190;
-    if (w190->unk58) {
-        BSTArrayHeapAllocator_Deallocate(&w190->unk58);
-        w190->unk68 = 0;
-        w190 = (Struct_1415cad60_w190*)self->unk190;
+    Struct_1415cad60_w190* galleryPage = (Struct_1415cad60_w190*)self->unk190;
+    if (galleryPage->unk58) {
+        BSTArrayHeapAllocator_Deallocate(&galleryPage->unk58);
+        galleryPage->unk68 = 0;
+        galleryPage = (Struct_1415cad60_w190*)self->unk190;
     }
-    float prev74 = w190->unk74;
-    *(uint32_t*)&w190->unk74 = 0;
-    w190->unk78 = prev74;
-    w190->unk7C = 0;
-    w190->unk80 = 3;
-    w190->unk88 = 0;
+    float prev74 = galleryPage->unk74;
+    *(uint32_t*)&galleryPage->unk74 = 0;
+    galleryPage->unk78 = prev74;
+    galleryPage->unk7C = 0;
+    galleryPage->unk80 = 3;
+    galleryPage->unk88 = 0;
 
     int64_t numGallery = ((int64_t)record->unk118 - (int64_t)record->unk110) >> 3;
     if (numGallery) {
@@ -833,9 +834,9 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     const char* srcChars = likesStr.cap >= 0x10 ? likesStr.ptr : likesStr.buf;
     const char* dstChars = dstStr->cap >= 0x10 ? dstStr->ptr : dstStr->buf;
     if (dstStr->size != likesStr.size || crt_memcmp(dstChars, srcChars, dstStr->size) != 0) {
-        DebugText* d8 = targetText->debugText;
-        if (d8)
-            GRefCountNTSImpl_Release(d8);
+        DebugText* heldRef = targetText->debugText;
+        if (heldRef)
+            GRefCountNTSImpl_Release(heldRef);
         targetText->debugText = nullptr;
         if (dstStr != &likesStr) {
             const char* p = likesStr.cap >= 0x10 ? likesStr.ptr : likesStr.buf;
@@ -848,10 +849,10 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
     self->unk1F0 = 1;
     uint64_t b0Val = ((Struct_1415cad60_unk68*)self->unk68)->unkB0;
-    Struct_1415cad60_w180* w180 = self->unk180;
-    w180->unk88 = b0Val;
-    w180->unk98 = b0Val < w180->unk90;
-    (*(void (**)(char*))(w180->unk00)->unk70)((char*)w180);
+    Struct_1415cad60_w180* progressBar = self->unk180;
+    progressBar->unk88 = b0Val;
+    progressBar->unk98 = b0Val < progressBar->unk90;
+    (*(void (**)(char*))(progressBar->unk00)->unk70)((char*)progressBar);
 
     IDetailsPage_UpdateActionButtons((char*)self);
     if (self->unk209)

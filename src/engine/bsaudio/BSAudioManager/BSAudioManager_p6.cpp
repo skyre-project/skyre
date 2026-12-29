@@ -459,6 +459,7 @@ void BSAudioManager::ComposeMessage(int kind, int a, int b, void* payload /* src
 }
 
 // sub_140ccdc90  name: BSAudioManager::ProcessMessage  // src: LE_MAP (?ProcessMessage@BSAudioManager@@IAE?AW4PROCESS_AUDIO_MESSAGE_RESULT@@PAVBSSoundMessage@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ccdc90: BSAudioManager message dispatcher -- runs on the "LibAudioUpdate" thread for every queued message
 // (sub_140ccdab0 pops them). msg: +0 type, +4 sound id, +8 u32 arg, +0x10 u64/pointer arg, +0x20.. float/u16 args,
 // +0x30/+0x38 list links. Most types look the sound id up in the manager's active-sound hash map (+0x28: capacity
@@ -678,14 +679,14 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
         {
             unsigned endTick = (unsigned long long)msg->unk10;
             if (tick < endTick) {
-                float t0 = (float)(unsigned long long)*(unsigned*)&msg->tickCount;
-                float t1 = (float)(unsigned long long)endTick;
-                if (t1 == t0)
+                float fadeStart = (float)(unsigned long long)*(unsigned*)&msg->tickCount;
+                float fadeEnd = (float)(unsigned long long)endTick;
+                if (fadeEnd == fadeStart)
                     *(unsigned short*)&s->systemAttenuation = ((Struct_140ccdc90_msg*)msg)->unk22;
                 else {
                     float from = (float)(int)*(unsigned short*)&msg->unk20;
                     float to = (float)(int)((Struct_140ccdc90_msg*)msg)->unk22;
-                    *(unsigned short*)&s->systemAttenuation = (unsigned short)(int)(((float)(unsigned long long)tick - t0) / (t1 - t0) *
+                    *(unsigned short*)&s->systemAttenuation = (unsigned short)(int)(((float)(unsigned long long)tick - fadeStart) / (fadeEnd - fadeStart) *
                                                                                         (to - from) +
                                                                                     from);
                 }
@@ -1012,8 +1013,8 @@ unsigned BSAudioManager::ProcessMessage(Struct_140ccdc90* msg) {
                         if (reload) {
                             ApplyResolutionToGameSound(o, desc);
                             unsigned short lvl = *(unsigned short*)&((BSGameSound*)o)->systemAttenuation;
-                            if (char* b0 = *(char**)&((BSGameSound*)o)->category)
-                                lvl += (unsigned short)((Fn0)((const BSISoundOutputModel_vtbl*)(VT(b0)))->DoGetSupportedInputChannels)(b0);  // class: GUESS (confidence: low) (read, not recorded)
+                            if (char* model = *(char**)&((BSGameSound*)o)->category)
+                                lvl += (unsigned short)((Fn0)((const BSISoundOutputModel_vtbl*)(VT(model)))->DoGetSupportedInputChannels)(model);  // class: GUESS (confidence: low) (read, not recorded)
                             ((Fn0)((const BSGameSound_vtbl*)(VT(o)))->DoApplyFrequency)(o);  // class: GUESS (confidence: medium) (read, not recorded)
                             *(unsigned short*)&((BSGameSound*)o)->systemAttenuation = lvl;
                             Refresh((BSGameSound*)o);

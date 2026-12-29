@@ -49,6 +49,7 @@ extern "C" TreeIter* std_Tree_Insert_at_8e330(Tree* self, TreeIter* result, bool
 extern "C" void DestroyStringTreeNode(void* self, void* node);  // 14058f300
 extern "C" int crt_memcmp(const void* a0, const void* a1, unsigned long long a2);  // 1415a9804
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" InsertResult* sub_14058e5b0(Tree* self, InsertResult* result, bool leftish, StdString* keyval, TreeNode* newNode) {
     TreeNode* head = self->head;
     TreeNode* where = head;
@@ -59,12 +60,12 @@ extern "C" InsertResult* sub_14058e5b0(Tree* self, InsertResult* result, bool le
         where = trynode;
         int cmp;
         if (leftish) {
-            const void* p2 = (keyval->res < 16) ? (const void*)keyval : (const void*)keyval->ptr;
-            const void* p1 = (trynode->key.res < 16) ? (const void*)&trynode->key : (const void*)trynode->key.ptr;
+            const void* newKeyBytes = (keyval->res < 16) ? (const void*)keyval : (const void*)keyval->ptr;
+            const void* nodeKeyBytes = (trynode->key.res < 16) ? (const void*)&trynode->key : (const void*)trynode->key.ptr;
             size_t len2 = keyval->size;
             size_t len1 = trynode->key.size;
             size_t minlen = (len2 < len1) ? len2 : len1;
-            int ans = crt_memcmp(p1, p2, minlen);
+            int ans = crt_memcmp(nodeKeyBytes, newKeyBytes, minlen);
             if (ans == 0) {
                 if (len1 < len2) {
                     cmp = 0;
@@ -74,12 +75,12 @@ extern "C" InsertResult* sub_14058e5b0(Tree* self, InsertResult* result, bool le
             }
             cmp = ~ans;
         } else {
-            const void* p2 = (trynode->key.res < 16) ? (const void*)&trynode->key : (const void*)trynode->key.ptr;
-            const void* p1 = (keyval->res < 16) ? (const void*)keyval : (const void*)keyval->ptr;
+            const void* newKeyBytes = (trynode->key.res < 16) ? (const void*)&trynode->key : (const void*)trynode->key.ptr;
+            const void* nodeKeyBytes = (keyval->res < 16) ? (const void*)keyval : (const void*)keyval->ptr;
             size_t len2 = trynode->key.size;
             size_t len1 = keyval->size;
             size_t minlen = (len2 < len1) ? len2 : len1;
-            int ans = crt_memcmp(p1, p2, minlen);
+            int ans = crt_memcmp(nodeKeyBytes, newKeyBytes, minlen);
             if (ans == 0) {
                 if (len1 < len2) {
                     cmp = -1;

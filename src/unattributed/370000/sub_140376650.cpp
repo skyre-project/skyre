@@ -20,15 +20,16 @@ extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_141841528[];
 extern "C" char DAT_141841568[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140376650() {
-    float v2[3];
+    float cameraPos[3];
     if (g_pPlayer->parentCell) {
         NiAVObject* p = g_pPlayer->Get3D2();
         Struct_140376650_a* a = (Struct_140376650_a*)&p->world.translate.x;
-        v2[0] = a->unk00;
-        v2[1] = a->unk04;
-        v2[2] = a->unk08;
-        TESObjectCELL_RenderTestCell(g_pPlayer->parentCell, nullptr, v2);
+        cameraPos[0] = a->unk00;
+        cameraPos[1] = a->unk04;
+        cameraPos[2] = a->unk08;
+        TESObjectCELL_RenderTestCell(g_pPlayer->parentCell, nullptr, cameraPos);
         ConsoleLog_PrintLine(g_pConsoleLog, str_RenderTestCellCompleteCheckWarningsFileFor);
     } else {
         ConsoleLog_PrintLine(g_pConsoleLog, str_RenderTestCellFailedNoCell);

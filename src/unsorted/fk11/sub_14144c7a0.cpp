@@ -14,10 +14,10 @@ struct Struct_14144c7a0_a1 {
 static_assert(sizeof(Struct_14144c7a0_a1) == 0x20, "Struct_14144c7a0_a1 layout");
 }
 
-extern "C" char* sub_14144c7a0(Struct_14144c7a0_a1* a1) {
-    char* data = (char*)a1->unk00;
-    ptrdiff_t offset = a1->unk18 * 0x380;
-    if (data != (char*)a1->unk08)
+extern "C" char* sub_14144c7a0(Struct_14144c7a0_a1* buffer /* src: GUESS (medium) */) {
+    char* data = (char*)buffer->unk00;
+    ptrdiff_t offset = buffer->unk18 * 0x380;
+    if (data != (char*)buffer->unk08)
         return data + (offset - 0x380);
-    return (char*)a1 + (offset - 0x360);
+    return (char*)buffer + (offset - 0x360);
 }

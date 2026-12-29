@@ -40,8 +40,8 @@ struct Struct_140d94d60_p {
 static_assert(sizeof(Struct_140d94d60_p) == 0x120, "Struct_140d94d60_p layout");
 }
 
-extern "C" bool sub_140d94d60(Struct_140d94d60_p* a1) {
-    Struct_140d94d60_p* p = a1;
+extern "C" bool sub_140d94d60(Struct_140d94d60_p* textField /* src: GUESS (medium) */) {
+    Struct_140d94d60_p* p = textField;
     Struct_140d94d60_v1* unk180 = (Struct_140d94d60_v1*)p->unk118->unk180;
     if (unk180)
         return (unk180->unk88 >> 1) & 1;

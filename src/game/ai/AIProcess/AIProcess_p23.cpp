@@ -361,60 +361,61 @@ __forceinline unsigned char GetBufVersion(BGSLoadGameBuffer* buf) {
 }
 
 // sub_1406f9370  name: AIProcess::LoadGame  // src: LE_MAP (?LoadGame@AIProcess@@QAEXAAVActor@@PAVBGSLoadFormBuffer@@@Z, matched by call graph: the one unmatched caller of a matched callee)
-// sub_1406f9370: AIProcess::InitLoadGame (a1 = AIProcess, a2 = owning Actor, a3 = BGSLoadGameBuffer).
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_1406f9370: AIProcess::InitLoadGame (a1 = AIProcess, actor = owning Actor, loadBuffer = BGSLoadGameBuffer).
 // Called from the Actor load reader sub_140699900 when Actor+0xF8 (current process) is set.  Every read from the
 // buffer (sizes, order, version gates 0x08/0x0D/0x10/0x17/0x25/0x27/0x32/0x34/0x3E) checked against the retail asm:
 // a missing/short reader here desyncs the change-form stream and the caller reads past the buffer end.
 // Promoted from decomp/drafts/fk01 (2026-11-10 actorload).
-void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
+void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(1406f9370);
-    Struct_1406f9370_buf* buf = (Struct_1406f9370_buf*)a3;
+    Struct_1406f9370_buf* buf = (Struct_1406f9370_buf*)loadBuffer;
 
     unsigned oldTag0 = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x72;
 
-    a3->LoadDataEndian(&this->hourLastProcessed, 4u);
-    a3->LoadDataEndian(&this->dateLastProcessed, 4u);
+    loadBuffer->LoadDataEndian(&this->hourLastProcessed, 4u);
+    loadBuffer->LoadDataEndian(&this->dateLastProcessed, 4u);
 
     char has50 = 0;
-    a3->LoadDataEndian(&has50, 1u);
+    loadBuffer->LoadDataEndian(&has50, 1u);
     if (has50) {
-        char* p50 = (char*)this->cachedValues;
-        if (!p50) {
+        char* cacheBlock = (char*)this->cachedValues;
+        if (!cacheBlock) {
             void* mem = MMAlloc(0x60);
-            p50 = mem ? (char*)CachedValues_ctor(mem) : nullptr;
-            *(char**)&this->cachedValues = p50;
+            cacheBlock = mem ? (char*)CachedValues_ctor(mem) : nullptr;
+            *(char**)&this->cachedValues = cacheBlock;
         }
-        CachedValues_LoadGame(p50, a3);
+        CachedValues_LoadGame(cacheBlock, loadBuffer);
     }
 
-    ActorPackage_LoadGame((char*)&this->currentPackage, a3);
-    a3->LoadDataEndian(&this->lowProcessFlags, 1u);
-    a3->LoadDataEndian(&this->essentialDownTimer, 4u);
+    ActorPackage_LoadGame((char*)&this->currentPackage, loadBuffer);
+    loadBuffer->LoadDataEndian(&this->lowProcessFlags, 1u);
+    loadBuffer->LoadDataEndian(&this->essentialDownTimer, 4u);
     if (!(fEssentialDeathTime >= this->essentialDownTimer))  // comiss + jae: NaN clears too
         *(uint32_t*)&this->essentialDownTimer = 0;
 
-    int id1 = 0;
-    a3->ReadTag3(&id1);
-    this->itemBeingUsed = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id1), 0, desc_1420db9f8, desc_1420dba80, 0);
+    int itemFormId = 0;
+    loadBuffer->ReadTag3(&itemFormId);
+    this->itemBeingUsed = RTDynamicCast_a97da(TESForm_GetFormByNumericID(itemFormId), 0, desc_1420db9f8, desc_1420dba80, 0);
 
-    a3->LoadDataEndian(&this->numberItemsActivate, 4u);
-    a3->LoadDataEndian(&this->deathTime, 4u);
-    a3->LoadDataEndian(&this->trackedDamage, 4u);
-    a3->LoadDataEndian(&this->skippedTimeStampForPathing, 1u);
-    a3->LoadDataEndian(&this->formListNumb, 2u);
-    AITimer_LoadGame((float*)&this->combatDelayTimer, a3);
+    loadBuffer->LoadDataEndian(&this->numberItemsActivate, 4u);
+    loadBuffer->LoadDataEndian(&this->deathTime, 4u);
+    loadBuffer->LoadDataEndian(&this->trackedDamage, 4u);
+    loadBuffer->LoadDataEndian(&this->skippedTimeStampForPathing, 1u);
+    loadBuffer->LoadDataEndian(&this->formListNumb, 2u);
+    AITimer_LoadGame((float*)&this->combatDelayTimer, loadBuffer);
 
-    int id2 = 0;
-    a3->ReadTag3(&id2);
-    *(void**)&this->targetFormList = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id2), 0, desc_1420db9f8, desc_1420dc358, 0);
+    int formListId = 0;
+    loadBuffer->ReadTag3(&formListId);
+    *(void**)&this->targetFormList = RTDynamicCast_a97da(TESForm_GetFormByNumericID(formListId), 0, desc_1420db9f8, desc_1420dc358, 0);
 
-    unsigned count1 = a3->ReadVarCount();
+    unsigned count1 = loadBuffer->ReadVarCount();
     if (count1) {
         size_t n = count1;
         do {
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             Opaque_1406f9370_refObj* refObj = (Opaque_1406f9370_refObj*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             if (refObj) {
                 if (this->genericLocations.item) {
@@ -439,37 +440,37 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->equippedForms);
         this->equippedForms.size = 0;
     }
-    a3->LoadDataEndian(&equipCount, 4u);
+    loadBuffer->LoadDataEndian(&equipCount, 4u);
     for (unsigned i = 0; i < equipCount; ++i) {
         int formIdA = 0;
-        a3->ReadTag3(&formIdA);
+        loadBuffer->ReadTag3(&formIdA);
         TESForm* formA = TESForm_GetFormByNumericID(formIdA);
         int formIdB = 0;
-        a3->ReadTag3(&formIdB);
+        loadBuffer->ReadTag3(&formIdB);
         BGSEquipSlot* slotB = (BGSEquipSlot*)(RTDynamicCast_a97da(TESForm_GetFormByNumericID(formIdB), 0, desc_1420db9f8, desc_1420e93c8, 0));
         AIProcess_SetEquippedItem((char*)this, formA, slotB);
     }
 
     int idF0 = 0;
-    a3->ReadTag3(&idF0);
+    loadBuffer->ReadTag3(&idF0);
     this->equippedObjects[0] = TESForm_GetFormByNumericID(idF0);
 
     int idF8 = 0;
-    a3->ReadTag3(&idF8);
+    loadBuffer->ReadTag3(&idF8);
     this->equippedObjects[1] = TESForm_GetFormByNumericID(idF8);
 
-    a3->LoadDataEndian(&this->ignoringCombat, 1u);
+    loadBuffer->LoadDataEndian(&this->ignoringCombat, 1u);
 
-    int id128 = 0;
-    a3->ReadTag3(&id128);
-    *(void**)&this->topicToSay = RTDynamicCast_a97da(TESForm_GetFormByNumericID(id128), 0, desc_1420db9f8, desc_1420de338, 0);
+    int topicFormId = 0;
+    loadBuffer->ReadTag3(&topicFormId);
+    *(void**)&this->topicToSay = RTDynamicCast_a97da(TESForm_GetFormByNumericID(topicFormId), 0, desc_1420db9f8, desc_1420de338, 0);
 
     core1_tlsAllocTag = oldTag0;
 
     if (!this->middleLow)
         return;
 
-    a3->LoadDataEndian(this->middleLow, 4u);
+    loadBuffer->LoadDataEndian(this->middleLow, 4u);
     if (!this->middleHigh)
         return;
 
@@ -478,63 +479,63 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
     Actor* unkCtx1 = BGSLoadFormData_GetActor((char*)((Struct_1406f9370_buf_2*)buf)->unk28);
 
-    a3->LoadDataEndian(&this->middleHigh->alphaMult, 4u);
-    a3->LoadDataEndian(&this->middleHigh->scriptRefractPower, 4u);
-    a3->LoadDataEndian(&this->middleHigh->useItem, 4u);
-    a3->LoadDataEndian(&this->middleHigh->beenAttacked, 1u);
-    a3->LoadDataEndian(&this->middleHigh->lastSeenPosition, 0xCu);
-    a3->LoadDataEndian(&this->middleHigh->unk29C, 4u);
-    a3->LoadDataEndian(&this->middleHigh->currentFurnitureMarkerID, 4u);
-    a3->LoadDataEndian(((Struct_1406f9370_middleHigh*)this->middleHigh)->unk315, 1u);
-    a3->LoadDataEndian(&this->middleHigh->pickPocketed, 1u);
-    a3->LoadDataEndian(((Struct_1406f9370_middleHigh*)this->middleHigh)->unk313, 1u);
-    a3->LoadDataEndian(&this->middleHigh->pursueTimer, 4u);
-    a3->LoadDataEndian(&this->middleHigh->summonedCreature, 1u);
-    a3->LoadDataEndian(&this->middleHigh->packageIdleTimer, 4u);
-    a3->LoadDataEndian(&this->middleHigh->equippedWeight, 4u);
-    a3->LoadDataEndian(&this->middleHigh->unk310, 1u);
-    a3->LoadDataEndian(&this->middleHigh->quickPlacement, 1u);
-    a3->LoadDataEndian(&this->middleHigh->animActionSuccess, 2u);
-    a3->LoadDataEndian(&this->middleHigh->reservationSlot, 4u);
-    a3->LoadDataEndian(&this->middleHigh->aimingTarget, 1u);
-    a3->LoadDataEndian(&this->middleHigh->packageIdleNumber, 4u);
-    a3->LoadDataEndian(&this->middleHigh->sitWaitTimer, 4u);
-    a3->LoadDataEndian(&this->middleHigh->unk31E, 1u);
-    a3->LoadDataEndian(&this->middleHigh->playedBeginIdles, 1u);
-    a3->LoadDataEndian(&this->middleHigh->unk314, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->alphaMult, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->scriptRefractPower, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->useItem, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->beenAttacked, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->lastSeenPosition, 0xCu);
+    loadBuffer->LoadDataEndian(&this->middleHigh->unk29C, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->currentFurnitureMarkerID, 4u);
+    loadBuffer->LoadDataEndian(((Struct_1406f9370_middleHigh*)this->middleHigh)->unk315, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->pickPocketed, 1u);
+    loadBuffer->LoadDataEndian(((Struct_1406f9370_middleHigh*)this->middleHigh)->unk313, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->pursueTimer, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->summonedCreature, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->packageIdleTimer, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->equippedWeight, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->unk310, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->quickPlacement, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->animActionSuccess, 2u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->reservationSlot, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->aimingTarget, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->packageIdleNumber, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->sitWaitTimer, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->unk31E, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->playedBeginIdles, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->unk314, 1u);
 
     {
-        MiddleHighProcessData* p8 = this->middleHigh;
+        MiddleHighProcessData* midHigh = this->middleHigh;
         int idle1 = 0;
-        a3->ReadTag3(&idle1);
-        (*(void**)&p8->lastIdlePlayed) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idle1), 0, desc_1420db9f8, desc_1420dfd60, 0);
+        loadBuffer->ReadTag3(&idle1);
+        (*(void**)&midHigh->lastIdlePlayed) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idle1), 0, desc_1420db9f8, desc_1420dfd60, 0);
     }
     {
-        MiddleHighProcessData* p8 = this->middleHigh;
+        MiddleHighProcessData* midHigh = this->middleHigh;
         int idle2 = 0;
-        a3->ReadTag3(&idle2);
-        (*(void**)&p8->currentIdle) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idle2), 0, desc_1420db9f8, desc_1420dfd60, 0);
+        loadBuffer->ReadTag3(&idle2);
+        (*(void**)&midHigh->currentIdle) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idle2), 0, desc_1420db9f8, desc_1420dfd60, 0);
     }
 
-    a3->LoadFormID_140442b40(&this->middleHigh->commandingActor);
-    a3->LoadFormID_14017a940(&this->middleHigh->occupiedFurniture);
+    loadBuffer->LoadFormID_140442b40(&this->middleHigh->commandingActor);
+    loadBuffer->LoadFormID_14017a940(&this->middleHigh->occupiedFurniture);
 
     {
-        MiddleHighProcessData* p8 = this->middleHigh;
+        MiddleHighProcessData* midHigh = this->middleHigh;
         int idle3 = 0;
-        a3->ReadTag3(&idle3);
-        (*(void**)&p8->furnitureIdle) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idle3), 0, desc_1420db9f8, desc_1420dfd60, 0);
+        loadBuffer->ReadTag3(&idle3);
+        (*(void**)&midHigh->furnitureIdle) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idle3), 0, desc_1420db9f8, desc_1420dfd60, 0);
     }
 
-    a3->LoadDataEndian(&this->middleHigh->furniturePathPoint, 0xCu);
-    a3->LoadDataEndian(&this->middleHigh->currentFurnitureSubgraphID, 4u);
-    a3->LoadDataEndian(&this->middleHigh->playedEndIdles, 1u);
-    a3->LoadDataEndian(&this->middleHigh->animGraphEventTimeout, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->furniturePathPoint, 0xCu);
+    loadBuffer->LoadDataEndian(&this->middleHigh->currentFurnitureSubgraphID, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->playedEndIdles, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->animGraphEventTimeout, 4u);
 
     unsigned int var48 = 0;
-    a3->LoadDataEndian(&var48, 4u);
+    loadBuffer->LoadDataEndian(&var48, 4u);
 
-    unsigned arrCount1 = a3->ReadVarCount();
+    unsigned arrCount1 = loadBuffer->ReadVarCount();
     clib::BSTArray<void>* arr1 = (clib::BSTArray<void>*)&this->middleHigh->deadDetectList;
     bool allocOk1 = true;
     if (arrCount1) {
@@ -577,7 +578,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         do {
             char* base = ((char*)this->middleHigh->deadDetectList.data);
             int actId = 0;
-            a3->ReadTag3(&actId);
+            loadBuffer->ReadTag3(&actId);
             Actor* act = (Actor*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(actId), 0, desc_1420db9f8, desc_1420df628, 0);
             uint32_t hnd;
             if (act && (act->_refCount & 0x3FF) == 0) {
@@ -591,37 +592,37 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         } while (rem);
     }
 
-    ActorPackage_LoadGame((char*)&this->middleHigh->runOncePackage, a3);
+    ActorPackage_LoadGame((char*)&this->middleHigh->runOncePackage, loadBuffer);
     *((char*)&this->middleHigh->update3DModel) |= 1;
 
     if ((buf->unk40 & 0x8000020) != 0) {
         Opaque_1406f9370_mgr* mgr = (Opaque_1406f9370_mgr*)ExtraDataList_GetSeedIndex(&unkCtx1->extraList);
         if (mgr) {
             long long* item1 = InventoryChanges_GetWornItem((long long*)mgr, 0x20, 0, 0, 0);
-            NiAVObject* o1 = unkCtx1->Get3D2();
-            AIProcess_SetCurrentWeapon((long long)this, item1, false, (Obj*)o1);
-            void** p260 = ((void**)this->middleHigh->rightHand);
-            if (p260) {
-                TESObjectWEAP* weaponA = (TESObjectWEAP*)(*p260);  // src: GUESS (confidence: low)
+            NiAVObject* actorRoot = unkCtx1->Get3D2();
+            AIProcess_SetCurrentWeapon((long long)this, item1, false, (Obj*)actorRoot);
+            void** rightHandItem = ((void**)this->middleHigh->rightHand);
+            if (rightHandItem) {
+                TESObjectWEAP* weaponA = (TESObjectWEAP*)(*rightHandItem);  // src: GUESS (confidence: low)
                 unkCtx1->AttachWeapon(weaponA, false);
                 unkCtx1->ReloadWeapon(weaponA);
-                char* p268 = ((char*)this->middleHigh->bothHands);
-                if (p268)
-                    InventoryEntryData_SetCountDelta(p268, var48);
+                char* bothHandsEntry = ((char*)this->middleHigh->bothHands);
+                if (bothHandsEntry)
+                    InventoryEntryData_SetCountDelta(bothHandsEntry, var48);
             }
 
             Struct_1406f9370* item2 = (Struct_1406f9370*)InventoryChanges_GetWornItem((long long*)mgr, 0x20, 0, 0, 1);
             if (item2 && item2->unk00 && *(unsigned char*)((long long)item2->unk00 + 0x1A) == 0x29) {
-                NiAVObject* o2 = unkCtx1->Get3D2();
-                AIProcess_SetCurrentWeapon((long long)this, (long long*)item2, true, (Obj*)o2);
-                void** p220 = ((void**)this->middleHigh->leftHand);
-                if (p220) {
-                    TESObjectWEAP* weaponB = (TESObjectWEAP*)(*p220);  // src: GUESS (confidence: low)
+                NiAVObject* actorRootAgain = unkCtx1->Get3D2();
+                AIProcess_SetCurrentWeapon((long long)this, (long long*)item2, true, (Obj*)actorRootAgain);
+                void** leftHandItem = ((void**)this->middleHigh->leftHand);
+                if (leftHandItem) {
+                    TESObjectWEAP* weaponB = (TESObjectWEAP*)(*leftHandItem);  // src: GUESS (confidence: low)
                     unkCtx1->AttachWeapon(weaponB, true);
                     unkCtx1->ReloadWeapon(weaponB);
-                    char* p268 = ((char*)this->middleHigh->bothHands);
-                    if (p268)
-                        InventoryEntryData_SetCountDelta(p268, var48);
+                    char* bothHandsEntry = ((char*)this->middleHigh->bothHands);
+                    if (bothHandsEntry)
+                        InventoryEntryData_SetCountDelta(bothHandsEntry, var48);
                 }
             }
 
@@ -629,8 +630,8 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             if (item3) {
                 TESForm* itemForm = (TESForm*)(*item3);  // src: GUESS (confidence: low)
                 if (itemForm && itemForm->formType == 0x29) {
-                    NiAVObject* o3 = unkCtx1->Get3D2();
-                    AIProcess_SetCurrentWeapon((long long)this, item3, false, (Obj*)o3);
+                    NiAVObject* itemRoot = unkCtx1->Get3D2();
+                    AIProcess_SetCurrentWeapon((long long)this, item3, false, (Obj*)itemRoot);
                     unkCtx1->AttachWeapon((TESObjectWEAP*)itemForm, false);
                     unkCtx1->ReloadWeapon(itemForm);
                 }
@@ -639,9 +640,9 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             long long* item4 = InventoryChanges_GetWornItem((long long*)mgr, 0x29, 0, 0, 0);
             if (item4) {
                 AIProcess_SetCurrentAmmo((char*)this, item4);
-                char* p268 = ((char*)this->middleHigh->bothHands);
-                if (p268)
-                    InventoryEntryData_SetCountDelta(p268, var48);
+                char* bothHandsEntry = ((char*)this->middleHigh->bothHands);
+                if (bothHandsEntry)
+                    InventoryEntryData_SetCountDelta(bothHandsEntry, var48);
             }
 
             long long* item5 = InventoryChanges_GetWornItem((long long*)mgr, -1, 0, 1, 1);
@@ -654,26 +655,26 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         }
     }
 
-    ActiveEffect_LoadActiveEffectList(a3, ((ListNode*)this->middleHigh->activeEffects));
+    ActiveEffect_LoadActiveEffectList(loadBuffer, ((ListNode*)this->middleHigh->activeEffects));
 
     {
-        MiddleHighProcessData* p8 = this->middleHigh;
+        MiddleHighProcessData* midHigh = this->middleHigh;
         int magicId = 0;
-        a3->ReadTag3(&magicId);
-        (*(void**)&p8->currentPackageSpell) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(magicId), 0, desc_1420db9f8, desc_1420dba60, 0);
+        loadBuffer->ReadTag3(&magicId);
+        (*(void**)&midHigh->currentPackageSpell) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(magicId), 0, desc_1420db9f8, desc_1420dba60, 0);
     }
 
-    unsigned cnt188 = a3->ReadVarCount();
-    MiddleHighUtil_LoadQueuedItems((void**)&this->middleHigh->itemstoEquipUnequip, cnt188, a3);
+    unsigned cnt188 = loadBuffer->ReadVarCount();
+    MiddleHighUtil_LoadQueuedItems((void**)&this->middleHigh->itemstoEquipUnequip, cnt188, loadBuffer);
 
-    a3->LoadDataEndian(&this->middleHigh->bleedoutRate, 4u);
-    a3->LoadDataEndian(&this->middleHigh->explosionKnockStateExplodeDownTime, 4u);
-    a3->LoadDataEndian(&this->middleHigh->bleedoutMaxHealth, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->bleedoutRate, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->explosionKnockStateExplodeDownTime, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->bleedoutMaxHealth, 4u);
 
     {
-        Struct_1406f9370_p8* p8 = (Struct_1406f9370_p8*)this->middleHigh;
+        Struct_1406f9370_p8* midHigh = (Struct_1406f9370_p8*)this->middleHigh;
         int actId = 0;
-        a3->ReadTag3(&actId);
+        loadBuffer->ReadTag3(&actId);
         TESObjectREFR* act = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(actId), 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t hnd;
         if (act && (act->_refCount & 0x3FF) == 0) {
@@ -681,23 +682,23 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         } else {
             BSPointerHandleManager_GetHandle(&hnd, act);
         }
-        p8->unkEC = hnd;
+        midHigh->unkEC = hnd;
     }
 
-    a3->LoadDataEndian(&this->middleHigh->wardState, 4u);
-    a3->LoadDataEndian(&this->middleHigh->maximumWardPower, 4u);
-    a3->LoadDataEndian(&this->middleHigh->soulTrapped, 1u);
-    a3->LoadDataEndian(&this->middleHigh->deferredKill, 4u);
-    a3->LoadDataEndian(&this->middleHigh->doNoDamage, 1u);
-    a3->LoadDataEndian(&this->middleHigh->preventCombat, 1u);
-    a3->LoadDataEndian(&this->middleHigh->dyingFromBleedout, 1u);
-    a3->LoadDataEndian(&this->middleHigh->eating, 1u);
-    a3->LoadDataEndian(&this->middleHigh->isFleeing, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->wardState, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->maximumWardPower, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->soulTrapped, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->deferredKill, 4u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->doNoDamage, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->preventCombat, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->dyingFromBleedout, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->eating, 1u);
+    loadBuffer->LoadDataEndian(&this->middleHigh->isFleeing, 1u);
 
-    if (GetBufVersion(a3) >= 8u)
-        a3->LoadDataEndian(&this->middleHigh->hostileGuard, 1u);
-    if (GetBufVersion(a3) >= 0xDu)
-        a3->LoadDataEndian(&this->middleHigh->hasWaitedBeforeSitting, 1u);
+    if (GetBufVersion(loadBuffer) >= 8u)
+        loadBuffer->LoadDataEndian(&this->middleHigh->hostileGuard, 1u);
+    if (GetBufVersion(loadBuffer) >= 0xDu)
+        loadBuffer->LoadDataEndian(&this->middleHigh->hasWaitedBeforeSitting, 1u);
 
     if (this->high) {
         unsigned oldTag2 = core1_tlsAllocTag;
@@ -705,97 +706,97 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
         Actor* unkCtx2 = BGSLoadFormData_GetActor((char*)((Struct_1406f9370_buf_2*)buf)->unk28);
 
-        a3->LoadDataEndian(&this->high->greetingPlayer, 1u);
-        a3->LoadDataEndian(&this->high->activateAnim, 1u);
-        a3->LoadDataEndian(&this->high->stop, 1u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2DA, 2u);
-        a3->LoadDataEndian(&this->high->evaluatePackageTimer, 4u);
-        a3->LoadDataEndian(&this->high->soundDelay, 4u);
-        a3->LoadDataEndian(&this->high->greetingTimer, 4u);
-        a3->LoadDataEndian(&this->high->idleTimer, 4u);
-        a3->LoadDataEndian(&this->high->detectGreetTimer, 4u);
-        a3->LoadDataEndian(&this->high->awarePlayerTimer, 4u);
-        a3->LoadDataEndian(&this->high->detectListTimer, 4u);
-        a3->LoadDataEndian(&this->high->actionDelayTimer, 4u);
-        a3->LoadDataEndian(&this->high->idleChatterTimer, 4u);
-        a3->LoadDataEndian(&this->high->procedureUseCount, 2u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44A, 2u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44C, 2u);
-        a3->LoadDataEndian(&this->high->detectAlert, 1u);
-        a3->LoadDataEndian(&this->high->rightWeaponLastPos, 0xCu);
-        a3->LoadDataEndian(&this->high->leftWeaponLastPos, 0xCu);
-        a3->LoadDataEndian(&this->high->expressionOverride, 4u);
-        a3->LoadDataEndian(&this->high->fadeState, 4u);
-        a3->LoadDataEndian(&this->high->fadeAlpha, 4u);
-        a3->LoadDataEndian(&this->high->breathTimer, 4u);
-        a3->LoadDataEndian(&this->high->aiTalkToNPCTimer, 4u);
-        a3->LoadDataEndian(&this->high->packageTimeLimit, 4u);
-        a3->LoadDataEndian(&this->high->unequippedArmorToSwim, 1u);
-        a3->LoadDataEndian(&this->high->numberGuardsPursuing, 4u);
-        a3->LoadDataEndian(&this->high->allowForceReadyWeapon, 1u);
-        a3->LoadDataEndian(&this->high->reEquipArmorTimer, 4u);
-        a3->LoadDataEndian(&this->high->forceRotate, 1u);
-        a3->LoadDataEndian(&this->high->detectionModifier, 4u);
-        a3->LoadDataEndian(&this->high->detectionModifierTimer, 4u);
-        a3->LoadDataEndian(&this->high->checkDeadTalk, 1u);
-        a3->LoadDataEndian(&this->high->lipAnimTime, 4u);
-        a3->LoadDataEndian(&this->high->unk2C0, 4u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2C4, 4u);
-        a3->LoadDataEndian(&this->high->unk2C8, 4u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44F, 1u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2CC, 4u);
-        a3->LoadDataEndian(&this->high->voiceTimer, 4u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
-        a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
-        a3->LoadDataEndian(&this->high->detectionCounter, 4u);
+        loadBuffer->LoadDataEndian(&this->high->greetingPlayer, 1u);
+        loadBuffer->LoadDataEndian(&this->high->activateAnim, 1u);
+        loadBuffer->LoadDataEndian(&this->high->stop, 1u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2DA, 2u);
+        loadBuffer->LoadDataEndian(&this->high->evaluatePackageTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->soundDelay, 4u);
+        loadBuffer->LoadDataEndian(&this->high->greetingTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->idleTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->detectGreetTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->awarePlayerTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->detectListTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->actionDelayTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->idleChatterTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->procedureUseCount, 2u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44A, 2u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44C, 2u);
+        loadBuffer->LoadDataEndian(&this->high->detectAlert, 1u);
+        loadBuffer->LoadDataEndian(&this->high->rightWeaponLastPos, 0xCu);
+        loadBuffer->LoadDataEndian(&this->high->leftWeaponLastPos, 0xCu);
+        loadBuffer->LoadDataEndian(&this->high->expressionOverride, 4u);
+        loadBuffer->LoadDataEndian(&this->high->fadeState, 4u);
+        loadBuffer->LoadDataEndian(&this->high->fadeAlpha, 4u);
+        loadBuffer->LoadDataEndian(&this->high->breathTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->aiTalkToNPCTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->packageTimeLimit, 4u);
+        loadBuffer->LoadDataEndian(&this->high->unequippedArmorToSwim, 1u);
+        loadBuffer->LoadDataEndian(&this->high->numberGuardsPursuing, 4u);
+        loadBuffer->LoadDataEndian(&this->high->allowForceReadyWeapon, 1u);
+        loadBuffer->LoadDataEndian(&this->high->reEquipArmorTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->forceRotate, 1u);
+        loadBuffer->LoadDataEndian(&this->high->detectionModifier, 4u);
+        loadBuffer->LoadDataEndian(&this->high->detectionModifierTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->checkDeadTalk, 1u);
+        loadBuffer->LoadDataEndian(&this->high->lipAnimTime, 4u);
+        loadBuffer->LoadDataEndian(&this->high->unk2C0, 4u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2C4, 4u);
+        loadBuffer->LoadDataEndian(&this->high->unk2C8, 4u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44F, 1u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk2CC, 4u);
+        loadBuffer->LoadDataEndian(&this->high->voiceTimer, 4u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
+        loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk44E, 1u);
+        loadBuffer->LoadDataEndian(&this->high->detectionCounter, 4u);
         this->high->detectionCounter %= 0xCu;
-        a3->LoadDataEndian(&this->high->takeBackTimer, 4u);
-        a3->LoadDataEndian(&this->high->processGreetSayTo, 1u);
-        a3->LoadDataEndian(&this->high->maxAlpha, 4u);
-        a3->LoadDataEndian(&this->high->checkToTalkTimer, 4u);
-        a3->LoadDataEndian(&this->high->headTrackTargetTimer, 4u);
-        a3->LoadDataEndian(&this->high->prevTailPitchChange, 4u);
-        a3->LoadDataEndian(&this->high->getPlantedExplosive, 1u);
-        if (GetBufVersion(a3) >= 0x34u)
-            a3->LoadDataEndian(&this->high->approachingAutoTeleportDoor, 1u);
-        a3->LoadDataEndian(&this->high->arrested, 1u);
-        a3->LoadDataEndian(&this->high->avoidWaitTimer, 4u);
-        a3->LoadDataEndian(&this->high->hiding, 1u);
-        a3->LoadDataEndian(&this->high->isDoingSayTo, 1u);
-        a3->LoadDataEndian(&this->high->clearTalkToListTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->takeBackTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->processGreetSayTo, 1u);
+        loadBuffer->LoadDataEndian(&this->high->maxAlpha, 4u);
+        loadBuffer->LoadDataEndian(&this->high->checkToTalkTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->headTrackTargetTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->prevTailPitchChange, 4u);
+        loadBuffer->LoadDataEndian(&this->high->getPlantedExplosive, 1u);
+        if (GetBufVersion(loadBuffer) >= 0x34u)
+            loadBuffer->LoadDataEndian(&this->high->approachingAutoTeleportDoor, 1u);
+        loadBuffer->LoadDataEndian(&this->high->arrested, 1u);
+        loadBuffer->LoadDataEndian(&this->high->avoidWaitTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->hiding, 1u);
+        loadBuffer->LoadDataEndian(&this->high->isDoingSayTo, 1u);
+        loadBuffer->LoadDataEndian(&this->high->clearTalkToListTimer, 4u);
 
         char dummy50;
-        a3->LoadDataEndian(&dummy50, 1u);
+        loadBuffer->LoadDataEndian(&dummy50, 1u);
         char flag40 = 0;
-        a3->LoadDataEndian(&flag40, 1u);
+        loadBuffer->LoadDataEndian(&flag40, 1u);
 
-        HighProcessData* p10 = this->high;
+        HighProcessData* highProcess = this->high;
         bool clear3B8 = false;
-        if (p10) {
-            Struct_1406f5f90* p3B8 = p10->lipSynchAnimHandle;
+        if (highProcess) {
+            Struct_1406f5f90* p3B8 = highProcess->lipSynchAnimHandle;
             if (p3B8) {
                 if ((((p3B8->unk0C & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) == 0)
                     clear3B8 = true;
                 else
-                    p10 = this->high;
+                    highProcess = this->high;
             }
         }
         if (clear3B8 || flag40) {
-            p10 = this->high;
-            if (p10) {
-                Struct_1406f5f90* p3B8 = p10->lipSynchAnimHandle;
+            highProcess = this->high;
+            if (highProcess) {
+                Struct_1406f5f90* p3B8 = highProcess->lipSynchAnimHandle;
                 if (p3B8) {
-                    p10->lipSynchAnimHandle = nullptr;
+                    highProcess->lipSynchAnimHandle = nullptr;
                     BSResource_EntryRelease((char*)p3B8);
-                    p10 = this->high;
+                    highProcess = this->high;
                 }
             }
         }
 
         {
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned hnd;
             if (ref && (ref->_refCount & 0x3FF) == 0) {
@@ -803,11 +804,11 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             } else {
                 CreateRefHandle(&hnd, ref);
             }
-            p10->greetActor = hnd;
+            highProcess->greetActor = hnd;
         }
         {
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned unusedHnd;
             if (!ref || (ref->_refCount & 0x3FF) != 0) {
@@ -817,13 +818,13 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         {
             HighProcessData* p10_2 = this->high;
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             (*(void**)&p10_2->fadeTrigger) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
         }
         {
             HighProcessData* p10_2 = this->high;
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned hnd;
             if (ref && (ref->_refCount & 0x3FF) == 0) {
@@ -836,7 +837,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         {
             HighProcessData* p10_2 = this->high;
             int actId = 0;
-            a3->ReadTag3(&actId);
+            loadBuffer->ReadTag3(&actId);
             TESObjectREFR* act = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(actId), 0, desc_1420db9f8, desc_1420df628, 0);
             uint32_t hnd;
             if (act && (act->_refCount & 0x3FF) == 0) {
@@ -849,13 +850,13 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         {
             HighProcessData* p10_2 = this->high;
             int idleId = 0;
-            a3->ReadTag3(&idleId);
+            loadBuffer->ReadTag3(&idleId);
             (*(void**)&p10_2->currentProcessIdle) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(idleId), 0, desc_1420db9f8, desc_1420dfd60, 0);
         }
         {
             Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned hnd;
             if (ref && (ref->_refCount & 0x3FF) == 0) {
@@ -868,7 +869,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         {
             Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned hnd;
             if (ref && (ref->_refCount & 0x3FF) == 0) {
@@ -882,7 +883,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         for (uint64_t idx = 0, off = 0x140; idx < 6; ++idx, off += 4) {
             char* p10_2 = (char*)this->high;
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned hnd;
             if (ref && (ref->_refCount & 0x3FF) == 0) {
@@ -891,11 +892,11 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 CreateRefHandle(&hnd, ref);
             }
             *(unsigned*)(p10_2 + off) = hnd;
-            a3->LoadDataEndian((char*)&this->high->headTracked + idx, 1u);
+            loadBuffer->LoadDataEndian((char*)&this->high->headTracked + idx, 1u);
         }
 
         char has360 = 0;
-        a3->LoadDataEndian(&has360, 1u);
+        loadBuffer->LoadDataEndian(&has360, 1u);
         if (has360) {
             void* mem = MMAlloc(0x48);
             volatile long* obj = mem ? (volatile long*)DialogueItem_ctor((char*)mem) : nullptr;
@@ -916,10 +917,10 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 DialogueItem_dtor((char*)obj);
                 operator_delete_sized((void*)obj, 0x48);
             }
-            DialogueItem_LoadGame(((TargetObj*)this->high->greetTopic), a3);
+            DialogueItem_LoadGame(((TargetObj*)this->high->greetTopic), loadBuffer);
         }
 
-        unsigned cnt208 = a3->ReadVarCount();
+        unsigned cnt208 = loadBuffer->ReadVarCount();
         this->high->avoidAreas = nullptr;
         for (; cnt208; --cnt208) {
             char* node = (char*)MMAlloc(0x38);
@@ -936,9 +937,9 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             char tmp68[24];
             PathingStreamLoadGame_ctor(tmp68, (char*)buf);
             BSPathingAvoidNode_Read(node, tmp68);
-            a3->LoadDataEndian(node + 0x24, 4u);
+            loadBuffer->LoadDataEndian(node + 0x24, 4u);
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             *(void**)(node + 0x28) = RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             PathingStreamLoadGame_dtor((void**)tmp68);
             *(void**)(node + 0x30) = this->high->avoidAreas;
@@ -946,7 +947,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
         }
 
         char has3D8 = 0;
-        a3->LoadDataEndian(&has3D8, 1u);
+        loadBuffer->LoadDataEndian(&has3D8, 1u);
         if (has3D8) {
             if (!this->high->actorsGeneratedDetectionEvent) {
                 Struct_1406f9370_mem* mem = (Struct_1406f9370_mem*)MMAlloc(0x18);
@@ -967,11 +968,11 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 (*(char**)&this->high->actorsGeneratedDetectionEvent) = (char*)mem;
             }
             Struct_1406f9370_p3D8* p3D8 = (Struct_1406f9370_p3D8*)(*(char**)&this->high->actorsGeneratedDetectionEvent);
-            a3->LoadDataEndian(p3D8, 4u);
-            a3->LoadDataEndian(&p3D8->unk04, 0xCu);
-            AITimeStamp_LoadGame((float*)&p3D8->unk10, a3);
+            loadBuffer->LoadDataEndian(p3D8, 4u);
+            loadBuffer->LoadDataEndian(&p3D8->unk04, 0xCu);
+            AITimeStamp_LoadGame((float*)&p3D8->unk10, loadBuffer);
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned hnd;
             if (ref && (ref->_refCount & 0x3FF) == 0) {
@@ -982,27 +983,27 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             p3D8->unk14 = hnd;
         }
 
-        BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, 1, (__int64)a3, 0);
-        a3->LoadDataEndian(&this->high->isDualCasting, 1u);
+        BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, 1, (__int64)loadBuffer, 0);
+        loadBuffer->LoadDataEndian(&this->high->isDualCasting, 1u);
         char dummy51;
-        a3->LoadDataEndian(&dummy51, 1u);
+        loadBuffer->LoadDataEndian(&dummy51, 1u);
 
-        unsigned cnt240 = a3->ReadVarCount();
+        unsigned cnt240 = loadBuffer->ReadVarCount();
         HighProcessData* p10_arr = this->high;
-        bool ok240 = true;
+        bool queueOk = true;
         if (cnt240) {
             unsigned curSz = p10_arr->queueofGreetings.size;
             if (cnt240 != curSz) {
                 unsigned curCap = p10_arr->queueofGreetings.capacity;
                 if (cnt240 > curCap) {
                     if (curCap == 0)
-                        ok240 = BSTArrayHeapAllocator_Allocate((void**)&p10_arr->queueofGreetings, cnt240, 8);
+                        queueOk = BSTArrayHeapAllocator_Allocate((void**)&p10_arr->queueofGreetings, cnt240, 8);
                     else
-                        ok240 = BSTArrayHeapAllocator_Reallocate((void**)&p10_arr->queueofGreetings, cnt240, curSz, 0, 0, 8);
+                        queueOk = BSTArrayHeapAllocator_Reallocate((void**)&p10_arr->queueofGreetings, cnt240, curSz, 0, 0, 8);
                 }
             }
         }
-        if (ok240)
+        if (queueOk)
             p10_arr->queueofGreetings.size = cnt240;
 
         if (cnt240) {
@@ -1019,27 +1020,27 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                     elem = nullptr;
                 }
                 *(void***)(arrBase + off) = (void**)elem;
-                a3->LoadDataEndian(elem, 4u);
-                a3->LoadDataEndian(((Struct_1406f9370_elem_2*)elem)->unk04, 4u);
+                loadBuffer->LoadDataEndian(elem, 4u);
+                loadBuffer->LoadDataEndian(((Struct_1406f9370_elem_2*)elem)->unk04, 4u);
                 int topId = 0;
-                a3->ReadTag3(&topId);
+                loadBuffer->ReadTag3(&topId);
                 elem->unk08 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(topId), 0, desc_1420db9f8, desc_1420de338, 0);
                 int infoId = 0;
-                a3->ReadTag3(&infoId);
+                loadBuffer->ReadTag3(&infoId);
                 elem->unk10 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(infoId), 0, desc_1420db9f8, desc_1420de310, 0);
                 off += 8;
                 --rem;
             } while (rem);
         }
 
-        unsigned cnt220 = a3->ReadVarCount();
+        unsigned cnt220 = loadBuffer->ReadVarCount();
         BSTArray_BSTTuple_BSTArrayHeapAllocator_SetSize((void**)&this->high->knowledgeArray, cnt220);
         if (cnt220) {
             uint64_t off = 0;
             uint64_t rem = cnt220;
             do {
                 Struct_1406f9370_slot* slot = (Struct_1406f9370_slot*)(((char*)this->high->knowledgeArray.data) + off);
-                a3->ReadTag3((int*)slot);
+                loadBuffer->ReadTag3((int*)slot);
                 void* mem = MMAlloc(0x48);
                 char* obj = mem ? (char*)ActorKnowledge_ctor_c3a80(mem) : nullptr;
                 char* oldObj = (char*)slot->unk08;
@@ -1051,7 +1052,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                         ((NiRefObject*)oldObj)->DeleteThis();
                     }
                 }
-                ActorKnowledge_LoadGame((char*)slot->unk08, a3);
+                ActorKnowledge_LoadGame((char*)slot->unk08, loadBuffer);
                 ActorKnowledge* curObj = (ActorKnowledge*)slot->unk08;
                 if ((curObj->flags & 2) != 0) {
                     ActorKnowledge_ForceAddDetectionListener(curObj, this->high->detectionListener);
@@ -1111,35 +1112,35 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             }
         }
 
-        a3->LoadDataEndian(this->high, 4u);
+        loadBuffer->LoadDataEndian(this->high, 4u);
         {
             Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
             int shoutId = 0;
-            a3->ReadTag3(&shoutId);
+            loadBuffer->ReadTag3(&shoutId);
             p10_2->unk08 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(shoutId), 0, desc_1420db9f8, desc_1420e0598, 0);
         }
-        a3->LoadDataEndian(&this->high->currentShoutVariation, 4u);
-        a3->LoadDataEndian(&this->high->voiceTimeElapsed, 4u);
-        a3->LoadDataEndian(&this->high->voiceRecoveryTime, 4u);
-        a3->LoadDataEndian(&this->high->healthRegenDelay, 4u);
-        a3->LoadDataEndian(&this->high->staminaRegenDelay, 4u);
-        a3->LoadDataEndian(&this->high->magickaRegenDelay, 4u);
-        a3->LoadDataEndian(&this->high->stopShoutAudioManually, 1u);
-        a3->LoadDataEndian(&this->high->exclusiveTimer, 4u);
-        a3->LoadDataEndian(&this->high->bumpedState, 4u);
-        AITimeStamp_LoadGame((float*)&this->high->bumpTimer, a3);
-        AITimeStamp_LoadGame((float*)&this->high->bumpReactionSmallWaitTimer, a3);
+        loadBuffer->LoadDataEndian(&this->high->currentShoutVariation, 4u);
+        loadBuffer->LoadDataEndian(&this->high->voiceTimeElapsed, 4u);
+        loadBuffer->LoadDataEndian(&this->high->voiceRecoveryTime, 4u);
+        loadBuffer->LoadDataEndian(&this->high->healthRegenDelay, 4u);
+        loadBuffer->LoadDataEndian(&this->high->staminaRegenDelay, 4u);
+        loadBuffer->LoadDataEndian(&this->high->magickaRegenDelay, 4u);
+        loadBuffer->LoadDataEndian(&this->high->stopShoutAudioManually, 1u);
+        loadBuffer->LoadDataEndian(&this->high->exclusiveTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->bumpedState, 4u);
+        AITimeStamp_LoadGame((float*)&this->high->bumpTimer, loadBuffer);
+        AITimeStamp_LoadGame((float*)&this->high->bumpReactionSmallWaitTimer, loadBuffer);
 
         {
             Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
             int pkgId = 0;
-            a3->ReadTag3(&pkgId);
+            loadBuffer->ReadTag3(&pkgId);
             p10_2->unk358 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(pkgId), 0, desc_1420db9f8, desc_1420de2e8, 0);
         }
         {
             Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
             int refId = 0;
-            a3->ReadTag3(&refId);
+            loadBuffer->ReadTag3(&refId);
             TESObjectREFR* ref = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(refId), 0, desc_1420db9f8, desc_1420de278, 0);
             unsigned hnd;
             if (ref && (ref->_refCount & 0x3FF) == 0) {
@@ -1152,14 +1153,14 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
         char* strMain = nullptr;
         BSFixedString_ctor_b1040((void**)&strMain, (void* const*)InputEvent_QUserEvent_7eed0());
-        a3->LoadStringA_140637d20(&strMain);
+        loadBuffer->LoadStringA_140637d20(&strMain);
         if (strMain != *(char**)GetEmptyUserEvent()) {
-            Struct_1406f9370_c40* c40 = (Struct_1406f9370_c40*)*(char**)&unkCtx2->data.objectReference;
-            BGSAttackDataMap_Find_AttackDataMap(c40->unk130, (__int64)&strMain, (__int64)(&this->high->attackData));
+            Struct_1406f9370_c40* actorBase = (Struct_1406f9370_c40*)*(char**)&unkCtx2->data.objectReference;
+            BGSAttackDataMap_Find_AttackDataMap(actorBase->unk130, (__int64)&strMain, (__int64)(&this->high->attackData));
         }
 
         char flag43 = 1;
-        a3->LoadDataEndian(&flag43, 1u);
+        loadBuffer->LoadDataEndian(&flag43, 1u);
         if (flag43) {
             sub_1407338f0((char*)this->middleHigh);
             Struct_1406f9370_lockGuard* lockGuard = nullptr;
@@ -1175,56 +1176,56 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 }
             }
             {
-                MiddleHighProcessData* p8 = this->middleHigh;
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&p8->weaponAnimationCallback);
+                MiddleHighProcessData* midHigh = this->middleHigh;
+                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&midHigh->weaponAnimationCallback);
                 if (cb) {
-                    p8->weaponAnimationCallback = nullptr;
+                    midHigh->weaponAnimationCallback = nullptr;
                     if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1)
                         ((PolymorphicObject*)cb)->DeletingDtor(1);
                 }
             }
             {
-                MiddleHighProcessData* p8 = this->middleHigh;
-                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&p8->instantInteractionCallback);
+                MiddleHighProcessData* midHigh = this->middleHigh;
+                Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)(*(char**)&midHigh->instantInteractionCallback);
                 if (cb) {
-                    p8->instantInteractionCallback = nullptr;
+                    midHigh->instantInteractionCallback = nullptr;
                     if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1)
                         ((PolymorphicObject*)cb)->DeletingDtor(1);
                 }
             }
 
             char has1F0 = 0;
-            a3->LoadDataEndian(&has1F0, 1u);
+            loadBuffer->LoadDataEndian(&has1F0, 1u);
             if (has1F0) {
                 WeaponAnimationLoadedCallback* mem = (WeaponAnimationLoadedCallback*)MMAlloc(0x28);
                 Struct_1406f9370_cb* cb = nullptr;
                 if (mem) {
-                    char* b8 = ((char*)this->middleHigh->subGraphHandles.data);
-                    cb = (Struct_1406f9370_cb*)WeaponAnimationLoadedCallback_ctor(mem, this, a2, b8 + 0x20);
+                    char* subGraphBase = ((char*)this->middleHigh->subGraphHandles.data);
+                    cb = (Struct_1406f9370_cb*)WeaponAnimationLoadedCallback_ctor(mem, this, actor, subGraphBase + 0x20);
                 }
-                MiddleHighProcessData* p8 = this->middleHigh;
-                char* oldCb = ((char*)p8->weaponAnimationCallback);
+                MiddleHighProcessData* midHigh = this->middleHigh;
+                char* oldCb = ((char*)midHigh->weaponAnimationCallback);
                 if ((char*)cb != oldCb) {
                     if (cb)
                         _InterlockedIncrement((volatile long*)&cb->unk08);
-                    p8->weaponAnimationCallback = cb;
+                    midHigh->weaponAnimationCallback = cb;
                     if (oldCb && _InterlockedExchangeAdd((volatile long*)(oldCb + 8), -1) == 1)
                         ((PolymorphicObject*)oldCb)->DeletingDtor(1);
                 }
             }
 
-            a3->LoadDataEndian(&this->high->pickNewIdle, 1u);
-            a3->LoadDataEndian(&has1F0, 1u);
+            loadBuffer->LoadDataEndian(&this->high->pickNewIdle, 1u);
+            loadBuffer->LoadDataEndian(&has1F0, 1u);
             if (has1F0) {
                 char* str38 = nullptr;
                 BSFixedString_ctor_b1040((void**)&str38, (void* const*)InputEvent_QUserEvent_7eed0());
-                a3->LoadStringA_140637d20(&str38);
+                loadBuffer->LoadStringA_140637d20(&str38);
                 int idx28 = 0;
-                a3->LoadDataEndian(&idx28, 4u);
+                loadBuffer->LoadDataEndian(&idx28, 4u);
                 BGSKeyword* actForm = (BGSKeyword*)BGSDefaultObjectManager_GetDefaultObject(idx28);
 
                 ActionDataStack actData;
-                ActionInput_ctor(&actData, 2, a2, actForm, nullptr);
+                ActionInput_ctor(&actData, 2, actor, actForm, nullptr);
                 ActionOutput_ctor((Obj*)&actData.str28);
                 actData.unk58 = 0;
                 actData.vftable = vtbl_1418058f8;
@@ -1232,27 +1233,27 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
 
                 Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)MMAlloc(0x58);
                 if (cb) {
-                    char* b8 = ((char*)this->middleHigh->subGraphHandles.data);
-                    char* p455 = (char*)&this->high->pickNewIdle;
+                    char* subGraphBase = ((char*)this->middleHigh->subGraphHandles.data);
+                    char* pickNewIdleSlot = (char*)&this->high->pickNewIdle;
                     cb->unk08 = 0;
                     *(void**)cb = vtbl_141921640;
                     cb->unk10 = (char*)this;
-                    Struct_1406f9370_u08* u08 = actData.unk08;
-                    cb->unk18 = (char*)u08;
-                    if (u08)
-                        _InterlockedIncrement((volatile long*)&u08->unk28);
-                    cb->unk18 = (char*)u08;
-                    Struct_1406f9370_u10* u10 = actData.unk10;
-                    cb->unk20 = (char*)u10;
-                    if (u10)
-                        _InterlockedIncrement((volatile long*)&u10->unk28);
-                    cb->unk20 = (char*)u10;
+                    Struct_1406f9370_u08* actionFirstRef = actData.unk08;
+                    cb->unk18 = (char*)actionFirstRef;
+                    if (actionFirstRef)
+                        _InterlockedIncrement((volatile long*)&actionFirstRef->unk28);
+                    cb->unk18 = (char*)actionFirstRef;
+                    Struct_1406f9370_u10* actionSecondRef = actData.unk10;
+                    cb->unk20 = (char*)actionSecondRef;
+                    if (actionSecondRef)
+                        _InterlockedIncrement((volatile long*)&actionSecondRef->unk28);
+                    cb->unk20 = (char*)actionSecondRef;
                     BSFixedString_ctor_b1040(&((Struct_1406f9370_cb_2*)cb)->unk28, (void* const*)&actData.str28);
                     BSFixedString_ctor_b1040(&((Struct_1406f9370_cb_2*)cb)->unk30, (void* const*)&actData.str30);
                     cb->unk38 = actData.unk48;
-                    cb->unk40 = b8 + 0x60;
+                    cb->unk40 = subGraphBase + 0x60;
                     cb->unk48 = idx28;
-                    cb->unk50 = p455;
+                    cb->unk50 = pickNewIdleSlot;
                 } else {
                     cb = nullptr;
                 }
@@ -1274,28 +1275,28 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 BSFixedString_Release(&str38);
             }
 
-            if (GetBufVersion(a3) >= 0x32u) {
+            if (GetBufVersion(loadBuffer) >= 0x32u) {
                 char has230 = 0;
-                a3->LoadDataEndian(&has230, 1u);
+                loadBuffer->LoadDataEndian(&has230, 1u);
                 if (has230) {
                     char* str40 = nullptr;
                     BSFixedString_ctor_b1040((void**)&str40, (void* const*)InputEvent_QUserEvent_7eed0());
-                    a3->LoadStringA_140637d20(&str40);
+                    loadBuffer->LoadStringA_140637d20(&str40);
                     Struct_1406f9370_cb* cb = (Struct_1406f9370_cb*)MMAlloc(0x20);
                     if (cb) {
                         cb->unk08 = 0;
                         *(void**)cb = vtbl_1419215a0;
-                        cb->unk10 = (char*)a2;
+                        cb->unk10 = (char*)actor;
                         BSFixedString_ctor_b1040((void**)&cb->unk18, (void* const*)&str40);
                     } else {
                         cb = nullptr;
                     }
-                    MiddleHighProcessData* p8 = this->middleHigh;
-                    char* oldCb = ((char*)p8->instantInteractionCallback);
+                    MiddleHighProcessData* midHigh = this->middleHigh;
+                    char* oldCb = ((char*)midHigh->instantInteractionCallback);
                     if ((char*)cb != oldCb) {
                         if (cb)
                             _InterlockedIncrement((volatile long*)&cb->unk08);
-                        p8->instantInteractionCallback = cb;
+                        midHigh->instantInteractionCallback = cb;
                         if (oldCb && _InterlockedExchangeAdd((volatile long*)(oldCb + 8), -1) == 1)
                             ((PolymorphicObject*)oldCb)->DeletingDtor(1);
                     }
@@ -1321,9 +1322,9 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                     }
                     void** slotPtr = (void**)((Struct_1406f9370_data_el*)p8_loop->subGraphHandles.data)[(uint64_t)idxloop].unk00;
                     if (hasCb) {
-                        BGSAnimationSystemUtils_LoadAnimationSet_dac80(a3, idxloop, cbArg, &p8_loop->lock, slotPtr, false);
+                        BGSAnimationSystemUtils_LoadAnimationSet_dac80(loadBuffer, idxloop, cbArg, &p8_loop->lock, slotPtr, false);
                     } else {
-                        BGSAnimationSystemUtils_LoadAnimationSet_dada0(a3, idxloop, (long long)&sub_14072bae0, (long long)this, &p8_loop->lock, slotPtr, 0);
+                        BGSAnimationSystemUtils_LoadAnimationSet_dada0(loadBuffer, idxloop, (long long)&sub_14072bae0, (long long)this, &p8_loop->lock, slotPtr, 0);
                     }
                     ++idxloop;
                     p8_loop = this->middleHigh;
@@ -1336,7 +1337,7 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 unsigned hndVal = *hndPtr;
                 Struct_1406f9370_refOut* refOut = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hndVal, (char**)&refOut);
-                this->SetupSpecialIdle(a2, 0x40, (TESForm*)(*(long long*)&this->high->currentProcessIdle), 1, 1, (long long)refOut);
+                this->SetupSpecialIdle(actor, 0x40, (TESForm*)(*(long long*)&this->high->currentProcessIdle), 1, 1, (long long)refOut);
                 if (refOut) {
                     NiRefObject* rcBase = (NiRefObject*)&refOut->unk20;
                     if (((_InterlockedExchangeAdd((volatile long*)&rcBase->_refCount, -1) - 1) & 0x3FF) == 0) {
@@ -1346,12 +1347,12 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
                 p10_idle = this->high;
             }
 
-            a3->LoadDataEndian(&p10_idle->replacedItemTypes, 2u);
-            a3->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk3FA, 2u);
+            loadBuffer->LoadDataEndian(&p10_idle->replacedItemTypes, 2u);
+            loadBuffer->LoadDataEndian(((Struct_1406f9370_high*)this->high)->unk3FA, 2u);
 
-            if (GetBufVersion(a3) >= 0x32u) {
-                a3->LoadDataEndian(&this->middleHigh->idleChangeClearTime, 4u);
-                a3->LoadDataEndian(&this->middleHigh->isIdleClearTimerRunning, 1u);
+            if (GetBufVersion(loadBuffer) >= 0x32u) {
+                loadBuffer->LoadDataEndian(&this->middleHigh->idleChangeClearTime, 4u);
+                loadBuffer->LoadDataEndian(&this->middleHigh->isIdleClearTimerRunning, 1u);
             } else {
                 this->middleHigh->idleChangeClearTime = 0;
                 *((char*)&this->middleHigh->isIdleClearTimerRunning) = 0;
@@ -1371,21 +1372,21 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             }
         }
 
-        a3->LoadDataEndian(&this->high->deathDialogue, 1u);
-        a3->LoadDataEndian(&this->high->fistsDrawn, 1u);
-        a3->LoadDataEndian(&this->high->freezeGraphLocomotionChannels, 1u);
-        a3->LoadDataEndian(&this->high->freezeGraphLocomotionEvents, 1u);
-        a3->LoadDataEndian(&this->high->allowRotation, 1u);
-        a3->LoadDataEndian(&this->high->dyingTimer, 4u);
-        a3->LoadDataEndian(&this->high->doorActivated, 1u);
+        loadBuffer->LoadDataEndian(&this->high->deathDialogue, 1u);
+        loadBuffer->LoadDataEndian(&this->high->fistsDrawn, 1u);
+        loadBuffer->LoadDataEndian(&this->high->freezeGraphLocomotionChannels, 1u);
+        loadBuffer->LoadDataEndian(&this->high->freezeGraphLocomotionEvents, 1u);
+        loadBuffer->LoadDataEndian(&this->high->allowRotation, 1u);
+        loadBuffer->LoadDataEndian(&this->high->dyingTimer, 4u);
+        loadBuffer->LoadDataEndian(&this->high->doorActivated, 1u);
         ((Struct_1406f9370_high*)this->high)->unk2AC = 0;
-        a3->LoadDataEndian(&this->high->inCommandState, 1u);
-        a3->LoadDataEndian(&this->high->randomEventID, 4u);
+        loadBuffer->LoadDataEndian(&this->high->inCommandState, 1u);
+        loadBuffer->LoadDataEndian(&this->high->randomEventID, 4u);
 
         {
             Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
             int actId = 0;
-            a3->ReadTag3(&actId);
+            loadBuffer->ReadTag3(&actId);
             TESObjectREFR* act = (TESObjectREFR*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(actId), 0, desc_1420db9f8, desc_1420df628, 0);
             uint32_t hnd;
             if (act && (act->_refCount & 0x3FF) == 0) {
@@ -1396,42 +1397,42 @@ void AIProcess::LoadGame(Actor* a2, BGSLoadGameBuffer* a3) {
             p10_2->unkE0 = hnd;
 
             int magId = 0;
-            a3->ReadTag3(&magId);
+            loadBuffer->ReadTag3(&magId);
             p10_2->unkE8 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(magId), 0, desc_1420db9f8, desc_1420dba60, 0);
         }
 
-        AITimer_LoadGame((float*)&this->high->updateDetectionTimer, a3);
-        a3->LoadDataEndian(&this->high->startedDialogue, 1u);
+        AITimer_LoadGame((float*)&this->high->updateDetectionTimer, loadBuffer);
+        loadBuffer->LoadDataEndian(&this->high->startedDialogue, 1u);
 
-        if (GetBufVersion(a3) >= 0xDu)
-            a3->LoadDataEndian(&this->middleHigh->stopIdleFailed, 1u);
+        if (GetBufVersion(loadBuffer) >= 0xDu)
+            loadBuffer->LoadDataEndian(&this->middleHigh->stopIdleFailed, 1u);
 
-        if (GetBufVersion(a3) >= 0x10u) {
+        if (GetBufVersion(loadBuffer) >= 0x10u) {
             Struct_1406f9370_p10_2* p10_2 = (Struct_1406f9370_p10_2*)this->high;
             int infoId = 0;
-            a3->ReadTag3(&infoId);
+            loadBuffer->ReadTag3(&infoId);
             p10_2->unk270 = RTDynamicCast_a97da(TESForm_GetFormByNumericID(infoId), 0, desc_1420db9f8, desc_1420de310, 0);
-            a3->LoadDataEndian(&this->high->forceGreeting, 1u);
-            a3->LoadDataEndian(&this->high->queuedActivation, 1u);
+            loadBuffer->LoadDataEndian(&this->high->forceGreeting, 1u);
+            loadBuffer->LoadDataEndian(&this->high->queuedActivation, 1u);
         }
 
-        if (GetBufVersion(a3) >= 0x17u) {
-            a3->LoadDataEndian(&this->high->lightLevel, 4u);
-            AITimeStamp_LoadGame(&this->high->pCapVoiceFailsafeTimer, a3);
+        if (GetBufVersion(loadBuffer) >= 0x17u) {
+            loadBuffer->LoadDataEndian(&this->high->lightLevel, 4u);
+            AITimeStamp_LoadGame(&this->high->pCapVoiceFailsafeTimer, loadBuffer);
         }
 
-        if (GetBufVersion(a3) >= 0x25u)
-            a3->LoadDataEndian(&this->high->aggroRadiusStarted, 1u);
+        if (GetBufVersion(loadBuffer) >= 0x25u)
+            loadBuffer->LoadDataEndian(&this->high->aggroRadiusStarted, 1u);
 
-        if (GetBufVersion(a3) >= 0x27u)
-            a3->LoadDataEndian(&this->high->procedureDoesEquip, 1u);
+        if (GetBufVersion(loadBuffer) >= 0x27u)
+            loadBuffer->LoadDataEndian(&this->high->procedureDoesEquip, 1u);
 
         BSFixedString_Release(&strMain);
         core1_tlsAllocTag = oldTag2;
     }
 
-    if (GetBufVersion(a3) >= 0x3Eu)
-        a3->LoadDataEndian(&this->middleHigh->inDeferredKill, 1u);
+    if (GetBufVersion(loadBuffer) >= 0x3Eu)
+        loadBuffer->LoadDataEndian(&this->middleHigh->inDeferredKill, 1u);
 
     core1_tlsAllocTag = oldTag1;
 }

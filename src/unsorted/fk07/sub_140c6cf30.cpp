@@ -52,73 +52,74 @@ extern "C" long long Writer_writeInt(void* a1, long long a2);  // 140c6d4a0
 extern "C" char* hkBinaryTagfileWriter_WriteObjectReference(void* a1, void* a2);  // 140c6d670
 extern "C" long long sub_140c6d840(char* a1, long long a2);
 
-extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5ac30* a2, Struct_140c6cf30_a3* writer /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: a2 -> Struct_140c5ac30)
-    Opaque_140c6cf30_v22* v22;
-    __m128i v20;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140c6cf30(char* object /* src: GUESS (low) */, Struct_140c5ac30* dataValue /* src: GUESS (low) */, Struct_140c6cf30_a3* writer /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: dataValue -> Struct_140c5ac30)
+    Opaque_140c6cf30_v22* dataArray;
+    __m128i objHandle;
     __m128i buffer;
 
-    if ((hkDataObject_Value_getType(a2) & 0x20) != 0) {
-        hkDataObject_Value_asArray(a2, &v22);
-        int count = hkDataArray_getSize(&v22);
-        Writer_writeArrayItems(object, &v22, count);
-        hkDataArray_dtor(&v22);
+    if ((hkDataObject_Value_getType(dataValue) & 0x20) != 0) {
+        hkDataObject_Value_asArray(dataValue, &dataArray);
+        int count = hkDataArray_getSize(&dataArray);
+        Writer_writeArrayItems(object, &dataArray, count);
+        hkDataArray_dtor(&dataArray);
         return;
     }
 
-    if ((hkDataObject_Value_getType(a2) & 0x10) != 0) {
-        hkDataObject_Value_asArray(a2, &v22);
-        __int64 count = hkDataArray_getSize(&v22);
+    if ((hkDataObject_Value_getType(dataValue) & 0x10) != 0) {
+        hkDataObject_Value_asArray(dataValue, &dataArray);
+        __int64 count = hkDataArray_getSize(&dataArray);
         Writer_writeInt(object, count);
-        if (hkDataArray_getType(&v22) == 9 && writer->unk18 == 0) {
-            hkDataArray_getClass((char**)&v22, (char*)&v20);
-            void* p = ((void* (*)(char*))hkDataClass_getName)((char*)&v20);
+        if (hkDataArray_getType(&dataArray) == 9 && writer->unk18 == 0) {
+            hkDataArray_getClass((char**)&dataArray, (char*)&objHandle);
+            void* p = ((void* (*)(char*))hkDataClass_getName)((char*)&objHandle);
             int idx = (int)(__int64)hkCachedHashMap_getWithDefault(object + 0x38, p, 0);
             Writer_writeInt(object, idx);
-            hkDataClass_dtor(&v20);
+            hkDataClass_dtor(&objHandle);
         }
-        Writer_writeArrayItems(object, &v22, count);
-        hkDataArray_dtor(&v22);
+        Writer_writeArrayItems(object, &dataArray, count);
+        hkDataArray_dtor(&dataArray);
     } else {
-        switch (hkDataObject_Value_getType(a2)) {
+        switch (hkDataObject_Value_getType(dataValue)) {
         case 1: {
-            char val = ((char (*)(char*))hkDataObject_Value_asInt)((char*)a2);
+            char val = ((char (*)(char*))hkDataObject_Value_asInt)((char*)dataValue);
             hkOArchive_write8u(object, val);
             break;
         }
         case 2: {
-            int val = ((int (*)(char*))hkDataObject_Value_asInt)((char*)a2);
+            int val = ((int (*)(char*))hkDataObject_Value_asInt)((char*)dataValue);
             Writer_writeInt(object, val);
             break;
         }
         case 3: {
-            float val = ((float (*)(char*))hkDataObject_Value_asReal)((char*)a2);
+            float val = ((float (*)(char*))hkDataObject_Value_asReal)((char*)dataValue);
             hkOArchive_writeFloat32(object, val);
             break;
         }
         case 4:
         case 6:
         case 7: {
-            unsigned int sz = 4 * hkDataObject_Value_getType(a2) - 12;
-            char* p = hkDataObject_Value_asVec(a2, sz);
+            unsigned int sz = 4 * hkDataObject_Value_getType(dataValue) - 12;
+            char* p = hkDataObject_Value_asVec(dataValue, sz);
             sub_140ab7bf0(object, p, (char*)(uintptr_t)sz);
             break;
         }
         case 8: {
-            char* p = hkDataObject_Value_asObject(a2, &v22);
+            char* p = hkDataObject_Value_asObject(dataValue, &dataArray);
             hkBinaryTagfileWriter_WriteObjectReference(object, p);
-            hkRefPtr_Release(&v22);
+            hkRefPtr_Release(&dataArray);
             break;
         }
         case 9: {
-            char* p = hkDataObject_Value_asObject(a2, &v22);
-            v20 = _mm_loadu_si128(hkDataObject_getHandle((void**)p, &buffer));
-            int idx = hkMapBase_getWithDefault_6bf10(object + 0x58, &v20, 0xFFFFFFFF);
+            char* p = hkDataObject_Value_asObject(dataValue, &dataArray);
+            objHandle = _mm_loadu_si128(hkDataObject_getHandle((void**)p, &buffer));
+            int idx = hkMapBase_getWithDefault_6bf10(object + 0x58, &objHandle, 0xFFFFFFFF);
             Writer_writeMembersCommon(object, p, ((Struct_140c6cf30_a1*)object)->unk78 + 24LL * idx);
-            hkRefPtr_Release(&v22);
+            hkRefPtr_Release(&dataArray);
             break;
         }
         case 10: {
-            long long val = ((long long (*)(char*))hkDataObject_Value_asString)((char*)a2);
+            long long val = ((long long (*)(char*))hkDataObject_Value_asString)((char*)dataValue);
             sub_140c6d840(object, val);
             break;
         }

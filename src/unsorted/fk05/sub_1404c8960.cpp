@@ -125,16 +125,16 @@ struct Context {
 
 }  // namespace
 
-extern "C" uintptr_t sub_1404c8960(TESObjectCELL* a1, Context* a2) {
-    SpinLockGuard guard((SpinLock*)&a1->spinLock);
+extern "C" uintptr_t sub_1404c8960(TESObjectCELL* cell /* src: GUESS (low) */, Context* context /* src: GUESS (low) */) {
+    SpinLockGuard guard((SpinLock*)&cell->spinLock);
 
     ScatterEntry* cur = nullptr;
     ScatterEntry* end1 = nullptr;
-    ScatterEntry* table = (ScatterEntry*)a1->references.entries;
+    ScatterEntry* table = (ScatterEntry*)cell->references.entries;
     ScatterEntry* end2;
 
     if (table) {
-        end1 = table + a1->references.capacity;
+        end1 = table + cell->references.capacity;
         bool found = false;
         cur = table;
         while (cur < end1) {
@@ -147,7 +147,7 @@ extern "C" uintptr_t sub_1404c8960(TESObjectCELL* a1, Context* a2) {
         }
         _ReadWriteBarrier();
         if (table) {
-            end2 = table + a1->references.capacity;
+            end2 = table + cell->references.capacity;
         } else {
             end2 = nullptr;
         }
@@ -158,8 +158,8 @@ extern "C" uintptr_t sub_1404c8960(TESObjectCELL* a1, Context* a2) {
     while (cur != end2) {
         Struct_1404c8960_item* item = (Struct_1404c8960_item*)cur->value;
         uintptr_t key = *(uintptr_t*)&item->unk40;
-        if (key && key == a2->target) {
-            ScrapArray* arr = a2->arr;
+        if (key && key == context->target) {
+            ScrapArray* arr = context->arr;
             unsigned int idx = 0xFFFFFFFF;
             unsigned int n = arr->size;
             unsigned int i = 0;

@@ -52,9 +52,9 @@ struct RequestCopy {
 
 }  // namespace
 
-extern "C" void sub_1413962f0(Struct_1413962f0_a1* a1, const RequestCopy* a2) {
-    RequestCopy local(*a2);
-    void* target = a1->unk08;
+extern "C" void sub_1413962f0(Struct_1413962f0_a1* owner /* src: GUESS (low) */, const RequestCopy* snapshot /* src: GUESS (low) */) {
+    RequestCopy local(*snapshot);
+    void* target = owner->unk08;
     if (local.f10) {
         void* data = local.buf.inlineBuf;
         if (local.buf.ptr2 != local.buf.ptr0) {

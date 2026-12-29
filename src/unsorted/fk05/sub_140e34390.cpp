@@ -38,32 +38,32 @@ struct TableHeader {
 };
 }  // namespace
 
-extern "C" void sub_140e34390(Struct_140e34760* a1, void* a2, PairArg* a3, u64 a4) {
-    Struct_140e346b0* hdr = a1->unk00;
+extern "C" void sub_140e34390(Struct_140e34760* hashSet /* src: GUESS (low) */, void* memoryHeap /* src: GUESS (low) */, PairArg* pair /* src: GUESS (low) */, u64 keyHash /* src: GUESS (low) */) {
+    Struct_140e346b0* hdr = hashSet->unk00;
     if (!hdr) {
-        GHashSetBase_setRawCapacity_37b00(a1, a2, 8);
+        GHashSetBase_setRawCapacity_37b00(hashSet, memoryHeap, 8);
     } else {
         uint64_t mask = hdr->unk08;
         if ((*(uint64_t*)hdr) * 5 > mask * 4 + 4) {
-            GHashSetBase_setRawCapacity_37b00(a1, a2, mask * 2 + 2);
+            GHashSetBase_setRawCapacity_37b00(hashSet, memoryHeap, mask * 2 + 2);
         }
     }
 
-    Struct_140e346b0* t = a1->unk00;
-    uint64_t idx = a4 & t->unk08;
+    Struct_140e346b0* t = hashSet->unk00;
+    uint64_t idx = keyHash & t->unk08;
     (*(uint64_t*)t)++;
 
-    TableHeader* base = (TableHeader*)a1->unk00;
+    TableHeader* base = (TableHeader*)hashSet->unk00;
     Entry* e = &base->entries[idx];
     uint64_t next = e->next;
 
     if (next == ~1ULL) {
         e->next = ~0ULL;
-        KeyData* k = a3->key;
+        KeyData* k = pair->key;
         e->field8 = k->field0;
         GStringLH_CopyConstructHelper(&e->field10, &k->field8);
         e->hash = k->hash;
-        e->value = *a3->val;
+        e->value = *pair->val;
         return;
     }
 
@@ -82,11 +82,11 @@ extern "C" void sub_140e34390(Struct_140e34760* a1, void* a2, PairArg* a3, u64 a
         freeE->hash = e->hash;
         freeE->value = e->value;
 
-        KeyData* k = a3->key;
+        KeyData* k = pair->key;
         e->field8 = k->field0;
         GString_assign_fd1f0(&e->field10, &k->field8);
         e->hash = k->hash;
-        e->value = *a3->val;
+        e->value = *pair->val;
         e->next = freeIdx;
     } else {
         u64* prevNext = &base->entries[otherHome].next;
@@ -102,11 +102,11 @@ extern "C" void sub_140e34390(Struct_140e34760* a1, void* a2, PairArg* a3, u64 a
 
         *prevNext = freeIdx;
 
-        KeyData* k = a3->key;
+        KeyData* k = pair->key;
         e->field8 = k->field0;
         GString_assign_fd1f0(&e->field10, &k->field8);
         e->hash = k->hash;
-        e->value = *a3->val;
+        e->value = *pair->val;
         e->next = ~0ULL;
     }
 }

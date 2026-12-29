@@ -101,7 +101,8 @@ struct Struct_140a95710_st_a {
 };
 }
 
-extern "C" int sub_140a95710(ZStream* stream, int param_2) {
+// locals: src: GUESS (confidence: high) (named from their use)
+extern "C" int sub_140a95710(ZStream* stream, int flushMode /* src: GUESS (high) */) {
     if (stream == 0) return -2;
     u4* st = stream->state;
     if (st == 0) return -2;
@@ -419,7 +420,7 @@ extern "C" int sub_140a95710(ZStream* stream, int param_2) {
             out0 = left;
         }  // fall through
         case 0xb: {  // TYPE
-            if ((u4)(param_2 - 5) <= 1) {
+            if ((u4)(flushMode - 5) <= 1) {
                 *st = 0xb;
                 state = 0xb;
                 break;
@@ -452,7 +453,7 @@ extern "C" int sub_140a95710(ZStream* stream, int param_2) {
                 *(long long*)&((Struct_140a95710_st*)st)->unk60 = (long long)Table_inflate_95710_2;
                 st[0x1b] = 5;
                 *st = 0x13;
-                if (param_2 == 6) {
+                if (flushMode == 6) {
                     hold >>= 3;
                     bits -= 3;
                     goto leave;
@@ -485,7 +486,7 @@ extern "C" int sub_140a95710(ZStream* stream, int param_2) {
                 *st = 0xe;
                 hold = 0;
                 bits = 0;
-                if (param_2 == 6) goto leave;
+                if (flushMode == 6) goto leave;
             } else {
                 stream->msg = "invalid stored block lengths";
                 *st = 0x1d;
@@ -676,7 +677,7 @@ extern "C" int sub_140a95710(ZStream* stream, int param_2) {
                         ret = inflate_table(2, (void*)&((Struct_140a95710_st_el*)((Struct_140a95710_st_h*)st)->unk88)[(u8)st[0x1d]], st[0x1e], st + 0x20, st + 0x1b, st + 0xc2);
                         if (ret == 0) {
                             *st = 0x13;
-                            if (param_2 != 6) break;
+                            if (flushMode != 6) break;
                             goto leave;
                         }
                         stream->msg = "invalid distances set";
@@ -903,15 +904,15 @@ extern "C" int sub_140a95710(ZStream* stream, int param_2) {
         }
         case 0x1a: {  // CHECK
             if (st[2] != 0) {
-                u4 h2 = hold, b2 = bits;
+                u4 trailerWord = hold, b2 = bits;
                 for (; b2 < 0x20; b2 += 8) {
-                    hold = h2;
+                    hold = trailerWord;
                     bits = b2;
                     if (have == 0) goto leave;
                     unsigned char c = *next;
                     have--;
                     next++;
-                    h2 += (u4)c << (b2 & 0x1f);
+                    trailerWord += (u4)c << (b2 & 0x1f);
                 }
                 u4 outd = outTotal - out0;
                 stream->total_out += outd;
@@ -923,8 +924,8 @@ extern "C" int sub_140a95710(ZStream* stream, int param_2) {
                         st[6] = crc32(st[6], putCopy - outd, outd);
                     stream->adler = st[6];
                 }
-                u4 chk = h2;
-                if (st[4] == 0) chk = ((h2 & 0xff00) + h2 * 0x10000) * 0x100 + (h2 >> 8 & 0xff00) + (h2 >> 0x18);
+                u4 chk = trailerWord;
+                if (st[4] == 0) chk = ((trailerWord & 0xff00) + trailerWord * 0x10000) * 0x100 + (trailerWord >> 8 & 0xff00) + (trailerWord >> 0x18);
                 hold = 0;
                 bits = 0;
                 outTotal = out0;
@@ -939,19 +940,19 @@ extern "C" int sub_140a95710(ZStream* stream, int param_2) {
         }  // fall through
         case 0x1b: {  // LENGTH
             if (st[2] != 0 && st[4] != 0) {
-                u4 h2 = hold, b2 = bits;
+                u4 trailerWord = hold, b2 = bits;
                 for (; b2 < 0x20; b2 += 8) {
-                    hold = h2;
+                    hold = trailerWord;
                     bits = b2;
                     if (have == 0) goto leave;
                     unsigned char c = *next;
                     have--;
                     next++;
-                    h2 += (u4)c << (b2 & 0x1f);
+                    trailerWord += (u4)c << (b2 & 0x1f);
                 }
                 hold = 0;
                 bits = 0;
-                if (h2 != st[7]) {
+                if (trailerWord != st[7]) {
                     stream->msg = "incorrect length check";
                     *st = 0x1d;
                     put = putCopy;
@@ -984,7 +985,7 @@ leave: {
     stream->avail_in = have;
     st[0x11] = bits;
     st[0x10] = hold;
-    if ((st[0xb] == 0 && (outTotal == stream->avail_out || 0x1c < (int)*st || (0x19 < (int)*st && param_2 == 4))) ||
+    if ((st[0xb] == 0 && (outTotal == stream->avail_out || 0x1c < (int)*st || (0x19 < (int)*st && flushMode == 4))) ||
         updatewindow((u8*)stream, outTotal) == 0) {
         u4 di = outTotal - stream->avail_out;
         inTotal = inTotal - stream->avail_in;
@@ -1000,9 +1001,9 @@ leave: {
         }
         u4 s = *st;
         int fl = (s == 0x13 || s == 0xe) ? 0x100 : 0;
-        int fl2 = (s == 0xb) ? 0x80 : 0;
-        stream->data_type = (-(u4)(st[1] != 0) & 0x40) + fl2 + st[0x11] + fl;
-        if ((inTotal != 0 || di != 0) && param_2 != 4) return ret;
+        int boundaryFlag = (s == 0xb) ? 0x80 : 0;
+        stream->data_type = (-(u4)(st[1] != 0) & 0x40) + boundaryFlag + st[0x11] + fl;
+        if ((inTotal != 0 || di != 0) && flushMode != 4) return ret;
         if (ret != 0) return ret;
         return -5;
     }

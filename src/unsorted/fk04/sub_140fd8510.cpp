@@ -61,12 +61,12 @@ struct NodeGuard {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140fd8510(BSTextureDB___A0x4306a7dc__NiTextureDBForwarded* self, char* a2, SmartPtr* a3) {
+extern "C" unsigned int sub_140fd8510(BSTextureDB___A0x4306a7dc__NiTextureDBForwarded* self, char* path /* src: GUESS (medium) */, SmartPtr* outPointer /* src: GUESS (medium) */) {
     (void)((void*)self);
-    if (!a2 || !*a2)
+    if (!path || !*path)
         return (unsigned int)(bool)(false);
     NodeGuard g;
-    bool ok = BSTextureDB_GetCached(a2, &g.node);
-    *a3 = ok ? *(SmartPtr*)((Struct_140fd8510_node*)g.node)->unk28 : SmartPtr();
+    bool ok = BSTextureDB_GetCached(path, &g.node);
+    *outPointer = ok ? *(SmartPtr*)((Struct_140fd8510_node*)g.node)->unk28 : SmartPtr();
     return (unsigned int)(bool)(ok);
 }

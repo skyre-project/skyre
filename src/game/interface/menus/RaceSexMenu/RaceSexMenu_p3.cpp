@@ -1481,6 +1481,7 @@ void RaceSexMenu::PopulateRaceList() {
 }
 
 // sub_14096d6d0  name: RaceSexMenu::SetUpOptionSliders  // src: LE_MAP (?SetUpOptionSliders@RaceSexMenu@@IAEXPAVTESNPC@@@Z, matched by unique string "ChangeHairColorPreset")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14096d6d0(menu, npc-or-null, bool applyPreset): picks the TESNPC to read from (the given preset, the race's
 // first head preset when the current category was never built, else the player's base), optionally applies the preset
 // to the player, collects the race/sex head parts per type into the seven lists at menu+0x40, and, unless the
@@ -1785,8 +1786,8 @@ have_npc:
                     unsigned m = this->headPartsByType[4].size;
                     if (m) {
                         char** p = (char**)this->headPartsByType[4].data;
-                        char** e2 = p + m;
-                        for (; p != e2; ++p) {
+                        char** scanEnd = p + m;
+                        for (; p != scanEnd; ++p) {
                             if (*p == part)
                                 break;
                             ++i;
@@ -1808,13 +1809,13 @@ have_npc:
             char* col;
             char* hd = (char*)npc->headRelatedData;
             if (!hd || !(col = *(char**)hd)) {
-                char* r2 = (char*)npc->race;
+                char* npcRace = (char*)npc->race;
                 col = 0;
-                if (r2) {
-                    int s2 = TESActorBase_GetSex((char*)npc);
-                    Struct_14096d6d0_fd2* fd2 = (Struct_14096d6d0_fd2*)*(char**)(r2 + (long long)s2 * 8 + 0x4a8);
-                    if (fd2)
-                        col = (char*)fd2->unkB8;
+                if (npcRace) {
+                    int npcSex = TESActorBase_GetSex((char*)npc);
+                    Struct_14096d6d0_fd2* raceSexData = (Struct_14096d6d0_fd2*)*(char**)(npcRace + (long long)npcSex * 8 + 0x4a8);
+                    if (raceSexData)
+                        col = (char*)raceSexData->unkB8;
                 }
             }
             Struct_14096d6d0_fd* fd = (Struct_14096d6d0_fd*)*(char**)(((char*)race) + sexIdx * 8 + 0x4a8);
@@ -1867,8 +1868,8 @@ have_npc:
                     unsigned m = this->headPartsByType[6].size;
                     if (m) {
                         char** p = (char**)this->headPartsByType[6].data;
-                        char** e2 = p + m;
-                        for (; p != e2; ++p) {
+                        char** scanEnd = p + m;
+                        for (; p != scanEnd; ++p) {
                             if (*p == part)
                                 break;
                             ++i;

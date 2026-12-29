@@ -14,8 +14,8 @@ struct Struct_14142b890_p {
 static_assert(sizeof(Struct_14142b890_p) == 0x8, "Struct_14142b890_p layout");
 }
 
-extern "C" void* sub_14142b890(void*** a1) {
-    Struct_14142b890_p* p = (Struct_14142b890_p*)*a1;
+extern "C" void* sub_14142b890(void*** handle /* src: GUESS (medium) */) {
+    Struct_14142b890_p* p = (Struct_14142b890_p*)*handle;
     if (p)
         return p->unk00;
     return p;

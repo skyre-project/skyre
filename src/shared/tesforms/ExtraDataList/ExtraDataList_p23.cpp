@@ -224,6 +224,7 @@ static __forceinline int HandleOf(char* r) {
 }
 
 // sub_14015d650  name: ExtraDataList::InitItem  // src: FO4_PDB (order: between 14015b040 and 14015f490; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 5280, here 5290)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14015d650 -- ExtraDataList::InitItem post-pass: re-resolve the saved form ids stored in every extra-data entry
 // of `list` (lock at +0x18) after a load. For each entry (type = vcall +8) the stored id is remapped
 // (sub_1401e6d00), looked up (sub_1401e5860), dynamic-cast to the entry's expected form type, and written back;
@@ -336,13 +337,13 @@ void ExtraDataList::InitItem(TESForm* ref) {
                 if (q == 0 || TESObjectREFR_CheckEnableParentLoop(q) == 0) {
                     ExtraDataList_RemoveExtra(this, n, true);
                 } else {
-                    int h2;
+                    int parentHandle;
                     if ((*(unsigned*)&((TESObjectREFR*)q)->_refCount & 0x3ff) == 0)
-                        h2 = BSUntypedPointerHandle_16_10_hNull;
+                        parentHandle = BSUntypedPointerHandle_16_10_hNull;
                     else
-                        CreateRefHandle(&h2, q);
-                    int id2 = h2;
-                    ExtraDataList_AddEnableStateChild(&((TESObjectREFR*)r)->extraList, &id2);
+                        CreateRefHandle(&parentHandle, q);
+                    int parentRefId = parentHandle;
+                    ExtraDataList_AddEnableStateChild(&((TESObjectREFR*)r)->extraList, &parentRefId);
                 }
             }
             if (r != 0)
@@ -388,16 +389,16 @@ void ExtraDataList::InitItem(TESForm* ref) {
                 long long refv = *(long long*)&((Struct_14015d650_p*)p)->unk08;
                 unsigned refId = refv;
                 if (refId != 0 && ref != 0) {
-                    TESFile* c2 = (TESFile*)TESForm_GetFile(ref, 0xffffffff);
-                    TESForm_AddCompileIndex(&refId, (void*)c2);
+                    TESFile* refFile = (TESFile*)TESForm_GetFile(ref, 0xffffffff);
+                    TESForm_AddCompileIndex(&refId, (void*)refFile);
                     void* f = TESForm_GetFormByNumericID(refId);
                     refv = (long long)DYNCAST(f, TESObjectREFR_TypeDescriptor);
                 }
                 long long keyv = *p;
                 unsigned keyId = keyv;
                 if (keyId != 0 && ref != 0) {
-                    TESFile* c3 = (TESFile*)TESForm_GetFile(ref, 0xffffffff);
-                    TESForm_AddCompileIndex(&keyId, (void*)c3);
+                    TESFile* keyFile = (TESFile*)TESForm_GetFile(ref, 0xffffffff);
+                    TESForm_AddCompileIndex(&keyId, (void*)keyFile);
                     void* f = TESForm_GetFormByNumericID(keyId);
                     keyv = (long long)DYNCAST(f, BGSKeyword_TypeDescriptor);
                 }
@@ -431,9 +432,9 @@ void ExtraDataList::InitItem(TESForm* ref) {
                     if (nc == 0) {
                         p = 0;
                     } else {
-                        long long* b2 = &e->unk18;
-                        if (*(int*)&e->unk10 >= 0) b2 = *(long long**)&e->unk18;
-                        p = b2 + (idx & 0xffffffff) * 2;
+                        long long* arrayBase = &e->unk18;
+                        if (*(int*)&e->unk10 >= 0) arrayBase = *(long long**)&e->unk18;
+                        p = arrayBase + (idx & 0xffffffff) * 2;
                     }
                 }
             }

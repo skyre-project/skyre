@@ -41,16 +41,16 @@ struct Struct_140c22ca0_a4 {
 static_assert(sizeof(Struct_140c22ca0_a4) == 0x8, "Struct_140c22ca0_a4 layout");
 }
 
-extern "C" char* sub_140c22ca0(const float* a1, const float* a2, Struct_140c22ca0_a3* out /* src: GUESS (medium) */, Struct_140c22ca0_a4* object /* src: GUESS (low) */) {
-    out->unk1C = a2[2] * a1[0];
+extern "C" char* sub_140c22ca0(const float* inVec /* src: GUESS (low) */, const float* scaleVals /* src: GUESS (low) */, Struct_140c22ca0_a3* out /* src: GUESS (medium) */, Struct_140c22ca0_a4* object /* src: GUESS (low) */) {
+    out->unk1C = scaleVals[2] * inVec[0];
     Struct_140c22ca0_p* p = (Struct_140c22ca0_p*)object->unk00;
     *(float*)p = *(float*)p + 1.1920929e-7f;
     *(uint8_t*)p = 0x0F;
-    p->unk20 = a1[2] * a2[1];
-    p->unk24 = a1[3] * a2[1];
-    p->unk28 = ((const uint32_t*)a1)[1];
-    p->unk2C = ((const uint32_t*)a1)[4];
-    p->unk30 = ((const uint32_t*)a1)[5];
+    p->unk20 = inVec[2] * scaleVals[1];
+    p->unk24 = inVec[3] * scaleVals[1];
+    p->unk28 = ((const uint32_t*)inVec)[1];
+    p->unk2C = ((const uint32_t*)inVec)[4];
+    p->unk30 = ((const uint32_t*)inVec)[5];
     char* next = (char*)((Struct_140c22ca0_p_2*)p)->unk40;
     object->unk00 = next;
     return next;

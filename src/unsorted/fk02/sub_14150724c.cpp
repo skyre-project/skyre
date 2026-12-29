@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderCopyCustomViewport.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderCopyCustomViewport* sub_14150724c(ImageSpaceEffect* a1, unsigned char a2) {
-    return (BSImagespaceShaderCopyCustomViewport*)SKD_DERIVED(BSImagespaceShaderCopyCustomViewport, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderCopyCustomViewport* sub_14150724c(ImageSpaceEffect* subobject /* src: GUESS (high) */, unsigned char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderCopyCustomViewport*)SKD_DERIVED(BSImagespaceShaderCopyCustomViewport, subobject)->DeletingDtor(deleteFlags);
 }

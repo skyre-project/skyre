@@ -3,6 +3,6 @@
 #include "types/BGSPackageDataLocationWrapper.h"
 #include "skd_derived.h"
 
-extern "C" BGSPackageDataLocationWrapper* sub_1404507bc(IPackageData* a1, char a2) {
-    return (BGSPackageDataLocationWrapper*)SKD_DERIVED(BGSPackageDataLocationWrapper, a1)->DeletingDtor(a2);
+extern "C" BGSPackageDataLocationWrapper* sub_1404507bc(IPackageData* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSPackageDataLocationWrapper*)SKD_DERIVED(BGSPackageDataLocationWrapper, subobject)->DeletingDtor(deleteFlags);
 }

@@ -100,21 +100,21 @@ struct BaseGuard {
 };
 }
 
-extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* a1) {
-    BaseGuard base(((char*)a1));
+extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* poolState /* src: GUESS (medium) */) {
+    BaseGuard base(((char*)poolState));
 
     size_t count1 = 8;
     do {
-        _m_prefetchw(&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)a1)->unk120));
+        _m_prefetchw(&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)poolState)->unk120));
         uint32_t idx;
         do {
-            idx = *(volatile uint32_t*)&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)a1)->unk120);
-        } while (idx != (uint32_t)_InterlockedCompareExchange((volatile long*)&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)a1)->unk120), (idx + 1) & 7, idx));
+            idx = *(volatile uint32_t*)&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)poolState)->unk120);
+        } while (idx != (uint32_t)_InterlockedCompareExchange((volatile long*)&(*(unsigned char(*)[8])((Struct_140fd72c0_a1_3*)poolState)->unk120), (idx + 1) & 7, idx));
 
         uint64_t off = (uint64_t)idx * 3;
         Struct_140fd72c0_node* node = nullptr;
-        char** head = (char**)(&((unsigned long long*)a1->unk68)[off]);
-        volatile long* lock = (volatile long*)(&((unsigned long long*)a1->unk60)[off]);
+        char** head = (char**)(&((unsigned long long*)poolState->unk68)[off]);
+        volatile long* lock = (volatile long*)(&((unsigned long long*)poolState->unk60)[off]);
 
         for (;;) {
             while (_InterlockedCompareExchange(lock, 1, 0) != 0) {
@@ -129,7 +129,7 @@ extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* a1) {
                 cur->unk18 = nullptr;
                 popped = true;
                 if (!*head) {
-                    ((char***)a1->unk70)[off] = head;
+                    ((char***)poolState->unk70)[off] = head;
                 }
             } else {
                 popped = false;
@@ -141,7 +141,7 @@ extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* a1) {
             }
             unsigned long long item = node->unk10;
             node->unk10 = 0;
-            ReturnItemToSlotTable((unsigned long long)a1->unk438, item);
+            ReturnItemToSlotTable((unsigned long long)poolState->unk438, item);
 
             long old_val = *(volatile long*)node->unk0C;
             long prev;
@@ -153,7 +153,7 @@ extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* a1) {
         --count1;
     } while (count1);
 
-    Struct_140fd72c0_arr2* arr2 = (Struct_140fd72c0_arr2*)a1->unk128;
+    Struct_140fd72c0_arr2* arr2 = (Struct_140fd72c0_arr2*)poolState->unk128;
     size_t count2 = 0x20;
     do {
         _m_prefetchw(&arr2->unk300);
@@ -192,7 +192,7 @@ extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* a1) {
             }
             unsigned long long item = node->unk10;
             node->unk10 = 0;
-            ReturnItemToSlotTable((unsigned long long)a1->unk438, item);
+            ReturnItemToSlotTable((unsigned long long)poolState->unk438, item);
 
             long old_val = *(volatile long*)node->unk0C;
             long prev;
@@ -204,8 +204,8 @@ extern "C" void sub_140fd72c0(Struct_140fd72c0_a1_2* a1) {
         --count2;
     } while (count2);
 
-    CRT_EHVectorDestructorIterator(a1->unk438, 0x10, 0x400, EmptyFunction_d75a0);
+    CRT_EHVectorDestructorIterator(poolState->unk438, 0x10, 0x400, EmptyFunction_d75a0);
     CRT_EHVectorDestructorIterator(arr2, 0x18, 0x20, EmptyFunction_d7570);
-    CRT_EHVectorDestructorIterator(a1->unk60, 0x18, 8, EmptyFunction_d7570);
-    BSResource_DAP_Deallocate((((Struct_140fd72c0_a1_3*)a1)->unk40));
+    CRT_EHVectorDestructorIterator(poolState->unk60, 0x18, 8, EmptyFunction_d7570);
+    BSResource_DAP_Deallocate((((Struct_140fd72c0_a1_3*)poolState)->unk40));
 }

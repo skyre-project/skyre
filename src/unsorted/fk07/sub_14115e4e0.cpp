@@ -64,71 +64,72 @@ union NodeEntry {
 
 }  // namespace
 
-extern "C" int sub_14115e4e0(BuildContext* a1, Struct_14115e4e0_a2* a2, Opaque_14115e4e0_a3* a3, int* a4, int* a5) {
-    int endIdx = a1->endIdx;
-    int startIdx = a1->startIdx;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_14115e4e0(BuildContext* buildCtx /* src: GUESS (low) */, Struct_14115e4e0_a2* outStream /* src: GUESS (low) */, Opaque_14115e4e0_a3* outBuffer /* src: GUESS (low) */, int* nodeCounter /* src: GUESS (low) */, int* leafCounter /* src: GUESS (low) */) {
+    int endIdx = buildCtx->endIdx;
+    int startIdx = buildCtx->startIdx;
     int count = endIdx - startIdx;
 
     if (endIdx == startIdx) {
-        sub_141160410(a2->unk00, a1->nodeIdx, a1->field_40);
+        sub_141160410(outStream->unk00, buildCtx->nodeIdx, buildCtx->field_40);
         return 1;
     }
     if (count == 1) {
-        sub_1411604a0(a2->unk00, *a1->pData, a3, a1->nodeIdx, startIdx, a1->field_40);
+        sub_1411604a0(outStream->unk00, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, startIdx, buildCtx->field_40);
         return 1;
     }
     if (count <= 4) {
-        *a5 += hkKdTreeBuildingUtils_WriteLeaf(a2->unk00, *a1->pData, a3, a1->nodeIdx, startIdx, count, a1->field_40);
+        *leafCounter += hkKdTreeBuildingUtils_WriteLeaf(outStream->unk00, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, startIdx, count, buildCtx->field_40);
         return 1;
     }
 
     SplitInfo split;
-    __m128i v32;
-    if (hkKdTreeBuilder_splitNode(a1->pData, startIdx, endIdx, &split, a5, &v32, &a1->bboxMin, &a1->mask) == 1) {
-        *a5 += hkKdTreeBuildingUtils_WriteLeaf(a2->unk00, *a1->pData, a3, a1->nodeIdx, a1->startIdx, count, a1->field_40);
+    __m128i bboxBlock;
+    if (hkKdTreeBuilder_splitNode(buildCtx->pData, startIdx, endIdx, &split, leafCounter, &bboxBlock, &buildCtx->bboxMin, &buildCtx->mask) == 1) {
+        *leafCounter += hkKdTreeBuildingUtils_WriteLeaf(outStream->unk00, *buildCtx->pData, outBuffer, buildCtx->nodeIdx, buildCtx->startIdx, count, buildCtx->field_40);
         return 1;
     }
 
     intptr_t axis = split.s.axis;
     uint16_t boundHigh = split.s.boundHigh;
-    __m128i v14 = v32;
+    __m128i bboxCopy = bboxBlock;
     uint16_t boundLow = split.s.boundLow;
 
     NodeEntry entry;
     entry.s.b0 = 0;
     entry.s.b1 = 0;
-    int curNode = *a4;
+    int curNode = *nodeCounter;
     entry.s.b1 = boundHigh;
     entry.s.b0 = boundLow;
     int leftNode = curNode + 1;
-    *a4 = curNode + 2;
+    *nodeCounter = curNode + 2;
 
-    intptr_t nodeIdx = a1->nodeIdx;
+    intptr_t nodeIdx = buildCtx->nodeIdx;
     entry.s.low = ((leftNode - (int)nodeIdx) << 3) | ((int)axis & 3) | 0x80000000u;
-    ((uint64_t*)(a2->unk00))[nodeIdx] = entry.raw;
+    ((uint64_t*)(outStream->unk00))[nodeIdx] = entry.raw;
 
     __m128 defaultMask = g_InitMovemaskLaneMaskTable_vector;
-    __m128 bboxMax = a1->bboxMax;
-    Opaque_14115e4e0_field40* field40 = (Opaque_14115e4e0_field40*)a1->field_40;
-    int field0C = a1->field_0C;
+    __m128 bboxMax = buildCtx->bboxMax;
+    Opaque_14115e4e0_field40* rootFields = (Opaque_14115e4e0_field40*)buildCtx->field_40;
+    int field0C = buildCtx->field_0C;
 
-    __m128i v33;
-    __m128i v34;
+    __m128i leftBlock;
+    __m128i rightBlock;
     BuildContext leftCtx;
     BuildContext rightCtx;
 
-    leftCtx.pData = (char**)&v33;
-    leftCtx.startIdx = a1->startIdx;
+    leftCtx.pData = (char**)&leftBlock;
+    leftCtx.startIdx = buildCtx->startIdx;
     leftCtx.endIdx = split.s.splitIdx;
 
-    rightCtx.pData = (char**)&v34;
+    rightCtx.pData = (char**)&rightBlock;
     rightCtx.nodeIdx = leftNode + 1;
-    int parentEnd = a1->endIdx;
+    int parentEnd = buildCtx->endIdx;
 
-    v33 = v14;
-    v34 = v14;
+    leftBlock = bboxCopy;
+    rightBlock = bboxCopy;
 
-    __m128 bboxMin = a1->bboxMin;
+    __m128 bboxMin = buildCtx->bboxMin;
     leftCtx.mask = defaultMask;
     leftCtx.nodeIdx = leftNode;
     leftCtx.bboxMin = bboxMin;
@@ -143,13 +144,13 @@ extern "C" int sub_14115e4e0(BuildContext* a1, Struct_14115e4e0_a2* a2, Opaque_1
     rightCtx.bboxMax = bboxMax;
     *((uint16_t*)&rightCtx.bboxMin + axis) = boundLow;
 
-    rightCtx.field_40 = field40;
+    rightCtx.field_40 = rootFields;
     rightCtx.field_0C = field0C;
-    leftCtx.field_40 = field40;
+    leftCtx.field_40 = rootFields;
     leftCtx.field_0C = field0C;
 
-    if (splitIdx == parentEnd || splitIdx == a1->startIdx) {
-        __m128 m = a1->mask;
+    if (splitIdx == parentEnd || splitIdx == buildCtx->startIdx) {
+        __m128 m = buildCtx->mask;
         split.arr[0] = 6;
         split.arr[1] = 5;
         split.arr[2] = 3;
@@ -159,8 +160,8 @@ extern "C" int sub_14115e4e0(BuildContext* a1, Struct_14115e4e0_a2* a2, Opaque_1
         rightCtx.mask = masked;
     }
 
-    int depthLeft = sub_14115e4e0(&leftCtx, a2, a3, a4, a5);
-    int depthRight = sub_14115e4e0(&rightCtx, a2, a3, a4, a5);
+    int depthLeft = sub_14115e4e0(&leftCtx, outStream, outBuffer, nodeCounter, leafCounter);
+    int depthRight = sub_14115e4e0(&rightCtx, outStream, outBuffer, nodeCounter, leafCounter);
     if (depthLeft > depthRight)
         depthRight = depthLeft;
     return depthRight + 1;

@@ -88,13 +88,13 @@ struct ScopedRec {
 
 }  // namespace
 
-extern "C" void sub_14058ddc0(MarketplaceContent* a1, char* a2) {
+extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */, char* outputBuf /* src: GUESS (low) */) {
     ScopedRec rec(
-        a1->unk20 ? (const char*)a1->unk20 : str_141b58020);
+        content->unk20 ? (const char*)content->unk20 : str_141b58020);
     bool ok = sub_1415bd060(rec.buf);
     char* target;
-    if (a2) {
-        target = a2;
+    if (outputBuf) {
+        target = outputBuf;
     } else {
         if (!ok)
             return;
@@ -106,11 +106,11 @@ extern "C" void sub_14058ddc0(MarketplaceContent* a1, char* a2) {
     uint8_t flagDB = 1;
     uint8_t flagE1 = 1;
 
-    unsigned int count = a1->unkE0.size;
+    unsigned int count = content->unkE0.size;
     if (count > 0) {
         unsigned int i = 0;
         do {
-            char* base = (char*)a1->unkE0.data;
+            char* base = (char*)content->unkE0.data;
             size_t off = (size_t)i * 0x28;
             MarketplaceContent* item = sub_1405869a0(base + off);
             if (item) {
@@ -123,7 +123,7 @@ extern "C" void sub_14058ddc0(MarketplaceContent* a1, char* a2) {
                 if (!((bool (*)(void*))vtbl[1])(item)) {
                     flagDB = 0;
                 }
-                char* arr = (char*)a1->unkE0.data;
+                char* arr = (char*)content->unkE0.data;
                 const char* subStr = *(const char**)(arr + off + 0x18);
                 ScopedRec subRec(subStr ? subStr : str_141b58020);
                 if (sub_1415bd060(subRec.buf) && !subRec.buf[0xE1]) {
@@ -131,13 +131,13 @@ extern "C" void sub_14058ddc0(MarketplaceContent* a1, char* a2) {
                 }
             }
             ++i;
-        } while (i < a1->unkE0.size);
+        } while (i < content->unkE0.size);
     }
 
-    bool changed = ((a1->unk70) != totalSize);
+    bool changed = ((content->unk70) != totalSize);
     if (changed) {
         sub_1415bd7c0((MarketplaceContentEntry*)target, totalSize);
-        (a1->unk70) = totalSize;
+        (content->unk70) = totalSize;
     }
     if (flagDE != (uint8_t)target[0xDE]) {
         sub_1415bd8a0((MarketplaceContentEntry*)target, flagDE);
@@ -152,14 +152,14 @@ extern "C" void sub_14058ddc0(MarketplaceContent* a1, char* a2) {
         changed = true;
     }
 
-    uint32_t valF8 = (((Struct_14058ddc0_a1_2*)a1)->unkF8);
+    uint32_t valF8 = (((Struct_14058ddc0_a1_2*)content)->unkF8);
     if (((Struct_14058ddc0_target*)target)->unkD0 != valF8) {
         ((Struct_14058ddc0_target*)target)->unkD0 = valF8;
     } else if (!changed) {
         return;
     }
 
-    if (!a2) {
+    if (!outputBuf) {
         sub_14058c530((MarketplaceContent*)rec.buf);
     }
 }

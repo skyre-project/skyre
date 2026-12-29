@@ -1,8 +1,8 @@
 // name: hkbCompiledExpressionSet::getPrecedence  // src: FO4_PDB (hkbCompiledExpressionSet::getPrecedence, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)
 // Maps an integer type/category code (1..0x2B) to a group index (1..6), or -1 on default.
 #include "types/hkbCompiledExpressionSet.h"
-extern "C" int sub_140b21a40(hkbCompiledExpressionSet* a1, int a2) {
-    switch (a2) {
+extern "C" int sub_140b21a40(hkbCompiledExpressionSet* a1, int tokenCode /* src: GUESS (medium) */) {
+    switch (tokenCode) {
     case 1:
     case 5:
     case 6:

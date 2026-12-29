@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" const char* sub_1413d29c0(s64 a1) {
-    switch (a1) {
+extern "C" const char* sub_1413d29c0(s64 reasonCode /* src: GUESS (high) */) {
+    switch (reasonCode) {
     case 1:
         return "REASON_INVALID";
     case 2:

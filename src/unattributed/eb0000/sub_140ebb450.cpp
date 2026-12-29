@@ -39,6 +39,7 @@ struct TlsSave {
 // src: GUESS (low) slotArgs: triples of (stack size, priority, affinity) per job slot
 // src: GUESS (low) fallbackCount: slots at or above this index use the default table
 // src: GUESS (medium) requestedThreads: caller's worker count, clamped to 32 below
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140ebb450(int* slotArgs /* src: GUESS (low) */, unsigned int fallbackCount /* src: GUESS (low) */, unsigned int requestedThreads /* src: GUESS (medium) */) {
     unsigned int threadCap = requestedThreads;  // src: GUESS (medium) clamped copy of the request
     unsigned int tlsIndex = g_tls_index;  // src: GUESS (medium) index of this thread's TLS block
@@ -65,9 +66,9 @@ extern "C" int sub_140ebb450(int* slotArgs /* src: GUESS (low) */, unsigned int 
             int* args = slotArgs + 3 * i;  // src: GUESS (low) per-slot argument triple
             if (i >= fallbackCount)
                 args = &g_InitJobThreads_data[3 * i];
-            int arg2 = args[2];  // src: GUESS (low) last argument of the triple
-            int arg1 = args[1];  // src: GUESS (low) middle argument; -1 means unset
-            int arg0 = args[0];  // src: GUESS (low) first argument, passed as stack size
+            int threadPriority = args[2];  // src: GUESS (low) last argument of the triple
+            int affinity = args[1];  // src: GUESS (low) middle argument; -1 means unset
+            int threadStack = args[0];  // src: GUESS (low) first argument, passed as stack size
             slot->threadNumber = i;
             crt_sprintf_s_18990((char*)topology, 0x20, "JobThread%u", i);  // src: GUESS (low)
             sub_1410953d0(slot, 0x32000);  // src: GUESS (low)
@@ -82,12 +83,12 @@ extern "C" int sub_140ebb450(int* slotArgs /* src: GUESS (low) */, unsigned int 
                 tableName = g_StaticInit_CreateSemaphoreAndRegisterAtexit_data;
             }
             *(char**)&slot->semaphore = tableName;
-            BSThread_Initialize(slot, arg0, topology);  // src: GUESS (low)
-            if (arg1 == -1)
+            BSThread_Initialize(slot, threadStack, topology);  // src: GUESS (low)
+            if (affinity == -1)
                 EmptyFunction_e4250((char*)slot, 0);  // src: GUESS (low)
             else
-                EmptyFunction_e4240(slot, arg1);  // src: GUESS (low)
-            lastResult = BSThread_SetPriority((char*)slot, arg2);  // src: GUESS (low)
+                EmptyFunction_e4240(slot, affinity);  // src: GUESS (low)
+            lastResult = BSThread_SetPriority((char*)slot, threadPriority);  // src: GUESS (low)
             i = i + 1;
         } while (i < g_InitJobThreads_int);
     }

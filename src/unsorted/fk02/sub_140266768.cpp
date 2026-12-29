@@ -3,6 +3,6 @@
 #include "types/BGSProjectile.h"
 #include "skd_derived.h"
 
-extern "C" BGSProjectile* sub_140266768(BGSDestructibleObjectForm* a1, char a2) {
-    return (BGSProjectile*)SKD_DERIVED(BGSProjectile, a1)->DeletingDtor(a2);
+extern "C" BGSProjectile* sub_140266768(BGSDestructibleObjectForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSProjectile*)SKD_DERIVED(BGSProjectile, subobject)->DeletingDtor(deleteFlags);
 }

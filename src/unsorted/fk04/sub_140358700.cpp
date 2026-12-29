@@ -41,10 +41,10 @@ struct RefGuard {
 
 }  // namespace
 
-extern "C" bool sub_140358700(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3) {
+extern "C" bool sub_140358700(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* reference /* src: GUESS (medium) */) {
     (void)a1;
     (void)((void*)a2);
-    Actor* actor = (Actor*)RTDynamicCast_a97da(a3, 0, desc_1420de278, desc_1420df628, 0);
+    Actor* actor = (Actor*)RTDynamicCast_a97da(reference, 0, desc_1420de278, desc_1420df628, 0);
     if (actor) {
         char* proc = ((char*)actor->currentProcess);
         if (proc) {

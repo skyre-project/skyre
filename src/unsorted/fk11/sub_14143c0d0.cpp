@@ -30,10 +30,10 @@ struct DerivedObj : BaseObj {
 
 }  // namespace
 
-extern "C" void* sub_14143c0d0(void* a1, void* a2, Opaque_14143c0d0_a3* argument /* src: GUESS (medium) */) {
+extern "C" void* sub_14143c0d0(void* storage /* src: GUESS (low) */, void* source /* src: GUESS (low) */, Opaque_14143c0d0_a3* argument /* src: GUESS (medium) */) {
     volatile int state = 0;
     (void)state;
-    __assume(a1 != nullptr);
-    new (a1) DerivedObj(a2, (void*)argument);
-    return a1;
+    __assume(storage != nullptr);
+    new (storage) DerivedObj(source, (void*)argument);
+    return storage;
 }

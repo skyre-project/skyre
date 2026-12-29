@@ -77,21 +77,22 @@ __forceinline void PushEvent(SmallArray* arr, int32_t val) {
 
 }  // namespace
 
-extern "C" void* sub_1407a4e50(Tracker* self, const float* input, float a3, float a4, OutStruct* out) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void* sub_1407a4e50(Tracker* self, const float* input, float thresholdX /* src: GUESS (low) */, float thresholdY /* src: GUESS (low) */, OutStruct* out) {
     Entry temp;
     *reinterpret_cast<uint64_t*>(&temp.x) = *reinterpret_cast<const uint64_t*>(input);
     temp.dt = input[2];
     temp.flags &= 0xE0u;
 
-    float v8 = a3;
+    float limitX = thresholdX;
     float emptyVal = kFloat_Max;
     float scale = fControllerSampleThreshold_Controls;
-    if (a3 != emptyVal)
-        v8 = a3 / scale;
+    if (thresholdX != emptyVal)
+        limitX = thresholdX / scale;
 
-    float v9 = a4;
-    if (a4 != emptyVal)
-        v9 = a4 / scale;
+    float limitY = thresholdY;
+    if (thresholdY != emptyVal)
+        limitY = thresholdY / scale;
 
     uint32_t tail = self->tail;
     uint32_t prev = tail ? (tail - 1) : 0x1Fu;
@@ -100,7 +101,7 @@ extern "C" void* sub_1407a4e50(Tracker* self, const float* input, float a3, floa
     float dx = (temp.x - self->entries[prev].x) * invDt;
     float dy = (temp.y - self->entries[prev].y) * invDt;
 
-    bool over = (fabsf(dx) >= v8) || (fabsf(dy) >= v9);
+    bool over = (fabsf(dx) >= limitX) || (fabsf(dy) >= limitY);
     bool stopped = false;
 
     if (over != self->active) {
@@ -185,14 +186,14 @@ extern "C" void* sub_1407a4e50(Tracker* self, const float* input, float a3, floa
             } else if (diffX < kFloat_Neg3p141593) {
                 diffX = crt_fmodf(diffX - kFloat_Neg3p141593, kFloat_6p283185) + kFloat_3p141593;
             }
-            if (fabsf(diffX) > a3) {
+            if (fabsf(diffX) > thresholdX) {
                 self->entries[sIdx].flags |= 1u;
                 self->entries[self->endIdx].flags |= 2u;
                 sIdx = self->startIdx;
                 eIdx = self->endIdx;
             }
             float diffY = self->entries[sIdx].y - self->entries[eIdx].y;
-            if (fabsf(diffY) > a4) {
+            if (fabsf(diffY) > thresholdY) {
                 self->entries[sIdx].flags |= 4u;
                 self->entries[self->endIdx].flags |= 8u;
             }

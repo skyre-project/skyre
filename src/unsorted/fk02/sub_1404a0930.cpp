@@ -2,8 +2,8 @@
 // sub_1404a0930: in-place 32-bit byte swap
 #include <intrin.h>
 
-extern "C" unsigned int sub_1404a0930(unsigned int* a1) {
-    unsigned int v = _byteswap_ulong(*a1);
-    *a1 = v;
+extern "C" unsigned int sub_1404a0930(unsigned int* target /* src: GUESS (low) */) {
+    unsigned int v = _byteswap_ulong(*target);
+    *target = v;
     return v;
 }

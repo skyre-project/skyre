@@ -42,29 +42,30 @@ __forceinline void ReadUInt32(void* stream, unsigned int* outVal) {
 
 }  // namespace
 
-extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* stream /* src: GUESS (medium) */) {
     NiObject_LoadBinary();
 
     unsigned int count1;
-    ReadUInt32(a2, &count1);
+    ReadUInt32(stream, &count1);
     if (count1 > 0) {
         unsigned int type1;
-        ReadUInt32(a2, &type1);
+        ReadUInt32(stream, &type1);
         int idx1 = type1;
 
         unsigned char flag1 = NiAnimationKey_ms_keysizes[idx1];
-        void* buf1 = g_NiUVData_LoadBinary_data[idx1](a2, count1);
+        void* buf1 = g_NiUVData_LoadBinary_data[idx1](stream, count1);
         NiAnimationKey_ms_fillderived[idx1](buf1, count1, flag1);
 
-        unsigned int c1 = count1;
+        unsigned int birthRateCount = count1;
         void* oldBuf1 = self->pkBirthRateKeys;
         if (oldBuf1) {
             NiAnimationKey_ms_deletes[self->birthRateKeyType](oldBuf1);
         }
 
-        if (buf1 && c1) {
+        if (buf1 && birthRateCount) {
             self->birthRateSize = NiAnimationKey_ms_keysizes[idx1];
-            self->numBirthRateKeys = c1;
+            self->numBirthRateKeys = birthRateCount;
             *(void**)&self->pkBirthRateKeys = buf1;
             self->birthRateKeyType = idx1;
         } else {
@@ -76,29 +77,29 @@ extern "C" void sub_140fad330(NiPSysEmitterCtlrData* self, NiStream* a2) {
     }
 
     unsigned int count2;
-    ReadUInt32(a2, &count2);
+    ReadUInt32(stream, &count2);
     if (count2 != 0) {
         int idx2 = 5;
-        if (a2->nifMaxVersion >= 0xA010068u) {
+        if (stream->nifMaxVersion >= 0xA010068u) {
             unsigned int type2;
-            ReadUInt32(a2, &type2);
+            ReadUInt32(stream, &type2);
             idx2 = type2;
         }
 
         Struct_140fad330_pFlag2* pFlag2 = (Struct_140fad330_pFlag2*)&g_NiBoolData_data[idx2];
         unsigned char flag2 = pFlag2->unk00;
-        Opaque_140fad330_buf2* buf2 = (Opaque_140fad330_buf2*)g_NiUVData_LoadBinary_data[idx2 + 30](a2, count2);
+        Opaque_140fad330_buf2* buf2 = (Opaque_140fad330_buf2*)g_NiUVData_LoadBinary_data[idx2 + 30](stream, count2);
         NiAnimationKey_ms_fillderived[idx2 + 30](buf2, count2, flag2);
 
-        unsigned int c2 = count2;
+        unsigned int emitterActiveCount = count2;
         Opaque_140fad330_buf2* oldBuf2 = (Opaque_140fad330_buf2*)self->pkEmitterActiveKeys;
         if (oldBuf2) {
             NiAnimationKey_ms_deletes[self->emitterActiveKeyType](oldBuf2);
         }
 
-        if (buf2 && c2) {
+        if (buf2 && emitterActiveCount) {
             self->emitterActiveSize = pFlag2->unk00;
-            self->numEmitterActiveKeys = c2;
+            self->numEmitterActiveKeys = emitterActiveCount;
             self->pkEmitterActiveKeys = buf2;
             self->emitterActiveKeyType = idx2;
         } else {

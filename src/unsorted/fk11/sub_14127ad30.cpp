@@ -66,17 +66,17 @@ struct FixedVec {
 };
 }  // namespace
 
-extern "C" void sub_14127ad30(FixedVec* a1, Opaque_14127ad30_a2* a2) {
-    if (a1->first != a1->last) {
-        std_vector_push_back_7b160(a1, a2);
-        a1->count = a1->last - a1->first;
+extern "C" void sub_14127ad30(FixedVec* vector /* src: GUESS (medium) */, Opaque_14127ad30_a2* item /* src: GUESS (medium) */) {
+    if (vector->first != vector->last) {
+        std_vector_push_back_7b160(vector, item);
+        vector->count = vector->last - vector->first;
         return;
     }
 
-    uint64_t newCount = a1->count + 1;
+    uint64_t newCount = vector->count + 1;
     if (newCount <= 4) {
-        bnet_OptionalPair30_OptionalPair30_Copy(&a1->inline_buf[newCount - 1], a2);
-        ++a1->count;
+        bnet_OptionalPair30_OptionalPair30_Copy(&vector->inline_buf[newCount - 1], item);
+        ++vector->count;
         return;
     }
 
@@ -95,28 +95,28 @@ extern "C" void sub_14127ad30(FixedVec* a1, Opaque_14127ad30_a2* a2) {
         }
     }
 
-    if (newCount > (uint64_t)(a1->end - a1->first)) {
+    if (newCount > (uint64_t)(vector->end - vector->first)) {
         if (newCount > 0x555555555555555ULL)
             std_vector_Xlen_7acb0();
-        std_vector_0x30_Reallocate(a1, newCount);
+        std_vector_0x30_Reallocate(vector, newCount);
     }
 
-    for (u64 i = 0; i < a1->count; ++i) {
-        Elem* src = &a1->inline_buf[i];
-        Elem* dst = a1->last;
-        if (a1->end == dst) {
-            std_vector_Emplace_reallocate_781d0(a1, dst, src);
+    for (u64 i = 0; i < vector->count; ++i) {
+        Elem* src = &vector->inline_buf[i];
+        Elem* dst = vector->last;
+        if (vector->end == dst) {
+            std_vector_Emplace_reallocate_781d0(vector, dst, src);
         } else {
             __assume(dst != nullptr);
             new ((void*)dst) Elem(static_cast<Elem&&>(*src));
-            ++a1->last;
+            ++vector->last;
         }
     }
 
-    for (u64 j = 0; j < a1->count; ++j) {
-        a1->inline_buf[j].Elem::~Elem();
+    for (u64 j = 0; j < vector->count; ++j) {
+        vector->inline_buf[j].Elem::~Elem();
     }
 
-    std_vector_push_back_7b160(a1, a2);
-    a1->count = a1->last - a1->first;
+    std_vector_push_back_7b160(vector, item);
+    vector->count = vector->last - vector->first;
 }

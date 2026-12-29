@@ -3,9 +3,9 @@
 #include "types/CombatBehaviorThread.h"
 extern "C" void CombatBehaviorController_QueueThread(void* self, void* item);  // 14086e1c0
 
-extern "C" void sub_140873130(CombatBehaviorThread* a1) {
-    unsigned int v = a1->flags & 0xFFFFFFFEu;
-    a1->flags = v;
+extern "C" void sub_140873130(CombatBehaviorThread* thread /* src: GUESS (medium) */) {
+    unsigned int v = thread->flags & 0xFFFFFFFEu;
+    thread->flags = v;
     if (!((unsigned char)(v >> 1) & 1))
-        CombatBehaviorController_QueueThread(a1->controller, a1);
+        CombatBehaviorController_QueueThread(thread->controller, thread);
 }

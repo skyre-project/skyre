@@ -29,11 +29,11 @@ struct Struct_1408d72c0_a1 {
 static_assert(sizeof(Struct_1408d72c0_a1) == 0x8, "Struct_1408d72c0_a1 layout");
 }
 
-extern "C" float sub_1408d72c0(Struct_1408d72c0_a1* a1, const float* a2) {
-    Struct_1408d72c0_p_2* p = (Struct_1408d72c0_p_2*)a1->unk00;
-    float dx = a2[4] - *(const float*)&p->unk38;
-    float dy = a2[5] - *(const float*)&p->unk3C;
-    float dz = a2[6] - *(const float*)&p->unk40;
+extern "C" float sub_1408d72c0(Struct_1408d72c0_a1* holder /* src: GUESS (medium) */, const float* point /* src: GUESS (medium) */) {
+    Struct_1408d72c0_p_2* p = (Struct_1408d72c0_p_2*)holder->unk00;
+    float dx = point[4] - *(const float*)&p->unk38;
+    float dy = point[5] - *(const float*)&p->unk3C;
+    float dz = point[6] - *(const float*)&p->unk40;
     float distSq = dy * dy + dx * dx + dz * dz;
 
     float rMin = *(const float*)&p->unk24;

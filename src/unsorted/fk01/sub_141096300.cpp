@@ -19,10 +19,10 @@ namespace {
 struct EmptyCmp {};
 }
 
-extern "C" void sub_141096300(Struct_141096300_a1* a1) {
-    int count = a1->unk18;
+extern "C" void sub_141096300(Struct_141096300_a1* recordList /* src: GUESS (medium) */) {
+    int count = recordList->unk18;
     if (count > 1) {
         EmptyCmp cmp;
-        quicksort_partition_records64(a1->unk10, 0, count - 1, *(unsigned char*)&cmp);
+        quicksort_partition_records64(recordList->unk10, 0, count - 1, *(unsigned char*)&cmp);
     }
 }

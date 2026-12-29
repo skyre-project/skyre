@@ -5,8 +5,8 @@
 
 extern "C" float DAT_1420a2a88;
 
-extern "C" unsigned int sub_14083c810(CombatInventoryItemMagicT* a1) {
-    if (fCombatMagicTacticalDuration <= a1->tacticalDuration)
+extern "C" unsigned int sub_14083c810(CombatInventoryItemMagicT* item /* src: GUESS (medium) */) {
+    if (fCombatMagicTacticalDuration <= item->tacticalDuration)
         return 4;
     return 0;
 }

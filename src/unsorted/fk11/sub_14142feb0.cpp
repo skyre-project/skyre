@@ -99,43 +99,43 @@ struct BnetStr {
 
 }  // namespace
 
-extern "C" void sub_14142feb0(char* a1, Struct_14142feb0_a2* a2, u64* a3, Struct_14142feb0_a4* a4) {
+extern "C" void sub_14142feb0(char* jsonObject /* src: GUESS (low) */, Struct_14142feb0_a2* session /* src: GUESS (low) */, u64* errorCode /* src: GUESS (low) */, Struct_14142feb0_a4* errorBuf /* src: GUESS (low) */) {
     const char* fnName = "ConvertSessionValidateResult";
-    const char* ctx1[4] = {fnName, a1, (const char*)a3, (char*)a4};
-    const char* ctx2[4] = {fnName, a1, (const char*)a3, (char*)a4};
-    const char* ctx3[4] = {fnName, a1, (const char*)a3, (char*)a4};
-    const char* ctx4[4] = {fnName, a1, (const char*)a3, (char*)a4};
+    const char* ctx1[4] = {fnName, jsonObject, (const char*)errorCode, (char*)errorBuf};
+    const char* ctx2[4] = {fnName, jsonObject, (const char*)errorCode, (char*)errorBuf};
+    const char* ctx3[4] = {fnName, jsonObject, (const char*)errorCode, (char*)errorBuf};
+    const char* ctx4[4] = {fnName, jsonObject, (const char*)errorCode, (char*)errorBuf};
 
-    *a3 = 0;
+    *errorCode = 0;
 
-    if (!bnet_Json_ReadString_Required((char**)ctx1, "id", a2, false, false))
+    if (!bnet_Json_ReadString_Required((char**)ctx1, "id", session, false, false))
         return;
-    if (!ReadJsonString_ee900(ctx1, "username", &a2->unk90, false, false))
+    if (!ReadJsonString_ee900(ctx1, "username", &session->unk90, false, false))
         return;
-    if (!ReadJsonString_ee900(ctx1, "application_id", &a2->unkF0, false, false))
+    if (!ReadJsonString_ee900(ctx1, "application_id", &session->unkF0, false, false))
         return;
 
     JsonPair node = {0, 0};
-    if (bnet_JsonNode_ReadStringView(a1, "master_account_id", &node.a) == 0) {
-        UnescapeJsonText_bf730((char*)&node, (Buf*)&a2->unk48, 0, 0);
+    if (bnet_JsonNode_ReadStringView(jsonObject, "master_account_id", &node.a) == 0) {
+        UnescapeJsonText_bf730((char*)&node, (Buf*)&session->unk48, 0, 0);
     }
 
     {
         BnetStr scopeStr;
         if (!ReadJsonString_ee180((void**)ctx1, "scope", &scopeStr, 0, 0))
             return;
-        a2->unk16C = bnet_SessionType_AccountScopeStringToEnum(scopeStr.c_str());
+        session->unk16C = bnet_SessionType_AccountScopeStringToEnum(scopeStr.c_str());
     }
 
     {
         BnetStr langStr;
         node.a = 0;
         node.b = 0;
-        if (bnet_JsonNode_ReadStringView(a1, "lang", &node.a) == 0) {
+        if (bnet_JsonNode_ReadStringView(jsonObject, "lang", &node.a) == 0) {
             UnescapeJsonText_eff90((char**)&node, (unsigned long long*)&langStr, nullptr, nullptr);
-            a2->unk168 = bnet_ParseLanguage(langStr.c_str());
+            session->unk168 = bnet_ParseLanguage(langStr.c_str());
         } else {
-            a2->unk168 = 0x11;
+            session->unk168 = 0x11;
         }
     }
 
@@ -143,23 +143,23 @@ extern "C" void sub_14142feb0(char* a1, Struct_14142feb0_a2* a2, u64* a3, Struct
             (char**)ctx2,
             "external_account",
             (void (*)(long long, long long, const char*, const char*))bnet_Account_ConvertExternalAccountInfo,
-            (long long)&a2->unk170))
+            (long long)&session->unk170))
         return;
 
-    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_expire", (long long*)&a2->unk150, 0))
+    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_expire", (long long*)&session->unk150, 0))
         return;
-    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_refresh", (long long*)&a2->unk160, 0))
+    if (!ReadJsonTimeFromNow((char**)ctx4, "time_to_refresh", (long long*)&session->unk160, 0))
         return;
-    if (!ReadJsonTime((void**)ctx3, "exp", &a2->unk158, 0, 0))
+    if (!ReadJsonTime((void**)ctx3, "exp", &session->unk158, 0, 0))
         return;
 
-    if ((int64_t)a2->unk150 < (int64_t)a2->unk160) {
-        a4->unk08 = 0;
-        a4->unk10 = 0;
+    if ((int64_t)session->unk150 < (int64_t)session->unk160) {
+        errorBuf->unk08 = 0;
+        errorBuf->unk10 = 0;
         const char* msg = "Expiration point was set before the refresh point";
         uint64_t len = bnet_StringLength(msg);
-        FixedString_Append_8baf0((char*)a4, msg, len);
-        *a3 = 0x1000000010002ULL;
+        FixedString_Append_8baf0((char*)errorBuf, msg, len);
+        *errorCode = 0x1000000010002ULL;
 
         if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 1) {

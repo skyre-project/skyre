@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISSimpleColor.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISSimpleColor* sub_14150781c(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISSimpleColor*)SKD_DERIVED(BSImagespaceShaderISSimpleColor, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISSimpleColor* sub_14150781c(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISSimpleColor*)SKD_DERIVED(BSImagespaceShaderISSimpleColor, subobject)->DeletingDtor(deleteFlags);
 }

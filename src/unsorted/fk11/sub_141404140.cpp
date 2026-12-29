@@ -8,8 +8,8 @@ struct Elem68 {
 };
 }
 
-extern "C" void sub_141404140(void* a1, Elem68* src, Elem68* end, Elem68* dst) {
-    (void)a1;
+extern "C" void sub_141404140(void* context /* src: GUESS (low) */, Elem68* src, Elem68* end, Elem68* dst) {
+    (void)context;
     for (; src != end; ++src, ++dst) {
         *dst = *src;
     }

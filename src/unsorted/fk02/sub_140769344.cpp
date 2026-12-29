@@ -3,6 +3,6 @@
 #include "types/PlayerCharacter.h"
 #include "skd_derived.h"
 
-extern "C" PlayerCharacter* sub_140769344(BSTEventSinkT<bhkCharacterMoveFinishEvent>* a1, char a2) {
-    return (PlayerCharacter*)SKD_DERIVED(PlayerCharacter, a1)->DeletingDtor(a2);
+extern "C" PlayerCharacter* sub_140769344(BSTEventSinkT<bhkCharacterMoveFinishEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (PlayerCharacter*)SKD_DERIVED(PlayerCharacter, subobject)->DeletingDtor(deleteFlags);
 }

@@ -26,8 +26,8 @@ extern "C" uint64_t DAT_143257d90;
 extern "C" uint64_t DAT_143257d98;
 extern "C" uint64_t DAT_143257da0;
 
-extern "C" double sub_140942450(const u64* a1) {
-    uint64_t v = (const uint64_t)(*a1);
+extern "C" double sub_140942450(const u64* filterName /* src: GUESS (medium) */) {
+    uint64_t v = (const uint64_t)(*filterName);
     if (v == g_strAll_3)
         return 0.0;
     if (v == g_strWeapons_2)

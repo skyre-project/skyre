@@ -87,9 +87,10 @@ __forceinline int32_t ReadS32(char* s) {
 
 }  // namespace
 
-extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // src: GUESS (confidence: low) (read off the code: a1 -> Struct_140d271d0)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t sub_140e020a0(Struct_140d271d0* stream /* src: GUESS (low) */, char* output /* src: GUESS (low) */, u64 maxFilters /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: stream -> Struct_140d271d0)
     FilterDesc desc;
-    uint8_t count = ReadU8((char*)a1);
+    uint8_t count = ReadU8((char*)stream);
 
     desc.flags = 0;
     desc.blurX = 5.0f;
@@ -106,7 +107,7 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
     if (count) {
         do {
             --count;
-            uint8_t filterId = ReadU8((char*)a1);
+            uint8_t filterId = ReadU8((char*)stream);
             memset(desc.cm, 0, sizeof(desc.cm));
             desc.cm[0] = 1.0f;
             desc.cm[5] = 1.0f;
@@ -126,29 +127,29 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
 
             switch (filterId) {
             case 0: {
-                GFxStream_ReadRgba(a1, (char*)&desc.color1);
-                desc.blurX = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                desc.blurY = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                float ang = fmodf(((float)ReadS32((char*)a1) * 0.000015258789f * 1800.0f) / 3.1415927f, 3600.0f);
+                GFxStream_ReadRgba(stream, (char*)&desc.color1);
+                desc.blurX = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                desc.blurY = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                float ang = fmodf(((float)ReadS32((char*)stream) * 0.000015258789f * 1800.0f) / 3.1415927f, 3600.0f);
                 desc.angle = (int16_t)(int)ang;
-                desc.distance = (int16_t)(int)((float)ReadS32((char*)a1) * 0.000015258789f * 20.0f);
-                desc.strength = (float)(int)ReadU16((char*)a1) * 0.00390625f;
-                int v30 = ReadS8((char*)a1);
-                uint8_t v31 = ((v30 & 0x40) ? 0x20 : 0) | 0x40;
-                if (v30 & 0x20)
-                    v31 = (v30 & 0x40) ? 0x20 : 0;
-                uint8_t v33 = v31 | 0x80;
-                if ((v30 & 0xFu) <= 1)
-                    v33 = v31;
-                desc.type |= v33;
-                desc.passes = v30 & 0x1F;
-                uint32_t v34 = ((v30 >> 31) & 0x200) | 0x100;
-                if ((v30 & 0x40) == 0)
-                    v34 = (v30 >> 31) & 0x200;
-                uint32_t v35 = v34 | 0x400;
-                if (v30 & 0x20)
-                    v35 = v34;
-                desc.flags = v35 | 2;
+                desc.distance = (int16_t)(int)((float)ReadS32((char*)stream) * 0.000015258789f * 20.0f);
+                desc.strength = (float)(int)ReadU16((char*)stream) * 0.00390625f;
+                int flagsByte = ReadS8((char*)stream);
+                uint8_t baseBits = ((flagsByte & 0x40) ? 0x20 : 0) | 0x40;
+                if (flagsByte & 0x20)
+                    baseBits = (flagsByte & 0x40) ? 0x20 : 0;
+                uint8_t extendedBits = baseBits | 0x80;
+                if ((flagsByte & 0xFu) <= 1)
+                    extendedBits = baseBits;
+                desc.type |= extendedBits;
+                desc.passes = flagsByte & 0x1F;
+                uint32_t wideFlags = ((flagsByte >> 31) & 0x200) | 0x100;
+                if ((flagsByte & 0x40) == 0)
+                    wideFlags = (flagsByte >> 31) & 0x200;
+                uint32_t fullFlags = wideFlags | 0x400;
+                if (flagsByte & 0x20)
+                    fullFlags = wideFlags;
+                desc.flags = fullFlags | 2;
                 float distF = desc.distance;
                 float rad = ((float)desc.angle * 3.1415927f) / 1800.0f;
                 desc.offsetX = (cosf(rad) * distF) * 0.050000001f;
@@ -157,62 +158,62 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
             }
             case 1: {
                 desc.flags = 1;
-                desc.blurX = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                desc.blurY = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                uint32_t p = ReadU8((char*)a1) >> 3;
+                desc.blurX = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                desc.blurY = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                uint32_t p = ReadU8((char*)stream) >> 3;
                 desc.passes = p;
                 if (p > 1)
                     desc.type |= 0x80;
                 break;
             }
             case 2: {
-                GFxStream_ReadRgba(a1, (char*)&desc.color1);
-                desc.blurX = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                desc.blurY = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                desc.strength = (float)(int)ReadU16((char*)a1) * 0.00390625f;
-                int v63 = ReadS8((char*)a1);
-                uint8_t v64 = ((v63 & 0x40) ? 0x20 : 0) | 0x40;
-                if (v63 & 0x20)
-                    v64 = (v63 & 0x40) ? 0x20 : 0;
-                uint8_t v66 = v64 | 0x80;
-                if ((v63 & 0xFu) <= 1)
-                    v66 = v64;
-                desc.type |= v66;
-                uint32_t v67 = ((v63 >> 31) & 0x200) | 0x100;
-                if ((v63 & 0x40) == 0)
-                    v67 = (v63 >> 31) & 0x200;
-                uint32_t v68 = v67 | 0x400;
-                if (v63 & 0x20)
-                    v68 = v67;
-                desc.flags = v68 | 2;
-                desc.passes = v63 & 0x1F;
+                GFxStream_ReadRgba(stream, (char*)&desc.color1);
+                desc.blurX = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                desc.blurY = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                desc.strength = (float)(int)ReadU16((char*)stream) * 0.00390625f;
+                int flagsByteSecond = ReadS8((char*)stream);
+                uint8_t baseBitsSecond = ((flagsByteSecond & 0x40) ? 0x20 : 0) | 0x40;
+                if (flagsByteSecond & 0x20)
+                    baseBitsSecond = (flagsByteSecond & 0x40) ? 0x20 : 0;
+                uint8_t extendedBitsSecond = baseBitsSecond | 0x80;
+                if ((flagsByteSecond & 0xFu) <= 1)
+                    extendedBitsSecond = baseBitsSecond;
+                desc.type |= extendedBitsSecond;
+                uint32_t wideFlagsSecond = ((flagsByteSecond >> 31) & 0x200) | 0x100;
+                if ((flagsByteSecond & 0x40) == 0)
+                    wideFlagsSecond = (flagsByteSecond >> 31) & 0x200;
+                uint32_t fullFlagsSecond = wideFlagsSecond | 0x400;
+                if (flagsByteSecond & 0x20)
+                    fullFlagsSecond = wideFlagsSecond;
+                desc.flags = fullFlagsSecond | 2;
+                desc.passes = flagsByteSecond & 0x1F;
                 break;
             }
             case 3: {
-                GFxStream_ReadRgba(a1, (char*)&desc.color1);
-                GFxStream_ReadRgba(a1, (char*)&desc.color2);
-                desc.blurX = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                desc.blurY = (float)(unsigned int)ReadS32((char*)a1) * 0.000015258789f;
-                float ang = fmodf(((float)ReadS32((char*)a1) * 0.000015258789f * 1800.0f) / 3.1415927f, 3600.0f);
+                GFxStream_ReadRgba(stream, (char*)&desc.color1);
+                GFxStream_ReadRgba(stream, (char*)&desc.color2);
+                desc.blurX = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                desc.blurY = (float)(unsigned int)ReadS32((char*)stream) * 0.000015258789f;
+                float ang = fmodf(((float)ReadS32((char*)stream) * 0.000015258789f * 1800.0f) / 3.1415927f, 3600.0f);
                 desc.angle = (int16_t)(int)ang;
-                desc.distance = (int16_t)(int)((float)ReadS32((char*)a1) * 0.000015258789f * 20.0f);
-                desc.strength = (float)(int)ReadU16((char*)a1) * 0.00390625f;
-                int v88 = ReadS8((char*)a1);
-                uint8_t v89 = ((v88 & 0x40) ? 0x20 : 0) | 0x40;
-                if (v88 & 0x20)
-                    v89 = (v88 & 0x40) ? 0x20 : 0;
-                uint8_t v91 = v89 | 0x80;
-                if ((v88 & 0xFu) <= 1)
-                    v91 = v89;
-                desc.type |= v91;
-                desc.passes = v88 & 0xF;
-                uint32_t v92 = ((v88 >> 31) & 0x200) | 0x100;
-                if ((v88 & 0x40) == 0)
-                    v92 = (v88 >> 31) & 0x200;
-                uint32_t v93 = v92 | 0x400;
-                if (v88 & 0x20)
-                    v93 = v92;
-                desc.flags = v93 | 6;
+                desc.distance = (int16_t)(int)((float)ReadS32((char*)stream) * 0.000015258789f * 20.0f);
+                desc.strength = (float)(int)ReadU16((char*)stream) * 0.00390625f;
+                int flagsByteThird = ReadS8((char*)stream);
+                uint8_t baseBitsThird = ((flagsByteThird & 0x40) ? 0x20 : 0) | 0x40;
+                if (flagsByteThird & 0x20)
+                    baseBitsThird = (flagsByteThird & 0x40) ? 0x20 : 0;
+                uint8_t extendedBitsThird = baseBitsThird | 0x80;
+                if ((flagsByteThird & 0xFu) <= 1)
+                    extendedBitsThird = baseBitsThird;
+                desc.type |= extendedBitsThird;
+                desc.passes = flagsByteThird & 0xF;
+                uint32_t wideFlagsThird = ((flagsByteThird >> 31) & 0x200) | 0x100;
+                if ((flagsByteThird & 0x40) == 0)
+                    wideFlagsThird = (flagsByteThird >> 31) & 0x200;
+                uint32_t fullFlagsThird = wideFlagsThird | 0x400;
+                if (flagsByteThird & 0x20)
+                    fullFlagsThird = wideFlagsThird;
+                desc.flags = fullFlagsThird | 6;
                 float distF = desc.distance;
                 float rad = ((float)desc.angle * 3.1415927f) / 1800.0f;
                 desc.offsetX = (cosf(rad) * distF) * 0.050000001f;
@@ -221,21 +222,21 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
             }
             case 4:
             case 7: {
-                uint8_t n = ReadU8((char*)a1);
+                uint8_t n = ReadU8((char*)stream);
                 int skip = 5 * (int)n + 19;
                 do {
                     --skip;
-                    ReadU8((char*)a1);
+                    ReadU8((char*)stream);
                 } while (skip);
                 goto check_done;
             }
             case 5: {
-                int mx = ReadU8((char*)a1);
-                int my = ReadU8((char*)a1);
+                int mx = ReadU8((char*)stream);
+                int my = ReadU8((char*)stream);
                 int skip = 4 * mx * my + 13;
                 do {
                     --skip;
-                    ReadU8((char*)a1);
+                    ReadU8((char*)stream);
                 } while (skip);
                 goto check_done;
             }
@@ -262,7 +263,7 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
                 remap[18] = 15;
                 remap[19] = 19;
                 for (int i = 0; i < 20; ++i) {
-                    int32_t bits = ReadS32((char*)a1);
+                    int32_t bits = ReadS32((char*)stream);
                     desc.cm[remap[i]] = *(float*)&bits;
                 }
                 __m128 tail = _mm_loadu_ps(&desc.cm[16]);
@@ -275,18 +276,18 @@ extern "C" uint64_t sub_140e020a0(Struct_140d271d0* a1, char* a2, u64 a3) {  // 
             }
 
             if (!stop) {
-                if (a2 && numRead < 4) {
+                if (output && numRead < 4) {
                     uint32_t idx = numRead++;
-                    GASFilterParams_Copy(a2 + (size_t)idx * 0x9C, (char*)&desc);
+                    GASFilterParams_Copy(output + (size_t)idx * 0x9C, (char*)&desc);
                 }
-                if (numRead == a3)
+                if (numRead == maxFilters)
                     stop = true;
             }
             continue;
 
         check_done:
             if (!stop) {
-                if (numRead == a3)
+                if (numRead == maxFilters)
                     stop = true;
             }
         } while (count);

@@ -22,33 +22,33 @@ struct Vec64 {
 };
 }  // namespace
 
-extern "C" void sub_141334750(Opaque_141334750_a1* a1, u64 a2) {
-    Vec64* v = (Vec64*)a1;
+extern "C" void sub_141334750(Opaque_141334750_a1* vector /* src: GUESS (medium) */, u64 newSize /* src: GUESS (medium) */) {
+    Vec64* v = (Vec64*)vector;
     uint64_t* last = v->last;
     uint64_t* first = v->first;
     size_t oldsize = last - first;
     size_t cap = v->end - first;
 
-    if (a2 > cap) {
+    if (newSize > cap) {
         const size_t maxsize = 0x1FFFFFFFFFFFFFFFULL;
-        if (a2 > maxsize) {
+        if (newSize > maxsize) {
             std_vector_Xlen_85a20();
         }
         size_t half = cap >> 1;
         size_t newcap;
         if (cap > maxsize - half) {
-            newcap = a2;
+            newcap = newSize;
         } else {
             newcap = half + cap;
-            if (newcap < a2) {
-                newcap = a2;
+            if (newcap < newSize) {
+                newcap = newSize;
             }
         }
 
         uint64_t* newvec = 0;
         try {
             newvec = (uint64_t*)g_bnet_ModDetails_dtor_pItem(newcap * sizeof(uint64_t));
-            memset(newvec + oldsize, 0, (a2 - oldsize) * sizeof(uint64_t));
+            memset(newvec + oldsize, 0, (newSize - oldsize) * sizeof(uint64_t));
             uint64_t* dst = newvec;
             for (uint64_t* src = v->first; src != v->last; ++src, ++dst) {
                 *dst = *src;
@@ -57,15 +57,15 @@ extern "C" void sub_141334750(Opaque_141334750_a1* a1, u64 a2) {
             g_bnet_ModDetails_dtor_ptr(newvec, newcap * sizeof(uint64_t));
             throw;
         }
-        std_vector_Change_array_85160(a1, newvec, a2, newcap);
+        std_vector_Change_array_85160(vector, newvec, newSize, newcap);
         return;
     }
 
-    if (a2 > oldsize) {
-        size_t diff_bytes = (a2 - oldsize) * sizeof(uint64_t);
+    if (newSize > oldsize) {
+        size_t diff_bytes = (newSize - oldsize) * sizeof(uint64_t);
         memset(last, 0, diff_bytes);
         v->last = (uint64_t*)((char*)last + diff_bytes);
-    } else if (a2 != oldsize) {
-        v->last = first + a2;
+    } else if (newSize != oldsize) {
+        v->last = first + newSize;
     }
 }

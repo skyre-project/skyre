@@ -133,27 +133,28 @@ struct ScopedObj {
 };
 }
 
-extern "C" void sub_14150c280(ShadowSceneNode* a1, BSCullingProcess* a2, unsigned int a3) {
-    a2->ClearSharedMap();
-    NiCamera* v4 = a2->camera;
-    g_TESWaterSystem_UpdateWaterSystem_flag = a1->sceneGraphIndex;
-    g_pNiCamera = v4;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14150c280(ShadowSceneNode* shadowNode /* src: GUESS (low) */, BSCullingProcess* cullProcess /* src: GUESS (low) */, unsigned int cullFlags /* src: GUESS (low) */) {
+    cullProcess->ClearSharedMap();
+    NiCamera* activeCamera = cullProcess->camera;
+    g_TESWaterSystem_UpdateWaterSystem_flag = shadowNode->sceneGraphIndex;
+    g_pNiCamera = activeCamera;
     g_ShadowSceneNode_float = (g_ShadowSceneNode_float_3 - g_ShadowSceneNode_float_2) * g_Sky_Update_float + g_ShadowSceneNode_float_2;
 
-    if (a1->portalGraph) {
+    if (shadowNode->portalGraph) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
         unsigned int idx = 0;
         unsigned char* savedFlags = nullptr;
 
-        if (BSPortalGraph_GetAlwaysRenderArrayCount((char*)a1->portalGraph)) {
-            unsigned int count = BSPortalGraph_GetAlwaysRenderArrayCount((char*)a1->portalGraph);
+        if (BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph)) {
+            unsigned int count = BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph);
             savedFlags = (unsigned char*)heap->Allocate(count, 8);
-            unsigned int count2 = BSPortalGraph_GetAlwaysRenderArrayCount((char*)a1->portalGraph);
+            unsigned int count2 = BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph);
             memset(savedFlags, 0, count2);
-            for (unsigned int i = 0; i < BSPortalGraph_GetAlwaysRenderArrayCount((char*)a1->portalGraph); ++i) {
-                NiAVObject* node = (NiAVObject*)BSPortalGraph_GetAlwaysRenderAt((char*)a1->portalGraph, (char*)(uintptr_t)i);  // src: GUESS (confidence: low) (read off the code: node -> NiAVObject)
+            for (unsigned int i = 0; i < BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph); ++i) {
+                NiAVObject* node = (NiAVObject*)BSPortalGraph_GetAlwaysRenderAt((char*)shadowNode->portalGraph, (char*)(uintptr_t)i);  // src: GUESS (confidence: low) (read off the code: node -> NiAVObject)
                 if (node) {
                     savedFlags[i] = *(unsigned char*)&node->flags & 1;
                     node->flags |= 1u;
@@ -161,49 +162,49 @@ extern "C" void sub_14150c280(ShadowSceneNode* a1, BSCullingProcess* a2, unsigne
             }
         }
 
-        Struct_14150c280_root70* root70 = (Struct_14150c280_root70*)*(char**)((char*)a1->portalGraph + 0x70);
+        Struct_14150c280_root70* root70 = (Struct_14150c280_root70*)*(char**)((char*)shadowNode->portalGraph + 0x70);
         if (root70)
             root70->unkF4 |= 1u;
 
-        BSPortalGraphEntry* v13 = a2->portalGraphEntry;
-        if ((!v13 || !v13->visibleUnboundSpace) && ((((*(unsigned int*)&a2->cullMode) - 1) & 0xFFFFFFFD) != 0)) {
-            char** iter = v13->multiBoundRoomAccumList.size ? (char**)v13->multiBoundRoomAccumList.data : nullptr;
+        BSPortalGraphEntry* portalEntry = cullProcess->portalGraphEntry;
+        if ((!portalEntry || !portalEntry->visibleUnboundSpace) && ((((*(unsigned int*)&cullProcess->cullMode) - 1) & 0xFFFFFFFD) != 0)) {
+            char** iter = portalEntry->multiBoundRoomAccumList.size ? (char**)portalEntry->multiBoundRoomAccumList.data : nullptr;
             for (;;) {
-                BSPortalGraphEntry* cur190 = a2->portalGraphEntry;
+                BSPortalGraphEntry* cur190 = cullProcess->portalGraphEntry;
                 unsigned int cnt = cur190->multiBoundRoomAccumList.size;
                 char** end = cnt ? ((char**)cur190->multiBoundRoomAccumList.data + cnt) : nullptr;
                 if (iter == end)
                     break;
                 Struct_14150c280_elem* elem = (Struct_14150c280_elem*)*iter++;
                 if (elem) {
-                    (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)elem + 0x1A0))(elem, a2, 0xFFFFFFFFu);
+                    (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)elem + 0x1A0))(elem, cullProcess, 0xFFFFFFFFu);
                     if (elem->unk148) {
                         void** listNode = (void**)elem->unk138;
                         while (listNode) {
                             Struct_14150c280_item* item = (Struct_14150c280_item*)listNode[2];
                             listNode = (void**)*listNode;
-                            if (item && a2->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->unk128)) {
-                                char* res = a1->BuildSharedCompoundFrustum(a2, (BSPortal*)item);
+                            if (item && cullProcess->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->unk128)) {
+                                char* res = shadowNode->BuildSharedCompoundFrustum(cullProcess, (BSPortal*)item);
                                 if (res)
-                                    a2->portalGraphEntry->AddVisibilityToMap((BSMultiBoundRoom*)item->unk128, res);
+                                    cullProcess->portalGraphEntry->AddVisibilityToMap((BSMultiBoundRoom*)item->unk128, res);
                                 void* obj128 = item->unk128;
-                                (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)obj128 + 0x1A0))(obj128, a2, 0xFFFFFFFFu);
+                                (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)obj128 + 0x1A0))(obj128, cullProcess, 0xFFFFFFFFu);
                             }
                         }
                     }
-                    a2->compoundFrustum = nullptr;
+                    cullProcess->compoundFrustum = nullptr;
                 }
             }
-            for (unsigned int j = 4; j < a1->children.freeIdx; ++j) {
-                NiAVObject* child = (NiAVObject*)*(void**)((char*)a1->children.data + 8ULL * j);
+            for (unsigned int j = 4; j < shadowNode->children.freeIdx; ++j) {
+                NiAVObject* child = (NiAVObject*)*(void**)((char*)shadowNode->children.data + 8ULL * j);
                 if (child)
-                    NiAVObject_Cull(child, a2, 0xFFFFFFFFu);
+                    NiAVObject_Cull(child, cullProcess, 0xFFFFFFFFu);
             }
         } else {
-            a1->NiNode::OnVisible((NiCullingProcess*)a2, a3);
-            Struct_14150c280_arr* arr = (Struct_14150c280_arr*)&a2->portalGraphEntry->multiBoundRoomAccumList;
-            if ((((*(unsigned int*)&a2->cullMode) - 1) & 0xFFFFFFFD) == 0)
-                arr = (Struct_14150c280_arr*)((char*)a1->portalGraph + 0x40);
+            shadowNode->NiNode::OnVisible((NiCullingProcess*)cullProcess, cullFlags);
+            Struct_14150c280_arr* arr = (Struct_14150c280_arr*)&cullProcess->portalGraphEntry->multiBoundRoomAccumList;
+            if ((((*(unsigned int*)&cullProcess->cullMode) - 1) & 0xFFFFFFFD) == 0)
+                arr = (Struct_14150c280_arr*)((char*)shadowNode->portalGraph + 0x40);
             char** iter = arr->unk10 ? *(char***)arr : nullptr;
             {
                 ScopedObj scoped;
@@ -212,40 +213,40 @@ extern "C" void sub_14150c280(ShadowSceneNode* a1, BSCullingProcess* a2, unsigne
                     char** end = cnt ? (*(char***)arr + cnt) : nullptr;
                     if (iter == end)
                         break;
-                    Struct_14150c280_v29* v29 = (Struct_14150c280_v29*)*iter++;
-                    Struct_14150c280_v30* v30 = (Struct_14150c280_v30*)(v29 ? (char*)&v29->unk138 : ((char*)a1->portalGraph + 0x28));
-                    if (v30->unk10) {
-                        void** listNode = *(void***)v30;
+                    Struct_14150c280_v29* roomEntry = (Struct_14150c280_v29*)*iter++;
+                    Struct_14150c280_v30* roomList = (Struct_14150c280_v30*)(roomEntry ? (char*)&roomEntry->unk138 : ((char*)shadowNode->portalGraph + 0x28));
+                    if (roomList->unk10) {
+                        void** listNode = *(void***)roomList;
                         while (listNode) {
                             Struct_14150c280_item* item = (Struct_14150c280_item*)listNode[2];
                             listNode = (void**)*listNode;
-                            if (item && a2->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->unk128)) {
+                            if (item && cullProcess->AddShared((BSPortalSharedNode*)*(unsigned long long*)&item->unk128)) {
                                 void* obj128 = item->unk128;
-                                (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)obj128 + 0x1A0))(obj128, a2, 0xFFFFFFFFu);
+                                (*(void (**)(void*, void*, unsigned int))(*(uintptr_t*)obj128 + 0x1A0))(obj128, cullProcess, 0xFFFFFFFFu);
                             }
                         }
                     }
-                    a2->compoundFrustum = nullptr;
+                    cullProcess->compoundFrustum = nullptr;
                 }
             }
         }
 
-        if (BSPortalGraph_GetAlwaysRenderArrayCount((char*)a1->portalGraph)) {
+        if (BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph)) {
             do {
-                Struct_14150c280_node* node = (Struct_14150c280_node*)BSPortalGraph_GetAlwaysRenderAt((char*)a1->portalGraph, (char*)(uintptr_t)idx);
+                Struct_14150c280_node* node = (Struct_14150c280_node*)BSPortalGraph_GetAlwaysRenderAt((char*)shadowNode->portalGraph, (char*)(uintptr_t)idx);
                 if (node && !savedFlags[idx]) {
                     node->unkF4 &= ~1u;
-                    NiAVObject_Cull((NiAVObject*)node, a2, 0xFFFFFFFFu);
+                    NiAVObject_Cull((NiAVObject*)node, cullProcess, 0xFFFFFFFFu);
                 }
                 ++idx;
-            } while (idx < BSPortalGraph_GetAlwaysRenderArrayCount((char*)a1->portalGraph));
+            } while (idx < BSPortalGraph_GetAlwaysRenderArrayCount((char*)shadowNode->portalGraph));
         }
 
-        Struct_14150c280_root70_end* root70_end = (Struct_14150c280_root70_end*)*(char**)((char*)a1->portalGraph + 0x70);
+        Struct_14150c280_root70_end* root70_end = (Struct_14150c280_root70_end*)*(char**)((char*)shadowNode->portalGraph + 0x70);
         if (root70_end)
             root70_end->unkF4 &= ~1u;
         heap->Deallocate((u64)savedFlags);
     } else {
-        a1->NiNode::OnVisible((NiCullingProcess*)a2, a3);
+        shadowNode->NiNode::OnVisible((NiCullingProcess*)cullProcess, cullFlags);
     }
 }

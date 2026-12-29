@@ -74,20 +74,20 @@ struct SplitEntry {
 
 extern "C" bool sub_1414c46f0(
     char* a1,
-    Struct_1414c46f0_a2* a2,
-    unsigned int* a3,
-    SplitEntry* a4,
-    unsigned int* a5,
-    Opaque_1414c46f0_a6* a6,
-    Struct_1414c46f0_a7* a7,
-    bool a8) {
-    unsigned int count = a2->unk68;
+    Struct_1414c46f0_a2* node /* src: GUESS (low) */,
+    unsigned int* didSplit /* src: GUESS (low) */,
+    SplitEntry* splitEntry /* src: GUESS (low) */,
+    unsigned int* targetKey /* src: GUESS (low) */,
+    Opaque_1414c46f0_a6* context /* src: GUESS (low) */,
+    Struct_1414c46f0_a7* result /* src: GUESS (low) */,
+    bool isUnique /* src: GUESS (low) */) {
+    unsigned int count = node->unk68;
     unsigned int low = 0;
     unsigned int high = count;
-    unsigned int* keys = (unsigned int*)a2;
+    unsigned int* keys = (unsigned int*)node;
 
     if (count) {
-        unsigned int target = *a5;
+        unsigned int target = *targetKey;
         do {
             unsigned int mid = (high + low) >> 1;
             unsigned int nextHigh = mid;
@@ -99,64 +99,64 @@ extern "C" bool sub_1414c46f0(
         } while (low < high);
 
         if (high < count && keys[high] == target) {
-            a7->unk08 = 0;
-            return !a8;
+            result->unk08 = 0;
+            return !isUnique;
         }
     }
 
     SplitEntry localEntry;
     localEntry.child = nullptr;
 
-    Opaque_1414c46f0_childNode* childNode = (Opaque_1414c46f0_childNode*)*(char**)((char*)a2 + (size_t)high * 8 + 0x20);
+    Opaque_1414c46f0_childNode* childNode = (Opaque_1414c46f0_childNode*)*(char**)((char*)node + (size_t)high * 8 + 0x20);
     if (childNode) {
-        bool res = sub_1414c46f0(a1, (Struct_1414c46f0_a2*)childNode, a3, &localEntry, a5, a6, a7, a8);
-        if (*a3 == 0)
+        bool res = sub_1414c46f0(a1, (Struct_1414c46f0_a2*)childNode, didSplit, &localEntry, targetKey, context, result, isUnique);
+        if (*didSplit == 0)
             return res;
     } else {
-        localEntry.key = *a5;
-        *a3 = 1;
+        localEntry.key = *targetKey;
+        *didSplit = 1;
     }
 
     if (count < 8) {
-        sub_1414cd730(a2, high, count);
+        sub_1414cd730(node, high, count);
         keys[high] = localEntry.key;
-        *(void**)((char*)a2 + (size_t)(high + 1) * 8 + 0x20) = localEntry.child;
-        a2->unk68 = count + 1;
-        *a3 = 0;
+        *(void**)((char*)node + (size_t)(high + 1) * 8 + 0x20) = localEntry.child;
+        node->unk68 = count + 1;
+        *didSplit = 0;
         return true;
     }
 
     Struct_1414c46f0_newNode* newNode = (Struct_1414c46f0_newNode*)Pool_Allocate(a1);
     if (high < 4) {
-        sub_1414c9760(a4, a2, 3);
-        sub_1414cd730(a2, high, 3);
+        sub_1414c9760(splitEntry, node, 3);
+        sub_1414cd730(node, high, 3);
         keys[high] = localEntry.key;
-        *(void**)((char*)a2 + (size_t)(high + 1) * 8 + 0x20) = localEntry.child;
-        crt_memcpy_s_0c240(newNode, 0x10, ((Struct_1414c46f0_a2_2*)a2)->unk10, 0x10);
-        crt_memcpy_s_0c240(((Struct_1414c46f0_newNode_2*)newNode)->unk28, 0x20, ((Struct_1414c46f0_a2_2*)a2)->unk48, 0x20);
+        *(void**)((char*)node + (size_t)(high + 1) * 8 + 0x20) = localEntry.child;
+        crt_memcpy_s_0c240(newNode, 0x10, ((Struct_1414c46f0_a2_2*)node)->unk10, 0x10);
+        crt_memcpy_s_0c240(((Struct_1414c46f0_newNode_2*)newNode)->unk28, 0x20, ((Struct_1414c46f0_a2_2*)node)->unk48, 0x20);
     } else {
         unsigned int relIdx = high - 4;
         unsigned int copyStart = 0;
         if (relIdx == 0) {
-            a4->key = localEntry.key;
-            a4->child = localEntry.child;
-            sub_1414ca730(newNode, copyStart, a2, copyStart + 4, 4 - copyStart);
+            splitEntry->key = localEntry.key;
+            splitEntry->child = localEntry.child;
+            sub_1414ca730(newNode, copyStart, node, copyStart + 4, 4 - copyStart);
         } else {
-            sub_1414c9760(a4, a2, 4);
+            sub_1414c9760(splitEntry, node, 4);
             unsigned int preCount = relIdx - 1;
-            sub_1414ca730(newNode, 0, a2, 5, preCount);
+            sub_1414ca730(newNode, 0, node, 5, preCount);
             ((unsigned int*)newNode)[(size_t)preCount] = localEntry.key;
             copyStart = relIdx;
             *(void**)((char*)newNode + (size_t)relIdx * 8 + 0x20) = localEntry.child;
             if (relIdx < 4) {
-                sub_1414ca730(newNode, copyStart, a2, copyStart + 4, 4 - copyStart);
+                sub_1414ca730(newNode, copyStart, node, copyStart + 4, 4 - copyStart);
             }
         }
     }
 
-    a2->unk68 = 4;
+    node->unk68 = 4;
     newNode->unk68 = 4;
-    newNode->unk20 = a4->child;
-    a4->child = newNode;
+    newNode->unk20 = splitEntry->child;
+    splitEntry->child = newNode;
     return true;
 }

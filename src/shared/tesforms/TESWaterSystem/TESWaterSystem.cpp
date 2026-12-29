@@ -1120,42 +1120,43 @@ struct TempPtr {
 }
 
 // sub_14052afb0  name: TESWaterSystem::AddWater  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_14052afb0 -- TESWaterSystem: create the render-side water object for water form a3 and register it.
-//   a1 = water system, a2 = water geometry/plane source (refcounted, vfunc 0x48 must be true), a3 = TESWaterForm,
-//   a4 = plane height (FLT_MAX: use a2's own plane point), a5 = optional array of refs appended to the new
-//   object's list (+0x58), a6 = force-update flag, a7 = also build the debug/reflection node (+0x28).
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_14052afb0 -- TESWaterSystem: create the render-side water object for water form waterType and register it.
+//   a1 = water system, sourceGeom = water geometry/plane source (refcounted, vfunc 0x48 must be true), waterType = TESWaterForm,
+//   planeHeight = plane height (FLT_MAX: use sourceGeom's own plane point), appendRefs = optional array of refs appended to the new
+//   object's list (+0x58), refreshNow = force-update flag, withDebugView = also build the debug/reflection node (+0x28).
 //   Allocates the TESWaterObject (0x78 bytes, vtbl 0x1418e5e40), picks/creates the shared shader material
 //   (cache array at a1+0x38), the TESWaterNormals (array a1+0x68, 0x50 bytes) and TESWaterDisplacement
 //   (array a1+0x50, 0x30 bytes) helpers, registers the object in a1+0x20 and renders the initial reflection
 //   culling pass (BSCullingProcess on the stack, 0x301f8 bytes). Runs under the water-system lock (a1+0x120)
 //   with TLS alloc tag 0x24. The shader-constant block (BSWaterShaderMaterial, 0x180 bytes) is filled by
 //   sub_140307460. Returns true when enabled (DAT_1420b3730), false otherwise.
-char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* a5, char a6, char a7) {
+char TESWaterSystem::AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, TESWaterForm* waterType /* src: GUESS (medium) */, float planeHeight /* src: GUESS (medium) */, char* appendRefs /* src: GUESS (medium) */, char refreshNow /* src: GUESS (medium) */, char withDebugView /* src: GUESS (medium) */) {
     SKD_FN(14052afb0);
     TESWaterSystem* const self_ = this;
     Struct_14052afb0_wobj* wobj;  // TESWaterObject (rsi)
-    BSShaderProperty* shprop;  // a2->0x128 (rbx)
+    BSShaderProperty* shprop;  // sourceGeom->0x128 (rbx)
     BSWaterShaderMaterial* mat;  // shader material (shprop->0x78)
     TESWaterReflections* cache;  // matched/created cached shader entry (v109)
     Opaque_14052afb0_normals* normals;  // TESWaterNormals (r12, v58)
     Opaque_14052afb0_disp* disp;  // TESWaterDisplacement candidate (v56)
-    TESWorldSpace* v31;
-    TESObjectCELL* v32;
+    TESWorldSpace* worldInfo;
+    TESObjectCELL* localCell;
     const char* path;
     unsigned char isLocal;  // v30
     unsigned char useSky;  // v29 = DAT_1420b37d8
-    unsigned char v34;
+    unsigned char lodMismatch;
     unsigned char flagA;
-    unsigned short v35;
-    unsigned v43;
-    unsigned v57;
-    unsigned v70;
+    unsigned short reflectQuality;
+    unsigned reflectIndex;
+    unsigned scanIndex;
+    unsigned dispIndex;
     float* plane;
     unsigned tagSave;
     Struct_14052afb0_lk* lockGuard;
-    float v69;
-    float b128[4];
-    float b129[6];
+    float planeDist;
+    float planeBuffer[4];
+    float planeBufferAlt[6];
     Struct_14052afb0_lk* lk;
 
     if (!bUseWater_Water[0])
@@ -1166,7 +1167,7 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
     lockGuard = 0;
     BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, (volatile unsigned long*)&this->lock);
 
-    if (!a2 || !a2->AsTriShape())
+    if (!sourceGeom || !sourceGeom->AsTriShape())
         goto L246;
 
     // ---- the water object ----
@@ -1186,17 +1187,17 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
         wobj->unk50 = 0;
         BSTArrayHeapAllocator_ctor((char*)&wobj->unk58);
         BSTArrayBase_ctor((char*)&wobj->unk68);
-        assign((char**)&wobj->unk20, (char*)a2);
+        assign((char**)&wobj->unk20, (char*)sourceGeom);
         ((Struct_14052afb0_wobj_b*)wobj)->unk70 = 0;
         wobj->unk30 = 0;
         wobj->unk38 = 0;
     }
 
-    if (a7) {
+    if (withDebugView) {
         ((Struct_14052afb0_wobj_b*)wobj)->unk70 |= 8;
         NiAVObject* n = (NiAVObject*)sub_140521900(BGSAutoWater_pInstance);
         NiPointer_NiAVObject_assign((void**)&wobj->unk28, n);
-        float x = a2->world.translate.x, y = a2->world.translate.y, z = a2->world.translate.z + 5.0f;
+        float x = sourceGeom->world.translate.x, y = sourceGeom->world.translate.y, z = sourceGeom->world.translate.z + 5.0f;
         NiAVObject* node = (NiAVObject*)wobj->unk28;
         node->local.translate.x = x;
         node->local.translate.y = y;
@@ -1217,30 +1218,30 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
         mgr->AttachChild((NiAVObject*)(wobj->unk28), 1);
     }
 
-    wobj->unk30 = (char*)a3;
+    wobj->unk30 = (char*)waterType;
     {
-        float v114[3];
-        *(unsigned*)&v114[0] = *(unsigned*)&a2->world.rotate.entry[0][2];
-        *(unsigned*)&v114[1] = *(unsigned*)&a2->world.rotate.entry[1][2];
-        *(unsigned*)&v114[2] = *(unsigned*)&a2->world.rotate.entry[2][2];
-        if (a4 == FLT_MAX)
-            plane = NiPlane_ctor_f74a0(b129, v114, &a2->world.translate);
+        float axisVec[3];
+        *(unsigned*)&axisVec[0] = *(unsigned*)&sourceGeom->world.rotate.entry[0][2];
+        *(unsigned*)&axisVec[1] = *(unsigned*)&sourceGeom->world.rotate.entry[1][2];
+        *(unsigned*)&axisVec[2] = *(unsigned*)&sourceGeom->world.rotate.entry[2][2];
+        if (planeHeight == FLT_MAX)
+            plane = NiPlane_ctor_f74a0(planeBufferAlt, axisVec, &sourceGeom->world.translate);
         else
-            plane = NiPlane_ctor_f7470(b128, v114, a4);
+            plane = NiPlane_ctor_f7470(planeBuffer, axisVec, planeHeight);
     }
     wobj->unk10 = ((unsigned*)plane)[0];
     wobj->unk14 = ((unsigned*)plane)[1];
     wobj->unk18 = ((unsigned*)plane)[2];
     wobj->unk1C = ((unsigned*)plane)[3];
 
-    flagA = a6;
-    if (!a6 &&
+    flagA = refreshNow;
+    if (!refreshNow &&
         (fabsf(*(float*)&wobj->unk10 - g_BSCubeMapCamera_SetFace_float_6) > kTol ||
          fabsf(*(float*)&wobj->unk14 - g_BSCubeMapCamera_SetFace_float_7) > kTol ||
          fabsf(*(float*)&wobj->unk18 - g_BSCubeMapCamera_SetFace_float_8) > kTol))
         flagA = 1;
 
-    shprop = a2->shaderProperty;
+    shprop = sourceGeom->shaderProperty;
     if (*(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 & 2)
         wobj->unk70 |= 2;
     else
@@ -1256,7 +1257,7 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
 
     alignas(16) char matbuf[0x180];
     BSWaterShaderMaterial_ctor(matbuf);
-    a3->UpdateWaterMaterial((BSWaterShaderMaterial*)matbuf);
+    waterType->UpdateWaterMaterial((BSWaterShaderMaterial*)matbuf);
     shprop->SetMaterial((BSShaderMaterial*)matbuf, false);
     mat = (BSWaterShaderMaterial*)shprop->material;
 
@@ -1268,43 +1269,43 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
     // ---- reflection cubemap / shader-entry cache ----
     useSky = (unsigned char)bUseCubeMapReflections_Water[0];
     isLocal = 0;
-    v31 = self_->worldSpace;
-    if (!v31)
-        v31 = (TESWorldSpace*)TES_GetWorldSpace((char*)g_tes);
+    worldInfo = self_->worldSpace;
+    if (!worldInfo)
+        worldInfo = (TESWorldSpace*)TES_GetWorldSpace((char*)g_tes);
     if (self_->worldSpace)
-        v32 = 0;
+        localCell = 0;
     else
-        v32 = g_tes->interiorCell;
+        localCell = g_tes->interiorCell;
     path = "Data\\Textures\\Cubemaps\\QuickSky_e.dds";
     if (useSky) {
-        const char* p2 = path;
+        const char* mapName = path;
         bool call = true;
-        if (v32) {
-            p2 = ExtraDataList_GetWaterEnvMapName((char*)&v32->extraList);
-            path = p2;
-            call = p2 != 0;
-        } else if (v31) {
-            p2 = v31->waterEnvMap.textureName.data;
-            path = p2;
-            call = p2 != 0;
+        if (localCell) {
+            mapName = ExtraDataList_GetWaterEnvMapName((char*)&localCell->extraList);
+            path = mapName;
+            call = mapName != 0;
+        } else if (worldInfo) {
+            mapName = worldInfo->waterEnvMap.textureName.data;
+            path = mapName;
+            call = mapName != 0;
         }
         if (call)
-            isLocal = BSResource_IsTextureKnown(p2) != 0;
+            isLocal = BSResource_IsTextureKnown(mapName) != 0;
     }
-    v34 = !v32 && !useSky && v31 && fabsf(*(float*)&wobj->unk1C - v31->lodWaterHeight) > kTol;
-    v35 = 0;
+    lodMismatch = !localCell && !useSky && worldInfo && fabsf(*(float*)&wobj->unk1C - worldInfo->lodWaterHeight) > kTol;
+    reflectQuality = 0;
 
     if (useSky) {
-        v43 = 0;
+        reflectIndex = 0;
         if (self_->waterReflections.size) {
             Struct_14052afb0_ent* ent = 0;
             for (;;) {
                 char* ar = (char*)self_->waterReflections.data;
-                ent = (Struct_14052afb0_ent*)((char**)ar)[v43];
+                ent = (Struct_14052afb0_ent*)((char**)ar)[reflectIndex];
                 unsigned char b = *(unsigned char*)&ent->unk10;
                 unsigned char bit = isLocal ? (b >> 1) : (b >> 2);
                 if (bit & 1) break;
-                if (++v43 >= self_->waterReflections.size) {
+                if (++reflectIndex >= self_->waterReflections.size) {
                     *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 |= 0x4000u;
                     goto L80;
                 }
@@ -1318,12 +1319,12 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
         goto L80;
     }
 
-    if (v32 || !v34) {
-        v43 = 0;
+    if (localCell || !lodMismatch) {
+        reflectIndex = 0;
         if (!self_->waterReflections.size)
             goto L75;
         for (;;) {
-            char* ent = ((char**)self_->waterReflections.data)[v43];
+            char* ent = ((char**)self_->waterReflections.data)[reflectIndex];
             if (!(fabsf(((TESWaterReflections*)ent)->reflectPlane.normal.x - *(float*)&wobj->unk10) > kTol) &&
                 !(fabsf(((TESWaterReflections*)ent)->reflectPlane.normal.y - *(float*)&wobj->unk14) > kTol) &&
                 !(fabsf(((TESWaterReflections*)ent)->reflectPlane.normal.z - *(float*)&wobj->unk18) > kTol) &&
@@ -1335,7 +1336,7 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
                 }
                 goto L74;
             }
-            if (++v43 >= self_->waterReflections.size)
+            if (++reflectIndex >= self_->waterReflections.size)
                 goto L74;
         }
     } else {
@@ -1348,27 +1349,27 @@ char TESWaterSystem::AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* 
     }
 L74:
 L75:
-    if (v32) {
+    if (localCell) {
         if (bForceHighDetailReflections_Water[0]) {
-            v35 = 0x48;
+            reflectQuality = 0x48;
         } else if (isLocal) {
-            v35 = 0xa;
+            reflectQuality = 0xa;
             *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 |= 0x4000u;
         } else {
-            v35 = 0x408;
+            reflectQuality = 0x408;
         }
     } else if (useSky) {
         *(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 |= 0x4000u;
-        v35 = 2 * (!isLocal + 1);
+        reflectQuality = 2 * (!isLocal + 1);
     } else if (bForceHighDetailReflections_Water[0]) {
-        v35 = 0x40;
-    } else if (((*(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 & 0x800) == 0 && !v34) || (v35 = 0x100, !v34)) {
-        v35 |= 0x520;
+        reflectQuality = 0x40;
+    } else if (((*(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 & 0x800) == 0 && !lodMismatch) || (reflectQuality = 0x100, !lodMismatch)) {
+        reflectQuality |= 0x520;
     }
     {
         Struct_14052afb0_ent* ent = (Struct_14052afb0_ent*)MemoryManager_Allocate_0b9f0(0x88);
         if (ent)
-            ent = (Struct_14052afb0_ent*)TESWaterReflections_ctor(ent, &wobj->unk10, mat, v35, path);
+            ent = (Struct_14052afb0_ent*)TESWaterReflections_ctor(ent, &wobj->unk10, mat, reflectQuality, path);
         addrefN((char*)ent);
         if (!this->playerUnderwater && !isLocal)
             ent->unk10 |= 1;
@@ -1418,13 +1419,13 @@ L136:
     {
         unsigned n = self_->waterNormals.size;
         normals = 0;
-        for (v57 = 0; v57 < n;) {
-            Struct_14052afb0_cand* cand = (Struct_14052afb0_cand*)((char**)self_->waterNormals.data)[v57];
+        for (scanIndex = 0; scanIndex < n;) {
+            Struct_14052afb0_cand* cand = (Struct_14052afb0_cand*)((char**)self_->waterNormals.data)[scanIndex];
             if (cand->unk18 == wobj->unk30) {
                 normals = (Opaque_14052afb0_normals*)cand;
                 break;
             }
-            v57++;
+            scanIndex++;
         }
     }
     if (normals) {
@@ -1460,15 +1461,15 @@ L136:
     // ---- displacement (array +0x50) ----
     if (!bUseWaterDisplacements_Water[0] || (*(unsigned*)&((Struct_BSTriShape_shaderProperty*)shprop)->unk88 & 2) || (((Struct_14052afb0_wobj_b*)wobj)->unk70 & 4))
         goto L219;
-    v69 = *(float*)&wobj->unk1C;
+    planeDist = *(float*)&wobj->unk1C;
     disp = 0;
     {
         unsigned cnt = self_->waterDisplacement.size;
-        for (v70 = 0; v70 < cnt; v70++) {
-            Struct_14052afb0_cand* cand = (Struct_14052afb0_cand*)((char**)self_->waterDisplacement.data)[v70];
-            if (cand->unk10 == (char*)a3) {
-                unsigned char v73 = TESWaterForm_TestFlags_07010(cand->unk10);
-                if (v73 != (unsigned char)TESWaterForm_TestFlags_07010((char*)a3) || fabsf(*(float*)&cand->unk18 - v69) > kTol)
+        for (dispIndex = 0; dispIndex < cnt; dispIndex++) {
+            Struct_14052afb0_cand* cand = (Struct_14052afb0_cand*)((char**)self_->waterDisplacement.data)[dispIndex];
+            if (cand->unk10 == (char*)waterType) {
+                unsigned char sameFlags = TESWaterForm_TestFlags_07010(cand->unk10);
+                if (sameFlags != (unsigned char)TESWaterForm_TestFlags_07010((char*)waterType) || fabsf(*(float*)&cand->unk18 - planeDist) > kTol)
                     continue;
                 disp = (Opaque_14052afb0_disp*)cand;
                 break;
@@ -1485,8 +1486,8 @@ L136:
             *(unsigned*)&d->unk08 = 0;
             _InterlockedIncrement(&NiRefObject_ms_uiObjects);
             *(void**)d = vtbl_1418e5e70;
-            d->unk10 = (char*)a3;
-            d->unk18 = v69;
+            d->unk10 = (char*)waterType;
+            d->unk18 = planeDist;
             *(unsigned*)&d->unk1C = 0;
             *(char*)&((TESWaterDisplacement*)d)->flags = 0;
             d->unk28 = nullptr;
@@ -1497,7 +1498,7 @@ L136:
             if (g_pPlayer) {
                 tmp[0] = *(unsigned*)&((TESObjectREFR*)g_pPlayer)->data.location.x;
                 tmp[1] = *(unsigned*)&((TESObjectREFR*)g_pPlayer)->data.location.y;
-                *(float*)&tmp[2] = v69;
+                *(float*)&tmp[2] = planeDist;
             }
             char* r = TESWaterSystem_CreateWaterObject(TESWaterSystem_pInstance, tmp);
             assign(&d->unk28, r);
@@ -1524,11 +1525,11 @@ L136:
         else
             fv &= 0xffffbfffu;
         *(unsigned*)&((Struct_14052afb0_p*)p)->unk88 = fv;
-        if (TESWaterForm_TestFlags_07010((char*)a3))
+        if (TESWaterForm_TestFlags_07010((char*)waterType))
             *(unsigned*)&((Struct_14052afb0_p*)p)->unk88 |= 0x8000u;
         else
             *(unsigned*)&((Struct_14052afb0_p*)p)->unk88 &= 0xffff7fffu;
-        if (TESWaterForm_TestFlags_07060((char*)a3))
+        if (TESWaterForm_TestFlags_07060((char*)waterType))
             *(unsigned*)&((Struct_14052afb0_p*)p)->unk88 |= 0x10000u;
         else
             *(unsigned*)&((Struct_14052afb0_p*)p)->unk88 &= 0xfffeffffu;
@@ -1544,9 +1545,9 @@ L136:
     releaseN((char*)disp);
 
 L219:
-    if (a5) {
+    if (appendRefs) {
         char* arr = (char*)&wobj->unk58;
-        unsigned want = *(unsigned*)&wobj->unk68[0] + *(unsigned*)&((Struct_14052afb0_a4*)a5)->unk10;
+        unsigned want = *(unsigned*)&wobj->unk68[0] + *(unsigned*)&((Struct_14052afb0_a4*)appendRefs)->unk10;
         unsigned cap = *(unsigned*)&wobj->unk58[8];
         bool ok = true;
         if (!(cap >= want)) {
@@ -1556,9 +1557,9 @@ L219:
             ok = ((unsigned char (*)(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra))BSTArrayBase_SetAllocSize)((unsigned*)&wobj->unk68, &f, cap, want, 8) != 0;
         }
         if (ok) {
-            unsigned sz = *(unsigned*)&((Struct_14052afb0_a4*)a5)->unk10;
+            unsigned sz = *(unsigned*)&((Struct_14052afb0_a4*)appendRefs)->unk10;
             if (sz) {
-                char** it = *(char***)a5;
+                char** it = *(char***)appendRefs;
                 char** end = it + sz;
                 if (it != end) {
                     do {
@@ -1602,14 +1603,14 @@ L219:
         ((Struct_14052afb0_cull*)cull)->unk18 = Main_WorldRootCamera();
         NiCullingProcess_SetFrustum(cull, Main_WorldRootCamera() + 0x150);
         NiCamera* cam = (NiCamera*)Main_WorldRootCamera();
-        unsigned v118[3];
-        v118[0] = *(unsigned*)&cam->world.translate.x;
-        v118[1] = *(unsigned*)&cam->world.translate.y;
-        v118[2] = *(unsigned*)&cam->world.translate.z;
+        unsigned viewOrigin[3];
+        viewOrigin[0] = *(unsigned*)&cam->world.translate.x;
+        viewOrigin[1] = *(unsigned*)&cam->world.translate.y;
+        viewOrigin[2] = *(unsigned*)&cam->world.translate.z;
         Struct_14052afb0_form* form = (wobj->unk20)->unk30;
         NiObject* rt = (NiObject*)((Struct_14052afb0_unk128*)form->unk128)->unk18;
         *(unsigned*)&((Struct_14052afb0_unk18*)rt)->unk10 = 0;
-        ShadowSceneNode_UpdateMultiboundVisibility_10c90(g_pMainShadowSceneNode, (BSMultiBoundNode*)form, v118, (BSCullingProcess*)cull);
+        ShadowSceneNode_UpdateMultiboundVisibility_10c90(g_pMainShadowSceneNode, (BSMultiBoundNode*)form, viewOrigin, (BSCullingProcess*)cull);
         char* it = (char*)rt->GetRTTI();
         if (it) {
             while (it != BSMultiBoundAABB_ms_RTTI) {
@@ -1910,6 +1911,7 @@ long long TESWaterSystem::GetWaterGeometry(TESObjectREFR* obj /* src: GUESS (low
 }
 
 // sub_1405299b0  name: TESWaterSystem::UpdateWaterSystem  // src: LE_MAP (?UpdateWaterSystem@TESWaterSystem@@QAEXPAVBSCullingProcess@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 8.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1405299b0: updates water/sky reflection and refraction culling state, raycasts, and array pruning
 void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS (medium) */) {
     SKD_FN(1405299b0);
@@ -1955,31 +1957,31 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
     }
 
     {
-        float* v9 = (float*)cullProc->camera;
-        float v10 = v9[0x94 / 4];
-        float v11 = v9[0x158 / 4] * v9[0x98 / 4];
-        float v12 = v9[0x154 / 4] * v9[0x9C / 4];
-        float v6_base = v11 + v10;
-        float v13 = v9[0x160 / 4];
-        float v14 = v9[0xA8 / 4];
+        float* cameraBlock = (float*)cullProc->camera;
+        float centerX = cameraBlock[0x94 / 4];
+        float rightSpan = cameraBlock[0x158 / 4] * cameraBlock[0x98 / 4];
+        float upSpan = cameraBlock[0x154 / 4] * cameraBlock[0x9C / 4];
+        float v6_base = rightSpan + centerX;
+        float depthScale = cameraBlock[0x160 / 4];
+        float depthOffset = cameraBlock[0xA8 / 4];
 
-        float v15 = ((v6_base + v12) * v13) + v14;
-        float v16 = ((v6_base - v12) * v13) + v14;
-        float v17 = v10 - v11;
-        float v18 = ((v17 + v12) * v13) + v14;
-        float v19 = ((v17 - v12) * v13) + v14;
+        float cornerOne = ((v6_base + upSpan) * depthScale) + depthOffset;
+        float cornerTwo = ((v6_base - upSpan) * depthScale) + depthOffset;
+        float baseDelta = centerX - rightSpan;
+        float cornerThree = ((baseDelta + upSpan) * depthScale) + depthOffset;
+        float cornerFour = ((baseDelta - upSpan) * depthScale) + depthOffset;
 
-        float min0 = (v16 < v15) ? v16 : v15;
-        float min1 = (v18 < min0) ? v18 : min0;
-        float v20 = (v19 < min1) ? v19 : min1;
+        float min0 = (cornerTwo < cornerOne) ? cornerTwo : cornerOne;
+        float min1 = (cornerThree < min0) ? cornerThree : min0;
+        float minDepth = (cornerFour < min1) ? cornerFour : min1;
 
-        float max0 = (v16 > v15) ? v16 : v15;
-        float max1 = (v18 > max0) ? v18 : max0;
-        float v21 = (v19 > max1) ? v19 : max1;
+        float max0 = (cornerTwo > cornerOne) ? cornerTwo : cornerOne;
+        float max1 = (cornerThree > max0) ? cornerThree : max0;
+        float maxDepth = (cornerFour > max1) ? cornerFour : max1;
 
-        ImageSpaceEffectOption* v22 = (ImageSpaceEffectOption*)((Struct_ImageSpaceManager_effects_data*)ImageSpaceManager_pInstance->effects.data)->unk18;
+        ImageSpaceEffectOption* effectSettings = (ImageSpaceEffectOption*)((Struct_ImageSpaceManager_effects_data*)ImageSpaceManager_pInstance->effects.data)->unk18;
 
-        if (v20 == v21) {
+        if (minDepth == maxDepth) {
             if ((uint8_t)this->playerUnderwater != 0) {
                 g_TESWaterSystem_UpdateWaterSystem_float_2 = 1.0f;
                 goto set_mode_2;
@@ -1991,117 +1993,117 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
         set_mode_0:
             g_TESWaterSystem_UpdateWaterSystem_float_2 = 0.0f;
             g_TESWaterSystem_UpdateWaterSystem_int = 0;
-            ImageSpaceEffectOption_InitOptionFlags(v22);
+            ImageSpaceEffectOption_InitOptionFlags(effectSettings);
         } else {
-            float ratio = (this->underwaterHeight - v20) / (v21 - v20);
+            float ratio = (this->underwaterHeight - minDepth) / (maxDepth - minDepth);
             if (ratio > one) ratio = one;
             if (ratio < 0.0f) ratio = 0.0f;
             g_TESWaterSystem_UpdateWaterSystem_float_2 = ratio;
             if (ratio == 0.0f) {
                 g_TESWaterSystem_UpdateWaterSystem_int = 0;
-                ImageSpaceEffectOption_InitOptionFlags(v22);
+                ImageSpaceEffectOption_InitOptionFlags(effectSettings);
             } else if (ratio >= one) {
             set_mode_2:
                 g_TESWaterSystem_UpdateWaterSystem_int = 2;
-                uint8_t* pArr = (uint8_t*)v22->options.data;
-                if (0 < v22->options.freeIdx) {
+                uint8_t* pArr = (uint8_t*)effectSettings->options.data;
+                if (0 < effectSettings->options.freeIdx) {
                     if (pArr[0] == 0) {
-                        (v22->options.size)++;
+                        (effectSettings->options.size)++;
                     }
                 } else {
-                    v22->options.freeIdx = 1;
-                    (v22->options.size)++;
+                    effectSettings->options.freeIdx = 1;
+                    (effectSettings->options.size)++;
                 }
                 pArr[0] = 1;
 
-                if (1 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk01 == 0) {
-                        (v22->options.size)++;
+                if (1 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk01 == 0) {
+                        (effectSettings->options.size)++;
                     }
                 } else {
-                    v22->options.freeIdx = 2;
-                    (v22->options.size)++;
+                    effectSettings->options.freeIdx = 2;
+                    (effectSettings->options.size)++;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk01 = 1;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk01 = 1;
 
-                if (2 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk02 != 0) {
-                        (v22->options.size)--;
+                if (2 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk02 != 0) {
+                        (effectSettings->options.size)--;
                     }
                 } else {
-                    v22->options.freeIdx = 3;
+                    effectSettings->options.freeIdx = 3;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk02 = 0;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk02 = 0;
 
-                if (3 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk03 == 0) {
-                        (v22->options.size)++;
+                if (3 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk03 == 0) {
+                        (effectSettings->options.size)++;
                     }
                 } else {
-                    v22->options.freeIdx = 4;
-                    (v22->options.size)++;
+                    effectSettings->options.freeIdx = 4;
+                    (effectSettings->options.size)++;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk03 = 1;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk03 = 1;
 
-                if (4 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk04 != 0) {
-                        (v22->options.size)--;
+                if (4 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk04 != 0) {
+                        (effectSettings->options.size)--;
                     }
                 } else {
-                    v22->options.freeIdx = 5;
+                    effectSettings->options.freeIdx = 5;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk04 = 0;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk04 = 0;
             } else {
                 ComputeWaterReflectionEdgePoints(this);
                 g_TESWaterSystem_UpdateWaterSystem_int = 1;
-                uint8_t* pArr = (uint8_t*)v22->options.data;
-                if (0 < v22->options.freeIdx) {
+                uint8_t* pArr = (uint8_t*)effectSettings->options.data;
+                if (0 < effectSettings->options.freeIdx) {
                     if (pArr[0] == 0) {
-                        (v22->options.size)++;
+                        (effectSettings->options.size)++;
                     }
                 } else {
-                    v22->options.freeIdx = 1;
-                    (v22->options.size)++;
+                    effectSettings->options.freeIdx = 1;
+                    (effectSettings->options.size)++;
                 }
                 pArr[0] = 1;
 
-                if (1 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk01 == 0) {
-                        (v22->options.size)++;
+                if (1 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk01 == 0) {
+                        (effectSettings->options.size)++;
                     }
                 } else {
-                    v22->options.freeIdx = 2;
-                    (v22->options.size)++;
+                    effectSettings->options.freeIdx = 2;
+                    (effectSettings->options.size)++;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk01 = 1;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk01 = 1;
 
-                if (2 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk02 != 0) {
-                        (v22->options.size)--;
+                if (2 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk02 != 0) {
+                        (effectSettings->options.size)--;
                     }
                 } else {
-                    v22->options.freeIdx = 3;
+                    effectSettings->options.freeIdx = 3;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk02 = 0;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk02 = 0;
 
-                if (3 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk03 != 0) {
-                        (v22->options.size)--;
+                if (3 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk03 != 0) {
+                        (effectSettings->options.size)--;
                     }
                 } else {
-                    v22->options.freeIdx = 4;
+                    effectSettings->options.freeIdx = 4;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk03 = 0;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk03 = 0;
 
-                if (4 < v22->options.freeIdx) {
-                    if (((Struct_1405299b0_options_data*)v22->options.data)->unk04 == 0) {
-                        (v22->options.size)++;
+                if (4 < effectSettings->options.freeIdx) {
+                    if (((Struct_1405299b0_options_data*)effectSettings->options.data)->unk04 == 0) {
+                        (effectSettings->options.size)++;
                     }
                 } else {
-                    v22->options.freeIdx = 5;
-                    (v22->options.size)++;
+                    effectSettings->options.freeIdx = 5;
+                    (effectSettings->options.size)++;
                 }
-                ((Struct_1405299b0_options_data*)v22->options.data)->unk04 = 1;
+                ((Struct_1405299b0_options_data*)effectSettings->options.data)->unk04 = 1;
             }
         }
 
@@ -2162,45 +2164,45 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
 
         this->partiallyUnderwater = 0;
 
-        int v46 = this->waterObjects.size;
-        if (v46 != 0) {
-            int v47 = v46 - 1;
-            if (v47 >= 0) {
-                int64_t v48 = 8LL * v47;
+        int objectCount = this->waterObjects.size;
+        if (objectCount != 0) {
+            int objectIndex = objectCount - 1;
+            if (objectIndex >= 0) {
+                int64_t byteOffset = 8LL * objectIndex;
                 float rayDist = kFloat_15_copy2;
                 float inv255 = kFloat_0p003921569;
                 do {
-                    TESWaterObject* v49 = (TESWaterObject*)*(char**)((char*)this->waterObjects.data + v48);
-                    BSTriShape* obj20 = v49->shape;
-                    BSGeometry* v51 = obj20->AsGeometry();
-                    if (v51) {
-                        if (v51->_refCount == 1) {
-                            RefObj_1405299b0* raw = *(RefObj_1405299b0**)((char*)this->waterObjects.data + v48);
+                    TESWaterObject* surface = (TESWaterObject*)*(char**)((char*)this->waterObjects.data + byteOffset);
+                    BSTriShape* obj20 = surface->shape;
+                    BSGeometry* geom = obj20->AsGeometry();
+                    if (geom) {
+                        if (geom->_refCount == 1) {
+                            RefObj_1405299b0* raw = *(RefObj_1405299b0**)((char*)this->waterObjects.data + byteOffset);
                             {
                                 PtrGuard guard(raw);
                                 ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
                             }
-                            BSTArray_RemoveRange_2fb00((void**)&this->waterObjects, v47, 1);
+                            BSTArray_RemoveRange_2fb00((void**)&this->waterObjects, objectIndex, 1);
                             goto next_loop_1;
                         }
 
                         bool isHit = false;
-                        if ((v49->flags & 2) == 0 && (uint8_t)this->partiallyUnderwater == 0) {
-                            Struct_1405299b0_entry* entry = (Struct_1405299b0_entry*)*(char**)((char*)this->waterObjects.data + v48);
-                            Struct_1405299b0_v55* v55 = (Struct_1405299b0_v55*)((Struct_1405299b0_unk128*)entry->unk20->unk30->unk128)->unk18;
-                            if (one > v55->unk34) {
-                                __m128 v114 = _mm_unpacklo_ps(
+                        if ((surface->flags & 2) == 0 && (uint8_t)this->partiallyUnderwater == 0) {
+                            Struct_1405299b0_entry* entry = (Struct_1405299b0_entry*)*(char**)((char*)this->waterObjects.data + byteOffset);
+                            Struct_1405299b0_v55* planeParams = (Struct_1405299b0_v55*)((Struct_1405299b0_unk128*)entry->unk20->unk30->unk128)->unk18;
+                            if (one > planeParams->unk34) {
+                                __m128 planeCorner = _mm_unpacklo_ps(
                                     _mm_unpacklo_ps(_mm_set_ss(entry->unk10), _mm_set_ss(entry->unk18)),
                                     _mm_unpacklo_ps(_mm_set_ss(entry->unk14), _mm_setzero_ps()));
-                                __m128 v113 = _mm_unpacklo_ps(
-                                    _mm_unpacklo_ps(_mm_set_ss(v55->unk1C), _mm_set_ss(v55->unk24)),
-                                    _mm_unpacklo_ps(_mm_set_ss(v55->unk20), _mm_setzero_ps()));
-                                __m128 v112 = _mm_unpacklo_ps(
-                                    _mm_unpacklo_ps(_mm_set_ss(v55->unk2C), _mm_set_ss(one)),
-                                    _mm_unpacklo_ps(_mm_set_ss(v55->unk30), _mm_setzero_ps()));
+                                __m128 planeEdgeA = _mm_unpacklo_ps(
+                                    _mm_unpacklo_ps(_mm_set_ss(planeParams->unk1C), _mm_set_ss(planeParams->unk24)),
+                                    _mm_unpacklo_ps(_mm_set_ss(planeParams->unk20), _mm_setzero_ps()));
+                                __m128 planeEdgeB = _mm_unpacklo_ps(
+                                    _mm_unpacklo_ps(_mm_set_ss(planeParams->unk2C), _mm_set_ss(one)),
+                                    _mm_unpacklo_ps(_mm_set_ss(planeParams->unk30), _mm_setzero_ps()));
 
                                 uint64_t collector[30];
-                                hkpPlaneShape_ctor(collector, &v114, &v113, &v112);
+                                hkpPlaneShape_ctor(collector, &planeCorner, &planeEdgeA, &planeEdgeB);
 
                                 RaycastBlock rb;
                                 rb.filterInfo = 0;
@@ -2221,13 +2223,13 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                                     _mm_unpacklo_ps(_mm_set_ss(cx), _mm_set_ss(cz - rayDist)),
                                     _mm_unpacklo_ps(_mm_set_ss(cy), _mm_setzero_ps()));
 
-                                Struct_1405299b0_v60* v60 = (Struct_1405299b0_v60*)((Struct_1405299b0_rigidBody*)PlayerCamera_pInstance->rigidBody)->unk10;
-                                Struct_1405299b0_v61* v61 = (Struct_1405299b0_v61*)(v60 ? (char*)&v60->unk20 : nullptr);
-                                uint32_t v62 = 0;
-                                if (v60 && v61) {
-                                    v62 = v61->unk2C;
+                                Struct_1405299b0_v60* bodyOwner = (Struct_1405299b0_v60*)((Struct_1405299b0_rigidBody*)PlayerCamera_pInstance->rigidBody)->unk10;
+                                Struct_1405299b0_v61* ownerInfo = (Struct_1405299b0_v61*)(bodyOwner ? (char*)&bodyOwner->unk20 : nullptr);
+                                uint32_t filterBits = 0;
+                                if (bodyOwner && ownerInfo) {
+                                    filterBits = ownerInfo->unk2C;
                                 }
-                                rb.filterInfo = v62;
+                                rb.filterInfo = filterBits;
 
                                 char hitFlag;
                                 ((void(__fastcall*)(void*, char*, __m128*, uint8_t*))((const ClosestHitReader_vtbl*)(collector[0]))->GetClosest)(  // class: GUESS (confidence: low) (placeholder: class not known)
@@ -2235,69 +2237,69 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                                 isHit = (hitFlag != 0);
                             }
                             if (isHit) {
-                                this->underwaterHeight = v51->world.translate.z;
+                                this->underwaterHeight = geom->world.translate.z;
                                 this->partiallyUnderwater = 1;
                             }
                         }
 
-                        ((BSWaterShaderProperty*)v51->shaderProperty)->stencilMask = 0;
-                        if ((*(uint8_t*)&v49->shape->flags & 1) != 0 ||
-                            !TESWaterSystem_ComputeWaterVisibility(this, v49, camPos, cullProc)) {
-                            *(uint8_t*)&((Struct_1405299b0_v48*)(*(char**)((char*)this->waterObjects.data + v48)))->unk70 &= ~1u;
+                        ((BSWaterShaderProperty*)geom->shaderProperty)->stencilMask = 0;
+                        if ((*(uint8_t*)&surface->shape->flags & 1) != 0 ||
+                            !TESWaterSystem_ComputeWaterVisibility(this, surface, camPos, cullProc)) {
+                            *(uint8_t*)&((Struct_1405299b0_v48*)(*(char**)((char*)this->waterObjects.data + byteOffset)))->unk70 &= ~1u;
                             goto next_loop_1;
                         }
 
-                        v49->flags |= 1u;
-                        TESWaterReflections* v63 = v49->reflections;
-                        if (v63 && (uint8_t)this->playerUnderwater == 0) {
-                            v63->flags |= 1u;
+                        surface->flags |= 1u;
+                        TESWaterReflections* reflectionTarget = surface->reflections;
+                        if (reflectionTarget && (uint8_t)this->playerUnderwater == 0) {
+                            reflectionTarget->flags |= 1u;
                         }
-                        TESWaterNormals* v64 = v49->normals;
-                        if (v64) {
-                            v64->flags |= 1u;
+                        TESWaterNormals* normalsTarget = surface->normals;
+                        if (normalsTarget) {
+                            normalsTarget->flags |= 1u;
                         }
-                        TESWaterDisplacement* v65 = v49->displacement;
-                        if (v65 && (uint8_t)this->playerUnderwater == 0) {
-                            if (v65->stencilBit == 0) {
+                        TESWaterDisplacement* dispTarget = surface->displacement;
+                        if (dispTarget && (uint8_t)this->playerUnderwater == 0) {
+                            if (dispTarget->stencilBit == 0) {
                                 uint32_t curIdx = TESWaterDisplacement_uiCurrentStencilBit;
                                 if (curIdx < 7) {
                                     curIdx++;
                                     TESWaterDisplacement_uiCurrentStencilBit = curIdx;
-                                    v65->stencilBit = curIdx;
-                                    NiAVObject* v67 = v65->displacementGeometry;
-                                    if (v67) {
-                                        BSGeometry* v68 = v67->AsGeometry();
-                                        if (v68) {
-                                            ((BSWaterShaderProperty*)v68->shaderProperty)->stencilMask = 1u << v65->stencilBit;
+                                    dispTarget->stencilBit = curIdx;
+                                    NiAVObject* dispRoot = dispTarget->displacementGeometry;
+                                    if (dispRoot) {
+                                        BSGeometry* dispGeom = dispRoot->AsGeometry();
+                                        if (dispGeom) {
+                                            ((BSWaterShaderProperty*)dispGeom->shaderProperty)->stencilMask = 1u << dispTarget->stencilBit;
                                         }
                                     }
                                 }
                             }
-                            uint32_t v69 = v65->stencilBit;
-                            if (v69 != 0) {
-                                *(uint8_t*)&v49->displacement->flags |= 1u;
-                                BSTriShape* v70_obj = v49->shape;
-                                BSGeometry* v70 = v70_obj->AsGeometry();
-                                if (v70) {
-                                    ((BSWaterShaderProperty*)v70->shaderProperty)->stencilMask = 1u << v69;
+                            uint32_t stencilSlot = dispTarget->stencilBit;
+                            if (stencilSlot != 0) {
+                                *(uint8_t*)&surface->displacement->flags |= 1u;
+                                BSTriShape* v70_obj = surface->shape;
+                                BSGeometry* outlineGeom = v70_obj->AsGeometry();
+                                if (outlineGeom) {
+                                    ((BSWaterShaderProperty*)outlineGeom->shaderProperty)->stencilMask = 1u << stencilSlot;
                                 }
                             }
                         }
 
-                        NiAVObject* v71 = v49->waterRippleObject;
-                        if (v71 && (*(uint8_t*)&v71->flags & 1) == 0) {
+                        NiAVObject* rippleRoot = surface->waterRippleObject;
+                        if (rippleRoot && (*(uint8_t*)&rippleRoot->flags & 1) == 0) {
                             struct {
                                 float f;
                                 uint32_t flag;
                             } arg40;
                             arg40.f = g_TESWaterSystem_UpdateWaterSystem_float;
                             arg40.flag = 1;
-                            ((void (*)(NiAVObject* self, void* arg))NiAVObject_Update)(v71, &arg40);
+                            ((void (*)(NiAVObject* self, void* arg))NiAVObject_Update)(rippleRoot, &arg40);
                         }
 
                         TESWaterForm* prop;
                         if (isHit) {
-                            prop = v49->waterType;
+                            prop = surface->waterType;
                         } else {
                             if ((uint8_t)this->playerUnderwater == 0) {
                                 goto next_loop_1;
@@ -2314,113 +2316,113 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                         g_ImageSpaceEffectDepthOfField_float_3 = g_TESWaterSystem_UpdateWaterSystem_float_5 * b;
                         g_ImageSpaceEffectDepthOfField_float_4 = g_TESWaterSystem_UpdateWaterSystem_float_6;
 
-                        TESWaterForm* propReload = (TESWaterForm*)(isHit ? *(char**)&v49->waterType : *(char**)&this->currentWaterType);
+                        TESWaterForm* propReload = (TESWaterForm*)(isHit ? *(char**)&surface->waterType : *(char**)&this->currentWaterType);
                         float f15c = propReload->data.underwaterFogAmount;
-                        float f160 = propReload->data.underwaterFogDistNear;
-                        float f164 = propReload->data.underwaterFogDistFar;
-                        g_ImageSpaceEffectDepthOfField_float_5 = f164;
-                        g_ImageSpaceEffectDepthOfField_float_6 = f160;
+                        float fogDistNear = propReload->data.underwaterFogDistNear;
+                        float fogDistFar = propReload->data.underwaterFogDistFar;
+                        g_ImageSpaceEffectDepthOfField_float_5 = fogDistFar;
+                        g_ImageSpaceEffectDepthOfField_float_6 = fogDistNear;
                         g_ImageSpaceEffectDepthOfField_float_7 = f15c;
                         g_TESWaterSystem_UpdateWaterSystem_flag_2 = 0;
                     }
                 next_loop_1:
-                    v48 -= 8;
-                    v47--;
-                } while (v47 >= 0);
+                    byteOffset -= 8;
+                    objectIndex--;
+                } while (objectIndex >= 0);
             }
         }
 
         this->accumulationCount = 0;
-        uint32_t v79 = 0;
-        int v80 = this->waterReflections.size;
-        if (v80 != 0) {
-            int v81 = v80 - 1;
-            if (v81 >= 0) {
-                int64_t v82 = 8LL * v81;
+        uint32_t updatedCount = 0;
+        int reflectionCount = this->waterReflections.size;
+        if (reflectionCount != 0) {
+            int reflectionIndex = reflectionCount - 1;
+            if (reflectionIndex >= 0) {
+                int64_t reflectionOffset = 8LL * reflectionIndex;
                 do {
-                    TESWaterReflections* v83 = (TESWaterReflections*)*(char**)((char*)this->waterReflections.data + v82);
-                    uint16_t v84 = v83->flags;
-                    uint8_t hasBit1 = ((uint8_t)v84 >> 1) & 1;
-                    if (v83->_refCount == 1) {
-                        RefObj_1405299b0* raw = (RefObj_1405299b0*)v83;
+                    TESWaterReflections* reflectionEntry = (TESWaterReflections*)*(char**)((char*)this->waterReflections.data + reflectionOffset);
+                    uint16_t reflectionFlags = reflectionEntry->flags;
+                    uint8_t hasBit1 = ((uint8_t)reflectionFlags >> 1) & 1;
+                    if (reflectionEntry->_refCount == 1) {
+                        RefObj_1405299b0* raw = (RefObj_1405299b0*)reflectionEntry;
                         _InterlockedIncrement(&raw->refCount);
                         {
                             PtrGuard guard(nullptr);
                             guard.p = raw;
                             ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
                         }
-                        BSTArray_RemoveRange_2fbc0((void**)&this->waterReflections, v81, 1);
+                        BSTArray_RemoveRange_2fbc0((void**)&this->waterReflections, reflectionIndex, 1);
                     } else if (hasBit1) {
-                        v83->flags = v84 | 0x800;
+                        reflectionEntry->flags = reflectionFlags | 0x800;
                     } else {
-                        if (v79 >= 7) {
-                            v83->flags = v84 | 0x800;
+                        if (updatedCount >= 7) {
+                            reflectionEntry->flags = reflectionFlags | 0x800;
                         }
-                        if (v83->Update()) {
-                            v79++;
+                        if (reflectionEntry->Update()) {
+                            updatedCount++;
                         }
                     }
-                    v82 -= 8;
-                    v81--;
-                } while (v81 >= 0);
+                    reflectionOffset -= 8;
+                    reflectionIndex--;
+                } while (reflectionIndex >= 0);
             }
         }
 
-        int v86 = this->waterNormals.size;
-        if (v86 != 0) {
-            int v87 = v86 - 1;
-            if (v87 >= 0) {
-                int64_t v88 = 8LL * v87;
+        int normalsCount = this->waterNormals.size;
+        if (normalsCount != 0) {
+            int normalsIndex = normalsCount - 1;
+            if (normalsIndex >= 0) {
+                int64_t normalsOffset = 8LL * normalsIndex;
                 do {
-                    NiRefObject* v90 = (NiRefObject*)*(char**)((char*)this->waterNormals.data + v88);
-                    if (v90->_refCount == 1) {
+                    NiRefObject* normalsEntry = (NiRefObject*)*(char**)((char*)this->waterNormals.data + normalsOffset);
+                    if (normalsEntry->_refCount == 1) {
                         {
-                            PtrGuard guard((RefObj_1405299b0*)v90);
+                            PtrGuard guard((RefObj_1405299b0*)normalsEntry);
                             ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
                         }
-                        uint32_t rem = this->waterNormals.size - v87 - 1;
+                        uint32_t rem = this->waterNormals.size - normalsIndex - 1;
                         uint32_t moveCnt = (rem < 1) ? rem : 1;
-                        RefObj_1405299b0* elem = ((RefObj_1405299b0**)this->waterNormals.data)[v87];
+                        RefObj_1405299b0* elem = ((RefObj_1405299b0**)this->waterNormals.data)[normalsIndex];
                         if (elem && _InterlockedExchangeAdd(&elem->refCount, -1) == 1) {
                             ((void(__fastcall*)(RefObj_1405299b0*))((const NiRefObject_vtbl*)elem->vftable)->DeleteThis)(elem);  // class: GUESS (confidence: high) (read, not recorded)
                         }
-                        BSTArrayBase_MoveItems(&this->waterNormals.size, (char*)this->waterNormals.data, v87, this->waterNormals.size - moveCnt, moveCnt, 8);
+                        BSTArrayBase_MoveItems(&this->waterNormals.size, (char*)this->waterNormals.data, normalsIndex, this->waterNormals.size - moveCnt, moveCnt, 8);
                         (this->waterNormals.size)--;
                     } else {
-                        TESWaterNormals_Update(v90);
+                        TESWaterNormals_Update(normalsEntry);
                     }
-                    v88 -= 8;
-                    v87--;
-                } while (v87 >= 0);
+                    normalsOffset -= 8;
+                    normalsIndex--;
+                } while (normalsIndex >= 0);
             }
         }
 
-        int v94 = this->waterDisplacement.size;
-        if (v94 != 0) {
-            int v95 = v94 - 1;
-            if (v95 >= 0) {
-                int64_t v96 = 8LL * v95;
+        int dispCount = this->waterDisplacement.size;
+        if (dispCount != 0) {
+            int dispIndex = dispCount - 1;
+            if (dispIndex >= 0) {
+                int64_t dispOffset = 8LL * dispIndex;
                 do {
-                    Struct_1405299b0_v97* v97 = (Struct_1405299b0_v97*)*(char**)((char*)this->waterDisplacement.data + v96);
-                    if (v97->unk08 == 1) {
-                        v97->unk28->unkF4 |= 1u;
-                        RefObj_1405299b0* raw = *(RefObj_1405299b0**)((char*)this->waterDisplacement.data + v96);
+                    Struct_1405299b0_v97* dispEntry = (Struct_1405299b0_v97*)*(char**)((char*)this->waterDisplacement.data + dispOffset);
+                    if (dispEntry->unk08 == 1) {
+                        dispEntry->unk28->unkF4 |= 1u;
+                        RefObj_1405299b0* raw = *(RefObj_1405299b0**)((char*)this->waterDisplacement.data + dispOffset);
                         {
                             PtrGuard guard(raw);
                             ((unsigned long (*)(long long* p))sub_140eec430)((long long*)&guard.p);
                         }
-                        uint32_t rem = this->waterDisplacement.size - v95 - 1;
+                        uint32_t rem = this->waterDisplacement.size - dispIndex - 1;
                         uint32_t moveCnt = (rem < 1) ? rem : 1;
-                        RefObj_1405299b0* elem = ((RefObj_1405299b0**)this->waterDisplacement.data)[v95];
+                        RefObj_1405299b0* elem = ((RefObj_1405299b0**)this->waterDisplacement.data)[dispIndex];
                         if (elem && _InterlockedExchangeAdd(&elem->refCount, -1) == 1) {
                             ((void(__fastcall*)(RefObj_1405299b0*))((const NiRefObject_vtbl*)elem->vftable)->DeleteThis)(elem);  // class: GUESS (confidence: high) (read, not recorded)
                         }
-                        BSTArrayBase_MoveItems(&this->waterDisplacement.size, (char*)this->waterDisplacement.data, v95, this->waterDisplacement.size - moveCnt, moveCnt, 8);
+                        BSTArrayBase_MoveItems(&this->waterDisplacement.size, (char*)this->waterDisplacement.data, dispIndex, this->waterDisplacement.size - moveCnt, moveCnt, 8);
                         (this->waterDisplacement.size)--;
                     }
-                    v96 -= 8;
-                    v95--;
-                } while (v95 >= 0);
+                    dispOffset -= 8;
+                    dispIndex--;
+                } while (dispIndex >= 0);
             }
         }
 
@@ -2440,10 +2442,10 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
     }
 
 update_color_and_exit:
-    Sky* v102 = g_tes->sky;
-    g_TESWaterSystem_UpdateWaterSystem_float_3 = v102->skyColor[14].red;
-    g_TESWaterSystem_UpdateWaterSystem_float_4 = v102->skyColor[14].green;
-    g_TESWaterSystem_UpdateWaterSystem_float_5 = v102->skyColor[14].blue;
+    Sky* atmosphere = g_tes->sky;
+    g_TESWaterSystem_UpdateWaterSystem_float_3 = atmosphere->skyColor[14].red;
+    g_TESWaterSystem_UpdateWaterSystem_float_4 = atmosphere->skyColor[14].green;
+    g_TESWaterSystem_UpdateWaterSystem_float_5 = atmosphere->skyColor[14].blue;
     g_TESWaterSystem_UpdateWaterSystem_float_6 = 1.0f;
 }
 

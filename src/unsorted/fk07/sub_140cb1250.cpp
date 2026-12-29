@@ -6,8 +6,8 @@
 extern "C" __m128 DAT_1419ba490;
 extern "C" __m128 DAT_1419ba4a0;
 
-extern "C" __m128 sub_140cb1250(const __m128* a1) {
-    __m128 x = *a1;
+extern "C" __m128 sub_140cb1250(const __m128* vecIn /* src: GUESS (medium) */) {
+    __m128 x = *vecIn;
     __m128 r = _mm_rsqrt_ps(x);
     return _mm_mul_ps(
         _mm_sub_ps(kVec4_3, _mm_mul_ps(_mm_mul_ps(x, r), r)),

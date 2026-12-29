@@ -140,6 +140,7 @@ __forceinline static void relNode(unsigned long long v) {
     }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */, long long resId /* src: GUESS (medium) */, unsigned resKind /* src: GUESS (medium) */, char importFlag /* src: GUESS (low) */, Struct_140dfa640_lookup* lookup /* src: GUESS (medium) */) {
     if (!log)
         return;
@@ -175,37 +176,37 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
         GMsgFormat_FinishFormatD(fo);
         GMsgFormat_dtor(fo);
         AddSearchInfo_fa560((char*)log, buf);
-        int k2 = *(int*)lookup;
-        if (k2 == 4 || (k2 == 5 && !importFlag)) {
-            const char* t2 = GFxFontManager_GetStyleName(resKind);
+        int lookupKind = *(int*)lookup;
+        if (lookupKind == 4 || (lookupKind == 5 && !importFlag)) {
+            const char* kindLabel = GFxFontManager_GetStyleName(resKind);
             fmtBegin(fo, buf, "Imports       : \"{0}\" {1} found in \"{2}\".");
             GMsgFormat_FormatD1_char_const(fo, &resIdArg);
-            GMsgFormat_FormatD1_char_const(fo, &t2);
+            GMsgFormat_FormatD1_char_const(fo, &kindLabel);
             GMsgFormat_FormatD1_GString(fo, lookup->unk10);
             GMsgFormat_FinishFormatD(fo);
         } else {
-            const char* t3 = GFxFontManager_GetStyleName(resKind);
-            if (k2 == 5) {
+            const char* fallbackLabel = GFxFontManager_GetStyleName(resKind);
+            if (lookupKind == 5) {
                 fmtBegin(fo, buf, "Imports       : \"{0}\" {1} import delegates to font library.");
                 GMsgFormat_FormatD1_char_const(fo, &resIdArg);
-                GMsgFormat_FormatD1_char_const(fo, &t3);
+                GMsgFormat_FormatD1_char_const(fo, &fallbackLabel);
                 GMsgFormat_FinishFormatD(fo);
             } else {
                 fmtBegin(fo, buf, "Imports       : \"{0}\" {1} not found.");
                 GMsgFormat_FormatD1_char_const(fo, &resIdArg);
-                GMsgFormat_FormatD1_char_const(fo, &t3);
+                GMsgFormat_FormatD1_char_const(fo, &fallbackLabel);
                 GMsgFormat_FinishFormatD(fo);
                 GMsgFormat_dtor(fo);
                 AddSearchInfo_fa560((char*)log, buf);
-                void** v14 = &lookup->unk08;  // src: GUESS (medium) (font map slot of the lookup record)
-                Struct_140dfa640_tb* v13 = (Struct_140dfa640_tb*)*v14;
-                if (v13 && v13->unk00 > 0) {
+                void** mapSlot = &lookup->unk08;  // src: GUESS (medium) (font map slot of the lookup record)
+                Struct_140dfa640_tb* table = (Struct_140dfa640_tb*)*mapSlot;
+                if (table && table->unk00 > 0) {
                     unsigned long long list[2];
                     GString_ctor_fc9d0(list);
                     // begin iterator: first non-empty slot of the map
                     long long idx;
                     void** holder;
-                    Struct_140dfa640_tbl* tbl = (Struct_140dfa640_tbl*)*v14;
+                    Struct_140dfa640_tbl* tbl = (Struct_140dfa640_tbl*)*mapSlot;
                     if (tbl) {
                         unsigned long long mask = tbl->unk08;
                         unsigned long long k = 0;
@@ -216,7 +217,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                             ++k;
                             p += 3;
                         } while (k <= mask);
-                        holder = v14;
+                        holder = mapSlot;
                         idx = k;
                     } else {
                         holder = 0;
@@ -226,7 +227,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                         // begin iterator again, to know whether this is the first element
                         long long bidx;
                         void** bholder;
-                        Struct_140dfa640_tb_2* tb = (Struct_140dfa640_tb_2*)*v14;
+                        Struct_140dfa640_tb_2* tb = (Struct_140dfa640_tb_2*)*mapSlot;
                         if (tb) {
                             unsigned long long mask = tb->unk08;
                             unsigned long long k = 0;
@@ -237,7 +238,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                                 ++k;
                                 p += 3;
                             } while (k <= mask);
-                            bholder = v14;
+                            bholder = mapSlot;
                             bidx = k;
                         } else {
                             bholder = 0;
@@ -246,25 +247,25 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                         if (holder != bholder || idx != bidx)
                             GString_AppendString_fdd30(list, ", ", -1);
                         Struct_140dfa640_ent* ent = (Struct_140dfa640_ent*)&((Struct_140dfa640_holder_el*)(*holder))[idx];
-                        unsigned long long s1[2], s2[2], s3[2];
-                        Struct_140cfe3d0* r1 = (Struct_140cfe3d0*)GString_ctor_fc860(s3, "\"");
-                        Struct_140cfe3d0* r2 = (Struct_140cfe3d0*)Scaleform_String_add(r1, s2, &ent->unk20);
-                        void* r3 = Scaleform_String_plus(r2, s1, "\"");
-                        GString_add(list, r3);
-                        relNode(s1[0]);
+                        unsigned long long closeQuote[2], s2[2], s3[2];
+                        Struct_140cfe3d0* openQuote = (Struct_140cfe3d0*)GString_ctor_fc860(s3, "\"");
+                        Struct_140cfe3d0* nameText = (Struct_140cfe3d0*)Scaleform_String_add(openQuote, s2, &ent->unk20);
+                        void* quotedName = Scaleform_String_plus(nameText, closeQuote, "\"");
+                        GString_add(list, quotedName);
+                        relNode(closeQuote[0]);
                         relNode(s2[0]);
                         relNode(s3[0]);
-                        unsigned long long v30 = ((Struct_140dfa640_holder*)(*holder))->unk08;  // src: GUESS (low) (entry count of the map)
-                        if (idx <= (long long)v30) {
+                        unsigned long long lastIndex = ((Struct_140dfa640_holder*)(*holder))->unk08;  // src: GUESS (low) (entry count of the map)
+                        if (idx <= (long long)lastIndex) {
                             ++idx;
-                            if ((unsigned long long)idx <= v30) {
-                                unsigned long long* v31 = &((unsigned long long*)(*holder))[(idx + 2 * (idx + 1))];
+                            if ((unsigned long long)idx <= lastIndex) {
+                                unsigned long long* nextSlot = &((unsigned long long*)(*holder))[(idx + 2 * (idx + 1))];
                                 do {
-                                    if (*v31 != 0xfffffffffffffffeull)
+                                    if (*nextSlot != 0xfffffffffffffffeull)
                                         break;
                                     ++idx;
-                                    v31 += 3;
-                                } while ((unsigned long long)idx <= v30);
+                                    nextSlot += 3;
+                                } while ((unsigned long long)idx <= lastIndex);
                             }
                         }
                     }
@@ -279,16 +280,16 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, (void*)node);
                     }
                 }
-                const char* t4 = GFxFontManager_GetStyleName(resKind);
+                const char* exportLabel = GFxFontManager_GetStyleName(resKind);
                 if (*(int*)lookup == 6) {
                     fmtBegin(fo, buf, "Exported      : \"{0}\" {1} found.");
                     GMsgFormat_FormatD1_char_const(fo, &resIdArg);
-                    GMsgFormat_FormatD1_char_const(fo, &t4);
+                    GMsgFormat_FormatD1_char_const(fo, &exportLabel);
                     GMsgFormat_FinishFormatD(fo);
                 } else {
                     fmtBegin(fo, buf, "Exported      : \"{0}\" {1} not found.");
                     GMsgFormat_FormatD1_char_const(fo, &resIdArg);
-                    GMsgFormat_FormatD1_char_const(fo, &t4);
+                    GMsgFormat_FormatD1_char_const(fo, &exportLabel);
                     GMsgFormat_FinishFormatD(fo);
                 }
             }

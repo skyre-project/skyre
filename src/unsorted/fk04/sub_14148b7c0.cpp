@@ -22,14 +22,14 @@ struct StrHolder {
 };
 }  // namespace
 
-extern "C" unsigned int sub_14148b7c0(void* serializer /* src: GUESS (medium) */, Struct_14148b7c0_a2* a2) {
+extern "C" unsigned int sub_14148b7c0(void* serializer /* src: GUESS (medium) */, Struct_14148b7c0_a2* variable /* src: GUESS (medium) */) {
     (void)serializer;
-    switch (a2->unk00 & 0xFFFF) {
+    switch (variable->unk00 & 0xFFFF) {
     case 1:
         return 8;
     case 2: {
         StrHolder s;
-        BSScript_BoundScript_SimpleValue_AsString(a2, &s.p);
+        BSScript_BoundScript_SimpleValue_AsString(variable, &s.p);
         return strlen(s.p) + 2;
     }
     case 3:

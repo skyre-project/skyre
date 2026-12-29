@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140c40e50_a1) == 0x48, "Struct_140c40e50_a1 layout")
 }
 extern "C" void hkpEaseConstraintsAction_restoreLimits(void* a1, void* a2);  // 140c41140
 
-extern "C" void sub_140c40e50(Struct_140c40e50_a1_2* a1, float a2) {
-    (((Struct_140c40e50_a1_3*)a1)->unk40) = a2;
-    (((Struct_140c40e50_a1_3*)a1)->unk44) = 0;
-    if (a2 == 0.0f) {
-        hkpEaseConstraintsAction_restoreLimits(a1->unk48, &a1->unk58);
+extern "C" void sub_140c40e50(Struct_140c40e50_a1_2* actionObj /* src: GUESS (low) */, float easeValue /* src: GUESS (low) */) {
+    (((Struct_140c40e50_a1_3*)actionObj)->unk40) = easeValue;
+    (((Struct_140c40e50_a1_3*)actionObj)->unk44) = 0;
+    if (easeValue == 0.0f) {
+        hkpEaseConstraintsAction_restoreLimits(actionObj->unk48, &actionObj->unk58);
     }
 }

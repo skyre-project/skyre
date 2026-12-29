@@ -3,7 +3,7 @@
 #include "types/hkpBoxShape.h"
 #include <intrin.h>
 
-extern "C" void sub_140b37110(hkpBoxShape* a1, __m128* a2) {
-    (void)a1;
-    *a2 = _mm_setzero_ps();
+extern "C" void sub_140b37110(hkpBoxShape* boxObject /* src: GUESS (medium) */, __m128* centreOut /* src: GUESS (medium) */) {
+    (void)boxObject;
+    *centreOut = _mm_setzero_ps();
 }

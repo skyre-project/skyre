@@ -220,11 +220,12 @@ struct ScrapArrayGuard : ScrapArray {
 };
 }
 
-extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a2, Struct_1408be2a0_a3* a3) {
-    Struct_1408be2a0_curInfo* curInfo = (Struct_1408be2a0_curInfo*)a2->unk08;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_1408be2a0(CombatNavmeshSearchT* search /* src: GUESS (low) */, Struct_1408be2a0_a2_2* curNode /* src: GUESS (low) */, Struct_1408be2a0_a3* outQueue /* src: GUESS (low) */) {
+    Struct_1408be2a0_curInfo* curInfo = (Struct_1408be2a0_curInfo*)curNode->unk08;
     ScrapArrayGuard neighbors;
 
-    Struct_1408be2a0_prevNode* prevNode = (Struct_1408be2a0_prevNode*)(((Struct_1408be2a0_a2_3*)a2)->unk48);
+    Struct_1408be2a0_prevNode* prevNode = (Struct_1408be2a0_prevNode*)(((Struct_1408be2a0_a2_3*)curNode)->unk48);
     uint32_t prevTri;
     void* prevMesh;
     if (prevNode) {
@@ -254,21 +255,21 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
             if (prevMesh != adjMesh || (uint16_t)prevTri != adjTri) {
                 uint16_t* triPtr = (uint16_t*)((Struct_1408be2a0_unk28_el*)adjMesh->unk28)[adjTri].unk00;
                 float* verts = (float*)adjMesh->unk10;
-                size_t i0 = 3ULL * triPtr[0];
-                size_t i1 = 3ULL * triPtr[1];
-                size_t i2 = 3ULL * triPtr[2];
+                size_t firstOffset = 3ULL * triPtr[0];
+                size_t secondOffset = 3ULL * triPtr[1];
+                size_t thirdOffset = 3ULL * triPtr[2];
 
-                float cx = (verts[i0] + verts[i1] + verts[i2]) * 0.33333299f;
-                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * 0.33333299f;
-                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * 0.33333299f;
+                float cx = (verts[firstOffset] + verts[secondOffset] + verts[thirdOffset]) * 0.33333299f;
+                float cy = (verts[secondOffset + 1] + verts[firstOffset + 1] + verts[thirdOffset + 1]) * 0.33333299f;
+                float cz = (verts[secondOffset + 2] + verts[firstOffset + 2] + verts[thirdOffset + 2]) * 0.33333299f;
 
-                float* params = ((float*)a1->request);
+                float* params = ((float*)search->request);
                 float maxR = params[0x42];
-                float dx0 = cx - params[4];
-                float dy0 = cy - params[5];
-                float dz0 = cz - params[6];
-                if (maxR >= fltMax || (dx0 * dx0 + dy0 * dy0 + dz0 * dz0) <= (maxR * maxR)) {
-                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)(*(char**)&a1->blockedEdges);
+                float centerDeltaX = cx - params[4];
+                float centerDeltaY = cy - params[5];
+                float centerDeltaZ = cz - params[6];
+                if (maxR >= fltMax || (centerDeltaX * centerDeltaX + centerDeltaY * centerDeltaY + centerDeltaZ * centerDeltaZ) <= (maxR * maxR)) {
+                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)(*(char**)&search->blockedEdges);
                     bool isBlocked = false;
                     if (blockedList) {
                         uint32_t idx = 0xFFFFFFFF;
@@ -294,7 +295,7 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
                         }
                     }
 
-                    if (!isBlocked && CombatPathingSearchPolicyStandard_CanCrossEdge((char*)&((Struct_1408be2a0_a1*)a1)->unk200, (char*)&curEdge, (char*)&adjEdge)) {
+                    if (!isBlocked && CombatPathingSearchPolicyStandard_CanCrossEdge((char*)&((Struct_1408be2a0_a1*)search)->unk200, (char*)&curEdge, (char*)&adjEdge)) {
                         V3_1411df7f0 v[2] = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
                         BSNavmesh_GetEdgeVertices_df7f0((char*)adjEdge.mesh, adjEdge.tri, adjEdge.edge, &v[0], &v[1]);
 
@@ -322,12 +323,12 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
                         float ny = (cy - projY) * factor + projY;
                         float nz = (cz - projZ) * factor + projZ;
 
-                        float* params2 = ((float*)a1->request);
-                        float r2 = params2[0x2B];
-                        float dx2 = params2[0x28] - nx;
-                        float dy2 = params2[0x29] - ny;
-                        float dz2 = params2[0x2A] - nz;
-                        if (r2 == fltMax || r2 <= 0.0f || (dx2 * dx2 + dy2 * dy2 + dz2 * dz2) <= (r2 * r2)) {
+                        float* params2 = ((float*)search->request);
+                        float searchRadius = params2[0x2B];
+                        float goalDeltaX = params2[0x28] - nx;
+                        float goalDeltaY = params2[0x29] - ny;
+                        float goalDeltaZ = params2[0x2A] - nz;
+                        if (searchRadius == fltMax || searchRadius <= 0.0f || (goalDeltaX * goalDeltaX + goalDeltaY * goalDeltaY + goalDeltaZ * goalDeltaZ) <= (searchRadius * searchRadius)) {
                             EdgeRef copyCur;
                             copyCur.mesh = curEdge.mesh;
                             copyCur.tri = curEdge.tri;
@@ -352,11 +353,11 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
 
     for (uint32_t idx = 0; idx < neighbors.size; ++idx) {
         NeighborRec* rec = (NeighborRec*)(neighbors.data + 0x38ULL * idx);
-        float cost = CombatPathingSearchPolicyStandard_CalculateCost(&((Struct_1408be2a0_a1*)a1)->unk200, (char*)a2->unk08, (char*)rec);
+        float cost = CombatPathingSearchPolicyStandard_CalculateCost(&((Struct_1408be2a0_a1*)search)->unk200, (char*)curNode->unk08, (char*)rec);
         if (cost >= fltMax)
             continue;
 
-        float totalCost = cost + *(float*)a2;
+        float totalCost = cost + *(float*)curNode;
         uint32_t meshId = (*(uint32_t(__fastcall**)(void*))(*(uint64_t*)rec->mesh + 8ULL))(rec->mesh);
         uint64_t key = (meshId << 16) | rec->tri;
         long long keyLocal = key;
@@ -364,12 +365,12 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
         unsigned hashVal;
         BSCRC32_CRC_8Bytes(&hashVal, key);
 
-        char* table = ((char*)a1->nodeMapEntries);
+        char* table = ((char*)search->nodeMapEntries);
         Struct_1408be2a0_node* node = nullptr;
         int state = 0;
 
         if (table) {
-            uint32_t mask = a1->nodeMapCapacity - 1;
+            uint32_t mask = search->nodeMapCapacity - 1;
             Struct_1408be2a0_entry* entry = (Struct_1408be2a0_entry*)(table + 0x18ULL * (hashVal & mask));
             if (entry->unk10 != 0) {
                 while (true) {
@@ -392,14 +393,14 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
                         break;
                     }
                     entry = entry->unk10;
-                    if ((uint64_t*)entry == ((uint64_t*)a1->nodeMapSentinel))
+                    if ((uint64_t*)entry == ((uint64_t*)search->nodeMapSentinel))
                         break;
                 }
             }
         }
 
         if (!node) {
-            node = (Struct_1408be2a0_node*)PagePool_Allocate((char*)&a1->nodeHeap);
+            node = (Struct_1408be2a0_node*)PagePool_Allocate((char*)&search->nodeHeap);
             node->unk04 = 0;
             *(uint64_t*)&node->unk18 = 0;
             *(uint32_t*)&node->unk20 = 0;
@@ -409,7 +410,7 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
             NavSearchNodePage* nodeLocal = (NavSearchNodePage*)node;
             node->unk40 = key;
             node->unk00 = totalCost;
-            BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408be2a0_a1*)a1)->unk48, &keyLocal, (long long*)&nodeLocal);
+            BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1408be2a0_a1*)search)->unk48, &keyLocal, (long long*)&nodeLocal);
             state = 0;
         }
 
@@ -425,8 +426,8 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
             node->unk30 = rec->fromTri;
             node->unk38 = rec->fromEdge;
 
-            IAllocatorFunctor func(((unsigned int*)a3));
-            allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)a3 + 8, &func, *(unsigned int*)a3 & 0x7FFFFFFFu, 8);
+            IAllocatorFunctor func(((unsigned int*)outQueue));
+            allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)outQueue + 8, &func, *(unsigned int*)outQueue & 0x7FFFFFFFu, 8);
         } else if (state == 1) {
             node->unk28 = rec->fromMesh;
             node->unk30 = rec->fromTri;
@@ -435,16 +436,16 @@ extern "C" char sub_1408be2a0(CombatNavmeshSearchT* a1, Struct_1408be2a0_a2_2* a
             node->unk1C = rec->y;
             node->unk20 = rec->z;
 
-            IAllocatorFunctor func(((unsigned int*)a3));
-            allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)a3 + 8, &func, *(unsigned int*)a3 & 0x7FFFFFFFu, 8);
+            IAllocatorFunctor func(((unsigned int*)outQueue));
+            allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)outQueue + 8, &func, *(unsigned int*)outQueue & 0x7FFFFFFFu, 8);
         } else {
             continue;
         }
 
         if (allocIdx != 0xFFFFFFFFu) {
-            char** arrData = (char**)&a3->unk08;
-            if ((*(unsigned int*)a3 & 0x80000000u) == 0)
-                arrData = (char**)a3->unk08;
+            char** arrData = (char**)&outQueue->unk08;
+            if ((*(unsigned int*)outQueue & 0x80000000u) == 0)
+                arrData = (char**)outQueue->unk08;
             arrData[allocIdx] = (char*)node;
         }
     }

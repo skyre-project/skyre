@@ -56,12 +56,13 @@ struct TempVar {
 };
 }  // namespace
 
-extern "C" bool sub_140a2c240(NativeFunction1* a1, void* a2, Opaque_140a2c240_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140a2c240(NativeFunction1* nativeFunction /* src: GUESS (medium) */, void* a2, Opaque_140a2c240_a3* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* outVariable /* src: GUESS (medium) */, BSScript__StackFrame* frame /* src: GUESS (medium) */) {
     (void)a2;
-    unsigned int idx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    void* arg0 = 0;
-    if (a6->size > 0) {
-        unsigned int* var = (unsigned int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, idx);
+    unsigned int idx = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    void* targetObject = 0;
+    if (frame->size > 0) {
+        unsigned int* var = (unsigned int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, 0, idx);
         unsigned int t = *var;
         if (t >= 0x10) {
             bool isArr = (t - 0xB) <= 4 || (t & 1) != 0;
@@ -76,11 +77,11 @@ extern "C" bool sub_140a2c240(NativeFunction1* a1, void* a2, Opaque_140a2c240_a3
                 if (((bool (*)(void*, unsigned int, void*))((const SkyrimScript__HandlePolicy_vtbl*)vtbl)->HandleIsType)(BSScript_Object_pHandlePolicy, 0x3E, h)) {
                     BSScript__Object* obj2 = *(BSScript__Object**)BSScript_Variable_AsObjectReference(var);
                     if (obj2) {
-                        void* h2 = obj2->GetHandle();
-                        SkyrimScript__HandlePolicy* hp2 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
-                        if (hp2->IsHandleLoaded((uint64_t)h2)) {
-                            SkyrimScript__HandlePolicy* hp3 = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
-                            arg0 = hp3->GetObjectForHandle(0x3E, (uint64_t)h2);
+                        void* objectHandle = obj2->GetHandle();
+                        SkyrimScript__HandlePolicy* policyCheck = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
+                        if (policyCheck->IsHandleLoaded((uint64_t)objectHandle)) {
+                            SkyrimScript__HandlePolicy* objectPolicy = (SkyrimScript__HandlePolicy*)BSScript_Object_pHandlePolicy;
+                            targetObject = objectPolicy->GetObjectForHandle(0x3E, (uint64_t)objectHandle);
                         }
                     }
                 }
@@ -88,7 +89,7 @@ extern "C" bool sub_140a2c240(NativeFunction1* a1, void* a2, Opaque_140a2c240_a3
         }
     }
 
-    (*(void (**)(void*, unsigned int, void*, void*))(&a1->stub))(a3, a4, 0, arg0);
+    (*(void (**)(void*, unsigned int, void*, void*))(&nativeFunction->stub))(vm, stackId, 0, targetObject);
 
     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
@@ -102,7 +103,7 @@ extern "C" bool sub_140a2c240(NativeFunction1* a1, void* a2, Opaque_140a2c240_a3
 
     {
         TempVar tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-        BSScript_Variable_Assign(a5, &tmp.type);
+        BSScript_Variable_Assign(outVariable, &tmp.type);
     }
 
     return true;

@@ -13,10 +13,10 @@ struct BufferDesc {
 };
 }  // namespace
 
-extern "C" uint64_t sub_140abeef0(BufferDesc* a1) {
+extern "C" uint64_t sub_140abeef0(BufferDesc* bufferDesc /* src: GUESS (low) */) {
     void* mgr = hkDefaultMemoryTrackerAllocator_s_allocator;
     return (*(uint64_t (**)(void*, void*, uint32_t))(*(char**)mgr + 0x10))(
         mgr,
-        a1->data,
-        24u * (a1->count + 1u));
+        bufferDesc->data,
+        24u * (bufferDesc->count + 1u));
 }

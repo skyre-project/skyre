@@ -3,6 +3,6 @@
 #include "types/TESLevCharacter.h"
 #include "skd_derived.h"
 
-extern "C" TESLevCharacter* sub_140271930(TESModelTextureSwap* a1, char a2) {
-    return (TESLevCharacter*)SKD_DERIVED(TESLevCharacter, a1)->DeletingDtor(a2);
+extern "C" TESLevCharacter* sub_140271930(TESModelTextureSwap* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESLevCharacter*)SKD_DERIVED(TESLevCharacter, subobject)->DeletingDtor(deleteFlags);
 }

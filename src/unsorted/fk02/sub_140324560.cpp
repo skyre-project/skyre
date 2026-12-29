@@ -3,6 +3,6 @@
 #include "types/BGSMessage.h"
 #include "skd_derived.h"
 
-extern "C" BGSMessage* sub_140324560(TESDescription* a1, unsigned int a2) {
-    return (BGSMessage*)SKD_DERIVED(BGSMessage, a1)->DeletingDtor(a2);
+extern "C" BGSMessage* sub_140324560(TESDescription* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return (BGSMessage*)SKD_DERIVED(BGSMessage, subobject)->DeletingDtor(deleteFlags);
 }

@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWorldMap.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWorldMap* sub_141507bf4(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderWorldMap*)SKD_DERIVED(BSImagespaceShaderWorldMap, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWorldMap* sub_141507bf4(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWorldMap*)SKD_DERIVED(BSImagespaceShaderWorldMap, subobject)->DeletingDtor(deleteFlags);
 }

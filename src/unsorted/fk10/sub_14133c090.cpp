@@ -23,6 +23,6 @@ static_assert(sizeof(Struct_14133c090_a3) == 0x8, "Struct_14133c090_a3 layout");
 
 extern "C" void sub_141337a90(void* a1, int a2, void* a3, void* a4);
 
-extern "C" void sub_14133c090(Struct_14133c090_a1* a1, int* a2, Struct_14133c090_a3* page /* src: GUESS (medium) */, Opaque_14133c090_a4* a4) {
-    sub_141337a90(&a1->unk08, *a2, page->unk00, a4);
+extern "C" void sub_14133c090(Struct_14133c090_a1* object /* src: GUESS (low) */, int* index /* src: GUESS (low) */, Struct_14133c090_a3* page /* src: GUESS (medium) */, Opaque_14133c090_a4* output /* src: GUESS (low) */) {
+    sub_141337a90(&object->unk08, *index, page->unk00, output);
 }

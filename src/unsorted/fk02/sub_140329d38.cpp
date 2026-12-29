@@ -3,6 +3,6 @@
 #include "types/BGSSoundCategory.h"
 #include "skd_derived.h"
 
-extern "C" BGSSoundCategory* sub_140329d38(BSISoundCategory* a1, char a2) {
-    return (BGSSoundCategory*)SKD_DERIVED(BGSSoundCategory, a1)->DeletingDtor(a2);
+extern "C" BGSSoundCategory* sub_140329d38(BSISoundCategory* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSSoundCategory*)SKD_DERIVED(BGSSoundCategory, subobject)->DeletingDtor(deleteFlags);
 }

@@ -76,18 +76,18 @@ struct Functor {
 };
 }
 
-extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium) */, const char* a2 /* src: GUESS (medium) */, const char* a3 /* src: GUESS (medium) */, bool a4 /* src: GUESS (low) */, int a5 /* src: GUESS (low) */, unsigned a6 /* src: GUESS (medium) */) {
+extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium) */, const char* entryName /* src: GUESS (medium) */, const char* basePath /* src: GUESS (medium) */, bool a4 /* src: GUESS (low) */, int logLevel /* src: GUESS (low) */, unsigned bufferSize /* src: GUESS (medium) */) {
     try {
         char dest[272];  // src: GUESS (medium) joined path buffer
         char tmp[272];  // src: GUESS (medium) scratch copy of dest
-        BSFixedString_ctor_b0f90(entry, a2);  // src: GUESS (low)
+        BSFixedString_ctor_b0f90(entry, entryName);  // src: GUESS (low)
         entry->unk08 = 0;
         entry->unk10 = a4;
-        entry->unk14 = a5 ? a5 : 1;
+        entry->unk14 = logLevel ? logLevel : 1;
         entry->unk18 = 0;
         entry->unk20 = 0;
-        u64 allocSize = a6;  // src: GUESS (medium) scratch byte count
-        entry->unk28 = a6;
+        u64 allocSize = bufferSize;  // src: GUESS (medium) scratch byte count
+        entry->unk28 = bufferSize;
         entry->unk30 = 0;
         entry->unk38 = 0;
         entry->unk40 = 0;
@@ -101,8 +101,8 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
         }
         strcpy_s(dest, 0x104u, BSUtilities_pPersonalPath);
         const char* base = str_Empty_19;  // src: GUESS (medium) sub-path, defaults to empty
-        if (a3)
-            base = a3;
+        if (basePath)
+            base = basePath;
         u64 baseLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium) strlen(base)
         u64 destLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium) strlen(dest)
         do

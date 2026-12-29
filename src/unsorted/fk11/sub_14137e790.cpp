@@ -20,18 +20,18 @@ struct Vec18C0 {
 };
 }  // namespace
 
-extern "C" long long sub_14137e790(Vec18C0* a1, s64 a2) {
-    long long count = a1->last - a1->first;
+extern "C" long long sub_14137e790(Vec18C0* list /* src: GUESS (medium) */, s64 capacity /* src: GUESS (medium) */) {
+    long long count = list->last - list->first;
     char* raw = nullptr;
     try {
-        raw = g_bnet_ModDetails_dtor_pItem(static_cast<size_t>(a2) * sizeof(Elem18C0));
+        raw = g_bnet_ModDetails_dtor_pItem(static_cast<size_t>(capacity) * sizeof(Elem18C0));
         Elem18C0* dst = reinterpret_cast<Elem18C0*>(raw);
-        Elem18C0* end = a1->last;
-        for (Elem18C0* cur = a1->first; cur != end; ++cur, ++dst) {
+        Elem18C0* end = list->last;
+        for (Elem18C0* cur = list->first; cur != end; ++cur, ++dst) {
             bnet_Messages_Message_Message_Move(dst, cur);
         }
     } catch (...) {
         throw;
     }
-    return std_vector_Change_array_7e690(reinterpret_cast<char*>(a1), raw, count, a2);
+    return std_vector_Change_array_7e690(reinterpret_cast<char*>(list), raw, count, capacity);
 }

@@ -86,11 +86,11 @@ struct SmartPtr {
 // The smart pointer parameter arrives BY ADDRESS (retail: rbx = rdx; the vector gets rbx itself, the vcall reads
 // [rbx], and the callee releases [rbx] after freeing the vector). Declared as an 8-byte struct by value, our compiler
 // took rdx as the pointer value (cellfix4, copyrel_audit: both callers pass &temp, as retail).
-extern "C" bool sub_14059e320(u64 a1, SmartPtr* a2p, unsigned int a3, unsigned int a4) {
+extern "C" bool sub_14059e320(u64 handle /* src: GUESS (low) */, SmartPtr* a2p, unsigned int a3, unsigned int a4) {
     {
         PtrVec vec;
 
-        unsigned long long v_a1 = a1;
+        unsigned long long v_a1 = handle;
         vec.push_back(v_a1);
 
         unsigned long long v_a2 = (unsigned long long)a2p;

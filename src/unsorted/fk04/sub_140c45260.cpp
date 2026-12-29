@@ -29,18 +29,18 @@ struct OutElem {
 };
 }  // namespace
 
-extern "C" void sub_140c45260(List* a1, OutElem* a2) {
+extern "C" void sub_140c45260(List* itemList /* src: GUESS (medium) */, OutElem* output /* src: GUESS (medium) */) {
     int i = 0;
-    if (a1->count > 0) {
-        OutElem* out = a2;
+    if (itemList->count > 0) {
+        OutElem* out = output;
         do {
-            Struct_140c45260_item* item = (Struct_140c45260_item*)a1->items[i];
+            Struct_140c45260_item* item = (Struct_140c45260_item*)itemList->items[i];
             out->v2 = *(__m128*)item->unk230;
             out->v3 = *(__m128*)item->unk240;
             out->v0 = *(__m128*)item->unk1C0;
             out->v1 = *(__m128*)item->unk1E0;
             ++i;
             ++out;
-        } while (i < a1->count);
+        } while (i < itemList->count);
     }
 }

@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISDownsampleIgnoreBrightest.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISDownsampleIgnoreBrightest* sub_141507588(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISDownsampleIgnoreBrightest*)SKD_DERIVED(BSImagespaceShaderISDownsampleIgnoreBrightest, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISDownsampleIgnoreBrightest* sub_141507588(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISDownsampleIgnoreBrightest*)SKD_DERIVED(BSImagespaceShaderISDownsampleIgnoreBrightest, subobject)->DeletingDtor(deleteFlags);
 }

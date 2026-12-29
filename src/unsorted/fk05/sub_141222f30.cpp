@@ -32,35 +32,36 @@ struct InterpState {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141222f30(
     InterpState* self,
-    const Vec3* a2,
-    const Vec3* a3,
-    const Vec3* a4,
-    const Vec3* a5,
-    const Vec3* a6,
-    const Vec3* a7,
-    float a8,
-    float a9,
-    float a10) {
-    float dt = a9 - a8;
+    const Vec3* positionA /* src: GUESS (low) */,
+    const Vec3* positionB /* src: GUESS (low) */,
+    const Vec3* tangentA /* src: GUESS (low) */,
+    const Vec3* velocityA /* src: GUESS (low) */,
+    const Vec3* tangentB /* src: GUESS (low) */,
+    const Vec3* velocityB /* src: GUESS (low) */,
+    float startTime /* src: GUESS (low) */,
+    float midTime /* src: GUESS (low) */,
+    float endTime /* src: GUESS (low) */) {
+    float dt = midTime - startTime;
     if (dt > 0.0f) {
-        self->tMid = a9;
-        self->tStart = a8;
-        self->tEnd = a10;
+        self->tMid = midTime;
+        self->tStart = startTime;
+        self->tEnd = endTime;
         self->field28 = 0;
 
         float invDt = 1.0f / dt;
-        float rem1 = a10 - a9;
+        float rem1 = endTime - midTime;
 
-        self->v54.x = (a2->x - rem1 * a5->x) * invDt;
-        self->v54.y = (a2->y - rem1 * a5->y) * invDt;
-        self->v54.z = (a2->z - rem1 * a5->z) * invDt;
+        self->v54.x = (positionA->x - rem1 * velocityA->x) * invDt;
+        self->v54.y = (positionA->y - rem1 * velocityA->y) * invDt;
+        self->v54.z = (positionA->z - rem1 * velocityA->z) * invDt;
 
-        self->v60 = *a4;
-        self->v6C = *a5;
+        self->v60 = *tangentA;
+        self->v6C = *velocityA;
 
-        if ((a5->y * a5->y + a5->x * a5->x + a5->z * a5->z) < 0.010000001f) {
+        if ((velocityA->y * velocityA->y + velocityA->x * velocityA->x + velocityA->z * velocityA->z) < 0.010000001f) {
             self->v6C.x = NiPoint3_ZERO;
             self->v6C.y = g_HighProcessData_ctor_float;
             self->v6C.z = g_HighProcessData_ctor_float_2;
@@ -68,20 +69,20 @@ extern "C" void sub_141222f30(
 
         float rem2 = self->tEnd - self->tMid;
 
-        self->v78.x = (a3->x - rem2 * a7->x) * invDt;
-        self->v78.y = (a3->y - rem2 * a7->y) * invDt;
-        self->v78.z = (a3->z - rem2 * a7->z) * invDt;
+        self->v78.x = (positionB->x - rem2 * velocityB->x) * invDt;
+        self->v78.y = (positionB->y - rem2 * velocityB->y) * invDt;
+        self->v78.z = (positionB->z - rem2 * velocityB->z) * invDt;
 
-        self->v84 = *a6;
+        self->v84 = *tangentB;
 
-        float x7 = a7->x;
-        self->v90.x = x7;
-        float y7 = a7->y;
-        self->v90.y = y7;
-        float z7 = a7->z;
-        self->v90.z = z7;
+        float velocityBX = velocityB->x;
+        self->v90.x = velocityBX;
+        float velocityBY = velocityB->y;
+        self->v90.y = velocityBY;
+        float velocityBZ = velocityB->z;
+        self->v90.z = velocityBZ;
 
-        if ((y7 * y7 + x7 * x7 + z7 * z7) < 0.00030461742f) {
+        if ((velocityBY * velocityBY + velocityBX * velocityBX + velocityBZ * velocityBZ) < 0.00030461742f) {
             self->v90.x = NiPoint3_ZERO;
             self->v90.y = g_HighProcessData_ctor_float;
             self->v90.z = g_HighProcessData_ctor_float_2;

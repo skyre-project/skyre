@@ -46,18 +46,19 @@ __forceinline void Variant::Destroy(Variant* v) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140a2cb60(NativeFunction2* nativeFunction, s64 unusedArg /* src: GUESS (low) */, long long vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* object /* src: GUESS (low) */, BSScript__StackFrame* pendingScriptNode) {
     (void)unusedArg;
     unsigned int page = BSScript_Stack_GetPageForFrame(pendingScriptNode->parent, pendingScriptNode);
-    void* arg0;
+    void* eventName;
     if (pendingScriptNode->size > 0) {
         Variant* stackFrameVariable = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)pendingScriptNode->parent, pendingScriptNode, 0, page);
-        arg0 = BSScript_Variable_AsStringReference(stackFrameVariable);
+        eventName = BSScript_Variable_AsStringReference(stackFrameVariable);
     } else {
-        arg0 = InputEvent_QUserEvent_7eed0();
+        eventName = InputEvent_QUserEvent_7eed0();
     }
 
-    int arg1;
+    int eventFlags;
     if (pendingScriptNode->size > 1) {
         int* stackFrameVariable = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)pendingScriptNode->parent, pendingScriptNode, (void*)1, page);
         unsigned int rawType = *stackFrameVariable;
@@ -66,15 +67,15 @@ extern "C" bool sub_140a2cb60(NativeFunction2* nativeFunction, s64 unusedArg /* 
             rawType = isArray ? 0xB : 1;
         }
         if (rawType == 3) {
-            arg1 = stackFrameVariable[2];
+            eventFlags = stackFrameVariable[2];
         } else {
-            arg1 = 0;
+            eventFlags = 0;
         }
     } else {
-        arg1 = 0;
+        eventFlags = 0;
     }
 
-    (*(void (**)(long long, unsigned int, long long, void*, int))((long long)nativeFunction + 0x50))(vm, stackId, 0, arg0, arg1);
+    (*(void (**)(long long, unsigned int, long long, void*, int))((long long)nativeFunction + 0x50))(vm, stackId, 0, eventName, eventFlags);
 
     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);

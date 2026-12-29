@@ -2239,6 +2239,7 @@ copy:
 }
 
 // sub_14067a7e0  name: Actor::Update  // src: COMMONLIB (vtable slot 0xad: virtual void Update(float a_delta))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14067a7e0 -- (self, float dt): per-frame character-state update for an actor whose process record (+0x60) is in
 // state 7 and which has a parent/cell object (vfunc +0x380).  Roughly, in order:
 //   * dt >= 900 -> sub_140727240(rec, 1) and bail;
@@ -2248,7 +2249,7 @@ copy:
 //     and sub_141064c90 with the camera vector from sub_1408f89b0;  sub_140727550; sub_140424410 gates;
 //   * sound handle upkeep for the actor's list at +0x70 (sub_140164b80 / sub_1401612a0 / sub_140cc9xxx);
 //   * the "carry"/"AI-driven" flag (+0x160) vs sub_1403ccaa0, firing action 2 when it changes;
-//   * the swim/fall state machine on the character controller's value v36 = sub_140685c30((TESObjectREFR*)(...)): thresholds 0.01 / 0.7 /
+//   * the swim/fall state machine on the character controller's value waterDepth = sub_140685c30((TESObjectREFR*)(...)): thresholds 0.01 / 0.7 /
 //     0.875 drive flags in +0xe8 / +0x204 / the process record (+0x218, +0x21c, +0x25c, +0x240), the drowning/splash
 //     sounds ("NPCHumanDrowning", "CWaterHumanoid"), the splash particle (sub_1404aeaf0) and fall/land actions;
 //   * finally the head-tracking part for movement-type 0x200000 and the bookkeeping at LABEL_121d.
@@ -2258,12 +2259,12 @@ void Actor::Update_14067a7e0(float dt) {
     AIProcess* rec;  // rbx / v3 = ((char*)this)[0xf8]
     Opaque_14067a7e0_cellObj* cellObj;  // rdi = vcall 0x380
     BSFaceGenAnimationData* ref;  // r12
-    unsigned char v7;
-    TESObjectWEAP* r13;
+    unsigned char isInCombat;
+    TESObjectWEAP* weapon;
     TESObjectCELL* process;  // [rbp-0x78]
-    SH h40, h50, h60, h70;
-    bhkCharacterController* r15;
-    float v36, v38, v49, fadj, zero;
+    SH attackHandle, h50, h60, h70;
+    bhkCharacterController* charController;
+    float waterDepth, v38, v49, fadj, zero;
     bool r13b, sil, bl, b1c0;
     bool dil;
     unsigned eax_;
@@ -2279,11 +2280,11 @@ void Actor::Update_14067a7e0(float dt) {
     cellObj = (Opaque_14067a7e0_cellObj*)((char* (*)(char*))vf(this, SlotOf(Actor, Get3D2)))((char*)this);
     ref = (BSFaceGenAnimationData*)((char* (*)(char*))vf(this, SlotOf(Actor, GetFaceGenAnimationData)))((char*)this);
     if (ref) _InterlockedIncrement((volatile long*)&ref->_refCount);
-    v7 = ((unsigned char (*)(char*))vf(this, SlotOf(Actor, IsInCombat)))((char*)this);
-    r13 = this->GetCurrentWeapon(0);
-    h40.id = 0xffffffffu;
-    h40.b = 0;
-    h40.x = 0;
+    isInCombat = ((unsigned char (*)(char*))vf(this, SlotOf(Actor, IsInCombat)))((char*)this);
+    weapon = this->GetCurrentWeapon(0);
+    attackHandle.id = 0xffffffffu;
+    attackHandle.b = 0;
+    attackHandle.x = 0;
     process = this->parentCell;
     if (!cellObj) goto L1270;
     if (!process) goto L1270;
@@ -2307,17 +2308,17 @@ void Actor::Update_14067a7e0(float dt) {
     Actor_SetTrespassing((char*)this);
     Actor_UpdateSprinting_b5520(this);
     rec = this->currentProcess;
-    r15 = 0;
+    charController = 0;
     if (!rec) goto L2e2;
-    r15 = AIProcess_GetCharController(rec);
-    if (!r15) goto L2e2;
+    charController = AIProcess_GetCharController(rec);
+    if (!charController) goto L2e2;
     if (((char*)this) != (char*)g_pPlayer) {
-        float v70[3];
-        v70[0] = 0.0f;
-        v70[1] = 0.0f;
-        v70[2] = 0.0f;
-        PlayerCamera_pInstance->GetCameraPosition(v70, 0, 0);
-        bhkCharacterController_UpdateDistanceToTarget(r15, v70, cellObj);
+        float cameraPos[3];
+        cameraPos[0] = 0.0f;
+        cameraPos[1] = 0.0f;
+        cameraPos[2] = 0.0f;
+        PlayerCamera_pInstance->GetCameraPosition(cameraPos, 0, 0);
+        bhkCharacterController_UpdateDistanceToTarget(charController, cameraPos, cellObj);
     }
     // L20b
     if (!Actor_IsAttacking_cb920((char*)this)) goto L2d1;
@@ -2341,9 +2342,9 @@ void Actor::Update_14067a7e0(float dt) {
                 grp = 0;
             }
         }
-        r15->stickyCollisions = 1;
-        if (grp != r15->stickyCollisionGroup) r15->numCollisions = 0;
-        r15->stickyCollisionGroup = grp;
+        charController->stickyCollisions = 1;
+        if (grp != charController->stickyCollisionGroup) charController->numCollisions = 0;
+        charController->stickyCollisionGroup = grp;
         if (rbx) {
             char* o = (char*)&rbx->unk20;
             int old = _InterlockedExchangeAdd((volatile long*)&((Struct_14067a7e0_o_b*)o)->unk08[0], -1);
@@ -2352,8 +2353,8 @@ void Actor::Update_14067a7e0(float dt) {
     }
     goto L2e2;
 L2d1:
-    r15->stickyCollisions = 0;
-    *(unsigned long long*)&r15->numCollisions = 0;
+    charController->stickyCollisions = 0;
+    *(unsigned long long*)&charController->numCollisions = 0;
 L2e2:
     rec = this->currentProcess;
     if (!rec) goto L358;
@@ -2374,50 +2375,50 @@ L33b:
     ref->ToggleCompositeEffect(1, 0);
 L358:
     if (((unsigned char (*)(char*, int))vf(this, SlotOf(Actor, IsDead)))((char*)this, 0)) goto L4af;
-    if (!r13) goto L4af;
-    if (r13->attackLoopSound == nullptr) goto L4af;
+    if (!weapon) goto L4af;
+    if (weapon->attackLoopSound == nullptr) goto L4af;
     if (!Actor_IsAttacking_cb920((char*)this)) goto L479;
     if (this->actorState1.lifeState & 0xe000000) goto L479;
     if (!Actor_IsAttacking_cb920((char*)this)) goto L4af;
     {
         char* list = (char*)&this->extraList;
-        ExtraDataList_GetWeaponAttackSound(list, &h40.id);
-        if (!BSSoundHandle_IsValid((int*)&h40)) {
+        ExtraDataList_GetWeaponAttackSound(list, &attackHandle.id);
+        if (!BSSoundHandle_IsValid((int*)&attackHandle)) {
             char* o = ((char* (*)(char*))vf(this, SlotOf(Actor, GetFireNode)))((char*)this);
             if (!o) o = ((char* (*)(char*))vf(this, SlotOf(Actor, Get3D2)))((char*)this);
-            BSISoundDescriptor* rbx2 = (BSISoundDescriptor*)((Struct_14067a7e0_attackLoopSound*)r13->attackLoopSound)->unk20;
-            BSAudioManager_GetSoundHandle((char*)BSAudioManager_GetSingleton_ca610(), &h40, (char*)rbx2, 0);
-            h40.b = 1;
-            BSSoundHandle_SetObjectToFollow((int*)&h40, (NiNode*)o);
-            BSSoundHandle_SetPosition_c99c0(&h40, this->data.location.x, this->data.location.y, this->data.location.z);
+            BSISoundDescriptor* rbx2 = (BSISoundDescriptor*)((Struct_14067a7e0_attackLoopSound*)weapon->attackLoopSound)->unk20;
+            BSAudioManager_GetSoundHandle((char*)BSAudioManager_GetSingleton_ca610(), &attackHandle, (char*)rbx2, 0);
+            attackHandle.b = 1;
+            BSSoundHandle_SetObjectToFollow((int*)&attackHandle, (NiNode*)o);
+            BSSoundHandle_SetPosition_c99c0(&attackHandle, this->data.location.x, this->data.location.y, this->data.location.z);
         } else {
-            if (!BSSoundHandle_IsPlaying(&h40)) BSSoundHandle_Play((int*)&h40);
+            if (!BSSoundHandle_IsPlaying(&attackHandle)) BSSoundHandle_Play((int*)&attackHandle);
         }
-        ExtraDataList_SetWeaponAttackSound(list, &h40);
+        ExtraDataList_SetWeaponAttackSound(list, &attackHandle);
     }
     goto L4af;
 L479: {
     char* list = (char*)&this->extraList;
-    ExtraDataList_GetWeaponAttackSound(list, &h40.id);
-    if (BSSoundHandle_IsPlaying(&h40)) BSSoundHandle_Stop(&h40);
-    ExtraDataList_SetWeaponAttackSound(list, &h40);
+    ExtraDataList_GetWeaponAttackSound(list, &attackHandle.id);
+    if (BSSoundHandle_IsPlaying(&attackHandle)) BSSoundHandle_Stop(&attackHandle);
+    ExtraDataList_SetWeaponAttackSound(list, &attackHandle);
 }
 L4af:
     dil = false;
     if (((char*)this) == (char*)g_pPlayer) goto L60c;
     {
         TESPackage* rec30 = 0;
-        AIProcess* r0 = this->currentProcess;
+        AIProcess* processRec = this->currentProcess;
         bool bll = false;
-        if (r0) rec30 = r0->GetPackageThatIsRunning();
-        if (v7) {
+        if (processRec) rec30 = processRec->GetPackageThatIsRunning();
+        if (isInCombat) {
             bll = this->combatController->forcedStance != 0;
         } else {
             if (rec30 && ((((unsigned char)rec30->packData.packType - 8) & 0xf7) == 0)) {
                 // skip
             } else {
-                AIProcess* r1 = this->currentProcess;
-                if (r1) AIProcess_GetAnimAction(r1, 1);
+                AIProcess* animProcess = this->currentProcess;
+                if (animProcess) AIProcess_GetAnimAction(animProcess, 1);
             }
             {
                 PackageProcedureNodeState* u = (PackageProcedureNodeState*)AIProcess_GetActorPackage(this->currentProcess);
@@ -2439,17 +2440,17 @@ L4af:
 L60c:
     sub_140724370(this->currentProcess, this);
     {
-        Struct_1406756b0_ownerSub* v34 = (Struct_1406756b0_ownerSub*)sub_1402e7560((char*)this);
-        if (v34 && v34->unk00) ShadowSceneNode_UpdateLight(g_pMainShadowSceneNode, (long long)v34->unk00);
+        Struct_1406756b0_ownerSub* lightOwner = (Struct_1406756b0_ownerSub*)sub_1402e7560((char*)this);
+        if (lightOwner && lightOwner->unk00) ShadowSceneNode_UpdateLight(g_pMainShadowSceneNode, (long long)lightOwner->unk00);
     }
     NiBlendTransformInterpolator_bsAlwaysBlend = 0;
-    if (!r15) goto L10da;
+    if (!charController) goto L10da;
     if (((Struct_14067a7e0_DAT_14219e5c0*)UI_pInstance)->unk160 > 0) goto L10da;
     if (((unsigned char (*)(char*, int))vf(this, SlotOf(Actor, IsDead)))((char*)this, 0)) goto L10da;
-    v36 = Actor_IsPointDeepUnderWater(this, this->data.location.z, process);
-    r13b = v36 >= kFloat_0p01_copy3;
-    sil = v36 >= kFloat_0p7;
-    bl = v36 >= kFloat_0p875;
+    waterDepth = Actor_IsPointDeepUnderWater(this, this->data.location.z, process);
+    r13b = waterDepth >= kFloat_0p01_copy3;
+    sil = waterDepth >= kFloat_0p7;
+    bl = waterDepth >= kFloat_0p875;
     v38 = sub_140421400(0x32);
     if ((this->boolBits >> 0x12) & 1) {
         b1c0 = false;
@@ -2458,9 +2459,9 @@ L60c:
         if (!r13b) b1c0 = false;
     }
     if (sil)
-        r15->flags |= 0x800000u;
+        charController->flags |= 0x800000u;
     else
-        r15->flags &= 0xff7fffffu;
+        charController->flags &= 0xff7fffffu;
     {
         unsigned e = this->boolFlags;
         unsigned oldTop = e >> 0x1f;
@@ -2494,29 +2495,29 @@ L7a8:
     zero = 0.0f;
     {
         float one = kFloat_1_copy10;
-        bool go114;  // al
-        if (v36 > zero) {
-            go114 = false;
+        bool skipBreath;  // al
+        if (waterDepth > zero) {
+            skipBreath = false;
             if (!bl)
-                go114 = true;
+                skipBreath = true;
             else if (((unsigned char (*)(char*))vf(&static_cast<MagicTarget&>(*this), SlotOf(MagicTarget, IsInvulnerable)))((char*)&static_cast<MagicTarget&>(*this)))
-                go114 = true;
+                skipBreath = true;
             else {
                 float w = ((float (*)(char*, int))vf(&static_cast<ActorValueOwner&>(*this), SlotOf(ActorValueOwner, GetActorValue)))((char*)&static_cast<ActorValueOwner&>(*this), 0x39);
-                if (fabsf(w) > kFloat_0p0001) go114 = true;
+                if (fabsf(w) > kFloat_0p0001) skipBreath = true;
             }
         } else {
             unsigned ecx = this->race->data.flags;
             if ((ecx >> 8) & 1)
-                go114 = true;
+                skipBreath = true;
             else if (!((ecx >> 6) & 1))
-                go114 = true;
+                skipBreath = true;
             else if ((ecx >> 7) & 1)
-                go114 = true;
+                skipBreath = true;
             else
-                go114 = false;
+                skipBreath = false;
         }
-        if (go114) {
+        if (skipBreath) {
             fadj = v38;
             goto L810;
         }
@@ -2563,10 +2564,10 @@ L7a8:
         }
         v49 = (v49 < v38) ? v49 : v38;  // minss
         {
-            float v6 = this->GetMovementSpeed_140692800((char*)2, 0);
+            float moveSpeed = this->GetMovementSpeed_140692800((char*)2, 0);
             float z = this->GetRelevantWaterHeight();
             z = z - this->data.location.z;
-            z = z / v6;
+            z = z / moveSpeed;
             z = z * kFloat_1p5;
             z = z + one;
             if (v49 >= z) {
@@ -2579,10 +2580,10 @@ L7a8:
             goto L810;
         }
         {
-            AIProcess* r0 = this->currentProcess;
-            if (r0) {
-                Struct_14067a7e0_r1* r1 = (Struct_14067a7e0_r1*)r0->GetPackageThatIsRunning();
-                if (r1 && r1->unk24 == 0x1d) {
+            AIProcess* processRec = this->currentProcess;
+            if (processRec) {
+                Struct_14067a7e0_r1* animProcess = (Struct_14067a7e0_r1*)processRec->GetPackageThatIsRunning();
+                if (animProcess && animProcess->unk24 == 0x1d) {
                     fadj = v49;
                     goto L810;
                 }
@@ -2615,24 +2616,24 @@ L810:
     }
     dil = false;
     if (((unsigned char (*)(char*))vf(this, SlotOf(Actor, Is3rdPersonVisible)))((char*)this))
-        *(unsigned int*)&r15->swimFloatHeight = 0x3fcccccdu;
+        *(unsigned int*)&charController->swimFloatHeight = 0x3fcccccdu;
     else
-        r15->swimFloatHeight = g_Actor_Update_7a7e0_float;
+        charController->swimFloatHeight = g_Actor_Update_7a7e0_float;
     {
-        bool v65 = ((bool (*)(char* a, char* b))ActorState_DoGetMoveModeBits)((char*)&static_cast<ActorState&>(*this), (char*)0x400);
-        char* st = (char*)&r15->context;
+        bool hasMoveMode = ((bool (*)(char* a, char* b))ActorState_DoGetMoveModeBits)((char*)&static_cast<ActorState&>(*this), (char*)0x400);
+        char* st = (char*)&charController->context;
         if (!sil) {
-            if (!v65 && hkpCharacterContext_getState(st) != 5) {
+            if (!hasMoveMode && hkpCharacterContext_getState(st) != 5) {
                 if (!b1c0) goto L106c;
-                if (kFloat_0p5_copy3 >= r15->fallTime) goto L106c;
+                if (kFloat_0p5_copy3 >= charController->fallTime) goto L106c;
                 {
-                    float w98 = r15->outVelocity.unk08;
-                    if (w98 >= kFloat_Neg1) goto L106c;
-                    float x6 = kFloat_1_copy10;
-                    if (w98 > kFloat_Neg50) {
-                        x6 = w98 * kFloat_Neg0p02;
-                        float sq = x6 * x6;
-                        x6 = x6 * sq;
+                    float fallVelocity = charController->outVelocity.unk08;
+                    if (fallVelocity >= kFloat_Neg1) goto L106c;
+                    float volumeScale = kFloat_1_copy10;
+                    if (fallVelocity > kFloat_Neg50) {
+                        volumeScale = fallVelocity * kFloat_Neg0p02;
+                        float sq = volumeScale * volumeScale;
+                        volumeScale = volumeScale * sq;
                     }
                     if (!((char* (*)(char*))vf(this, SlotOf(Actor, Get3D2)))((char*)this)) goto L106c;
                     h70.id = 0xffffffffu;
@@ -2642,7 +2643,7 @@ L810:
                     if (BSSoundHandle_IsPlaying(&h70)) goto L106c;
                     Struct_14067a7e0_rb* rb = (Struct_14067a7e0_rb*)&this->data.location;
                     BSSoundHandle_SetPosition_c99c0(&h70, *(float*)rb, rb->unk04, rb->unk08);
-                    BSSoundHandle_SetVolume(&h70, x6);
+                    BSSoundHandle_SetVolume(&h70, volumeScale);
                     BSSoundHandle_Play((int*)&h70);
                     TESObjectCELL* pr = process;
                     if (!pr->GetWaterType()) goto L106c;
@@ -2657,14 +2658,14 @@ L810:
                     {
                         float ang = GetRandomFloat01();
                         __m128 sc = sincosf_a8050(ang);
-                        float l0 = _mm_cvtss_f32(sc);
-                        float l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-                        mat[0] = l1;
-                        mat[1] = l0;
+                        float sinAngle = _mm_cvtss_f32(sc);
+                        float cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+                        mat[0] = cosAngle;
+                        mat[1] = sinAngle;
                         mat[2] = 0.0f;
-                        unsigned nb = *(unsigned*)&l0 ^ 0x80000000u;
+                        unsigned nb = *(unsigned*)&sinAngle ^ 0x80000000u;
                         mat[3] = *(float*)&nb;
-                        mat[4] = l1;
+                        mat[4] = cosAngle;
                         mat[5] = kVec4_0_0_0_1[0];
                         mat[6] = kVec4_0_0_0_1[1];
                         mat[7] = kVec4_0_0_0_1[2];
@@ -2679,26 +2680,26 @@ L810:
                 }
             }
             // Ldc2
-            if (!((r15->flags >> 8) & 1) && hkpCharacterContext_getState(st) != 2) {
+            if (!((charController->flags >> 8) & 1) && hkpCharacterContext_getState(st) != 2) {
                 if (r13b) goto L1076;
-                r15->wantState = 2;
+                charController->wantState = 2;
                 goto L10da;
             }
             // Ldf6
-            if (Actor_SetSwimming(this, 0) && hkpCharacterContext_getState(st) != 2) r15->wantState = 0;
+            if (Actor_SetSwimming(this, 0) && hkpCharacterContext_getState(st) != 2) charController->wantState = 0;
             {
                 AIProcess* rp = this->currentProcess;
-                void** a0 = (void**)rp->GetEquippedSlotIfType0x1f(0);
-                if (a0) {
-                    void** a1 = (void**)this->currentProcess->GetEquippedSlotIfType0x1f(0);
-                    this->AttachTorch((TESObjectLIGH*)*a1, 0);
+                void** equippedSlot = (void**)rp->GetEquippedSlotIfType0x1f(0);
+                if (equippedSlot) {
+                    void** equippedItem = (void**)this->currentProcess->GetEquippedSlotIfType0x1f(0);
+                    this->AttachTorch((TESObjectLIGH*)*equippedItem, 0);
                 }
             }
             {
-                void** a0 = (void**)this->currentProcess->GetEquippedSlotIfType0x1f(1);
-                if (a0) {
-                    void** a1 = (void**)this->currentProcess->GetEquippedSlotIfType0x1f(1);
-                    this->AttachTorch((TESObjectLIGH*)*a1, 1);
+                void** equippedSlot = (void**)this->currentProcess->GetEquippedSlotIfType0x1f(1);
+                if (equippedSlot) {
+                    void** equippedItem = (void**)this->currentProcess->GetEquippedSlotIfType0x1f(1);
+                    this->AttachTorch((TESObjectLIGH*)*equippedItem, 1);
                     this->ResetAIProcessFlags();
                     goto L106c;
                 }
@@ -2712,40 +2713,40 @@ L810:
             goto L106c;
         }
         // sil set
-        if (v65) {
-            if (hkpCharacterContext_getState(st) == 0) r15->wantState = 5;
-            *(unsigned int*)&r15->fallStartHeight = 0;
+        if (hasMoveMode) {
+            if (hkpCharacterContext_getState(st) == 0) charController->wantState = 5;
+            *(unsigned int*)&charController->fallStartHeight = 0;
         } else {
             Actor_SetSwimming(this, 1);
-            r15->wantState = 5;
+            charController->wantState = 5;
             this->RemoveTorch(1);
             this->RemoveTorch(0);
             this->ResetAIProcessFlags();
-            *(unsigned int*)&r15->fallStartHeight = 0;
+            *(unsigned int*)&charController->fallStartHeight = 0;
         }
         goto L106c;
     }
 Ledc:
     dil = true;
-    *(unsigned int*)&r15->swimFloatHeight = 0x3dcccccdu;
+    *(unsigned int*)&charController->swimFloatHeight = 0x3dcccccdu;
     {
-        char* st = (char*)&r15->context;
-        unsigned s5 = hkpCharacterContext_getState(st);
+        char* st = (char*)&charController->context;
+        unsigned contextState = hkpCharacterContext_getState(st);
         float mf = kFloat_NegMax;
-        if (s5 == 5 && this->loadedData->relevantWaterHeight == mf) {
+        if (contextState == 5 && this->loadedData->relevantWaterHeight == mf) {
             float c = g_tes->GetWaterHeight(&this->data.location, 0);
             this->loadedData->relevantWaterHeight = c;
         }
         if (!Actor_SetSwimming(this, sil)) goto L106c;
         this->ResetAIProcessFlags();
         if (hkpCharacterContext_getState(st) == 5 && !r13b) {
-            r15->wantState = 0;
+            charController->wantState = 0;
             *(unsigned*)&this->loadedData->relevantWaterHeight = 0xff7fffffu;
             goto L10da;
         }
         if (hkpCharacterContext_getState(st) == 5) goto L106c;
         if (!r13b) goto L10da;
-        if (!(kFloat_1_copy10 > r15->outVelocity.unk08)) goto L106c;
+        if (!(kFloat_1_copy10 > charController->outVelocity.unk08)) goto L106c;
         {
             float zz = this->GetRelevantWaterHeight();
             if (zz == mf) {
@@ -2753,7 +2754,7 @@ Ledc:
                 this->loadedData->relevantWaterHeight = c;
             }
         }
-        r15->wantState = 5;
+        charController->wantState = 5;
         {
             Struct_14067a7e0_sing* sing = (Struct_14067a7e0_sing*)BGSDefaultObjectManager_func();
             Opaque_14067a7e0_act3* act3 = (Opaque_14067a7e0_act3*)(sing->unkC2F ? sing->unk398 : 0);
@@ -2768,8 +2769,8 @@ L1076: {
     if (!o) goto L10da;
     if (!((unsigned char (*)(char*))vf(o, SlotOf(TESForm, GetDangerous)))(o)) goto L10da;  // class: GUESS (confidence: medium) (read, not recorded)
     float k = appTimer_2;
-    char* o30 = (char*)&((Struct_14067a7e0_o_b*)o)->unk30[0];
-    unsigned short cnt = ((unsigned short (*)(char*))vf(o30, SlotOf(TESFullName, GetFullNameLength)))(o30);  // class: GUESS (confidence: medium) (read, not recorded)
+    char* fullName = (char*)&((Struct_14067a7e0_o_b*)o)->unk30[0];
+    unsigned short cnt = ((unsigned short (*)(char*))vf(fullName, SlotOf(TESFullName, GetFullNameLength)))(fullName);  // class: GUESS (confidence: medium) (read, not recorded)
     float amt = (float)(int)(unsigned)cnt * k;
     if (!(amt > 0.0f)) goto L10da;
     this->DoDamage(amt, 0, 0);
@@ -2778,27 +2779,27 @@ L1076: {
 L10da:
     if ((this->actorState1.lifeState & 0x1e00000) != 0x200000) goto L11c0;
     {
-        float x6 = this->currentProcess->hourLastProcessed;
+        float volumeScale = this->currentProcess->hourLastProcessed;
         float cur = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance);
-        if (cur >= x6) {
-            cur = cur - x6;
-            x6 = cur;
+        if (cur >= volumeScale) {
+            cur = cur - volumeScale;
+            volumeScale = cur;
         } else {
-            x6 = x6 + kFloat_23;
-            x6 = x6 - cur;
+            volumeScale = volumeScale + kFloat_23;
+            volumeScale = volumeScale - cur;
         }
         float lim = Calendar_GetTimeScale(Calendar_pInstance) * kFloat_0p0025;
-        bool flag = lim > x6;
+        bool flag = lim > volumeScale;
         char* o = ((char* (*)(char*))vf(this, SlotOf(Actor, Get3D2)))((char*)this);
         if (o) {
             if (((void* (*)(char*))vf(o, SlotOf(NiObject, AsNode)))(o)) Actor_ClearPath(this);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         if (ref) {
             if (ref->dead == 0) {
-                AIProcess* r1 = this->currentProcess;
+                AIProcess* animProcess = this->currentProcess;
                 bool skip = false;
-                if (r1) {
-                    Struct_140672e30* hh = (Struct_140672e30*)AIProcess_GetSoundHandle(r1, 0);
+                if (animProcess) {
+                    Struct_140672e30* hh = (Struct_140672e30*)AIProcess_GetSoundHandle(animProcess, 0);
                     if (BSSoundHandle_IsValid((int*)hh)) skip = true;
                 }
                 if (!skip) ref->ToggleCompositeEffect(1, 0);
@@ -2948,6 +2949,7 @@ done:
 }
 
 // sub_140689370  name: Actor::Move  // src: COMMONLIB (vtable slot 0xc8: virtual bhkCharacterController* Move(float a_arg2, const NiPoint3& a_position))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140689370 -- (self, float dt, float* delta): apply a movement delta to an actor whose havok character-proxy
 // record (sub_140722110(self[0xf8]), "rec") exists.  Without self[0x68] the position is just pushed to the rec
 // (vfunc +0x18, pos * 0.0142875).  Otherwise: sanitise the delta (and self+0x48 rotation) with sub_140edbd10, gather
@@ -2969,13 +2971,13 @@ void* Actor::Move(float dt, float* moveDelta /* src: GUESS (medium) */) {
     Struct_140689370_rotPtr* rotPtr;  // src: GUESS (medium) this+0x48 rotation
     unsigned moveMode;  // src: GUESS (low) bits 0xe-0x12 of flags
     bool flagA, isPlayer, hasTarget, bl;  // src: GUESS (medium)
-    int v108;
+    int moveResult;
     unsigned eax_;
     char* rbx;
-    Struct_140689370_v31* v31;
+    Struct_140689370_v31* body;
     bhkRefObject* r8p;
     bool r14b;
-    bool v64;
+    bool inAirState;
 
     pos[0] = this->data.location.x;
     pos[1] = this->data.location.y;
@@ -3018,24 +3020,24 @@ Le6:
     if (rec) {
         char* o = ((char* (*)(char*))vf_140689370(rec, SlotOf(bhkCharacterController, GetBodyImpl)))((char*)rec);
         if (o) {
-            char* o2 = ((char* (*)(char*))vf_140689370(rec, SlotOf(bhkCharacterController, GetBodyImpl)))((char*)rec);
-            Struct_140689370_p* p = (Struct_140689370_p*)&((hkpEntity*)o2)->collidable.shape;
+            char* bodyEntity = ((char* (*)(char*))vf_140689370(rec, SlotOf(bhkCharacterController, GetBodyImpl)))((char*)rec);
+            Struct_140689370_p* p = (Struct_140689370_p*)&((hkpEntity*)bodyEntity)->collidable.shape;
             if (p->unk28 == 1) {
                 Opaque_140689370_t* t = (Opaque_140689370_t*)((char*)p + (long long)(signed char)p->unk20);
                 if (t) hasTarget = true;
             }
         }
     }
-    v108 = 1;
+    moveResult = 1;
     {
-        AIProcess* r0 = this->currentProcess;
-        if (r0) {
-            Struct_140689370_r12* r12 = (Struct_140689370_r12*)AIProcess_GetCharController(r0);
-            if (r12 && ((long long (*)(char*))vf_140689370(r12, SlotOf(bhkCharacterController, GetWorldImpl)))((char*)r12)) {  // class: GUESS (confidence: medium) (read, not recorded)
+        AIProcess* processRec = this->currentProcess;
+        if (processRec) {
+            Struct_140689370_r12* proxyController = (Struct_140689370_r12*)AIProcess_GetCharController(processRec);
+            if (proxyController && ((long long (*)(char*))vf_140689370(proxyController, SlotOf(bhkCharacterController, GetWorldImpl)))((char*)proxyController)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 Actor* ctx = this;  // [rbp-0x68] = (char*)this, passed as &ctx
-                char* base = r12->unk2F8;
+                char* base = proxyController->unk2F8;
                 if (base) {
-                    char* end = (char*)&((Struct_140689370_base_el*)base)[(unsigned long long)r12->unk2DC];
+                    char* end = (char*)&((Struct_140689370_base_el*)base)[(unsigned long long)proxyController->unk2DC];
                     Struct_140689370_it* it = (Struct_140689370_it*)base;
                     bool found = false;
                     while ((char*)it < end && !found) {
@@ -3054,7 +3056,7 @@ Le6:
             }
         }
     }
-    v108 = 1;
+    moveResult = 1;
     r14b = flagA;
     if (flagA) goto L394;
     if (!((unsigned char (*)(char*))vf_140689370(((Struct_140689370_this*)this)->unk38, SlotOf(IAnimationGraphManagerHolder, ShouldUpdateAnimation)))((char*)&static_cast<IAnimationGraphManagerHolder&>(*this))) goto L394;  // class: GUESS (confidence: medium) (read, not recorded)
@@ -3069,21 +3071,21 @@ Le6:
     if (((Struct_140689370_DAT_1431a5720*)VATS_pInstance)->unk20 == 4 && VATS_GetFirstQueuedCommand(VATS_pInstance)) rbx = ((Struct_140689370_DAT_1431a5720*)VATS_pInstance)->unk98;
     if (rbx == (char*)this) goto L394;
     eax_ = Actor_SnapToNavmeshAndUpdateController(this, pos, moveVel, moveMode);
-    v108 = eax_;
+    moveResult = eax_;
     if (eax_ != 1) goto L1052;
 
 L394:
     if (!rec) goto L5a8;
     {
-        v31 = (Struct_140689370_v31*)((char* (*)(char*))vf_140689370(rec, SlotOf(bhkCharacterController, GetBodyImpl)))((char*)rec);
-        *(char**)&vecBuf2[0] = (char*)v31;
-        if (!v31) goto L5a8;
-        Struct_140689370_p* p = (Struct_140689370_p*)&v31->unk20;
+        body = (Struct_140689370_v31*)((char* (*)(char*))vf_140689370(rec, SlotOf(bhkCharacterController, GetBodyImpl)))((char*)rec);
+        *(char**)&vecBuf2[0] = (char*)body;
+        if (!body) goto L5a8;
+        Struct_140689370_p* p = (Struct_140689370_p*)&body->unk20;
         if (p->unk28 == 1 && ((char*)p + (long long)(signed char)p->unk20) != 0) {
-            Struct_140689370_r14* r14 = (Struct_140689370_r14*)((Struct_140689370_rec*)rec)->unk340;
-            Struct_140689370_r12* r12 = (Struct_140689370_r12*)r14->unk10;
-            if (r12 && r12->unk28 == 0) {
-                Struct_140689370_a* a = (Struct_140689370_a*)((char* (*)(char*))vf_140689370(r14, SlotOf(bhkRigidBody, GetWorld1)))((char*)r14);  // class: GUESS (confidence: medium) (read, not recorded)
+            Struct_140689370_r14* rigidBody = (Struct_140689370_r14*)((Struct_140689370_rec*)rec)->unk340;
+            Struct_140689370_r12* proxyController = (Struct_140689370_r12*)rigidBody->unk10;
+            if (proxyController && proxyController->unk28 == 0) {
+                Struct_140689370_a* a = (Struct_140689370_a*)((char* (*)(char*))vf_140689370(rigidBody, SlotOf(bhkRigidBody, GetWorld1)))((char*)rigidBody);  // class: GUESS (confidence: medium) (read, not recorded)
                 Opaque_140689370_rcx0* rcx0 = (Opaque_140689370_rcx0*)(a ? a->unk430 : 0);
                 Struct_140689370_rbx2* rbx2;
                 if (rcx0) {
@@ -3095,37 +3097,37 @@ L394:
                     *(char**)&vecBuf[0] = 0;
                 }
                 *(int*)&vecBuf[2] = 1;
-                hkpCharacterRigidBody_setListener((char*)r12, (char*)((Struct_140689370_rec*)rec)->unk330);
+                hkpCharacterRigidBody_setListener((char*)proxyController, (char*)((Struct_140689370_rec*)rec)->unk330);
                 if (rbx2 && rbx2->unk430) bhkWorld_UnlockForWrite(rbx2->unk430);
                 {
-                    Struct_140689370_res* res = (Struct_140689370_res*)((r14->unk10) ? hkpCharacterRigidBody_getRigidBody(r14->unk10) : 0);
+                    Struct_140689370_res* res = (Struct_140689370_res*)((rigidBody->unk10) ? hkpCharacterRigidBody_getRigidBody(rigidBody->unk10) : 0);
                     Struct_140689370_a* h = res->unk10;
                     *(char**)&vecBuf[0] = (char*)h;
                     *(int*)&vecBuf[2] = 1;
                     if (h && h->unk430) bhkWorld_LockForWrite(h->unk430);
-                    hkpRigidBody* o1 = (hkpRigidBody*)((r14->unk10) ? hkpCharacterRigidBody_getRigidBody(r14->unk10) : 0);
-                    o1->Activate();
-                    ((void (*)(char*, void*))vf_140689370(&o1->motion, SlotOf(hkpMaxSizeMotion, setLinearVelocity)))((char*)&o1->motion, kVec4_Zero_copy2);
-                    char* o2 = (r14->unk10) ? hkpCharacterRigidBody_getRigidBody(r14->unk10) : 0;
-                    hkpEntity_Activate(o2);
-                    ((void (*)(char*, void*))(*(const hkpMotion_vtbl**)&((Struct_140403a50_unk08*)o2)->unk150)->setAngularVelocity)((char*)&((hkpEntity*)o2)->motion, kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
+                    hkpRigidBody* rigidEntity = (hkpRigidBody*)((rigidBody->unk10) ? hkpCharacterRigidBody_getRigidBody(rigidBody->unk10) : 0);
+                    rigidEntity->Activate();
+                    ((void (*)(char*, void*))vf_140689370(&rigidEntity->motion, SlotOf(hkpMaxSizeMotion, setLinearVelocity)))((char*)&rigidEntity->motion, kVec4_Zero_copy2);
+                    char* bodyEntity = (rigidBody->unk10) ? hkpCharacterRigidBody_getRigidBody(rigidBody->unk10) : 0;
+                    hkpEntity_Activate(bodyEntity);
+                    ((void (*)(char*, void*))(*(const hkpMotion_vtbl**)&((Struct_140403a50_unk08*)bodyEntity)->unk150)->setAngularVelocity)((char*)&((hkpEntity*)bodyEntity)->motion, kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (h && h->unk430) bhkWorld_UnlockForWrite(h->unk430);
                 }
                 // (retail reloads [rbp-0x60] below)
             }
         }
-        v31 = (Struct_140689370_v31*)*(char**)&vecBuf2[0];
+        body = (Struct_140689370_v31*)*(char**)&vecBuf2[0];
         rotPtr = (Struct_140689370_rotPtr*)&this->data.angle;
         r14b = flagA;
-        r8p = (bhkRefObject*)v31->unk18;
+        r8p = (bhkRefObject*)body->unk18;
         if (!r8p) goto L5a8;
         if (moveMode != 0) goto Lde7;
         if (!(rec->flags & 0x20000)) {
-            Struct_140689370_a48* a48 = (Struct_140689370_a48*)r8p->referencedObject;
-            Struct_140689370_a49* a49 = (Struct_140689370_a49*)(a48 ? (char*)&a48->unk20 : 0);
-            unsigned v50 = 0;
-            if (a48 && a49) v50 = a49->unk2C;
-            if ((v50 & 0x7f) == 0x1e && ((v50 >> 0xf) & 1)) bhkWorldObject_SetCollisionFilter(r8p, v50 & 0xffff7fffu);
+            Struct_140689370_a48* referencedObj = (Struct_140689370_a48*)r8p->referencedObject;
+            Struct_140689370_a49* objData = (Struct_140689370_a49*)(referencedObj ? (char*)&referencedObj->unk20 : 0);
+            unsigned filterInfo = 0;
+            if (referencedObj && objData) filterInfo = objData->unk2C;
+            if ((filterInfo & 0x7f) == 0x1e && ((filterInfo >> 0xf) & 1)) bhkWorldObject_SetCollisionFilter(r8p, filterInfo & 0xffff7fffu);
         }
         goto L5b1;
     }
@@ -3157,10 +3159,10 @@ L5b1:
     if (!bl) {
         char* o = ((char* (*)(char*))vf_140689370(this, SlotOf(Actor, Get3D2)))((char*)this);
         if (o) {
-            BSFadeNode* o28 = (BSFadeNode*)(((char* (*)(char*))vf_140689370(o, SlotOf(NiObject, AsFadeNode)))(o));  // class: GUESS (confidence: medium) (read, not recorded)
-            if (o28) {
+            BSFadeNode* fadeNode = (BSFadeNode*)(((char* (*)(char*))vf_140689370(o, SlotOf(NiObject, AsFadeNode)))(o));  // class: GUESS (confidence: medium) (read, not recorded)
+            if (fadeNode) {
                 NiCamera* arg = (NiCamera*)Main_WorldRootCamera();
-                sd.b = o28->ShouldUpdate(arg, kFloat_0p8_copy2);
+                sd.b = fadeNode->ShouldUpdate(arg, kFloat_0p8_copy2);
             }
             bl = isPlayer;
         }
@@ -3171,14 +3173,14 @@ L5b1:
         if ((ecx >> 0xb) & 1) {
             float ang = ((float (*)(char*, int))vf_140689370(this, SlotOf(Actor, GetHeading)))((char*)this, 0);
             __m128 sc = sincosf_a8050(ang);
-            float l0 = _mm_cvtss_f32(sc);
-            float l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-            float nl0 = -l0;
+            float sinAngle = _mm_cvtss_f32(sc);
+            float cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+            float negSin = -sinAngle;
             float z = moveVel[2];
             float x = moveVel[0];
             float y = moveVel[1];
-            float ny = (x * nl0) + (y * l1);
-            float nx = (l1 * x) + (y * l0);
+            float ny = (x * negSin) + (y * cosAngle);
+            float nx = (cosAngle * x) + (y * sinAngle);
             moveVel[0] = nx;
             moveVel[1] = ny;
             moveVel[2] = z;
@@ -3189,15 +3191,15 @@ L5b1:
             float gx = vecBuf[0] * K2;
             float gy = vecBuf[1] * K2;
             float gz = vecBuf[2] * K2;
-            float x2 = pos[0] - gx;
-            float y2 = pos[1] - gy;
-            float z2 = pos[2] - gz;
-            moveVel[0] = x2;
-            moveVel[1] = y2;
-            moveVel[2] = z2;
-            sd.vel[0] = (l1 * x2) + (y2 * nl0);
-            sd.vel[1] = (y2 * l1) + (l0 * x2);
-            sd.vel[2] = z2;
+            float deltaX = pos[0] - gx;
+            float deltaY = pos[1] - gy;
+            float deltaZ = pos[2] - gz;
+            moveVel[0] = deltaX;
+            moveVel[1] = deltaY;
+            moveVel[2] = deltaZ;
+            sd.vel[0] = (cosAngle * deltaX) + (deltaY * negSin);
+            sd.vel[1] = (deltaY * cosAngle) + (sinAngle * deltaX);
+            sd.vel[2] = deltaZ;
             ecx = rec->flags;
         }
         if (ecx & 0x6000000) {
@@ -3219,13 +3221,13 @@ L5b1:
         }
         {
             unsigned st = hkpCharacterContext_getState((char*)&rec->context);
-            v64 = (st == 2) || (hkpCharacterContext_getState((char*)&rec->context) == 1) || ((int)rec->wantState == 1);
+            inAirState = (st == 2) || (hkpCharacterContext_getState((char*)&rec->context) == 1) || ((int)rec->wantState == 1);
         }
         {
-            float z98 = rec->outVelocity.unk08;
-            float x6 = z98 * K2;
-            v108 = rec->Move((char*)&sd);
-            if (v64) {
+            float fallSpeed = rec->outVelocity.unk08;
+            float scaledFall = fallSpeed * K2;
+            moveResult = rec->Move((char*)&sd);
+            if (inAirState) {
                 if (hkpCharacterContext_getState((char*)&rec->context) == 2 || hkpCharacterContext_getState((char*)&rec->context) == 1) {
                     // L9c6
                     if (rec->outVelocity.unk08 * K2 > 0.0f) goto La9c;
@@ -3234,17 +3236,17 @@ L5b1:
                         goto La9c;
                     }
                     Struct_140689370_sing* sing = (Struct_140689370_sing*)BGSDefaultObjectManager_func();
-                    void* a9 = sing->unkBF9 ? sing->unk1E8 : 0;
-                    ActionInput_ctor(act, 2, this, a9, 0);
+                    void* defaultAction = sing->unkBF9 ? sing->unk1E8 : 0;
+                    ActionInput_ctor(act, 2, this, defaultAction, 0);
                 } else {
-                    IAnimationGraphManagerHolder_SetGraphVariable(&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)), &FixedStrings_GetSingleton()->velocityZ, x6);
+                    IAnimationGraphManagerHolder_SetGraphVariable(&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this)), &FixedStrings_GetSingleton()->velocityZ, scaledFall);
                     if (((char*)this) == TESObjectREFR_pPlayerRefr) {
                         PlayerControls_DoAction(PlayerControls_pInstance, 0x3a, 2);
                         goto La9c;
                     }
                     Struct_140689370_sing* sing = (Struct_140689370_sing*)BGSDefaultObjectManager_func();
-                    void* a9 = sing->unkBFA ? sing->unk1F0 : 0;
-                    ActionInput_ctor(act, 2, this, a9, 0);
+                    void* defaultAction = sing->unkBFA ? sing->unk1F0 : 0;
+                    ActionInput_ctor(act, 2, this, defaultAction, 0);
                 }
                 ActionOutput_ctor((char*)&((Struct_140689370_act*)act)->unk28[0]);
                 ((Struct_140689370_act*)act)->unk58 = 0;
@@ -3272,8 +3274,8 @@ L5b1:
 
 Lb29: {
     float K2 = kFloat_69p99125;
-    unsigned v72 = rec->flags;
-    if ((v72 >> 5) & 1) {
+    unsigned recFlags = rec->flags;
+    if ((recFlags >> 5) & 1) {
         vecBuf[0] = 0.0f;
         vecBuf[1] = 0.0f;
         vecBuf[2] = 0.0f;
@@ -3286,9 +3288,9 @@ Lb29: {
         h = h * kFloat_2_copy2;
         vecBuf[2] = vecBuf[2] + h;
         ((void (*)(char*, float*, unsigned char))(*(const Actor_vtbl**)this)->SetPosition)((char*)this, vecBuf, 1);  // class: GUESS (confidence: medium) (read, not recorded)
-        v72 = rec->flags;
+        recFlags = rec->flags;
     }
-    if ((v72 >> 0xb) & 1) goto L169;
+    if ((recFlags >> 0xb) & 1) goto L169;
     ((void (*)(char*, float*, unsigned char))(*(const bhkCharacterController_vtbl**)rec)->GetPositionImpl)((char*)rec, vecBuf, 1);  // class: GUESS (confidence: medium) (read, not recorded)
     pos[0] = vecBuf[0] * K2;
     pos[1] = vecBuf[1] * K2;
@@ -3304,10 +3306,10 @@ Lb29: {
         if ((g_tes)->interiorCell != nullptr) goto L169;
         if ((rec->flags >> 8) & 1) goto L169;
         if (outb != 0) goto L169;
-        float f116 = 0.0f;
-        (g_tes)->GetLandHeight(pos, (unsigned*)&f116);
-        if (f116 - pos[2] > kFloat_30) {
-            pos[2] = f116;
+        float landHeight = 0.0f;
+        (g_tes)->GetLandHeight(pos, (unsigned*)&landHeight);
+        if (landHeight - pos[2] > kFloat_30) {
+            pos[2] = landHeight;
             ((void (*)(char*, float*, unsigned char))(*(const Actor_vtbl**)this)->SetPosition)((char*)this, pos, 1);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
@@ -3317,12 +3319,12 @@ Lb29: {
 Ld2c: {
     float ang = ((float (*)(char*, int))vf_140689370(this, SlotOf(Actor, GetHeading)))((char*)this, 0);
     __m128 sc = sincosf_a8050(ang);
-    float l0 = _mm_cvtss_f32(sc);
-    float l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+    float sinAngle = _mm_cvtss_f32(sc);
+    float cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
     float y = moveVel[1];
     float x = moveVel[0];
-    float nx = (y * l0) + (l1 * x);
-    float ny = ((-l0) * x) + (y * l1);
+    float nx = (y * sinAngle) + (cosAngle * x);
+    float ny = ((-sinAngle) * x) + (y * cosAngle);
     float z = moveVel[2];
     moveVel[0] = nx;
     moveVel[1] = ny;
@@ -3340,12 +3342,12 @@ Lde7: {
     if (al_ && !r14b) {
         float ang = ((float (*)(char*, int))vf_140689370(this, SlotOf(Actor, GetHeading)))((char*)this, 0);
         __m128 sc = sincosf_a8050(ang);
-        float l0 = _mm_cvtss_f32(sc);
-        float l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+        float sinAngle = _mm_cvtss_f32(sc);
+        float cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         float y = moveVel[1];
         float x = moveVel[0];
-        float nx = (y * l0) + (l1 * x);
-        float ny = ((-l0) * x) + (y * l1);
+        float nx = (y * sinAngle) + (cosAngle * x);
+        float ny = ((-sinAngle) * x) + (y * cosAngle);
         float z = moveVel[2];
         moveVel[0] = nx;
         moveVel[1] = ny;
@@ -3374,12 +3376,12 @@ Lde7: {
     {
         float ang = ((float (*)(char*, int))vf_140689370(this, SlotOf(Actor, GetHeading)))((char*)this, 0);
         __m128 sc = sincosf_a8050(ang);
-        float l0 = _mm_cvtss_f32(sc);
-        float l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+        float sinAngle = _mm_cvtss_f32(sc);
+        float cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         float y = moveVel[1];
         float x = moveVel[0];
-        float nx = (y * l0) + (l1 * x);
-        float ny = ((-l0) * x) + (y * l1);
+        float nx = (y * sinAngle) + (cosAngle * x);
+        float ny = ((-sinAngle) * x) + (y * cosAngle);
         float z = moveVel[2];
         moveVel[0] = nx;
         moveVel[1] = ny;
@@ -3393,12 +3395,12 @@ Lde7: {
     {
         float a = this->data.angle.z * kFloat_Neg0p5;
         __m128 sc = sincosf_a8050(a);
-        float l0 = _mm_cvtss_f32(sc);
-        float l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+        float sinAngle = _mm_cvtss_f32(sc);
+        float cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         vecBuf[0] = 0.0f;
         vecBuf[1] = 0.0f;
-        vecBuf[2] = l0;
-        vecBuf[3] = l1;
+        vecBuf[2] = sinAngle;
+        vecBuf[3] = cosAngle;
         bhkCharacterController_ApplyRotation(rec, vecBuf);
     }
     vecBuf2[0] = pos[0] * kFloat_0p0142875;
@@ -3409,7 +3411,7 @@ Lde7: {
 }
 
 L169:
-    eax_ = v108;
+    eax_ = moveResult;
     if (eax_ == 1) goto L172;
 L1052:
     if (!hasTarget) return rec;
@@ -4902,24 +4904,25 @@ unsigned int Actor::MoveToMiddleHigh() {
 }
 
 // sub_14069a5a0  name: Actor::FinishLoadGame  // src: COMMONLIB (vtable slot 0x11: void FinishLoadGame(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14069a5a0: Actor post-load fixup (FinishLoadGame-like); reconstructed from retail asm
 void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     SKD_FN(14069a5a0);
-    BGSLoadFormBuffer* a2 = a2__p;
-    Struct_14069a5a0_a1* a1 = (Struct_14069a5a0_a1*)this;
-    Actor* const self_ = (Actor*)a1;
-    ((TESObjectREFR*)a1)->TESObjectREFR::FinishLoadGame(a2);
+    BGSLoadFormBuffer* loadBuffer = a2__p;
+    Struct_14069a5a0_a1* actorRef = (Struct_14069a5a0_a1*)this;
+    Actor* const self_ = (Actor*)actorRef;
+    ((TESObjectREFR*)actorRef)->TESObjectREFR::FinishLoadGame(loadBuffer);
     MagicUtilities::CleanupOrphanedModifiers(self_);
 
     AIProcess* proc = self_->currentProcess;
     if (proc) {
-        proc->FinishLoadGame(a2);
+        proc->FinishLoadGame(loadBuffer);
         if ((self_->formFlags & 0x820) != 0) {
             AIProcess* p = self_->currentProcess;
             int idx = p ? (int)p->processLevel : -1;
             uint32_t handle;
             if ((self_->_refCount & 0x3FF) != 0) {
-                BSPointerHandleManager_GetHandle(&handle, (TESObjectREFR*)a1);
+                BSPointerHandleManager_GetHandle(&handle, (TESObjectREFR*)actorRef);
             } else {
                 handle = (BSUntypedPointerHandle_16_10_hNull);
             }
@@ -4930,32 +4933,32 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                 operator_delete_sized(toDel, 0x140);
             }
             self_->currentProcess = nullptr;
-        } else if (!TESObjectREFR_Get3D2(self_) && (char*)a1 != (char*)g_pPlayer) {
+        } else if (!TESObjectREFR_Get3D2(self_) && (char*)actorRef != (char*)g_pPlayer) {
             AIProcess* p = self_->currentProcess;
             if (p) {
                 uint8_t lvl = p->processLevel;
                 if (lvl == 0 || lvl == 1) {
-                    unsigned actorState = Actor_GetDesiredProcessLevel((Actor*)a1);  // src: GUESS (low)
+                    unsigned actorState = Actor_GetDesiredProcessLevel((Actor*)actorRef);  // src: GUESS (low)
                     if (actorState - 2 <= 1) {
                         if ((pSaveLoadGame->globalFlags >> 1) & 1) {
-                            char* vtbl = a1->unk00;
+                            char* vtbl = actorRef->unk00;
                             if (actorState == 2) {
-                                ((Actor*)a1)->MovetoMiddleLow();
+                                ((Actor*)actorRef)->MovetoMiddleLow();
                             } else {
-                                ((Actor*)a1)->MovetoLow();
+                                ((Actor*)actorRef)->MovetoLow();
                             }
                             float t = Calendar_GetHour((const Struct_140645ef0*)Calendar_pInstance) - kFloat_0p5_copy3;
                             self_->currentProcess->hourLastProcessed = t;
                             ProcessLists_pInstance->RemoveActorFromTempChangeList(self_);
                         } else {
-                            ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, (Actor*)a1);
+                            ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, (Actor*)actorRef);
                         }
                     }
                 }
             }
         }
 
-        if ((a1->unkC8 & 0x3C000) == 0x1C000) {
+        if ((actorRef->unkC8 & 0x3C000) == 0x1C000) {
             char* p = (char*)self_->currentProcess;
             uint32_t flg = self_->boolFlags;
             if (p && ((flg >> 8) & 1)) {
@@ -4970,7 +4973,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         }
     }
 
-    if (!((self_->boolBits >> 8) & 1) && !ExtraDataList_GetExtraDataByType((char*)&a1->unk70)) {
+    if (!((self_->boolBits >> 8) & 1) && !ExtraDataList_GetExtraDataByType((char*)&actorRef->unk70)) {
         TESForm* form = (TESForm*)TESForm_GetFormByNumericID(self_->formID);
         if (form) {
             Struct_14069a5a0_actor* actor = (Struct_14069a5a0_actor*)((form->formType == FormType::kActorCharacter) ? ((char*)form) : nullptr);
@@ -4988,15 +4991,15 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     if ((pSaveLoadGame->globalFlags >> 1) & 1) {
         if ((self_->formFlags & 0x820) == 0) {
-            unsigned actorState = Actor_GetDesiredProcessLevel((Actor*)a1);  // src: GUESS (low)
+            unsigned actorState = Actor_GetDesiredProcessLevel((Actor*)actorRef);  // src: GUESS (low)
             Actor_ChangeProcessLevel_88ba0(self_, actorState);
         }
     } else if ((*(uint8_t*)&ProcessLists_pInstance->updateActorsInPlayerCell) != 0) {
         self_->boolFlags |= 0x10000000;
     }
 
-    if (!((pSaveLoadGame->globalFlags >> 1) & 1) && (a1->unkC8 & 0x1E00000) == 0x800000) {
-        ((Actor*)a1)->SetLifeState(2);
+    if (!((pSaveLoadGame->globalFlags >> 1) & 1) && (actorRef->unkC8 & 0x1E00000) == 0x800000) {
+        ((Actor*)actorRef)->SetLifeState(2);
     }
 
     if (self_->IsDead(true)) {
@@ -5004,16 +5007,16 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     }
 
     bool needsAnimCleanup = false;  // src: GUESS (low)
-    if (!((a2->changeFlags >> 2) & 1)) {
-        if (self_->IsDead(true) || (a1->unkC8 & 0x1E00000) == 0x200000) {
+    if (!((loadBuffer->changeFlags >> 2) & 1)) {
+        if (self_->IsDead(true) || (actorRef->unkC8 & 0x1E00000) == 0x200000) {
             needsAnimCleanup = true;
         }
     }
 
     bhkCharacterController* charCtrl = (bhkCharacterController*)(self_->currentProcess ? (char*)AIProcess_GetCharController(self_->currentProcess) : nullptr);
     if (needsAnimCleanup) {
-        TESBoundObject* p40 = self_->data.objectReference;
-        if ((p40 && TESForm_TestFormFlags_b0080((char*)p40)) || TESObjectREFR_GetEditorDead(self_)) {
+        TESBoundObject* baseObject = self_->data.objectReference;
+        if ((baseObject && TESForm_TestFormFlags_b0080((char*)baseObject)) || TESObjectREFR_GetEditorDead(self_)) {
             if (charCtrl) {
                 *(uint64_t*)&charCtrl->pitchAngle = 0;
             }
@@ -5026,82 +5029,82 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     if (root3D) {
         if (needsAnimCleanup) {
-            bhkRagdollPenetrationUtil* v121 = nullptr;
+            bhkRagdollPenetrationUtil* penetrationUtil = nullptr;
             char* p = (char*)self_->currentProcess;
             if (p) {
-                bool ok = AIProcess_GetRagdollPenetrationUtil(p, (void**)&v121);
-                AIProcess* p2 = self_->currentProcess;
+                bool ok = AIProcess_GetRagdollPenetrationUtil(p, (void**)&penetrationUtil);
+                AIProcess* procCopy = self_->currentProcess;
                 if (ok) {
-                    uint32_t v29 = 0;
-                    if (p2) {
-                        bhkCharacterController* cc = AIProcess_GetCharController(p2);
+                    uint32_t filterInfo = 0;
+                    if (procCopy) {
+                        bhkCharacterController* cc = AIProcess_GetCharController(procCopy);
                         if (cc) {
-                            ((void (*)(void*, uint32_t*))(*(bhkCharacterController_vtbl**)cc)->GetCollisionFilterInfo)(cc, &v29);
+                            ((void (*)(void*, uint32_t*))(*(bhkCharacterController_vtbl**)cc)->GetCollisionFilterInfo)(cc, &filterInfo);
                         }
                     }
-                    v121->Initialize((BSFadeNode*)root3D, v29 >> 16);
+                    penetrationUtil->Initialize((BSFadeNode*)root3D, filterInfo >> 16);
                 }
             }
-            ReleaseRef(v121);
+            ReleaseRef(penetrationUtil);
         }
 
-        long long* ex = (long long*)((BaseExtraList*)&a1->unk70)->GetExtraByType(0x98);
+        long long* ex = (long long*)((BaseExtraList*)&actorRef->unk70)->GetExtraByType(0x98);
         if (ex) {
             ExtraAttachedArrows3D_FinishLoadGame((char*)ex, (unsigned long long)root3D);
         }
 
-        uint8_t v113[2];
-        v113[0] = 0;
-        v113[1] = ((Actor*)a1)->ShouldBeRagdolled();
-        sub_1406b7f70(&a1->unk38, v113);
+        uint8_t ragdollFlags[2];
+        ragdollFlags[0] = 0;
+        ragdollFlags[1] = ((Actor*)actorRef)->ShouldBeRagdolled();
+        sub_1406b7f70(&actorRef->unk38, ragdollFlags);
 
-        u64 v125 = 0;
-        NiAVObject_Update((NiAVObject*)root3D, &v125);
+        u64 updateData = 0;
+        NiAVObject_Update((NiAVObject*)root3D, &updateData);
 
         if (needsAnimCleanup) {
-            unsigned char v146 = 0;
-            Struct_14069a5a0_v122* v122 = nullptr;
-            if ((*(bool (**)(char*, char**))(a1->unk38 + 0x10))((char*)&a1->unk38, (char**)&v122)) {
+            unsigned char syncResult = 0;
+            Struct_14069a5a0_v122* syncList = nullptr;
+            if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&syncList)) {
                 unsigned oldTag = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x3A;
                 {
-                    SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&v122->unkA0);
+                    SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&syncList->unkA0);
                     int res = 1;
-                    for (uint32_t i = 0; i < v122->unk50; ++i) {
+                    for (uint32_t i = 0; i < syncList->unk50; ++i) {
                         if (res != 1) break;
-                        char* arr = v122->unk40 < 0 ? (char*)&v122->unk48 : (char*)v122->unk48;
-                        res = AnimationSystemUtils_SyncFromTargetFunctor_call(&v146, (long long*)(arr + i * 8));
+                        char* arr = syncList->unk40 < 0 ? (char*)&syncList->unk48 : (char*)syncList->unk48;
+                        res = AnimationSystemUtils_SyncFromTargetFunctor_call(&syncResult, (long long*)(arr + i * 8));
                     }
                 }
                 core1_tlsAllocTag = oldTag;
             }
-            ReleaseRef(v122);
+            ReleaseRef(syncList);
 
-            unsigned char v109 = 0;
-            Struct_14069a5a0_v122* v123 = nullptr;
-            if ((*(bool (**)(char*, char**))(a1->unk38 + 0x10))((char*)&a1->unk38, (char**)&v123)) {
+            unsigned char resetResult = 0;
+            Struct_14069a5a0_v122* resetList = nullptr;
+            if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&resetList)) {
                 unsigned oldTag = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x3A;
                 {
-                    SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&v123->unkA0);
+                    SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&resetList->unkA0);
                     int res = 1;
-                    for (uint32_t i = 0; i < v123->unk50; ++i) {
+                    for (uint32_t i = 0; i < resetList->unk50; ++i) {
                         if (res != 1) break;
-                        char* arr = v123->unk40 < 0 ? (char*)&v123->unk48 : (char*)v123->unk48;
-                        res = RagdollSystemUtils_ResetRagdollFunctor_call(&v109, (long long*)(arr + i * 8));
+                        char* arr = resetList->unk40 < 0 ? (char*)&resetList->unk48 : (char*)resetList->unk48;
+                        res = RagdollSystemUtils_ResetRagdollFunctor_call(&resetResult, (long long*)(arr + i * 8));
                     }
                 }
                 core1_tlsAllocTag = oldTag;
             }
-            ReleaseRef(v123);
+            ReleaseRef(resetList);
 
-            Actor_UpdateHavokTransforms((Actor*)a1);
+            Actor_UpdateHavokTransforms((Actor*)actorRef);
         }
 
-        if ((a1->unkC8 & 0xF0000000u) >= 0x90000000u) {
-            char* vtbl = a1->unk00;
-            Struct_1401944d0* arg = (Struct_1401944d0*)((TESObjectREFR*)a1)->GetBiped2();
-            (*(void (**)(char*, void*))(vtbl + 0x668))((char*)a1, arg);
+        if ((actorRef->unkC8 & 0xF0000000u) >= 0x90000000u) {
+            char* vtbl = actorRef->unk00;
+            Struct_1401944d0* arg = (Struct_1401944d0*)((TESObjectREFR*)actorRef)->GetBiped2();
+            (*(void (**)(char*, void*))(vtbl + 0x668))((char*)actorRef, arg);
         }
     }
 
@@ -5140,12 +5143,12 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         if (world) {
             TESRace* race = self_->race;
             bool raceFlag = race ? (((race->data.flags >> 18) & 1) != 0) : false;  // src: GUESS (low)
-            char inRagdollState = ((Actor*)a1)->ShouldBeRagdolled();  // src: GUESS (medium)
+            char inRagdollState = ((Actor*)actorRef)->ShouldBeRagdolled();  // src: GUESS (medium)
             bool doAdd = false;
             bool passWorld = true;
-            uint32_t bodyFlags = a1->unkC8 & 0x3C000;  // src: GUESS (low)
+            uint32_t bodyFlags = actorRef->unkC8 & 0x3C000;  // src: GUESS (low)
 
-            if (bodyFlags || ((a1->unkCC >> 4) & 1) || (a1->unkC8 & 0xE000000) == 0xC000000) {
+            if (bodyFlags || ((actorRef->unkCC >> 4) & 1) || (actorRef->unkC8 & 0xE000000) == 0xC000000) {
                 passWorld = true;
                 doAdd = true;
             } else if (raceFlag) {
@@ -5162,20 +5165,20 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
             }
 
             if (root3D) {
-                uint32_t v59;
+                uint32_t collisionLayer;
                 if (inRagdollState) {
-                    v59 = 0x20;
+                    collisionLayer = 0x20;
                 } else if (bodyFlags || raceFlag) {
-                    v59 = 0x21;
+                    collisionLayer = 0x21;
                 } else {
-                    v59 = 8;
+                    collisionLayer = 8;
                 }
-                int v60 = inRagdollState ? 1 : 4;
-                NiNode* v128 = nullptr;
+                int motionType = inRagdollState ? 1 : 4;
+                NiNode* damageNode = nullptr;
 
                 if (self_->currentProcess && self_->IsLimbGone(1)) {
-                    v128 = (NiNode*)AIProcess_GetDamageNode(self_->currentProcess, 1);
-                    bhkNiCollisionObject* node = ((NiAVObject*)v128)->GetBhkCollisionObject();
+                    damageNode = (NiNode*)AIProcess_GetDamageNode(self_->currentProcess, 1);
+                    bhkNiCollisionObject* node = ((NiAVObject*)damageNode)->GetBhkCollisionObject();
                     if (node) {
                         uint16_t flg = *(uint16_t*)&node->flags;
                         uint8_t oldBit = (uint8_t)flg >> 3;
@@ -5189,59 +5192,59 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
                     }
                 }
 
-                bhkUtilFunctions_SetLayer(root3D, v59);
-                bhkWorld_SetMotion(root3D, v60, 1, 0, 1);
+                bhkUtilFunctions_SetLayer(root3D, collisionLayer);
+                bhkWorld_SetMotion(root3D, motionType, 1, 0, 1);
 
                 if (doAdd) {
-                    uint32_t v68 = world->addBatchDepth;
-                    if (!v68) bhkWorld_IncRefCount((char*)world);
+                    uint32_t batchDepth = world->addBatchDepth;
+                    if (!batchDepth) bhkWorld_IncRefCount((char*)world);
                     ((void (*)(char*, char*, uint32_t, uint8_t, uint32_t, uint8_t))(*(const bhkWorld_vtbl**)(world))->AddObjects)((char*)world, root3D, 1, 1, 0, 0);
                     world->DecRefCount(0);
-                    if (v68) bhkWorld_IncRefCount((char*)world);
+                    if (batchDepth) bhkWorld_IncRefCount((char*)world);
 
-                    if (v59 == 0x20) {
+                    if (collisionLayer == 0x20) {
                         if (!self_->IsDead(true)) {
                             struct {
                                 uint32_t a;
                                 uint8_t b;
                             } v126 = {4, 0};
-                            sub_1406b7b30(&a1->unk38, &v126.a);
-                            uint8_t v110 = 0;
-                            sub_1406b7d50((void**)&a1->unk38, &v110);
+                            sub_1406b7b30(&actorRef->unk38, &v126.a);
+                            uint8_t limbFlag = 0;
+                            sub_1406b7d50((void**)&actorRef->unk38, &limbFlag);
                         }
-                        if (!v68) bhkWorld_IncRefCount((char*)world);
+                        if (!batchDepth) bhkWorld_IncRefCount((char*)world);
                         NiAVObject_UpdateRigidConstraints(root3D, self_->boolBits >> 31, 1, 1);
                         world->DecRefCount(0);
-                        if (v68) bhkWorld_IncRefCount((char*)world);
+                        if (batchDepth) bhkWorld_IncRefCount((char*)world);
 
-                        uint8_t v111 = 0;
-                        sub_1406b8190(&a1->unk38, &v111);
+                        uint8_t cleanupFlag = 0;
+                        sub_1406b8190(&actorRef->unk38, &cleanupFlag);
 
-                        char v112 = 0;
-                        Struct_14069a5a0_v122* v143 = nullptr;
-                        if ((*(bool (**)(char*, char**))(a1->unk38 + 0x10))((char*)&a1->unk38, (char**)&v143)) {
+                        char constraintFlag = 0;
+                        Struct_14069a5a0_v122* constraintList = nullptr;
+                        if ((*(bool (**)(char*, char**))(actorRef->unk38 + 0x10))((char*)&actorRef->unk38, (char**)&constraintList)) {
                             unsigned oldTag = core1_tlsAllocTag;
                             core1_tlsAllocTag = 0x3A;
                             {
-                                SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&v143->unkA0);
+                                SpinLockGuard_14069a5a0 guard((volatile unsigned long*)&constraintList->unkA0);
                                 int res = 1;
-                                for (uint32_t i = 0; i < v143->unk50; ++i) {
+                                for (uint32_t i = 0; i < constraintList->unk50; ++i) {
                                     if (res != 1) break;
-                                    char* arr = v143->unk40 < 0 ? (char*)&v143->unk48 : (char*)v143->unk48;
-                                    res = sub_1405561d0(&v112, (void**)(arr + i * 8));
+                                    char* arr = constraintList->unk40 < 0 ? (char*)&constraintList->unk48 : (char*)constraintList->unk48;
+                                    res = sub_1405561d0(&constraintFlag, (void**)(arr + i * 8));
                                 }
                             }
                             core1_tlsAllocTag = oldTag;
                         }
-                        ReleaseRef(v143);
+                        ReleaseRef(constraintList);
                     }
                 } else {
                     bhkWorld_RemoveObjects(root3D, 1, 0);
                 }
 
-                if (v128) {
-                    bhkWorld::SetMotion(v128, 1, 1, 1, 1);
-                    bhkUtilFunctions_SetLayerAndSync(v128, 0x20, 1);
+                if (damageNode) {
+                    bhkWorld::SetMotion(damageNode, 1, 1, 1, 1);
+                    bhkUtilFunctions_SetLayerAndSync(damageNode, 0x20, 1);
                 }
             }
 
@@ -5253,8 +5256,8 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     self_->UpdateAlpha();
 
-    uint32_t c8 = a1->unkC8;
-    if ((c8 & 0x3C000) == 0x1C000 || (c8 & 0x1E00000) == 0x600000 || self_->IsDead(false)) {
+    uint32_t actorFlags = actorRef->unkC8;
+    if ((actorFlags & 0x3C000) == 0x1C000 || (actorFlags & 0x1E00000) == 0x600000 || self_->IsDead(false)) {
         BSFaceGenAnimationData* fg = self_->GetFaceGenAnimationData();
         if (fg) {
             fg->ToggleCompositeEffect(1, 1);
@@ -5262,18 +5265,18 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     }
 
     if (self_->criticalStage != 0) {
-        ((Actor*)a1)->ApplyCriticalStage();
+        ((Actor*)actorRef)->ApplyCriticalStage();
     }
-    ((Actor*)a1)->UpdateCombatData();
+    ((Actor*)actorRef)->UpdateCombatData();
     Actor_UpdateDismemberedLimbVel(self_);
 
-    CombatController* p160 = self_->combatController;
-    if (p160) {
-        CombatController_FinishLoadGame(p160, a2);
+    CombatController* combatCtrl = self_->combatController;
+    if (combatCtrl) {
+        CombatController_FinishLoadGame(combatCtrl, loadBuffer);
         if (self_->lastSeenTime != 0) {
-            uint32_t t0 = iCombatUnloadedActorLastSeenTimeLimit;
+            uint32_t lastSeenLimit = iCombatUnloadedActorLastSeenTimeLimit;
             uint32_t cur = Calendar_GetHoursPassed(Calendar_pInstance);
-            if (cur > self_->lastSeenTime + t0) {
+            if (cur > self_->lastSeenTime + lastSeenLimit) {
                 self_->StopCombat();
             }
         }
@@ -5283,54 +5286,54 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     uint32_t idx = h & 0xFFFFF;
     Struct_14069a5a0_slot* slot = (Struct_14069a5a0_slot*)&BSPointerHandleManager_5_HandleEntries[idx * 4];
     if ((slot->unk00 & 0x4000000) != 0 && (slot->unk00 & 0x3F00000) == (h & 0x3F00000) && (slot->unk08->unk08 >> 11) == idx) {
-        int v120 = h;
-        sub_140304cf0(self_, &v120, 0);
-        if ((char*)a1 != (char*)g_pPlayer) {
-            NiAVObject* p380 = self_->Get3D2();
-            if (p380) {
-                p380->local.scale = 1.0f;
+        int handleCopy = h;
+        sub_140304cf0(self_, &handleCopy, 0);
+        if ((char*)actorRef != (char*)g_pPlayer) {
+            NiAVObject* rootNode = self_->Get3D2();
+            if (rootNode) {
+                rootNode->local.scale = 1.0f;
             }
         }
     } else if (self_->currentProcess) {
-        if (!Actor_IsOnHorse((Actor*)a1)) {
-            uint32_t f = a1->unkC8;
+        if (!Actor_IsOnHorse((Actor*)actorRef)) {
+            uint32_t f = actorRef->unkC8;
             if ((f & 0x3C000) != 0 && ((f & 0x3C000) == 0xC000 || (f & 0x3C000) == 0x1C000)) {
                 if (self_->currentProcess->GetCurrentFurnitureMarkerID_1407253c0() == 0xFFFFFFFF) {
-                    ((Actor*)a1)->StopInteractingQuick(1);
+                    ((Actor*)actorRef)->StopInteractingQuick(1);
                 }
             }
         }
     }
 
-    char** caster = (char**)&a1->unk1A8;
+    char** caster = (char**)&actorRef->unk1A8;
     for (int i = 0; i < 4; ++i) {
         if (caster[i]) {
-            (*(void (**)(char*, char*))(*(char**)caster[i] + 0xD0))(caster[i], (char*)a2);
+            (*(void (**)(char*, char*))(*(char**)caster[i] + 0xD0))(caster[i], (char*)loadBuffer);
         }
     }
 
     self_->ApplyPerksFromBase();
-    Struct_14069a5a0_p40* p40 = (Struct_14069a5a0_p40*)self_->data.objectReference;
-    if (p40) {
-        *(char**)&self_->race = p40->unk158;
+    Struct_14069a5a0_p40* baseObject = (Struct_14069a5a0_p40*)self_->data.objectReference;
+    if (baseObject) {
+        *(char**)&self_->race = baseObject->unk158;
     }
 
-    if (((ActorValueOwner*)&a1->unkB8)->GetActorValue(0x36) > 0.0f) {
+    if (((ActorValueOwner*)&actorRef->unkB8)->GetActorValue(0x36) > 0.0f) {
         self_->flags |= 2;
     }
 
     sub_1406c5860(self_);
 
     if (!((pSaveLoadGame->globalFlags >> 1) & 1) && !self_->loadedData) {
-        a1->unkC8 &= 0xFFFFFFFu;
-        (*(void (**)(char*, int))(a1->unkC0 + 0xA8))((char*)&a1->unkC0, 0);
+        actorRef->unkC8 &= 0xFFFFFFFu;
+        (*(void (**)(char*, int))(actorRef->unkC0 + 0xA8))((char*)&actorRef->unkC0, 0);
         self_->boolFlags &= ~0x4000u;
     }
 
     bool hasExtra;
     {
-        ReadWriteLockGuard lock((unsigned*)&a1->unk88);
-        hasExtra = BaseExtraList_HasExtra((BaseExtraList*)&a1->unk70, 0x92);
+        ReadWriteLockGuard lock((unsigned*)&actorRef->unk88);
+        hasExtra = BaseExtraList_HasExtra((BaseExtraList*)&actorRef->unk70, 0x92);
     }
     if (hasExtra) {
         self_->boolBits |= 8;
@@ -5338,13 +5341,13 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         self_->boolBits &= ~8u;
     }
 
-    if (((a1->unkCC >> 13) & 1) && self_->currentProcess) {
+    if (((actorRef->unkCC >> 13) & 1) && self_->currentProcess) {
         sub_1407286f0(self_->currentProcess);
     }
 
-    ((Actor*)a1)->UpdateAwakeSound((BSFadeNode*)root3D);
+    ((Actor*)actorRef)->UpdateAwakeSound((BSFadeNode*)root3D);
 
-    char** nodes = (char**)&a1->unk1C8;
+    char** nodes = (char**)&actorRef->unk1C8;
     for (int i = 0; i < 4; ++i) {
         if (nodes[i] && root3D) {
             MagicItem_Preload(nodes[i]);
@@ -5368,16 +5371,16 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     }
 
     if (self_->unk27B & 1) {
-        TaskQueueInterface_QueueSendRaceSwitchComplete(TaskQueueInterface_pInstance, (char*)a1);
+        TaskQueueInterface_QueueSendRaceSwitchComplete(TaskQueueInterface_pInstance, (char*)actorRef);
     }
 
     AIProcess* procEnd = self_->currentProcess;
     if (procEnd) {
-        MoveState st1;
-        sub_140701250(procEnd, &st1);
-        MoveState st2;
-        sub_1406ae5c0((char*)a1, (unsigned*)&st2);
-        sub_140702560((char*)self_->currentProcess, (__int64)&st2);
+        MoveState startState;
+        sub_140701250(procEnd, &startState);
+        MoveState endState;
+        sub_1406ae5c0((char*)actorRef, (unsigned*)&endState);
+        sub_140702560((char*)self_->currentProcess, (__int64)&endState);
 
         MovementControllerNPC* mc = self_->movementController;
         if (mc) {
@@ -5385,21 +5388,21 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         }
 
         MoveDelta delta;
-        Struct_14069a5a0_d* d = (Struct_14069a5a0_d*)delta.Init(&st1, &st2);
-        uint8_t b1 = sub_14120eb60((char*)&d->unk18);
-        uint8_t b2 = sub_14120eb60((char*)&d->unk58);
-        MovementControllerNPC* mc2 = self_->movementController;
-        if (mc2 && b1 != b2) {
-            sub_140798400(mc2, (bool&)b2);
+        Struct_14069a5a0_d* d = (Struct_14069a5a0_d*)delta.Init(&startState, &endState);
+        uint8_t oldMoveFlag = sub_14120eb60((char*)&d->unk18);
+        uint8_t newMoveFlag = sub_14120eb60((char*)&d->unk58);
+        MovementControllerNPC* moveController = self_->movementController;
+        if (moveController && oldMoveFlag != newMoveFlag) {
+            sub_140798400(moveController, (bool&)newMoveFlag);
         }
     }
 
     if ((self_->boolBits >> 9) & 1) {
-        ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, (Actor*)a1);
+        ProcessLists_AddActorToTempChangeList((Struct_14077be80*)ProcessLists_pInstance, (Actor*)actorRef);
     }
 
     bool res = sub_1403e8a20((long long)self_->race);
-    if (res && (char*)a1 != TESObjectREFR_pPlayerRefr) {
+    if (res && (char*)actorRef != TESObjectREFR_pPlayerRefr) {
         self_->unk27B |= 2;
     }
     return;

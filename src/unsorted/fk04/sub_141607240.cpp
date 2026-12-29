@@ -24,14 +24,14 @@ static_assert(sizeof(Struct_141607240_a2) == 0x190, "Struct_141607240_a2 layout"
 extern "C" void UIListMenu_SetSelectedIndex(UI_Dialog* a1, int a2);  // 141607460
 extern "C" unsigned long long sub_141609bc0(UIButtonControl* a1);
 
-extern "C" void sub_141607240(UI_Dialog* a1, Struct_141607240_a2* a2) {
-    uint8_t enter = a2->unk18C;
-    a2->unk18C = 0;
+extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struct_141607240_a2* input /* src: GUESS (medium) */) {
+    uint8_t enter = input->unk18C;
+    input->unk18C = 0;
     if (enter) {
-        intptr_t idx = a1->unk80;
+        intptr_t idx = dialog->unk80;
         if (idx >= 0) {
-            char** begin = (char**)a1->unk88;
-            char** end = (char**)a1->unk90;
+            char** begin = (char**)dialog->unk88;
+            char** end = (char**)dialog->unk90;
             if ((size_t)idx < (size_t)(end - begin)) {
                 UIButtonControl* item = (UIButtonControl*)begin[idx];
                 if (item) {
@@ -42,37 +42,37 @@ extern "C" void sub_141607240(UI_Dialog* a1, Struct_141607240_a2* a2) {
         return;
     }
 
-    uint8_t up = a2->unk38;
-    a2->unk38 = 0;
+    uint8_t up = input->unk38;
+    input->unk38 = 0;
     if (up) {
-        int prev = a1->unk80 - 1;
+        int prev = dialog->unk80 - 1;
         int target = 0;
         if (prev > 0) {
             target = prev;
         }
-        UIListMenu_SetSelectedIndex(a1, target);
+        UIListMenu_SetSelectedIndex(dialog, target);
         return;
     }
 
-    uint8_t down = a2->unk4C;
-    a2->unk4C = 0;
+    uint8_t down = input->unk4C;
+    input->unk4C = 0;
     if (down) {
-        int next = a1->unk80 + 1;
-        char** begin = (char**)a1->unk88;
-        char** end = (char**)a1->unk90;
+        int next = dialog->unk80 + 1;
+        char** begin = (char**)dialog->unk88;
+        char** end = (char**)dialog->unk90;
         int last = (int)(end - begin) - 1;
         if (next < last) {
             last = next;
         }
-        UIListMenu_SetSelectedIndex(a1, last);
+        UIListMenu_SetSelectedIndex(dialog, last);
         return;
     }
 
-    uint8_t back = a2->unk178;
-    a2->unk178 = 0;
+    uint8_t back = input->unk178;
+    input->unk178 = 0;
     if (back) {
-        if (a1->unkA0 != 0) {
-            a1->unk58 = 1;
+        if (dialog->unkA0 != 0) {
+            dialog->unk58 = 1;
         }
     }
 }

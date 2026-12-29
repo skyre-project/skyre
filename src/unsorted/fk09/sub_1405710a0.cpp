@@ -133,22 +133,23 @@ struct SharedGuard {
 
 }  // namespace
 
-extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* a1, Struct_1405710a0_a2* a2, Opaque_1405710a0_a3* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* gfxHost /* src: GUESS (low) */, Struct_1405710a0_a2* movieCtx /* src: GUESS (low) */, Opaque_1405710a0_a3* clipBase /* src: GUESS (low) */) {
     GFxVal texName;
-    if (GFxValue_ObjectInterface_GetMember(a2->unk00, a2->unk10, "imageTextureName", &texName, (a2->unk08 & 0x8F) == 8)) {
+    if (GFxValue_ObjectInterface_GetMember(movieCtx->unk00, movieCtx->unk10, "imageTextureName", &texName, (movieCtx->unk08 & 0x8F) == 8)) {
         const char* name = texName.GetString();
-        Opaque_1405710a0_found* found = (Opaque_1405710a0_found*)ImageLoader_FindSlotByName(a1->unk160, name);
+        Opaque_1405710a0_found* found = (Opaque_1405710a0_found*)ImageLoader_FindSlotByName(gfxHost->unk160, name);
         if (found) {
             sub_140576420(found);
             GFxVal stateVal(2.0);
-            GFxValue_ObjectInterface_SetMember(a2->unk00, a2->unk10, "imageLoadState", &stateVal, (a2->unk08 & 0x8F) == 8);
+            GFxValue_ObjectInterface_SetMember(movieCtx->unk00, movieCtx->unk10, "imageLoadState", &stateVal, (movieCtx->unk08 & 0x8F) == 8);
             return;
         }
     }
 
     GFxVal idxVal;
-    if (GFxValue_ObjectInterface_GetMember(a2->unk00, a2->unk10, "imageIndex", &idxVal, (a2->unk08 & 0x8F) == 8)) {
-        SharedPair* arr = (SharedPair*)(((Struct_1405710a0_a1_3*)a1)->unkE0);
+    if (GFxValue_ObjectInterface_GetMember(movieCtx->unk00, movieCtx->unk10, "imageIndex", &idxVal, (movieCtx->unk08 & 0x8F) == 8)) {
+        SharedPair* arr = (SharedPair*)(((Struct_1405710a0_a1_3*)gfxHost)->unkE0);
         unsigned int idx = idxVal.num;
         RefBlock* ref1 = arr[idx].ref;
         if (ref1) {
@@ -156,31 +157,31 @@ extern "C" void sub_1405710a0(Struct_1405710a0_a1_2* a1, Struct_1405710a0_a2* a2
             ref1 = arr[idx].ref;
         }
         Struct_1405710a0_ptr1* ptr1 = (Struct_1405710a0_ptr1*)arr[idx].ptr;
-        SharedGuard g1;
-        g1.p.ptr = ptr1;
-        g1.p.ref = ref1;
+        SharedGuard slotGuardA;
+        slotGuardA.p.ptr = ptr1;
+        slotGuardA.p.ref = ref1;
 
-        unsigned int arg5 = ptr1->unk08;
+        unsigned int loadSize = ptr1->unk08;
 
         FuncStorage fn;
         fn.slots[0] = vtbl_1418eef70;
         fn.slots[1] = (void*)&ContentMenu_SetDetailImageLoadState_Thunk;
         fn.slots[7] = &fn;
 
-        SharedGuard g2;
-        const char* s1 = texName.GetString();
-        sub_140576f50(a1->unk160, &g2.p, (const char*)a3, s1, arg5, &fn, a1);
+        SharedGuard slotGuardB;
+        const char* texNameFirst = texName.GetString();
+        sub_140576f50(gfxHost->unk160, &slotGuardB.p, (const char*)clipBase, texNameFirst, loadSize, &fn, gfxHost);
 
         SharedPair copyPair = {nullptr, nullptr};
-        if (g2.p.ref) {
-            _InterlockedIncrement(&g2.p.ref->uses);
+        if (slotGuardB.p.ref) {
+            _InterlockedIncrement(&slotGuardB.p.ref->uses);
         }
-        copyPair = g2.p;
+        copyPair = slotGuardB.p;
 
-        const char* s2 = texName.GetString();
-        BNETRequester_StartRequest_f6070((void*)g_pRequester, 0x6C, a3, (void*)s2, ptr1, &copyPair, arg5);
+        const char* texNameSecond = texName.GetString();
+        BNETRequester_StartRequest_f6070((void*)g_pRequester, 0x6C, clipBase, (void*)texNameSecond, ptr1, &copyPair, loadSize);
 
         GFxVal stateVal(1.0);
-        GFxValue_ObjectInterface_SetMember(a2->unk00, a2->unk10, "imageLoadState", &stateVal, (a2->unk08 & 0x8F) == 8);
+        GFxValue_ObjectInterface_SetMember(movieCtx->unk00, movieCtx->unk10, "imageLoadState", &stateVal, (movieCtx->unk08 & 0x8F) == 8);
     }
 }

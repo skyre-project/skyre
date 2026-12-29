@@ -95,15 +95,16 @@ struct FixedStr {
 };
 }  // namespace
 
-extern "C" uint32_t sub_14051faa0(BSResourceManager* a1, Struct_14051faa0_a2_2* a2, uint64_t a3, uint64_t a4, int a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint32_t sub_14051faa0(BSResourceManager* manager /* src: GUESS (low) */, Struct_14051faa0_a2_2* cacheSlot /* src: GUESS (low) */, uint64_t resourcePath /* src: GUESS (low) */, uint64_t bitCount /* src: GUESS (low) */, int loadKind /* src: GUESS (low) */) {
     uint32_t res = 1;
-    RefPtr v20;
+    RefPtr cachedRef;
 
-    if (a5 == 0x10000000) {
-        res = BSResource_AcquireCachedResource(a1, a2, (void*)a3, a1->location, &v20.p);
+    if (loadKind == 0x10000000) {
+        res = BSResource_AcquireCachedResource(manager, cacheSlot, (void*)resourcePath, manager->location, &cachedRef.p);
     } else {
-        RefObj* raw = (RefObj*)(((Struct_14051faa0_a2_3*)a2)->unk20);
-        RefObj* v21 = raw;
+        RefObj* raw = (RefObj*)(((Struct_14051faa0_a2_3*)cacheSlot)->unk20);
+        RefObj* previousRef = raw;
         if (raw) {
             long v = raw->refCount;
             long prev;
@@ -111,9 +112,9 @@ extern "C" uint32_t sub_14051faa0(BSResourceManager* a1, Struct_14051faa0_a2_2* 
                 prev = v;
                 v = _InterlockedCompareExchange(&raw->refCount, v + 0x1000, v);
             } while (v != prev);
-            raw = v21;
+            raw = previousRef;
         }
-        CompareAndSwapSmartPointer(a2, &v21, &v20.p);
+        CompareAndSwapSmartPointer(cacheSlot, &previousRef, &cachedRef.p);
         if (raw) {
             long v = raw->refCount;
             long prev;
@@ -124,21 +125,21 @@ extern "C" uint32_t sub_14051faa0(BSResourceManager* a1, Struct_14051faa0_a2_2* 
                 v = _InterlockedCompareExchange(&raw->refCount, next, v);
             } while (v != prev);
             if ((next & 0xFFFFF000) == 0) {
-                ((PolymorphicObject*)v21)->DeletingDtor(1);
+                ((PolymorphicObject*)previousRef)->DeletingDtor(1);
             }
         }
     }
 
-    RefObj* obj = v20.p;
+    RefObj* obj = cachedRef.p;
     if (obj) {
         FixedStr str;
-        if (!a3) {
+        if (!resourcePath) {
             bool ok = (*(bool (**)(RefObj*, char**))((Struct_14051faa0_vtbl*)obj->vtbl)->unk50)(obj, &str.data);
             if (ok) {
-                a3 = (uint64_t)str.data;
+                resourcePath = (uint64_t)str.data;
             }
         }
-        ReadBitArrayFromStream(&v20.p, a3, a4, &a2->unk28);
+        ReadBitArrayFromStream(&cachedRef.p, resourcePath, bitCount, &cacheSlot->unk28);
         res = 0;
     }
 

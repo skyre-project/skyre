@@ -23,10 +23,11 @@ struct Table {
 extern "C" void BSTScatterTable_Resize_d5940(Table* self);  // 1402d5940
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1402d0380(Table* self, const uint32_t* key, const uint32_t* value) {
-    unsigned h0;
-    BSCRC32_CRC_4Bytes(&h0, *key);
-    unsigned hash = h0;
+    unsigned keyHash;
+    BSCRC32_CRC_4Bytes(&keyHash, *key);
+    unsigned hash = keyHash;
 
     for (;;) {
         Entry* table = self->entries;
@@ -59,9 +60,9 @@ extern "C" bool sub_1402d0380(Table* self, const uint32_t* key, const uint32_t* 
                     self->freeCount = freeCnt - 1;
                 }
                 if (freeEntry != nullptr) {
-                    unsigned h2;
-                    BSCRC32_CRC_4Bytes(&h2, slot->key);
-                    Entry* head = &table[h2 & (self->capacity - 1)];
+                    unsigned occupantHash;
+                    BSCRC32_CRC_4Bytes(&occupantHash, slot->key);
+                    Entry* head = &table[occupantHash & (self->capacity - 1)];
                     if (slot == head) {
                         uint32_t nk = *key;
                         Entry* oldNext = slot->next;

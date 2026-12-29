@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_14144cc80_a1) == 0x18, "Struct_14144cc80_a1 layout")
 extern "C" char* std_vector_Reallocate_4c510(void* a1, long long a2);  // 14144c510
 extern "C" __declspec(noreturn) void std_vector_Xlen_74160();
 
-extern "C" void sub_14144cc80(Struct_14144cc80_a1* object /* src: GUESS (low) */, unsigned long long a2) {
+extern "C" void sub_14144cc80(Struct_14144cc80_a1* object /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {
     long long cap = (object->unk10 - object->unk00) / 0x60;
-    if (a2 > (unsigned long long)cap) {
-        if (a2 > 0x2AAAAAAAAAAAAAALL) {
+    if (newCount > (unsigned long long)cap) {
+        if (newCount > 0x2AAAAAAAAAAAAAALL) {
             std_vector_Xlen_74160();
         }
-        std_vector_Reallocate_4c510(object, a2);
+        std_vector_Reallocate_4c510(object, newCount);
     }
 }

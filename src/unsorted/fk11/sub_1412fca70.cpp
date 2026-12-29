@@ -13,9 +13,10 @@ static_assert(sizeof(Struct_1412fca70_a1) == 0x1A78, "Struct_1412fca70_a1 layout
 
 extern "C" __int64 bnet_OperationQueues_GetCount(__int64 a1);  // 141383500
 
-extern "C" __int64 sub_1412fca70(Struct_1412fca70_a1* a1) {
-    __int64 v1 = a1->unk1A70;
-    if (v1)
-        return bnet_OperationQueues_GetCount(v1 + 0x760);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_1412fca70(Struct_1412fca70_a1* owner /* src: GUESS (low) */) {
+    __int64 context = owner->unk1A70;
+    if (context)
+        return bnet_OperationQueues_GetCount(context + 0x760);
     return 0;
 }

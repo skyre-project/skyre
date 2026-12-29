@@ -112,8 +112,8 @@ struct OutUniquePtr {
 
 }  // namespace
 
-extern "C" OutUniquePtr* sub_1412b05e0(CallbackFull* a1, OutUniquePtr* out /* src: GUESS (medium) */) {
-    CallbackFull* p = new CallbackFull(static_cast<CallbackFull&&>(*a1));
+extern "C" OutUniquePtr* sub_1412b05e0(CallbackFull* source /* src: GUESS (medium) */, OutUniquePtr* out /* src: GUESS (medium) */) {
+    CallbackFull* p = new CallbackFull(static_cast<CallbackFull&&>(*source));
     out->ptr = p;
     out->del = (void*)bnet_DeleteObject_a8f60;
     return out;

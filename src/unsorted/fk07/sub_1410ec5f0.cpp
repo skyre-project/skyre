@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1410ec5f0_p) == 0x20, "Struct_1410ec5f0_p layout");
 
 extern "C" __m128 DAT_141a97220;
 
-extern "C" void* sub_1410ec5f0(Struct_1410ec5f0_p* a1) {
-    Struct_1410ec5f0_p* p = a1;
+extern "C" void* sub_1410ec5f0(Struct_1410ec5f0_p* tolerances /* src: GUESS (low) */) {
+    Struct_1410ec5f0_p* p = tolerances;
     *(__m128*)p = kVec4_0p05_0p05_0p05_0;
     p->unk18 = 0x3E99999A;
     p->unk10 = 0x3ECCCCCD;
@@ -38,5 +38,5 @@ extern "C" void* sub_1410ec5f0(Struct_1410ec5f0_p* a1) {
     p->unk1C = 0x0101;
     *(uint16_t*)((Struct_1410ec5f0_p_2*)p)->unk1F = 0x0001;
     p->unk1E = 0;
-    return a1;
+    return tolerances;
 }

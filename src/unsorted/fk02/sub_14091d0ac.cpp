@@ -3,6 +3,6 @@
 #include "types/CraftingSubMenus__ConstructibleObjectMenu.h"
 #include "skd_derived.h"
 
-extern "C" CraftingSubMenus__ConstructibleObjectMenu* sub_14091d0ac(BSTEventSinkT<TESFurnitureEvent>* a1, char a2) {
-    return (CraftingSubMenus__ConstructibleObjectMenu*)SKD_DERIVED(CraftingSubMenus__ConstructibleObjectMenu, a1)->Destruct_14091d220(a2);
+extern "C" CraftingSubMenus__ConstructibleObjectMenu* sub_14091d0ac(BSTEventSinkT<TESFurnitureEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (CraftingSubMenus__ConstructibleObjectMenu*)SKD_DERIVED(CraftingSubMenus__ConstructibleObjectMenu, subobject)->Destruct_14091d220(deleteFlags);
 }

@@ -25,16 +25,16 @@ struct Vec {
 };
 }  // namespace
 
-extern "C" Elem* sub_14137be50(Vec* a1, Elem* a2, Opaque_14137be50_a3* a3) {
-    Elem* first = a1->first;
-    ptrdiff_t off = a2 - first;
-    size_t old_size = a1->last - first;
+extern "C" Elem* sub_14137be50(Vec* list /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */, Opaque_14137be50_a3* entry /* src: GUESS (medium) */) {
+    Elem* first = list->first;
+    ptrdiff_t off = position - first;
+    size_t old_size = list->last - first;
     const size_t max_sz = 0xA57EB50295FADULL;
     if (old_size == max_sz) {
         std_vector_Xlen_7e9a0();
     }
     size_t new_size = old_size + 1;
-    size_t old_cap = a1->end - first;
+    size_t old_cap = list->end - first;
     size_t half = old_cap >> 1;
     size_t new_cap;
     if (old_cap > max_sz - half) {
@@ -51,12 +51,12 @@ extern "C" Elem* sub_14137be50(Vec* a1, Elem* a2, Opaque_14137be50_a3* a3) {
     Elem* constructed_last = constructed_first + 1;
 
     try {
-        bnet_Messages_Message_Message_Move(constructed_first, a3);
+        bnet_Messages_Message_Message_Move(constructed_first, entry);
         constructed_first = constructed_first;
 
-        Elem* last = a1->last;
-        if (a2 == last) {
-            Elem* cur = a1->first;
+        Elem* last = list->last;
+        if (position == last) {
+            Elem* cur = list->first;
             if (cur != last) {
                 ptrdiff_t diff = (char*)new_vec - (char*)cur;
                 do {
@@ -65,19 +65,19 @@ extern "C" Elem* sub_14137be50(Vec* a1, Elem* a2, Opaque_14137be50_a3* a3) {
                 } while (cur != last);
             }
         } else {
-            Elem* cur = a1->first;
-            if (cur != a2) {
+            Elem* cur = list->first;
+            if (cur != position) {
                 ptrdiff_t diff = (char*)new_vec - (char*)cur;
                 do {
                     bnet_Messages_Message_Message_Move((char*)cur + diff, cur);
                     ++cur;
-                } while (cur != a2);
-                last = a1->last;
+                } while (cur != position);
+                last = list->last;
             }
             constructed_first = new_vec;
-            if (a2 != last) {
-                ptrdiff_t diff = (char*)(new_vec + off + 1) - (char*)a2;
-                Elem* cur2 = a2;
+            if (position != last) {
+                ptrdiff_t diff = (char*)(new_vec + off + 1) - (char*)position;
+                Elem* cur2 = position;
                 do {
                     bnet_Messages_Message_Message_Move((char*)cur2 + diff, cur2);
                     ++cur2;
@@ -92,6 +92,6 @@ extern "C" Elem* sub_14137be50(Vec* a1, Elem* a2, Opaque_14137be50_a3* a3) {
         throw;
     }
 
-    std_vector_Change_array_7e690(a1, new_vec, new_size, new_cap);
-    return a1->first + off;
+    std_vector_Change_array_7e690(list, new_vec, new_size, new_cap);
+    return list->first + off;
 }

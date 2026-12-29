@@ -44,17 +44,17 @@ struct Struct_14115cbb0_a2 {
 static_assert(sizeof(Struct_14115cbb0_a2) == 0x38, "Struct_14115cbb0_a2 layout");
 }
 
-extern "C" void sub_14115cbb0(Struct_14115cbb0_a1* object /* src: GUESS (low) */, Struct_14115cbb0_a2* a2, char* a3) {
+extern "C" void sub_14115cbb0(Struct_14115cbb0_a1* object /* src: GUESS (low) */, Struct_14115cbb0_a2* sourceState /* src: GUESS (low) */, char* childBase /* src: GUESS (low) */) {
     object->unk28 = 1.0f;
     object->unk2C = 0;
-    object->unk40 = a2->unk30;
+    object->unk40 = sourceState->unk30;
     _ReadWriteBarrier();
-    object->unk48 = a2->unk30;
-    object->unk38 = a2;
-    object->unk70 = a2->unk24;
-    object->unk30 = a2;
+    object->unk48 = sourceState->unk30;
+    object->unk38 = sourceState;
+    object->unk70 = sourceState->unk24;
+    object->unk30 = sourceState;
 
-    Struct_14115cbb0_p* p = (Struct_14115cbb0_p*)(a2->unk20 ? a3 : nullptr);
+    Struct_14115cbb0_p* p = (Struct_14115cbb0_p*)(sourceState->unk20 ? childBase : nullptr);
     if (p)
         object->unk78 = &p->unk20;
     else

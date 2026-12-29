@@ -118,8 +118,9 @@ __forceinline const char* get_str(void* p) {
 }
 }
 
-extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* a1, Struct_14134e9b0_a2* manifest /* src: GUESS (medium) */) {
-    char* unk21FB8 = (char*)&a1->unk21FB8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* writer /* src: GUESS (medium) */, Struct_14134e9b0_a2* manifest /* src: GUESS (medium) */) {
+    char* unk21FB8 = (char*)&writer->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
     JsonWriter_WriteTextMember(unk21FB8, "product", &manifest->unk10);
 
@@ -132,11 +133,11 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* a1, Struct_14134e9b0_a2* mani
     if (unk3B0 == (unsigned long long*)manifest->unk3B8)
         unk3B0 = &manifest->unk3D0;
     while (true) {
-        unsigned long long* v8 = (unsigned long long*)manifest->unk3B0;
+        unsigned long long* hardwareBase = (unsigned long long*)manifest->unk3B0;
         unsigned long long unk3C8 = manifest->unk3C8;
-        unsigned long long* stringsEnd = (v8 == (unsigned long long*)manifest->unk3B8)
+        unsigned long long* stringsEnd = (hardwareBase == (unsigned long long*)manifest->unk3B8)
                                              ? (unsigned long long*)&manifest->unk3D0 + unk3C8
-                                             : v8 + unk3C8;
+                                             : hardwareBase + unk3C8;
         if (unk3B0 == stringsEnd)
             break;
         const char* platformName = GetPlatformName_d2850(*unk3B0);
@@ -150,21 +151,21 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* a1, Struct_14134e9b0_a2* mani
     if ((char*)unk418 == (char*)manifest->unk420)
         unk418 = (Struct_14134e9b0_v12*)&manifest->unk438;
     while (true) {
-        char* v13 = (char*)manifest->unk418;
+        char* versionBase = (char*)manifest->unk418;
         unsigned long long entriesSize = 0x30ULL * manifest->unk430;
-        char* entriesEnd = (v13 == (char*)manifest->unk420)
+        char* entriesEnd = (versionBase == (char*)manifest->unk420)
                                ? (char*)&manifest->unk438 + entriesSize
-                               : v13 + entriesSize;
+                               : versionBase + entriesSize;
         if ((char*)unk418 == entriesEnd)
             break;
         JsonWriter_BeginObject_AsMember(unk21FB8);
 
         {
-            const char* v16 = unk418->unk28;
+            const char* contentIdText = unk418->unk28;
             JsonWriter_BeginMember(unk21FB8);
             JsonWriter_WriteKey(unk21FB8, "content_id");
             TempStr tmp;
-            Opaque_14134e9b0_v17* jsonText = (Opaque_14134e9b0_v17*)JsonText_FromString(&tmp, v16);
+            Opaque_14134e9b0_v17* jsonText = (Opaque_14134e9b0_v17*)JsonText_FromString(&tmp, contentIdText);
             FixedString_Append_8b8d0((Buf*)unk21FB8, get_str(jsonText));
         }
 
@@ -173,8 +174,8 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* a1, Struct_14134e9b0_a2* mani
             JsonWriter_BeginMember(unk21FB8);
             JsonWriter_WriteKey(unk21FB8, "load_order");
             TempStr tmp;
-            Opaque_14134e9b0_v20* v20 = (Opaque_14134e9b0_v20*)JsonText_FromUInt64(&tmp, unk20, 0, 0);
-            FixedString_Append_8b8d0((Buf*)unk21FB8, get_str(v20));
+            Opaque_14134e9b0_v20* loadOrder = (Opaque_14134e9b0_v20*)JsonText_FromUInt64(&tmp, unk20, 0, 0);
+            FixedString_Append_8b8d0((Buf*)unk21FB8, get_str(loadOrder));
         }
 
         JsonWriter_BeginObject_Named(unk21FB8, "note_id");
@@ -202,8 +203,8 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* a1, Struct_14134e9b0_a2* mani
         JsonWriter_WriteKeyAndText(unk21FB8, "custom_data", (void*)get_str(&manifest->unk4F8));
     }
     if (manifest->unk624) {
-        Opaque_14134e9b0_v22* v22 = (Opaque_14134e9b0_v22*)bnet_GetLanguageTag_Thunk(manifest->unk620);
-        JsonWriter_WriteTextMember(unk21FB8, "language", v22);
+        Opaque_14134e9b0_v22* languageText = (Opaque_14134e9b0_v22*)bnet_GetLanguageTag_Thunk(manifest->unk620);
+        JsonWriter_WriteTextMember(unk21FB8, "language", languageText);
     }
     if (manifest->unk7C8) {
         JsonWriter_BeginArray_Named(unk21FB8, "categories");
@@ -211,12 +212,12 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* a1, Struct_14134e9b0_a2* mani
         if (unk628 == (char*)manifest->unk630)
             unk628 = (char*)&manifest->unk648;
         while (true) {
-            char* v24 = (char*)manifest->unk628;
-            unsigned long long v25 = 0x60ULL * manifest->unk640;
-            char* v26 = (v24 == (char*)manifest->unk630)
-                            ? (char*)&manifest->unk648 + v25
-                            : v24 + v25;
-            if (unk628 == v26)
+            char* categoryBase = (char*)manifest->unk628;
+            unsigned long long categoryBytes = 0x60ULL * manifest->unk640;
+            char* categoryEnd = (categoryBase == (char*)manifest->unk630)
+                            ? (char*)&manifest->unk648 + categoryBytes
+                            : categoryBase + categoryBytes;
+            if (unk628 == categoryEnd)
                 break;
             JsonWriter_WriteString((__int64*)unk21FB8, unk628 + 0x10);
             unk628 += 0x60;

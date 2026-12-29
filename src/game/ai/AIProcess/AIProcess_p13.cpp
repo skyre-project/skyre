@@ -2307,8 +2307,9 @@ char AIProcess::ComputeIsAggroRadiusViolated(TESObjectREFR* target /* src: GUESS
 }
 
 // sub_14070f670  name: AIProcess::ProcessUseItemAt_High  // src: LE_MAP (?ProcessUseItemAt_High@AIProcess@@AAE_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14070f670: AIProcess package target evaluation, furniture selection, and heading alignment
-char AIProcess::ProcessUseItemAt_High(Actor* a2) {
+char AIProcess::ProcessUseItemAt_High(Actor* actor /* src: GUESS (medium) */) {
     SKD_FN(14070f670);
     Struct_14070f670_pkg* pkg = (Struct_14070f670_pkg*)this->GetPackageThatIsRunning();
     TESPackage* pkg_home = (TESPackage*)pkg;
@@ -2319,32 +2320,32 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
         return 1;
     }
 
-    uint64_t v68 = 0;
+    uint64_t itemForm = 0;
     TESObjectREFR* locRef = nullptr;
     PackageLocation* pkgLoc = (PackageLocation*)pkg->unk38;
 
-    RefGuard_14070f670 g69;
-    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->arrestTarget, &g69.p);
+    RefGuard_14070f670 arrestRef;
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->arrestTarget, &arrestRef.p);
 
     char* pkgTarget = (char*)pkg->unk40;
     unsigned int savedHandle114 = this->target;
 
-    RefGuard_14070f670 g67;
-    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->target, &g67.p);
+    RefGuard_14070f670 targetRef;
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->target, &targetRef.p);
 
-    int stateFlags = (a2->actorState1.lifeState >> 14) & 0xF;
+    int stateFlags = (actor->actorState1.lifeState >> 14) & 0xF;
 
     if (!pkgLoc || !pkgLoc->GetLocReference() || (locRef = (TESObjectREFR*)pkgLoc->GetLocReference()) == nullptr) {
         if (!((void* (*)(char* a1))AIProcess_GetRunOncePackage)((char*)this)) {
-            locRef = (TESObjectREFR*)g69.p;
+            locRef = (TESObjectREFR*)arrestRef.p;
         }
     }
 
     float tol = kFloat_Neg1;
-    bool vfuncRes = ((bool (*)(char*, char*, unsigned long long, float, char))(*(const TESPackage_vtbl**)pkg_home)->IsActorAtLocation)((char*)pkg_home, (char*)a2, 0, tol, 0);
-    TESObjectREFR* v11 = (TESObjectREFR*)g67.p;
+    bool vfuncRes = ((bool (*)(char*, char*, unsigned long long, float, char))(*(const TESPackage_vtbl**)pkg_home)->IsActorAtLocation)((char*)pkg_home, (char*)actor, 0, tol, 0);
+    TESObjectREFR* currentTarget = (TESObjectREFR*)targetRef.p;
     if (!vfuncRes) {
-        this->AddToProcedureIndexRunning(a2, -1);
+        this->AddToProcedureIndexRunning(actor, -1);
         return 0;
     }
 
@@ -2352,11 +2353,11 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
 
     if (locRef && (uint64_t)locRef->data.objectReference == pXMarkerHeading && (*(char*)&this->middleHigh->aimingTarget) == 0) {
         float targetAngle = locRef->data.angle.z;
-        float curAngle = ((float (*)(char*, uint64_t))(*(Actor_vtbl**)a2)->GetHeading)((char*)a2, 0);
+        float curAngle = ((float (*)(char*, uint64_t))(*(Actor_vtbl**)actor)->GetHeading)((char*)actor, 0);
         float diff = NormalizeAngleDiff(targetAngle - curAngle);
         float maxAngle = fIdleMarkerAngleTolerance * degToRad;
         if (AbsFloat(diff) > maxAngle) {
-            Actor_RequestRotate_a5cc0(a2, targetAngle, maxAngle);
+            Actor_RequestRotate_a5cc0(actor, targetAngle, maxAngle);
             HighProcessData* h = this->high;
             if (h) {
                 (*(char*)&h->headTracked[1]) = 0;
@@ -2365,13 +2366,13 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
             }
             return 0;
         }
-        a2->StopMoving(kFloat_1_copy10, nullptr, nullptr);
+        actor->StopMoving(kFloat_1_copy10, nullptr, nullptr);
         char* h = (char*)this->high;
         if (h) {
             HighProcessData_ClearHeadtrackTarget(h, 1, 1);
         }
-        TESObjectREFR_SetLocationOnReference(a2, (const float*)&locRef->data.location);
-        a2->SetHeading(locRef->data.angle.z);
+        TESObjectREFR_SetLocationOnReference(actor, (const float*)&locRef->data.location);
+        actor->SetHeading(locRef->data.angle.z);
     }
 
     if (pkgTarget) {
@@ -2380,38 +2381,38 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
         }
         if (!locRef) {
             if (!((void* (*)(char* a1))AIProcess_GetRunOncePackage)((char*)this)) {
-                locRef = (TESObjectREFR*)g69.p;
+                locRef = (TESObjectREFR*)arrestRef.p;
             }
         }
-        if (!v11) {
+        if (!currentTarget) {
             unsigned int tmp = this->arrestTarget;
-            this->SetTarget(a2, &tmp);
+            this->SetTarget(actor, &tmp);
             goto CHECK_TARGET_TYPE;
         }
         if (PackageTarget_GetTargType(pkgTarget) == 0 || PackageTarget_GetTargType(pkgTarget) == 3) {
-            v68 = (uint64_t)v11->data.objectReference;
-            this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)v68);
+            itemForm = (uint64_t)currentTarget->data.objectReference;
+            this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)itemForm);
         } else {
         CHECK_TARGET_TYPE:
             if (PackageTarget_GetTargType(pkgTarget) == 1) {
-                v68 = PackageTarget_GetTargObject(pkgTarget);
-                this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)v68);
+                itemForm = PackageTarget_GetTargObject(pkgTarget);
+                this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)itemForm);
             } else if (PackageTarget_GetTargType(pkgTarget) == 2) {
                 this->middleHigh->useItem = (int)PackageTarget_GetTargObjectType(pkgTarget);
             }
         }
-        if (!v11) {
+        if (!currentTarget) {
             goto CHECK_14C60;
         }
         if ((this->middleHigh->useItem) == 0) {
-            v68 = (uint64_t)v11->data.objectReference;
-            this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)v68);
-            TESObjectREFR* r69 = (TESObjectREFR*)g69.p;
-            if (r69) {
+            itemForm = (uint64_t)currentTarget->data.objectReference;
+            this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)itemForm);
+            TESObjectREFR* arrestObject = (TESObjectREFR*)arrestRef.p;
+            if (arrestObject) {
                 unsigned int tmp = this->arrestTarget;
-                this->SetTarget(a2, &tmp);
-                v68 = (uint64_t)r69->data.objectReference;
-                this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)v68);
+                this->SetTarget(actor, &tmp);
+                itemForm = (uint64_t)arrestObject->data.objectReference;
+                this->middleHigh->useItem = ((int (*)(long long* param_1))TESPackage_GetObjectTypeFromForm)((long long*)itemForm);
             } else {
                 this->middleHigh->useItem = 0;
             }
@@ -2420,21 +2421,21 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
         this->middleHigh->useItem = 0;
     }
 
-    if (!v11) {
+    if (!currentTarget) {
     CHECK_14C60:
-        if (!AIProcess_CheckIfHasObject_High(this, a2, 1)) {
-            this->AddToProcedureIndexRunning(a2, 1);
+        if (!AIProcess_CheckIfHasObject_High(this, actor, 1)) {
+            this->AddToProcedureIndexRunning(actor, 1);
             return 0;
         }
     }
 
     pkg = (Struct_14070f670_pkg*)pkg_home;
     if ((pkg->unk2A & 2) != 0 && stateFlags != 3) {
-        RefGuard_14070f670 g66;
-        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &g66.p);
-        char* v22 = g66.p;
-        if (!v22 || !TESFurniture_CanSitOn(((Struct_14070f670_v22*)v22)->unk40) || !TESObjectREFR_HasFreeMarker(v22, false)) {
-            this->FindBedChairs(a2, 1, nullptr);
+        RefGuard_14070f670 furnitureRef;
+        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &furnitureRef.p);
+        char* furniture = furnitureRef.p;
+        if (!furniture || !TESFurniture_CanSitOn(((Struct_14070f670_v22*)furniture)->unk40) || !TESObjectREFR_HasFreeMarker(furniture, false)) {
+            this->FindBedChairs(actor, 1, nullptr);
             MiddleHighProcessData* mid = this->middleHigh;
             if (BSSimpleList_CountNonNullItems(&mid->refListChairBed)) {
                 TESObjectREFR* firstItem = mid->refListChairBed.item;
@@ -2448,19 +2449,19 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
                     hval = BSUntypedPointerHandle_16_10_hNull;
                 }
                 mid->occupiedFurniture = hval;
-                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &g66.p);
-                v22 = g66.p;
-                if (v22) {
-                    while (!TESObjectREFR_HasFreeMarker(v22, false)) {
+                ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &furnitureRef.p);
+                furniture = furnitureRef.p;
+                if (furniture) {
+                    while (!TESObjectREFR_HasFreeMarker(furniture, false)) {
                         MiddleHighProcessData* mid2 = this->middleHigh;
                         uint64_t* listHead = (uint64_t*)&mid2->refListChairBed;
-                        if (v22) {
+                        if (furniture) {
                             Struct_14070f670_cur* nextNode = (Struct_14070f670_cur*)mid2->refListChairBed.next;
                             if (nextNode || *listHead) {
                                 Struct_14070f670_cur* cur = (Struct_14070f670_cur*)listHead;
                                 uint64_t* prev = listHead;
                                 if (listHead) {
-                                    while ((char*)cur->unk00 != v22) {
+                                    while ((char*)cur->unk00 != furniture) {
                                         prev = (uint64_t*)cur;
                                         cur = (Struct_14070f670_cur*)cur->unk08;
                                         if (!cur)
@@ -2498,12 +2499,12 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
                             nextH = BSUntypedPointerHandle_16_10_hNull;
                         }
                         mid3->occupiedFurniture = nextH;
-                        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &g66.p);
-                        v22 = g66.p;
-                        if (!v22)
+                        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &furnitureRef.p);
+                        furniture = furnitureRef.p;
+                        if (!furniture)
                             goto CLEANUP_LIST;
                     }
-                    if (v22 && !((TESObjectREFR*)v22)->GetOwner()) {
+                    if (furniture && !((TESObjectREFR*)furniture)->GetOwner()) {
                         unsigned int count = BSSimpleList_CountNonNullItems(&this->middleHigh->refListChairBed);
                         unsigned int* rng = (unsigned int*)GetSharedRandomGenerator();
                         unsigned int r = BSRandom_UnsignedInt(rng, 0xFFFFFFFF);
@@ -2524,8 +2525,8 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
                             pickedH = BSUntypedPointerHandle_16_10_hNull;
                         }
                         this->middleHigh->occupiedFurniture = pickedH;
-                        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &g66.p);
-                        v22 = g66.p;
+                        ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->middleHigh->occupiedFurniture, &furnitureRef.p);
+                        furniture = furnitureRef.p;
                     }
                 }
             }
@@ -2544,13 +2545,13 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
             list->unk00 = 0;
             pkg = (Struct_14070f670_pkg*)pkg_home;
         }
-        if (v22) {
+        if (furniture) {
             unsigned int tmp = this->middleHigh->occupiedFurniture;
-            this->SetTarget(a2, &tmp);
-            this->ProcessActivate_High(a2, false);
+            this->SetTarget(actor, &tmp);
+            this->ProcessActivate_High(actor, false);
             AIProcess_ClearTarget((char*)this);
         }
-        if (Actor_DidPathingFail(a2)) {
+        if (Actor_DidPathingFail(actor)) {
             this->middleHigh->occupiedFurniture = 0;
             Struct_14070f670_h* h = (Struct_14070f670_h*)this->high;
             if (h) {
@@ -2561,64 +2562,64 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
             return 0;
         }
         unsigned int tmp114 = savedHandle114;
-        this->SetTarget(a2, &tmp114);
+        this->SetTarget(actor, &tmp114);
     }
 
     switch ((*(int*)&this->middleHigh->useItem)) {
     case 16: {
-        char* t40 = (char*)pkg->unk40;
-        if (!AIProcess_CheckIfHasObject_High(this, a2, 1)) {
-            this->AddToProcedureIndexRunning(a2, 2);
+        char* packageTarget = (char*)pkg->unk40;
+        if (!AIProcess_CheckIfHasObject_High(this, actor, 1)) {
+            this->AddToProcedureIndexRunning(actor, 2);
             return 0;
         }
-        if (PackageTarget_GetTargType(t40) == 1) {
-            PackageTarget_GetTargObject(t40);
-        } else if (PackageTarget_GetTargType(t40) == 0) {
+        if (PackageTarget_GetTargType(packageTarget) == 1) {
+            PackageTarget_GetTargObject(packageTarget);
+        } else if (PackageTarget_GetTargType(packageTarget) == 0) {
             unsigned int tmpOut[2];
-            unsigned int* hPtr = PackageTarget_GetTargReference(t40, tmpOut);
-            RefGuard_14070f670 g70;
-            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hPtr, &g70.p);
-        } else if (PackageTarget_GetTargType(t40) == 3) {
-            TESObjectREFR_GetLinkedRef((char*)a2, 0);
+            unsigned int* hPtr = PackageTarget_GetTargReference(packageTarget, tmpOut);
+            RefGuard_14070f670 packageRef;
+            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hPtr, &packageRef.p);
+        } else if (PackageTarget_GetTargType(packageTarget) == 3) {
+            TESObjectREFR_GetLinkedRef((char*)actor, 0);
         }
         // fallthrough
     }
     case 1: {
-        if ((*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
-            this->AddToProcedureIndexRunning(a2, 2);
-            Actor_IsPathingComplete(a2);
+        if ((*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)actor) == 0xFFFFFFFF) {
+            this->AddToProcedureIndexRunning(actor, 2);
+            Actor_IsPathingComplete(actor);
             return 1;
         }
         bool doTurn = false;
         if (locRef && (uint64_t)locRef->data.objectReference == pXMarkerHeading) {
             doTurn = true;
         } else {
-            char* p38 = (char*)pkg->unk38;
-            if (p38 && PackageLocation_GetLocType(p38) == 3) {
+            char* packageLocation = (char*)pkg->unk38;
+            if (packageLocation && PackageLocation_GetLocType(packageLocation) == 3) {
                 doTurn = true;
             }
         }
         float refAngle;
-        if (doTurn && !Actor_DidPathingFail(a2) && stateFlags == 0 && (!this->high || (*(char*)&this->high->forceRotate) == 0)) {
+        if (doTurn && !Actor_DidPathingFail(actor) && stateFlags == 0 && (!this->high || (*(char*)&this->high->forceRotate) == 0)) {
             if (locRef) {
-                Actor_RequestRotate_a5cc0(a2, locRef->data.angle.z, fIdleMarkerAngleTolerance * degToRad);
+                Actor_RequestRotate_a5cc0(actor, locRef->data.angle.z, fIdleMarkerAngleTolerance * degToRad);
                 refAngle = locRef->data.angle.z;
             } else {
-                Vec3 v81;
-                Vec3* p81 = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)a2)->GetStartingAngle)((char*)a2, &v81);
-                Actor_RequestRotate_a5cc0(a2, p81->z, tol);
-                Vec3 v82;
-                refAngle = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)a2)->GetStartingAngle)((char*)a2, &v82)->z;
+                Vec3 angleBuffer;
+                Vec3* startAngle = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)actor)->GetStartingAngle)((char*)actor, &angleBuffer);
+                Actor_RequestRotate_a5cc0(actor, startAngle->z, tol);
+                Vec3 refAngleBuffer;
+                refAngle = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)actor)->GetStartingAngle)((char*)actor, &refAngleBuffer)->z;
             }
         } else {
             if (locRef) {
                 refAngle = locRef->data.angle.z;
             } else {
-                Vec3 v82;
-                refAngle = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)a2)->GetStartingAngle)((char*)a2, &v82)->z;
+                Vec3 refAngleBuffer;
+                refAngle = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)actor)->GetStartingAngle)((char*)actor, &refAngleBuffer)->z;
             }
         }
-        float curAngle = ((float (*)(char*, uint64_t))(*(Actor_vtbl**)a2)->GetHeading)((char*)a2, 0);
+        float curAngle = ((float (*)(char*, uint64_t))(*(Actor_vtbl**)actor)->GetHeading)((char*)actor, 0);
         float diff = NormalizeAngleDiff(refAngle - curAngle);
         float maxAngle = fIdleMarkerAngleTolerance * degToRad;
         if (AbsFloat(diff) > maxAngle) {
@@ -2629,11 +2630,11 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
                 CreateRefHandle(&tmpH, nullptr);
                 h->unk144 = tmpH;
             }
-            Actor_RequestRotate_a5cc0(a2, refAngle, maxAngle);
+            Actor_RequestRotate_a5cc0(actor, refAngle, maxAngle);
             return 0;
         }
-        a2->StopMoving(kFloat_1_copy10, nullptr, nullptr);
-        if (this->ProcessActivate_High(a2, true)) {
+        actor->StopMoving(kFloat_1_copy10, nullptr, nullptr);
+        if (this->ProcessActivate_High(actor, true)) {
             ++(*(short*)&this->high->procedureUseCount);
         }
         if (TESPackage_GetOncePerDay((char*)pkg) && pkg->unk58 == 0) {
@@ -2641,18 +2642,18 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
             if (h) {
                 HighProcessData_ClearHeadtrackTarget(h, 1, 1);
             }
-            this->AddToProcedureIndexRunning(a2, 2);
+            this->AddToProcedureIndexRunning(actor, 2);
         }
-        if ((*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
-            this->AddToProcedureIndexRunning(a2, 2);
-            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, a2);
-            Actor_IsPathingComplete(a2);
+        if ((*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)actor) == 0xFFFFFFFF) {
+            this->AddToProcedureIndexRunning(actor, 2);
+            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, actor);
+            Actor_IsPathingComplete(actor);
             return 1;
         }
         *(float*)&this->high->actionDelayTimer -= appTimer_2;
         if (TESPackage_GetOncePerDay((char*)pkg) && pkg->unk58 == 0) {
-            this->AddToProcedureIndexRunning(a2, 2);
-            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, a2);
+            this->AddToProcedureIndexRunning(actor, 2);
+            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, actor);
         }
         break;
     }
@@ -2664,22 +2665,22 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
     case 25:
         break;
     default: {
-        if (v68) {
-            AIProcess_SetItemBeingUsed((char*)this, v68);
+        if (itemForm) {
+            AIProcess_SetItemBeingUsed((char*)this, itemForm);
         }
-        if (this->itemBeingUsed != nullptr && (*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)a2) == 0xFFFFFFFF) {
-            ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, a2, (TESBoundObject*)this->itemBeingUsed, 0, 1, 0, 1, 0, 1, 0);
-            this->AddToProcedureIndexRunning(a2, 2);
-            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, a2);
-            Actor_IsPathingComplete(a2);
+        if (this->itemBeingUsed != nullptr && (*(short*)&this->high->procedureUseCount) >= 1 && Actor_GetAttackState((char*)actor) == 0xFFFFFFFF) {
+            ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, actor, (TESBoundObject*)this->itemBeingUsed, 0, 1, 0, 1, 0, 1, 0);
+            this->AddToProcedureIndexRunning(actor, 2);
+            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, actor);
+            Actor_IsPathingComplete(actor);
             return 1;
         }
         bool checkHeading = false;
         if (locRef && (uint64_t)locRef->data.objectReference == pXMarkerHeading) {
             checkHeading = true;
         } else {
-            char* p38 = (char*)pkg->unk38;
-            if (p38 && PackageLocation_GetLocType(p38) == 3) {
+            char* packageLocation = (char*)pkg->unk38;
+            if (packageLocation && PackageLocation_GetLocType(packageLocation) == 3) {
                 checkHeading = true;
             }
         }
@@ -2688,14 +2689,14 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
             if (locRef) {
                 targetAngle = locRef->data.angle.z;
             } else {
-                Vec3 v83;
-                targetAngle = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)a2)->GetStartingAngle)((char*)a2, &v83)->z;
+                Vec3 targetAngleBuffer;
+                targetAngle = ((Vec3 * (*)(char*, Vec3*))(*(Actor_vtbl**)actor)->GetStartingAngle)((char*)actor, &targetAngleBuffer)->z;
             }
-            float curAngle = ((float (*)(char*, uint64_t))(*(Actor_vtbl**)a2)->GetHeading)((char*)a2, 0);
+            float curAngle = ((float (*)(char*, uint64_t))(*(Actor_vtbl**)actor)->GetHeading)((char*)actor, 0);
             float diff = NormalizeAngleDiff(targetAngle - curAngle);
             float maxAngle = fIdleMarkerAngleTolerance * degToRad;
             if (AbsFloat(diff) > maxAngle) {
-                Actor_RequestRotate_a5cc0(a2, targetAngle, maxAngle);
+                Actor_RequestRotate_a5cc0(actor, targetAngle, maxAngle);
                 HighProcessData* h = this->high;
                 if (h) {
                     (*(char*)&h->headTracked[1]) = 0;
@@ -2705,22 +2706,22 @@ char AIProcess::ProcessUseItemAt_High(Actor* a2) {
                 }
                 return 0;
             }
-            a2->StopMoving(kFloat_1_copy10, nullptr, nullptr);
+            actor->StopMoving(kFloat_1_copy10, nullptr, nullptr);
             char* h = (char*)this->high;
             if (h) {
                 HighProcessData_ClearHeadtrackTarget(h, 1, 1);
             }
         }
-        TESBoundObject* f100 = (TESBoundObject*)(this->itemBeingUsed);
-        if (f100) {
-            ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, a2, f100, 0, 1, 0, 1, 0, 1, 0);
+        TESBoundObject* usedItem = (TESBoundObject*)(this->itemBeingUsed);
+        if (usedItem) {
+            ActorEquipManager_EquipObject_dc310(ActorEquipManager_pInstance, actor, usedItem, 0, 1, 0, 1, 0, 1, 0);
         } else if ((this->middleHigh->useItem) != 0) {
-            this->AddToProcedureIndexRunning(a2, -2);
+            this->AddToProcedureIndexRunning(actor, -2);
             return 0;
         }
         if (TESPackage_GetOncePerDay((char*)pkg) && pkg->unk58 == 0) {
-            this->AddToProcedureIndexRunning(a2, 2);
-            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, a2);
+            this->AddToProcedureIndexRunning(actor, 2);
+            MiddleHighUtil_ClearShootingAction((char*)this->middleHigh, actor);
         }
         break;
     }

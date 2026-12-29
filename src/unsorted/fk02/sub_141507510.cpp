@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISDepthOfFieldBlurHCS.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISDepthOfFieldBlurHCS* sub_141507510(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISDepthOfFieldBlurHCS*)SKD_DERIVED(BSImagespaceShaderISDepthOfFieldBlurHCS, a1)->scalar_deleting_dtor(a2);
+extern "C" BSImagespaceShaderISDepthOfFieldBlurHCS* sub_141507510(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISDepthOfFieldBlurHCS*)SKD_DERIVED(BSImagespaceShaderISDepthOfFieldBlurHCS, subobject)->scalar_deleting_dtor(deleteFlags);
 }

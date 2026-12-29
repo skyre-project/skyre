@@ -17,11 +17,11 @@ struct Table {
 };
 }
 
-extern "C" void sub_140b71080(Table* a1) {
-    int32_t n = a1->mask + 1;
+extern "C" void sub_140b71080(Table* slotMap /* src: GUESS (low) */) {
+    int32_t n = slotMap->mask + 1;
     for (s64 i = 0; i < n; ++i) {
-        a1->data[i].a = 0;
-        a1->data[i].b = 0;
+        slotMap->data[i].a = 0;
+        slotMap->data[i].b = 0;
     }
-    a1->countAndFlags &= 0x80000000u;
+    slotMap->countAndFlags &= 0x80000000u;
 }

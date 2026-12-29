@@ -97,51 +97,52 @@ extern "C" __m128 DAT_1419ba680;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be60;
 
-extern "C" void sub_140bbca40(Struct_140bbca40_a1* a1, Opaque_140bbca40_a2* a2, hkaSkeleton* a3, Opaque_140bbca40_a4* a4, Struct_140bbca40_a5* a5, float a6) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140bbca40(Struct_140bbca40_a1* animator /* src: GUESS (low) */, Opaque_140bbca40_a2* poseBuffer /* src: GUESS (low) */, hkaSkeleton* boneRig /* src: GUESS (low) */, Opaque_140bbca40_a4* contextData /* src: GUESS (low) */, Struct_140bbca40_a5* outputBlock /* src: GUESS (low) */, float deltaTime /* src: GUESS (low) */) {
     float clipTime = 0.0f;
-    void* v7 = a1->unk70;
-    if (v7 && ((Struct_140bbca40_a1_b*)a1)->unk12B) {
-        if (!((Struct_140bbca40_a1_b*)a1)->unk12A) {
-            sub_140bbccc0(a1, a2, a4, a5, 0.0f);
-            __m128 v18;
-            __m128 v29;
-            __m128 v16;
-            if (a1->unk6D) {
+    void* syncInstance = animator->unk70;
+    if (syncInstance && ((Struct_140bbca40_a1_b*)animator)->unk12B) {
+        if (!((Struct_140bbca40_a1_b*)animator)->unk12A) {
+            sub_140bbccc0(animator, poseBuffer, contextData, outputBlock, 0.0f);
+            __m128 blendedPos;
+            __m128 blendedRot;
+            __m128 blendedScale;
+            if (animator->unk6D) {
                 __m128 one = kVec4_1_copy2;
-                __m128 w = _mm_load_ss(&((Struct_140bbca40_a1_2*)a1)->unk110);
+                __m128 w = _mm_load_ss(&((Struct_140bbca40_a1_2*)animator)->unk110);
                 w = _mm_shuffle_ps(w, w, 0);
                 __m128 w_shuf = _mm_shuffle_ps(w, w, 0);
                 __m128 inv_w = _mm_sub_ps(kVec4_1_copy3, w);
                 inv_w = _mm_shuffle_ps(inv_w, inv_w, 0);
 
-                __m128 c0 = *(__m128*)a1->unkC0;
-                __m128 d0 = _mm_mul_ps(*(__m128*)a1->unkD0, w_shuf);
-                __m128 b0 = _mm_mul_ps(w_shuf, *(__m128*)a1->unkB0);
+                __m128 pivotVec = *(__m128*)animator->unkC0;
+                __m128 weightedFirst = _mm_mul_ps(*(__m128*)animator->unkD0, w_shuf);
+                __m128 weightedSecond = _mm_mul_ps(w_shuf, *(__m128*)animator->unkB0);
 
-                v16 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)a1->unkA0), d0);
-                v18 = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)a1->unk80), b0);
+                blendedScale = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)animator->unkA0), weightedFirst);
+                blendedPos = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(one, w_shuf), *(__m128*)animator->unk80), weightedSecond);
 
-                __m128 v90 = *(__m128*)a1->unk90;
-                __m128 prod = _mm_mul_ps(c0, v90);
+                __m128 upVector = *(__m128*)animator->unk90;
+                __m128 prod = _mm_mul_ps(pivotVec, upVector);
                 __m128 sum1 = _mm_add_ps(_mm_shuffle_ps(prod, prod, 0x4E), prod);
                 __m128 sum2 = _mm_add_ps(_mm_shuffle_ps(sum1, sum1, 0xB1), sum1);
 
                 volatile float dot;
                 _mm_store_ss((float*)&dot, sum2);
 
-                __m128 v33;
+                __m128 signedW;
                 if (dot < 0.0f) {
                     __m128 neg_w = _mm_sub_ps(kVec4_Zero, w);
-                    v33 = _mm_shuffle_ps(neg_w, neg_w, 0);
+                    signedW = _mm_shuffle_ps(neg_w, neg_w, 0);
                 } else {
-                    v33 = w;
+                    signedW = w;
                 }
 
-                __m128 v21 = _mm_add_ps(_mm_mul_ps(v90, inv_w), _mm_mul_ps(c0, v33));
-                __m128 sq = _mm_mul_ps(v21, v21);
-                __m128 sq1 = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4E), sq);
-                __m128 sq2 = _mm_add_ps(_mm_shuffle_ps(sq1, sq1, 0xB1), sq1);
-                __m128 len_sq = _mm_shuffle_ps(sq2, sq2, 0);
+                __m128 combinedVec = _mm_add_ps(_mm_mul_ps(upVector, inv_w), _mm_mul_ps(pivotVec, signedW));
+                __m128 sq = _mm_mul_ps(combinedVec, combinedVec);
+                __m128 sqPairSum = _mm_add_ps(_mm_shuffle_ps(sq, sq, 0x4E), sq);
+                __m128 sqTotalSum = _mm_add_ps(_mm_shuffle_ps(sqPairSum, sqPairSum, 0xB1), sqPairSum);
+                __m128 len_sq = _mm_shuffle_ps(sqTotalSum, sqTotalSum, 0);
 
                 __m128 rsqrt = _mm_rsqrt_ss(len_sq);
                 __m128 zero = _mm_setzero_ps();
@@ -152,28 +153,28 @@ extern "C" void sub_140bbca40(Struct_140bbca40_a1* a1, Opaque_140bbca40_a2* a2, 
 
                 __m128 nr = _mm_mul_ss(_mm_mul_ss(half, rsqrt), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(len_sq, rsqrt), rsqrt)));
                 __m128 inv_len = _mm_andnot_ps(mask, nr);
-                v29 = _mm_mul_ps(_mm_shuffle_ps(inv_len, inv_len, 0), v21);
+                blendedRot = _mm_mul_ps(_mm_shuffle_ps(inv_len, inv_len, 0), combinedVec);
             } else {
-                v18 = *(__m128*)a1->unkB0;
-                v29 = *(__m128*)a1->unk90;
-                v16 = *(__m128*)a1->unkA0;
+                blendedPos = *(__m128*)animator->unkB0;
+                blendedRot = *(__m128*)animator->unk90;
+                blendedScale = *(__m128*)animator->unkA0;
             }
-            Struct_140bbca40_out_2* out = (Struct_140bbca40_out_2*)a5->unk00;
+            Struct_140bbca40_out_2* out = (Struct_140bbca40_out_2*)outputBlock->unk00;
             intptr_t off = out->unk14;
-            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk10[0] = v29;
-            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk20[0] = v16;
-            *(__m128*)((char*)out + off) = v18;
-            ((Struct_140bbca40_unk00*)a5->unk00)->unk18 = 0x3F800000;
+            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk10[0] = blendedRot;
+            *(__m128*)&((Struct_140bbca40_out_b*)((char*)out + off))->unk20[0] = blendedScale;
+            *(__m128*)((char*)out + off) = blendedPos;
+            ((Struct_140bbca40_unk00*)outputBlock->unk00)->unk18 = 0x3F800000;
             return;
         }
-        if (((Struct_140bbca40_a1_b*)a1)->unk12C) {
-            ((void (*)(void*, float))(*(const BGSSynchronizedAnimationInstance_vtbl**)v7)->vf6)(v7, a6);  // class: RECORDED (receiver seen in the original game)
-            void* v7_2 = a1->unk70;
+        if (((Struct_140bbca40_a1_b*)animator)->unk12C) {
+            ((void (*)(void*, float))(*(const BGSSynchronizedAnimationInstance_vtbl**)syncInstance)->vf6)(syncInstance, deltaTime);  // class: RECORDED (receiver seen in the original game)
+            void* v7_2 = animator->unk70;
             clipTime = ((float (*)(void*))(*(const BGSSynchronizedAnimationInstance_vtbl**)v7_2)->vf5)(v7_2);  // class: RECORDED (receiver seen in the original game)
         }
     }
-    sub_140bbccc0(a1, a2, a4, a5, clipTime);
-    if (a1->unk6E && a3) {
-        MoveRootIntoWorldFromModel(a3, a5, &a1->unkB0);
+    sub_140bbccc0(animator, poseBuffer, contextData, outputBlock, clipTime);
+    if (animator->unk6E && boneRig) {
+        MoveRootIntoWorldFromModel(boneRig, outputBlock, &animator->unkB0);
     }
 }

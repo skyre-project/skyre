@@ -231,7 +231,7 @@ struct TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
     SKD_METHOD void GetCurrentJournalText(Opaque_1403d8c50_context* arOutString /* name src: FO4_PDB */);  // sub_1403d8c50
     SKD_METHOD unsigned StartUp();                      // sub_1403d34a0
     SKD_METHOD unsigned char GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS (high) */); // sub_1403d90a0
-    SKD_METHOD unsigned* FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90* a4, long long* a5, unsigned char* a6); // sub_1403d5ef0
+    SKD_METHOD unsigned* FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, BGSRefAlias* aliasDef /* src: GUESS (medium) */, Struct_1403d7b90* createdRecord /* src: GUESS (medium) */, long long* timerPair /* src: GUESS (medium) */, unsigned char* needsRetry /* src: GUESS (medium) */); // sub_1403d5ef0
     SKD_METHOD void RemoveListEntry(char* target /* src: GUESS (medium) */); // sub_1403cf890
     SKD_METHOD void CheckForRepeatConditions();         // sub_1403d0780
     SKD_METHOD void UpdateCurrentStage();               // sub_1403d0bb0

@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" const char* sub_1413d2a80(s64 a1) {
-    switch (a1) {
+extern "C" const char* sub_1413d2a80(s64 sourceCode /* src: GUESS (high) */) {
+    switch (sourceCode) {
     case 1: return "SOURCE_INVALID";
     case 2: return "SOURCE_NAME";
     case 3: return "SOURCE_IMAGE";

@@ -52,19 +52,20 @@ struct Arr {
 };
 }
 
-extern "C" void sub_140be90e0(AnimationFileManagerSingleton* a1, Key* a2) {
-    Struct_140be90e0_v2* v2 = (Struct_140be90e0_v2*)(a1->currentAnimation).unk00;
-    if (v2 && ((Key*)((Struct_140be90e0_a1*)a1)->unk28)->Equals(*a2)) {
-        if (--((a1->currentAnimation).counter) == 0) {
-            if (v2) {
-                (a1->currentAnimation).unk00 = 0;
-                BSResource_DecRefAndRelease(v2);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140be90e0(AnimationFileManagerSingleton* manager /* src: GUESS (low) */, Key* animKey /* src: GUESS (low) */) {
+    Struct_140be90e0_v2* currentHandle = (Struct_140be90e0_v2*)(manager->currentAnimation).unk00;
+    if (currentHandle && ((Key*)((Struct_140be90e0_a1*)manager)->unk28)->Equals(*animKey)) {
+        if (--((manager->currentAnimation).counter) == 0) {
+            if (currentHandle) {
+                (manager->currentAnimation).unk00 = 0;
+                BSResource_DecRefAndRelease(currentHandle);
             }
         }
         return;
     }
 
-    Arr* arr = (Arr*)&a1->queuedAnimations;
+    Arr* arr = (Arr*)&manager->queuedAnimations;
     uint32_t i = 0;
     uint32_t n = arr->size;
     uint32_t idx = 0xFFFFFFFF;
@@ -73,7 +74,7 @@ extern "C" void sub_140be90e0(AnimationFileManagerSingleton* a1, Key* a2) {
             uint32_t cur = i;
             if (idx != 0xFFFFFFFF)
                 break;
-            bool match = arr->data[i].key.Equals(*a2);
+            bool match = arr->data[i].key.Equals(*animKey);
             ++i;
             idx = match ? cur : 0xFFFFFFFF;
         } while (i < n);
@@ -92,11 +93,11 @@ extern "C" void sub_140be90e0(AnimationFileManagerSingleton* a1, Key* a2) {
                 AnimationFileManagerSingleton_HeapSiftDown(arr, idx);
             }
             if (newCount == 0) {
-                sub_140bea990(arr, &a2);
+                sub_140bea990(arr, &animKey);
             }
             return;
         }
     }
 
-    a1->ReleaseAnimation((int*)a2);
+    manager->ReleaseAnimation((int*)animKey);
 }

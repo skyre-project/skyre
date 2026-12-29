@@ -12,6 +12,6 @@ static_assert(sizeof(Struct_14083cd30_a1) == 0x3C, "Struct_14083cd30_a1 layout")
 }
 extern "C" float DAT_1420a2a88;
 
-extern "C" unsigned int sub_14083cd30(const Struct_14083cd30_a1* a1) {
-    return (fCombatMagicTacticalDuration <= a1->unk38) ? 4u : 0u;
+extern "C" unsigned int sub_14083cd30(const Struct_14083cd30_a1* item /* src: GUESS (low) */) {
+    return (fCombatMagicTacticalDuration <= item->unk38) ? 4u : 0u;
 }

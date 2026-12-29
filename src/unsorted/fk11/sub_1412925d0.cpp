@@ -158,43 +158,44 @@ struct RecTempGuard {
 };
 }  // namespace
 
-extern "C" void sub_1412925d0(Struct_1412925d0_a1* a1, Opaque_1412925d0_a2* a2, Rec* a3, BSStr* a4, u64* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1412925d0(Struct_1412925d0_a1* source /* src: GUESS (low) */, Opaque_1412925d0_a2* request /* src: GUESS (low) */, Rec* result /* src: GUESS (low) */, BSStr* statusText /* src: GUESS (low) */, u64* outNumber /* src: GUESS (low) */) {
     TempSlot tmp;
     MarketplaceDownload dl;
 
-    const char* s1 = (const char*)a1->unk00;
-    if ((const char*)a1->unk10 == s1) {
-        s1 = (char*)&a1->unk20;
+    const char* rootPath = (const char*)source->unk00;
+    if ((const char*)source->unk10 == rootPath) {
+        rootPath = (char*)&source->unk20;
     }
 
     {
-        UrlTempGuard ug(&tmp, s1);
+        UrlTempGuard ug(&tmp, rootPath);
         BSPlatform_ContentId_assign(dl.url, ug.slot->url_buf);
     }
 
-    const char* s2 = (const char*)a1->unk660;
-    if ((const char*)a1->unk670 == s2) {
-        s2 = (char*)&a1->unk680;
+    const char* extraText = (const char*)source->unk660;
+    if ((const char*)source->unk670 == extraText) {
+        extraText = (char*)&source->unk680;
     }
 
-    BSString_Set_0d710(&dl.s_70[0], s2, 0);
+    BSString_Set_0d710(&dl.s_70[0], extraText, 0);
     bnet_DownloadInfo_dtor(&dl.f_b0);
-    sub_141296550((BSPlatform__BSBNETFile__marketplaceDownload*)&dl, a2, 0, a4);
+    sub_141296550((BSPlatform__BSBNETFile__marketplaceDownload*)&dl, request, 0, statusText);
 
     const char* def = str_141b58020;
     {
         RecTempGuard rg(&tmp, &dl.status_40);
-        a3->code = rg.slot->rec.code;
+        result->code = rg.slot->rec.code;
         const char* msg = def;
         if (rg.slot->rec.msg.data) {
             msg = rg.slot->rec.msg.data;
         }
-        BSString_Set_0d710(&a3->msg, msg, 0);
+        BSString_Set_0d710(&result->msg, msg, 0);
     }
 
     if (dl.s_58[0]) {
         def = (const char*)dl.s_58[0];
     }
-    BSString_Set_0d710(a4, def, 0);
-    *a5 = dl.val_68;
+    BSString_Set_0d710(statusText, def, 0);
+    *outNumber = dl.val_68;
 }

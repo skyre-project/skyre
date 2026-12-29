@@ -117,7 +117,7 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void sub_1417b5240();
 
-extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2, Struct_141122c60_a3* a3, int a4, int a5, Opaque_141122c60_a6* a6) {
+extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* sourceVerts /* src: GUESS (low) */, unsigned int pointTotal /* src: GUESS (low) */, Struct_141122c60_a3* pointSet /* src: GUESS (low) */, int maxIters /* src: GUESS (low) */, int seedValue /* src: GUESS (low) */, Opaque_141122c60_a6* weightFn /* src: GUESS (low) */) {
     float one = kFloat_1_copy10;
     if (hkGeometryProcessing_generateUniformDistribution_guard > boot_tls2a08) {
         crt_Init_thread_header(&hkGeometryProcessing_generateUniformDistribution_guard);
@@ -131,30 +131,30 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2,
 
     void* fnObj = &g_hkGeometryProcessing_IFunction_hkVector4_float;
     int seed[2];
-    seed[0] = a5;
-    seed[1] = a5;
-    if (a6) {
-        fnObj = a6;
+    seed[0] = seedValue;
+    seed[1] = seedValue;
+    if (weightFn) {
+        fnObj = weightFn;
     }
 
     __declspec(align(16)) char sampler[0x1B0];
     hkgpMesh_ctor(sampler);
-    hkgpMesh_appendFromGeometry_Transform(sampler, a1, hkTransformIdentity, -1, 0, 1);
+    hkgpMesh_appendFromGeometry_Transform(sampler, sourceVerts, hkTransformIdentity, -1, 0, 1);
     hkgpMesh_computeVertexNormals(sampler);
     hkgpMesh_buildTriangleTree(sampler, 0.0f);
 
-    intptr_t startIdx = a3->unk08;
-    if (!hkgpMesh_sampleInside(sampler, a2, a3, seed)) {
+    intptr_t startIdx = pointSet->unk08;
+    if (!hkgpMesh_sampleInside(sampler, pointTotal, pointSet, seed)) {
         hkgpMesh_dtor_3ffc0(sampler);
         return 0;
     }
 
-    if (a4 <= 0) {
+    if (maxIters <= 0) {
         hkgpMesh_dtor_3ffc0(sampler);
         return 1;
     }
 
-    __m128* basePts = (__m128*)((char*)a3->unk00 + (startIdx << 4));
+    __m128* basePts = (__m128*)((char*)pointSet->unk00 + (startIdx << 4));
     ArrData arrIds;
     arrIds.data = 0;
     arrIds.size = 0;
@@ -164,14 +164,14 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2,
     hkAabbTree_ctor(&tree);
 
     int cap = arrIds.capAndFlags & 0x3FFFFFFF;
-    if (cap < (int)a2) {
+    if (cap < (int)pointTotal) {
         int want = cap * 2;
-        if ((int)a2 >= want) {
-            want = a2;
+        if ((int)pointTotal >= want) {
+            want = pointTotal;
         }
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &arrIds, want, 4);
     }
-    arrIds.size = a2;
+    arrIds.size = pointTotal;
 
     ArrData arrBoxes;
     arrBoxes.data = 0;
@@ -183,11 +183,11 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2,
     arrPtrs.size = 0;
     arrPtrs.capAndFlags = 0x80000000;
 
-    if ((int)a2 > 0) {
+    if ((int)pointTotal > 0) {
         __m128* p = basePts;
         __m128* pArg = basePts;
         __m128 zero = _mm_setzero_ps();
-        intptr_t rem = (int)a2;
+        intptr_t rem = (int)pointTotal;
         do {
             __m128 v = *p;
             __m128 hi = _mm_and_ps(_mm_add_ps(v, zero), kMask_FFF0_copy2);
@@ -226,7 +226,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2,
     arrSamples.capAndFlags = 0x80000000;
 
     int sampleCount = 0x100;
-    int twice = (int)a2 * 2;
+    int twice = (int)pointTotal * 2;
     if (twice >= 0x100) {
         sampleCount = 0x2000;
         if (twice <= 0x2000) {
@@ -238,7 +238,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2,
     }
 
     int iter = 0;
-    if (a4 > 0) {
+    if (maxIters > 0) {
         while (1) {
             arrSamples.size = 0;
             if (!hkgpMesh_sampleInside(sampler, sampleCount, &arrSamples, seed)) {
@@ -279,12 +279,12 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2,
                 }
             }
 
-            if ((int)a2 > 0) {
+            if ((int)pointTotal > 0) {
                 __m128* p = basePts;
                 __m128* pArg = basePts;
                 __m128 zero = _mm_setzero_ps();
                 intptr_t idOff = 0;
-                intptr_t rem = (int)a2;
+                intptr_t rem = (int)pointTotal;
                 do {
                     float invW = one / ((Struct_141122c60_p*)p)->unk0C;
                     __m128 iv = _mm_set_ss(invW);
@@ -306,7 +306,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* a1, unsigned int a2,
             }
 
             ++iter;
-            if (iter >= a4) {
+            if (iter >= maxIters) {
                 break;
             }
         }

@@ -13,8 +13,8 @@ struct Entry16 {
 
 extern "C" Entry16 DAT_14209c860[];
 
-extern "C" int sub_1403bf4b0(char* a1, unsigned int a2, int a3, int number /* src: GUESS (medium) */, bool a5) {
-    if (a5 && !number)
-        return crt_sprintf_s_18990(a1, a2, "Default");
-    return crt_sprintf_s_18990(a1, a2, "%s%d", g_pszNoseType[a3].name, number);
+extern "C" int sub_1403bf4b0(char* destination /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int number /* src: GUESS (medium) */, bool isFallback /* src: GUESS (medium) */) {
+    if (isFallback && !number)
+        return crt_sprintf_s_18990(destination, capacity, "Default");
+    return crt_sprintf_s_18990(destination, capacity, "%s%d", g_pszNoseType[index].name, number);
 }

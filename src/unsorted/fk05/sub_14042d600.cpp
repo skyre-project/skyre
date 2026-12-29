@@ -96,9 +96,10 @@ struct StrGuard {
 };
 }
 
-extern "C" void sub_14042d600(char* a1, Struct_14042ded0* a2) {
-    Struct_14042d600_rbp_val* rbp_val = (Struct_14042d600_rbp_val*)a1;
-    long edx = a2->unk0C;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042ded0* entry /* src: GUESS (low) */) {
+    Struct_14042d600_rbp_val* rbp_val = (Struct_14042d600_rbp_val*)context;
+    long edx = entry->unk0C;
     bool r12b = false;
     long ecx_state;
     long edi;
@@ -109,7 +110,7 @@ extern "C" void sub_14042d600(char* a1, Struct_14042ded0* a2) {
         if (_bittest(&edx, 27)) {
             long ecx_new = edx;
             _bittestandreset(&ecx_new, 27);
-            long eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, ecx_new, edx);
+            long eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, ecx_new, edx);
             edx = eax;
             r12b = (eax == r8d);
             if (r12b)
@@ -126,26 +127,26 @@ extern "C" void sub_14042d600(char* a1, Struct_14042ded0* a2) {
         edi = edx;
         _bittestandset(&edi, 31);
         _bittestandreset(&edx, 31);
-        long eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, edi, edx);
+        long eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, edi, edx);
         if (eax == edx)
             break;
         edx = eax;
     }
 
-    Struct_14042d600_r14* r14 = (Struct_14042d600_r14*)a2->unk10;
+    Struct_14042d600_r14* pooledNode = (Struct_14042d600_r14*)entry->unk10;
     unsigned int esi = 0;
-    a2->unk10 = nullptr;
-    char* r15 = (char*)r14->unk08;
+    entry->unk10 = nullptr;
+    char* resourceName = (char*)pooledNode->unk08;
     unsigned int r13d = 1;
 
     {
-        RefGuard v32;
+        RefGuard resourceRef;
         if (ecx_state == 0x10000000) {
-            r13d = BSResource_Entry_GetOrLoadResource(rbp_val, (char*)a2, r15, (Loader*)rbp_val->unk160, &v32.p);
+            r13d = BSResource_Entry_GetOrLoadResource(rbp_val, (char*)entry, resourceName, (Loader*)rbp_val->unk160, &resourceRef.p);
         } else {
-            RefObj* v33;
-            RefObj* rbp_ptr = (RefObj*)a2->unk20;
-            v33 = rbp_ptr;
+            RefObj* previousRef;
+            RefObj* rbp_ptr = (RefObj*)entry->unk20;
+            previousRef = rbp_ptr;
             if (rbp_ptr) {
                 long eax = rbp_ptr->refCount;
                 long r8d;
@@ -153,9 +154,9 @@ extern "C" void sub_14042d600(char* a1, Struct_14042ded0* a2) {
                     r8d = eax;
                     eax = _InterlockedCompareExchange(&rbp_ptr->refCount, eax + 0x1000, eax);
                 } while (eax != r8d);
-                rbp_ptr = v33;
+                rbp_ptr = previousRef;
             }
-            BSTSmartPointer_CompareExchange_51e20((volatile long long*)&a2->unk20, (long long*)&v33, (long long*)&v32.p);
+            BSTSmartPointer_CompareExchange_51e20((volatile long long*)&entry->unk20, (long long*)&previousRef, (long long*)&resourceRef.p);
             if (rbp_ptr) {
                 long eax = rbp_ptr->refCount;
                 long ecx_old, edx_new;
@@ -165,32 +166,32 @@ extern "C" void sub_14042d600(char* a1, Struct_14042ded0* a2) {
                     eax = _InterlockedCompareExchange(&rbp_ptr->refCount, edx_new, eax);
                 } while (eax != ecx_old);
                 if ((edx_new & 0xFFFFF000) == 0) {
-                    ((PolymorphicObject*)v33)->DeletingDtor(1);
+                    ((PolymorphicObject*)previousRef)->DeletingDtor(1);
                 }
             }
-            rbp_val = (Struct_14042d600_rbp_val*)a1;
+            rbp_val = (Struct_14042d600_rbp_val*)context;
         }
 
-        RefObj* rcx_obj = v32.p;
+        RefObj* rcx_obj = resourceRef.p;
         if (rcx_obj) {
-            StrGuard v34;
-            if (!r15) {
-                bool ok = (*(bool (**)(RefObj*, char**))(*(char**)rcx_obj + 0x50))(rcx_obj, &v34.s);
+            StrGuard nameGuard;
+            if (!resourceName) {
+                bool ok = (*(bool (**)(RefObj*, char**))(*(char**)rcx_obj + 0x50))(rcx_obj, &nameGuard.s);
                 if (ok)
-                    r15 = v34.s;
+                    resourceName = nameGuard.s;
             }
-            unsigned char b = *(unsigned char*)&v32.p;
-            BSResource_AssignResourceRef(rbp_val, &v32.p, r15, r14, (char*)a2, b);
+            unsigned char b = *(unsigned char*)&resourceRef.p;
+            BSResource_AssignResourceRef(rbp_val, &resourceRef.p, resourceName, pooledNode, (char*)entry, b);
             r13d = 0;
         }
     }
 
     Struct_14042d600_pool_base* pool_base = (Struct_14042d600_pool_base*)((Struct_14042d600_rbp_val_2*)rbp_val)->unk168;
-    if ((uintptr_t)r14 >= (uintptr_t)pool_base && (uintptr_t)r14 < (uintptr_t)&pool_base->unk2000) {
-        BSFixedString_Release((char**)&r14->unk08);
+    if ((uintptr_t)pooledNode >= (uintptr_t)pool_base && (uintptr_t)pooledNode < (uintptr_t)&pool_base->unk2000) {
+        BSFixedString_Release((char**)&pooledNode->unk08);
         unsigned int idx = _InterlockedExchangeAdd((volatile long*)&pool_base->unk3000, 1);
         Struct_14042d600_slot_ptr* slot_ptr = (Struct_14042d600_slot_ptr*)(&((unsigned long long*)pool_base)[(uintptr_t)idx]);
-        while (_InterlockedCompareExchange64(&slot_ptr->unk2000, (long long)r14, 0) != 0) {
+        while (_InterlockedCompareExchange64(&slot_ptr->unk2000, (long long)pooledNode, 0) != 0) {
             DWORD sleep_ms;
             if (esi < 0x2710) {
                 ++esi;
@@ -204,19 +205,19 @@ extern "C" void sub_14042d600(char* a1, Struct_14042ded0* a2) {
     }
 
     if (r13d) {
-        long eax = a2->unk0C;
+        long eax = entry->unk0C;
         long edx_old;
         do {
             edx_old = eax;
             long ecx_new = (eax & 0x07FFFFFF) | 0x50000000;
-            eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, ecx_new, eax);
+            eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, ecx_new, eax);
         } while (eax != edx_old);
     } else {
         long edx_old;
         do {
             edx_old = edi;
             long ecx_new = (edi & 0x07FFFFFF) | 0x38000000;
-            long eax = _InterlockedCompareExchange((volatile long*)&a2->unk0C, ecx_new, edi);
+            long eax = _InterlockedCompareExchange((volatile long*)&entry->unk0C, ecx_new, edi);
             edi = eax;
             if (eax == edx_old)
                 break;

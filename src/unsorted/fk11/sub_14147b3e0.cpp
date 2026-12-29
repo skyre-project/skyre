@@ -12,8 +12,8 @@ struct Struct_14147b3e0_p {
 };
 static_assert(sizeof(Struct_14147b3e0_p) == 0x1D8, "Struct_14147b3e0_p layout");
 }
-extern "C" bool sub_14147b3e0(char*** a1) {
-    Struct_14147b3e0_p* p = (Struct_14147b3e0_p*)**a1;
+extern "C" bool sub_14147b3e0(char*** handle /* src: GUESS (high) */) {
+    Struct_14147b3e0_p* p = (Struct_14147b3e0_p*)**handle;
     if (!p || p->unk1D2 || p->unk1D0)
         return true;
     return false;

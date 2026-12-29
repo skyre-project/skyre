@@ -86,24 +86,24 @@ struct AllocFunctor {
 }  // namespace
 
 extern "C" unsigned int sub_14093f480(
-    unsigned int* a1,
-    TESObjectWEAP* a2,
-    uint64_t a3,
-    SmartPtr a4,
-    unsigned int a5,
-    float a6) {
+    unsigned int* list /* src: GUESS (low) */,
+    TESObjectWEAP* weapon /* src: GUESS (low) */,
+    uint64_t instanceId /* src: GUESS (low) */,
+    SmartPtr owner /* src: GUESS (low) */,
+    unsigned int count /* src: GUESS (low) */,
+    float weight /* src: GUESS (low) */) {
     unsigned int idx;
     {
-        AllocFunctor func(a1);
-        idx = BSTArrayBase_AddUninitialized(a1 + 0x3A, &func, *a1 & 0x7FFFFFFFu, 0x20u);
+        AllocFunctor func(list);
+        idx = BSTArrayBase_AddUninitialized(list + 0x3A, &func, *list & 0x7FFFFFFFu, 0x20u);
     }
     if (idx != 0xFFFFFFFFu) {
-        char* base = (*reinterpret_cast<int*>(a1) < 0)
-                         ? (char*)&((Struct_14093f480_a1*)a1)->unk08
-                         : ((Struct_14093f480_a1*)a1)->unk08;
+        char* base = (*reinterpret_cast<int*>(list) < 0)
+                         ? (char*)&((Struct_14093f480_a1*)list)->unk08
+                         : ((Struct_14093f480_a1*)list)->unk08;
         Entry* slot = &reinterpret_cast<Entry*>(base)[static_cast<uint64_t>(idx)];
         __assume(slot != nullptr);
-        new (slot) Entry((char*)a2, a3, a4, a5, a6);  // src: GUESS (confidence: low) (read off the code: a2 -> TESObjectWEAP)
+        new (slot) Entry((char*)weapon, instanceId, owner, count, weight);  // src: GUESS (confidence: low) (read off the code: weapon -> TESObjectWEAP)
     }
     return idx;
 }

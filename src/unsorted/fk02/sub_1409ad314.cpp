@@ -3,6 +3,6 @@
 #include "types/JournalMenu.h"
 #include "skd_derived.h"
 
-extern "C" JournalMenu* sub_1409ad314(BSTEventSinkT<BSSystemEvent>* a1, char a2) {
-    return (JournalMenu*)SKD_DERIVED(JournalMenu, a1)->DeletingDtor(a2);
+extern "C" JournalMenu* sub_1409ad314(BSTEventSinkT<BSSystemEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (JournalMenu*)SKD_DERIVED(JournalMenu, subobject)->DeletingDtor(deleteFlags);
 }

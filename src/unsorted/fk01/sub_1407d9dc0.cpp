@@ -102,16 +102,16 @@ struct ScrapArrayGuard {
 };
 }
 
-extern "C" Obj* sub_1407d9dc0(Struct_1407d9dc0_a1* object /* src: GUESS (low) */, int* a2, Struct_1407d9dc0* animationSet /* src: GUESS (medium) */, int a4, int a5, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, Opaque_1407d9dc0_a7* a7, bool a8) {
+extern "C" Obj* sub_1407d9dc0(Struct_1407d9dc0_a1* object /* src: GUESS (low) */, int* eventId /* src: GUESS (low) */, Struct_1407d9dc0* animationSet /* src: GUESS (medium) */, int requestFlags /* src: GUESS (low) */, int requestMode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, Opaque_1407d9dc0_a7* requestContext /* src: GUESS (low) */, bool forceReload /* src: GUESS (low) */) {
     Obj* result = nullptr;
     if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
         StaticStrInit init;
     }
     FixedStrGuard eventStr(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
-    if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton && (Actor_PerformDefaultAction((Actor*)object, a2, &eventStr.p) || animationSet->unk18 > 0)) {
+    if (g_AnimationSetDataSingleton_ctor_ptr && g_pAnimationFileManagerSingleton && (Actor_PerformDefaultAction((Actor*)object, eventId, &eventStr.p) || animationSet->unk18 > 0)) {
         ScrapArrayGuard scrap;
         sub_140543c10(g_AnimationSetDataSingleton_ctor_ptr, &object->unk38, &eventStr.p, animationSet, &scrap.arr);
-        result = (Obj*)AnimationFileManagerSingleton_RequestAnimationSet_e7410((AnimationFileManagerSingleton*)g_pAnimationFileManagerSingleton, a4, &scrap.arr, a5, animationSetCallbackFunctor, a7, a8);
+        result = (Obj*)AnimationFileManagerSingleton_RequestAnimationSet_e7410((AnimationFileManagerSingleton*)g_pAnimationFileManagerSingleton, requestFlags, &scrap.arr, requestMode, animationSetCallbackFunctor, requestContext, forceReload);
     }
     return result;
 }

@@ -1,5 +1,5 @@
 // name: NavMesh_LocatePointTriangle  // src: GUESS (confidence: low) (clears per-query scratch arrays, then walks triangle edges via adjacent triangles toward a point, a )
-// sub_140cc8300: clears scratch arrays on a1 and walks adjacent simplexes from a2
+// sub_140cc8300: clears scratch arrays on a1 and walks adjacent simplexes from simplex
 #include "types/_nested.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -9,29 +9,30 @@ extern "C" float DAT_141820e24;
 extern "C" __m128 DAT_1419ba4b0;
 extern "C" __m128 DAT_141a1b180;
 
-extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* a1, __m128* a2) {
-    int v4 = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* a1, __m128* simplex /* src: GUESS (low) */) {
+    int clearIndex = 0;
     if ((int32_t)a1->size > 0) {
-        int32_t* v5 = (int32_t*)((int64_t)a1 + 0x1174);
+        int32_t* clearPtr = (int32_t*)((int64_t)a1 + 0x1174);
         do {
-            *v5 = 0;
-            v5 += 0x20;
-            ++v4;
-        } while (v4 < (int32_t)a1->size);
+            *clearPtr = 0;
+            clearPtr += 0x20;
+            ++clearIndex;
+        } while (clearIndex < (int32_t)a1->size);
     }
 
-    int v6 = 0;
+    int colIndex = 0;
     if ((int32_t)a1->capacity > 0) {
-        int64_t* v7 = (int64_t*)((int64_t)a1 + 0x50);
+        int64_t* colPtr = (int64_t*)((int64_t)a1 + 0x50);
         do {
-            *v7 = 0;
-            v7 += 8;
-            ++v6;
-        } while (v6 < (int32_t)a1->capacity);
+            *colPtr = 0;
+            colPtr += 8;
+            ++colIndex;
+        } while (colIndex < (int32_t)a1->capacity);
     }
 
     float scale = str_Fff;
-    float* pDist = &a2[7].m128_f32[0];
+    float* pDist = &simplex[7].m128_f32[0];
     __m128* prevEdge = nullptr;
     bool done = false;
     int edgeIdx;
@@ -40,20 +41,20 @@ extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* a1, __m128* a2) {
         if (done)
             break;
 
-        a2[7].m128_i32[1] = 3;
-        __m128*** edgePtr = (__m128***)&a2[1].m128_u64[1];
+        simplex[7].m128_i32[1] = 3;
+        __m128*** edgePtr = (__m128***)&simplex[1].m128_u64[1];
         __m128 zeroVec = kVec4_Zero;
         edgeIdx = 0;
         int64_t edgeIdx64 = 0;
 
         while (true) {
-            if (&a2[2 * (int64_t)edgeIdx + 1] != prevEdge) {
-                __m128 n = *a2;
+            if (&simplex[2 * (int64_t)edgeIdx + 1] != prevEdge) {
+                __m128 n = *simplex;
                 __m128 n_yzx = _mm_shuffle_ps(n, n, 0xC9);
-                __m128 v0 = *(__m128*)edgePtr[-1];
+                __m128 edgeStart = *(__m128*)edgePtr[-1];
                 __m128 n_zxy = _mm_shuffle_ps(n, n, 0xD2);
-                __m128 v1 = ***edgePtr;
-                __m128 diff = _mm_sub_ps(v1, v0);
+                __m128 edgeEnd = ***edgePtr;
+                __m128 diff = _mm_sub_ps(edgeEnd, edgeStart);
 
                 __m128 sq = _mm_mul_ps(diff, diff);
                 __m128 sq_y = _mm_shuffle_ps(sq, sq, 0x55);
@@ -62,13 +63,13 @@ extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* a1, __m128* a2) {
                 __m128 lenSq = _mm_add_ss(sq_z, sq_xy);
 
                 __m128 diff_zxy = _mm_shuffle_ps(diff, diff, 0xD2);
-                __m128 c1 = _mm_mul_ps(n_yzx, diff_zxy);
+                __m128 crossHead = _mm_mul_ps(n_yzx, diff_zxy);
                 __m128 diff_yzx = _mm_shuffle_ps(diff, diff, 0xC9);
-                __m128 c2 = _mm_mul_ps(n_zxy, diff_yzx);
+                __m128 crossTail = _mm_mul_ps(n_zxy, diff_yzx);
                 lenSq = _mm_shuffle_ps(lenSq, lenSq, 0x00);
 
-                __m128 cross = _mm_sub_ps(c2, c1);
-                __m128 dotVec = _mm_mul_ps(cross, v0);
+                __m128 cross = _mm_sub_ps(crossTail, crossHead);
+                __m128 dotVec = _mm_mul_ps(cross, edgeStart);
                 __m128 dot_y = _mm_shuffle_ps(dotVec, dotVec, 0x55);
                 __m128 dot_xy = _mm_add_ss(dot_y, dotVec);
                 __m128 dot_z = _mm_shuffle_ps(dotVec, dotVec, 0xAA);
@@ -99,8 +100,8 @@ extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* a1, __m128* a2) {
                     float dist = *pDist;
                     __m128* nextSimplex = adj[3];
                     if (dist <= 0.0f || (dist * scale) <= nextSimplex[7].m128_f32[0]) {
-                        prevEdge = (__m128*)a2[2 * edgeIdx64 + 2].m128_u64[0];
-                        a2 = nextSimplex;
+                        prevEdge = (__m128*)simplex[2 * edgeIdx64 + 2].m128_u64[0];
+                        simplex = nextSimplex;
                         done = (nextSimplex[7].m128_i32[1] == 3);
                         break;
                     }
@@ -115,5 +116,5 @@ extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* a1, __m128* a2) {
         }
     } while (edgeIdx != 3);
 
-    return a2;
+    return simplex;
 }

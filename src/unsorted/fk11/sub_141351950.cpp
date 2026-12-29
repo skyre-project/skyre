@@ -90,8 +90,9 @@ struct TempStr {
 };
 }
 
-extern "C" void sub_141351950(Struct_141351950_a1* a1, Struct_141351950_a2* object /* src: GUESS (low) */) {
-    char* unk21FB8 = (char*)&a1->unk21FB8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141351950(Struct_141351950_a1* writer /* src: GUESS (medium) */, Struct_141351950_a2* object /* src: GUESS (low) */) {
+    char* unk21FB8 = (char*)&writer->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
 
     void* unk00 = object->unk00;
@@ -113,10 +114,10 @@ extern "C" void sub_141351950(Struct_141351950_a1* a1, Struct_141351950_a2* obje
         unk120 = &object->unk140;
 
     for (;;) {
-        uint64_t* v7 = (uint64_t*)object->unk120;
+        uint64_t* cursorBase = (uint64_t*)object->unk120;
         uint64_t* endCursor;
-        if (v7 != (uint64_t*)object->unk128) {
-            endCursor = v7 + object->unk138;
+        if (cursorBase != (uint64_t*)object->unk128) {
+            endCursor = cursorBase + object->unk138;
         } else {
             endCursor = &((unsigned long long*)object)[object->unk138 + 0x28];
         }

@@ -20,8 +20,8 @@ struct Struct_1404f8730_a1 {
 static_assert(sizeof(Struct_1404f8730_a1) == 0x8, "Struct_1404f8730_a1 layout");
 }
 
-extern "C" void sub_1404f8730(Struct_1404f8730_a1* a1) {
-    Struct_1404f8730_p* p = (Struct_1404f8730_p*)a1->unk00;
+extern "C" void sub_1404f8730(Struct_1404f8730_a1* handle /* src: GUESS (low) */) {
+    Struct_1404f8730_p* p = (Struct_1404f8730_p*)handle->unk00;
     if (p && _InterlockedExchangeAdd((volatile long*)&p->unk80, -1) == 1) {
         ((PolymorphicObject*)p)->DeletingDtor(1);
     }

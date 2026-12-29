@@ -83,20 +83,20 @@ struct ScopedBuffer {
 
 }  // namespace
 
-extern "C" bool sub_140243f50(Struct_140243f50* a1, Struct_140243f50_a2* a2, bool a3, unsigned int a4, bool a5) {
+extern "C" bool sub_140243f50(Struct_140243f50* matrix /* src: GUESS (low) */, Struct_140243f50_a2* outStream /* src: GUESS (low) */, bool isCompressed /* src: GUESS (low) */, unsigned int columnCount /* src: GUESS (low) */, bool hasExtraColumns /* src: GUESS (low) */) {
     bool ok = false;
-    if (!a2)
+    if (!outStream)
         return ok;
 
-    unsigned int cols = a5 ? (a4 + 0x11) : a4;
-    unsigned int bufSize = (a1->unk00 * cols) * 4 + 0xD;
+    unsigned int cols = hasExtraColumns ? (columnCount + 0x11) : columnCount;
+    unsigned int bufSize = (matrix->unk00 * cols) * 4 + 0xD;
     unsigned int outSize = bufSize;
 
     ChunkHeader hdr;
     hdr.version = 1;
     hdr.uncompressedSize = bufSize;
-    unsigned int fl = a3 ? 1u : 0u;
-    if (a5)
+    unsigned int fl = isCompressed ? 1u : 0u;
+    if (hasExtraColumns)
         fl |= 4u;
     hdr.flags = fl | 8u;
 
@@ -107,33 +107,33 @@ extern "C" bool sub_140243f50(Struct_140243f50* a1, Struct_140243f50_a2* a2, boo
     *ptr = 2;
     char* cur = ptr + 5;
     if (cur <= end) {
-        *(unsigned int*)((Struct_140243f50_ptr*)ptr)->unk01 = a1->unk00;
+        *(unsigned int*)((Struct_140243f50_ptr*)ptr)->unk01 = matrix->unk00;
         Struct_140243f50_next* next = (Struct_140243f50_next*)(cur + 4);
         if ((char*)next <= end) {
-            *(unsigned int*)cur = a1->unk04;
+            *(unsigned int*)cur = matrix->unk04;
             cur = (char*)&next->unk04;
             if (cur <= end) {
-                *(unsigned int*)next = a1->unk08;
-                unsigned int rowCount = a1->unk08;
-                unsigned int strideElems = a1->unk20 ? (rowCount + 0x11) : rowCount;
+                *(unsigned int*)next = matrix->unk08;
+                unsigned int rowCount = matrix->unk08;
+                unsigned int strideElems = matrix->unk20 ? (rowCount + 0x11) : rowCount;
                 unsigned int unpackedAcc = 0;
                 unsigned int i = 0;
-                if (a1->unk00 > 0) {
+                if (matrix->unk00 > 0) {
                     size_t rowBytes = (int)(strideElems * 4);
                     while (true) {
                         char* afterRow = cur + rowBytes;
                         if (afterRow > end)
                             goto done;
-                        char** rows = (char**)a1->unk10;
+                        char** rows = (char**)matrix->unk10;
                         memcpy(cur, rows[i], rowBytes);
                         cur = afterRow;
-                        if (++i >= a1->unk00)
+                        if (++i >= matrix->unk00)
                             break;
                     }
                 }
                 if (cur == end) {
-                    if (a3) {
-                        if (CompressZeroRuns(a1, ptr, &outSize)) {
+                    if (isCompressed) {
+                        if (CompressZeroRuns(matrix, ptr, &outSize)) {
                             bufSize = outSize;
                             char* compEnd = ptr + outSize;
                             unsigned int pos = 0;
@@ -157,7 +157,7 @@ extern "C" bool sub_140243f50(Struct_140243f50* a1, Struct_140243f50_a2* a2, boo
                             bufSize = hdr.uncompressedSize;
                         }
                     }
-                    char* stream = (char*)&a2->unk08;
+                    char* stream = (char*)&outStream->unk08;
                     BSIOStreamTraits_Write(stream, &hdr, 0xC);
                     ok = (unsigned int)BSIOStreamTraits_Write(stream, ptr, bufSize) == bufSize;
                 }

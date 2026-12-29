@@ -41,10 +41,10 @@ struct Entry {
 
 }  // namespace
 
-extern "C" void sub_141220410(Struct_141220410_a1* a1) {
-    Entry* p = (Entry*)a1->unk318;
+extern "C" void sub_141220410(Struct_141220410_a1* entryStore /* src: GUESS (medium) */) {
+    Entry* p = (Entry*)entryStore->unk318;
     if (p) {
-        uint32_t count = a1->unk04;
+        uint32_t count = entryStore->unk04;
         if (count) {
             do {
                 --count;
@@ -54,11 +54,11 @@ extern "C" void sub_141220410(Struct_141220410_a1* a1) {
                 ++p;
             } while (count);
         }
-        *(uint64_t*)&a1->unk04 = 0;
-        a1->unk318 = nullptr;
-        a1->unk0C = 0;
+        *(uint64_t*)&entryStore->unk04 = 0;
+        entryStore->unk318 = nullptr;
+        entryStore->unk0C = 0;
     } else {
-        *(uint64_t*)&a1->unk04 = 0;
-        a1->unk0C = 0;
+        *(uint64_t*)&entryStore->unk04 = 0;
+        entryStore->unk0C = 0;
     }
 }

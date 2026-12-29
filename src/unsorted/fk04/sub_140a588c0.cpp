@@ -35,7 +35,7 @@ struct ScopedVar {
 };
 }
 
-extern "C" char sub_140a588c0(NativeFunction1* nativeFunction, unsigned* object /* src: GUESS (low) */, Opaque_140a588c0_a3* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* a5, BSScript__StackFrame* pendingScriptNode) {
+extern "C" char sub_140a588c0(NativeFunction1* nativeFunction, unsigned* object /* src: GUESS (low) */, Opaque_140a588c0_a3* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* outVariable /* src: GUESS (medium) */, BSScript__StackFrame* pendingScriptNode) {
     unsigned int page = BSScript_Stack_GetPageForFrame(pendingScriptNode->parent, pendingScriptNode);
     unsigned int intArgument;
     if (pendingScriptNode->size > 0) {
@@ -64,7 +64,7 @@ extern "C" char sub_140a588c0(NativeFunction1* nativeFunction, unsigned* object 
     long long res = fn((char*)vm, stackId, obj, intArgument);
     {
         ScopedVar tmp(res, (char*)vm);
-        BSScript_Variable_Assign(a5, tmp.v.data);
+        BSScript_Variable_Assign(outVariable, tmp.v.data);
     }
     return 1;
 }

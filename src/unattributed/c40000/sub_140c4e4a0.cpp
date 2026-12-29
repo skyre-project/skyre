@@ -17,6 +17,7 @@ static_assert(sizeof(Struct_140c4e4a0_knots) == 0x10, "Struct_140c4e4a0_knots la
 // DAT_141829440: a 16-byte constant vector; only lane 0 is used, as the numerator of the span reciprocal; src: GUESS (confidence: low) (value not seen in the packet)
 extern "C" __m128 DAT_141829440;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128* sub_140c4e4a0(float t /* src: GUESS (high) */,
                                  void* unusedRdx /* src: GUESS (high) (never read) */,
                                  const Struct_140c4e4a0_knots* knots /* src: GUESS (high) */,
@@ -34,13 +35,13 @@ extern "C" __m128* sub_140c4e4a0(float t /* src: GUESS (high) */,
     const float nextSpan = toNextKnot + fromSpanStart;  // knot3 - knot1
     const float w2Base = (invSpan * fromSpanStart) / nextSpan;
 
-    const float w0 = w0Base * toSpanEnd;
-    const float w1 = w2Base * toNextKnot + w0Base * fromPrevKnot;
-    const float w2 = w2Base * fromSpanStart;
+    const float weightStart = w0Base * toSpanEnd;
+    const float weightMiddle = w2Base * toNextKnot + w0Base * fromPrevKnot;
+    const float weightEnd = w2Base * fromSpanStart;
 
     const __m128 blended = _mm_add_ps(
-        _mm_add_ps(_mm_mul_ps(_mm_set1_ps(w1), controlPoints[1]), _mm_mul_ps(_mm_set1_ps(w0), controlPoints[0])),
-        _mm_mul_ps(_mm_set1_ps(w2), controlPoints[2]));
+        _mm_add_ps(_mm_mul_ps(_mm_set1_ps(weightMiddle), controlPoints[1]), _mm_mul_ps(_mm_set1_ps(weightStart), controlPoints[0])),
+        _mm_mul_ps(_mm_set1_ps(weightEnd), controlPoints[2]));
     *result = blended;
     return result;
 }

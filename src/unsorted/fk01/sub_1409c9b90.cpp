@@ -87,8 +87,9 @@ static __forceinline bool WriteU32(Stream* s, volatile uint32_t& tmp, uint32_t v
 
 }  // namespace
 
-extern "C" unsigned int sub_1409c9b90(Table* a1, Visitor* a2) {
-    Entry* entries = a1->entries;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1409c9b90(Table* entryTable /* src: GUESS (medium) */, Visitor* serializer /* src: GUESS (medium) */) {
+    Entry* entries = entryTable->entries;
     Entry* end2 = nullptr;
     Entry* cur = nullptr;
     Entry* end1 = nullptr;
@@ -96,7 +97,7 @@ extern "C" unsigned int sub_1409c9b90(Table* a1, Visitor* a2) {
 
     if (entries) {
         cur = entries;
-        end1 = entries + a1->capacity;
+        end1 = entries + entryTable->capacity;
         bool found = false;
         do {
             if (cur >= end1)
@@ -107,35 +108,35 @@ extern "C" unsigned int sub_1409c9b90(Table* a1, Visitor* a2) {
                 ++cur;
         } while (!found);
         if (entries) {
-            end2 = entries + a1->capacity;
+            end2 = entries + entryTable->capacity;
         }
     }
 
     if (cur != end2) {
-        volatile uint32_t v24;
-        volatile uint32_t v25;
+        volatile uint32_t keyScratch;
+        volatile uint32_t countScratch;
         do {
             if (res != 1)
                 break;
 
             uint32_t key = cur->key;
-            uint8_t ok = a2->ok;
+            uint8_t ok = serializer->ok;
             bool step1;
-            if (a2->mode) {
-                step1 = ok && GameScript_WriteFormIDToSave((BSStorage*)a2->stream, key);
+            if (serializer->mode) {
+                step1 = ok && GameScript_WriteFormIDToSave((BSStorage*)serializer->stream, key);
             } else {
-                step1 = ok && WriteU32(a2->stream, v24, key);
+                step1 = ok && WriteU32(serializer->stream, keyScratch, key);
             }
-            a2->ok = step1;
+            serializer->ok = step1;
 
             bool step2 = false;
             if (step1) {
                 Struct_1409c9b90_val* val = (Struct_1409c9b90_val*)cur->val;
                 if (val) {
-                    Stream* s = a2->stream;
+                    Stream* s = serializer->stream;
                     char* subTable = (char*)&val->unk10;
                     uint32_t count = val->unk14 - val->unk18;
-                    bool wrote = WriteU32(s, v25, count);
+                    bool wrote = WriteU32(s, countScratch, count);
                     if (wrote) {
                         SubVisitor sv;
                         sv.flags = 1;
@@ -148,7 +149,7 @@ extern "C" unsigned int sub_1409c9b90(Table* a1, Visitor* a2) {
                     }
                 }
             }
-            a2->ok = step2;
+            serializer->ok = step2;
             res = step2;
 
             do {

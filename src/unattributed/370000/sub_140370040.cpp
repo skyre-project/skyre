@@ -22,11 +22,11 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" BSFogProperty* Atmosphere_GetFog(void* a);  // 14040b710
 extern "C" TES* DAT_1432303b8;
 
-extern "C" char sub_140370040(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140370040(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     int parsed[2];  // src: GUESS (low) (two ints filled by ParseParameters, parsed[1] -> +0x50, parsed[0] -> +0x54)
     parsed[1] = 0;
     parsed[0] = 0;
-    char ok = Script_ParseParameters((char*)self, (char*)data, off, arg3, (long long)arg4, arg5, (long long)ctx, (long long)&parsed[1], (long long)&parsed[0]);  // src: GUESS (low)
+    char ok = Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, scriptObj, (long long)ctx, (long long)&parsed[1], (long long)&parsed[0]);  // src: GUESS (low)
     if (ok) {
         // Sky-owned state record; the flag byte and floats below are written only when it exists.
         Struct_140370040_stateRecord* stateRecord = (Struct_140370040_stateRecord*)Atmosphere_GetFog(*(char**)((char*)g_tes->sky + 0x70));  // src: GUESS (medium) (record returned from sky + 0x70)

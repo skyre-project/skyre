@@ -123,15 +123,15 @@ struct ScatterTable {
 
 }  // namespace
 
-extern "C" void sub_1414cac60(ScriptObjectTreeNode* a1, Opaque_1414cac60_a2* a2) {
-    if (sub_1414ca640(((Struct_1414cac60_a1*)a1)->unk18, a2))
+extern "C" void sub_1414cac60(ScriptObjectTreeNode* node /* src: GUESS (low) */, Opaque_1414cac60_a2* lookupKey /* src: GUESS (low) */) {
+    if (sub_1414ca640(((Struct_1414cac60_a1*)node)->unk18, lookupKey))
         return;
 
     Ptr38 root;
-    Struct_1414cac60_obj* obj = (Struct_1414cac60_obj*)a1->unk00;
+    Struct_1414cac60_obj* obj = (Struct_1414cac60_obj*)node->unk00;
     typedef unsigned char(__fastcall * VFunc58)(void*, unsigned long long*, Node38**);
     VFunc58 fn = *(VFunc58*)(obj->unk00)->unk58;
-    if (fn(obj, (unsigned long long*)a2, &root.p)) {
+    if (fn(obj, (unsigned long long*)lookupKey, &root.p)) {
         Ptr38 cur;
         Node38* first = root.p->next;
         if (first) {
@@ -142,7 +142,7 @@ extern "C" void sub_1414cac60(ScriptObjectTreeNode* a1, Opaque_1414cac60_a2* a2)
         Node38* n = cur.p;
         if (n) {
             while (!done) {
-                ScatterTable* tbl = (ScatterTable*)a1->unk08;
+                ScatterTable* tbl = (ScatterTable*)node->unk08;
                 bool found = false;
                 {
                     FixedStrGuard str(InputEvent_QUserEvent_7eed0());
@@ -165,7 +165,7 @@ extern "C" void sub_1414cac60(ScriptObjectTreeNode* a1, Opaque_1414cac60_a2* a2)
                 not_found:;
                 }
                 if (found) {
-                    sub_1414cac60(a1, (Opaque_1414cac60_a2*)(&n->key));
+                    sub_1414cac60(node, (Opaque_1414cac60_a2*)(&n->key));
                     done = true;
                 } else {
                     cur.reset(n->next);
@@ -180,9 +180,9 @@ extern "C" void sub_1414cac60(ScriptObjectTreeNode* a1, Opaque_1414cac60_a2* a2)
         } else {
         fallback:
             Ptr28 item;
-            bool ok = sub_1414ca1a0(((Struct_1414cac60_a1*)a1)->unk38, a2, &item.p);
+            bool ok = sub_1414ca1a0(((Struct_1414cac60_a1*)node)->unk38, lookupKey, &item.p);
             if (ok && item.p) {
-                sub_1414c9000(a1, &item.p);
+                sub_1414c9000(node, &item.p);
             }
         }
     }

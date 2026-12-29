@@ -34,11 +34,11 @@ __forceinline bool MatchEntry(Ctx* ctx, u64* target, long long* keySlot) {
 }
 }  // namespace
 
-extern "C" char sub_140dac9e0(long long a1, GASStringContext* stringContext, Opaque_140dac9e0_a3* name, Opaque_140dac9e0_a4* value) {  // src: GUESS (confidence: low) (read off the code: a2 -> GASStringContext)
+extern "C" char sub_140dac9e0(long long subobject /* src: GUESS (medium) */, GASStringContext* stringContext, Opaque_140dac9e0_a3* name, Opaque_140dac9e0_a4* value) {  // src: GUESS (confidence: low) (read off the code: a2 -> GASStringContext)
     GASStringContext* ctx = stringContext;
     bool isFirst = MatchEntry((Ctx*)ctx, (u64*)((u64*)ctx->pContext)[0x290 / 8], (long long*)name);
     if (!isFirst && !MatchEntry((Ctx*)ctx, (u64*)((u64*)ctx->pContext)[0x288 / 8], (long long*)name)) {
-        return GASObject_GetMemberRaw((void*)a1, stringContext, name, value);
+        return GASObject_GetMemberRaw((void*)subobject, stringContext, name, value);
     }
-    return GASPrototypeBase_GetMemberRawConstructor((void*)(a1 + 0x58), (void*)(a1 - 0x20), stringContext, name, value, isFirst);
+    return GASPrototypeBase_GetMemberRawConstructor((void*)(subobject + 0x58), (void*)(subobject - 0x20), stringContext, name, value, isFirst);
 }

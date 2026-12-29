@@ -25,9 +25,9 @@ struct SubTable {
 };
 }
 
-extern "C" uint32_t sub_141086910(Struct_141086910_a1* a1, uint32_t a2) {
-    SubTable* tbl = (SubTable*)a1->unk78;
-    uint32_t idx = a2 >> 24;
+extern "C" uint32_t sub_141086910(Struct_141086910_a1* lookupOwner /* src: GUESS (low) */, uint32_t tagValue /* src: GUESS (low) */) {
+    SubTable* tbl = (SubTable*)lookupOwner->unk78;
+    uint32_t idx = tagValue >> 24;
     if (idx >= tbl->count)
         return 0;
     return tbl->entries[idx].val;

@@ -11,8 +11,8 @@ struct Struct_1404a5b60_a1 {
 };
 static_assert(sizeof(Struct_1404a5b60_a1) == 0x10, "Struct_1404a5b60_a1 layout");
 }
-extern "C" unsigned int sub_1404a5b60(const Struct_1404a5b60_a1* a1) {
-    if ((const char)a1->unk00 == 4)
-        return (const unsigned int)a1->unk08;
+extern "C" unsigned int sub_1404a5b60(const Struct_1404a5b60_a1* record /* src: GUESS (low) */) {
+    if ((const char)record->unk00 == 4)
+        return (const unsigned int)record->unk08;
     return 0xFFFFFFFFu;
 }

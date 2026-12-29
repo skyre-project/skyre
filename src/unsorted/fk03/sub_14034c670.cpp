@@ -2,9 +2,9 @@
 // sub_14034c670: no-op variadic log/trace stub
 #include <stdarg.h>
 
-extern "C" void sub_14034c670(const char* a1, ...) {
+extern "C" void sub_14034c670(const char* format /* src: GUESS (medium) */, ...) {
     va_list ap;
-    va_start(ap, a1);
+    va_start(ap, format);
     (void)ap;
     va_end(ap);
 }

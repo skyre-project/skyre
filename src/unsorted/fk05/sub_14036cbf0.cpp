@@ -102,22 +102,22 @@ struct GraphVarTypeQuery {
 
 }  // namespace
 
-extern "C" void sub_14036cbf0(Struct_14036cbf0_a1* a1, Struct_14036cbf0_a2* a2) {
+extern "C" void sub_14036cbf0(Struct_14036cbf0_a1* graphs /* src: GUESS (low) */, Struct_14036cbf0_a2* variableKey /* src: GUESS (low) */) {
     TagScope tag(0x3A);
-    SpinLockGuard guard((volatile unsigned long*)&a1->unkA0);
+    SpinLockGuard guard((volatile unsigned long*)&graphs->unkA0);
 
-    uint32_t count = a1->unk50;
+    uint32_t count = graphs->unk50;
     for (uint32_t i = 0; i < count; ++i) {
-        BShkbAnimationGraph** base = (BShkbAnimationGraph**)&a1->unk48;
-        if (a1->unk40 >= 0) {
-            base = (BShkbAnimationGraph**)a1->unk48;
+        BShkbAnimationGraph** base = (BShkbAnimationGraph**)&graphs->unk48;
+        if (graphs->unk40 >= 0) {
+            base = (BShkbAnimationGraph**)graphs->unk48;
         }
         BShkbAnimationGraph* elem = base[i];
         if (elem) {
             u64* p = (u64*)BShkbAnimationGraph_GetClassID(elem);
             if (*p == BShkbAnimationGraph_GraphTypeName) {
                 BShkbAnimationGraph* graph = base[i];
-                AnimationGraphVariableKey* cmd = (AnimationGraphVariableKey*)a2->unk00;
+                AnimationGraphVariableKey* cmd = (AnimationGraphVariableKey*)variableKey->unk00;
                 GraphVarTypeQuery query((uint64_t)cmd->variableName);
                 sub_140bca0d0(graph, &query);
                 switch (query.type) {

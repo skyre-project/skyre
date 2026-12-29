@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140b66020_self) == 0xF8, "Struct_140b66020_self layo
 
 extern "C" float DAT_141b5be14;
 
-extern "C" uint64_t sub_140b66020(hkpWorldObject* self, hkAabb* a2 /* src: LE_MAP */) {
+extern "C" uint64_t sub_140b66020(hkpWorldObject* self, hkAabb* aabbOut /* src: LE_MAP */) {
     hkpWorld* p = self->world;
     float v;
     if (p) {
@@ -29,5 +29,5 @@ extern "C" uint64_t sub_140b66020(hkpWorldObject* self, hkAabb* a2 /* src: LE_MA
         v = 0.0f;
     }
     hkpShape* target = self->collidable.shape;
-    return ((uint64_t (*)(void*, void*, float, void*))(*(hkpShape_vtbl**)target)->getAabbImpl)(target, ((Struct_140b66020_self*)self)->unkF0, v, a2);
+    return ((uint64_t (*)(void*, void*, float, void*))(*(hkpShape_vtbl**)target)->getAabbImpl)(target, ((Struct_140b66020_self*)self)->unkF0, v, aabbOut);
 }

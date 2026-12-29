@@ -11,10 +11,10 @@ struct Elem32 {
 };
 }
 
-extern "C" Elem32* sub_140644140(Elem32** a1, uint32_t a2, uint32_t a3) {
-    Elem32* p = *a1 + a2;
-    if (a3) {
-        size_t n = a3;
+extern "C" Elem32* sub_140644140(Elem32** table /* src: GUESS (medium) */, uint32_t index /* src: GUESS (medium) */, uint32_t entries /* src: GUESS (medium) */) {
+    Elem32* p = *table + index;
+    if (entries) {
+        size_t n = entries;
         do {
             p->a = 0;
             p->b = 0;

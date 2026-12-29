@@ -74,7 +74,7 @@ struct Pair {
 
 }  // namespace
 
-extern "C" void* sub_1413762f0(void* a1, const Opaque_1413762f0_a2* a2) {
+extern "C" void* sub_1413762f0(void* a1, const Opaque_1413762f0_a2* text /* src: GUESS (medium) */) {
     __assume(a1 != 0);
-    return new (a1) Pair((const RawWStr*)a2);
+    return new (a1) Pair((const RawWStr*)text);
 }

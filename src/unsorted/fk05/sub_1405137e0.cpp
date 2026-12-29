@@ -174,16 +174,17 @@ struct BinaryStreamGuard {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 __fastcall sub_1405137e0(
-    Struct_1405137e0* a1,
-    const char* a2,
-    Struct_140514060* a3,
-    Struct_1405137e0_a4* a4,
-    Struct_1405137e0_a5* a5) {
-    volatile long* statePtr = (volatile long*)&a3->unk0C;
+    Struct_1405137e0* context /* src: GUESS (low) */,
+    const char* resourcePath /* src: GUESS (low) */,
+    Struct_140514060* cacheSlot /* src: GUESS (low) */,
+    Struct_1405137e0_a4* entryOut /* src: GUESS (low) */,
+    Struct_1405137e0_a5* streamSlots /* src: GUESS (low) */) {
+    volatile long* statePtr = (volatile long*)&cacheSlot->unk0C;
     long r15d = *statePtr;
     unsigned int r13d = 0;
-    RefStreamPtr v40;
+    RefStreamPtr streamRef;
     unsigned int ebx = 0;
     unsigned int esi;
     unsigned int edi;
@@ -206,36 +207,36 @@ extern "C" __int64 __fastcall sub_1405137e0(
             }
         }
 
-        RefStreamObj* r8 = (RefStreamObj*)a3->unk20;
-        RefStreamObj* r9 = v40.p;
-        if (r9 != r8) {
-            if (r9) {
-                long eax = r9->refCount;
+        RefStreamObj* oldStream = (RefStreamObj*)cacheSlot->unk20;
+        RefStreamObj* newStream = streamRef.p;
+        if (newStream != oldStream) {
+            if (newStream) {
+                long eax = newStream->refCount;
                 long edx;
                 do {
                     edx = eax;
-                    eax = _InterlockedCompareExchange(&r9->refCount, eax + 0x1000, eax);
+                    eax = _InterlockedCompareExchange(&newStream->refCount, eax + 0x1000, eax);
                 } while (eax != edx);
             }
-            a3->unk20 = r9;
-            if (r8) {
-                long eax = r8->refCount;
+            cacheSlot->unk20 = newStream;
+            if (oldStream) {
+                long eax = oldStream->refCount;
                 long edx;
                 long ecx;
                 do {
                     edx = eax;
                     ecx = eax - 0x1000;
-                    eax = _InterlockedCompareExchange(&r8->refCount, ecx, eax);
+                    eax = _InterlockedCompareExchange(&oldStream->refCount, ecx, eax);
                 } while (eax != edx);
                 if ((ecx & 0xFFFFF000) == 0) {
-                    (*(void(__fastcall**)(RefStreamObj*, int))(r8->vtbl))(r8, 1);
+                    (*(void(__fastcall**)(RefStreamObj*, int))(oldStream->vtbl))(oldStream, 1);
                 }
             }
         }
 
-        if (!v40.p) {
-            sub_1405144f0(a1, a3, (long long)a2, (char*)a1->unk160, (long long*)&v40.p);
-            if (!v40.p) {
+        if (!streamRef.p) {
+            sub_1405144f0(context, cacheSlot, (long long)resourcePath, (char*)context->unk160, (long long*)&streamRef.p);
+            if (!streamRef.p) {
                 r13d = 1;
                 goto LABEL_51;
             }
@@ -250,19 +251,19 @@ extern "C" __int64 __fastcall sub_1405137e0(
     }
 
     {
-        FixedStrGuard v42;
-        BSResourceCacheSlot* v22 = (BSResourceCacheSlot*)a3->unk10;
-        if (v22) {
-            a3->unk10 = 0;
-            uintptr_t base = (uintptr_t)a1 + 0x168;
-            if ((uintptr_t)v22 >= base && (uintptr_t)v22 < base + 0x5000) {
-                BSFixedString_Release((char**)&v22->name);
-                ReleasePooledNodeRef((char*)v22->node);
-                ReleasePooledNodeRef((char*)v22->payload);
+        FixedStrGuard pathGuard;
+        BSResourceCacheSlot* cacheNode = (BSResourceCacheSlot*)cacheSlot->unk10;
+        if (cacheNode) {
+            cacheSlot->unk10 = 0;
+            uintptr_t base = (uintptr_t)context + 0x168;
+            if ((uintptr_t)cacheNode >= base && (uintptr_t)cacheNode < base + 0x5000) {
+                BSFixedString_Release((char**)&cacheNode->name);
+                ReleasePooledNodeRef((char*)cacheNode->node);
+                ReleasePooledNodeRef((char*)cacheNode->payload);
                 unsigned int spin = 0;
                 unsigned int idx = _InterlockedExchangeAdd((volatile long*)(base + 0x6000), 1);
                 volatile __int64* slot = (volatile __int64*)(base + (uintptr_t)idx * 8 + 0x5000);
-                while (_InterlockedCompareExchange64(slot, (__int64)v22, 0) != 0) {
+                while (_InterlockedCompareExchange64(slot, (__int64)cacheNode, 0) != 0) {
                     DWORD ms;
                     if (spin >= 0x2710) {
                         ms = 1;
@@ -277,31 +278,31 @@ extern "C" __int64 __fastcall sub_1405137e0(
             r13d = 0;
         }
 
-        const char* path = a2;
+        const char* path = resourcePath;
         if (!path) {
-            if ((*(unsigned char(__fastcall**)(RefStreamObj*, char**))(v40.p->vtbl)->unk50)(v40.p, &v42.str)) {
-                path = v42.str;
+            if ((*(unsigned char(__fastcall**)(RefStreamObj*, char**))(streamRef.p->vtbl)->unk50)(streamRef.p, &pathGuard.str)) {
+                path = pathGuard.str;
             }
-            a2 = path;
+            resourcePath = path;
         }
 
         {
             TagScope tagGuard(0x56);
-            BinaryStreamGuard v46((long long*)&v40.p, 1, 0);
-            Stream v47;
+            BinaryStreamGuard streamBuffer((long long*)&streamRef.p, 1, 0);
+            Stream loadedStream;
 
-            BSResource_WaitForStreamReady((char**)&a5->unk10, 1);
-            BSResource_WaitForStreamReady(&a5->unk18, 1);
+            BSResource_WaitForStreamReady((char**)&streamSlots->unk10, 1);
+            BSResource_WaitForStreamReady(&streamSlots->unk18, 1);
             BSResource_WaitForStreamReady(&BGSTerrainChunk_NoiseTextureHandle, 1);
 
-            if (BSStream_Load((char*)&v47, a2, (void**)v46.buf)) {
-                ChunkObj* obj = new ChunkObj(a5->unk00, (char*)&v47, a5->unk08, a5->unk0C);
-                a3->unk28 = obj;
+            if (BSStream_Load((char*)&loadedStream, resourcePath, (void**)streamBuffer.buf)) {
+                ChunkObj* obj = new ChunkObj(streamSlots->unk00, (char*)&loadedStream, streamSlots->unk08, streamSlots->unk0C);
+                cacheSlot->unk28 = obj;
                 obj->f20 = 1;
-                Struct_1405137e0_v32* v32 = obj->f0;
-                int v49 = v32->unk4A;
-                int v41 = v32->unk48;
-                ((BGSTerrainManager*)v32->unk00)->SetNeedsImmediateUpdate(&v41, &v49);
+                Struct_1405137e0_v32* chunkInfo = obj->f0;
+                int gridY = chunkInfo->unk4A;
+                int gridX = chunkInfo->unk48;
+                ((BGSTerrainManager*)chunkInfo->unk00)->SetNeedsImmediateUpdate(&gridX, &gridY);
             }
         }
 
@@ -316,9 +317,9 @@ extern "C" __int64 __fastcall sub_1405137e0(
     }
 
 LABEL_51:
-    char* prevEntry = (char*)a4->unk00;
-    if ((char*)a3 != prevEntry) {
-        a4->unk00 = a3;
+    char* prevEntry = (char*)entryOut->unk00;
+    if ((char*)cacheSlot != prevEntry) {
+        entryOut->unk00 = cacheSlot;
         BSResource_ReleaseEntryRef_14e00(prevEntry);
     }
 

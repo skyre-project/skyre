@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISVolumetricLightingBlurVCS.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISVolumetricLightingBlurVCS* sub_1415078dc(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISVolumetricLightingBlurVCS*)SKD_DERIVED(BSImagespaceShaderISVolumetricLightingBlurVCS, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISVolumetricLightingBlurVCS* sub_1415078dc(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISVolumetricLightingBlurVCS*)SKD_DERIVED(BSImagespaceShaderISVolumetricLightingBlurVCS, subobject)->DeletingDtor(deleteFlags);
 }

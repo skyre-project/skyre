@@ -1964,43 +1964,44 @@ float PlayerCharacter::GetDamage(void** operands /* src: GUESS (low) */) {
 }
 
 // sub_14073f670  name: PlayerCharacter::PlayerCharacter  // src: FO4_PDB (PlayerCharacter::PlayerCharacter, grow rv6 G1 (name deferred to rv8: file was claimed by another lane))
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14073f670: PlayerCharacter constructor
 char* PlayerCharacter::Construct() {
     SKD_FN(14073f670);
-    Struct_14073f670_a1* a1 = (Struct_14073f670_a1*)this;
-    BaseChar base(((char*)a1));
+    Struct_14073f670_a1* character = (Struct_14073f670_a1*)this;
+    BaseChar base(((char*)character));
 
-    new ((char*)&a1->unk2E0) CrimeGroup();
-    new ((char*)&a1->unk338) CrimeGroup();
-    new ((char*)&a1->unk390) CrimeGroup();
+    new ((char*)&character->unk2E0) CrimeGroup();
+    new ((char*)&character->unk338) CrimeGroup();
+    new ((char*)&character->unk390) CrimeGroup();
 
-    a1->unk00 = vtbl_1419296c0;
-    a1->unk20 = vtbl_14192a040;
-    a1->unk30 = vtbl_14192a058;
-    a1->unk38 = vtbl_14192a070;
-    a1->unkA0 = vtbl_14192a110;
-    a1->unkB8 = vtbl_14192a178;
-    a1->unkC0 = vtbl_14192a1c8;
-    a1->unkD0 = vtbl_14192a280;
-    a1->unkD8 = vtbl_14192a298;
-    a1->unkE0 = vtbl_14192a2b0;
-    a1->unk2B8 = vtbl_14192a2c8;
-    a1->unk2C0 = vtbl_14192a2e0;
-    a1->unk2C8 = vtbl_14192a2f8;
-    a1->unk2D0 = vtbl_14192a310;
-    a1->unk2D8 = vtbl_14192a328;
+    character->unk00 = vtbl_1419296c0;
+    character->unk20 = vtbl_14192a040;
+    character->unk30 = vtbl_14192a058;
+    character->unk38 = vtbl_14192a070;
+    character->unkA0 = vtbl_14192a110;
+    character->unkB8 = vtbl_14192a178;
+    character->unkC0 = vtbl_14192a1c8;
+    character->unkD0 = vtbl_14192a280;
+    character->unkD8 = vtbl_14192a298;
+    character->unkE0 = vtbl_14192a2b0;
+    character->unk2B8 = vtbl_14192a2c8;
+    character->unk2C0 = vtbl_14192a2e0;
+    character->unk2C8 = vtbl_14192a2f8;
+    character->unk2D0 = vtbl_14192a310;
+    character->unk2D8 = vtbl_14192a328;
 
-    a1->unk3E8 = 0;
-    *(uint64_t*)&((PlayerCharacter*)a1)->crimeGoldMap.capacity = 0;
+    character->unk3E8 = 0;
+    *(uint64_t*)&((PlayerCharacter*)character)->crimeGoldMap.capacity = 0;
     this->crimeGoldMap.good = 0;
     this->crimeGoldMap.sentinel = g_PlayerCharacter_ctor_data_5;
     this->crimeGoldMap.entries = nullptr;
-    *(uint64_t*)&((PlayerCharacter*)a1)->stolenItemValueMap.capacity = 0;
+    *(uint64_t*)&((PlayerCharacter*)character)->stolenItemValueMap.capacity = 0;
     this->stolenItemValueMap.good = 0;
     this->stolenItemValueMap.sentinel = g_PlayerCharacter_ctor_data_4;
     this->stolenItemValueMap.entries = nullptr;
     this->commandWaitMarker = 0;
-    *(uint64_t*)&((PlayerCharacter*)a1)->factionOwnerFriendsMap.capacity = 0;
+    *(uint64_t*)&((PlayerCharacter*)character)->factionOwnerFriendsMap.capacity = 0;
     this->factionOwnerFriendsMap.good = 0;
     this->factionOwnerFriendsMap.sentinel = g_PlayerCharacter_ctor_data_3;
     this->factionOwnerFriendsMap.entries = nullptr;
@@ -2012,30 +2013,30 @@ char* PlayerCharacter::Construct() {
     this->bulletAutoAim.y = g_HighProcessData_ctor_float;
     this->bulletAutoAim.z = g_HighProcessData_ctor_float_2;
 
-    a1->unk4A0 = 0;
-    a1->unk4A8 = 0;
+    character->unk4A0 = 0;
+    character->unk4A8 = 0;
     this->unusedNote = nullptr;
     this->unusedNote2 = nullptr;
 
-    new ((char*)&a1->unk4C0) BSTArr();
-    new ((char*)&a1->unk4D8) BSTArr();
-    new ((char*)&a1->unk4F0) BSTArr();
-    new ((char*)&a1->unk508) BSTArr();
-    new ((char*)&a1->unk520) BSTArr();
-    new ((char*)&a1->unk538) BSTArr();
-    new ((char*)&a1->unk550) BSTArr();
-    new ((char*)&a1->unk568) BSTArr();
+    new ((char*)&character->unk4C0) BSTArr();
+    new ((char*)&character->unk4D8) BSTArr();
+    new ((char*)&character->unk4F0) BSTArr();
+    new ((char*)&character->unk508) BSTArr();
+    new ((char*)&character->unk520) BSTArr();
+    new ((char*)&character->unk538) BSTArr();
+    new ((char*)&character->unk550) BSTArr();
+    new ((char*)&character->unk568) BSTArr();
 
     this->questLog.item = nullptr;
     this->questLog.next = nullptr;
 
-    new ((char*)&a1->unk590) BSTArr();
+    new ((char*)&character->unk590) BSTArr();
 
-    *(uint64_t*)&((PlayerCharacter*)a1)->questTargets.capacity = 0;
+    *(uint64_t*)&((PlayerCharacter*)character)->questTargets.capacity = 0;
     this->questTargets.good = 0;
     this->questTargets.sentinel = g_PlayerCharacter_ctor_data_2;
     this->questTargets.entries = nullptr;
-    *(uint64_t*)&((PlayerCharacter*)a1)->currentSayOnceInfosMap.capacity = 0;
+    *(uint64_t*)&((PlayerCharacter*)character)->currentSayOnceInfosMap.capacity = 0;
     this->currentSayOnceInfosMap.good = 0;
     this->currentSayOnceInfosMap.sentinel = g_PlayerCharacter_ctor_data;
     this->currentSayOnceInfosMap.entries = nullptr;
@@ -2043,7 +2044,7 @@ char* PlayerCharacter::Construct() {
     this->droppedRefList.next = nullptr;
 
     {
-        Struct_14073f670_map* map = (Struct_14073f670_map*)&a1->unk618;
+        Struct_14073f670_map* map = (Struct_14073f670_map*)&character->unk618;
         map->unk00 = vtbl_141929640;
         map->unk08 = 0x25;
         map->unk18 = 0;
@@ -2069,7 +2070,7 @@ char* PlayerCharacter::Construct() {
     this->queuedTargetLoc.arrivalFuncData = 0;
     this->queuedTargetLoc.furnitureRef = BSUntypedPointerHandle_16_10_hNull;
     this->queuedTargetLoc.fastTravelMarker = BSUntypedPointerHandle_16_10_hNull;
-    a1->unk690 = 0x100;
+    character->unk690 = 0x100;
     *(uint8_t*)&this->queuedTargetLoc.isValid = 1;
     this->unusedSound.soundID = 0xFFFFFFFF;
     *(uint8_t*)&this->unusedSound.assumeSuccess = 0;
@@ -2081,76 +2082,76 @@ char* PlayerCharacter::Construct() {
     *(uint8_t*)&this->shoutFailureSound.assumeSuccess = 0;
     this->shoutFailureSound.state = 0;
     this->closestConversation = nullptr;
-    a1->unk6E8 = 0xFF7FFFFF;
-    a1->unk710 = 0;
-    a1->unk718 = 0;
-    a1->unk720 = 0;
+    character->unk6E8 = 0xFF7FFFFF;
+    character->unk710 = 0;
+    character->unk718 = 0;
+    character->unk720 = 0;
     this->currentPrisonFaction = nullptr;
     this->jailSentence = 0;
     this->unk738 = nullptr;
-    *(uint64_t*)&((PlayerCharacter*)a1)->mapMarkerIterator = 0;
+    *(uint64_t*)&((PlayerCharacter*)character)->mapMarkerIterator = 0;
 
-    a1->unk7EC = 0xBF800000;
-    a1->unk7F0 = BSUntypedPointerHandle_16_10_hNull;
-    a1->unk7F4 = 0x10;
-    a1->unk7F8 = 0xBF800000;
-    a1->unk7FC = BSUntypedPointerHandle_16_10_hNull;
-    a1->unk800 = 0x10;
-    a1->unk804 = 0xBF800000;
+    character->unk7EC = 0xBF800000;
+    character->unk7F0 = BSUntypedPointerHandle_16_10_hNull;
+    character->unk7F4 = 0x10;
+    character->unk7F8 = 0xBF800000;
+    character->unk7FC = BSUntypedPointerHandle_16_10_hNull;
+    character->unk800 = 0x10;
+    character->unk804 = 0xBF800000;
     this->playerActionObjects[2].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[2].next = 0x10;
-    a1->unk810 = 0xBF800000;
+    character->unk810 = 0xBF800000;
     this->playerActionObjects[3].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[3].next = 0x10;
-    a1->unk81C = 0xBF800000;
+    character->unk81C = 0xBF800000;
     this->playerActionObjects[4].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[4].next = 0x10;
-    a1->unk828 = 0xBF800000;
+    character->unk828 = 0xBF800000;
     this->playerActionObjects[5].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[5].next = 0x10;
-    a1->unk834 = 0xBF800000;
+    character->unk834 = 0xBF800000;
     this->playerActionObjects[6].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[6].next = 0x10;
-    a1->unk840 = 0xBF800000;
+    character->unk840 = 0xBF800000;
     this->playerActionObjects[7].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[7].next = 0x10;
-    a1->unk84C = 0xBF800000;
+    character->unk84C = 0xBF800000;
     this->playerActionObjects[8].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[8].next = 0x10;
-    a1->unk858 = 0xBF800000;
+    character->unk858 = 0xBF800000;
     this->playerActionObjects[9].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[9].next = 0x10;
-    a1->unk864 = 0xBF800000;
+    character->unk864 = 0xBF800000;
     this->playerActionObjects[10].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[10].next = 0x10;
-    a1->unk870 = 0xBF800000;
+    character->unk870 = 0xBF800000;
     this->playerActionObjects[11].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[11].next = 0x10;
-    a1->unk87C = 0xBF800000;
+    character->unk87C = 0xBF800000;
     this->playerActionObjects[12].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[12].next = 0x10;
-    a1->unk888 = 0xBF800000;
+    character->unk888 = 0xBF800000;
     this->playerActionObjects[13].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[13].next = 0x10;
-    a1->unk894 = 0xBF800000;
+    character->unk894 = 0xBF800000;
     this->playerActionObjects[14].refObj = BSUntypedPointerHandle_16_10_hNull;
     this->playerActionObjects[14].next = 0x10;
-    a1->unk8A0 = 0xF;
+    character->unk8A0 = 0xF;
 
-    new ((char*)&a1->unk8A8) LockStruct();
+    new ((char*)&character->unk8A8) LockStruct();
 
     this->grabbedObject = BSUntypedPointerHandle_16_10_hNull;
-    *(uint64_t*)&((PlayerCharacter*)a1)->grabObjectWeight = 0;
-    a1->unk8E4 = 0x40A00000;
+    *(uint64_t*)&((PlayerCharacter*)character)->grabObjectWeight = 0;
+    character->unk8E4 = 0x40A00000;
     this->sleepSeconds = 0;
     this->largeBiped = nullptr;
     this->firstPerson3D = nullptr;
-    a1->unk908 = 0x42EC0000;
-    a1->unk910 = 0;
-    a1->unk918 = 0;
-    a1->unk920 = 0;
-    a1->unk928 = 0;
-    a1->unk930 = 0;
+    character->unk908 = 0x42EC0000;
+    character->unk910 = 0;
+    character->unk918 = 0;
+    character->unk920 = 0;
+    character->unk928 = 0;
+    character->unk930 = 0;
     this->skillTrainingsThisLevel = 0;
     this->defaultClass = nullptr;
     this->classBasedOn = 0;
@@ -2164,28 +2165,28 @@ char* PlayerCharacter::Construct() {
     this->targetCycleDirection = 0;
     this->targeted3D = nullptr;
 
-    new ((char*)&a1->unk9E8) BSTArr();
+    new ((char*)&character->unk9E8) BSTArr();
 
     this->advanceObject = nullptr;
-    a1->unkA28 = 0xFF7FFFFF;
-    a1->unkAE0 = 0xFF7FFFFF;
-    a1->unkAE4 = 0;
-    a1->unkAEC = 0;
+    character->unkA28 = 0xFF7FFFFF;
+    character->unkAE0 = 0xFF7FFFFF;
+    character->unkAE4 = 0;
+    character->unkAEC = 0;
     this->sunGazeImageSpaceModifier = nullptr;
     this->advanceSkill = 0xFFFFFFFF;
     this->advanceAction = 0;
     this->grabType = 0;
     this->assumedIdentity = 0;
-    a1->unkB10 = 0;
+    character->unkB10 = 0;
     this->byCharGenFlag = 0;
 
-    new ((char*)&a1->unkB20) B20Struct();
-    new ((char*)&a1->unkB60) B20Struct();
+    new ((char*)&character->unkB20) B20Struct();
+    new ((char*)&character->unkB60) B20Struct();
 
     this->currentAlchemyEffect = 0;
     this->temperingItem = nullptr;
 
-    new ((char*)&a1->unkBB0) LockStruct();
+    new ((char*)&character->unkBB0) LockStruct();
 
     this->preTransformationData = nullptr;
     *(uint8_t*)&this->playerFlags.escaping &= 0x5C;
@@ -2195,15 +2196,15 @@ char* PlayerCharacter::Construct() {
     *(uint8_t*)&this->playerFlags.goToJailQueued = 4;
     *(uint8_t*)&this->playerFlags.dragonRideTargetLocked &= 0xE0;
 
-    sub_14076f700((char*)a1);
-    TESForm_SetInitialized((char*)a1, nullptr);
+    sub_14076f700((char*)character);
+    TESForm_SetInitialized((char*)character, nullptr);
 
     char* helper = PlayerCamera_pInstance;  // src: GUESS (low) (cached global, lazily created)
     if (!helper) {
         helper = sub_1408f79f0(g_PlayerCamera);
         PlayerCamera_pInstance = helper;
     }
-    PlayerCamera_SetCameraTarget(helper, (long long)a1);
+    PlayerCamera_SetCameraTarget(helper, (long long)character);
 
     if (!ViewCaster_pInstance) {
         ViewCaster_pInstance = sub_140409c30(BSTSingletonSDMOpStaticBuffer_ViewCaster_QBuffer_cBuffer);
@@ -2213,39 +2214,39 @@ char* PlayerCharacter::Construct() {
     unsigned out2;
     unsigned out3;
 
-    ProcessLists* s1 = ProcessLists_pInstance;
-    unsigned int idx1 = Actor_GetCurrentProcessType((Actor*)a1);
-    unsigned* k1 = Actor_GetActorHandle((char*)a1, &out1);
-    s1->RemoveReference(k1, idx1);
+    ProcessLists* processTable = ProcessLists_pInstance;
+    unsigned int idx1 = Actor_GetCurrentProcessType((Actor*)character);
+    unsigned* actorHandle = Actor_GetActorHandle((char*)character, &out1);
+    processTable->RemoveReference(actorHandle, idx1);
 
     AIProcess_MoveToHigh(this->currentProcess);
 
-    ProcessLists* s2 = ProcessLists_pInstance;
-    unsigned int idx2 = Actor_GetCurrentProcessType((Actor*)a1);
-    unsigned* k2 = Actor_GetActorHandle((char*)a1, &out2);
-    s2->RemoveReference(k2, idx2);
+    ProcessLists* processTableAgain = ProcessLists_pInstance;
+    unsigned int idx2 = Actor_GetCurrentProcessType((Actor*)character);
+    unsigned* actorHandleAgain = Actor_GetActorHandle((char*)character, &out2);
+    processTableAgain->RemoveReference(actorHandleAgain, idx2);
 
     CreateRefHandle(&out3, 0);
     this->forceActivateRef = out3;
 
     this->lastPlayingTimeUpdate = GetTickCount();
-    a1->unk958 = 0;
-    a1->unk960 = 0;
-    a1->unk968 = 0;
+    character->unk958 = 0;
+    character->unk960 = 0;
+    character->unk968 = 0;
     this->crimeCounts[6] = 0;
     this->characterSeed = (uint32_t)_time64(nullptr);
 
     uint8_t bea = *(uint8_t*)&this->playerFlags.aiControlledFromPos & 0xFD;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos = bea;
-    bool b1 = (bea & 0x0E) == 0;
-    ((Actor*)a1)->SetAvoidanceDisabled(b1);
+    bool isAvoidanceDisabled = (bea & 0x0E) == 0;
+    ((Actor*)character)->SetAvoidanceDisabled(isAvoidanceDisabled);
 
     uint8_t bea2 = *(uint8_t*)&this->playerFlags.aiControlledFromPos;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos = bea2 & 0xFB;
-    bool b2 = !(bea2 & 2) && !(bea2 & 8);
-    ((Actor*)a1)->SetAvoidanceDisabled(b2);
+    bool isAvoidanceOff = !(bea2 & 2) && !(bea2 & 8);
+    ((Actor*)character)->SetAvoidanceDisabled(isAvoidanceOff);
 
-    sub_140778cb0((char*)a1);
+    sub_140778cb0((char*)character);
 
     this->difficulty = iDifficulty_GamePlay;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos &= 0x1F;
@@ -2276,17 +2277,17 @@ char* PlayerCharacter::Construct() {
     this->droppedRefList.item = 0;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= 0xF3;
     fSortActorDistanceListTimer = 0.0f;
-    a1->unk9B8 = 0;
+    character->unk9B8 = 0;
     this->formFlags |= 0x400;
 
     sub_1407274a0((char*)this->currentProcess, nullptr);
-    Actor_CreateActorMover((char*)a1);
+    Actor_CreateActorMover((char*)character);
 
     this->numberofStealWarnings = 0;
-    a1->unk6DC = 0xBF800000;
+    character->unk6DC = 0xBF800000;
     this->numberofPickpocketWarnings = 0;
-    a1->unk6E4 = 0xBF800000;
-    a1->unk6E8 = 0xFF7FFFFF;
+    character->unk6E4 = 0xBF800000;
+    character->unk6E8 = 0xFF7FFFFF;
     this->ironsightsDOFInstance = nullptr;
     this->vatsDOFInstance = nullptr;
     this->dynamicDOFInstance = nullptr;
@@ -2296,8 +2297,8 @@ char* PlayerCharacter::Construct() {
         want1 == this->imageSpaceModifierAnims1.size ||
         want1 <= this->imageSpaceModifierAnims1.capacity ||
         (this->imageSpaceModifierAnims1.capacity
-             ? sub_140ce0d50((void**)&a1->unk550, want1, this->imageSpaceModifierAnims1.size, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&a1->unk550, want1, 8))) {
+             ? sub_140ce0d50((void**)&character->unk550, want1, this->imageSpaceModifierAnims1.size, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate((void**)&character->unk550, want1, 8))) {
         this->imageSpaceModifierAnims1.size = want1;
     }
 
@@ -2306,8 +2307,8 @@ char* PlayerCharacter::Construct() {
         want2 == this->imageSpaceModifierAnims2.size ||
         want2 <= this->imageSpaceModifierAnims2.capacity ||
         (this->imageSpaceModifierAnims2.capacity
-             ? sub_140ce0d50((void**)&a1->unk568, want2, this->imageSpaceModifierAnims2.size, 0, 0, 8)
-             : BSTArrayHeapAllocator_Allocate((void**)&a1->unk568, want2, 8))) {
+             ? sub_140ce0d50((void**)&character->unk568, want2, this->imageSpaceModifierAnims2.size, 0, 0, 8)
+             : BSTArrayHeapAllocator_Allocate((void**)&character->unk568, want2, 8))) {
         this->imageSpaceModifierAnims2.size = want2;
     }
 
@@ -2318,16 +2319,16 @@ char* PlayerCharacter::Construct() {
 
     *(uint8_t*)&this->playerFlags.greetingPlayer &= ~2u;
     *(uint8_t*)&this->queuedTargetLoc.isValid = 0;
-    memset(&a1->unk740, 0, 0xA0);
+    memset(&character->unk740, 0, 0xA0);
     this->combatGroup = nullptr;
-    a1->unkA18 = 0;
+    character->unkA18 = 0;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= ~0x20u;
     this->attackingCombatantCount = 0;
-    a1->unkA20 = 0;
+    character->unkA20 = 0;
 
-    TESObjectREFR_SetEncounterZone((char*)a1, BGSEncounterZone_pNoZone);
+    TESObjectREFR_SetEncounterZone((char*)character, BGSEncounterZone_pNoZone);
 
-    memset(&a1->unkA30, 0, 0xA0);
+    memset(&character->unkA30, 0, 0xA0);
     this->aiConversationRunning = nullptr;
     *(uint8_t*)&this->playerFlags.escaping &= ~0x10u;
     this->vampireFeedDetection = 0;
@@ -2355,9 +2356,9 @@ char* PlayerCharacter::Construct() {
     Struct_14073b010* memBlock2 = (Struct_14073b010*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, false);  // src: GUESS (low) (raw allocation for 8-byte object)
     *(void**)&this->skills = memBlock2 ? sub_14073b010(memBlock2) : nullptr;
 
-    BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &a1->unk2B8);
-    sub_1405eb480(UI_pInstance + 0x60, (long long)&a1->unk2C0);
-    sub_140771060((char*)&ControlMap_pInstance->sinks, &a1->unk2C8);
+    BSTEventSource_MenuOpenCloseEvent_RegisterSink(UI_pInstance + 8, &character->unk2B8);
+    sub_1405eb480(UI_pInstance + 0x60, (long long)&character->unk2C0);
+    sub_140771060((char*)&ControlMap_pInstance->sinks, &character->unk2C8);
 
     this->actorDoingPlayerCommand = BSUntypedPointerHandle_16_10_hNull;
     this->animationObjectAction = 0x40;
@@ -2368,15 +2369,15 @@ char* PlayerCharacter::Construct() {
     this->lastRiddenMount = BSUntypedPointerHandle_16_10_hNull;
     this->lightTarget = BSUntypedPointerHandle_16_10_hNull;
     this->resistArrestCrime = nullptr;
-    a1->unkAE8 = 0;
+    character->unkAE8 = 0;
     this->commandWaitMarker = BSUntypedPointerHandle_16_10_hNull;
     this->boolFlags |= 0x2000;
 
     Struct_14073f670_singletonHelper* singletonHelper = (Struct_14073f670_singletonHelper*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium) (ScriptEventSourceHolder singleton)
-    sub_140770ee0((char*)&singletonHelper->unkF20, (long long)&a1->unk2D0);
+    sub_140770ee0((char*)&singletonHelper->unkF20, (long long)&character->unk2D0);
 
-    TESObjectREFR_pPlayerRefr = a1;
-    return (char*)a1;
+    TESObjectREFR_pPlayerRefr = character;
+    return (char*)character;
 }
 
 // sub_140742410  name: PlayerCharacter::InitiateVampireFeedPackage  // src: COMMONLIB (vtable slot 0xc0: void InitiateVampireFeedPackage(Actor* a_arg1, TESObjectREFR* a_arg2) override)

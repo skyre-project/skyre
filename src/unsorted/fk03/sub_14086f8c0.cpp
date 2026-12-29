@@ -27,10 +27,10 @@ extern "C" __declspec(thread) char* unk_tls6a0;
 extern "C" void CombatBehaviorThread_Descend(char* ctx, unsigned child);  // 140872ff0
 extern "C" void CombatBehaviorThread_Ascend(void* ctx);  // 140872fa0
 
-extern "C" void sub_14086f8c0(unsigned* a1) {
-    unsigned n = *a1 + 1;
+extern "C" void sub_14086f8c0(unsigned* counter /* src: GUESS (medium) */) {
+    unsigned n = *counter + 1;
     Struct_14086f8c0_node* node = (Struct_14086f8c0_node*)((Struct_14086f8c0_unk_tls6a0*)unk_tls6a0)->unk138;
-    *a1 = n;
+    *counter = n;
     Struct_1408d42a0* ctx = (Struct_1408d42a0*)unk_tls6a0;
     if (ctx->unk148 != 1 && n < node->unk20)
         CombatBehaviorThread_Descend((char*)ctx, n);

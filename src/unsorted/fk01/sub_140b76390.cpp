@@ -33,11 +33,12 @@ struct SolverResult {
 };
 }  // namespace
 
-extern "C" void sub_140b76390(ahkpBreakableConstraintData* a1, Struct_140b76390_a2* a2) {
-    SolverResult* results = (SolverResult*)a2->unk78;
-    int count = (a1->childNumSolverResults);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140b76390(ahkpBreakableConstraintData* breakData /* src: GUESS (low) */, Struct_140b76390_a2* bodyPair /* src: GUESS (low) */) {
+    SolverResult* results = (SolverResult*)bodyPair->unk78;
+    int count = (breakData->childNumSolverResults);
     s64 num = count;
-    char* runtime = (char*)results + (a1->childRuntimeSize);
+    char* runtime = (char*)results + (breakData->childRuntimeSize);
 
     if (*runtime == 0) {
         float sumSq = 0.0f;
@@ -46,36 +47,36 @@ extern "C" void sub_140b76390(ahkpBreakableConstraintData* a1, Struct_140b76390_
             sumSq += v * v;
         }
 
-        float threshold = (a1->solverResultLimit);
+        float threshold = (breakData->solverResultLimit);
         if (sumSq > threshold * threshold) {
             float mag = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sumSq)));
-            hkpBreakableConstraintData_setBroken(a1, (hkpConstraintInstance*)a2->unk70, 1, mag);
-            if (((*(char*)&a1->revertBackVelocityOnBreak)) != 0) {
-                __m128* bodyA = (__m128*)a2->unk30;
-                __m128* bodyB = (__m128*)a2->unk38;
+            hkpBreakableConstraintData_setBroken(breakData, (hkpConstraintInstance*)bodyPair->unk70, 1, mag);
+            if (((*(char*)&breakData->revertBackVelocityOnBreak)) != 0) {
+                __m128* bodyA = (__m128*)bodyPair->unk30;
+                __m128* bodyB = (__m128*)bodyPair->unk38;
                 float* rtFloats = (float*)runtime;
 
-                float scale = (kFloat_1_copy10 / mag) * (a1->solverResultLimit);
+                float scale = (kFloat_1_copy10 / mag) * (breakData->solverResultLimit);
                 __m128 vScale = _mm_set_ps1(scale);
 
                 __m128 z = _mm_setzero_ps();
-                __m128 p0 = _mm_unpacklo_ps(
+                __m128 packedA = _mm_unpacklo_ps(
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[1]), _mm_load_ss(&rtFloats[3])),
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[2]), z));
-                __m128 p1 = _mm_unpacklo_ps(
+                __m128 packedB = _mm_unpacklo_ps(
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[4]), _mm_load_ss(&rtFloats[6])),
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[5]), z));
-                __m128 p2 = _mm_unpacklo_ps(
+                __m128 packedC = _mm_unpacklo_ps(
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[7]), _mm_load_ss(&rtFloats[9])),
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[8]), z));
-                __m128 p3 = _mm_unpacklo_ps(
+                __m128 packedD = _mm_unpacklo_ps(
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[10]), _mm_load_ss(&rtFloats[12])),
                     _mm_unpacklo_ps(_mm_load_ss(&rtFloats[11]), z));
 
-                bodyA[1] = _mm_add_ps(_mm_mul_ps(p0, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(bodyA[1], vScale));
-                bodyB[1] = _mm_add_ps(_mm_mul_ps(p1, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(vScale, bodyB[1]));
-                bodyA[2] = _mm_add_ps(_mm_mul_ps(p2, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(vScale, bodyA[2]));
-                bodyB[2] = _mm_add_ps(_mm_mul_ps(p3, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(bodyB[2], vScale));
+                bodyA[1] = _mm_add_ps(_mm_mul_ps(packedA, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(bodyA[1], vScale));
+                bodyB[1] = _mm_add_ps(_mm_mul_ps(packedB, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(vScale, bodyB[1]));
+                bodyA[2] = _mm_add_ps(_mm_mul_ps(packedC, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(vScale, bodyA[2]));
+                bodyB[2] = _mm_add_ps(_mm_mul_ps(packedD, _mm_sub_ps(kVec4_1_copy2, vScale)), _mm_mul_ps(bodyB[2], vScale));
             }
         }
     }

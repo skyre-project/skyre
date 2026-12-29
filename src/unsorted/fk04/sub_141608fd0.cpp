@@ -13,12 +13,12 @@ struct Struct_141608fd0_a3 {
 static_assert(sizeof(Struct_141608fd0_a3) == 0x18, "Struct_141608fd0_a3 layout");
 }
 
-extern "C" bool sub_141608fd0(UI_button2* uiButton, const float* a2, Struct_141608fd0_a3* out /* src: GUESS (medium) */) {
+extern "C" bool sub_141608fd0(UI_button2* uiButton, const float* point /* src: GUESS (medium) */, Struct_141608fd0_a3* out /* src: GUESS (medium) */) {
     UI_button2* self = uiButton;
     if (self->visible && self->enabled) {
-        float x = a2[0];
+        float x = point[0];
         if (x <= self->right && x >= self->left) {
-            float y = a2[1];
+            float y = point[1];
             if (y <= self->bottom && y >= self->top) {
                 out->unk00 = self;
                 out->unk14 = self->unk50;

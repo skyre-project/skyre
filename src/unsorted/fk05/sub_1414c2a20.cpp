@@ -81,19 +81,19 @@ struct BTreeNode {
 
 }  // namespace
 
-extern "C" PairElem* sub_1414c2a20(PairArray* a1, Struct_1414c2a20_a2* a2, bool a3) {
-    uint32_t sz = a1->size;
-    PairElem* it = sz ? a1->data : nullptr;
+extern "C" PairElem* sub_1414c2a20(PairArray* array /* src: GUESS (medium) */, Struct_1414c2a20_a2* tree /* src: GUESS (medium) */, bool isMoving /* src: GUESS (medium) */) {
+    uint32_t sz = array->size;
+    PairElem* it = sz ? array->data : nullptr;
 
     for (;;) {
-        PairElem* end = sz ? (a1->data + sz) : nullptr;
+        PairElem* end = sz ? (array->data + sz) : nullptr;
         if (it == end)
             return end;
 
         volatile long* obj = it->first;
         if (obj) {
             uint32_t key = *(const uint32_t*)((const char*)obj + 0x80);
-            BTreeNode* node = *(BTreeNode**)(*(char**)a2 + 0x10);
+            BTreeNode* node = *(BTreeNode**)(*(char**)tree + 0x10);
             while (node) {
                 uint32_t count = node->count;
                 uint32_t lo = 0;
@@ -113,7 +113,7 @@ extern "C" PairElem* sub_1414c2a20(PairArray* a1, Struct_1414c2a20_a2* a2, bool 
                         if (*(const uint32_t*)((const char*)obj + 0x68) == 0)
                             break;
 
-                        Struct_1414c2a20_scrap* scrap = (Struct_1414c2a20_scrap*)&a2->unk08;
+                        Struct_1414c2a20_scrap* scrap = (Struct_1414c2a20_scrap*)&tree->unk08;
                         unsigned idx;
                         {
                             ScrapAllocFunctor func(((char*)scrap));
@@ -134,29 +134,29 @@ extern "C" PairElem* sub_1414c2a20(PairArray* a1, Struct_1414c2a20_a2* a2, bool 
                                 _InterlockedIncrement((volatile long*)&sec->unk08);
                         }
 
-                        if (a3) {
-                            intptr_t pos = it - a1->data;
-                            uint32_t rem = a1->size - (uint32_t)pos - 1;
+                        if (isMoving) {
+                            intptr_t pos = it - array->data;
+                            uint32_t rem = array->size - (uint32_t)pos - 1;
                             uint32_t moveCnt = 1;
                             if (rem < 1)
                                 moveCnt = rem;
                             uint32_t uPos = pos;
-                            BSScript_Internal_SuspendedStack_dtor(a1->data + uPos);
+                            BSScript_Internal_SuspendedStack_dtor(array->data + uPos);
                             BSTArrayBase_MoveItems(
-                                &a1->size,
-                                a1->data,
+                                &array->size,
+                                array->data,
                                 pos,
-                                a1->size - moveCnt,
+                                array->size - moveCnt,
                                 moveCnt,
                                 0x10);
-                            sz = a1->size - 1;
-                            a1->size = sz;
-                            it = sz ? (a1->data + uPos) : nullptr;
+                            sz = array->size - 1;
+                            array->size = sz;
+                            it = sz ? (array->data + uPos) : nullptr;
                         } else {
-                            intptr_t pos = it - a1->data;
-                            BSTArray_RemoveRange_ccb40(a1, pos, 1);
-                            sz = a1->size;
-                            it = sz ? (a1->data + (uint32_t)pos) : nullptr;
+                            intptr_t pos = it - array->data;
+                            BSTArray_RemoveRange_ccb40(array, pos, 1);
+                            sz = array->size;
+                            it = sz ? (array->data + (uint32_t)pos) : nullptr;
                         }
                         goto next_iter;
                     }
@@ -166,7 +166,7 @@ extern "C" PairElem* sub_1414c2a20(PairArray* a1, Struct_1414c2a20_a2* a2, bool 
         }
 
         ++it;
-        sz = a1->size;
+        sz = array->size;
     next_iter:;
     }
 }

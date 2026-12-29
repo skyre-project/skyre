@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWaterDisplacementRainRipple.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWaterDisplacementRainRipple* sub_141507b40(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderWaterDisplacementRainRipple*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementRainRipple, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWaterDisplacementRainRipple* sub_141507b40(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWaterDisplacementRainRipple*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementRainRipple, subobject)->DeletingDtor(deleteFlags);
 }

@@ -39,9 +39,9 @@ __forceinline PtrVec::~PtrVec() {
 }
 }
 
-extern "C" void sub_140586370(u64 a1) {
-    g_InitGlobalManagerState_ptr_2 = a1;
+extern "C" void sub_140586370(u64 pointer /* src: GUESS (low) */) {
+    g_InitGlobalManagerState_ptr_2 = pointer;
     PtrVec v;
-    vector_void_ptr_Emplace_reallocate(&v, nullptr, &a1);
+    vector_void_ptr_Emplace_reallocate(&v, nullptr, &pointer);
     sub_1415bb460(0x3F, &v, 0);
 }

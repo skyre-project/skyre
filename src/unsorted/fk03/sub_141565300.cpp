@@ -4,6 +4,6 @@
 #include "skd_derived.h"
 struct BSImagespaceShader;
 
-extern "C" BSImagespaceShader* sub_141565300(ImageSpaceEffect* self, char a2) {
-    return (BSImagespaceShader*)SKD_DERIVED(BSImagespaceShader, self)->DeletingDtor(a2);
+extern "C" BSImagespaceShader* sub_141565300(ImageSpaceEffect* self, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShader*)SKD_DERIVED(BSImagespaceShader, self)->DeletingDtor(deleteFlags);
 }

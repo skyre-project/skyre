@@ -22,15 +22,15 @@ struct Elem {
 };
 }
 
-extern "C" Elem* sub_1412781d0(Elem** a1, Elem* a2, Elem* a3) {
-    Elem* first = a1[0];
-    ptrdiff_t off = a2 - first;
-    ptrdiff_t oldsize = a1[1] - first;
+extern "C" Elem* sub_1412781d0(Elem** vector /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */, Elem* element /* src: GUESS (medium) */) {
+    Elem* first = vector[0];
+    ptrdiff_t off = position - first;
+    ptrdiff_t oldsize = vector[1] - first;
     if (oldsize == 0x555555555555555LL)
         std_vector_Xlen_7acb0();
 
     size_t newsize = oldsize + 1;
-    size_t oldcap = a1[2] - first;
+    size_t oldcap = vector[2] - first;
     size_t half = oldcap >> 1;
     size_t newcap;
     if (oldcap <= 0x555555555555555ULL - half) {
@@ -45,49 +45,49 @@ extern "C" Elem* sub_1412781d0(Elem** a1, Elem* a2, Elem* a3) {
     Elem* dst = newvec + off;
     Elem* destroy_end = dst + 1;
 
-    uint8_t has0 = a3->f8;
+    uint8_t has0 = element->f8;
     dst->f8 = has0;
     if (has0) {
-        dst->f0 = a3->f0;
-        a3->f8 = 0;
+        dst->f0 = element->f0;
+        element->f8 = 0;
     }
 
-    uint8_t has1 = a3->f18;
+    uint8_t has1 = element->f18;
     dst->f18 = has1;
     if (has1) {
-        dst->f10 = a3->f10;
-        a3->f18 = 0;
+        dst->f10 = element->f10;
+        element->f18 = 0;
     }
 
-    dst->f20 = a3->f20;
-    dst->f28 = a3->f28;
+    dst->f20 = element->f20;
+    dst->f28 = element->f28;
 
     Elem* destroy_begin = dst;
     try {
-        Elem* last = a1[1];
-        Elem* begin = a1[0];
-        if (a2 == last) {
+        Elem* last = vector[1];
+        Elem* begin = vector[0];
+        if (position == last) {
             std_Uninitialized_move_0x30(begin,
                                         last,
                                         newvec);
         } else {
             std_Uninitialized_move_0x30(begin,
-                                        a2,
+                                        position,
                                         newvec);
             destroy_begin = newvec;
-            std_Uninitialized_move_0x30(a2,
-                                        a1[1],
+            std_Uninitialized_move_0x30(position,
+                                        vector[1],
                                         destroy_end);
         }
     } catch (...) {
-        std_Destroy_range_7abb0(a1, destroy_begin, destroy_end);
-        sub_14127acf0(a1, newvec);
+        std_Destroy_range_7abb0(vector, destroy_begin, destroy_end);
+        sub_14127acf0(vector, newvec);
         throw;
     }
 
-    std_vector_Change_array_7aaf0(a1,
+    std_vector_Change_array_7aaf0(vector,
                                   newvec,
                                   newsize,
                                   newcap);
-    return a1[0] + off;
+    return vector[0] + off;
 }

@@ -3,6 +3,6 @@
 #include "types/TESTrapListener.h"
 #include "skd_derived.h"
 
-extern "C" TESTrapListener* sub_140408868(bhkTrapListener* a1, char a2) {
-    return (TESTrapListener*)SKD_DERIVED(TESTrapListener, a1)->DeletingDtor(a2);
+extern "C" TESTrapListener* sub_140408868(bhkTrapListener* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESTrapListener*)SKD_DERIVED(TESTrapListener, subobject)->DeletingDtor(deleteFlags);
 }

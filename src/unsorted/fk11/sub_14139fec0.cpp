@@ -97,9 +97,10 @@ struct TokenPair {
 
 }  // namespace
 
-extern "C" __int64 sub_14139fec0(void* a1, Struct_14139fec0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_14139fec0(void* client /* src: GUESS (medium) */, Struct_14139fec0_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_14139fec0_s* s = (Struct_14139fec0_s*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_14139fec0_s* s = (Struct_14139fec0_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr512 accum;
     const char* cur = reinterpret_cast<const char*>(s->unk00);
@@ -133,9 +134,9 @@ extern "C" __int64 sub_14139fec0(void* a1, Struct_14139fec0_a2* a2) {
         }
     }
 
-    TokenPair tmp(a2->unk0C, a2->unk10, accum);
+    TokenPair tmp(reply->unk0C, reply->unk10, accum);
 
-    Struct_14139fec0_dst* dst = (Struct_14139fec0_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(a1) + 0x23028);
+    Struct_14139fec0_dst* dst = (Struct_14139fec0_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(client) + 0x23028);
     dst->unk98 = tmp.f0;
     dst->unk9C = tmp.f4;
 
@@ -149,9 +150,9 @@ extern "C" __int64 sub_14139fec0(void* a1, Struct_14139fec0_a2* a2) {
     dst->unk2C0 = 0;
     FixedString_Append_8baf0(&dst->unk2B0, tmp.s2.buf, tmp.s2.len);
 
-    Struct_14139fec0_vtbl* vtbl = (Struct_14139fec0_vtbl*)*reinterpret_cast<char**>(a1);
-    unsigned int arg3 = a2->unk10;
-    unsigned int arg2 = a2->unk0C;
-    __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(a1, arg2, arg3);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+    Struct_14139fec0_vtbl* vtbl = (Struct_14139fec0_vtbl*)*reinterpret_cast<char**>(client);
+    unsigned int codeHigh = reply->unk10;
+    unsigned int codeLow = reply->unk0C;
+    __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(client, codeLow, codeHigh);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

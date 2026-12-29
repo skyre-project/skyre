@@ -3,6 +3,6 @@
 #include "types/FavoritesMenu.h"
 #include "skd_derived.h"
 
-extern "C" FavoritesMenu* sub_14092e920(MenuEventHandler* a1, char a2) {
-    return (FavoritesMenu*)SKD_DERIVED(FavoritesMenu, a1)->DeletingDtor(a2);
+extern "C" FavoritesMenu* sub_14092e920(MenuEventHandler* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (FavoritesMenu*)SKD_DERIVED(FavoritesMenu, subobject)->DeletingDtor(deleteFlags);
 }

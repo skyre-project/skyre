@@ -4,6 +4,6 @@
 #include <stdint.h>
 #include "skd_derived.h"
 
-extern "C" IAITarget* sub_14044e7d8(IPackageData* a1, char a2) {
-    return (IAITarget*)SKD_DERIVED(IAITarget, a1)->DeletingDtor(a2);
+extern "C" IAITarget* sub_14044e7d8(IPackageData* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (IAITarget*)SKD_DERIVED(IAITarget, subobject)->DeletingDtor(deleteFlags);
 }

@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_14125a980_a1) == 0x18, "Struct_14125a980_a1 layout")
 }
 extern "C" char* BSPlatform_BSUserContent_assign(void* a1, void* a2);  // 14125f640
 
-extern "C" void sub_14125a980(Struct_14125a980_a1* object /* src: GUESS (low) */, int* a2, Opaque_14125a980_a3* unusedArg /* src: GUESS (low) */, Opaque_14125a980_a4* a4) {
-    int v = *a2;
+extern "C" void sub_14125a980(Struct_14125a980_a1* object /* src: GUESS (low) */, int* status /* src: GUESS (low) */, Opaque_14125a980_a3* unusedArg /* src: GUESS (low) */, Opaque_14125a980_a4* source /* src: GUESS (low) */) {
+    int v = *status;
     *(int*)object->unk08 = v;
     if (!v)
-        BSPlatform_BSUserContent_assign(object->unk10, a4);
+        BSPlatform_BSUserContent_assign(object->unk10, source);
 }

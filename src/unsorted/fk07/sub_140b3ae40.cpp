@@ -3,7 +3,7 @@
 #include "types/hkpSphereShape.h"
 #include <intrin.h>
 
-extern "C" void sub_140b3ae40(hkpSphereShape* a1, __m128* a2) {
-    (void)a1;
-    *a2 = _mm_setzero_ps();
+extern "C" void sub_140b3ae40(hkpSphereShape* sphereObject /* src: GUESS (medium) */, __m128* firstVertexOut /* src: GUESS (medium) */) {
+    (void)sphereObject;
+    *firstVertexOut = _mm_setzero_ps();
 }

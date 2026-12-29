@@ -19,14 +19,14 @@ extern "C" char DAT_1431e0150[];
 extern "C" char DAT_141842140[];
 extern "C" char DAT_141b584c4[];
 
-extern "C" char sub_14037aea0(SCRIPT_PARAMETER* self /* src: GUESS (low) command text */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) command data */, TESObjectREFR* arg3 /* src: GUESS (low) extra arg */, TESObjectREFR* arg4 /* src: GUESS (low) extra arg */, Script* scriptName /* src: GUESS (low) script name */, ScriptLocals* ctx /* src: GUESS (low) context */, double* unused7 /* src: GUESS (low) unused */, int* offsetOut /* src: GUESS (low) offset out */) {
+extern "C" char sub_14037aea0(SCRIPT_PARAMETER* self /* src: GUESS (low) command text */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) command data */, TESObjectREFR* reference /* src: GUESS (low) extra arg */, TESObjectREFR* secondRef /* src: GUESS (low) extra arg */, Script* scriptName /* src: GUESS (low) script name */, ScriptLocals* ctx /* src: GUESS (low) context */, double* unused7 /* src: GUESS (low) unused */, int* offsetOut /* src: GUESS (low) offset out */) {
     char joined[512];  // src: GUESS (medium) destination for joined segments
     char segments[1536];  // src: GUESS (medium) three 512-byte segments from the parser
     unsigned segIndex;  // src: GUESS (high) loop counter over 3 segments
     char* segPtr;  // src: GUESS (high) walks segments in 0x200 steps
     bool ok;  // src: GUESS (medium) parser result
     crt_memset(segments, 0, 0x600);
-    ok = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offsetOut, arg3, (long long)arg4, scriptName, (long long)ctx, segments, segments + 0x200, segments + 0x400);  // src: GUESS (low)
+    ok = Script_ParseParameters((char*)self, (char*)data, (unsigned*)offsetOut, reference, (long long)secondRef, scriptName, (long long)ctx, segments, segments + 0x200, segments + 0x400);  // src: GUESS (low)
     if (ok) {
         crt_memset(joined, 0, 0x200);
         segIndex = 0;

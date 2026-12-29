@@ -12,7 +12,7 @@ struct Struct_140b99910_a1 {
 static_assert(sizeof(Struct_140b99910_a1) == 0x18, "Struct_140b99910_a1 layout");
 }
 
-extern "C" void* sub_140b99910(Struct_140b99910_a1* a1, hkpWorld* world) {
-    void* obj = a1->unk10;
-    return ((void* (*)(void*, void*, void*))(*(const hkpCharacterRigidBodyListener_vtbl**)obj)->CharacterCallback)(obj, world, (char*)a1 - 0x18);
+extern "C" void* sub_140b99910(Struct_140b99910_a1* callbackOwner /* src: GUESS (medium) */, hkpWorld* world) {
+    void* obj = callbackOwner->unk10;
+    return ((void* (*)(void*, void*, void*))(*(const hkpCharacterRigidBodyListener_vtbl**)obj)->CharacterCallback)(obj, world, (char*)callbackOwner - 0x18);
 }

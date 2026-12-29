@@ -123,16 +123,16 @@ struct BSStr {
 
 }  // namespace
 
-extern "C" unsigned int sub_140986d40(IMenu* a1, UIMessage* a2) {
-    int msgType = a2->type;
+extern "C" unsigned int sub_140986d40(IMenu* menuObject /* src: GUESS (medium) */, UIMessage* menuEvent /* src: GUESS (medium) */) {
+    int msgType = menuEvent->type;
     if (msgType == 1) {
-        if (a2->data) {
-            GFxVal* root = (GFxVal*)((Struct_140986d40_a1*)a1)->unk30;
+        if (menuEvent->data) {
+            GFxVal* root = (GFxVal*)((Struct_140986d40_a1*)menuObject)->unk30;
             if (root->IsDisplayObject()) {
                 GFxVal helpTitle;
                 GFxVal helpText;
                 if (root->GetMember("HelpTitle", &helpTitle) && root->GetMember("HelpText", &helpText)) {
-                    Struct_140986d40_item* item = (Struct_140986d40_item*)((BSUIMessageData*)a2->data)->str;
+                    Struct_140986d40_item* item = (Struct_140986d40_item*)((BSUIMessageData*)menuEvent->data)->str;
                     BSStr titleStr;
                     BSStr descStr;
                     if (item) {
@@ -168,12 +168,12 @@ extern "C" unsigned int sub_140986d40(IMenu* a1, UIMessage* a2) {
         return 1;
     }
     if (msgType == 7) {
-        Struct_140986d40_msgData* msgData = (Struct_140986d40_msgData*)*(char**)&a2->data;
+        Struct_140986d40_msgData* msgData = (Struct_140986d40_msgData*)*(char**)&menuEvent->data;
         if (msgData && msgData->unk18 == ((void*)g_pUserEvents->cancel.data)) {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->tutorialMenu, 3, 0);
             return 0;
         }
         return 0;
     }
-    return IMenu_ProcessMessage(a1, a2);
+    return IMenu_ProcessMessage(menuObject, menuEvent);
 }

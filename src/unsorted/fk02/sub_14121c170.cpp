@@ -3,6 +3,6 @@
 #include "types/MovementPostUpdateArbiter.h"
 #include "skd_derived.h"
 
-extern "C" MovementPostUpdateArbiter* sub_14121c170(IMovementQueryDeltas* a1, char a2) {
-    return (MovementPostUpdateArbiter*)SKD_DERIVED(MovementPostUpdateArbiter, a1)->DeletingDtor(a2);
+extern "C" MovementPostUpdateArbiter* sub_14121c170(IMovementQueryDeltas* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementPostUpdateArbiter*)SKD_DERIVED(MovementPostUpdateArbiter, subobject)->DeletingDtor(deleteFlags);
 }

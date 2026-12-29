@@ -28,13 +28,13 @@ static_assert(sizeof(Struct_140dcd440_p) == 0x10, "Struct_140dcd440_p layout");
 
 extern "C" uint64_t GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(void* a1, void* a2, uint64_t newMask);  // 140dcea60
 
-extern "C" uint64_t sub_140dcd440(Struct_140dcd440_a1* a1, Opaque_140dcd440_a2* a2) {
-    Struct_140dcd440_p* p = a1->unk00;
+extern "C" uint64_t sub_140dcd440(Struct_140dcd440_a1* table /* src: GUESS (medium) */, Opaque_140dcd440_a2* a2) {
+    Struct_140dcd440_p* p = table->unk00;
     if (!p)
-        return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, a2, 8);
+        return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, a2, 8);
     uint64_t mask = p->unk08;
     uint64_t count = p->unk00;
     if (5 * count <= 4 * mask + 4)
         return count;
-    return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(a1, a2, 2 * mask + 2);
+    return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, a2, 2 * mask + 2);
 }

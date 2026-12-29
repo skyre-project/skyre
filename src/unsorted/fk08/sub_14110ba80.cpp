@@ -244,7 +244,8 @@ __forceinline void RecordTimer(const char* name) {
 
 }  // namespace
 
-extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUESS (medium) */, Opaque_14110ba80_a2* a2, Struct_14110ba80_a3* oldJob) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUESS (medium) */, Opaque_14110ba80_a2* pipeline /* src: GUESS (low) */, Struct_14110ba80_a3* oldJob) {
     FrameData f;
     TlsCacheInfo cache;
 
@@ -406,38 +407,38 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
             int32_t unk14 = f.v106;
             if (unk14 != 0) {
                 int32_t* srcCursor = (int32_t*)(f.buf105 + f.v105);
-                int32_t v42 = unk14 >> 4;
-                uint8_t* v43 = (uint8_t*)&commandSlot->unk10 + commandSlot->unk10;
+                int32_t remainingQuads = unk14 >> 4;
+                uint8_t* dstCursorA = (uint8_t*)&commandSlot->unk10 + commandSlot->unk10;
                 do {
-                    int32_t c1 = srcCursor[1];
-                    v43 += 0x10;
-                    int32_t c2 = srcCursor[2];
-                    --v42;
-                    int32_t c3 = srcCursor[3];
-                    int32_t c0 = srcCursor[0];
+                    int32_t elemOne = srcCursor[1];
+                    dstCursorA += 0x10;
+                    int32_t elemTwo = srcCursor[2];
+                    --remainingQuads;
+                    int32_t elemThree = srcCursor[3];
+                    int32_t elemZero = srcCursor[0];
                     srcCursor += 4;
-                    *(int32_t*)(v43 - 0x10) = c0;
-                    *(int32_t*)(v43 - 0x0c) = c1;
-                    *(int32_t*)(v43 - 0x08) = c2;
-                    *(int32_t*)(v43 - 0x04) = c3;
-                } while (v42 > 0);
+                    *(int32_t*)(dstCursorA - 0x10) = elemZero;
+                    *(int32_t*)(dstCursorA - 0x0c) = elemOne;
+                    *(int32_t*)(dstCursorA - 0x08) = elemTwo;
+                    *(int32_t*)(dstCursorA - 0x04) = elemThree;
+                } while (remainingQuads > 0);
                 commandSlot->unk14 = unk14;
             }
         } else {
             if ((f.v101_i[0] | f.v101_i[1] | f.v101_i[2] | f.v101_i[3]) != 0 || f.v106 != 0) {
-                int32_t* v33 = f.v98;
-                ((void(__fastcall*)(void*, void*))sub_140b58bc0)((void*)sectorHeader->unk00, v33);
-                int32_t v34 = f.v101_i[0];
-                if (v33[4] > v34)
-                    v34 = v33[4];
-                v33[4] = v34;
-                v33[5] += f.v101_i[1];
-                v33[6] += f.v101_i[2];
-                v33[7] += f.v101_i[3];
+                int32_t* stagingA = f.v98;
+                ((void(__fastcall*)(void*, void*))sub_140b58bc0)((void*)sectorHeader->unk00, stagingA);
+                int32_t stagingB = f.v101_i[0];
+                if (stagingA[4] > stagingB)
+                    stagingB = stagingA[4];
+                stagingA[4] = stagingB;
+                stagingA[5] += f.v101_i[1];
+                stagingA[6] += f.v101_i[2];
+                stagingA[7] += f.v101_i[3];
                 if (f.v106 != 0) {
                     hkPhysicsCommandMachineProcess((void*)sectorHeader->unk00, f.buf105 + f.v105, f.v106);
                 }
-                ((void(__fastcall*)(void*, void*))sub_140b58c00)((void*)sectorHeader->unk00, v33);
+                ((void(__fastcall*)(void*, void*))sub_140b58c00)((void*)sectorHeader->unk00, stagingA);
             }
             if (oldJob->unk00 == 0xF) {
                 if (cache.val != 0) {
@@ -523,27 +524,27 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
             }
         }
 
-        Struct_14110ba80_v39* v61 = (Struct_14110ba80_v39*)*(uint64_t*)(oldJob->unk30 + 8LL * (int16_t)oldJob->unk38 + 0x20);
-        _mm_storeu_si128((__m128i*)v61, f.v101);
+        Struct_14110ba80_v39* commandSlotB = (Struct_14110ba80_v39*)*(uint64_t*)(oldJob->unk30 + 8LL * (int16_t)oldJob->unk38 + 0x20);
+        _mm_storeu_si128((__m128i*)commandSlotB, f.v101);
         int32_t unk14 = f.v106;
         if (unk14 != 0) {
             int32_t* cursor = (int32_t*)(f.buf105 + f.v105);
             int32_t remaining = unk14 >> 4;
-            uint8_t* v65 = (uint8_t*)&v61->unk10 + v61->unk10;
+            uint8_t* dstCursorB = (uint8_t*)&commandSlotB->unk10 + commandSlotB->unk10;
             do {
-                int32_t c1 = cursor[1];
-                v65 += 0x10;
-                int32_t c2 = cursor[2];
+                int32_t elemOne = cursor[1];
+                dstCursorB += 0x10;
+                int32_t elemTwo = cursor[2];
                 --remaining;
-                int32_t c3 = cursor[3];
-                int32_t c0 = cursor[0];
+                int32_t elemThree = cursor[3];
+                int32_t elemZero = cursor[0];
                 cursor += 4;
-                *(int32_t*)(v65 - 0x10) = c0;
-                *(int32_t*)(v65 - 0x0c) = c1;
-                *(int32_t*)(v65 - 0x08) = c2;
-                *(int32_t*)(v65 - 0x04) = c3;
+                *(int32_t*)(dstCursorB - 0x10) = elemZero;
+                *(int32_t*)(dstCursorB - 0x0c) = elemOne;
+                *(int32_t*)(dstCursorB - 0x08) = elemTwo;
+                *(int32_t*)(dstCursorB - 0x04) = elemThree;
             } while (remaining > 0);
-            v61->unk14 = unk14;
+            commandSlotB->unk14 = unk14;
         }
         RecordTimer("EtNarrowPhaseTOI");
     }
@@ -551,7 +552,7 @@ extern "C" uint64_t sub_14110ba80(Struct_14110ba80_a1* sectorHeader /* src: GUES
     if (cache.val != 0) {
         TlsFreeBlock(cache.val, 0x200);
     }
-    uint32_t res = hkJobQueue_finishJobAndGetNextJob(a2, (uint8_t*)oldJob, oldJob, 0);
+    uint32_t res = hkJobQueue_finishJobAndGetNextJob(pipeline, (uint8_t*)oldJob, oldJob, 0);
     f.v99 = vtbl_141820b98;
     if (f.v92 != 0) {
         TlsFreeBlock(f.v92, 0x200);

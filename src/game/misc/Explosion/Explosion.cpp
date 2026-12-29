@@ -1717,6 +1717,7 @@ void Explosion::ProcessTargets() {
 }
 
 // sub_1407e6850  name: Explosion::ApplyImpactDecals  // src: FO4_PDB (order: between 1407e5a70 and 1407e8b50; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 4273, here 5021)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407e6850: Explosion -- place the impact of the blast: collect the phantom's contact points (sorted by distance),
 // and for the first point with a clear line from the centre: remember position / normal (+0x124 / +0x130), look up the
 // impact data of the surface material, add the decal to every body of that material in range, play the impact effect
@@ -1788,8 +1789,8 @@ void Explosion::ApplyImpactDecals() {
             if (done || idx >= collector.numPoints)
                 break;
             Struct_1407e6850_pt* pt = (Struct_1407e6850_pt*)&((Struct_1407e6850_collector_points_el*)collector.points)[ptIdx];
-            __m128 p0 = _mm_loadu_ps((const float*)pt);
-            __m128 n0 = _mm_loadu_ps((const float*)&pt->unk10);
+            __m128 contactPos = _mm_loadu_ps((const float*)pt);
+            __m128 contactNormal = _mm_loadu_ps((const float*)&pt->unk10);
             NiAVObject* cdBody = (NiAVObject*)pt->unk30;
             if (cdBody) {
                 TESObjectREFR* bodyOwner = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject(cdBody);
@@ -1798,13 +1799,13 @@ void Explosion::ApplyImpactDecals() {
                     _InterlockedIncrement((volatile long*)((Struct_1407e6850_refObj*)refObj)->unk28);
                 if (!(refObj && refObj->formType == 0x3E)) {
                     float posGame[3];
-                    posGame[0] = _mm_cvtss_f32(p0) * toGame;
-                    posGame[1] = _mm_cvtss_f32(_mm_shuffle_ps(p0, p0, 0x55)) * toGame;
-                    posGame[2] = _mm_cvtss_f32(_mm_shuffle_ps(p0, p0, 0xAA)) * toGame;
+                    posGame[0] = _mm_cvtss_f32(contactPos) * toGame;
+                    posGame[1] = _mm_cvtss_f32(_mm_shuffle_ps(contactPos, contactPos, 0x55)) * toGame;
+                    posGame[2] = _mm_cvtss_f32(_mm_shuffle_ps(contactPos, contactPos, 0xAA)) * toGame;
                     float norm[3];
-                    norm[0] = _mm_cvtss_f32(n0);
-                    norm[1] = _mm_cvtss_f32(_mm_shuffle_ps(n0, n0, 0x55));
-                    norm[2] = _mm_cvtss_f32(_mm_shuffle_ps(n0, n0, 0xAA));
+                    norm[0] = _mm_cvtss_f32(contactNormal);
+                    norm[1] = _mm_cvtss_f32(_mm_shuffle_ps(contactNormal, contactNormal, 0x55));
+                    norm[2] = _mm_cvtss_f32(_mm_shuffle_ps(contactNormal, contactNormal, 0xAA));
 
                     RayHitCollector rayHits;
                     hkpAllRayHitTempCollector_ctor(&rayHits);
@@ -1951,15 +1952,15 @@ void Explosion::ApplyImpactDecals() {
                                         float rot[9];
                                         BSUtilities_GetRotationZToVector(normDst, rot);
                                         __m128 sc = sincosf_a8050(GetRandomFloat01());
-                                        float e0 = _mm_cvtss_f32(sc);
-                                        float e1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-                                        float ne0 = _mm_cvtss_f32(_mm_xor_ps(sc, _mm_loadu_ps((const float*)kMask_AllS_copy3)));
-                                        float r0 = e0 * rot[3] + e1 * rot[0];
-                                        float r3 = e1 * rot[3] + ne0 * rot[0];
-                                        float r1 = e0 * rot[4] + e1 * rot[1];
-                                        float r4 = e1 * rot[4] + rot[1] * ne0;
-                                        float r2 = e0 * rot[5] + e1 * rot[2];
-                                        float r5 = e1 * rot[5] + rot[2] * ne0;
+                                        float cosine = _mm_cvtss_f32(sc);
+                                        float sine = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+                                        float negSine = _mm_cvtss_f32(_mm_xor_ps(sc, _mm_loadu_ps((const float*)kMask_AllS_copy3)));
+                                        float r0 = cosine * rot[3] + sine * rot[0];
+                                        float r3 = sine * rot[3] + negSine * rot[0];
+                                        float r1 = cosine * rot[4] + sine * rot[1];
+                                        float r4 = sine * rot[4] + rot[1] * negSine;
+                                        float r2 = cosine * rot[5] + sine * rot[2];
+                                        float r5 = sine * rot[5] + rot[2] * negSine;
                                         rot[0] = r0;
                                         rot[1] = r1;
                                         rot[2] = r2;

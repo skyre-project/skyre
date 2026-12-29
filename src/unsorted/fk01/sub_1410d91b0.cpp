@@ -48,16 +48,17 @@ struct FlagTable {
 };
 }
 
-extern "C" void sub_1410d91b0(Array24* a1, int32_t* a2, const FlagTable* a3) {
-    for (int32_t i = *a2; i < a1->size; ++i) {
-        const uint8_t* flags = a3->flags;
-        Struct_1410d91b0_p* p = (Struct_1410d91b0_p*)((Struct_1410d91b0_data_ptr*)a1->data[i].ptr)->unk60;
-        Struct_1410d91b0_c1* c1 = (Struct_1410d91b0_c1*)p->unk08;
-        if (flags[c1->unkFC] == 0x10) {
-            Struct_1410d91b0_c1* c2 = (Struct_1410d91b0_c1*)p->unk10;
-            if (flags[c2->unkFC] == 0x10) {
-                int32_t idx = (*a2)++;
-                Elem24* base = a1->data;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410d91b0(Array24* entryList /* src: GUESS (medium) */, int32_t* startIdx /* src: GUESS (medium) */, const FlagTable* flagInfo /* src: GUESS (medium) */) {
+    for (int32_t i = *startIdx; i < entryList->size; ++i) {
+        const uint8_t* flags = flagInfo->flags;
+        Struct_1410d91b0_p* p = (Struct_1410d91b0_p*)((Struct_1410d91b0_data_ptr*)entryList->data[i].ptr)->unk60;
+        Struct_1410d91b0_c1* shapeA = (Struct_1410d91b0_c1*)p->unk08;
+        if (flags[shapeA->unkFC] == 0x10) {
+            Struct_1410d91b0_c1* shapeB = (Struct_1410d91b0_c1*)p->unk10;
+            if (flags[shapeB->unkFC] == 0x10) {
+                int32_t idx = (*startIdx)++;
+                Elem24* base = entryList->data;
                 Elem24 tmp = base[idx];
                 base[idx] = base[i];
                 base[i] = tmp;

@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWaterDisplacementNormals.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWaterDisplacementNormals* sub_141507b28(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderWaterDisplacementNormals*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementNormals, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWaterDisplacementNormals* sub_141507b28(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWaterDisplacementNormals*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementNormals, subobject)->DeletingDtor(deleteFlags);
 }

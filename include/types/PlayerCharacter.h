@@ -939,7 +939,7 @@ struct PlayerCharacter : public Character {
     SKD_METHOD void* CopyToInventoryActor(void* other__p); // sub_140743d40
     SKD_METHOD void SetLastKnownGoodPosition();         // sub_140748650
     SKD_METHOD void BuildPathToTarget(Actor* obj /* src: GUESS (medium) */, void* list__p, unsigned char flag /* src: GUESS (low) */); // sub_14074b720
-    SKD_METHOD unsigned int LoadGame_14074e600(BGSLoadGameBuffer* a2); // sub_14074e600
+    SKD_METHOD unsigned int LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */); // sub_14074e600
     SKD_METHOD void SetPlayerStartSpells();             // sub_1407543b0
     SKD_METHOD void SetLightPointer(void* ptr__p, bool flag); // sub_140755000
     SKD_METHOD bool IsStandingOnFurniture();            // sub_140755a60

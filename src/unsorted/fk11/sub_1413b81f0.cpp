@@ -93,9 +93,10 @@ struct Entry {
 
 }  // namespace
 
-extern "C" void sub_1413b81f0(void* a1, Struct_1413b81f0* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1413b81f0(void* client /* src: GUESS (medium) */, Struct_1413b81f0* reply /* src: GUESS (medium) */) {
     long long slice[3];
-    Struct_1413b81f0_s* s = (Struct_1413b81f0_s*)bnet_HttpResponse_GetErrorMessage(a2, slice);
+    Struct_1413b81f0_s* s = (Struct_1413b81f0_s*)bnet_HttpResponse_GetErrorMessage(reply, slice);
 
     FixedStr decoded;
     size_t curLen = 0;
@@ -147,11 +148,11 @@ extern "C" void sub_1413b81f0(void* a1, Struct_1413b81f0* a2) {
     }
 
     {
-        uint32_t v1 = a2->unk10;
-        uint32_t v0 = a2->unk0C;
-        Entry tmp(v0, v1, decoded.buf, curLen);
+        uint32_t codeHigh = reply->unk10;
+        uint32_t codeLow = reply->unk0C;
+        Entry tmp(codeLow, codeHigh, decoded.buf, curLen);
 
-        Struct_1413b81f0_dstBase* dstBase = (Struct_1413b81f0_dstBase*)*reinterpret_cast<char**>(reinterpret_cast<char*>(a1) + 0x23028);
+        Struct_1413b81f0_dstBase* dstBase = (Struct_1413b81f0_dstBase*)*reinterpret_cast<char**>(reinterpret_cast<char*>(client) + 0x23028);
         Entry* dst = reinterpret_cast<Entry*>((char*)&dstBase->unk98);
         dst->a = tmp.a;
         dst->b = tmp.b;
@@ -159,12 +160,12 @@ extern "C" void sub_1413b81f0(void* a1, Struct_1413b81f0* a2) {
         dst->s2.moveFrom(tmp.s2);
     }
 
-    Struct_1413b81f0_vtbl* vtbl = (Struct_1413b81f0_vtbl*)*reinterpret_cast<void***>(a1);
+    Struct_1413b81f0_vtbl* vtbl = (Struct_1413b81f0_vtbl*)*reinterpret_cast<void***>(client);
     typedef void*(__fastcall * Fn28)(void*, uint32_t, uint32_t);
     typedef void(__fastcall * Fn30)(void*, void*);
     Opaque_1413b81f0_r* r = (Opaque_1413b81f0_r*)reinterpret_cast<Fn28>(vtbl->unk28)(
-        a1,
-        a2->unk0C,
-        a2->unk10);
-    reinterpret_cast<Fn30>(vtbl->unk30)(a1, r);
+        client,
+        reply->unk0C,
+        reply->unk10);
+    reinterpret_cast<Fn30>(vtbl->unk30)(client, r);
 }

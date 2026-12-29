@@ -14,18 +14,18 @@ struct Struct_140e33300_a1 {
 static_assert(sizeof(Struct_140e33300_a1) == 0x20, "Struct_140e33300_a1 layout");
 }
 
-extern "C" bool sub_140e33300(const Struct_140e33300_a1* a1) {
-    bool isSmall = ((const uint32_t)a1->unk00 >> 31) != 0;
-    uint32_t count = isSmall ? (const uint8_t)a1->unk1C : (const uint32_t)a1->unk04;
+extern "C" bool sub_140e33300(const Struct_140e33300_a1* table /* src: GUESS (low) */) {
+    bool isSmall = ((const uint32_t)table->unk00 >> 31) != 0;
+    uint32_t count = isSmall ? (const uint8_t)table->unk1C : (const uint32_t)table->unk04;
     if (!count)
         return false;
 
     uint32_t idx = count - 1;
-    const char* base1 = (const char*)a1 + (isSmall ? 0x20 : 0x2C);
+    const char* base1 = (const char*)table + (isSmall ? 0x20 : 0x2C);
     if ((*(const uint8_t*)(base1 + idx * 8 + 5) & 1) == 0)
         return false;
 
-    const char* base2 = (const char*)a1 + (isSmall ? 0x20 : 0x2C);
+    const char* base2 = (const char*)table + (isSmall ? 0x20 : 0x2C);
     if (*(const uint16_t*)(base2 + idx * 8 + 2) < 0x1000u)
         return false;
 

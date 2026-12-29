@@ -29,49 +29,50 @@ __forceinline float max_f32(float a, float b) {
 }
 }  // namespace
 
-extern "C" unsigned int sub_140e041b0(const GFxGradientData* a1, const GFxGradientParams* a2) {
-    if (a2 && (const uint8_t)a2->AdaptiveGradients == 0) {
-        unsigned int v = a2->RadialGradientImageSize;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e041b0(const GFxGradientData* gradientSrc /* src: GUESS (medium) */, const GFxGradientParams* paramsIn /* src: GUESS (medium) */) {
+    if (paramsIn && (const uint8_t)paramsIn->AdaptiveGradients == 0) {
+        unsigned int v = paramsIn->RadialGradientImageSize;
         unsigned int res = v ? v : 0x40u;
         if (res != 0)
             return res;
     }
 
     unsigned int i = 1;
-    unsigned int count = a1->RecordCount;
+    unsigned int count = gradientSrc->RecordCount;
     float maxSlope = 0.0f;
 
     if (count <= 1)
         return 0x40;
 
     for (; i < count; ++i) {
-        const Keyframe* keys = (const Keyframe* const)a1->pRecords;
+        const Keyframe* keys = (const Keyframe* const)gradientSrc->pRecords;
         float dt = (float)keys[i].pos - (float)keys[i - 1].pos;
         if (dt > 0.0f) {
-            int d2 = abs_i32((int)keys[i - 1].c2 - (int)keys[i].c2);
-            int d1 = abs_i32((int)keys[i - 1].c1 - (int)keys[i].c1);
-            int d0 = abs_i32((int)keys[i - 1].c0 - (int)keys[i].c0);
-            int d3 = abs_i32((int)keys[i - 1].c3 - (int)keys[i].c3);
+            int deltaSecond = abs_i32((int)keys[i - 1].c2 - (int)keys[i].c2);
+            int deltaFirst = abs_i32((int)keys[i - 1].c1 - (int)keys[i].c1);
+            int deltaZero = abs_i32((int)keys[i - 1].c0 - (int)keys[i].c0);
+            int deltaThird = abs_i32((int)keys[i - 1].c3 - (int)keys[i].c3);
 
-            float s2 = (float)d2 / dt;
-            maxSlope = max_f32(s2, maxSlope);
-            float s1 = (float)d1 / dt;
-            maxSlope = max_f32(s1, maxSlope);
-            float s0 = (float)d0 / dt;
-            maxSlope = max_f32(s0, maxSlope);
-            float s3 = (float)d3 / dt;
-            maxSlope = max_f32(s3, maxSlope);
+            float slopeSecond = (float)deltaSecond / dt;
+            maxSlope = max_f32(slopeSecond, maxSlope);
+            float slopeFirst = (float)deltaFirst / dt;
+            maxSlope = max_f32(slopeFirst, maxSlope);
+            float slopeZero = (float)deltaZero / dt;
+            maxSlope = max_f32(slopeZero, maxSlope);
+            float slopeThird = (float)deltaThird / dt;
+            maxSlope = max_f32(slopeThird, maxSlope);
         }
     }
 
     if (maxSlope == 0.0f)
         return 0x40;
 
-    if (*(const uint8_t*)&a1->LinearRGB != 0)
+    if (*(const uint8_t*)&gradientSrc->LinearRGB != 0)
         maxSlope *= 1.5f;
 
-    if (a1->Type == 0x13) {
-        float f = fabs(a1->FocalRatio);
+    if (gradientSrc->Type == 0x13) {
+        float f = fabs(gradientSrc->FocalRatio);
         if (f > 0.5f)
             maxSlope /= (1.01f - f);
     }

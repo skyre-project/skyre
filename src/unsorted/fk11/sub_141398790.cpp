@@ -92,24 +92,25 @@ struct LockGuard {
 
 }  // namespace
 
-extern "C" uint64_t sub_141398790(Struct_141398790_a1* a1, Struct_141398790_a2* a2, Struct_141398790_a3* a3) {
-    volatile long* v6 = reinterpret_cast<volatile long*>(a2->unk08);
-    if (v6) {
-        _InterlockedIncrement(v6 + 3);
-        v6 = reinterpret_cast<volatile long*>(a2->unk08);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t sub_141398790(Struct_141398790_a1* owner /* src: GUESS (low) */, Struct_141398790_a2* source /* src: GUESS (low) */, Struct_141398790_a3* holder /* src: GUESS (low) */) {
+    volatile long* refCtrl = reinterpret_cast<volatile long*>(source->unk08);
+    if (refCtrl) {
+        _InterlockedIncrement(refCtrl + 3);
+        refCtrl = reinterpret_cast<volatile long*>(source->unk08);
     }
-    uint64_t v7 = a2->unk00;
-    if (v6) {
-        _InterlockedIncrement(v6 + 3);
+    uint64_t ptrValue = source->unk00;
+    if (refCtrl) {
+        _InterlockedIncrement(refCtrl + 3);
     }
 
-    u64 v11 = 0;
+    u64 unusedOut = 0;
     Opaque_141398790_mem* mem = (Opaque_141398790_mem*)g_bnet_ModDetails_dtor_pItem(0x1D0);
 
     CallbackFrame cb;
     cb.inner_vtbl = vtbl_141b00cf8;
-    cb.ptr0 = v7;
-    cb.ref_ctrl = v6;
+    cb.ptr0 = ptrValue;
+    cb.ref_ctrl = refCtrl;
     cb.target = &cb.inner_vtbl;
     cb.dtor = &DestroyObject_98700;
     cb.f_078 = ~0ULL;
@@ -123,27 +124,27 @@ extern "C" uint64_t sub_141398790(Struct_141398790_a1* a1, Struct_141398790_a2* 
     cb.f_4c0 = 0;
     cb.vtbl = vtbl_141ad4928;
 
-    Opaque_141398790_v9* v9 = (Opaque_141398790_v9*)bnet_RetryRequestTask_ctor(mem, a2, ~1ULL, &v11, &cb);
+    Opaque_141398790_v9* task = (Opaque_141398790_v9*)bnet_RetryRequestTask_ctor(mem, source, ~1ULL, &unusedOut, &cb);
     if (cb.dtor) {
         cb.dtor(reinterpret_cast<void***>(cb.target));
     }
 
     {
-        LockGuard guard((char*)&a3->unk80);
-        *(void**)&a3->unk78 = v9;
+        LockGuard guard((char*)&holder->unk80);
+        *(void**)&holder->unk78 = task;
     }
 
-    void* v14[2];
-    v14[0] = v9;
-    v14[1] = reinterpret_cast<void*>(&bnet_DeleteObject_8be10);
+    void* callbackPair[2];
+    callbackPair[0] = task;
+    callbackPair[1] = reinterpret_cast<void*>(&bnet_DeleteObject_8be10);
 
-    void* disp = a1->unk20;
-    uint64_t result = (*reinterpret_cast<uint64_t (**)(void*, void**)>(*reinterpret_cast<void**>(disp)))(disp, v14);
+    void* disp = owner->unk20;
+    uint64_t result = (*reinterpret_cast<uint64_t (**)(void*, void**)>(*reinterpret_cast<void**>(disp)))(disp, callbackPair);
 
-    if (v6) {
-        if (_InterlockedExchangeAdd(v6 + 3, -1) == 1) {
-            void* vtbl = *reinterpret_cast<void**>(const_cast<long*>(v6));
-            return (*reinterpret_cast<uint64_t (**)(volatile long*)>(static_cast<char*>(vtbl) + 8))(v6);
+    if (refCtrl) {
+        if (_InterlockedExchangeAdd(refCtrl + 3, -1) == 1) {
+            void* vtbl = *reinterpret_cast<void**>(const_cast<long*>(refCtrl));
+            return (*reinterpret_cast<uint64_t (**)(volatile long*)>(static_cast<char*>(vtbl) + 8))(refCtrl);
         }
     }
     return result;

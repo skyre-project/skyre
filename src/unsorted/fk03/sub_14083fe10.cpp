@@ -6,8 +6,8 @@
 
 extern "C" float DAT_1420a2a88;
 
-extern "C" uint32_t sub_14083fe10(const CombatInventoryItemMagicT* a1) {
-    float v = a1->tacticalDuration;
+extern "C" uint32_t sub_14083fe10(const CombatInventoryItemMagicT* item /* src: GUESS (medium) */) {
+    float v = item->tacticalDuration;
     if (v < fCombatMagicTacticalDuration && v != 0.0f)
         return 5;
     return 4;

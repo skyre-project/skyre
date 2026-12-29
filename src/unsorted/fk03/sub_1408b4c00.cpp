@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_1408b4c00_p) == 0x28, "Struct_1408b4c00_p layout");
 
 extern "C" __declspec(thread) char* tls6a0_tls6a0;
 
-extern "C" float sub_1408b4c00(Struct_1408b4c00_a1* a1)  // retail tail-jumps to the vfunc; its callers read xmm0 (float)
+extern "C" float sub_1408b4c00(Struct_1408b4c00_a1* holder /* src: GUESS (low) */)  // retail tail-jumps to the vfunc; its callers read xmm0 (float)
 {
-    CombatMagicCaster* obj = (CombatMagicCaster*)a1->unk10;
+    CombatMagicCaster* obj = (CombatMagicCaster*)holder->unk10;
     Struct_1408b4c00_p* p = (Struct_1408b4c00_p*)((Struct_1408b4c00_tls6a0_tls6a0*)tls6a0_tls6a0)->unk158;
     Actor* arg = (Actor*)p->unk20;
     return obj->CalcCastMagicChance(arg);

@@ -25,13 +25,13 @@ struct ListNode {
 };
 }
 
-extern "C" bool sub_1412cc340(Struct_1412cc340_a1* a1, const char* a2) {
-    ListNode* node = (ListNode*)a1->unk28;
+extern "C" bool sub_1412cc340(Struct_1412cc340_a1* table /* src: GUESS (medium) */, const char* key /* src: GUESS (medium) */) {
+    ListNode* node = (ListNode*)table->unk28;
     if (!node)
         return false;
     do {
         const char* s = node->str ? node->str : str_Empty_19;
-        if (!strcmp(s, a2))
+        if (!strcmp(s, key))
             break;
         node = node->next;
     } while (node);

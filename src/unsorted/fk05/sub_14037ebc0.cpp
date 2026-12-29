@@ -39,13 +39,13 @@ extern "C" bool DAT_143436399;
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14037ebc0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, unsigned* a8) {
+extern "C" unsigned int sub_14037ebc0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* otherReference /* src: GUESS (medium) */, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     char valStr[512];
     char cmdStr[512];
 
     memset(valStr, 0, sizeof(valStr));
 
-    if (!scriptparameter || !Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, a8, reference, (long long)a4, script, (char*)scriptLocals, cmdStr, valStr)) {
+    if (!scriptparameter || !Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, offset, reference, (long long)otherReference, script, (char*)scriptLocals, cmdStr, valStr)) {
         return (unsigned int)(bool)(false);
     }
 

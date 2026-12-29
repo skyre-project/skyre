@@ -69,9 +69,10 @@ struct TempArray2 {
 };
 }  // namespace
 
-extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (medium) */, unsigned int a2) {
-    unsigned int copy = a2;
-    unsigned int v2 = a2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (medium) */, unsigned int budget /* src: GUESS (low) */) {
+    unsigned int copy = budget;
+    unsigned int budgetLeft = budget;
     unsigned int index = 0;
     unsigned long long size = 0;
     unsigned int innerIndex = 0;
@@ -94,8 +95,8 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
             u64 entryIndex = curInnerIndex;
             if (unk760[entryIndex]->inner->refCount > 1 ||
                 (unk760 = (Entry1**)cache->unk760,
-                 unk760[entryIndex]->inner->dim2 * unk760[entryIndex]->inner->dim1 <= v2)) {
-                Entry1** v10 = (Entry1**)cache->unk760;
+                 unk760[entryIndex]->inner->dim2 * unk760[entryIndex]->inner->dim1 <= budgetLeft)) {
+                Entry1** firstList = (Entry1**)cache->unk760;
                 size = arr1.size + 1;
                 if (arr1.size + 1 < arr1.size) {
                     Entry1** lastEntry = &arr1.data[arr1.size - 1];
@@ -113,24 +114,24 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
                     if (size < (arr1.capacity >> 1)) {
                         GArrayDataBase_Reserve_8_8f600((__int64*)&arr1, (__int64)&arr1, size);
                     }
-                    v2 = copy;
+                    budgetLeft = copy;
                 } else {
                     if (size >= arr1.capacity) {
                         GArrayDataBase_Reserve_8_8f600((__int64*)&arr1, (__int64)&arr1, size + (size >> 2));
                     }
                 }
-                Entry1* chosenEntry = v10[entryIndex];
+                Entry1* chosenEntry = firstList[entryIndex];
                 arr1.size = size;
                 Entry1** newSlot = &arr1.data[size];
                 if (chosenEntry) {
                     _InterlockedExchangeAdd(&chosenEntry->refCount, 1);
-                    chosenEntry = v10[entryIndex];
+                    chosenEntry = firstList[entryIndex];
                     size = arr1.size;
                 }
                 newSlot[-1] = chosenEntry;
                 unk760 = (Entry1**)cache->unk760;
-                v2 -= unk760[entryIndex]->inner->dim2 * unk760[entryIndex]->inner->dim1;
-                copy = v2;
+                budgetLeft -= unk760[entryIndex]->inner->dim2 * unk760[entryIndex]->inner->dim1;
+                copy = budgetLeft;
             } else {
                 size = arr1.size;
             }
@@ -148,12 +149,12 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
         Entry1** cursor = (Entry1**)(cache->unk760 + 8 * unk768);
         if (size) {
             do {
-                Entry1* v19 = *data;
-                if (v19) {
-                    _InterlockedExchangeAdd(&v19->refCount, 1);
-                    v19 = *data;
+                Entry1* copiedEntry = *data;
+                if (copiedEntry) {
+                    _InterlockedExchangeAdd(&copiedEntry->refCount, 1);
+                    copiedEntry = *data;
                 }
-                *cursor = v19;
+                *cursor = copiedEntry;
                 ++data;
                 ++cursor;
                 --size;
@@ -163,70 +164,70 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
 
     if (cache->unk780) {
         Entry2** unk778 = (Entry2**)cache->unk778;
-        u64 v21 = index;
-        unsigned int v22 = a2;
+        u64 secondStart = index;
+        unsigned int secondBudget = budget;
         do {
-            u64 v23 = v21;
-            if ((int)unk778[v23]->refCount > 1 ||
+            u64 secondEntryIndex = secondStart;
+            if ((int)unk778[secondEntryIndex]->refCount > 1 ||
                 (unk778 = (Entry2**)cache->unk778,
-                 unk778[v23]->dim2 * unk778[v23]->dim1 <= v22)) {
-                Entry2** v24 = (Entry2**)cache->unk778;
-                unsigned long long v25 = arr2.size + 1;
+                 unk778[secondEntryIndex]->dim2 * unk778[secondEntryIndex]->dim1 <= secondBudget)) {
+                Entry2** secondList = (Entry2**)cache->unk778;
+                unsigned long long nextSize = arr2.size + 1;
                 if (arr2.size + 1 < arr2.size) {
-                    Entry2** v26 = &arr2.data[arr2.size - 1];
-                    u64 v27 = arr2.size - v25;
-                    if (arr2.size != v25) {
+                    Entry2** releaseSlot = &arr2.data[arr2.size - 1];
+                    u64 releaseRemaining = arr2.size - nextSize;
+                    if (arr2.size != nextSize) {
                         do {
-                            Entry2* v28 = *v26;
-                            if (v28 && _InterlockedExchangeAdd(&v28->refCount, -1) == 1 && v28) {
-                                ((PolymorphicObject*)v28)->DeletingDtor(1);
+                            Entry2* releasedSecond = *releaseSlot;
+                            if (releasedSecond && _InterlockedExchangeAdd(&releasedSecond->refCount, -1) == 1 && releasedSecond) {
+                                ((PolymorphicObject*)releasedSecond)->DeletingDtor(1);
                             }
-                            --v26;
-                            --v27;
-                        } while (v27);
+                            --releaseSlot;
+                            --releaseRemaining;
+                        } while (releaseRemaining);
                     }
-                    if (v25 < (arr2.capacity >> 1)) {
-                        GArrayDataBase_Reserve_8_8f740((void**)&arr2, (__int64)&arr2, v25);
+                    if (nextSize < (arr2.capacity >> 1)) {
+                        GArrayDataBase_Reserve_8_8f740((void**)&arr2, (__int64)&arr2, nextSize);
                     }
                 } else {
-                    if (v25 >= arr2.capacity) {
-                        GArrayDataBase_Reserve_8_8f740((void**)&arr2, (__int64)&arr2, v25 + (v25 >> 2));
+                    if (nextSize >= arr2.capacity) {
+                        GArrayDataBase_Reserve_8_8f740((void**)&arr2, (__int64)&arr2, nextSize + (nextSize >> 2));
                     }
                 }
-                Entry2* v30 = v24[v23];
-                arr2.size = v25;
-                Entry2** v31 = &arr2.data[v25];
-                if (v30) {
-                    _InterlockedExchangeAdd(&v30->refCount, 1);
-                    v30 = v24[v23];
+                Entry2* chosenSecond = secondList[secondEntryIndex];
+                arr2.size = nextSize;
+                Entry2** newSecondSlot = &arr2.data[nextSize];
+                if (chosenSecond) {
+                    _InterlockedExchangeAdd(&chosenSecond->refCount, 1);
+                    chosenSecond = secondList[secondEntryIndex];
                 }
                 index = curIndex;
-                v31[-1] = v30;
+                newSecondSlot[-1] = chosenSecond;
                 unk778 = (Entry2**)cache->unk778;
-                v22 -= unk778[v23]->dim2 * unk778[v23]->dim1;
+                secondBudget -= unk778[secondEntryIndex]->dim2 * unk778[secondEntryIndex]->dim1;
             }
             ++index;
-            v21 = index;
+            secondStart = index;
             curIndex = index;
         } while ((unsigned long long)index < cache->unk780);
     }
 
-    Struct_14118f7e0* v32 = (Struct_14118f7e0*)&cache->unk778;
-    GArrayDataBase_GPtr_GRenderTarget_Resize(v32, v32, 0);
+    Struct_14118f7e0* secondArray = (Struct_14118f7e0*)&cache->unk778;
+    GArrayDataBase_GPtr_GRenderTarget_Resize(secondArray, secondArray, 0);
     u64 remaining = arr2.size;
     if (remaining) {
         unsigned long long unk780 = cache->unk780;
-        GArrayDataBase_GPtr_GRenderTarget_Resize(v32, v32, remaining + unk780);
+        GArrayDataBase_GPtr_GRenderTarget_Resize(secondArray, secondArray, remaining + unk780);
         Entry2** data = arr2.data;
-        Entry2** cursor = (Entry2**)((unsigned long long)v32->unk00 + 8 * unk780);
+        Entry2** cursor = (Entry2**)((unsigned long long)secondArray->unk00 + 8 * unk780);
         if (remaining) {
             do {
-                Entry2* v37 = *data;
-                if (v37) {
-                    _InterlockedExchangeAdd(&v37->refCount, 1);
-                    v37 = *data;
+                Entry2* copiedSecond = *data;
+                if (copiedSecond) {
+                    _InterlockedExchangeAdd(&copiedSecond->refCount, 1);
+                    copiedSecond = *data;
                 }
-                *cursor = v37;
+                *cursor = copiedSecond;
                 ++data;
                 ++cursor;
                 --remaining;

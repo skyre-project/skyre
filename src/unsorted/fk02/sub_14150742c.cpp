@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderHDRTonemapBlendCinematic.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderHDRTonemapBlendCinematic* sub_14150742c(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderHDRTonemapBlendCinematic*)SKD_DERIVED(BSImagespaceShaderHDRTonemapBlendCinematic, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderHDRTonemapBlendCinematic* sub_14150742c(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderHDRTonemapBlendCinematic*)SKD_DERIVED(BSImagespaceShaderHDRTonemapBlendCinematic, subobject)->DeletingDtor(deleteFlags);
 }

@@ -83,16 +83,17 @@ static_assert(sizeof(Struct_140b7b480_c0) == 0x30, "Struct_140b7b480_c0 layout")
 
 extern "C" long long hkpWorldAgentUtil_addAgent(char* a1, char* a2, Struct_140b7b480* a3);  // 140b7ed40
 
-extern "C" long long sub_140b7b480(Struct_140b7b480_a1* a1, Struct_140b7b480_a2* a2) {
-    Struct_140b7b480_c0* c0 = (Struct_140b7b480_c0*)((char*)a2->unk00 + a2->unk00->unk05);
-    Struct_140b7b480_c0* c1 = (Struct_140b7b480_c0*)((char*)a2->unk08 + a2->unk08->unk05);
-    Struct_140b7b480* ctx = (Struct_140b7b480*)a1->unk08->unkC8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140b7b480(Struct_140b7b480_a1* worldRoot /* src: GUESS (medium) */, Struct_140b7b480_a2* pairInfo /* src: GUESS (medium) */) {
+    Struct_140b7b480_c0* collidableA = (Struct_140b7b480_c0*)((char*)pairInfo->unk00 + pairInfo->unk00->unk05);
+    Struct_140b7b480_c0* collidableB = (Struct_140b7b480_c0*)((char*)pairInfo->unk08 + pairInfo->unk08->unk05);
+    Struct_140b7b480* ctx = (Struct_140b7b480*)worldRoot->unk08->unkC8;
     char* base = (char*)ctx->unk00;
 
-    signed char idx = ((Struct_140b7b480_pairs*)base)->unk26E0[c0->unk2A * 10 + c1->unk2A];
+    signed char idx = ((Struct_140b7b480_pairs*)base)->unk26E0[collidableA->unk2A * 10 + collidableB->unk2A];
     if (idx) {
         ctx->unk28 = ((Struct_140b7b480_base_el*)((Struct_140b7b480_base_h*)base)->unk2760)[(long long)idx].unk00;
-        return hkpWorldAgentUtil_addAgent((char*)c0, (char*)c1, ctx);
+        return hkpWorldAgentUtil_addAgent((char*)collidableA, (char*)collidableB, ctx);
     }
     return 0;
 }

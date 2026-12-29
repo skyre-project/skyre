@@ -3,6 +3,6 @@
 #include "types/TESObjectREFR.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectREFR* sub_1402f8c00(IAnimationGraphManagerHolder* a1, char a2) {
-    return (TESObjectREFR*)SKD_DERIVED(TESObjectREFR, a1)->DeletingDtor(a2);
+extern "C" TESObjectREFR* sub_1402f8c00(IAnimationGraphManagerHolder* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectREFR*)SKD_DERIVED(TESObjectREFR, subobject)->DeletingDtor(deleteFlags);
 }

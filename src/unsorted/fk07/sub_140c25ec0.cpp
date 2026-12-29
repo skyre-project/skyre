@@ -44,17 +44,17 @@ struct Struct_140c25ec0_a4 {
 static_assert(sizeof(Struct_140c25ec0_a4) == 0x8, "Struct_140c25ec0_a4 layout");
 }
 
-extern "C" void* sub_140c25ec0(const Struct_140c25ec0_a1* object /* src: GUESS (low) */, const float* a2, float* out /* src: GUESS (medium) */, Struct_140c25ec0_a4* a4) {
-    out[3] = a2[2] * ((const float*)object)[0];
-    Struct_140c25ec0_p* p = (Struct_140c25ec0_p*)a4->unk00;
+extern "C" void* sub_140c25ec0(const Struct_140c25ec0_a1* object /* src: GUESS (low) */, const float* scaleVals /* src: GUESS (low) */, float* out /* src: GUESS (medium) */, Struct_140c25ec0_a4* cursorHolder /* src: GUESS (low) */) {
+    out[3] = scaleVals[2] * ((const float*)object)[0];
+    Struct_140c25ec0_p* p = (Struct_140c25ec0_p*)cursorHolder->unk00;
     *(float*)p = *(float*)p + 1.1920929e-7f;
     *(char*)p = 0x0A;
-    p->unk30 = ((const float*)object)[2] * a2[1];
-    p->unk34 = ((const float*)object)[3] * a2[1];
+    p->unk30 = ((const float*)object)[2] * scaleVals[1];
+    p->unk34 = ((const float*)object)[3] * scaleVals[1];
     p->unk38 = object->unk04;
     p->unk3C = object->unk10;
     p->unk40 = object->unk14;
     char* next = (char*)((Struct_140c25ec0_p_2*)p)->unk50;
-    a4->unk00 = next;
+    cursorHolder->unk00 = next;
     return next;
 }

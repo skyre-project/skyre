@@ -43,16 +43,16 @@ struct Table {
 
 }  // namespace
 
-extern "C" Table* sub_140e2e1c0(Table** a1, uint64_t a2, uint64_t a3) {
-    if (!a3) {
-        return (Table*)GHashSetBase_Clear_2c8a0((long long*)a1);
+extern "C" Table* sub_140e2e1c0(Table** holder /* src: GUESS (medium) */, uint64_t a2, uint64_t minCount /* src: GUESS (medium) */) {
+    if (!minCount) {
+        return (Table*)GHashSetBase_Clear_2c8a0((long long*)holder);
     }
 
     size_t cap;
-    if (a3 < 8) {
+    if (minCount < 8) {
         cap = 8;
     } else {
-        float f = a3 - 1;
+        float f = minCount - 1;
         int shift = crt_logf(f) / 0.69314718f + 1.0f;
         cap = 1ULL << shift;
     }
@@ -68,11 +68,11 @@ extern "C" Table* sub_140e2e1c0(Table** a1, uint64_t a2, uint64_t a3) {
         newTbl->nodes[i].next = ~1ULL;
     }
 
-    if (*a1) {
-        uint64_t oldCap = (*a1)->mask + 1;
+    if (*holder) {
+        uint64_t oldCap = (*holder)->mask + 1;
         size_t off = 0;
         do {
-            Table* oldTbl = *a1;
+            Table* oldTbl = *holder;
             Node* src = (Node*)((char*)oldTbl->nodes + off);
             if (src->next != ~1ULL) {
                 uint64_t h = (uint32_t)src->v28.k2 ^ (src->v28.k0 >> 6) ^ src->v28.k0;
@@ -118,10 +118,10 @@ extern "C" Table* sub_140e2e1c0(Table** a1, uint64_t a2, uint64_t a3) {
         } while (oldCap);
 
         void* allocFree = GMemory_pGlobalHeap;
-        (*(void(__fastcall**)(void*, Table*))(*(char**)allocFree + 0x60))(allocFree, *a1);
+        (*(void(__fastcall**)(void*, Table*))(*(char**)allocFree + 0x60))(allocFree, *holder);
     }
 
     Table* res = newTbl;
-    *a1 = res;
+    *holder = res;
     return res;
 }

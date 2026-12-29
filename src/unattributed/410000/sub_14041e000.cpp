@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_14041e000_self) == 0x20, "Struct_14041e000_self layo
 extern "C" void MemSwapViaTemp(void* a, void* b, void* tmp, unsigned int n);  // 140ce0f40
 extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* p2, unsigned int lo /* src: GUESS (high) */, unsigned int hi /* src: GUESS (high) */);
 
-extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* p2, unsigned int lo /* src: GUESS (high) */, unsigned int hi /* src: GUESS (high) */) {
+extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* sortContext /* src: GUESS (low) */, unsigned int lo /* src: GUESS (high) */, unsigned int hi /* src: GUESS (high) */) {
     if (!(lo < hi)) return;
     unsigned int split = lo;  // src: GUESS (medium) (partition boundary index)
     do {
@@ -114,6 +114,6 @@ extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* 
     LAB_14041e0b2:
         split = rightScan;
         MemSwapViaTemp((self->unk08)[left].unk00, (self->unk08)[rightScan].unk00, swapTmpB, 0x18);
-        if (split != 0) sub_14041e000(self, p2, left, split - 1);
+        if (split != 0) sub_14041e000(self, sortContext, left, split - 1);
     } while (split < (unsigned int)(self->unk18 - 1) && (split = split + 1, split < hi));
 }

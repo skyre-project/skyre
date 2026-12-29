@@ -43,7 +43,7 @@ struct Entry {
 extern "C" bool sub_140e07230(
     GFxDrawingContext* drawingContext,
     float value0 /* src: GUESS (low) */,
-    uint32_t a3,
+    uint32_t styleId /* src: GUESS (low) */,
     bool a4,
     uint32_t a5,
     uint32_t a6,
@@ -55,7 +55,7 @@ extern "C" bool sub_140e07230(
         Entry* base = (Entry*)shapes->unkA0;
         Entry* last = &base[count - 1];
         if (last->f10 == 0 &&
-            last->fC == a3 &&
+            last->fC == styleId &&
             last->f8 == (uint32_t)value0 &&
             (bool)(*(uint8_t*)&last->flags & 1) == a4) {
             uint16_t fl = last->flags;

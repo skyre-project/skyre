@@ -10,6 +10,7 @@ struct Mat4 {
 }  // namespace
 
 extern "C" const __m128 DAT_141b54cc0;
+// locals: src: GUESS (confidence: low) (named from their use)
 #define AN_STR_(x) #x
 #define AN_STR(x) AN_STR_(x)
 __pragma(comment(linker, "/alternatename:" AN_STR(sub_1404ae130) "=" AN_STR(sub_1404ae130) "@@72"))
@@ -18,74 +19,74 @@ __pragma(comment(linker, "/alternatename:" AN_STR(sub_1404ae130) "=" AN_STR(sub_
     // The rows travel as one HVA argument: the pointer takes rcx (position 1) and the HVA is then given the
     // first free vector registers, xmm0..xmm3, as retail expects.
     extern "C" Mat4 __vectorcall sub_1404ae130(__m128* detOut, Mat4 m) {
-    __m128 r0 = m.r0, r1 = m.r1, r2 = m.r2, r3 = m.r3;
-    __m128 x12 = SH(r0, r1, 0x44);
-    __m128 x13 = SH(r0, r1, 0xEE);
-    __m128 x1 = SH(r2, r3, 0x44);
-    __m128 x2 = SH(r2, r3, 0xEE);
-    __m128 x10 = SH(x13, x2, 0x88);
-    x13 = SH(x13, x2, 0xDD);
-    __m128 x14 = SH(x12, x1, 0x88);
-    x12 = SH(x12, x1, 0xDD);
+    __m128 rowOne = m.r0, r1 = m.r1, r2 = m.r2, r3 = m.r3;
+    __m128 colPairOneLo = SH(rowOne, r1, 0x44);
+    __m128 colPairOneHi = SH(rowOne, r1, 0xEE);
+    __m128 colPairTwoLo = SH(r2, r3, 0x44);
+    __m128 colPairTwoHi = SH(r2, r3, 0xEE);
+    __m128 mixLeft = SH(colPairOneHi, colPairTwoHi, 0x88);
+    colPairOneHi = SH(colPairOneHi, colPairTwoHi, 0xDD);
+    __m128 mixRight = SH(colPairOneLo, colPairTwoLo, 0x88);
+    colPairOneLo = SH(colPairOneLo, colPairTwoLo, 0xDD);
 
-    __m128 x11 = _mm_sub_ps(
-        _mm_mul_ps(SH(x13, x13, 0xEE), SH(x10, x10, 0x50)),
-        _mm_mul_ps(SH(x10, x10, 0xEE), SH(x13, x13, 0x50)));
-    __m128 x9 = _mm_sub_ps(
-        _mm_mul_ps(SH(x12, x12, 0xEE), SH(x14, x14, 0x50)),
-        _mm_mul_ps(SH(x14, x14, 0xEE), SH(x12, x12, 0x50)));
-    __m128 x4 = _mm_sub_ps(
-        _mm_mul_ps(SH(x13, x12, 0xDD), SH(x10, x14, 0x88)),
-        _mm_mul_ps(SH(x10, x14, 0xDD), SH(x13, x12, 0x88)));
+    __m128 cofactorA = _mm_sub_ps(
+        _mm_mul_ps(SH(colPairOneHi, colPairOneHi, 0xEE), SH(mixLeft, mixLeft, 0x50)),
+        _mm_mul_ps(SH(mixLeft, mixLeft, 0xEE), SH(colPairOneHi, colPairOneHi, 0x50)));
+    __m128 cofactorB = _mm_sub_ps(
+        _mm_mul_ps(SH(colPairOneLo, colPairOneLo, 0xEE), SH(mixRight, mixRight, 0x50)),
+        _mm_mul_ps(SH(mixRight, mixRight, 0xEE), SH(colPairOneLo, colPairOneLo, 0x50)));
+    __m128 cofactorC = _mm_sub_ps(
+        _mm_mul_ps(SH(colPairOneHi, colPairOneLo, 0xDD), SH(mixLeft, mixRight, 0x88)),
+        _mm_mul_ps(SH(mixLeft, mixRight, 0xDD), SH(colPairOneHi, colPairOneLo, 0x88)));
 
-    __m128 x7_a = SH(x11, x4, 0x5D);
-    __m128 x8_a = SH(x9, x4, 0xFD);
-    __m128 x2_a = SH(x11, x4, 0x04);
-    __m128 x3_a = SH(x9, x4, 0xA4);
+    __m128 x7_a = SH(cofactorA, cofactorC, 0x5D);
+    __m128 x8_a = SH(cofactorB, cofactorC, 0xFD);
+    __m128 x2_a = SH(cofactorA, cofactorC, 0x04);
+    __m128 x3_a = SH(cofactorB, cofactorC, 0xA4);
 
-    __m128 x5 = _mm_sub_ps(
-        _mm_mul_ps(SH(x7_a, x11, 0x32), SH(x12, x12, 0x49)),
-        _mm_mul_ps(SH(x11, x2_a, 0x93), SH(x12, x12, 0x9E)));
-    __m128 x7 = _mm_sub_ps(
-        _mm_mul_ps(SH(x7_a, x11, 0x99), SH(x14, x14, 0x12)),
-        _mm_mul_ps(SH(x11, x2_a, 0x26), SH(x14, x14, 0x7B)));
-    __m128 x6 = _mm_sub_ps(
-        _mm_mul_ps(SH(x8_a, x9, 0x32), SH(x13, x13, 0x49)),
-        _mm_mul_ps(SH(x9, x3_a, 0x93), SH(x13, x13, 0x9E)));
-    __m128 x8 = _mm_sub_ps(
-        _mm_mul_ps(SH(x8_a, x9, 0x99), SH(x10, x10, 0x12)),
-        _mm_mul_ps(SH(x9, x3_a, 0x26), SH(x10, x10, 0x7B)));
+    __m128 minorA = _mm_sub_ps(
+        _mm_mul_ps(SH(x7_a, cofactorA, 0x32), SH(colPairOneLo, colPairOneLo, 0x49)),
+        _mm_mul_ps(SH(cofactorA, x2_a, 0x93), SH(colPairOneLo, colPairOneLo, 0x9E)));
+    __m128 minorB = _mm_sub_ps(
+        _mm_mul_ps(SH(x7_a, cofactorA, 0x99), SH(mixRight, mixRight, 0x12)),
+        _mm_mul_ps(SH(cofactorA, x2_a, 0x26), SH(mixRight, mixRight, 0x7B)));
+    __m128 minorC = _mm_sub_ps(
+        _mm_mul_ps(SH(x8_a, cofactorB, 0x32), SH(colPairOneHi, colPairOneHi, 0x49)),
+        _mm_mul_ps(SH(cofactorB, x3_a, 0x93), SH(colPairOneHi, colPairOneHi, 0x9E)));
+    __m128 minorD = _mm_sub_ps(
+        _mm_mul_ps(SH(x8_a, cofactorB, 0x99), SH(mixLeft, mixLeft, 0x12)),
+        _mm_mul_ps(SH(cofactorB, x3_a, 0x26), SH(mixLeft, mixLeft, 0x7B)));
 
-    __m128 t0 = SH(x11, x4, 0x4A);
-    __m128 m12 = _mm_mul_ps(SH(x12, x12, 0x33), SH(t0, t0, 0x2C));
-    __m128 t1 = SH(x9, x4, 0xEA);
-    __m128 m13 = _mm_mul_ps(SH(x13, x13, 0x33), SH(t1, t1, 0x2C));
-    __m128 t2 = SH(x11, x4, 0x4C);
-    __m128 m11 = _mm_mul_ps(SH(t2, t2, 0x93), SH(x14, x14, 0x8D));
-    __m128 t3 = SH(x9, x4, 0xEC);
-    __m128 m9 = _mm_mul_ps(SH(t3, t3, 0x93), SH(x10, x10, 0x8D));
+    __m128 shuffleA = SH(cofactorA, cofactorC, 0x4A);
+    __m128 productA = _mm_mul_ps(SH(colPairOneLo, colPairOneLo, 0x33), SH(shuffleA, shuffleA, 0x2C));
+    __m128 shuffleB = SH(cofactorB, cofactorC, 0xEA);
+    __m128 productB = _mm_mul_ps(SH(colPairOneHi, colPairOneHi, 0x33), SH(shuffleB, shuffleB, 0x2C));
+    __m128 shuffleC = SH(cofactorA, cofactorC, 0x4C);
+    __m128 productC = _mm_mul_ps(SH(shuffleC, shuffleC, 0x93), SH(mixRight, mixRight, 0x8D));
+    __m128 shuffleD = SH(cofactorB, cofactorC, 0xEC);
+    __m128 productD = _mm_mul_ps(SH(shuffleD, shuffleD, 0x93), SH(mixLeft, mixLeft, 0x8D));
 
-    __m128 c0 = SH(_mm_add_ps(x5, m12), _mm_sub_ps(x5, m12), 0xD8);
-    c0 = SH(c0, c0, 0xD8);
-    __m128 c2 = SH(_mm_add_ps(x6, m13), _mm_sub_ps(x6, m13), 0xD8);
-    c2 = SH(c2, c2, 0xD8);
-    __m128 c1 = SH(_mm_sub_ps(x7, m11), _mm_add_ps(x7, m11), 0xD8);
-    c1 = SH(c1, c1, 0xD8);
-    __m128 c3 = SH(_mm_sub_ps(x8, m9), _mm_add_ps(x8, m9), 0xD8);
-    c3 = SH(c3, c3, 0xD8);
+    __m128 cofRowZero = SH(_mm_add_ps(minorA, productA), _mm_sub_ps(minorA, productA), 0xD8);
+    cofRowZero = SH(cofRowZero, cofRowZero, 0xD8);
+    __m128 cofRowTwo = SH(_mm_add_ps(minorC, productB), _mm_sub_ps(minorC, productB), 0xD8);
+    cofRowTwo = SH(cofRowTwo, cofRowTwo, 0xD8);
+    __m128 cofRowOne = SH(_mm_sub_ps(minorB, productC), _mm_add_ps(minorB, productC), 0xD8);
+    cofRowOne = SH(cofRowOne, cofRowOne, 0xD8);
+    __m128 cofRowThree = SH(_mm_sub_ps(minorD, productD), _mm_add_ps(minorD, productD), 0xD8);
+    cofRowThree = SH(cofRowThree, cofRowThree, 0xD8);
 
-    __m128 p = _mm_mul_ps(x14, c0);
-    __m128 s1 = _mm_add_ps(SH(x14, p, 0x40), p);
-    __m128 s2 = _mm_add_ps(SH(p, s1, 0x30), s1);
-    __m128 det = SH(s2, s2, 0xAA);
+    __m128 p = _mm_mul_ps(mixRight, cofRowZero);
+    __m128 partialSum = _mm_add_ps(SH(mixRight, p, 0x40), p);
+    __m128 fullSum = _mm_add_ps(SH(p, partialSum, 0x30), partialSum);
+    __m128 det = SH(fullSum, fullSum, 0xAA);
     if (detOut) {
         *detOut = det;
     }
     __m128 inv = _mm_div_ps(kVec4_1_copy4, det);
     Mat4 res;
-    res.r0 = _mm_mul_ps(inv, c0);
-    res.r1 = _mm_mul_ps(inv, c1);
-    res.r2 = _mm_mul_ps(inv, c2);
-    res.r3 = _mm_mul_ps(inv, c3);
+    res.r0 = _mm_mul_ps(inv, cofRowZero);
+    res.r1 = _mm_mul_ps(inv, cofRowOne);
+    res.r2 = _mm_mul_ps(inv, cofRowTwo);
+    res.r3 = _mm_mul_ps(inv, cofRowThree);
     return res;
 }

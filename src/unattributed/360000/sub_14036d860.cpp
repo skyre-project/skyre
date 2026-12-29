@@ -17,12 +17,12 @@ struct AllocFunctor {
 };
 }
 
-extern "C" unsigned sub_14036d860(clib::BSTArray<void>* a1) {
+extern "C" unsigned sub_14036d860(clib::BSTArray<void>* arrayObj /* src: GUESS (medium) */) {
     try {
         AllocFunctor f;
         f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.arr = a1;  // functor+8 = the array (retail: the first argument)
-        return BSTArrayBase_AddUninitialized(&a1->size, &f, a1->capacity, 0x28);
+        f.arr = arrayObj;  // functor+8 = the array (retail: the first argument)
+        return BSTArrayBase_AddUninitialized(&arrayObj->size, &f, arrayObj->capacity, 0x28);
     } catch (...) {
         throw;
     }

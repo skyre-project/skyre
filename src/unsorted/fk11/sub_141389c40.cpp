@@ -121,21 +121,22 @@ struct EntryList {
 
 }  // namespace
 
-extern "C" void* sub_141389c40(void* a1, EntryList* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141389c40(void* writer /* src: GUESS (medium) */, EntryList* entries /* src: GUESS (medium) */) {
     unsigned int nrvo = 0;
-    OutGuard guard(a1, &nrvo);
+    OutGuard guard(writer, &nrvo);
 
-    JsonWriter_BeginArray((char*)a1);
+    JsonWriter_BeginArray((char*)writer);
 
-    Entry* cur = a2->data;
-    Entry* end = (Entry*)((Struct_141389c40_cur_el*)cur)[a2->count].unk00;
+    Entry* cur = entries->data;
+    Entry* end = (Entry*)((Struct_141389c40_cur_el*)cur)[entries->count].unk00;
     if (cur != end) {
-        uint64_t* v6 = &((Struct_141389c40_cur*)cur)->unk20;
+        uint64_t* cursorBase = &((Struct_141389c40_cur*)cur)->unk20;
         do {
-            JsonWriter_BeginObject_AsMember((char*)a1);
+            JsonWriter_BeginObject_AsMember((char*)writer);
             int sys_id = cur->sys_id;
-            JsonWriter_BeginMember((char*)a1);
-            JsonWriter_WriteKey(a1, "system_id");
+            JsonWriter_BeginMember((char*)writer);
+            JsonWriter_WriteKey(writer, "system_id");
             {
                 SmallStr s;
                 {
@@ -150,70 +151,70 @@ extern "C" void* sub_141389c40(void* a1, EntryList* a2) {
                         tmp.cap_ptr = 0;
                     }
                 }
-                FixedString_Append_8b8d0((Buf*)a1, s.c_str());
+                FixedString_Append_8b8d0((Buf*)writer, s.c_str());
             }
 
-            int api_ver = *((uint16_t*)v6 - 15);
-            JsonWriter_BeginMember((char*)a1);
-            JsonWriter_WriteKey(a1, "api_version");
+            int api_ver = *((uint16_t*)cursorBase - 15);
+            JsonWriter_BeginMember((char*)writer);
+            JsonWriter_WriteKey(writer, "api_version");
             {
                 SmallStr tmp2(api_ver);
-                FixedString_Append_8b8d0((Buf*)a1, tmp2.c_str());
+                FixedString_Append_8b8d0((Buf*)writer, tmp2.c_str());
             }
 
-            JsonWriter_BeginArray_Named((char*)a1, "add");
-            uint16_t* b1 = (uint16_t*)(v6 + 1);
-            uint16_t* d1 = (uint16_t*)v6[-3];
-            uint16_t* e1;
-            if (d1 != (uint16_t*)v6[-2]) {
-                b1 = d1;
-                e1 = d1 + v6[0];
+            JsonWriter_BeginArray_Named((char*)writer, "add");
+            uint16_t* addBegin = (uint16_t*)(cursorBase + 1);
+            uint16_t* addFirst = (uint16_t*)cursorBase[-3];
+            uint16_t* addEnd;
+            if (addFirst != (uint16_t*)cursorBase[-2]) {
+                addBegin = addFirst;
+                addEnd = addFirst + cursorBase[0];
             } else {
-                e1 = (uint16_t*)v6 + v6[0] + 4;
+                addEnd = (uint16_t*)cursorBase + cursorBase[0] + 4;
             }
-            size_t i1 = 0;
-            uint64_t n1 = ((uint64_t)((char*)e1 - (char*)b1 + 1)) >> 1;
-            if (b1 > e1) {
-                n1 = 0;
+            size_t addIndex = 0;
+            uint64_t addCount = ((uint64_t)((char*)addEnd - (char*)addBegin + 1)) >> 1;
+            if (addBegin > addEnd) {
+                addCount = 0;
             }
-            if (n1) {
+            if (addCount) {
                 do {
-                    JsonWriter_WriteUInt16((Buf*)a1, *b1++);
-                    ++i1;
-                } while (i1 != n1);
+                    JsonWriter_WriteUInt16((Buf*)writer, *addBegin++);
+                    ++addIndex;
+                } while (addIndex != addCount);
             }
-            JsonWriter_EndArray((long long*)a1);
+            JsonWriter_EndArray((long long*)writer);
 
-            JsonWriter_BeginArray_Named((char*)a1, "remove");
-            uint16_t* d2 = (uint16_t*)v6[3];
-            uint16_t* b2 = d2;
-            uint16_t* e2;
-            if (d2 == (uint16_t*)v6[4]) {
-                b2 = (uint16_t*)(v6 + 7);
-                e2 = (uint16_t*)v6 + v6[6] + 0x1c;
+            JsonWriter_BeginArray_Named((char*)writer, "remove");
+            uint16_t* removeFirst = (uint16_t*)cursorBase[3];
+            uint16_t* removeBegin = removeFirst;
+            uint16_t* removeEnd;
+            if (removeFirst == (uint16_t*)cursorBase[4]) {
+                removeBegin = (uint16_t*)(cursorBase + 7);
+                removeEnd = (uint16_t*)cursorBase + cursorBase[6] + 0x1c;
             } else {
-                e2 = d2 + v6[6];
+                removeEnd = removeFirst + cursorBase[6];
             }
-            size_t i2 = 0;
-            uint64_t n2 = ((uint64_t)((char*)e2 - (char*)b2 + 1)) >> 1;
-            if (b2 > e2) {
-                n2 = 0;
+            size_t removeIndex = 0;
+            uint64_t removeCount = ((uint64_t)((char*)removeEnd - (char*)removeBegin + 1)) >> 1;
+            if (removeBegin > removeEnd) {
+                removeCount = 0;
             }
-            if (n2) {
+            if (removeCount) {
                 do {
-                    JsonWriter_WriteUInt16((Buf*)a1, *b2++);
-                    ++i2;
-                } while (i2 != n2);
+                    JsonWriter_WriteUInt16((Buf*)writer, *removeBegin++);
+                    ++removeIndex;
+                } while (removeIndex != removeCount);
             }
-            JsonWriter_EndArray((long long*)a1);
-            JsonWriter_EndObject((Q*)a1);
+            JsonWriter_EndArray((long long*)writer);
+            JsonWriter_EndObject((Q*)writer);
 
             cur = (Entry*)((Struct_141389c40_cur*)cur)->unk68;
-            v6 = &((Struct_141389c40_v6*)v6)->unk68;
+            cursorBase = &((Struct_141389c40_v6*)cursorBase)->unk68;
         } while (cur != end);
     }
 
-    JsonWriter_EndArray((long long*)a1);
+    JsonWriter_EndArray((long long*)writer);
     guard.isReturned = true;
-    return a1;
+    return writer;
 }

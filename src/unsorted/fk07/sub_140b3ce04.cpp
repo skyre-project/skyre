@@ -4,6 +4,6 @@
 #include "skd_derived.h"
 extern "C" void* hkpCollisionFilter_dtor(hkpCollisionFilter* self, char a2);  // 140b3ce30
 
-extern "C" void* sub_140b3ce04(hkpShapeCollectionFilter* self, char a2) {
-    return hkpCollisionFilter_dtor(SKD_DERIVED(hkpCollisionFilter, self), a2);
+extern "C" void* sub_140b3ce04(hkpShapeCollectionFilter* self, char deleteFlags /* src: GUESS (medium) */) {
+    return hkpCollisionFilter_dtor(SKD_DERIVED(hkpCollisionFilter, self), deleteFlags);
 }

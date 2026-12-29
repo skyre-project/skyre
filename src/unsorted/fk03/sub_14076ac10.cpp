@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_14076ac10_p) == 0xBF0, "Struct_14076ac10_p layout");
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14076ac10(_A0x2e811767__PlayerControlsEGMClear* a1) {
-    Struct_14076ac10_p* p = (Struct_14076ac10_p*)*(uint8_t**)(&static_cast<BSTSingletonExplicit&>(*a1));
+extern "C" unsigned int sub_14076ac10(_A0x2e811767__PlayerControlsEGMClear* object /* src: GUESS (low) */) {
+    Struct_14076ac10_p* p = (Struct_14076ac10_p*)*(uint8_t**)(&static_cast<BSTSingletonExplicit&>(*object));
     if (p)
         return (unsigned int)(bool)(p->unkBEA & 1);
     return (unsigned int)(bool)(true);

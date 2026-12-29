@@ -72,9 +72,9 @@ struct TempStdStr {
 };
 }
 
-extern "C" void sub_140ce7e80(int* out /* src: GUESS (medium) */, const char* cfg /* src: GUESS (medium) */, Opaque_140ce7e80_a3* a3, Opaque_140ce7e80_a4* a4) {
+extern "C" void sub_140ce7e80(int* out /* src: GUESS (medium) */, const char* cfg /* src: GUESS (medium) */, Opaque_140ce7e80_a3* a3, Opaque_140ce7e80_a4* formatArg /* src: GUESS (low) */) {
     *out = -1;
-    FormatString_27190(out + 2, str_D_2, 0, (void*)a4);
+    FormatString_27190(out + 2, str_D_2, 0, (void*)formatArg);
     if (cfg) {
         u64 len = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (high) strlen of cfg
         do ++len;

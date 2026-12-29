@@ -18,6 +18,7 @@ extern "C" NiQuaternion* NiQuaternion_multiply_f96e0(void* out, void* a, void* b
 extern "C" void* NiQuaternion_Log(void* out, const NiQuaternion* in);  // 140ef8d70
 extern "C" char* NiQuaternion_Exp(void* out, void* in);  // 140f0a820
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ef8e30(Opaque_140ef8e30_result* result /* src: GUESS (medium) */, Opaque_140ef8e30_rhs* rhs /* src: GUESS (low) */, Opaque_140ef8e30_quat* quat /* src: GUESS (medium) */, Opaque_140ef8e30_other* other /* src: GUESS (low) */) {
     float conj[4];  // src: GUESS (medium) conjugate of quat
     float rotVec[4];  // src: GUESS (medium) input to NiQuaternion_FromRotationVector
@@ -32,15 +33,15 @@ extern "C" void* sub_140ef8e30(Opaque_140ef8e30_result* result /* src: GUESS (me
     conj[2] = -inQuat[2];
     conj[3] = -inQuat[3];
     // first product: conj * other, then Log
-    float* p0 = (float*)NiQuaternion_multiply_f96e0(conj, &tmp0, other);  // src: GUESS (low) conj*other product
-    float* q0 = (float*)NiQuaternion_Log(prod0, (const NiQuaternion*)p0);  // src: GUESS (low) Log of p0
+    float* firstProduct = (float*)NiQuaternion_multiply_f96e0(conj, &tmp0, other);  // src: GUESS (low) conj*other product
+    float* firstLog = (float*)NiQuaternion_Log(prod0, (const NiQuaternion*)firstProduct);  // src: GUESS (low) Log of firstProduct
     // second product: conj * rhs, then Log
-    float* p1 = (float*)NiQuaternion_multiply_f96e0(conj, tmp1, rhs);  // src: GUESS (low) conj*rhs product
-    float* q1 = (float*)NiQuaternion_Log(prod1, (const NiQuaternion*)p1);  // src: GUESS (low) Log of p1
-    float sumZ = (q0[2] + q1[2]) * -0.25f;  // src: GUESS (low)
-    float sumW = (q0[3] + q1[3]) * -0.25f;  // src: GUESS (low)
-    float sumX = (q0[0] + q1[0]) * -0.25f;  // src: GUESS (low)
-    rotVec[1] = (q0[1] + q1[1]) * -0.25f;
+    float* secondProduct = (float*)NiQuaternion_multiply_f96e0(conj, tmp1, rhs);  // src: GUESS (low) conj*rhs product
+    float* secondLog = (float*)NiQuaternion_Log(prod1, (const NiQuaternion*)secondProduct);  // src: GUESS (low) Log of secondProduct
+    float sumZ = (firstLog[2] + secondLog[2]) * -0.25f;  // src: GUESS (low)
+    float sumW = (firstLog[3] + secondLog[3]) * -0.25f;  // src: GUESS (low)
+    float sumX = (firstLog[0] + secondLog[0]) * -0.25f;  // src: GUESS (low)
+    rotVec[1] = (firstLog[1] + secondLog[1]) * -0.25f;
     rotVec[2] = sumZ;
     rotVec[3] = sumW;
     rotVec[0] = sumX;

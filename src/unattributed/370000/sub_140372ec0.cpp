@@ -108,10 +108,10 @@ struct ListNode {
 
 }  // namespace
 
-extern "C" bool sub_140372ec0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" bool sub_140372ec0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* a7, unsigned* offset /* src: GUESS (medium) */) {
     float sizeB = -1.0f;  // src: GUESS (low)
     float sizeA = -1.0f;  // src: GUESS (low)
-    if (!Script_ParseParameters((char*)self, (char*)data, offset, a3, (long long)a4, a5, (char*)a6, &sizeA, &sizeB))
+    if (!Script_ParseParameters((char*)self, (char*)data, offset, reference, (long long)secondRef, scriptObj, (char*)locals, &sizeA, &sizeB))
         return false;
 
     if (sizeB != 0.0f && sizeA != 0.0f) {

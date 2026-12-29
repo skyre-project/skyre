@@ -20,8 +20,8 @@ struct Struct_1401270b0_a1 {
 static_assert(sizeof(Struct_1401270b0_a1) == 0x8, "Struct_1401270b0_a1 layout");
 }
 
-extern "C" void sub_1401270b0(Struct_1401270b0_a1* a1) {
-    Struct_1401270b0_p* p = (Struct_1401270b0_p*)a1->unk00;
+extern "C" void sub_1401270b0(Struct_1401270b0_a1* handle /* src: GUESS (low) */) {
+    Struct_1401270b0_p* p = (Struct_1401270b0_p*)handle->unk00;
     if (p) {
         volatile long* rc = (volatile long*)&p->unk10;
         long cur = *rc;

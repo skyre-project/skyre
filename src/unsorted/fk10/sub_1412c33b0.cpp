@@ -16,6 +16,6 @@ static_assert(sizeof(Struct_1412c33b0_a1) == 0x10, "Struct_1412c33b0_a1 layout")
 
 extern "C" long long BSPlatform_ContentQuery_OnAnswer(char* a1, int a2, long long a3, void* a4);  // 1412c2400
 
-extern "C" long long sub_1412c33b0(Struct_1412c33b0_a1* a1, int* a2, s64* page /* src: GUESS (medium) */, Opaque_1412c33b0_a4* a4) {
-    return BSPlatform_ContentQuery_OnAnswer((char*)a1->unk08, *a2, *page, a4);
+extern "C" long long sub_1412c33b0(Struct_1412c33b0_a1* object /* src: GUESS (low) */, int* index /* src: GUESS (low) */, s64* page /* src: GUESS (medium) */, Opaque_1412c33b0_a4* output /* src: GUESS (low) */) {
+    return BSPlatform_ContentQuery_OnAnswer((char*)object->unk08, *index, *page, output);
 }

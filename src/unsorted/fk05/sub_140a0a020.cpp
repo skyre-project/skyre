@@ -79,47 +79,48 @@ struct TempVar {
 
 }  // namespace
 
-extern "C" unsigned long long* sub_140a0a020(unsigned long long* a1, Opaque_140a0a020_a2* a2, void** a3) {
-    a1[0] = 0;
-    *(unsigned int*)a1 = 0;
-    a1[1] = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned long long* sub_140a0a020(unsigned long long* outVariable /* src: GUESS (low) */, Opaque_140a0a020_a2* object /* src: GUESS (low) */, void** vm /* src: GUESS (low) */) {
+    outVariable[0] = 0;
+    *(unsigned int*)outVariable = 0;
+    outVariable[1] = 0;
 
-    if (!a2)
-        return a1;
+    if (!object)
+        return outVariable;
 
-    uintptr_t v8;
+    uintptr_t typeCode;
     {
         TypeInfoPtr spType;
-        bool ok = (*(bool (**)(void*, unsigned int, TypeInfo**))((char*)*a3 + 0x50))(a3, 0x1A, &spType.p);
+        bool ok = (*(bool (**)(void*, unsigned int, TypeInfo**))((char*)*vm + 0x50))(vm, 0x1A, &spType.p);
         TypeInfo* p = spType.p;
         if (ok) {
             uintptr_t tmp = 0;
             if (p) {
                 tmp = (uintptr_t)p;
-                v8 = tmp;
+                typeCode = tmp;
             } else {
                 *(unsigned int*)&tmp = 1;
-                v8 = tmp;
+                typeCode = tmp;
             }
         } else {
             uintptr_t tmp = 0;
             *(unsigned int*)&tmp = 1;
-            v8 = tmp;
+            typeCode = tmp;
         }
     }
 
-    if ((unsigned int)v8 < 0x10 || (unsigned int)(v8 - 0xB) <= 4 || (v8 & 1) != 0)
-        v8 = 0;
+    if ((unsigned int)typeCode < 0x10 || (unsigned int)(typeCode - 0xB) <= 4 || (typeCode & 1) != 0)
+        typeCode = 0;
 
     ScriptObjPtr spObj;
-    void* policy = (*(void* (**)(void*))((char*)*a3 + 0x168))(a3);
-    unsigned long long handle = (*(unsigned long long (**)(void*, unsigned int, void*))(*(char**)policy + 0x20))(policy, 0x1A, a2);
+    void* policy = (*(void* (**)(void*))((char*)*vm + 0x168))(vm);
+    unsigned long long handle = (*(unsigned long long (**)(void*, unsigned int, void*))(*(char**)policy + 0x20))(policy, 0x1A, object);
 
-    const char** pName = (const char**)(v8 + 8);
-    if (!(*(bool (**)(void*, unsigned long long, const char*, ScriptObj**, int))((char*)*a3 + 0xE0))(
-            a3, handle, *pName, &spObj.p, 1)) {
-        if ((*(bool (**)(void*, const char**, ScriptObj**))((char*)*a3 + 0xA8))(a3, pName, &spObj.p) && spObj.p) {
-            void** policy2 = (void**)(*(void* (**)(void*))((char*)*a3 + 0x168))(a3);
+    const char** pName = (const char**)(typeCode + 8);
+    if (!(*(bool (**)(void*, unsigned long long, const char*, ScriptObj**, int))((char*)*vm + 0xE0))(
+            vm, handle, *pName, &spObj.p, 1)) {
+        if ((*(bool (**)(void*, const char**, ScriptObj**))((char*)*vm + 0xA8))(vm, pName, &spObj.p) && spObj.p) {
+            void** policy2 = (void**)(*(void* (**)(void*))((char*)*vm + 0x168))(vm);
             unsigned int typeId = 0;
             {
                 TypeInfoPtr spObjType;
@@ -128,32 +129,32 @@ extern "C" unsigned long long* sub_140a0a020(unsigned long long* a1, Opaque_140a
                     _InterlockedIncrement(&ti->refCount);
                     spObjType.p = ti;
                 }
-                if ((*(bool (**)(void*, const char**, unsigned int*))((char*)*a3 + 0x68))(a3, &ti->name, &typeId)) {
-                    unsigned long long h2 = (*(unsigned long long (**)(void*, unsigned int, void*))((char*)*policy2 + 0x20))(
-                        policy2, 0x1A, a2);
-                    if ((*(bool (**)(void*, unsigned int, unsigned long long))((char*)*policy2 + 0x08))(policy2, typeId, h2) ||
-                        h2 == (*(unsigned long long (**)(void*))((char*)*policy2 + 0x18))(policy2)) {
+                if ((*(bool (**)(void*, const char**, unsigned int*))((char*)*vm + 0x68))(vm, &ti->name, &typeId)) {
+                    unsigned long long boundHandle = (*(unsigned long long (**)(void*, unsigned int, void*))((char*)*policy2 + 0x20))(
+                        policy2, 0x1A, object);
+                    if ((*(bool (**)(void*, unsigned int, unsigned long long))((char*)*policy2 + 0x08))(policy2, typeId, boundHandle) ||
+                        boundHandle == (*(unsigned long long (**)(void*))((char*)*policy2 + 0x18))(policy2)) {
                         BSScript__ObjectBindPolicy* bindPolicy =
-                            (*(BSScript__ObjectBindPolicy * (**)(void*))((char*)*a3 + 0x178))(a3);
-                        BSScript_ObjectBindPolicy_BindObject(bindPolicy, &spObj.p, (void*)h2);
+                            (*(BSScript__ObjectBindPolicy * (**)(void*))((char*)*vm + 0x178))(vm);
+                        BSScript_ObjectBindPolicy_BindObject(bindPolicy, &spObj.p, (void*)boundHandle);
                     }
                 }
             }
             if (spObj.p) {
                 {
-                    TempVar tv(v8);
-                    BSScript_Variable_Assign(a1, &tv.type);
+                    TempVar tv(typeCode);
+                    BSScript_Variable_Assign(outVariable, &tv.type);
                 }
-                BSScript_Variable_FromObject_90830(a1, &spObj.p);
+                BSScript_Variable_FromObject_90830(outVariable, &spObj.p);
             }
         }
     } else if (spObj.p) {
         {
-            TempVar tv(v8);
-            BSScript_Variable_Assign(a1, &tv.type);
+            TempVar tv(typeCode);
+            BSScript_Variable_Assign(outVariable, &tv.type);
         }
-        BSScript_Variable_FromObject_90830(a1, &spObj.p);
+        BSScript_Variable_FromObject_90830(outVariable, &spObj.p);
     }
 
-    return a1;
+    return outVariable;
 }

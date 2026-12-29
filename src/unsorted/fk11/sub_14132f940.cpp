@@ -188,12 +188,12 @@ struct AllocFunc : IAllocatorFunctor {
 
 }  // namespace
 
-extern "C" void sub_14132f940(Struct_14132f940_a1* a1, ReqArg* a2) {
-    unsigned int res = BSPlatform_GetBNetResultFromError(a2->status_ptr);
-    unsigned long long key = a2->key;
-    RawVec* vec = a2->vec;
+extern "C" void sub_14132f940(Struct_14132f940_a1* owner /* src: GUESS (low) */, ReqArg* response /* src: GUESS (low) */) {
+    unsigned int res = BSPlatform_GetBNetResultFromError(response->status_ptr);
+    unsigned long long key = response->key;
+    RawVec* vec = response->vec;
 
-    ((void (*)(unsigned long long, const void*, void*))BSPlatform_LogOperationResult_Stripped)(key, a2->status_ptr, &a2->extra);
+    ((void (*)(unsigned long long, const void*, void*))BSPlatform_LogOperationResult_Stripped)(key, response->status_ptr, &response->extra);
 
     Opaque_14132f940_req* req = (Opaque_14132f940_req*)BSPlatform_BSAsyncRequestMap_Find(key);
     if (req) {
@@ -204,7 +204,7 @@ extern "C" void sub_14132f940(Struct_14132f940_a1* a1, ReqArg* a2) {
                 RawItem* it = vec->begin;
                 if (it != vec->begin + (vec->end - vec->begin)) {
                     do {
-                        char* mgr = a1->unk00->unk08;
+                        char* mgr = owner->unk00->unk08;
                         bool ok = true;
                         if (!mgr[0xb]) {
                             Struct_14132f940_p* p = (Struct_14132f940_p*)((Struct_14132f940_it*)it)->unk890;
@@ -245,8 +245,8 @@ extern "C" void sub_14132f940(Struct_14132f940_a1* a1, ReqArg* a2) {
         BSPlatform_BSAsyncRequestMap_Remove(key);
     }
 
-    if (a2->free_fn) {
-        a2->free_fn(a2->vec);
+    if (response->free_fn) {
+        response->free_fn(response->vec);
     }
-    a2->vec = 0;
+    response->vec = 0;
 }

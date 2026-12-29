@@ -29,10 +29,10 @@ struct Struct_14029cef0_a1 {
 static_assert(sizeof(Struct_14029cef0_a1) == 0x8, "Struct_14029cef0_a1 layout");
 }
 
-extern "C" void* sub_14029cef0(Struct_14029cef0_a1* a1, unsigned int a2, unsigned int a3) {
-    Struct_14029cef0_p* p = (Struct_14029cef0_p*)(a1->unk00)[a2].unk00;
-    if (a3) {
-        size_t count = a3;
+extern "C" void* sub_14029cef0(Struct_14029cef0_a1* table /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int entries /* src: GUESS (medium) */) {
+    Struct_14029cef0_p* p = (Struct_14029cef0_p*)(table->unk00)[index].unk00;
+    if (entries) {
+        size_t count = entries;
         do {
             *(uint64_t*)p = 0;
             p->unk08 = 0;

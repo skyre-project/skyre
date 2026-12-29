@@ -41,7 +41,7 @@ struct Derived : Base {
 };
 }  // namespace
 
-extern "C" void* sub_140e77d60(void* self, uint32_t a2, uint32_t height /* src: GUESS (medium) */, uint32_t format /* src: GUESS (medium) */) {
+extern "C" void* sub_140e77d60(void* self, uint32_t width /* src: GUESS (medium) */, uint32_t height /* src: GUESS (medium) */, uint32_t format /* src: GUESS (medium) */) {
     __assume(self != nullptr);
-    return new (self) Derived(a2, height, format);
+    return new (self) Derived(width, height, format);
 }

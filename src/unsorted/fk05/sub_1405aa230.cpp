@@ -71,17 +71,18 @@ struct TempVec {
 
 }  // namespace
 
-extern "C" bool sub_1405aa230(SharedObj a1) {
-    if (sub_140591b80(((Struct_1405aa230_ptr*)a1.ptr)->unk18)) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_1405aa230(SharedObj owner /* src: GUESS (medium) */) {
+    if (sub_140591b80(((Struct_1405aa230_ptr*)owner.ptr)->unk18)) {
         return false;
     }
-    unsigned int status = ((Struct_1405aa230_ptr*)a1.ptr)->unk18;
+    unsigned int status = ((Struct_1405aa230_ptr*)owner.ptr)->unk18;
     if (status == 0) {
-        MarketplaceContentCollection_AddOrUpdateContent(a1.ptr + 0x38);
+        MarketplaceContentCollection_AddOrUpdateContent(owner.ptr + 0x38);
     } else {
         TempVec v;
-        unsigned int arg3 = (status == 0x91) ? 0xFFFFFFFCu : 0xFFFFFFF8u;
-        sub_1415bb460(0x3A, &v, arg3);
+        unsigned int errorCode = (status == 0x91) ? 0xFFFFFFFCu : 0xFFFFFFF8u;
+        sub_1415bb460(0x3A, &v, errorCode);
     }
     return true;
 }

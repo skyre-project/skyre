@@ -14,6 +14,6 @@ struct Struct_140cbff30_a1 {
 static_assert(sizeof(Struct_140cbff30_a1) == 0x40, "Struct_140cbff30_a1 layout");
 }
 
-extern "C" int sub_140cbff30(const Struct_140cbff30_a1* a1) {
-    return (const uint32_t)a1->unk38 != 0 ? 1 : 0;
+extern "C" int sub_140cbff30(const Struct_140cbff30_a1* record /* src: GUESS (high) */) {
+    return (const uint32_t)record->unk38 != 0 ? 1 : 0;
 }

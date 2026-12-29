@@ -15,10 +15,10 @@ struct Table {
 };
 }
 
-extern "C" void sub_140c77d70(Table* a1) {
-    int32_t count = a1->hashMod + 1;
+extern "C" void sub_140c77d70(Table* table /* src: GUESS (low) */) {
+    int32_t count = table->hashMod + 1;
     for (int32_t i = 0; i < count; ++i) {
-        a1->elem[i].key = 0xFFFFFFFF;
+        table->elem[i].key = 0xFFFFFFFF;
     }
-    a1->numElems &= 0x80000000u;
+    table->numElems &= 0x80000000u;
 }

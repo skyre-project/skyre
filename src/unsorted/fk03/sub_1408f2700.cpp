@@ -5,8 +5,8 @@
 extern "C" float DAT_1420a2db8;
 extern "C" float DAT_1420a2dd0;
 
-extern "C" float sub_1408f2700(int a1) {
-    switch (a1) {
+extern "C" float sub_1408f2700(int kind /* src: GUESS (low) */) {
+    switch (kind) {
     case 24:
         return fCombatRestoreHealthRestrictTime;
     case 25:

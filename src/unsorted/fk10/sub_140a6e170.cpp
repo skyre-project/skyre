@@ -150,28 +150,29 @@ struct StdStr {
 
 }
 
-extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* a2, Opaque_140a6e170_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS (medium) */, Opaque_140a6e170_a3* root /* src: GUESS (medium) */) {
     (void)a1;
-    JsonVal v40(0);
+    JsonVal document(0);
 
-    unsigned int count = a2->unk60;
+    unsigned int count = info->unk60;
     for (unsigned int i = 0; i < count; ++i) {
         TempVal tmp;
-        const char* s = ((const char**)(a2->unk50))[i];
-        Opaque_140a6e170_v6* v6 = (Opaque_140a6e170_v6*)Json_Value_ctor_7be00(tmp.buf, s);
-        Value** v7 = (Value**)Json_Value_at_7d8b0((void**)v40.buf, "Files");
-        Value* v8 = Json_Value_at_7d610(v7, i);
-        Json_Value_assign((char*)v8, (char*)v6);
+        const char* s = ((const char**)(info->unk50))[i];
+        Opaque_140a6e170_v6* fileNode = (Opaque_140a6e170_v6*)Json_Value_ctor_7be00(tmp.buf, s);
+        Value** filesArray = (Value**)Json_Value_at_7d8b0((void**)document.buf, "Files");
+        Value* fileSlot = Json_Value_at_7d610(filesArray, i);
+        Json_Value_assign((char*)fileSlot, (char*)fileNode);
     }
 
     {
         TempVal tmp;
-        JsonValueNode* v9 = (JsonValueNode*)Json_Value_ctor_7bf80(tmp.buf, (char*)a2->unk68);  // src: GUESS (confidence: low) (read off the code: v9 -> JsonValueNode)
-        Opaque_140a6e170_v10* v10 = (Opaque_140a6e170_v10*)Json_Value_at_7d8b0((void**)v40.buf, "FilesSize");
-        Json_Value_assign((char*)v10, (char*)v9);
+        JsonValueNode* sizeNode = (JsonValueNode*)Json_Value_ctor_7bf80(tmp.buf, (char*)info->unk68);  // src: GUESS (confidence: low) (read off the code: sizeNode -> JsonValueNode)
+        Opaque_140a6e170_v10* sizeSlot = (Opaque_140a6e170_v10*)Json_Value_at_7d8b0((void**)document.buf, "FilesSize");
+        Json_Value_assign((char*)sizeSlot, (char*)sizeNode);
     }
 
-    RecGuard rec((const Rec*)&a2->unk28);
+    RecGuard rec((const Rec*)&info->unk28);
 
     {
         char numBuf[24];
@@ -183,20 +184,20 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* a2, Opaque_140a6e17
             val /= 10;
         } while (val != 0);
 
-        StdStr s1;
-        s1.reset_empty();
+        StdStr versionDigits;
+        versionDigits.reset_empty();
         if (p != end) {
-            std_string_assign_0d1b0((long long*)&s1, p, end - p);
+            std_string_assign_0d1b0((long long*)&versionDigits, p, end - p);
         }
 
-        u64* r1 = std_string_append_14530((u64*)&s1, str_Dot, 1);
-        StdStr s2;
-        *(__m128i*)&s2.size = _mm_setzero_si128();
-        *(__m128*)s2.buf = _mm_loadu_ps((const float*)r1);
-        *(__m128*)&s2.size = _mm_loadu_ps((const float*)(r1 + 2));
-        r1[2] = 0;
-        r1[3] = 0xF;
-        *(char*)r1 = 0;
+        u64* digitsRaw = std_string_append_14530((u64*)&versionDigits, str_Dot, 1);
+        StdStr versionDotted;
+        *(__m128i*)&versionDotted.size = _mm_setzero_si128();
+        *(__m128*)versionDotted.buf = _mm_loadu_ps((const float*)digitsRaw);
+        *(__m128*)&versionDotted.size = _mm_loadu_ps((const float*)(digitsRaw + 2));
+        digitsRaw[2] = 0;
+        digitsRaw[3] = 0xF;
+        *(char*)digitsRaw = 0;
 
         const char* suf = str_Empty_19;
         if (rec.r.suffix) {
@@ -207,57 +208,57 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* a2, Opaque_140a6e17
             ++len;
         } while (suf[len] != 0);
 
-        u64* r2 = std_string_append_14530((u64*)&s2, suf, len);
-        StdStr s3;
-        *(__m128i*)&s3.size = _mm_setzero_si128();
-        *(__m128*)s3.buf = _mm_loadu_ps((const float*)r2);
-        *(__m128*)&s3.size = _mm_loadu_ps((const float*)(r2 + 2));
-        r2[2] = 0;
-        r2[3] = 0xF;
-        *(char*)r2 = 0;
+        u64* dottedRaw = std_string_append_14530((u64*)&versionDotted, suf, len);
+        StdStr versionFull;
+        *(__m128i*)&versionFull.size = _mm_setzero_si128();
+        *(__m128*)versionFull.buf = _mm_loadu_ps((const float*)dottedRaw);
+        *(__m128*)&versionFull.size = _mm_loadu_ps((const float*)(dottedRaw + 2));
+        dottedRaw[2] = 0;
+        dottedRaw[3] = 0xF;
+        *(char*)dottedRaw = 0;
 
         {
-            TempVal v39;
-            JsonValueNode* v18 = (JsonValueNode*)Json_Value_ctor_7bcb0(v39.buf, (char*)&s3);  // src: GUESS (confidence: low) (read off the code: v18 -> JsonValueNode)
-            Opaque_140a6e170_v19* v19 = (Opaque_140a6e170_v19*)Json_Value_at_7d8b0((void**)v40.buf, "Version");
-            Json_Value_assign((char*)v19, (char*)v18);
+            TempVal holderJson;
+            JsonValueNode* versionNode = (JsonValueNode*)Json_Value_ctor_7bcb0(holderJson.buf, (char*)&versionFull);  // src: GUESS (confidence: low) (read off the code: versionNode -> JsonValueNode)
+            Opaque_140a6e170_v19* versionSlot = (Opaque_140a6e170_v19*)Json_Value_at_7d8b0((void**)document.buf, "Version");
+            Json_Value_assign((char*)versionSlot, (char*)versionNode);
         }
     }
 
     const char* defStr = str_Empty_19;
     {
-        TempVal v39;
+        TempVal holderJson;
         const char* title = defStr;
-        if (a2->unk40) {
-            title = (const char*)a2->unk40;
+        if (info->unk40) {
+            title = (const char*)info->unk40;
         }
-        Opaque_140a6e170_v24* v24 = (Opaque_140a6e170_v24*)Json_Value_ctor_7be00(v39.buf, title);
-        Opaque_140a6e170_v25* v25 = (Opaque_140a6e170_v25*)Json_Value_at_7d8b0((void**)v40.buf, "Title");
-        Json_Value_assign((char*)v25, (char*)v24);
+        Opaque_140a6e170_v24* titleNode = (Opaque_140a6e170_v24*)Json_Value_ctor_7be00(holderJson.buf, title);
+        Opaque_140a6e170_v25* titleSlot = (Opaque_140a6e170_v25*)Json_Value_at_7d8b0((void**)document.buf, "Title");
+        Json_Value_assign((char*)titleSlot, (char*)titleNode);
     }
 
     {
-        TempVal v39;
-        Opaque_140a6e170_v26* v26 = (Opaque_140a6e170_v26*)Json_Value_ctor_7bf80(v39.buf, (char*)a2->unk70);
-        Opaque_140a6e170_v27* v27 = (Opaque_140a6e170_v27*)Json_Value_at_7d8b0((void**)v40.buf, "Timestamp");
-        Json_Value_assign((char*)v27, (char*)v26);
+        TempVal holderJson;
+        Opaque_140a6e170_v26* timestampNode = (Opaque_140a6e170_v26*)Json_Value_ctor_7bf80(holderJson.buf, (char*)info->unk70);
+        Opaque_140a6e170_v27* timestampSlot = (Opaque_140a6e170_v27*)Json_Value_at_7d8b0((void**)document.buf, "Timestamp");
+        Json_Value_assign((char*)timestampSlot, (char*)timestampNode);
     }
 
     {
-        TempVal v39;
-        Opaque_140a6e170_v28* v28 = (Opaque_140a6e170_v28*)Json_Value_ctor_7bfa0(v39.buf, (char*)(uintptr_t)(a2->unk78));
-        Opaque_140a6e170_v29* v29 = (Opaque_140a6e170_v29*)Json_Value_at_7d8b0((void**)v40.buf, "AchievementSafe");
-        Json_Value_assign((char*)v29, (char*)v28);
+        TempVal holderJson;
+        Opaque_140a6e170_v28* achievementNode = (Opaque_140a6e170_v28*)Json_Value_ctor_7bfa0(holderJson.buf, (char*)(uintptr_t)(info->unk78));
+        Opaque_140a6e170_v29* achievementSlot = (Opaque_140a6e170_v29*)Json_Value_at_7d8b0((void**)document.buf, "AchievementSafe");
+        Json_Value_assign((char*)achievementSlot, (char*)achievementNode);
     }
 
     {
-        TempVal v39;
-        JsonValueNode* v30 = (JsonValueNode*)Json_Value_ctor_7bad0((__int64)v39.buf, (__int64)v40.buf);  // src: GUESS (confidence: low) (read off the code: v30 -> JsonValueNode)
+        TempVal holderJson;
+        JsonValueNode* documentNode = (JsonValueNode*)Json_Value_ctor_7bad0((__int64)holderJson.buf, (__int64)document.buf);  // src: GUESS (confidence: low) (read off the code: documentNode -> JsonValueNode)
         const char* key = defStr;
-        if (a2->unk18) {
-            key = (const char*)a2->unk18;
+        if (info->unk18) {
+            key = (const char*)info->unk18;
         }
-        Opaque_140a6e170_v31* v31 = (Opaque_140a6e170_v31*)Json_Value_at_7d8b0((void**)a3, key);
-        Json_Value_assign((char*)v31, (char*)v30);
+        Opaque_140a6e170_v31* keySlot = (Opaque_140a6e170_v31*)Json_Value_at_7d8b0((void**)root, key);
+        Json_Value_assign((char*)keySlot, (char*)documentNode);
     }
 }

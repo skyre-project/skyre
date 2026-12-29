@@ -78,12 +78,12 @@ struct Container {
 
 }  // namespace
 
-extern "C" void sub_140e19500(Container* object /* src: GUESS (low) */, unsigned int a2, void* a3) {
-    size_t idx = a2;
+extern "C" void sub_140e19500(Container* object /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
+    size_t idx = index;
     if (idx >= object->arr.size) {
-        object->arr.Resize(a2 + 1);
+        object->arr.Resize(index + 1);
     }
     if (idx < object->arr.size) {
-        GFxTextureGlyph_assign(&object->arr.data[idx], a3);
+        GFxTextureGlyph_assign(&object->arr.data[idx], source);
     }
 }

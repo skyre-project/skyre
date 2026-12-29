@@ -202,6 +202,7 @@ static __forceinline char* WorldOf(char* cellInfo) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_errors* errors) {
     (void)unused;
     bool bad = false;
@@ -277,9 +278,9 @@ extern "C" bool sub_1404bc570(NavMesh* self, void* unused, Opaque_1404bc570_erro
             BSNavmesh* bs = (BSNavmesh*)(&self->__vftable_BSNavmesh_);
             Struct_1404bc570_rec* rec = 0;
             if (e <= 2) {
-                char* tr2 = (char*)self->triangles.data;
-                if (*(unsigned*)(tr2 + to + 0xc) & bit) {
-                    unsigned ed = *(unsigned short*)(tr2 + ((unsigned long long)e + (unsigned long long)t * 8) * 2 + 6);
+                char* triData = (char*)self->triangles.data;
+                if (*(unsigned*)(triData + to + 0xc) & bit) {
+                    unsigned ed = *(unsigned short*)(triData + ((unsigned long long)e + (unsigned long long)t * 8) * 2 + 6);
                     if (ed < cnt)
                         rec = (Struct_1404bc570_rec*)((Struct_1404bc570_data_el*)self->extraEdgeInfo.data)[(unsigned long long)ed].unk00;
                 }

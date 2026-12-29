@@ -3,6 +3,6 @@
 #include "types/LockpickingMenu.h"
 #include "skd_derived.h"
 
-extern "C" LockpickingMenu* sub_1409506c8(MenuEventHandler* self, char a2) {
-    return (LockpickingMenu*)SKD_DERIVED(LockpickingMenu, self)->DeletingDtor(a2);
+extern "C" LockpickingMenu* sub_1409506c8(MenuEventHandler* self, char deleteFlags /* src: GUESS (high) */) {
+    return (LockpickingMenu*)SKD_DERIVED(LockpickingMenu, self)->DeletingDtor(deleteFlags);
 }

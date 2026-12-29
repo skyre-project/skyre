@@ -88,6 +88,7 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140
 extern "C" void* hkOstream_write_hkStringPtr_const(char* p1, unsigned long long* p2);  // 140aaf270
 extern "C" void* hkaRagdollInstance_ctor_f35c0(char* self, void* a, void* b, void* c, long long* src);  // 140bf35c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigidBodies, ArrData* constraints) {
     ArrData rigidBodiesOut;
     ArrData constraintsOut;
@@ -142,8 +143,8 @@ extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigid
                     if (rbName && hkString_strCmp(rbName, (const char*)(*bonePtr & ~1ULL)) == 0) {
                         if (matchedRB) {
                             hkErrStream_ctor(&stream.vtbl, buf, 0x200);
-                            void* s1 = hkOstream_write_char_const((char*)&stream, "Some RBS have duplicated names : ");
-                            hkOstream_write_char_const((char*)s1, rbName);
+                            void* afterFirst = hkOstream_write_char_const((char*)&stream, "Some RBS have duplicated names : ");
+                            hkOstream_write_char_const((char*)afterFirst, rbName);
                             (*(void(__fastcall**)(void*, int, unsigned int, char*, const char*, int))(*(char**)hkSingleton_hkError_s_instance + 0x18))(
                                 hkSingleton_hkError_s_instance, 1, 0xABBA98AAu, buf, "Utils\\hkaRagdollUtils.cpp", 0x264);
                             hkOstream_dtor_aeed0(&stream.vtbl);
@@ -187,10 +188,10 @@ extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigid
                                 hkErrStream_ctor(&stream.vtbl, buf, 0x200);
                                 const char* nameB = (const char*)(cRbB->unkB0 & ~1ULL);
                                 const char* nameA = (const char*)(cRbA->unkB0 & ~1ULL);
-                                void* s1 = hkOstream_write_char_const((char*)&stream, "Found more than one constraint between rigid bodies ");
-                                Opaque_1410c68d0_s2* s2 = (Opaque_1410c68d0_s2*)hkOstream_write_char_const((char*)s1, nameA);
-                                Opaque_1410c68d0_s3* s3 = (Opaque_1410c68d0_s3*)hkOstream_write_char_const((char*)s2, " and ");
-                                hkOstream_write_char_const((char*)s3, nameB);
+                                void* afterFirst = hkOstream_write_char_const((char*)&stream, "Found more than one constraint between rigid bodies ");
+                                Opaque_1410c68d0_s2* afterSecond = (Opaque_1410c68d0_s2*)hkOstream_write_char_const((char*)afterFirst, nameA);
+                                Opaque_1410c68d0_s3* afterThird = (Opaque_1410c68d0_s3*)hkOstream_write_char_const((char*)afterSecond, " and ");
+                                hkOstream_write_char_const((char*)afterThird, nameB);
                                 (*(void(__fastcall**)(void*, int, unsigned int, char*, const char*, int))(*(char**)hkSingleton_hkError_s_instance + 0x18))(
                                     hkSingleton_hkError_s_instance, 1, 0xABBA82FFu, buf, "Utils\\hkaRagdollUtils.cpp", 0x28A);
                                 hkOstream_dtor_aeed0(&stream.vtbl);
@@ -205,8 +206,8 @@ extern "C" Struct_14106df60* sub_1410c68d0(hkaSkeleton* skeleton, ArrData* rigid
                     if (!matchedConstraint) {
                     missing_constraint:
                         hkErrStream_ctor(&stream.vtbl, buf, 0x200);
-                        void* s1 = hkOstream_write_char_const((char*)&stream, "Couldn't find constraint for bone : ");
-                        hkOstream_write_hkStringPtr_const((char*)s1, bonePtr);
+                        void* afterFirst = hkOstream_write_char_const((char*)&stream, "Couldn't find constraint for bone : ");
+                        hkOstream_write_hkStringPtr_const((char*)afterFirst, bonePtr);
                         (*(void(__fastcall**)(void*, int, unsigned int, char*, const char*, int))(*(char**)hkSingleton_hkError_s_instance + 0x18))(
                             hkSingleton_hkError_s_instance, 1, 0xABBA9F9Fu, buf, "Utils\\hkaRagdollUtils.cpp", 0x291);
                         hkOstream_dtor_aeed0(&stream.vtbl);

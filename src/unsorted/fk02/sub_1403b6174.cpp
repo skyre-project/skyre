@@ -5,6 +5,6 @@
 
 extern "C" void* TESFaction_dtor_b6190(TESFaction* self, unsigned int a2);  // 1403b6190
 
-extern "C" TESFaction* sub_1403b6174(TESFullName* self, unsigned int a2) {
-    return (TESFaction*)TESFaction_dtor_b6190(SKD_DERIVED(TESFaction, self), a2);
+extern "C" TESFaction* sub_1403b6174(TESFullName* self, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return (TESFaction*)TESFaction_dtor_b6190(SKD_DERIVED(TESFaction, self), deleteFlags);
 }

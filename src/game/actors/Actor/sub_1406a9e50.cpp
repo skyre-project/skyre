@@ -559,6 +559,7 @@ inline float len3(const float* v) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool sendEvent, bool ragdollInstant) {
     (void)damage;
     if (AI((char*)self)) AIProcess_SetKillQueued(AI((char*)self), nullptr);
@@ -726,8 +727,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 if (furnRef) TESObjectREFR_SetMarkerUsed(furnRef, AIProcess_GetFurnitureIndex(AI((char*)self)), (char*)self, 0, 1);
                 unsigned f = self->actorState1.lifeState;
                 if (f & 0x3c000) {
-                    unsigned s2 = f & 0x1e00000;
-                    if (s2 != 0xc00000 && s2 != 0x600000 && (char*)self != *(char**)TESObjectREFR_pPlayerRefr) self->StopInteractingQuick(1);
+                    unsigned lifeStateBits = f & 0x1e00000;
+                    if (lifeStateBits != 0xc00000 && lifeStateBits != 0x600000 && (char*)self != *(char**)TESObjectREFR_pPlayerRefr) self->StopInteractingQuick(1);
                 }
                 releaseRef(furnRef);
             }
@@ -879,8 +880,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 deathActionRan = 1;
                 deathTime = AnimationSystemUtils_GetAnimationMaxDuration(((Struct_1406a9e50_b_2*)a.b)->unk08);
             } else {
-                Struct_1406a9e50_g2* g2 = (Struct_1406a9e50_g2*)BGSDefaultObjectManager_func();
-                Opaque_1406a9e50_action2* action2 = (Opaque_1406a9e50_action2*)(g2->unkC1E ? (char*)g2->unk310 : nullptr);
+                Struct_1406a9e50_g2* defaultObjects = (Struct_1406a9e50_g2*)BGSDefaultObjectManager_func();
+                Opaque_1406a9e50_action2* action2 = (Opaque_1406a9e50_action2*)(defaultObjects->unkC1E ? (char*)defaultObjects->unk310 : nullptr);
                 ActionData b;
                 actionCtor(b, (char*)self, (char*)action2, tgt);
                 ((Struct_1406a9e50_b_2*)b.b)->unk58 = 0;
@@ -908,9 +909,9 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
     }
 
     {
-        unsigned h108 = self->myKiller;
+        unsigned killerHandle = self->myKiller;
         Struct_1406a9e50_killerRef* killerRef = nullptr;
-        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&h108, (char**)&killerRef);
+        BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&killerHandle, (char**)&killerRef);
         unsigned tmp;
         unsigned* ph = self->GetHandle(&tmp);
         Struct_1406a9e50_victimRef* victimRef = nullptr;
@@ -1042,8 +1043,8 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
                 char* furn;
                 unsigned char flag;
             } fa;
-            TESObjectCELL* p60 = (TESObjectCELL*)*(char**)&self->parentCell;
-            fa.furn = p60 ? (char*)p60->GetbhkWorld() : nullptr;
+            TESObjectCELL* cell = (TESObjectCELL*)*(char**)&self->parentCell;
+            fa.furn = cell ? (char*)cell->GetbhkWorld() : nullptr;
             fa.flag = 0;
             sub_1406b7e60((char*)holder, &fa);
             if (AI((char*)self)) {
@@ -1121,9 +1122,9 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
         float t = AIProcess_GetDeathForce(AI((char*)self));
         float ref = *(float*)fDeathForceCleared_Combat;
         if (t < ref || t > ref) {
-            float p4 = *(float*)fDeathForceSpellImpactMult;
+            float spellImpactScale = *(float*)fDeathForceSpellImpactMult;
             float* hitPos = AIProcess_GetDeathForceDirection(AI((char*)self));
-            self->DoWeaponKillForce((Actor*)killer, t, p4, hitPos, &self->data.location.x, true, nullptr);
+            self->DoWeaponKillForce((Actor*)killer, t, spellImpactScale, hitPos, &self->data.location.x, true, nullptr);
             AIProcess_ClearDeathForce(AI((char*)self));
             ((VoidIntFn)((const Actor_vtbl*)(vt((char*)self)))->AddChange)((char*)self, 4);
             goto story_event;
@@ -1135,11 +1136,11 @@ extern "C" void sub_1406a9e50(Actor* self, char* killer, float damage, bool send
             __m128 sc = sincosf_a8050(heading, heading, 0.0f);
             float a = _mm_cvtss_f32(sc);
             float b = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-            float c58 = *(float*)NiPoint3_UNIT_Y;
+            float unitX = *(float*)NiPoint3_UNIT_Y;
             float c5c = *(float*)g_BSCubeMapCamera_SetFace_float_4;
             z = *(float*)g_BSCubeMapCamera_SetFace_float_5;
-            y = c5c * b - a * c58;
-            x = a * c5c + c58 * b;
+            y = c5c * b - a * unitX;
+            x = a * c5c + unitX * b;
         } else {
             float k = *(float*)kFloat_69p99125;
             float v[3];

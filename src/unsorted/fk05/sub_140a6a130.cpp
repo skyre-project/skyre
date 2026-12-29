@@ -104,16 +104,16 @@ __forceinline void PushPair(DstArray* dst, const Pair& val) {
 
 }  // namespace
 
-extern "C" unsigned sub_140a6a130(SrcContainer* a1, DstArray* a2) {
-    for (unsigned i = 0; i < a1->count1; ++i) {
-        char* item = a1->arr1[i];
+extern "C" unsigned sub_140a6a130(SrcContainer* source /* src: GUESS (medium) */, DstArray* output /* src: GUESS (medium) */) {
+    for (unsigned i = 0; i < source->count1; ++i) {
+        char* item = source->arr1[i];
         Pair p(Obj40((const Rec*)(item + 0x48)), Obj24((const Rec*)(item + 0x78)));
-        PushPair(a2, p);
+        PushPair(output, p);
     }
-    for (unsigned i = 0; i < a1->count2; ++i) {
-        char* item = a1->arr2[i];
+    for (unsigned i = 0; i < source->count2; ++i) {
+        char* item = source->arr2[i];
         Pair p(Obj40((const Rec*)(item + 0x48)), Obj24((const Rec*)(item + 0x78)));
-        PushPair(a2, p);
+        PushPair(output, p);
     }
-    return a2->size;
+    return output->size;
 }

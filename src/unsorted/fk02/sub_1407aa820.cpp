@@ -3,6 +3,6 @@
 #include "types/MovementPlannerAgentWarp.h"
 #include "skd_derived.h"
 
-extern "C" MovementPlannerAgentWarp* sub_1407aa820(IMovementSetWarp* a1, char a2) {
-    return (MovementPlannerAgentWarp*)SKD_DERIVED(MovementPlannerAgentWarp, a1)->DeletingDtor(a2);
+extern "C" MovementPlannerAgentWarp* sub_1407aa820(IMovementSetWarp* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementPlannerAgentWarp*)SKD_DERIVED(MovementPlannerAgentWarp, subobject)->DeletingDtor(deleteFlags);
 }

@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderNonHDRBlur5.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderNonHDRBlur5* sub_1415079cc(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderNonHDRBlur5*)SKD_DERIVED(BSImagespaceShaderNonHDRBlur5, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderNonHDRBlur5* sub_1415079cc(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderNonHDRBlur5*)SKD_DERIVED(BSImagespaceShaderNonHDRBlur5, subobject)->DeletingDtor(deleteFlags);
 }

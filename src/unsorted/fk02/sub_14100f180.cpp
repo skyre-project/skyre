@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14100f180_a2) == 0x28, "Struct_14100f180_a2 layout")
 // Opaque_14100f180_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100f180_a2;
 
-extern "C" void sub_14100f180(void* a1, Opaque_14100f180_a2* a2) {
+extern "C" void sub_14100f180(void* a1, Opaque_14100f180_a2* object /* src: GUESS (low) */) {
     (void)a1;
-    _InterlockedIncrement((volatile long*)((Struct_14100f180_a2*)a2)->unk20);
+    _InterlockedIncrement((volatile long*)((Struct_14100f180_a2*)object)->unk20);
 }

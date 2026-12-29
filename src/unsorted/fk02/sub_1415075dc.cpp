@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISIBLensFlares.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISIBLensFlares* sub_1415075dc(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISIBLensFlares*)SKD_DERIVED(BSImagespaceShaderISIBLensFlares, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISIBLensFlares* sub_1415075dc(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISIBLensFlares*)SKD_DERIVED(BSImagespaceShaderISIBLensFlares, subobject)->DeletingDtor(deleteFlags);
 }

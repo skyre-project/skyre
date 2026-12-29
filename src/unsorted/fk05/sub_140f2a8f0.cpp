@@ -50,13 +50,13 @@ struct Int3 {
 
 }  // namespace
 
-extern "C" bool sub_140f2a8f0(Struct_140f2a8f0_a1* a1) {
-    float extA = a1->unk130;
-    float posB = a1->unkA8 - a1->unk9C;
-    float velB = a1->unkCC - a1->unkC0;
+extern "C" bool sub_140f2a8f0(Struct_140f2a8f0_a1* tracker /* src: GUESS (low) */) {
+    float extA = tracker->unk130;
+    float posB = tracker->unkA8 - tracker->unk9C;
+    float velB = tracker->unkCC - tracker->unkC0;
 
-    a1->unkB4 = posB;
-    a1->unkD8 = velB;
+    tracker->unkB4 = posB;
+    tracker->unkD8 = velB;
 
     Float3 fA;
     Int3 iA;
@@ -78,7 +78,7 @@ extern "C" bool sub_140f2a8f0(Struct_140f2a8f0_a1* a1) {
 
     Float3 fB;
     Int3 iB;
-    float minB = posB - a1->unk1D0;
+    float minB = posB - tracker->unk1D0;
 
     if (posB >= minB) {
         fB.z = posB;
@@ -105,30 +105,30 @@ extern "C" bool sub_140f2a8f0(Struct_140f2a8f0_a1* a1) {
     }
 
     if (fB.x > fA.z) {
-        if (velB * a1->unk24C + fB.x > fA.z) {
+        if (velB * tracker->unk24C + fB.x > fA.z) {
             return false;
         }
         float t = (fA.z - fB.x) / velB;
-        if (t > a1->unk250) {
-            a1->unk250 = t;
-            a1->unk218 = 0x200;
-            (*(Float3*)&a1->unk21C) = fA;
-            (*(Int3*)&a1->unk234) = iA;
-            (*(Float3*)&a1->unk228) = fB;
-            (*(Int3*)&a1->unk240) = iB;
+        if (t > tracker->unk250) {
+            tracker->unk250 = t;
+            tracker->unk218 = 0x200;
+            (*(Float3*)&tracker->unk21C) = fA;
+            (*(Int3*)&tracker->unk234) = iA;
+            (*(Float3*)&tracker->unk228) = fB;
+            (*(Int3*)&tracker->unk240) = iB;
         }
     } else if (fB.z < fA.x) {
-        if (velB * a1->unk24C + fB.z < fA.x) {
+        if (velB * tracker->unk24C + fB.z < fA.x) {
             return false;
         }
         float t = (fA.x - fB.z) / velB;
-        if (t > a1->unk250) {
-            a1->unk250 = t;
-            a1->unk218 = 0x200;
-            (*(Float3*)&a1->unk21C) = fA;
-            (*(Int3*)&a1->unk234) = iA;
-            (*(Float3*)&a1->unk228) = fB;
-            (*(Int3*)&a1->unk240) = iB;
+        if (t > tracker->unk250) {
+            tracker->unk250 = t;
+            tracker->unk218 = 0x200;
+            (*(Float3*)&tracker->unk21C) = fA;
+            (*(Int3*)&tracker->unk234) = iA;
+            (*(Float3*)&tracker->unk228) = fB;
+            (*(Int3*)&tracker->unk240) = iB;
         }
     }
 

@@ -87,17 +87,18 @@ struct Data128 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bad30() {
     Struct_1408bad30_rsi* rsi = (Struct_1408bad30_rsi*)&tls_slot_tls6a0;
-    Struct_1408bad30_v1* v1 = (Struct_1408bad30_v1*)((Struct_1408bad30_unk158*)rsi->unk00->unk158)->unk20;
+    Struct_1408bad30_v1* state = (Struct_1408bad30_v1*)((Struct_1408bad30_unk158*)rsi->unk00->unk158)->unk20;
 
     Struct_1408bad30_ptr* ptr = nullptr;
     unsigned handle;
-    if (v1->unkC8 != 0) {
-        ptr = v1->unkD0;
+    if (state->unkC8 != 0) {
+        ptr = state->unkD0;
         handle = 0;
     } else {
-        handle = v1->unk28;
+        handle = state->unk28;
     }
 
     HandlePair hp;

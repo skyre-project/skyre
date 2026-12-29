@@ -3,6 +3,6 @@
 #include "types/Explosion.h"
 #include "skd_derived.h"
 
-extern "C" Explosion* sub_1407e9c88(BSTEventSinkT<BSAnimationGraphEvent>* a1, char a2) {
-    return (Explosion*)SKD_DERIVED(Explosion, a1)->DeletingDtor(a2);
+extern "C" Explosion* sub_1407e9c88(BSTEventSinkT<BSAnimationGraphEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (Explosion*)SKD_DERIVED(Explosion, subobject)->DeletingDtor(deleteFlags);
 }

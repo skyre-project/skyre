@@ -49,7 +49,8 @@ __forceinline void SetFocusItem(void* item, bool focus) {
 
 }  // namespace
 
-extern "C" void sub_14161a9d0(UI_ScrollingList* self, int a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14161a9d0(UI_ScrollingList* self, int newIndex /* src: GUESS (low) */) {
     void** begin = ((void**)self->unkA0);
     void** end = ((void**)self->unkA8);
     size_t count = end - begin;
@@ -65,15 +66,15 @@ extern "C" void sub_14161a9d0(UI_ScrollingList* self, int a2) {
     }
 
     if (!self->unk9A) {
-        if (a2 != curIdx || clamped) {
+        if (newIndex != curIdx || clamped) {
             SetFocusItem((((void**)self->unkA0))[curIdx], false);
             uint8_t flag98 = self->unk98;
             if (!flag98) {
                 I_ScrollingList_SetItemComponentMode(&self->unkD0, (self->unk80), 0);
                 flag98 = self->unk98;
             }
-            self->unk80 = a2;
-            int rel = a2 - (self->unk78);
+            self->unk80 = newIndex;
+            int rel = newIndex - (self->unk78);
             int span = flag98 ? 5 : 1;
             self->unk7C = rel;
             if (rel < 0) {
@@ -89,8 +90,8 @@ extern "C" void sub_14161a9d0(UI_ScrollingList* self, int a2) {
                 self->unk7C = rel;
             }
             if (!flag98) {
-                self->unk78 = a2 - rel;
-                I_ScrollingList_SetItemComponentMode(&self->unkD0, a2, 1);
+                self->unk78 = newIndex - rel;
+                I_ScrollingList_SetItemComponentMode(&self->unkD0, newIndex, 1);
             }
             if (self->unk99) {
                 SetFocusItem((((void**)self->unkA0))[self->unk80], true);
@@ -101,40 +102,40 @@ extern "C" void sub_14161a9d0(UI_ScrollingList* self, int a2) {
             }
         }
     } else {
-        if (a2 != curIdx || clamped) {
+        if (newIndex != curIdx || clamped) {
             void** arr = ((void**)self->unkA0);
             int n = ((void**)self->unkA8) - arr;
             SetFocusItem(arr[curIdx], false);
             if (n > 5) {
-                if (a2 >= n) {
+                if (newIndex >= n) {
                     (*(int*)&self->unk78) -= n;
-                    a2 -= n;
+                    newIndex -= n;
                     size_t sz = ((void**)self->unkA8) - ((void**)self->unkA0);
                     float delta = (float)sz * self->unk58;
                     self->unk5C += delta;
                     self->unk60 += delta;
                     self->unk64 += delta;
                 }
-                if (a2 < 0) {
+                if (newIndex < 0) {
                 wrap_neg:
                     (*(int*)&self->unk78) += n;
-                    a2 += n;
+                    newIndex += n;
                     size_t sz = ((void**)self->unkA8) - ((void**)self->unkA0);
                     float delta = (float)sz * self->unk58;
                     self->unk5C -= delta;
-                    float v60 = self->unk60 - delta;
+                    float offsetBase = self->unk60 - delta;
                     self->unk64 -= delta;
-                    self->unk60 = v60;
+                    self->unk60 = offsetBase;
                 }
             } else {
-                if (a2 >= n) {
+                if (newIndex >= n) {
                     if (self->unk98) {
-                        a2 = n - 1;
+                        newIndex = n - 1;
                         self->unk78 = 0;
-                        self->unk7C = a2;
+                        self->unk7C = newIndex;
                     } else {
                         (*(int*)&self->unk78) -= n;
-                        a2 -= n;
+                        newIndex -= n;
                         size_t sz = ((void**)self->unkA8) - ((void**)self->unkA0);
                         float delta = (float)sz * self->unk58;
                         self->unk5C += delta;
@@ -142,10 +143,10 @@ extern "C" void sub_14161a9d0(UI_ScrollingList* self, int a2) {
                         self->unk64 += delta;
                     }
                 }
-                if (a2 < 0) {
+                if (newIndex < 0) {
                     if (!self->unk98)
                         goto wrap_neg;
-                    a2 = 0;
+                    newIndex = 0;
                     *(uint64_t*)&self->unk78 = 0;
                 }
             }
@@ -157,20 +158,20 @@ extern "C" void sub_14161a9d0(UI_ScrollingList* self, int a2) {
                 I_ScrollingList_SetItemComponentMode(&self->unkD0, (self->unk80), 0);
                 flag98 = self->unk98;
             }
-            self->unk80 = a2;
+            self->unk80 = newIndex;
             if (!flag98) {
-                I_ScrollingList_SetItemComponentMode(&self->unkD0, a2, 1);
-                a2 = self->unk80;
+                I_ScrollingList_SetItemComponentMode(&self->unkD0, newIndex, 1);
+                newIndex = self->unk80;
             }
             if (self->unk99) {
-                SetFocusItem((((void**)self->unkA0))[a2], true);
-                a2 = self->unk80;
+                SetFocusItem((((void**)self->unkA0))[newIndex], true);
+                newIndex = self->unk80;
             }
             float step = self->unk58;
             float basePos = self->unk90;
-            float pos = (float)a2 * step + self->unk64 + basePos;
+            float pos = (float)newIndex * step + self->unk64 + basePos;
             if (pos <= 0.0f) {
-                int idx = self->unk98 ? (a2 - 1) : ((self->unk78) - 1);
+                int idx = self->unk98 ? (newIndex - 1) : ((self->unk78) - 1);
                 float target = basePos - (float)idx * step;
                 StartInterp((Interp*)(&self->unk5C), target, 0.25f);
             }

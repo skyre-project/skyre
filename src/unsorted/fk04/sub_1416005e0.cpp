@@ -14,10 +14,10 @@ struct Struct_1416005e0_a3 {
 };
 static_assert(sizeof(Struct_1416005e0_a3) == 0x18, "Struct_1416005e0_a3 layout");
 }
-extern "C" unsigned int sub_1416005e0(LoadOrderEntry* loadOrderEntry, const float* a2, Struct_1416005e0_a3* out /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_1416005e0(LoadOrderEntry* loadOrderEntry, const float* point /* src: GUESS (medium) */, Struct_1416005e0_a3* out /* src: GUESS (medium) */) {
     UIDisplayNode* parent = loadOrderEntry->button3;
-    float x = a2[0];
-    float y = a2[1];
+    float x = point[0];
+    float y = point[1];
     while (parent) {
         x -= parent->offsetX;
         y -= parent->offsetY;

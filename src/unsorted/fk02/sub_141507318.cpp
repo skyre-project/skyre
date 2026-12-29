@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderDoubleVision.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderDoubleVision* sub_141507318(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderDoubleVision*)SKD_DERIVED(BSImagespaceShaderDoubleVision, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderDoubleVision* sub_141507318(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderDoubleVision*)SKD_DERIVED(BSImagespaceShaderDoubleVision, subobject)->DeletingDtor(deleteFlags);
 }

@@ -22,8 +22,8 @@ struct Struct_140c5b120_p {
 static_assert(sizeof(Struct_140c5b120_p) == 0x10, "Struct_140c5b120_p layout");
 }
 
-extern "C" void sub_140c5b120(Struct_140c5b120_a1* a1) {
-    Struct_140c5b120_p* p = (Struct_140c5b120_p*)a1->unk00;
+extern "C" void sub_140c5b120(Struct_140c5b120_a1* owner /* src: GUESS (medium) */) {
+    Struct_140c5b120_p* p = (Struct_140c5b120_p*)owner->unk00;
     if (p) {
         --p->unk0A;
         if (--p->unk0C == 0) {

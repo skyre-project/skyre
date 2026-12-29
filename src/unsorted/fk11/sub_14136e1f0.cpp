@@ -229,73 +229,74 @@ struct TempPriceStr {
 
 }  // namespace
 
-extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* a1, Struct_14136e1f0_a2* a2) {
-    char* v3 = (char*)&a1->unk21FB8;
-    JsonWriter_BeginObject(v3);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* owner /* src: GUESS (medium) */, Struct_14136e1f0_a2* entry /* src: GUESS (medium) */) {
+    char* writer = (char*)&owner->unk21FB8;
+    JsonWriter_BeginObject(writer);
 
-    if (a2->unk68) {
-        char* s = (char*)a2->unk08;
-        if ((char*)a2->unk18 == s)
-            s = (char*)&a2->unk28;
-        JsonWriter_WriteTextMember(v3, "title", s);
+    if (entry->unk68) {
+        char* s = (char*)entry->unk08;
+        if ((char*)entry->unk18 == s)
+            s = (char*)&entry->unk28;
+        JsonWriter_WriteTextMember(writer, "title", s);
     }
 
-    if (a2->unk190) {
-        char* s = (char*)a2->unk70;
-        if ((char*)a2->unk80 == s)
-            s = (char*)&a2->unk90;
-        JsonWriter_WriteTextMember(v3, "description", s);
+    if (entry->unk190) {
+        char* s = (char*)entry->unk70;
+        if ((char*)entry->unk80 == s)
+            s = (char*)&entry->unk90;
+        JsonWriter_WriteTextMember(writer, "description", s);
     }
 
-    if (a2->unk2B8) {
-        char* s = (char*)a2->unk198;
-        if ((char*)a2->unk1A8 == s)
-            s = (char*)&a2->unk1B8;
-        JsonWriter_WriteTextMember(v3, "overview", s);
+    if (entry->unk2B8) {
+        char* s = (char*)entry->unk198;
+        if ((char*)entry->unk1A8 == s)
+            s = (char*)&entry->unk1B8;
+        JsonWriter_WriteTextMember(writer, "overview", s);
     }
 
-    if (a2->unk320) {
-        char* s = (char*)a2->unk2C0;
-        if ((char*)a2->unk2D0 == s)
-            s = (char*)&a2->unk2E0;
-        JsonWriter_WriteTextMember(v3, "content_type", s);
+    if (entry->unk320) {
+        char* s = (char*)entry->unk2C0;
+        if ((char*)entry->unk2D0 == s)
+            s = (char*)&entry->unk2E0;
+        JsonWriter_WriteTextMember(writer, "content_type", s);
     }
 
-    if (a2->unk448) {
-        char* s = (char*)a2->unk328;
-        if ((char*)a2->unk338 == s)
-            s = (char*)&a2->unk348;
-        JsonWriter_WriteKeyAndText(v3, "custom_data", s);
+    if (entry->unk448) {
+        char* s = (char*)entry->unk328;
+        if ((char*)entry->unk338 == s)
+            s = (char*)&entry->unk348;
+        JsonWriter_WriteKeyAndText(writer, "custom_data", s);
     }
 
-    Struct_14136e1f0_hw* hw = (Struct_14136e1f0_hw*)&a2->unkA60;
+    Struct_14136e1f0_hw* hw = (Struct_14136e1f0_hw*)&entry->unkA60;
     if (hw->unk68) {
-        JsonWriter_BeginArray_Named(v3, "hardware_platforms");
+        JsonWriter_BeginArray_Named(writer, "hardware_platforms");
         uint64_t* it = *(uint64_t**)hw;
         if (it == (uint64_t*)hw->unk08)
             it = &((Struct_14136e1f0_hw_2*)hw)->unk20;
         for (; it != (uint64_t*)bnet_SmallVector_end_6d5c0(hw); ++it) {
             const char* name = GetPlatformName_d2850(*it);
-            JsonWriter_WriteString((__int64*)v3, name);
+            JsonWriter_WriteString((__int64*)writer, name);
         }
-        JsonWriter_EndArray((long long*)v3);
+        JsonWriter_EndArray((long long*)writer);
     }
 
-    Struct_14136e1f0_cats* cats = (Struct_14136e1f0_cats*)&a2->unk8B8;
+    Struct_14136e1f0_cats* cats = (Struct_14136e1f0_cats*)&entry->unk8B8;
     if (cats->unk1A0) {
-        JsonWriter_BeginArray_Named(v3, "categories");
+        JsonWriter_BeginArray_Named(writer, "categories");
         char* it = *(char**)cats;
         if (it == cats->unk08)
             it = (char*)((Struct_14136e1f0_cats_2*)cats)->unk20;
         for (; it != (char*)bnet_SmallVector_end_50c70(cats); it += 0x60) {
-            JsonWriter_WriteString((__int64*)v3, it + 0x10);
+            JsonWriter_WriteString((__int64*)writer, it + 0x10);
         }
-        JsonWriter_EndArray((long long*)v3);
+        JsonWriter_EndArray((long long*)writer);
     }
 
-    Struct_14136e1f0_dlc* dlc = (Struct_14136e1f0_dlc*)&a2->unk4C8;
+    Struct_14136e1f0_dlc* dlc = (Struct_14136e1f0_dlc*)&entry->unk4C8;
     if (dlc->unk2A0) {
-        JsonWriter_BeginArray_Named(v3, "required_dlc");
+        JsonWriter_BeginArray_Named(writer, "required_dlc");
         char* it = *(char**)dlc;
         if (it == dlc->unk08)
             it = (char*)((Struct_14136e1f0_cats_2*)dlc)->unk20;
@@ -303,14 +304,14 @@ extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* a1, Struct_14136e1f0_a2* a2) 
             const char* s = *(const char**)it;
             if (*(const char**)(it + 0x10) == s)
                 s = it + 0x20;
-            JsonWriter_WriteString((__int64*)v3, s);
+            JsonWriter_WriteString((__int64*)writer, s);
         }
-        JsonWriter_EndArray((long long*)v3);
+        JsonWriter_EndArray((long long*)writer);
     }
 
-    Struct_14136e1f0_mods* mods = (Struct_14136e1f0_mods*)&a2->unk770;
+    Struct_14136e1f0_mods* mods = (Struct_14136e1f0_mods*)&entry->unk770;
     if (mods->unk140) {
-        JsonWriter_BeginArray_Named(v3, "required_mods");
+        JsonWriter_BeginArray_Named(writer, "required_mods");
         char* it = *(char**)mods;
         if (it == mods->unk08)
             it = (char*)((Struct_14136e1f0_cats_2*)mods)->unk20;
@@ -318,42 +319,42 @@ extern "C" void sub_14136e1f0(Struct_14136e1f0_a1* a1, Struct_14136e1f0_a2* a2) 
             const char* s = *(const char**)it;
             if (*(const char**)(it + 0x10) == s)
                 s = it + 0x20;
-            JsonWriter_WriteString((__int64*)v3, s);
+            JsonWriter_WriteString((__int64*)writer, s);
         }
-        JsonWriter_EndArray((long long*)v3);
+        JsonWriter_EndArray((long long*)writer);
     }
 
-    if (a2->unk454) {
-        const char* loc = bnet_GetLanguageTag_Thunk(a2->unk450);
-        JsonWriter_WriteTextMember(v3, "default_locale", (void*)loc);
+    if (entry->unk454) {
+        const char* loc = bnet_GetLanguageTag_Thunk(entry->unk450);
+        JsonWriter_WriteTextMember(writer, "default_locale", (void*)loc);
     }
 
-    Struct_14136e1f0_sup* sup = (Struct_14136e1f0_sup*)&a2->unk458;
+    Struct_14136e1f0_sup* sup = (Struct_14136e1f0_sup*)&entry->unk458;
     if (sup->unk68) {
         LocaleVec vec(((char*)sup));
-        JsonWriter_BeginArray_Named(v3, "supported_locales");
+        JsonWriter_BeginArray_Named(writer, "supported_locales");
         char* it = vec.inline_buf;
         if (vec.p0 != vec.p1)
             it = vec.p0;
         for (; it != BSTSmallArray_GetEnd(&vec); it += 4) {
             const char* loc = bnet_GetLanguageTag_Thunk(*(uint32_t*)it);
-            JsonWriter_WriteString((__int64*)v3, loc);
+            JsonWriter_WriteString((__int64*)writer, loc);
         }
-        JsonWriter_EndArray((long long*)v3);
+        JsonWriter_EndArray((long long*)writer);
     }
 
-    JsonWriter_WriteMember_6cb90(v3, "beta", (const unsigned char*)&a2->unkAD0);
-    JsonWriter_WriteMember_6cb90(v3, "maintenance", (const unsigned char*)&a2->unkAD2);
+    JsonWriter_WriteMember_6cb90(writer, "beta", (const unsigned char*)&entry->unkAD0);
+    JsonWriter_WriteMember_6cb90(writer, "maintenance", (const unsigned char*)&entry->unkAD2);
 
-    if (a2->unkAE0) {
-        JsonWriter_BeginMember(v3);
-        JsonWriter_WriteKey(v3, "author_price");
-        TempPriceStr tmp(a2->unkAD8);
+    if (entry->unkAE0) {
+        JsonWriter_BeginMember(writer);
+        JsonWriter_WriteKey(writer, "author_price");
+        TempPriceStr tmp(entry->unkAD8);
         const char* s = (const char*)tmp.p0;
         if (tmp.p2 == tmp.p0)
             s = tmp.buf;
-        FixedString_Append_8b8d0((Buf*)v3, s);
+        FixedString_Append_8b8d0((Buf*)writer, s);
     }
 
-    JsonWriter_EndObject((Q*)v3);
+    JsonWriter_EndObject((Q*)writer);
 }

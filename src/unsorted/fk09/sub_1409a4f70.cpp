@@ -74,12 +74,12 @@ struct InputObj {
 
 }  // namespace
 
-extern "C" uint64_t sub_1409a4f70(InputObj* a1, u64 a2) {
+extern "C" uint64_t sub_1409a4f70(InputObj* source /* src: GUESS (medium) */, u64 a2) {
     LocalArray arr;
     char tmpSwap[16];
 
-    for (uint32_t i = 0; i < a1->count; ++i) {
-        uint64_t* items = a1->items;
+    for (uint32_t i = 0; i < source->count; ++i) {
+        uint64_t* items = source->items;
         uint32_t found = 0xFFFFFFFF;
         uint32_t idx = 0;
         uint32_t sz = arr.size;

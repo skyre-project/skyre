@@ -1,7 +1,7 @@
-// name: WaitForHandleInfinite  // src: GUESS (confidence: medium) (single WaitForSingleObject*a1, INFINITE wrapper; caller is a thread-pool completion wait)
-// sub_140c03c10 — waits indefinitely on the event/handle stored at *a1 (WaitForSingleObject)
+// name: WaitForHandleInfinite  // src: GUESS (confidence: medium) (single WaitForSingleObject*handleRef, INFINITE wrapper; caller is a thread-pool completion wait)
+// sub_140c03c10 — waits indefinitely on the event/handle stored at *handleRef (WaitForSingleObject)
 #include <windows.h>
 
-extern "C" DWORD sub_140c03c10(HANDLE* a1) {
-    return WaitForSingleObject(*a1, INFINITE);
+extern "C" DWORD sub_140c03c10(HANDLE* handleRef /* src: GUESS (medium) */) {
+    return WaitForSingleObject(*handleRef, INFINITE);
 }

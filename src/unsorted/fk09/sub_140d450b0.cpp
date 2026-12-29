@@ -26,13 +26,13 @@ static_assert(sizeof(Struct_140d450b0_p) == 0x10, "Struct_140d450b0_p layout");
 }
 extern "C" void* GHashSetBase_setRawCapacity_55800(void* a1, void* a2, unsigned long long a3);  // 140d55800
 
-extern "C" void* sub_140d450b0(Struct_140d450b0_a1* a1, Opaque_140d450b0_a2* a2) {
-    Struct_140d450b0_p* p = a1->unk00;
+extern "C" void* sub_140d450b0(Struct_140d450b0_a1* hashSet /* src: GUESS (medium) */, Opaque_140d450b0_a2* allocator /* src: GUESS (medium) */) {
+    Struct_140d450b0_p* p = hashSet->unk00;
     if (!p)
-        return GHashSetBase_setRawCapacity_55800(a1, a2, 8);
+        return GHashSetBase_setRawCapacity_55800(hashSet, allocator, 8);
     unsigned long long mask = p->unk08;
     unsigned long long count = p->unk00;
     if (5 * count <= 4 * mask + 4)
         return (void*)count;
-    return GHashSetBase_setRawCapacity_55800(a1, a2, 2 * mask + 2);
+    return GHashSetBase_setRawCapacity_55800(hashSet, allocator, 2 * mask + 2);
 }

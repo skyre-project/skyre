@@ -3,6 +3,6 @@
 #include "types/NonActorMagicCaster.h"
 #include "skd_derived.h"
 
-extern "C" NonActorMagicCaster* sub_1405d97c0(MagicCaster* a1, char a2) {
-    return (NonActorMagicCaster*)SKD_DERIVED(NonActorMagicCaster, a1)->DeletingDtor(a2);
+extern "C" NonActorMagicCaster* sub_1405d97c0(MagicCaster* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (NonActorMagicCaster*)SKD_DERIVED(NonActorMagicCaster, subobject)->DeletingDtor(deleteFlags);
 }

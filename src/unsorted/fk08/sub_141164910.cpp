@@ -27,44 +27,45 @@ __forceinline __m128 Dot3Splat(__m128 a, __m128 b) {
 }
 }  // namespace
 
-extern "C" int sub_141164910(const __m128* a1, const __m128* a2, float a3) {
-    __m128 p0 = a2[0];
-    __m128 p1 = a2[1];
-    __m128 p2 = a2[2];
-    __m128 p3 = a2[3];
-    __m128 q = a1[0];
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_141164910(const __m128* queryPoint /* src: GUESS (low) */, const __m128* quadVerts /* src: GUESS (low) */, float epsilon /* src: GUESS (low) */) {
+    __m128 quadA = quadVerts[0];
+    __m128 quadB = quadVerts[1];
+    __m128 quadC = quadVerts[2];
+    __m128 quadD = quadVerts[3];
+    __m128 q = queryPoint[0];
 
-    __m128 e21 = _mm_sub_ps(p2, p1);
-    __m128 e02 = _mm_sub_ps(p0, p2);
-    __m128 e10 = _mm_sub_ps(p1, p0);
+    __m128 edgeCB = _mm_sub_ps(quadC, quadB);
+    __m128 edgeAC = _mm_sub_ps(quadA, quadC);
+    __m128 edgeBA = _mm_sub_ps(quadB, quadA);
 
-    __m128 d31 = _mm_sub_ps(p3, p1);
-    __m128 d30 = _mm_sub_ps(p3, p0);
-    __m128 d32 = _mm_sub_ps(p3, p2);
+    __m128 diagDB = _mm_sub_ps(quadD, quadB);
+    __m128 diagDA = _mm_sub_ps(quadD, quadA);
+    __m128 diagDC = _mm_sub_ps(quadD, quadC);
 
-    __m128 q3 = _mm_sub_ps(q, p3);
+    __m128 queryOffset = _mm_sub_ps(q, quadD);
 
     __m128 n[3];
-    n[0] = Cross3(d31, e21);
-    __m128 n1 = Cross3(d32, e02);
-    n[1] = n1;
-    __m128 n2 = Cross3(d30, e10);
-    n[2] = n2;
+    n[0] = Cross3(diagDB, edgeCB);
+    __m128 normalB = Cross3(diagDC, edgeAC);
+    n[1] = normalB;
+    __m128 normalC = Cross3(diagDA, edgeBA);
+    n[2] = normalC;
 
-    __m128 s = _mm_set1_ps(a3);
-    __m128 sq3 = _mm_mul_ps(q3, s);
+    __m128 s = _mm_set1_ps(epsilon);
+    __m128 scaledOffset = _mm_mul_ps(queryOffset, s);
 
-    __m128 t0 = _mm_unpacklo_ps(n[0], n1);
-    __m128 t1 = _mm_unpackhi_ps(n[0], n1);
-    __m128 col0 = _mm_movelh_ps(t0, n2);
-    __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, t0), n2, 0xD4);
-    __m128 col2 = _mm_shuffle_ps(t1, n2, 0xE4);
+    __m128 rowsLowA = _mm_unpacklo_ps(n[0], normalB);
+    __m128 rowsHighA = _mm_unpackhi_ps(n[0], normalB);
+    __m128 col0 = _mm_movelh_ps(rowsLowA, normalC);
+    __m128 col1 = _mm_shuffle_ps(_mm_movehl_ps(col0, rowsLowA), normalC, 0xD4);
+    __m128 col2 = _mm_shuffle_ps(rowsHighA, normalC, 0xE4);
 
     __m128 dots = _mm_add_ps(
         _mm_add_ps(
-            _mm_mul_ps(col1, _mm_shuffle_ps(sq3, sq3, 0x55)),
-            _mm_mul_ps(_mm_shuffle_ps(sq3, sq3, 0x00), col0)),
-        _mm_mul_ps(col2, _mm_shuffle_ps(sq3, sq3, 0xAA)));
+            _mm_mul_ps(col1, _mm_shuffle_ps(scaledOffset, scaledOffset, 0x55)),
+            _mm_mul_ps(_mm_shuffle_ps(scaledOffset, scaledOffset, 0x00), col0)),
+        _mm_mul_ps(col2, _mm_shuffle_ps(scaledOffset, scaledOffset, 0xAA)));
 
     __m128 absDots = _mm_and_ps(dots, kMask_AllA_copy2);
     __m128 sqDots = _mm_mul_ps(absDots, dots);
@@ -118,11 +119,11 @@ extern "C" int sub_141164910(const __m128* a1, const __m128* a2, float a3) {
         int idxNextNext = 2;
         for (int k = 0; k < 3; ++k) {
             if (dists.m128_f32[idxB] >= 0.0f && dists.m128_f32[idxNext] >= 0.0f) {
-                __m128 base = a2[idxPrev];
-                __m128 vA = _mm_sub_ps(a2[idxA], base);
-                __m128 vB = _mm_sub_ps(a2[idxB], base);
+                __m128 base = quadVerts[idxPrev];
+                __m128 vA = _mm_sub_ps(quadVerts[idxA], base);
+                __m128 vB = _mm_sub_ps(quadVerts[idxB], base);
                 __m128 vQ = _mm_sub_ps(q, base);
-                __m128 vP3 = _mm_sub_ps(p3, base);
+                __m128 vP3 = _mm_sub_ps(quadD, base);
 
                 __m128 dQB = Dot3Splat(vQ, vB);
                 __m128 dQA = Dot3Splat(vQ, vA);

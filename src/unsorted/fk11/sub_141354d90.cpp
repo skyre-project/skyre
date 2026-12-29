@@ -110,9 +110,9 @@ struct TempRec {
 
 }  // namespace
 
-extern "C" __int64 sub_141354d90(Struct_141354d90_a1* a1, Struct_141354d90_a2* a2) {
+extern "C" __int64 sub_141354d90(Struct_141354d90_a1* client /* src: GUESS (medium) */, Struct_141354d90_a2* reply /* src: GUESS (medium) */) {
     long long span[2];
-    Struct_141354d90_s* s = (Struct_141354d90_s*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_141354d90_s* s = (Struct_141354d90_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr512 str;
     const char* p = (const char*)s->unk00;
@@ -146,9 +146,9 @@ extern "C" __int64 sub_141354d90(Struct_141354d90_a1* a1, Struct_141354d90_a2* a
         }
     }
 
-    TempRec tmp(a2->unk0C, a2->unk10, str);
+    TempRec tmp(reply->unk0C, reply->unk10, str);
 
-    Struct_141354d90_dst* dst = (Struct_141354d90_dst*)a1->unk23028;
+    Struct_141354d90_dst* dst = (Struct_141354d90_dst*)client->unk23028;
     dst->unk98 = tmp.f0;
     dst->unk9C = tmp.f4;
 
@@ -162,8 +162,8 @@ extern "C" __int64 sub_141354d90(Struct_141354d90_a1* a1, Struct_141354d90_a2* a
     dst->unk2C0 = 0;
     FixedString_Append_8baf0(&dst->unk2B0, tmp.s2.buf, tmp.s2.len);
 
-    Struct_141354d90_vtbl* vtbl = (Struct_141354d90_vtbl*)*(char**)a1;
+    Struct_141354d90_vtbl* vtbl = (Struct_141354d90_vtbl*)*(char**)client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

@@ -31,27 +31,27 @@ struct Heap {
 };
 }  // namespace
 
-extern "C" void sub_140e2cd90(Struct_140e2cd90_a1* a1, uint64_t a2, u64 a3, int a4) {
-    Opaque_140e2cd90_oldPtr* oldPtr = (Opaque_140e2cd90_oldPtr*)a1->unk00;
-    if (a3 == 0) {
+extern "C" void sub_140e2cd90(Struct_140e2cd90_a1* buffer /* src: GUESS (medium) */, uint64_t a2, u64 newCount /* src: GUESS (medium) */, int allocFlags /* src: GUESS (medium) */) {
+    Opaque_140e2cd90_oldPtr* oldPtr = (Opaque_140e2cd90_oldPtr*)buffer->unk00;
+    if (newCount == 0) {
         if (oldPtr) {
             Heap* heap = (Heap*)GMemory_pGlobalHeap;
             heap->vtbl->Free(heap, oldPtr);
-            a1->unk00 = 0;
+            buffer->unk00 = 0;
         }
-        a1->unk10 = 0;
+        buffer->unk10 = 0;
     } else {
         Heap* heap = (Heap*)GMemory_pGlobalHeap;
-        uint64_t cap = (a3 + 3) & ~3ULL;
+        uint64_t cap = (newCount + 3) & ~3ULL;
         size_t byteSize = cap * 0x30;
         void* newPtr;
         if (oldPtr) {
             newPtr = heap->vtbl->Realloc(heap, oldPtr, byteSize);
         } else {
-            a4 = 2;
-            newPtr = heap->vtbl->Alloc(heap, byteSize, &a4);
+            allocFlags = 2;
+            newPtr = heap->vtbl->Alloc(heap, byteSize, &allocFlags);
         }
-        a1->unk00 = (uint64_t)newPtr;
-        a1->unk10 = cap;
+        buffer->unk00 = (uint64_t)newPtr;
+        buffer->unk10 = cap;
     }
 }

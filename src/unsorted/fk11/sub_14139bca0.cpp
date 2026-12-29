@@ -72,32 +72,32 @@ struct ElemDeleter {
 };
 }
 
-extern "C" char* sub_14139bca0(Struct_14139bca0_a1_el* a1, char* a2, char* a3) {
-    char* first = (char*)*(unsigned long long*)&a1->unk00;
-    char* last = (char*)(((Struct_14139bca0_a1_2*)a1)->unk08);
+extern "C" char* sub_14139bca0(Struct_14139bca0_a1_el* list /* src: GUESS (low) */, char* rangeStart /* src: GUESS (low) */, char* rangeEnd /* src: GUESS (low) */) {
+    char* first = (char*)*(unsigned long long*)&list->unk00;
+    char* last = (char*)(((Struct_14139bca0_a1_2*)list)->unk08);
     if (first != last) {
-        size_t count = (((Struct_14139bca0_a1_2*)a1)->unk18);
+        size_t count = (((Struct_14139bca0_a1_2*)list)->unk18);
         char* inlineBuf;
         char* base;
         if (count != 0) {
-            inlineBuf = (char*)((uint64_t*)a1 + 4);
+            inlineBuf = (char*)((uint64_t*)list + 4);
             base = first;
         } else {
-            base = (char*)((uint64_t*)a1 + 4);
+            base = (char*)((uint64_t*)list + 4);
             inlineBuf = base;
         }
-        char* endPos = first + ((a3 - base) & ~31ULL);
+        char* endPos = first + ((rangeEnd - base) & ~31ULL);
         char* startBase = inlineBuf;
         if (count != 0) {
             startBase = first;
         }
-        char* startPos = first + ((a2 - startBase) & ~31ULL);
+        char* startPos = first + ((rangeStart - startBase) & ~31ULL);
         if (startPos != endPos) {
             last = (char*)std_Move(endPos, last, startPos);
-            std_Destroy_range_0x20(a1, last, (void**)(((Struct_14139bca0_a1_2*)a1)->unk08));
-            (((Struct_14139bca0_a1_2*)a1)->unk08) = (uint64_t)last;
-            count = (((Struct_14139bca0_a1_2*)a1)->unk18);
-            first = (char*)*(unsigned long long*)&a1->unk00;
+            std_Destroy_range_0x20(list, last, (void**)(((Struct_14139bca0_a1_2*)list)->unk08));
+            (((Struct_14139bca0_a1_2*)list)->unk08) = (uint64_t)last;
+            count = (((Struct_14139bca0_a1_2*)list)->unk18);
+            first = (char*)*(unsigned long long*)&list->unk00;
         }
         char* resBase;
         if (count != 0) {
@@ -108,31 +108,31 @@ extern "C" char* sub_14139bca0(Struct_14139bca0_a1_el* a1, char* a2, char* a3) {
         } else {
             resBase = inlineBuf;
         }
-        (((Struct_14139bca0_a1_2*)a1)->unk18) = (last - first) >> 5;
+        (((Struct_14139bca0_a1_2*)list)->unk18) = (last - first) >> 5;
         return resBase + ((startPos - first) & ~31ULL);
     }
 
-    char* inlineStart = (char*)((uint64_t*)a1 + 4);
-    char* pos = (char*)a1[(((a2 - inlineStart) >> 5) + 1)].unk00;
-    if (a2 == inlineStart && a3 == (char*)a1[(((Struct_14139bca0_a1_2*)a1)->unk18) + 1].unk00) {
-        bnet_SmallVector_DestroyInline30_93de0(a1);
-        (((Struct_14139bca0_a1_2*)a1)->unk18) = 0;
-    } else if (a2 != a3) {
-        int64_t eraseCount = (a3 - a2) >> 5;
+    char* inlineStart = (char*)((uint64_t*)list + 4);
+    char* pos = (char*)list[(((rangeStart - inlineStart) >> 5) + 1)].unk00;
+    if (rangeStart == inlineStart && rangeEnd == (char*)list[(((Struct_14139bca0_a1_2*)list)->unk18) + 1].unk00) {
+        bnet_SmallVector_DestroyInline30_93de0(list);
+        (((Struct_14139bca0_a1_2*)list)->unk18) = 0;
+    } else if (rangeStart != rangeEnd) {
+        int64_t eraseCount = (rangeEnd - rangeStart) >> 5;
         Opaque_14139bca0_newEnd* newEnd = (Opaque_14139bca0_newEnd*)std_Move(
             pos + (eraseCount << 5),
-            a1[(((Struct_14139bca0_a1_2*)a1)->unk18) + 1].unk00,
+            list[(((Struct_14139bca0_a1_2*)list)->unk18) + 1].unk00,
             pos);
-        uint64_t count = (((Struct_14139bca0_a1_2*)a1)->unk18);
-        if ((char*)newEnd != (char*)a1[count + 1].unk00) {
+        uint64_t count = (((Struct_14139bca0_a1_2*)list)->unk18);
+        if ((char*)newEnd != (char*)list[count + 1].unk00) {
             ElemDeleter* cur = (ElemDeleter*)((Struct_14139bca0_newEnd*)newEnd)->unk10;
             do {
                 cur->destroy();
                 cur = (ElemDeleter*)((Struct_14139bca0_cur*)cur)->unk20;
-                count = (((Struct_14139bca0_a1_2*)a1)->unk18);
-            } while ((char*)cur != (char*)a1 + (count << 5) + 0x30);
+                count = (((Struct_14139bca0_a1_2*)list)->unk18);
+            } while ((char*)cur != (char*)list + (count << 5) + 0x30);
         }
-        (((Struct_14139bca0_a1_2*)a1)->unk18) = count - eraseCount;
+        (((Struct_14139bca0_a1_2*)list)->unk18) = count - eraseCount;
     }
     return pos;
 }

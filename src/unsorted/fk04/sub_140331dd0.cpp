@@ -39,18 +39,18 @@ struct RefGuard {
 };
 }  // namespace
 
-extern "C" bool sub_140331dd0(TESObjectREFR* reference, char* furniture /* src: GUESS (medium) */, void* param2 /* src: GUESS (medium) */, double* a4) {
+extern "C" bool sub_140331dd0(TESObjectREFR* reference, char* furniture /* src: GUESS (medium) */, void* param2 /* src: GUESS (medium) */, double* result /* src: GUESS (medium) */) {
     (void)param2;
     unsigned h = 0;
-    *a4 = 0.0;
+    *result = 0.0;
 
     Struct_140331dd0_actor* actor = (Struct_140331dd0_actor*)((reference && (unsigned char)((char*)reference)[0x1A] == 0x3E) ? ((char*)reference) : nullptr);
     if (actor ? (RefGuard(AIProcess_GetOccupiedFurniture((AIProcess*)actor->unkF8, &h)).p == furniture) : false) {
-        *a4 = 1.0;
+        *result = 1.0;
     }
 
     if (tls_byte_600) {
-        ConsoleLog_PrintLine(g_pConsoleLog, "IsCurrentFurnitureRef>> %0.2f", *a4);
+        ConsoleLog_PrintLine(g_pConsoleLog, "IsCurrentFurnitureRef>> %0.2f", *result);
     }
     return true;
 }

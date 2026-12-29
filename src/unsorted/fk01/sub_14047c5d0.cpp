@@ -83,10 +83,10 @@ struct Functor {
 
 }  // namespace
 
-extern "C" int sub_14047c5d0(HandleArray* a1, ScrapArray** a2) {
-    unsigned count = a1->size;
+extern "C" int sub_14047c5d0(HandleArray* handleList /* src: GUESS (medium) */, ScrapArray** scrapList /* src: GUESS (medium) */) {
+    unsigned count = handleList->size;
     if (count) {
-        unsigned* it = a1->data;
+        unsigned* it = handleList->data;
         unsigned* end = it + count;
         if (it != end) {
             do {
@@ -97,7 +97,7 @@ extern "C" int sub_14047c5d0(HandleArray* a1, ScrapArray** a2) {
                 ref.p = p;
                 if (p) {
                     Entry item(Pathing_pInstance, p);
-                    ScrapArray* arr = *a2;
+                    ScrapArray* arr = *scrapList;
                     unsigned idx;
                     {
                         Functor fn(arr);
@@ -109,7 +109,7 @@ extern "C" int sub_14047c5d0(HandleArray* a1, ScrapArray** a2) {
                             BSPathingLocation_ctor_b6600(dst, &item);
                         }
                     }
-                    ScrapArray* arr2 = *a2;
+                    ScrapArray* arr2 = *scrapList;
                     Entry copy(*(const Entry*)&((Struct_ScrapArray_data_el*)arr2->data)[(arr2->size - 1)].unk00[0]);
                 }
                 ++it;

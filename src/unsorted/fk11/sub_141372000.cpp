@@ -136,15 +136,16 @@ __forceinline void AppendKeyInt(JsonBuilder& jb, TempStr& tmp, const char* key, 
 
 }  // namespace
 
-extern "C" void* sub_141372000(Opaque_141372000_a1* a1, Struct_141372000_a2* a2) {
-    StrBuf800 v53;
-    v53.p0 = 0;
-    v53.p2 = 0;
-    v53.len = 0;
-    v53.inline_buf[0] = 0;
-    v53.p1 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141372000(Opaque_141372000_a1* result /* src: GUESS (medium) */, Struct_141372000_a2* imageRef /* src: GUESS (medium) */) {
+    StrBuf800 pathText;
+    pathText.p0 = 0;
+    pathText.p2 = 0;
+    pathText.len = 0;
+    pathText.inline_buf[0] = 0;
+    pathText.p1 = 0;
 
-    EhGuard guard{&v53};
+    EhGuard guard{&pathText};
 
     Zero64 z;
     z.q[0] = 0;
@@ -156,118 +157,118 @@ extern "C" void* sub_141372000(Opaque_141372000_a1* a1, Struct_141372000_a2* a2)
     z.q[6] = 0;
     *(unsigned int*)&z.q[7] = 0;
 
-    if (!memcmp(a2, &z, 0x40)) {
+    if (!memcmp(imageRef, &z, 0x40)) {
         guard.p = nullptr;
-        FixedString_Append_71f50(&v53.p0, (long long)a2->unk00);
+        FixedString_Append_71f50(&pathText.p0, (long long)imageRef->unk00);
         uint64_t slen = bnet_StringLength("/");
-        FixedString_2047_Append((unsigned long long*)&v53.p0, "/", slen);
-        FixedString_Append_71f50(&v53.p0, (long long)a2->unk08);
-        bnet_FixedString_ctor_71ea0(a1, &v53.p0);
-        FreeIfHeap(v53.p0);
+        FixedString_2047_Append((unsigned long long*)&pathText.p0, "/", slen);
+        FixedString_Append_71f50(&pathText.p0, (long long)imageRef->unk08);
+        bnet_FixedString_ctor_71ea0(result, &pathText.p0);
+        FreeIfHeap(pathText.p0);
     } else {
         Opaque_141372000_ctx* ctx = (Opaque_141372000_ctx*)bnet_GetLibrarySettings();
         int idx = sub_1412fc930((char*)ctx);
-        FixedString_Append_71f50(&v53.p0, (long long)g_pszNull[idx]);
+        FixedString_Append_71f50(&pathText.p0, (long long)g_pszNull[idx]);
         uint64_t ilen = bnet_StringLength("/image/");
-        FixedString_2047_Append((unsigned long long*)&v53.p0, "/image/", ilen);
+        FixedString_2047_Append((unsigned long long*)&pathText.p0, "/image/", ilen);
 
-        JsonBuilder v46;
-        TempStr v55;
-        JsonWriter_ctor_ffec0((char*)&v46);
-        JsonWriter_BeginObject((char*)&v46);
+        JsonBuilder jsonBuilder;
+        TempStr scratch;
+        JsonWriter_ctor_ffec0((char*)&jsonBuilder);
+        JsonWriter_BeginObject((char*)&jsonBuilder);
 
-        const char* bucket = (const char*)a2->unk00;
-        AppendQuotedStr(v46, v55, "bucket", bucket);
+        const char* bucket = (const char*)imageRef->unk00;
+        AppendQuotedStr(jsonBuilder, scratch, "bucket", bucket);
 
-        const char* key = (const char*)a2->unk08;
-        AppendQuotedStr(v46, v55, "key", key);
+        const char* key = (const char*)imageRef->unk08;
+        AppendQuotedStr(jsonBuilder, scratch, "key", key);
 
-        JsonWriter_BeginObject_Named((char*)&v46, "edits");
-        if (a2->unk20 || a2->unk24 || a2->unk28) {
-            JsonWriter_BeginObject_Named((char*)&v46, "resize");
-            int w = a2->unk20;
+        JsonWriter_BeginObject_Named((char*)&jsonBuilder, "edits");
+        if (imageRef->unk20 || imageRef->unk24 || imageRef->unk28) {
+            JsonWriter_BeginObject_Named((char*)&jsonBuilder, "resize");
+            int w = imageRef->unk20;
             if (w)
-                AppendKeyInt(v46, v55, "width", w);
-            int h = a2->unk24;
+                AppendKeyInt(jsonBuilder, scratch, "width", w);
+            int h = imageRef->unk24;
             if (h)
-                AppendKeyInt(v46, v55, "height", h);
-            long long fitCode = a2->unk28;
+                AppendKeyInt(jsonBuilder, scratch, "height", h);
+            long long fitCode = imageRef->unk28;
             if (fitCode) {
                 const char* fitStr = GetFitModeString(fitCode);
-                AppendQuotedStr(v46, v55, "fit", fitStr);
+                AppendQuotedStr(jsonBuilder, scratch, "fit", fitStr);
             }
-            JsonWriter_EndObject((Q*)&v46);
+            JsonWriter_EndObject((Q*)&jsonBuilder);
         }
 
-        long long fmtCode = a2->unk30;
+        long long fmtCode = imageRef->unk30;
         if (fmtCode) {
             const char* fmtStr = GetImageFormatName(fmtCode);
-            JsonWriter_BeginObject_Named((char*)&v46, fmtStr);
-            int qual = a2->unk38;
+            JsonWriter_BeginObject_Named((char*)&jsonBuilder, fmtStr);
+            int qual = imageRef->unk38;
             if (qual)
-                AppendKeyInt(v46, v55, "quality", qual);
-            JsonWriter_EndObject((Q*)&v46);
+                AppendKeyInt(jsonBuilder, scratch, "quality", qual);
+            JsonWriter_EndObject((Q*)&jsonBuilder);
         }
 
-        JsonWriter_EndObject((Q*)&v46);
-        long long fmtCode2 = a2->unk30;
+        JsonWriter_EndObject((Q*)&jsonBuilder);
+        long long fmtCode2 = imageRef->unk30;
         if (fmtCode2) {
             const char* fmtStr2 = GetImageFormatName(fmtCode2);
-            JsonWriter_WriteTextMember(&v46, "outputFormat", (void*)fmtStr2);
+            JsonWriter_WriteTextMember(&jsonBuilder, "outputFormat", (void*)fmtStr2);
         }
-        JsonWriter_EndObject((Q*)&v46);
+        JsonWriter_EndObject((Q*)&jsonBuilder);
 
-        StrBuf200 v42;
-        v42.p0 = 0;
-        v42.p2 = 0;
-        v42.len = 0;
-        v42.inline_buf[0] = 0;
-        v42.p1 = 0;
+        StrBuf200 encodedBuf;
+        encodedBuf.p0 = 0;
+        encodedBuf.p2 = 0;
+        encodedBuf.len = 0;
+        encodedBuf.inline_buf[0] = 0;
+        encodedBuf.p1 = 0;
 
-        unsigned long long srcLen = v46.len;
-        const unsigned char* srcPtr = (const unsigned char*)v46.inline_buf;
-        if (v46.p2 != v46.p0)
-            srcPtr = (const unsigned char*)v46.p0;
+        unsigned long long srcLen = jsonBuilder.len;
+        const unsigned char* srcPtr = (const unsigned char*)jsonBuilder.inline_buf;
+        if (jsonBuilder.p2 != jsonBuilder.p0)
+            srcPtr = (const unsigned char*)jsonBuilder.p0;
 
         unsigned long long encLen = bnet_Base64EncodedLength(srcLen);
-        if (v42.p2 != v42.p0) {
-            FixedString_resize_68070(&v42.p0, encLen + 1);
+        if (encodedBuf.p2 != encodedBuf.p0) {
+            FixedString_resize_68070(&encodedBuf.p0, encLen + 1);
         } else if (encLen > 0x1F3) {
-            FixedString_resize_68070(&v42.p0, encLen + 1);
-            crt_memcpy_s_727b0((void*)v42.p0, v42.p2 - v42.p0, v42.inline_buf, v42.len + 1);
-        } else if (encLen > v42.len) {
-            memset(&v42.inline_buf[v42.len], 0, encLen - v42.len + 1);
+            FixedString_resize_68070(&encodedBuf.p0, encLen + 1);
+            crt_memcpy_s_727b0((void*)encodedBuf.p0, encodedBuf.p2 - encodedBuf.p0, encodedBuf.inline_buf, encodedBuf.len + 1);
+        } else if (encLen > encodedBuf.len) {
+            memset(&encodedBuf.inline_buf[encodedBuf.len], 0, encLen - encodedBuf.len + 1);
         } else {
-            v42.inline_buf[encLen] = 0;
+            encodedBuf.inline_buf[encLen] = 0;
         }
-        v42.len = encLen;
+        encodedBuf.len = encLen;
 
-        char* dstPtr = (char*)v42.inline_buf;
-        if (v42.p2 != v42.p0)
-            dstPtr = (char*)v42.p0;
+        char* dstPtr = (char*)encodedBuf.inline_buf;
+        if (encodedBuf.p2 != encodedBuf.p0)
+            dstPtr = (char*)encodedBuf.p0;
         base64_encode_bhvr(srcPtr, dstPtr, srcLen, 0);
 
-        const char* finalPtr = (const char*)v42.inline_buf;
-        if (v42.p2 != v42.p0)
-            finalPtr = (const char*)v42.p0;
-        FixedString_Append_71f50(&v53.p0, (long long)finalPtr);
-        bnet_FixedString_ctor_71ea0(a1, &v53.p0);
+        const char* finalPtr = (const char*)encodedBuf.inline_buf;
+        if (encodedBuf.p2 != encodedBuf.p0)
+            finalPtr = (const char*)encodedBuf.p0;
+        FixedString_Append_71f50(&pathText.p0, (long long)finalPtr);
+        bnet_FixedString_ctor_71ea0(result, &pathText.p0);
 
-        std_vector_dtor_6e430((long long*)&v42.p0);
+        std_vector_dtor_6e430((long long*)&encodedBuf.p0);
 
-        long long t = v46.v50;
-        if (v46.v49 != v46.v50)
-            t = v46.v49;
-        v46.v50 = t;
-        v46.v52 = 0;
-        if (v46.v49) {
+        long long t = jsonBuilder.v50;
+        if (jsonBuilder.v49 != jsonBuilder.v50)
+            t = jsonBuilder.v49;
+        jsonBuilder.v50 = t;
+        jsonBuilder.v52 = 0;
+        if (jsonBuilder.v49) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(v46.v49);
-            v46.v49 = 0;
-            v46.v50 = 0;
-            v46.v51 = 0;
+                g_bnet_ModDetails_dtor_ptr(jsonBuilder.v49);
+            jsonBuilder.v49 = 0;
+            jsonBuilder.v50 = 0;
+            jsonBuilder.v51 = 0;
         }
-        std_vector_dtor_6e430(&v46.p0);
+        std_vector_dtor_6e430(&jsonBuilder.p0);
     }
-    return a1;
+    return result;
 }

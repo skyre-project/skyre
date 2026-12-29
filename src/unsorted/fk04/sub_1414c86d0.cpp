@@ -40,12 +40,12 @@ __forceinline Variant::~Variant() {
 }
 }  // namespace
 
-extern "C" bool sub_1414c86d0(BSScript__Internal___A0x16aab8a9__ZeroArguments* self, ScrapArray* a2) throw(...) {
+extern "C" bool sub_1414c86d0(BSScript__Internal___A0x16aab8a9__ZeroArguments* self, ScrapArray* variants /* src: GUESS (medium) */) throw(...) {
     (void)((void*)self);
     TagScope scope(0x14);
-    Variant* p = a2->data;
+    Variant* p = variants->data;
     if (p) {
-        uint32_t count = a2->size;
+        uint32_t count = variants->size;
         if (count) {
             size_t n = count;
             do {
@@ -54,8 +54,8 @@ extern "C" bool sub_1414c86d0(BSScript__Internal___A0x16aab8a9__ZeroArguments* s
                 --n;
             } while (n);
         }
-        BSScrapArrayAllocator_Deallocate(a2);
-        a2->size = 0;
+        BSScrapArrayAllocator_Deallocate(variants);
+        variants->size = 0;
     }
     return true;
 }

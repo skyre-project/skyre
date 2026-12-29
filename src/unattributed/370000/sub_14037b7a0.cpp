@@ -47,11 +47,11 @@ struct RefGuard {
 };
 }  // namespace
 
-extern "C" bool sub_14037b7a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* p3 /* src: GUESS (low) */, TESObjectREFR* p4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused /* src: GUESS (high) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" bool sub_14037b7a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unused /* src: GUESS (high) */, unsigned* off /* src: GUESS (medium) */) {
     (void)unused;
     RefObj* debugInterface = nullptr;  // src: GUESS (medium)
     Struct_14037b7a0_target* target = nullptr;  // src: GUESS (medium)
-    if (!Script_ParseParameters(self, (char*)data, off, p3, p4, script, ctx, &target)) {
+    if (!Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, ctx, &target)) {
         return false;
     }
     if (target) {

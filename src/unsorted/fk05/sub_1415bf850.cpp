@@ -77,28 +77,28 @@ struct StdVectorString {
 
 }  // namespace
 
-extern "C" void sub_1415bf850(Struct_1415bf850_a1* a1, const char* a2) {
-    if (!a2) {
+extern "C" void sub_1415bf850(Struct_1415bf850_a1* owner /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
+    if (!text) {
         return;
     }
 
     u64 len = 0xFFFFFFFFFFFFFFFFULL;
     do {
         ++len;
-    } while (a2[len] != 0);
+    } while (text[len] != 0);
 
     if (!len) {
         return;
     }
 
-    StdVectorString* vec = (StdVectorString*)&a1->unkC8;
+    StdVectorString* vec = (StdVectorString*)&owner->unkC8;
     for (StdString* it = vec->first; it != vec->last; ++it) {
-        if (_stricmp(it->c_str(), a2) == 0) {
+        if (_stricmp(it->c_str(), text) == 0) {
             return;
         }
     }
 
-    StdString tmp(a2);
+    StdString tmp(text);
     StdString* last = vec->last;
     if (vec->end != last) {
         _mm_storeu_ps((float*)last, _mm_loadu_ps((const float*)&tmp));

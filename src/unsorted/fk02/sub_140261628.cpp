@@ -3,6 +3,6 @@
 #include "types/BGSExplosion.h"
 #include "skd_derived.h"
 
-extern "C" BGSExplosion* sub_140261628(TESModel* a1, char a2) {
-    return (BGSExplosion*)SKD_DERIVED(BGSExplosion, a1)->DeletingDtor(a2);
+extern "C" BGSExplosion* sub_140261628(TESModel* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSExplosion*)SKD_DERIVED(BGSExplosion, subobject)->DeletingDtor(deleteFlags);
 }

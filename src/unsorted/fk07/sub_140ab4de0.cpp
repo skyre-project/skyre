@@ -9,14 +9,15 @@ struct IntArray {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint8_t* sub_140ab4de0(uint8_t* out, const IntArray* a, const IntArray* b) {
     int64_t count = a->size;
     if ((int32_t)count == b->size) {
-        int32_t* p1 = a->data;
-        int32_t* p2 = b->data;
-        int32_t* end = p1 + count;
-        for (; p1 < end; ++p1, ++p2) {
-            if (*p1 != *p2) {
+        int32_t* leftData = a->data;
+        int32_t* rightData = b->data;
+        int32_t* end = leftData + count;
+        for (; leftData < end; ++leftData, ++rightData) {
+            if (*leftData != *rightData) {
                 *out = 0;
                 return out;
             }

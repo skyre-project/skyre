@@ -51,17 +51,17 @@ struct SubBuf {
 };
 }
 
-extern "C" void* sub_14143d3b0(Struct_14143d3b0_a1* a1) {
-    ((SubBuf*)((Struct_14143d3b0_a1_2*)a1)->unk00)->init();
-    ((SubBuf*)((Struct_14143d3b0_a1_2*)a1)->unkA0)->init();
-    ((SubBuf*)((Struct_14143d3b0_a1_2*)a1)->unk1C0)->init();
-    ((SubBuf*)((Struct_14143d3b0_a1_2*)a1)->unk200)->init();
-    ((SubBuf*)((Struct_14143d3b0_a1_2*)a1)->unk260)->init();
+extern "C" void* sub_14143d3b0(Struct_14143d3b0_a1* buffers /* src: GUESS (medium) */) {
+    ((SubBuf*)((Struct_14143d3b0_a1_2*)buffers)->unk00)->init();
+    ((SubBuf*)((Struct_14143d3b0_a1_2*)buffers)->unkA0)->init();
+    ((SubBuf*)((Struct_14143d3b0_a1_2*)buffers)->unk1C0)->init();
+    ((SubBuf*)((Struct_14143d3b0_a1_2*)buffers)->unk200)->init();
+    ((SubBuf*)((Struct_14143d3b0_a1_2*)buffers)->unk260)->init();
 
-    a1->unk2C8 = 0;
-    a1->unk2D8 = 0;
-    a1->unk2E0 = 0;
-    a1->unk2E8 = 0;
-    a1->unk2EC = 0;
-    return a1;
+    buffers->unk2C8 = 0;
+    buffers->unk2D8 = 0;
+    buffers->unk2E0 = 0;
+    buffers->unk2E8 = 0;
+    buffers->unk2EC = 0;
+    return buffers;
 }

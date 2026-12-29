@@ -13,10 +13,10 @@ struct Struct_140abc1d0_a1 {
 static_assert(sizeof(Struct_140abc1d0_a1) == 0x20, "Struct_140abc1d0_a1 layout");
 }
 
-extern "C" uint64_t sub_140abc1d0(Struct_140abc1d0_a1* a1) {
+extern "C" uint64_t sub_140abc1d0(Struct_140abc1d0_a1* listNode /* src: GUESS (medium) */) {
     u64 result = 0;
-    for (; a1; a1 = (Struct_140abc1d0_a1*)a1->unk00) {
-        result += a1->unk18;
+    for (; listNode; listNode = (Struct_140abc1d0_a1*)listNode->unk00) {
+        result += listNode->unk18;
     }
     return result;
 }

@@ -32,23 +32,24 @@ struct ScopedVar {
 };
 }
 
-extern "C" bool sub_140a64bd0(NativeFunction1* a1, Opaque_140a64bd0_a2* a2, Opaque_140a64bd0_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int base = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned int arg0 = 0;
-    if (a6->size > 0) {
-        int* var = reinterpret_cast<int*>(BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, nullptr, base));
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140a64bd0(NativeFunction1* nativeFunction /* src: GUESS (medium) */, Opaque_140a64bd0_a2* a2, Opaque_140a64bd0_a3* vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* outVariable /* src: GUESS (medium) */, BSScript__StackFrame* frame /* src: GUESS (medium) */) {
+    unsigned int base = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    unsigned int intArgument = 0;
+    if (frame->size > 0) {
+        int* var = reinterpret_cast<int*>(BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, base));
         unsigned int type = *var;
         if (type >= 0x10u) {
             bool isArr = (type - 0xBu <= 4u) || ((type & 1u) != 0);
             type = isArr ? 0xBu : 1u;
         }
         int val = (type == 3u) ? var[2] : 0;
-        arg0 = (val >= 0) ? static_cast<unsigned int>(val) : 0u;
+        intArgument = (val >= 0) ? static_cast<unsigned int>(val) : 0u;
     }
     typedef void* (*CallbackFn)(char*, unsigned int, void*, unsigned int);
-    CallbackFn fn = (CallbackFn)a1->stub;
-    void* res = fn((char*)a3, a4, nullptr, arg0);
-    ScopedVar tmp(res, (char*)a3);
-    BSScript_Variable_Assign(a5, tmp.data);
+    CallbackFn fn = (CallbackFn)nativeFunction->stub;
+    void* res = fn((char*)vm, stackId, nullptr, intArgument);
+    ScopedVar tmp(res, (char*)vm);
+    BSScript_Variable_Assign(outVariable, tmp.data);
     return true;
 }

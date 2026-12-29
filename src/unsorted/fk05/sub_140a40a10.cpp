@@ -58,11 +58,11 @@ struct LocalVariant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a40a10(NativeFunction1* a1, int* a2, Opaque_140a40a10_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int idx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
+extern "C" unsigned int sub_140a40a10(NativeFunction1* nativeFunction /* src: GUESS (low) */, int* baseVar /* src: GUESS (low) */, Opaque_140a40a10_a3* vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariable /* src: GUESS (low) */, BSScript__StackFrame* frame /* src: GUESS (low) */) {
+    unsigned int idx = BSScript_Stack_GetPageForFrame(frame->parent, frame);
     bool flag;
-    if (a6->size > 0) {
-        Struct_140a40a10_arg* arg = (Struct_140a40a10_arg*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, nullptr, idx);
+    if (frame->size > 0) {
+        Struct_140a40a10_arg* arg = (Struct_140a40a10_arg*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, idx);
         unsigned int type = arg->unk00;
         if (type >= 0x10u) {
             bool isObj = (unsigned int)(type - 0xB) <= 4u || (type & 1u) != 0;
@@ -78,11 +78,11 @@ extern "C" unsigned int sub_140a40a10(NativeFunction1* a1, int* a2, Opaque_140a4
     }
 
     typedef void (*CallbackFn)(void*, unsigned int, long long, unsigned int);
-    CallbackFn fn = (CallbackFn)a1->stub;  // src: GUESS (confidence: low) (read off the code: member NativeFunction1::unk50 (void*))
+    CallbackFn fn = (CallbackFn)nativeFunction->stub;  // src: GUESS (confidence: low) (read off the code: member NativeFunction1::unk50 (void*))
     bool result = true;
-    long long obj = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(a2);
+    long long obj = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(baseVar);
     if (obj) {
-        fn(a3, a4, obj, flag);
+        fn(vm, stackId, obj, flag);
     } else {
         result = false;
     }
@@ -99,7 +99,7 @@ extern "C" unsigned int sub_140a40a10(NativeFunction1* a1, int* a2, Opaque_140a4
 
     {
         LocalVariant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-        BSScript_Variable_Assign(a5, &tmp.v.q0);
+        BSScript_Variable_Assign(outVariable, &tmp.v.q0);
     }
 
     return (unsigned int)(bool)(result);

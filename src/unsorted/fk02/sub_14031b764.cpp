@@ -3,6 +3,6 @@
 #include "types/BGSColorForm.h"
 #include "skd_derived.h"
 
-extern "C" BGSColorForm* sub_14031b764(TESFullName* a1, char a2) {
-    return (BGSColorForm*)SKD_DERIVED(BGSColorForm, a1)->DeletingDtor(a2);
+extern "C" BGSColorForm* sub_14031b764(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSColorForm*)SKD_DERIVED(BGSColorForm, subobject)->DeletingDtor(deleteFlags);
 }

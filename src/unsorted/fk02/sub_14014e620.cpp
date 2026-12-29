@@ -4,6 +4,6 @@
 #include "skd_derived.h"
 extern "C" void* EnchantmentItem_dtor(EnchantmentItem* a1, char a2);  // 14014e6d0
 
-extern "C" void* sub_14014e620(BGSKeywordForm* a1, char a2) {
-    return EnchantmentItem_dtor(SKD_DERIVED(EnchantmentItem, a1), a2);
+extern "C" void* sub_14014e620(BGSKeywordForm* keywordBase /* src: GUESS (medium) */, char freeMemory /* src: GUESS (medium) */) {
+    return EnchantmentItem_dtor(SKD_DERIVED(EnchantmentItem, keywordBase), freeMemory);
 }

@@ -3,6 +3,6 @@
 #include "types/MovementMessageActivateDoor.h"
 #include "skd_derived.h"
 
-extern "C" MovementMessageActivateDoor* sub_141217894(IPathFollowerAction* a1, char a2) {
-    return (MovementMessageActivateDoor*)SKD_DERIVED(MovementMessageActivateDoor, a1)->DeletingDtor(a2);
+extern "C" MovementMessageActivateDoor* sub_141217894(IPathFollowerAction* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementMessageActivateDoor*)SKD_DERIVED(MovementMessageActivateDoor, subobject)->DeletingDtor(deleteFlags);
 }

@@ -53,15 +53,15 @@ struct TableEntry {
 };
 }  // namespace
 
-extern "C" void sub_1414b13d0(BSScript__Internal__VirtualMachine* a1, ScrapArr* a2) {
-    BSScript__Internal__VirtualMachine* const self_ = a1;
-    SpinLockGuard guard((unsigned*)&a1->typeInfoLock);
+extern "C" void sub_1414b13d0(BSScript__Internal__VirtualMachine* vm /* src: GUESS (medium) */, ScrapArr* strings /* src: GUESS (medium) */) {
+    BSScript__Internal__VirtualMachine* const self_ = vm;
+    SpinLockGuard guard((unsigned*)&vm->typeInfoLock);
 
     unsigned newSize = self_->objectTypeToTypeID.capacity - self_->objectTypeToTypeID.free;
     if (!newSize) {
-        char** p = a2->data;
+        char** p = strings->data;
         if (p) {
-            unsigned oldSize = a2->size;
+            unsigned oldSize = strings->size;
             if (oldSize) {
                 size_t count = oldSize;
                 do {
@@ -70,29 +70,29 @@ extern "C" void sub_1414b13d0(BSScript__Internal__VirtualMachine* a1, ScrapArr* 
                 } while (--count);
             }
         }
-        a2->size = newSize;
+        strings->size = newSize;
     } else {
-        unsigned oldSize = a2->size;
+        unsigned oldSize = strings->size;
         if (newSize == oldSize) {
-            a2->size = newSize;
+            strings->size = newSize;
         } else {
-            unsigned cap = a2->capacity;
+            unsigned cap = strings->capacity;
             if (newSize <= cap) {
                 if (newSize < oldSize) {
-                    BSTArray_BSFixedString_ReleaseRange(a2, newSize, oldSize - newSize);
-                    a2->size = newSize;
+                    BSTArray_BSFixedString_ReleaseRange(strings, newSize, oldSize - newSize);
+                    strings->size = newSize;
                 } else {
-                    ConstructFixedStringRange(a2, oldSize, newSize - oldSize);
-                    a2->size = newSize;
+                    ConstructFixedStringRange(strings, oldSize, newSize - oldSize);
+                    strings->size = newSize;
                 }
             } else {
                 bool ok = cap
-                              ? BSScrapArrayAllocator_Reallocate(a2, newSize, oldSize, 0, 0, 8)
-                              : BSScrapArrayAllocator_Allocate(a2, newSize, 8);
+                              ? BSScrapArrayAllocator_Reallocate(strings, newSize, oldSize, 0, 0, 8)
+                              : BSScrapArrayAllocator_Allocate(strings, newSize, 8);
                 if (ok) {
-                    oldSize = a2->size;
-                    ConstructFixedStringRange(a2, oldSize, newSize - oldSize);
-                    a2->size = newSize;
+                    oldSize = strings->size;
+                    ConstructFixedStringRange(strings, oldSize, newSize - oldSize);
+                    strings->size = newSize;
                 }
             }
         }
@@ -118,7 +118,7 @@ extern "C" void sub_1414b13d0(BSScript__Internal__VirtualMachine* a1, ScrapArr* 
     TableEntry* stop = entries ? (entries + self_->objectTypeToTypeID.capacity) : nullptr;
 
     while (cur != stop) {
-        BSFixedString_assign_b11e0(a2->data + outIdx, cur);
+        BSFixedString_assign_b11e0(strings->data + outIdx, cur);
         ++outIdx;
         do {
             ++cur;

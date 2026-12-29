@@ -23,19 +23,20 @@ __forceinline __m128 Row4(__m128 v, const __m128* m) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Mat4HVA __vectorcall sub_140410600(Mat4HVA a, const __m128* m) {
-    __m128 r0 = Row4(a.r0, m);
-    __m128 r1 = Row4(a.r1, m);
-    __m128 r2 = Row4(a.r2, m);
-    __m128 r3 = Row4(a.r3, m);
-    __m128 t0 = _mm_shuffle_ps(r0, r1, 0x44);
-    __m128 t1 = _mm_shuffle_ps(r2, r3, 0x44);
-    __m128 t2 = _mm_shuffle_ps(r0, r1, 0xEE);
-    __m128 t3 = _mm_shuffle_ps(r2, r3, 0xEE);
+    __m128 rowA = Row4(a.r0, m);
+    __m128 rowB = Row4(a.r1, m);
+    __m128 rowC = Row4(a.r2, m);
+    __m128 rowD = Row4(a.r3, m);
+    __m128 lowPairAB = _mm_shuffle_ps(rowA, rowB, 0x44);
+    __m128 lowPairCD = _mm_shuffle_ps(rowC, rowD, 0x44);
+    __m128 highPairAB = _mm_shuffle_ps(rowA, rowB, 0xEE);
+    __m128 highPairCD = _mm_shuffle_ps(rowC, rowD, 0xEE);
     Mat4HVA o;
-    o.r0 = _mm_shuffle_ps(t0, t1, 0x88);
-    o.r1 = _mm_shuffle_ps(t0, t1, 0xDD);
-    o.r2 = _mm_shuffle_ps(t2, t3, 0x88);
-    o.r3 = _mm_shuffle_ps(t2, t3, 0xDD);
+    o.r0 = _mm_shuffle_ps(lowPairAB, lowPairCD, 0x88);
+    o.r1 = _mm_shuffle_ps(lowPairAB, lowPairCD, 0xDD);
+    o.r2 = _mm_shuffle_ps(highPairAB, highPairCD, 0x88);
+    o.r3 = _mm_shuffle_ps(highPairAB, highPairCD, 0xDD);
     return o;
 }

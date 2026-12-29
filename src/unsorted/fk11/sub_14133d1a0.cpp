@@ -116,11 +116,11 @@ struct CopyConstructWrapper {
 
 }  // namespace
 
-extern "C" bool sub_14133d1a0(Struct_14133d1a0_a1* a1, Container* a2) {
+extern "C" bool sub_14133d1a0(Struct_14133d1a0_a1* target /* src: GUESS (low) */, Container* items /* src: GUESS (low) */) {
     int64_t count = 0;
-    if (a2) {
-        Elem* cur = a2->begin;
-        count = a2->end - cur;
+    if (items) {
+        Elem* cur = items->begin;
+        count = items->end - cur;
         if (cur != cur + count) {
             Struct_14133d1a0_pField* pField = (Struct_14133d1a0_pField*)((Struct_14133d1a0_cur*)cur)->unkD58;
             do {
@@ -136,7 +136,7 @@ extern "C" bool sub_14133d1a0(Struct_14133d1a0_a1* a1, Container* a2) {
                 if (bnet_IsForThisPlatform(&viewCopy)) {
                     UserContent item((long long)cur);
                     if (sub_14125d340(&item)) {
-                        Struct_14133d1a0_arr* arr = (Struct_14133d1a0_arr*)&a1->unk680;
+                        Struct_14133d1a0_arr* arr = (Struct_14133d1a0_arr*)&target->unk680;
                         unsigned idx;
                         {
                             IAllocatorFunctor func(((char*)arr));
@@ -152,13 +152,13 @@ extern "C" bool sub_14133d1a0(Struct_14133d1a0_a1* a1, Container* a2) {
                 }
                 ++cur;
                 pField = (Struct_14133d1a0_pField*)&pField->unk59A8;
-            } while (cur != a2->begin + (a2->end - a2->begin));
+            } while (cur != items->begin + (items->end - items->begin));
         }
     }
 
     bool flag;
-    if (a1->unk80) {
-        flag = (count != (int64_t)a1->unk78);
+    if (target->unk80) {
+        flag = (count != (int64_t)target->unk78);
     } else {
         flag = true;
     }
@@ -166,5 +166,5 @@ extern "C" bool sub_14133d1a0(Struct_14133d1a0_a1* a1, Container* a2) {
     if (flag) {
         return true;
     }
-    return a1->unk690 >= a1->unk6A8;
+    return target->unk690 >= target->unk6A8;
 }

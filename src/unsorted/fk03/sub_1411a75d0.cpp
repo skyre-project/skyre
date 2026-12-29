@@ -14,17 +14,18 @@ struct Struct_1411a75d0_hdr {
 static_assert(sizeof(Struct_1411a75d0_hdr) == 0x10, "Struct_1411a75d0_hdr layout");
 }
 
-extern "C" void sub_1411a75d0(const Struct_1411a75d0_hdr* hdr, uint8_t* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1411a75d0(const Struct_1411a75d0_hdr* hdr, uint8_t* cursor /* src: GUESS (medium) */) {
     if ((const uint8_t)hdr->unk09 == 0x10) {
         uint32_t count = static_cast<uint32_t>((const uint8_t)hdr->unk0A) * (const uint32_t)hdr->unk00;
         if (count != 0) {
             size_t n = count;
             do {
-                uint8_t b0 = a2[0];
-                uint8_t b1 = a2[1];
-                a2[0] = b1;
-                a2[1] = b0;
-                a2 += 2;
+                uint8_t lowByte = cursor[0];
+                uint8_t highByte = cursor[1];
+                cursor[0] = highByte;
+                cursor[1] = lowByte;
+                cursor += 2;
                 --n;
             } while (n != 0);
         }

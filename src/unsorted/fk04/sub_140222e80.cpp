@@ -14,8 +14,8 @@ struct MonthDay {
 };
 }  // namespace
 
-extern "C" uint16_t sub_140222e80(const uint16_t* a1) {
-    uint16_t dayOfYear = *a1;
+extern "C" uint16_t sub_140222e80(const uint16_t* number /* src: GUESS (low) */) {
+    uint16_t dayOfYear = *number;
     uint16_t m = 1;
     if (dayOfYear > g_AddWithCarry16_short) {
         dayOfYear = g_AddWithCarry16_short - 1;

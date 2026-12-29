@@ -11,10 +11,10 @@ struct Node {
 };
 }  // namespace
 
-extern "C" Node* sub_140b83270(hkpConstraintInstance* self, int a2) {
+extern "C" Node* sub_140b83270(hkpConstraintInstance* self, int idFilter /* src: GUESS (low) */) {
     Node* cur = (Node*)self->constraintModifiers;
     if (cur) {
-        while ((int)cur->id != a2) {
+        while ((int)cur->id != idFilter) {
             cur = cur->next;
             if (cur->id < 0x1Au)
                 return nullptr;

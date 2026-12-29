@@ -12,8 +12,8 @@ struct Struct_140e33200_a1 {
 static_assert(sizeof(Struct_140e33200_a1) == 0x1C, "Struct_140e33200_a1 layout");
 }
 
-extern "C" uint32_t sub_140e33200(const Struct_140e33200_a1* a1) {
-    if ((uint8_t)(*(const uint32_t*)a1 >> 31))
-        return a1->unk16;
-    return a1->unk18;
+extern "C" uint32_t sub_140e33200(const Struct_140e33200_a1* record /* src: GUESS (low) */) {
+    if ((uint8_t)(*(const uint32_t*)record >> 31))
+        return record->unk16;
+    return record->unk18;
 }

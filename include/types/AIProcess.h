@@ -192,9 +192,9 @@ struct AIProcess {
     SKD_METHOD void UpdateDetection(Actor* skipRef /* src: GUESS (medium) */);      // sub_1406ff780
     SKD_METHOD unsigned char ProcessGreet_High(Actor* actor /* src: GUESS (high) */, TESTopic* package /* src: GUESS (medium) */, TESTopicInfo* targetData /* src: GUESS (low) */, int unusedArg /* src: GUESS (low) */, char stateByte /* src: GUESS (low) */, char forceFlag /* src: GUESS (low) */, char clearState /* src: GUESS (medium) */);  // sub_14070a780
     SKD_METHOD void ProcessGuardWaitToAttack(Actor* actor /* src: GUESS (high) */, char* pkgRecord /* src: GUESS (medium) */); // sub_140716530
-    SKD_METHOD void ProcessTravel_High(Actor* a2, unsigned char a3, unsigned char a4, unsigned a5, unsigned char a6);    // sub_14070ae70
+    SKD_METHOD void ProcessTravel_High(Actor* traveler /* src: GUESS (medium) */, unsigned char retryPath /* src: GUESS (medium) */, unsigned char advanceProcedure /* src: GUESS (medium) */, unsigned speedOverride /* src: GUESS (medium) */, unsigned char useSecondLocation /* src: GUESS (medium) */);    // sub_14070ae70
     SKD_METHOD bool ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low) (gates the notify-arrive call) */); // sub_14070dce0
-    SKD_METHOD void LoadGame(Actor* a2, BGSLoadGameBuffer* a3);           // sub_1406f9370
+    SKD_METHOD void LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */);           // sub_1406f9370
     SKD_METHOD float* GetCurrentDestinationCoordinate(float* outPos /* src: GUESS (low) */, Actor* subject /* src: GUESS (low) */, bool useInterrupt /* src: GUESS (low) */); // sub_1406e8920
     SKD_METHOD TESWorldSpace* GetCurrentDestinationWorldSpace(Actor* actor /* src: GUESS (low) */); // sub_1406e9020
     SKD_METHOD void SetTarget(Actor* apActor /* name src: FO4_PDB */, unsigned* ahRef /* name src: FO4_PDB */);       // sub_1406e9750
@@ -424,7 +424,7 @@ struct AIProcess {
     SKD_METHOD void EvaluateOrderAcquireList_High(void* found__p); // sub_1407035e0
     SKD_METHOD void CheckForGreetingIdleChatter(Actor* actor /* src: GUESS (medium) */); // sub_1407042a0
     SKD_METHOD char ComputeIsAggroRadiusViolated(TESObjectREFR* target /* src: GUESS (medium) */); // sub_140704aa0
-    SKD_METHOD char ProcessUseItemAt_High(Actor* a2);   // sub_14070f670
+    SKD_METHOD char ProcessUseItemAt_High(Actor* actor /* src: GUESS (medium) */);   // sub_14070f670
     SKD_METHOD void ProcessBuyObject_High(Actor* actor); // sub_140714090
     SKD_METHOD char CheckIfHasObject_High(Actor* target /* src: GUESS (low) */, int mode /* src: GUESS (low) */); // sub_140714c60
     SKD_METHOD void ProcessClearMountPosition_High(Actor* actor /* src: GUESS (high) */); // sub_1407152c0

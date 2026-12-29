@@ -11,50 +11,51 @@ struct Tri {
 };
 }  // namespace
 
-extern "C" bool* sub_14112f920(bool* out, const Tri* a, const Tri* b, bool* e0, bool* e1, bool* e2) {
-    uint16_t a0 = *a->v0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool* sub_14112f920(bool* out, const Tri* a, const Tri* b, bool* sharedEdgeA /* src: GUESS (low) */, bool* sharedEdgeB /* src: GUESS (low) */, bool* sharedEdgeC /* src: GUESS (low) */) {
+    uint16_t vertAFirst = *a->v0;
     *out = true;
-    uint16_t a1 = *a->v1;
-    uint16_t a2 = *a->v2;
-    uint16_t b0 = *b->v0;
-    uint16_t b1 = *b->v1;
-    uint16_t b2 = *b->v2;
+    uint16_t vertASecond = *a->v1;
+    uint16_t vertAThird = *a->v2;
+    uint16_t vertBFirst = *b->v0;
+    uint16_t vertBSecond = *b->v1;
+    uint16_t vertBThird = *b->v2;
 
-    if (a0 == b0) {
-        if (a1 == b1 || a1 == b2) {
-            if (*e0) {
+    if (vertAFirst == vertBFirst) {
+        if (vertASecond == vertBSecond || vertASecond == vertBThird) {
+            if (*sharedEdgeA) {
                 *out = false;
             }
-            *e0 = true;
+            *sharedEdgeA = true;
         }
-        if (a2 == b1 || a2 == b2) {
-            if (*e1) {
+        if (vertAThird == vertBSecond || vertAThird == vertBThird) {
+            if (*sharedEdgeB) {
                 *out = false;
             }
-            *e1 = true;
+            *sharedEdgeB = true;
         }
     }
 
-    if (a0 == b1) {
-        if (a1 == b2) {
-            if (*e0) {
+    if (vertAFirst == vertBSecond) {
+        if (vertASecond == vertBThird) {
+            if (*sharedEdgeA) {
                 *out = false;
             }
-            *e0 = true;
+            *sharedEdgeA = true;
         }
-        if (a2 == b2) {
-            if (*e1) {
+        if (vertAThird == vertBThird) {
+            if (*sharedEdgeB) {
                 *out = false;
             }
-            *e1 = true;
+            *sharedEdgeB = true;
         }
     }
 
-    if ((a1 == b0 && (a2 == b1 || a2 == b2)) || (a1 == b1 && a2 == b2)) {
-        if (*e2) {
+    if ((vertASecond == vertBFirst && (vertAThird == vertBSecond || vertAThird == vertBThird)) || (vertASecond == vertBSecond && vertAThird == vertBThird)) {
+        if (*sharedEdgeC) {
             *out = false;
         }
-        *e2 = true;
+        *sharedEdgeC = true;
     }
 
     return out;

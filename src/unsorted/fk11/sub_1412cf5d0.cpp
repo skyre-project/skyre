@@ -135,21 +135,22 @@ struct ResultTemp {
 
 }  // namespace
 
-extern "C" void sub_1412cf5d0(char*** a1, Struct_1412cf5d0_a2* a2) {
-    BufGuard bg{(void**)a2};
-    unsigned int err = BSPlatform_GetBNetResultFromError(a2->unk828);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1412cf5d0(char*** owner /* src: GUESS (low) */, Struct_1412cf5d0_a2* request /* src: GUESS (low) */) {
+    BufGuard bg{(void**)request};
+    unsigned int err = BSPlatform_GetBNetResultFromError(request->unk828);
     if (err) {
-        char** p = *a1;
+        char** p = *owner;
         BSPlatform_OnUploadStarted(p[3], err, p);
     } else {
-        char** p = *a1;
+        char** p = *owner;
         Struct_1412cf5d0_vt* vt = (Struct_1412cf5d0_vt*)*p;
-        Opaque_1412cf5d0_v8* v8 = (Opaque_1412cf5d0_v8*)vt->unk20;
+        Opaque_1412cf5d0_v8* receiver = (Opaque_1412cf5d0_v8*)vt->unk20;
         CallbackObj cb(p);
-        void* v9 = a2->unk08;
-        if (a2->unk18 == v9)
-            v9 = &a2->unk28;
+        void* pathText = request->unk08;
+        if (request->unk18 == pathText)
+            pathText = &request->unk28;
         ResultTemp rt;
-        sub_1412e9c60(&rt, (const char*)v9, v8, vt->unk30, v8, &cb);
+        sub_1412e9c60(&rt, (const char*)pathText, receiver, vt->unk30, receiver, &cb);
     }
 }

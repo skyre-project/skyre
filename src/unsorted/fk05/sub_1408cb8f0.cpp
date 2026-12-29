@@ -53,12 +53,12 @@ struct Vec3 {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1408cb8f0(CombatNavmeshSearchT* self, CombatNavmeshSearchCandidate* a2) {
+extern "C" unsigned int sub_1408cb8f0(CombatNavmeshSearchT* self, CombatNavmeshSearchCandidate* candidate /* src: GUESS (medium) */) {
     Struct_1408cb8f0_table* table = (Struct_1408cb8f0_table*)((Struct_1408cb8f0_self*)self)->unk220;
     unsigned idx = 0;
-    uint16_t offset = a2->navTriangleIndex;
+    uint16_t offset = candidate->navTriangleIndex;
     int state = 0;
-    BSNavmesh* obj = a2->target;
+    BSNavmesh* obj = candidate->target;
     unsigned key = obj->QNavmeshID();
 
     unsigned hash;
@@ -84,9 +84,9 @@ extern "C" unsigned int sub_1408cb8f0(CombatNavmeshSearchT* self, CombatNavmeshS
                         float r = fCombatSearchIgnoreLocationRadius;
                         float rSq = r * r;
                         Vec3* pts = (Vec3*)((Struct_1408cb8f0_self*)self)->unk1F8;
-                        float px = a2->pos.x;
-                        float py = a2->pos.y;
-                        float pz = a2->pos.z;
+                        float px = candidate->pos.x;
+                        float py = candidate->pos.y;
+                        float pz = candidate->pos.z;
                         while (true) {
                             float dx = px - pts[idx].x;
                             float dy = py - pts[idx].y;
@@ -94,7 +94,7 @@ extern "C" unsigned int sub_1408cb8f0(CombatNavmeshSearchT* self, CombatNavmeshS
                             if ((dy * dy + dx * dx + dz * dz) < rSq) {
                                 state = 2;
                                 if (!self->alternateGoalNode)
-                                    *(void**)&self->alternateGoalNode = a2;
+                                    *(void**)&self->alternateGoalNode = candidate;
                                 break;
                             }
                             if (++idx >= count)

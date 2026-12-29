@@ -11,17 +11,18 @@ struct SimdArray {
 };
 }  // namespace
 
-extern "C" __m128* sub_140c462f0(const SimdArray* a1, __m128* a2) {
-    __m128* p = a1->data;
-    s64 quads = (s64)(a1->size + 3) >> 2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __m128* sub_140c462f0(const SimdArray* vecSpan /* src: GUESS (medium) */, __m128* sqLenOut /* src: GUESS (medium) */) {
+    __m128* p = vecSpan->data;
+    s64 quads = (s64)(vecSpan->size + 3) >> 2;
     __m128* end = p + quads;
     __m128 sum = _mm_mul_ps(*p, *p);
     for (++p; p != end; ++p) {
         __m128 v = *p;
         sum = _mm_add_ps(sum, _mm_mul_ps(v, v));
     }
-    __m128 t1 = _mm_add_ps(_mm_shuffle_ps(sum, sum, 0x4E), sum);
-    __m128 t2 = _mm_add_ps(_mm_shuffle_ps(t1, t1, 0xB1), t1);
-    *a2 = _mm_shuffle_ps(t2, t2, 0x00);
-    return a2;
+    __m128 pairSumA = _mm_add_ps(_mm_shuffle_ps(sum, sum, 0x4E), sum);
+    __m128 pairSumB = _mm_add_ps(_mm_shuffle_ps(pairSumA, pairSumA, 0xB1), pairSumA);
+    *sqLenOut = _mm_shuffle_ps(pairSumB, pairSumB, 0x00);
+    return sqLenOut;
 }

@@ -39,25 +39,26 @@ extern "C" bool BSFaceGenMorphDataHead_ApplyDynamicMorph(void* a, void* b, void*
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" char sub_1404354b0(BSFaceGenModel* faceGenModel /* src: GUESS (medium) */, s64 a2 /* src: GUESS (low) */, TESModel* model /* src: GUESS (medium) */, Struct_1404354b0_ref* ref /* src: GUESS (low) */, float weight /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_1404354b0(BSFaceGenModel* faceGenModel /* src: GUESS (medium) */, s64 morphHandle /* src: GUESS (low) */, TESModel* model /* src: GUESS (medium) */, Struct_1404354b0_ref* ref /* src: GUESS (low) */, float weight /* src: GUESS (low) */) {
     char result;  // src: GUESS (medium)
     Struct_1404354b0_holder* holder;  // src: GUESS (medium)
-    // splitlocal_fix: retail stack record rsp+0x40..0x46 {v17 +0x0, v18 +0x4} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x40..0x46 {morphKey +0x0, morphFlags +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x10];
     using slf_v17_t0 = unsigned;
-    slf_v17_t0& v17 = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
-    static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: v17 overruns its retail slot");
+    slf_v17_t0& morphKey = *reinterpret_cast<slf_v17_t0*>(slf_v17 + 0x0 + 0x0);
+    static_assert(sizeof(slf_v17_t0) <= 0x4, "splitlocal_fix: morphKey overruns its retail slot");
     using slf_v17_t1 = unsigned short;
-    slf_v17_t1& v18 = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x4);
-    static_assert(sizeof(slf_v17_t1) <= 0x2, "splitlocal_fix: v18 overruns its retail slot");
+    slf_v17_t1& morphFlags = *reinterpret_cast<slf_v17_t1*>(slf_v17 + 0x0 + 0x4);
+    static_assert(sizeof(slf_v17_t1) <= 0x2, "splitlocal_fix: morphFlags overruns its retail slot");
     if (!faceGenModel->CreateNewMesh((char**)ref) || !(unsigned)BSFixedString_length(&model->model))
         return 0;
     result = 0;
     holder = nullptr;
-    v17 = ref->unk00->unk15A;
-    v18 = 0;
+    morphKey = ref->unk00->unk15A;
+    morphFlags = 0;
     char* modelPath = (char*)model->GetModel();  // src: GUESS (medium)
-    if (!sub_140427f00(modelPath, &holder, &v17)) {
+    if (!sub_140427f00(modelPath, &holder, &morphKey)) {
         char* newHandle = (char*)holder->unk58;  // src: GUESS (medium)
         BSFaceGenModelMeshData* meshData = faceGenModel->modelMeshData;  // src: GUESS (medium)
         NiRefObject* oldHandle = (NiRefObject*)meshData->charGenMorphs;  // src: GUESS (medium)
@@ -68,7 +69,7 @@ extern "C" char sub_1404354b0(BSFaceGenModel* faceGenModel /* src: GUESS (medium
             if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->_refCount, -1) == 1)
                 oldHandle->DeleteThis();
         }
-        result = BSFaceGenMorphDataHead_ApplyDynamicMorph(holder->unk58, (void*)a2, ref->unk00, weight, 1);
+        result = BSFaceGenMorphDataHead_ApplyDynamicMorph(holder->unk58, (void*)morphHandle, ref->unk00, weight, 1);
     }
     Struct_1404354b0_holder* holderRef = holder;  // src: GUESS (medium)
     if (holder) {

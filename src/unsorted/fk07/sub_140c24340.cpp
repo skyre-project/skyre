@@ -22,9 +22,9 @@ struct Struct_140c24340_a3 {
 static_assert(sizeof(Struct_140c24340_a3) == 0x8, "Struct_140c24340_a3 layout");
 }
 
-extern "C" char* sub_140c24340(const __m128* a1, int value /* src: GUESS (low) */, Struct_140c24340_a3* object /* src: GUESS (low) */) {
+extern "C" char* sub_140c24340(const __m128* inVec /* src: GUESS (low) */, int value /* src: GUESS (low) */, Struct_140c24340_a3* object /* src: GUESS (low) */) {
     Struct_140c24340_v3* unk00 = (Struct_140c24340_v3*)object->unk00;
-    *reinterpret_cast<__m128*>(unk00) = *a1;
+    *reinterpret_cast<__m128*>(unk00) = *inVec;
     float biasedX = *reinterpret_cast<float*>(unk00) + 1.192092896e-07f;
     *(int*)&unk00->unk10 = value;
     *reinterpret_cast<float*>(unk00) = biasedX;

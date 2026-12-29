@@ -138,9 +138,9 @@ struct RetTemp {
 
 }  // namespace
 
-extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* a2) {
+extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* mod /* src: GUESS (low) */, Struct_141296fb0_a2* request /* src: GUESS (low) */) {
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform) && a1) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform) && mod) {
         HandleHolder holder;
         BSStringLocal str;
         str.len = 0;
@@ -196,7 +196,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* 
         CallbackFrame cb;
         RetTemp retTemp;
 
-        if (a1->unkA0 == 0) {
+        if (mod->unkA0 == 0) {
             payload.q0 = 0;
             payload.x10 = _mm_setzero_si128();
             payload.c20 = 0;
@@ -206,9 +206,9 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* 
             payload.flag1c8 = 0;
             payload.flag1d4 = 0;
 
-            BSPlatform_BNet_ToManifestMetadata((uint64_t)a1, &payload);
+            BSPlatform_BNet_ToManifestMetadata((uint64_t)mod, &payload);
 
-            cb.callableStorage[1] = a1;
+            cb.callableStorage[1] = mod;
             cb.callableStorage[0] = vtbl_141ad4a38;
             cb.callablePtr = &cb.callableStorage[0];
             cb.dtor = DestroyObject_9b300;
@@ -226,7 +226,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* 
             cb.vtbl = vtbl_141ad4858;
 
             void** clientPtr = sub_1412b71c0();
-            char* modId = BSPlatform_ContentId_GetText((char*)a1);
+            char* modId = BSPlatform_ContentId_GetText((char*)mod);
             void* res = bnet_Mods_CreateReleaseNotes(&retTemp, *clientPtr, modId, &payload, &cb);
             bnet_MoveListNode_Locked(&holder.p0, res);
             std_shared_ptr_dtor_84e80(retTemp.sub);
@@ -307,7 +307,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* 
             payload.flag1d8 = 0;
             payload.flag1e4 = 0;
 
-            BSPlatform_ReleaseNote_FillRequest((uint64_t)a1, (uint64_t)&payload);
+            BSPlatform_ReleaseNote_FillRequest((uint64_t)mod, (uint64_t)&payload);
 
             cb.callableStorage[0] = vtbl_141ad4a88;
             cb.callablePtr = &cb.callableStorage[0];
@@ -326,11 +326,11 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* 
             cb.vtbl = vtbl_141ad4858;
 
             const char* noteId = str_Empty_19;
-            if (a1->unk98) {
-                noteId = (const char*)a1->unk98;
+            if (mod->unk98) {
+                noteId = (const char*)mod->unk98;
             }
             void** clientPtr = sub_1412b71c0();
-            char* modId = BSPlatform_ContentId_GetText((char*)a1);
+            char* modId = BSPlatform_ContentId_GetText((char*)mod);
             void* res = bnet_Mods_UpdateReleaseNotes(&retTemp, *clientPtr, modId, noteId, &payload, &cb);
             bnet_MoveListNode_Locked(&holder.p0, res);
             std_shared_ptr_dtor_84e80(retTemp.sub);
@@ -359,7 +359,7 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* 
                 Opaque_141296fb0_mem* mem = (Opaque_141296fb0_mem*)MemoryManager_Allocate_0b9f0(0x88);
                 Opaque_141296fb0_taskObj* taskObj = nullptr;
                 if (mem) {
-                    taskObj = (Opaque_141296fb0_taskObj*)BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &holder.p0, (void**)a2);
+                    taskObj = (Opaque_141296fb0_taskObj*)BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &holder.p0, (void**)request);
                 }
                 BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)taskObj);
                 const char* tag = defaultStr;
@@ -373,11 +373,11 @@ extern "C" uint64_t sub_141296fb0(Struct_141296fb0_a1* a1, Struct_141296fb0_a2* 
         FreeBlockAndNull((void**)&str.data);
     }
 
-    void* fnObj = a2->unk38;
+    void* fnObj = request->unk38;
     if (fnObj) {
-        bool notSelf = (uint64_t)fnObj != (uint64_t)a2;
+        bool notSelf = (uint64_t)fnObj != (uint64_t)request;
         (*(void (**)(void*, bool))(*(char**)fnObj + 0x20))(fnObj, notSelf);
-        a2->unk38 = nullptr;
+        request->unk38 = nullptr;
     }
     return result;
 }

@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" const char* sub_14143c2d0(s64 a1) {
-    switch (a1) {
+extern "C" const char* sub_14143c2d0(s64 periodCode /* src: GUESS (high) */) {
+    switch (periodCode) {
     case 1:
         return "all_time";
     case 2:

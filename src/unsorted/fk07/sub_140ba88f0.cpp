@@ -10,9 +10,9 @@ struct Struct_140ba88f0_a1 {
 };
 static_assert(sizeof(Struct_140ba88f0_a1) == 0x2C, "Struct_140ba88f0_a1 layout");
 }
-extern "C" void sub_140ba88f0(Struct_140ba88f0_a1* a1, float a2) {
-    if ((*(unsigned char*)&a1->unk18 & 1) == 0) {
-        a1->unk28 = a2 + a1->unk28;
-        (*(void (**)(void*))(*(char**)a1 + 0x28))(a1);
+extern "C" void sub_140ba88f0(Struct_140ba88f0_a1* stateNode /* src: GUESS (low) */, float delta /* src: GUESS (low) */) {
+    if ((*(unsigned char*)&stateNode->unk18 & 1) == 0) {
+        stateNode->unk28 = delta + stateNode->unk28;
+        (*(void (**)(void*))(*(char**)stateNode + 0x28))(stateNode);
     }
 }

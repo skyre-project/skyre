@@ -32,17 +32,17 @@ struct RefObj {
 };
 }
 
-extern "C" void sub_141086d10(Struct_141086d10_a1* controller /* src: GUESS (medium) */, Struct_141086d10* a2) {
-    a2->unk10 = controller->unkB0;
-    *(__m128*)((Struct_141086d10_a2*)a2)->unk20 = *(__m128*)controller->unkA0;
+extern "C" void sub_141086d10(Struct_141086d10_a1* controller /* src: GUESS (medium) */, Struct_141086d10* heldRef /* src: GUESS (low) */) {
+    heldRef->unk10 = controller->unkB0;
+    *(__m128*)((Struct_141086d10_a2*)heldRef)->unk20 = *(__m128*)controller->unkA0;
 
-    RefObj* oldPtr = (RefObj*)a2->unk08;
+    RefObj* oldPtr = (RefObj*)heldRef->unk08;
     RefObj* newPtr = (RefObj*)controller->unk98;
     if (oldPtr != newPtr) {
         if (newPtr) {
             _InterlockedIncrement(&newPtr->refCount);
         }
-        a2->unk08 = newPtr;
+        heldRef->unk08 = newPtr;
         if (oldPtr) {
             if (_InterlockedExchangeAdd(&oldPtr->refCount, -1) == 1) {
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)oldPtr)->DeleteThis)(oldPtr);

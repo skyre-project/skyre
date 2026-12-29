@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISParallaxMaskBlurVCS.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISParallaxMaskBlurVCS* sub_141507684(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISParallaxMaskBlurVCS*)SKD_DERIVED(BSImagespaceShaderISParallaxMaskBlurVCS, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISParallaxMaskBlurVCS* sub_141507684(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISParallaxMaskBlurVCS*)SKD_DERIVED(BSImagespaceShaderISParallaxMaskBlurVCS, subobject)->DeletingDtor(deleteFlags);
 }

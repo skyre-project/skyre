@@ -30,7 +30,7 @@ struct Vec3 {
 };
 }
 
-extern "C" int sub_14043da10(NiObject* self, Struct_14043da10_a2* a2) {
+extern "C" int sub_14043da10(NiObject* self, Struct_14043da10_a2* colorSource /* src: GUESS (low) */) {
     int res = 0;
     if (!self)
         return 0;
@@ -44,7 +44,7 @@ extern "C" int sub_14043da10(NiObject* self, Struct_14043da10_a2* a2) {
                 BSShaderMaterial* sub = prop->material;
                 if (sub) {
                     if (sub->GetFeature() == 5) {
-                        Vec3* src = (Vec3*)a2->unk00;
+                        Vec3* src = (Vec3*)colorSource->unk00;
                         *(Vec3*)((uintptr_t)sub + 0xA0) = *src;
                     }
                 }
@@ -67,7 +67,7 @@ extern "C" int sub_14043da10(NiObject* self, Struct_14043da10_a2* a2) {
         if (res == 1)
             break;
         NiObject* child = (NiObject*)*(void**)((uintptr_t)node->children.data + offset);
-        res = sub_14043da10(child, a2);
+        res = sub_14043da10(child, colorSource);
         ++i;
         offset += 8;
     } while (i < count);

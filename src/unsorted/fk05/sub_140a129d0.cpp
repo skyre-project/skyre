@@ -61,6 +61,7 @@ __forceinline float UnpackFloat(StackFrame* frame, uintptr_t index, unsigned off
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" unsigned int sub_140a129d0(
     NativeFunction9* self,
     unsigned* baseVar,
@@ -70,20 +71,20 @@ extern "C" unsigned int sub_140a129d0(
     StackFrame* frame) {
     unsigned offset = BSScript_Stack_GetPageForFrame(frame->vm, frame);
 
-    long long arg0 = 0;
+    long long actor = 0;
     if (frame->argCount) {
         unsigned* v = (unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->vm, frame, nullptr, offset);
-        arg0 = BSScript_TypeTraits_Actor_ExtractFromVariable(v);
+        actor = BSScript_TypeTraits_Actor_ExtractFromVariable(v);
     }
 
-    float arg1 = (frame->argCount > 1) ? UnpackFloat(frame, 1, offset) : 0.0f;
-    float arg2 = (frame->argCount > 2) ? UnpackFloat(frame, 2, offset) : 0.0f;
-    float arg3 = (frame->argCount > 3) ? UnpackFloat(frame, 3, offset) : 0.0f;
-    float arg4 = (frame->argCount > 4) ? UnpackFloat(frame, 4, offset) : 0.0f;
-    float arg5 = (frame->argCount > 5) ? UnpackFloat(frame, 5, offset) : 0.0f;
-    float arg6 = (frame->argCount > 6) ? UnpackFloat(frame, 6, offset) : 0.0f;
-    float arg7 = (frame->argCount > 7) ? UnpackFloat(frame, 7, offset) : 0.0f;
-    float arg8 = (frame->argCount > 8) ? UnpackFloat(frame, 8, offset) : 0.0f;
+    float firstFloat = (frame->argCount > 1) ? UnpackFloat(frame, 1, offset) : 0.0f;
+    float secondFloat = (frame->argCount > 2) ? UnpackFloat(frame, 2, offset) : 0.0f;
+    float thirdFloat = (frame->argCount > 3) ? UnpackFloat(frame, 3, offset) : 0.0f;
+    float fourthFloat = (frame->argCount > 4) ? UnpackFloat(frame, 4, offset) : 0.0f;
+    float fifthFloat = (frame->argCount > 5) ? UnpackFloat(frame, 5, offset) : 0.0f;
+    float sixthFloat = (frame->argCount > 6) ? UnpackFloat(frame, 6, offset) : 0.0f;
+    float seventhFloat = (frame->argCount > 7) ? UnpackFloat(frame, 7, offset) : 0.0f;
+    float eighthFloat = (frame->argCount > 8) ? UnpackFloat(frame, 8, offset) : 0.0f;
 
     typedef void (*CallbackFn)(void*, unsigned, long long, long long, float, float, float, float, float, float, float, float);
     CallbackFn cb = (CallbackFn)self->stub;  // src: GUESS (confidence: low) (read off the code: member NativeFunction9)
@@ -91,7 +92,7 @@ extern "C" unsigned int sub_140a129d0(
     bool ok = true;
     long long baseObj = BSScript_TypeTraits_Actor_ExtractFromVariable(baseVar);
     if (baseObj) {
-        cb(vm, stackId, baseObj, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8);
+        cb(vm, stackId, baseObj, actor, firstFloat, secondFloat, thirdFloat, fourthFloat, fifthFloat, sixthFloat, seventhFloat, eighthFloat);
     } else {
         ok = false;
     }

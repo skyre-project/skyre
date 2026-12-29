@@ -19,9 +19,9 @@ struct Struct_1415c40a0_a1 {
 static_assert(sizeof(Struct_1415c40a0_a1) == 0x88, "Struct_1415c40a0_a1 layout");
 }
 
-extern "C" void sub_1415c40a0(Struct_1415c40a0_a1* object /* src: GUESS (low) */, uint8_t a2) {
-    object->unk84 = a2;
-    float v = a2;
+extern "C" void sub_1415c40a0(Struct_1415c40a0_a1* object /* src: GUESS (low) */, uint8_t level /* src: GUESS (low) */) {
+    object->unk84 = level;
+    float v = level;
     if (v != object->unk70) {
         float unk68;
         float unk78;

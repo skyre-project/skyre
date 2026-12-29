@@ -74,40 +74,40 @@ __forceinline void init_str(char* p) {
 }
 }
 
-extern "C" void sub_141478170(char* a1, Struct_141478170_a2* a2, char* a3, const char* a4) {
+extern "C" void sub_141478170(char* jsonObject /* src: GUESS (low) */, Struct_141478170_a2* record /* src: GUESS (low) */, char* errorOut /* src: GUESS (low) */, const char* pathText /* src: GUESS (low) */) {
     ConvCtx ctx1;
     ConvCtx ctx2;
     ConvCtx ctx3;
     ConvCtx ctx4;
     const char* details = nullptr;
 
-    *(uint64_t*)a3 = 0;
+    *(uint64_t*)errorOut = 0;
     ctx3.func = "ConvertDetails";
-    ctx3.json = a1;
-    ctx3.err = a3;
-    ctx3.path = a4;
+    ctx3.json = jsonObject;
+    ctx3.err = errorOut;
+    ctx3.path = pathText;
 
     if (!ReadJsonEnum_4e660(&ctx3.func, "type", (__int64 (*)(char*, char*))&bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum, (int*)&details, 0))
         return;
 
     int type = (int)(intptr_t)details;
-    a2->unk238 = type;
+    record->unk238 = type;
 
     if (type == 0) {
-        memset(a2, 0, 0x238);
+        memset(record, 0, 0x238);
         _ReadWriteBarrier();
-        a2->unk10 = 0;
-        a2->unk18 = 0;
-        a2->unk20 = 0;
-        a2->unk28 = 0;
+        record->unk10 = 0;
+        record->unk18 = 0;
+        record->unk20 = 0;
+        record->unk28 = 0;
         _ReadWriteBarrier();
-        a2->unk10 = a2->unk08;
-        init_str((char*)((Struct_141478170_a2_2*)a2)->unk68);
-        a2->unkE0 = 0;
-        a2->unkE8 = 0;
-        init_str((char*)((Struct_141478170_a2_2*)a2)->unk1E8);
+        record->unk10 = record->unk08;
+        init_str((char*)((Struct_141478170_a2_2*)record)->unk68);
+        record->unkE0 = 0;
+        record->unkE8 = 0;
+        init_str((char*)((Struct_141478170_a2_2*)record)->unk1E8);
 
-        if (FindJsonMemberDefault(a1, "details", (char*)&details) == 0) {
+        if (FindJsonMemberDefault(jsonObject, "details", (char*)&details) == 0) {
             const char* det = details;
             if (*(const int*)det != 6) {
                 const char* fn = "ConvertEntitlement";
@@ -116,40 +116,40 @@ extern "C" void sub_141478170(char* a1, Struct_141478170_a2* a2, char* a3, const
                 ctx1.func = fn;
                 ctx2.func = fn;
                 ctx4.func = fn;
-                ctx3.err = a3;
-                ctx3.path = a4;
+                ctx3.err = errorOut;
+                ctx3.path = pathText;
                 ctx1.json = det;
-                ctx1.err = a3;
-                ctx1.path = a4;
+                ctx1.err = errorOut;
+                ctx1.path = pathText;
                 ctx2.json = det;
-                ctx2.err = a3;
-                ctx2.path = a4;
-                *(uint64_t*)a3 = 0;
+                ctx2.err = errorOut;
+                ctx2.path = pathText;
+                *(uint64_t*)errorOut = 0;
                 ctx4.json = det;
-                ctx4.err = a3;
-                ctx4.path = a4;
+                ctx4.err = errorOut;
+                ctx4.path = pathText;
 
-                if (bnet_Json_ReadNumberMember((void**)&ctx4, "id", (long long*)a2, 0, 0) &&
-                    (unsigned char)ReadJsonEnum_38460(&ctx1.func, "status", (long long (*)(char*, char*))&bnet_Entitlements_ParseMode, &((Struct_141478170_a2_2*)a2)->unk60, 0) &&
-                    ReadJsonString_389a0((char**)&ctx2, "name", &a2->unk08, 0, 0) &&
-                    ReadJsonBool((void**)&ctx3, "stackable", (char*)((Struct_141478170_a2_2*)a2)->unk231, 0, 0) &&
-                    ReadJsonBool((void**)&ctx3, "consumable", (char*)((Struct_141478170_a2_2*)a2)->unk230, 0, 0) &&
-                    bnet_Json_ReadString_Required((char**)&ctx2, "category_name", ((Struct_141478170_a2_2*)a2)->unk1E8, 0, 0)) {
+                if (bnet_Json_ReadNumberMember((void**)&ctx4, "id", (long long*)record, 0, 0) &&
+                    (unsigned char)ReadJsonEnum_38460(&ctx1.func, "status", (long long (*)(char*, char*))&bnet_Entitlements_ParseMode, &((Struct_141478170_a2_2*)record)->unk60, 0) &&
+                    ReadJsonString_389a0((char**)&ctx2, "name", &record->unk08, 0, 0) &&
+                    ReadJsonBool((void**)&ctx3, "stackable", (char*)((Struct_141478170_a2_2*)record)->unk231, 0, 0) &&
+                    ReadJsonBool((void**)&ctx3, "consumable", (char*)((Struct_141478170_a2_2*)record)->unk230, 0, 0) &&
+                    bnet_Json_ReadString_Required((char**)&ctx2, "category_name", ((Struct_141478170_a2_2*)record)->unk1E8, 0, 0)) {
                     ctx1.func = nullptr;
                     ctx1.json = nullptr;
                     if (bnet_JsonNode_ReadStringView((void*)det, "business_id", (unsigned long long*)&ctx1) == 0)
-                        UnescapeJsonText_06b80(&ctx1.func, ((Struct_141478170_a2_2*)a2)->unk68, 0, 0);
-                    ReadJsonString_38650(&ctx2.func, "in_game_id", (char*)((Struct_141478170_a2_2*)a2)->unkD8, 1, 1);
+                        UnescapeJsonText_06b80(&ctx1.func, ((Struct_141478170_a2_2*)record)->unk68, 0, 0);
+                    ReadJsonString_38650(&ctx2.func, "in_game_id", (char*)((Struct_141478170_a2_2*)record)->unkD8, 1, 1);
                 }
             }
         }
     } else if (type == 1) {
-        memset(((Struct_141478170_a2_2*)a2)->unk21, 0, 0xB7);
+        memset(((Struct_141478170_a2_2*)record)->unk21, 0, 0xB7);
         _ReadWriteBarrier();
-        init_str((char*)((Struct_141478170_a2_2*)a2)->unk00);
-        init_str((char*)((Struct_141478170_a2_2*)a2)->unk30);
-        init_str((char*)((Struct_141478170_a2_2*)a2)->unk68);
-        if (FindJsonMemberDefault(a1, "details", (char*)&details) == 0 && *(const int*)details != 6)
-            ConvertCurrencyInfo_4b3e0(details, (long long*)a2, a3, a4);
+        init_str((char*)((Struct_141478170_a2_2*)record)->unk00);
+        init_str((char*)((Struct_141478170_a2_2*)record)->unk30);
+        init_str((char*)((Struct_141478170_a2_2*)record)->unk68);
+        if (FindJsonMemberDefault(jsonObject, "details", (char*)&details) == 0 && *(const int*)details != 6)
+            ConvertCurrencyInfo_4b3e0(details, (long long*)record, errorOut, pathText);
     }
 }

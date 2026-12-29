@@ -72,10 +72,11 @@ __forceinline void* hkThreadAlloc(uint32_t size) {
 }
 }
 
-extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* a1, hkpPositionConstraintMotor* a2, unsigned char a3) {  // src: GUESS (confidence: low) (read off the code: a2 -> hkpPositionConstraintMotor)
-    hkpConstraintData* data = a1->data;
-    hkpEntity* entA = a1->entities[0];
-    hkpEntity* entB = a1->entities[1];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* sourceInstance /* src: GUESS (medium) */, hkpPositionConstraintMotor* motorSpec /* src: GUESS (medium) */, unsigned char enableFlag /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: motorSpec -> hkpPositionConstraintMotor)
+    hkpConstraintData* data = sourceInstance->data;
+    hkpEntity* entA = sourceInstance->entities[0];
+    hkpEntity* entB = sourceInstance->entities[1];
 
     int type = data->getType();
     Struct_140bac890_newData* newData;
@@ -86,10 +87,10 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* a1, hkpPo
             char buf[0x200];
 
             hkErrStream_ctor(stream, buf, 0x200);
-            const char* name = (const char*)((uintptr_t)a1->name._data & ~1ULL);
-            Opaque_140bac890_s1* s1 = (Opaque_140bac890_s1*)hkOstream_write_char_const((char*)stream, "Cannot convert constraint \"");
-            Opaque_140bac890_s2* s2 = (Opaque_140bac890_s2*)hkOstream_write_char_const((char*)s1, name);
-            hkOstream_write_char_const((char*)s2, "\" to a powered constraint.");
+            const char* name = (const char*)((uintptr_t)sourceInstance->name._data & ~1ULL);
+            Opaque_140bac890_s1* afterPrefix = (Opaque_140bac890_s1*)hkOstream_write_char_const((char*)stream, "Cannot convert constraint \"");
+            Opaque_140bac890_s2* afterName = (Opaque_140bac890_s2*)hkOstream_write_char_const((char*)afterPrefix, name);
+            hkOstream_write_char_const((char*)afterName, "\" to a powered constraint.");
             (*(void(__fastcall**)(void*, int, uint32_t, char*, const char*, int))(*(uintptr_t*)hkSingleton_hkError_s_instance + 0x18))(
                 hkSingleton_hkError_s_instance,
                 1,
@@ -115,21 +116,21 @@ extern "C" hkpConstraintInstance* sub_140bac890(hkpConstraintInstance* a1, hkpPo
         hkpRagdollConstraintData* raw = (hkpRagdollConstraintData*)hkThreadAlloc(0x180);  // src: GUESS (confidence: low) (read off the code: raw -> hkpRagdollConstraintData (ragdoll branch) and hkpLimitedHingeConstraintDa)
         newData = (Struct_140bac890_newData*)hkpRagdollConstraintData_ctor_64e80(raw);
         hkpRagdollConstraintData_Atoms_ctor_ada00(((Struct_140bac890_data*)data)->unk20, &newData->unk20);
-        sub_140b657f0(newData, a2);
-        sub_140b65840(newData, a2);
-        sub_140b65810(newData, a2);
-        hkpRagdollConstraintData_setMotorsEnabled(newData, nullptr, (char*)(uintptr_t)a3);
+        sub_140b657f0(newData, motorSpec);
+        sub_140b65840(newData, motorSpec);
+        sub_140b65810(newData, motorSpec);
+        hkpRagdollConstraintData_setMotorsEnabled(newData, nullptr, (char*)(uintptr_t)enableFlag);
     } else {
         hkpLimitedHingeConstraintData* raw = (hkpLimitedHingeConstraintData*)hkThreadAlloc(0x110);
         newData = (Struct_140bac890_newData*)hkpLimitedHingeConstraintData_ctor(raw);
         hkpLimitedHingeConstraintData_Atoms_ctor_ad9d0(((Struct_140bac890_data*)data)->unk20, &newData->unk20);
-        hkpLimitedHingeConstraintData_setMotor(newData, a2);
-        hkpLimitedHingeConstraintData_setMotorEnabled(newData, nullptr, (char*)(uintptr_t)a3);
+        hkpLimitedHingeConstraintData_setMotor(newData, motorSpec);
+        hkpLimitedHingeConstraintData_setMotorEnabled(newData, nullptr, (char*)(uintptr_t)enableFlag);
     }
 
     hkpConstraintInstance* rawInst = (hkpConstraintInstance*)hkThreadAlloc(0x70);  // src: GUESS (confidence: low) (read off the code: rawInst -> hkpConstraintInstance)
-    hkpConstraintInstance* inst = hkpConstraintInstance_ctor_63680(rawInst, entA, entB, (hkpConstraintData*)newData, a1->priority);
+    hkpConstraintInstance* inst = hkpConstraintInstance_ctor_63680(rawInst, entA, entB, (hkpConstraintData*)newData, sourceInstance->priority);
     hkReferencedObject_RemoveReference((hkReferencedObject*)newData);
-    hkStringPtr_ctor_a77f0(&inst->name, (void*)((unsigned long long)a1->name._data & ~1ULL), 0);
+    hkStringPtr_ctor_a77f0(&inst->name, (void*)((unsigned long long)sourceInstance->name._data & ~1ULL), 0);
     return inst;
 }

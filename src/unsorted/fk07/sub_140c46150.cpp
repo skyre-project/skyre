@@ -10,11 +10,11 @@ struct FloatVec {
 };
 }
 
-extern "C" void sub_140c46150(FloatVec* a1, const __m128* a2) {
-    __m128 scale = *a2;
-    __m128* cur = a1->data;
+extern "C" void sub_140c46150(FloatVec* vecBuf /* src: GUESS (medium) */, const __m128* scaleVec /* src: GUESS (medium) */) {
+    __m128 scale = *scaleVec;
+    __m128* cur = vecBuf->data;
     scale = _mm_shuffle_ps(scale, scale, 0);
-    __m128* end = cur + ((int64_t)(a1->size + 3) >> 2);
+    __m128* end = cur + ((int64_t)(vecBuf->size + 3) >> 2);
     for (; cur < end; ++cur) {
         *cur = _mm_mul_ps(*cur, scale);
     }

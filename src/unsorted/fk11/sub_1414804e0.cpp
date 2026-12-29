@@ -167,48 +167,49 @@ struct TaskObj {
 
 }  // namespace
 
-extern "C" void** sub_1414804e0(Struct_1414804e0_a1* a1, void** a2, __m128i* a3, Opaque_1414804e0_a4* a4, void* a5, Opaque_1414804e0_a6* a6) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void** sub_1414804e0(Struct_1414804e0_a1* captures /* src: GUESS (low) */, void** result /* src: GUESS (low) */, __m128i* input /* src: GUESS (low) */, Opaque_1414804e0_a4* queue /* src: GUESS (low) */, void* owner /* src: GUESS (low) */, Opaque_1414804e0_a6* extra /* src: GUESS (low) */) {
     int state = 0;
     (void)state;
-    Struct_1414804e0_v10_2* v10 = (Struct_1414804e0_v10_2*)a1->unk00;
-    if (v10 && !v10->unk1250 && !sub_14147b3c0(((Struct_1414804e0_v10_3*)v10)->unk1A0)) {
-        Struct_1414804e0_v11* v11 = (Struct_1414804e0_v11*)a1->unk00;
-        int flag = v11->unk1268;
-        Opaque_1414804e0_v12* v12 = (Opaque_1414804e0_v12*)v11->unk1B0;
+    Struct_1414804e0_v10_2* channel = (Struct_1414804e0_v10_2*)captures->unk00;
+    if (channel && !channel->unk1250 && !sub_14147b3c0(((Struct_1414804e0_v10_3*)channel)->unk1A0)) {
+        Struct_1414804e0_v11* channelState = (Struct_1414804e0_v11*)captures->unk00;
+        int flag = channelState->unk1268;
+        Opaque_1414804e0_v12* channelArg = (Opaque_1414804e0_v12*)channelState->unk1B0;
         TaskObj* raw = new (flag) TaskObj(
-            (char*)((Struct_1414804e0_v11_2*)v11)->unk1A0,
-            (void*)v12,
-            (char*)((Struct_1414804e0_v11_2*)v11)->unk1C0,
-            (char*)((Struct_1414804e0_v11_2*)v11)->unk1D8,
-            (char*)((Struct_1414804e0_v11_2*)v11)->unk208,
-            *a3,
-            (void**)a4,
-            a5,
-            (void**)a6);
+            (char*)((Struct_1414804e0_v11_2*)channelState)->unk1A0,
+            (void*)channelArg,
+            (char*)((Struct_1414804e0_v11_2*)channelState)->unk1C0,
+            (char*)((Struct_1414804e0_v11_2*)channelState)->unk1D8,
+            (char*)((Struct_1414804e0_v11_2*)channelState)->unk208,
+            *input,
+            (void**)queue,
+            owner,
+            (void**)extra);
         OpDelPtr up(raw, &bnet_DeleteObject_7e2c0);
         Op* op = raw ? (Op*)((Struct_1414804e0_raw*)raw)->unk120 : nullptr;
-        bnet_AsyncOperationProxy_ctor_ed4b0(a2, op);
+        bnet_AsyncOperationProxy_ctor_ed4b0(result, op);
         state = 2;
         OpDelPtr arg((OpDelPtr&&)up);
-        void* disp = ((Struct_1414804e0_v11_2*)v11)->unk18;
+        void* disp = ((Struct_1414804e0_v11_2*)channelState)->unk18;
         (**(void (***)(void*, OpDelPtr*))disp)(disp, &arg);
     } else {
         void* err = (void*)0x2000000000013ULL;
         Proxy prx(err);
         DelPtr msg;
-        (*(void (**)(void*, DelPtr*))(*(char**)a5 + 0x18))(a5, &msg);
+        (*(void (**)(void*, DelPtr*))(*(char**)owner + 0x18))(owner, &msg);
         ((Struct_1414804e0_p*)msg.p)->unk78 = prx.p1;
         ((Struct_1414804e0_p*)msg.p)->unk90 = err;
         {
             DelPtr tmp((DelPtr&&)msg);
-            bnet_JobQueueSet_Push_dd9e0((char**)a4, (long long*)&tmp);
+            bnet_JobQueueSet_Push_dd9e0((char**)queue, (long long*)&tmp);
         }
-        bnet_AsyncOperationProxy_ctor_b3440(a2, (void**)&prx);
+        bnet_AsyncOperationProxy_ctor_b3440(result, (void**)&prx);
         if (msg.del) {
             msg.del(msg.p);
         }
         msg.p = nullptr;
         msg.del = nullptr;
     }
-    return a2;
+    return result;
 }

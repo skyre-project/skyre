@@ -82,11 +82,12 @@ struct TempStr {
 
 }  // namespace
 
-extern "C" bool sub_1405a8e00(Struct_140575800* a1, bool a2) {
-    Struct_140593320* v4 = a1->unk00;
-    int v5 = v4->unk18;
-    if (v5 == 0x4B || v5 == 0x31) {
-        NiRefObject* rep = (NiRefObject*)a1->unk08;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_1405a8e00(Struct_140575800* controlBlock /* src: GUESS (low) */, bool isForced /* src: GUESS (low) */) {
+    Struct_140593320* info = controlBlock->unk00;
+    int kind = info->unk18;
+    if (kind == 0x4B || kind == 0x31) {
+        NiRefObject* rep = (NiRefObject*)controlBlock->unk08;
         if (rep) {
             if (_InterlockedExchangeAdd((volatile long*)&rep->_refCount, -1) == 1) {
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)rep)->__vecDelDtor)(rep);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
@@ -98,24 +99,24 @@ extern "C" bool sub_1405a8e00(Struct_140575800* a1, bool a2) {
         return false;
     }
 
-    if (v5 == 0) {
-        void* s = v4->unk08;
+    if (kind == 0) {
+        void* s = info->unk08;
         TempStr ts(s ? s : (void*)str_141b58020);
         {
             PtrVec vec;
             vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
             sub_1415bb460(0x36, &vec, 0);
-            sub_140588fb0(ts.buf, a2);
+            sub_140588fb0(ts.buf, isForced);
         }
     } else {
         PtrVec vec;
-        void* s = v4->unk08;
+        void* s = info->unk08;
         TempStr ts(s ? s : (void*)str_141b58020);
         vec.push_back((unsigned long long)sub_1405869a0(ts.buf));
         sub_1415bb460(0x36, &vec, 0xFFFFFFF8u);
         sub_1415bb460(0x03, &vec, 0xFFFFFFF8u);
     }
 
-    ReleaseSharedControlBlock_75800(a1);
+    ReleaseSharedControlBlock_75800(controlBlock);
     return true;
 }

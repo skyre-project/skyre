@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderNoiseScrollAndBlend.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderNoiseScrollAndBlend* sub_141507948(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderNoiseScrollAndBlend*)SKD_DERIVED(BSImagespaceShaderNoiseScrollAndBlend, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderNoiseScrollAndBlend* sub_141507948(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderNoiseScrollAndBlend*)SKD_DERIVED(BSImagespaceShaderNoiseScrollAndBlend, subobject)->DeletingDtor(deleteFlags);
 }

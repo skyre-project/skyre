@@ -3,11 +3,11 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" void sub_1408e7890(u64* a1, uint32_t a2, uint32_t a3) {
-    uint64_t p = (static_cast<uint64_t>(a2) << 6) + 0x18;
-    if (a3) {
-        p += *a1;
-        size_t count = a3;
+extern "C" void sub_1408e7890(u64* base /* src: GUESS (medium) */, uint32_t index /* src: GUESS (medium) */, uint32_t entries /* src: GUESS (medium) */) {
+    uint64_t p = (static_cast<uint64_t>(index) << 6) + 0x18;
+    if (entries) {
+        p += *base;
+        size_t count = entries;
         do {
             *reinterpret_cast<uint64_t*>(p - 0x8) = 0;
             *reinterpret_cast<uint32_t*>(p) = 0;

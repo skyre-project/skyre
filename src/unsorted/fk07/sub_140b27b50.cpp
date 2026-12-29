@@ -16,9 +16,9 @@ struct Struct_140b27b50_self {
 static_assert(sizeof(Struct_140b27b50_self) == 0x78, "Struct_140b27b50_self layout");
 }
 
-extern "C" void sub_140b27b50(Struct_140b27b50_self* self, Opaque_140b27b50_arg2* arg2) {
+extern "C" void sub_140b27b50(Struct_140b27b50_self* self, Opaque_140b27b50_arg2* payload /* src: GUESS (low) */) {
     self->unk58 = nullptr;
-    self->unk60 = arg2;
+    self->unk60 = payload;
     self->unk68 = nullptr;
     self->unk70 = 0xFFFF;
 }

@@ -1,8 +1,8 @@
 // name: GetModFieldName  // src: GUESS (confidence: medium) (switch maps enum 1..16 to mod metadata keys title, author_buid, ctime, rating, returns "null" by def)
 // sub_14143c1b0: maps field enum (1..16) to its string name, or "(null)"
 
-extern "C" const char* sub_14143c1b0(int a1) {
-    switch (a1) {
+extern "C" const char* sub_14143c1b0(int fieldCode /* src: GUESS (high) */) {
+    switch (fieldCode) {
     case 1: return "title";
     case 2: return "description";
     case 3: return "overview";

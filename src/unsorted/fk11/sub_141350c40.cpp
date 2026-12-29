@@ -17,9 +17,9 @@ struct SmallArray48 {
 };
 }  // namespace
 
-extern "C" void* sub_141350c40(SmallArray48* a1) {
-    u64 n = a1->size;
-    if (a1->data != a1->inlineMarker)
-        return a1->data + n;
-    return a1->inlineBuf + n;
+extern "C" void* sub_141350c40(SmallArray48* array /* src: GUESS (medium) */) {
+    u64 n = array->size;
+    if (array->data != array->inlineMarker)
+        return array->data + n;
+    return array->inlineBuf + n;
 }

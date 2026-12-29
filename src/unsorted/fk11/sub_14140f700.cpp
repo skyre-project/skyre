@@ -26,17 +26,17 @@ struct Vec {
 
 }  // namespace
 
-extern "C" Elem* sub_14140f700(Vec* a1, Elem* a2) {
-    Elem* where = a2;
-    intptr_t off = where - a1->first;
-    intptr_t old_size = a1->last - a1->first;
+extern "C" Elem* sub_14140f700(Vec* list /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */) {
+    Elem* where = position;
+    intptr_t off = where - list->first;
+    intptr_t old_size = list->last - list->first;
 
     if (old_size == 0xA57EB50295FADLL) {
         std_vector_Xlen_7e9a0();
     }
 
     size_t new_size = old_size + 1;
-    size_t old_cap = a1->end - a1->first;
+    size_t old_cap = list->end - list->first;
     size_t half_cap = old_cap >> 1;
     size_t new_cap;
 
@@ -57,9 +57,9 @@ extern "C" Elem* sub_14140f700(Vec* a1, Elem* a2) {
         crt_memset(constructed, 0, sizeof(Elem));
         bnet_Messages_Message_InitMembers(constructed);
 
-        Elem* cur_last = a1->last;
+        Elem* cur_last = list->last;
         if (where == cur_last) {
-            Elem* cur = a1->first;
+            Elem* cur = list->first;
             if (cur != cur_last) {
                 intptr_t delta = new_vec - reinterpret_cast<char*>(cur);
                 do {
@@ -68,14 +68,14 @@ extern "C" Elem* sub_14140f700(Vec* a1, Elem* a2) {
                 } while (cur != cur_last);
             }
         } else {
-            Elem* cur = a1->first;
+            Elem* cur = list->first;
             if (cur != where) {
                 intptr_t delta = new_vec - reinterpret_cast<char*>(cur);
                 do {
                     bnet_Messages_Message_Message_Move(reinterpret_cast<char*>(cur) + delta, cur);
                     ++cur;
                 } while (cur != where);
-                cur_last = a1->last;
+                cur_last = list->last;
             }
             if (where != cur_last) {
                 intptr_t delta = (new_vec + byte_off - reinterpret_cast<char*>(where)) + static_cast<intptr_t>(sizeof(Elem));
@@ -89,6 +89,6 @@ extern "C" Elem* sub_14140f700(Vec* a1, Elem* a2) {
         throw;
     }
 
-    std_vector_Change_array_7e690(a1, new_vec, new_size, new_cap);
-    return reinterpret_cast<Elem*>(reinterpret_cast<char*>(a1->first) + byte_off);
+    std_vector_Change_array_7e690(list, new_vec, new_size, new_cap);
+    return reinterpret_cast<Elem*>(reinterpret_cast<char*>(list->first) + byte_off);
 }

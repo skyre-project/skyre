@@ -10,16 +10,16 @@ extern "C" bool MovementCorrection_ComputeCorrectionTargetPosAndIdle(const void*
 extern "C" char MovementCorrection_ComputeCorrectionTargetVelAndIdle(const void* a1, MovementTweenerArbiter* a2, void* a3);  // 141219ef0
 extern "C" bool MovementCorrection_ComputeCorrectionFixedDelta(const void* a1, MovementTweenerArbiter* a2, void* a3);  // 14121a2f0
 
-extern "C" bool sub_141218cb0(const char* object /* src: GUESS (low) */, MovementTweenerArbiter* movementTweenerArbiter, Struct_141218cb0* a3) {
+extern "C" bool sub_141218cb0(const char* object /* src: GUESS (low) */, MovementTweenerArbiter* movementTweenerArbiter, Struct_141218cb0* output /* src: GUESS (medium) */) {
     switch (*(const int*)object) {
     case 1:
-        return MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(object, movementTweenerArbiter, (char*)a3);
+        return MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(object, movementTweenerArbiter, (char*)output);
     case 2:
-        return MovementCorrection_ComputeCorrectionTargetPosAndIdle(object, movementTweenerArbiter, a3);
+        return MovementCorrection_ComputeCorrectionTargetPosAndIdle(object, movementTweenerArbiter, output);
     case 3:
-        return MovementCorrection_ComputeCorrectionTargetVelAndIdle(object, movementTweenerArbiter, a3) != 0;
+        return MovementCorrection_ComputeCorrectionTargetVelAndIdle(object, movementTweenerArbiter, output) != 0;
     case 4:
-        return MovementCorrection_ComputeCorrectionFixedDelta(object, movementTweenerArbiter, a3);
+        return MovementCorrection_ComputeCorrectionFixedDelta(object, movementTweenerArbiter, output);
     default:
         return false;
     }

@@ -3,10 +3,10 @@
 #include "types/Struct_141404420.h"
 #include <stdint.h>
 
-extern "C" char* sub_141404420(Struct_141404420* a1) {
-    char* data = (char*)a1->unk00;
-    int64_t off = a1->unk18 * 0x5A8;
-    if (data != (char*)a1->unk08)
+extern "C" char* sub_141404420(Struct_141404420* buffer /* src: GUESS (medium) */) {
+    char* data = (char*)buffer->unk00;
+    int64_t off = buffer->unk18 * 0x5A8;
+    if (data != (char*)buffer->unk08)
         return data + off - 0x5A8;
-    return (char*)a1 + off - 0x588;
+    return (char*)buffer + off - 0x588;
 }

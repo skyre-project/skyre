@@ -89,34 +89,34 @@ struct StrBuilder {
 };
 }  // namespace
 
-extern "C" void* sub_141351f00(void** a1, SharedPtrArg* a2, const char* a3, void** a4) {
+extern "C" void* sub_141351f00(void** request /* src: GUESS (medium) */, SharedPtrArg* token /* src: GUESS (medium) */, const char* collectionName /* src: GUESS (medium) */, void** payload /* src: GUESS (medium) */) {
     {
-        StrBuilder sb("/ugcmods/v2/collection/", a3);
-        bnet_Request_ctor_d39a0(a1, 10, sb.c_str(), 3, 0, 0);
-        *a1 = vtbl_141af2038;
-        JsonWriter_ctor_ffec0(((Struct_141351f00_a1*)a1)->unk21FB8);
-        a1[0x4605] = a4[0];
-        a1[0x4606] = a4[1];
-        a4[0] = nullptr;
-        a4[1] = nullptr;
-        a1[0x4607] = nullptr;
-        bnet_Request_AddAgentHeader_4a520(a1);
+        StrBuilder sb("/ugcmods/v2/collection/", collectionName);
+        bnet_Request_ctor_d39a0(request, 10, sb.c_str(), 3, 0, 0);
+        *request = vtbl_141af2038;
+        JsonWriter_ctor_ffec0(((Struct_141351f00_a1*)request)->unk21FB8);
+        request[0x4605] = payload[0];
+        request[0x4606] = payload[1];
+        payload[0] = nullptr;
+        payload[1] = nullptr;
+        request[0x4607] = nullptr;
+        bnet_Request_AddAgentHeader_4a520(request);
         const wchar_t* acceptVal = L"application/json";
-        bnet_Request_AddHeader_49740(a1, L"Accept", &acceptVal);
+        bnet_Request_AddHeader_49740(request, L"Accept", &acceptVal);
     }
-    *a1 = vtbl_141af36c0;
-    bnet_Request_AddStandardHeaders(a1);
+    *request = vtbl_141af36c0;
+    bnet_Request_AddStandardHeaders(request);
 
     SP sp = {nullptr, nullptr};
-    RefCtrl* c = a2->ctrl;
+    RefCtrl* c = token->ctrl;
     if (c) {
         _InterlockedIncrement(&c->uses);
-        c = a2->ctrl;
+        c = token->ctrl;
     }
-    sp.ptr = a2->ptr;
+    sp.ptr = token->ptr;
     sp.ctrl = c;
-    bnet_Request_AddSessionToken((Client*)a1, sp, false);
+    bnet_Request_AddSessionToken((Client*)request, sp, false);
 
-    a2->~SharedPtrArg();
-    return a1;
+    token->~SharedPtrArg();
+    return request;
 }

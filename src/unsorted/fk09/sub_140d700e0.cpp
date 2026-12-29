@@ -31,15 +31,16 @@ extern "C" char vtbl_141a2cf60[];
 extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140d700e0(Struct_140d700e0_self* self, unsigned int a2) {
     self->unk00 = vtbl_141a2cf60;
     self->unk08 = 0;
     self->unk10 = 0;
 
-    uint8_t v26 = self->unk26;
+    uint8_t flagByte = self->unk26;
     self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (v26 & 0xF1u) | 0x01u;
+    self->unk26 = (flagByte & 0xF1u) | 0x01u;
     self->unk25 = 0;
     self->unk28 = 0;
     self->unk30 = (self->unk30 & 0xFFFFFFEAu) | 0x0Au;

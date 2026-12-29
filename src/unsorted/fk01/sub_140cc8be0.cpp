@@ -63,12 +63,12 @@ static_assert(sizeof(Struct_140cc8be0_adj) == 0x78, "Struct_140cc8be0_adj layout
 }
 
 extern "C" unsigned int sub_140cc8be0(
-    Struct_140cc8be0_a1* a1,
-    Struct_140cc8be0_a2* a2,
-    const __m128* a3,
-    uint32_t* a4,
-    u64* a5) {
-    uintptr_t* edge_ptr = (uintptr_t*)&a2->unk20[0];
+    Struct_140cc8be0_a1* searchCtx /* src: GUESS (low) */,
+    Struct_140cc8be0_a2* simplexNode /* src: GUESS (low) */,
+    const __m128* queryPoint /* src: GUESS (low) */,
+    uint32_t* hitCount /* src: GUESS (low) */,
+    u64* lastEdge /* src: GUESS (low) */) {
+    uintptr_t* edge_ptr = (uintptr_t*)&simplexNode->unk20[0];
     unsigned int result = 0;
     ptrdiff_t i = 0;
 
@@ -79,7 +79,7 @@ extern "C" unsigned int sub_140cc8be0(
 
         if (!state) {
             const __m128* pt = (const __m128*)adj->unk10;
-            __m128 diff = _mm_sub_ps(*a3, *pt);
+            __m128 diff = _mm_sub_ps(*queryPoint, *pt);
             state = 1;
             __m128 prod = _mm_mul_ps(diff, *(const __m128*)adj);
 
@@ -92,24 +92,24 @@ extern "C" unsigned int sub_140cc8be0(
             _mm_store_ss((float*)&dot_spill, xyz);
             float dot = dot_spill;
 
-            float min_val = a1->unk00;
+            float min_val = searchCtx->unk00;
             if (dot > min_val) {
-                if (dot < a1->unk04)
-                    a1->unk04 = dot;
+                if (dot < searchCtx->unk04)
+                    searchCtx->unk04 = dot;
             } else {
                 float eps_dot = dot + 1.0e-7f;
                 if (eps_dot > min_val)
-                    a1->unk00 = eps_dot;
+                    searchCtx->unk00 = eps_dot;
                 state = 2;
             }
 
-            if (!(a1->unk04 > a1->unk00))
+            if (!(searchCtx->unk04 > searchCtx->unk00))
                 state = 4;
 
             adj->unk74 = state;
 
             if (state == 1) {
-                result = sub_140cc8be0(a1, (Struct_140cc8be0_a2*)adj, a3, a4, a5);
+                result = sub_140cc8be0(searchCtx, (Struct_140cc8be0_a2*)adj, queryPoint, hitCount, lastEdge);
                 if (result == 2)
                     goto finish;
                 goto next_iter;
@@ -123,8 +123,8 @@ extern "C" unsigned int sub_140cc8be0(
 
         if (state == 2) {
             ((Struct_140cc8be0_edge_b*)(*(uintptr_t*)edge))->unk30 = (uintptr_t)edge;
-            ++(*a4);
-            *a5 = (uintptr_t)edge;
+            ++(*hitCount);
+            *lastEdge = (uintptr_t)edge;
         }
 
     next_iter:
@@ -135,12 +135,12 @@ extern "C" unsigned int sub_140cc8be0(
     }
 
 finish:
-    a2->unk70 = 0x7F7FFFEE;
-    int64_t count = a1->unk0C;
+    simplexNode->unk70 = 0x7F7FFFEE;
+    int64_t count = searchCtx->unk0C;
     if ((int32_t)count >= 100)
         return 2;
 
-    ((uintptr_t*)((Struct_140cc8be0_a1_h*)a1)->unkDE0)[count] = (uintptr_t)a2;
-    ++(*(uint32_t*)&a1->unk0C);
+    ((uintptr_t*)((Struct_140cc8be0_a1_h*)searchCtx)->unkDE0)[count] = (uintptr_t)simplexNode;
+    ++(*(uint32_t*)&searchCtx->unk0C);
     return result;
 }

@@ -13,14 +13,15 @@ struct Struct_1406f5e40_p2 {
 static_assert(sizeof(Struct_1406f5e40_p2) == 0x2B0, "Struct_1406f5e40_p2 layout");
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1406f5e40(AIProcess* aiProcess, float value /* src: GUESS (low) */) {
     HighProcessData* p = aiProcess->high;
     if (p) {
         float evaluatePackageTimer = p->evaluatePackageTimer;
         p->evaluatePackageTimer = evaluatePackageTimer > value ? evaluatePackageTimer : value;
         _ReadWriteBarrier();
-        Struct_1406f5e40_p2* p2 = (Struct_1406f5e40_p2*)aiProcess->high;
-        float unk2AC = p2->unk2AC;
-        p2->unk2AC = value > unk2AC ? value : unk2AC;
+        Struct_1406f5e40_p2* highData = (Struct_1406f5e40_p2*)aiProcess->high;
+        float unk2AC = highData->unk2AC;
+        highData->unk2AC = value > unk2AC ? value : unk2AC;
     }
 }

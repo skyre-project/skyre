@@ -3,6 +3,6 @@
 #include "types/BSDistantTreeShader.h"
 #include "skd_derived.h"
 
-extern "C" BSDistantTreeShader* sub_141559698(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSDistantTreeShader*)SKD_DERIVED(BSDistantTreeShader, a1)->DeletingDtor(a2);
+extern "C" BSDistantTreeShader* sub_141559698(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSDistantTreeShader*)SKD_DERIVED(BSDistantTreeShader, subobject)->DeletingDtor(deleteFlags);
 }

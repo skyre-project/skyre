@@ -3,6 +3,6 @@
 #include "types/TESShout.h"
 #include "skd_derived.h"
 
-extern "C" TESShout* sub_140388364(TESFullName* a1, char a2) {
-    return (TESShout*)SKD_DERIVED(TESShout, a1)->DeletingDtor(a2);
+extern "C" TESShout* sub_140388364(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESShout*)SKD_DERIVED(TESShout, subobject)->DeletingDtor(deleteFlags);
 }

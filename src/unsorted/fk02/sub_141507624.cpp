@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISLightingCompositeNoDirectionalLight.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISLightingCompositeNoDirectionalLight* sub_141507624(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISLightingCompositeNoDirectionalLight*)SKD_DERIVED(BSImagespaceShaderISLightingCompositeNoDirectionalLight, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISLightingCompositeNoDirectionalLight* sub_141507624(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISLightingCompositeNoDirectionalLight*)SKD_DERIVED(BSImagespaceShaderISLightingCompositeNoDirectionalLight, subobject)->DeletingDtor(deleteFlags);
 }

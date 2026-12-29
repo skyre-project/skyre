@@ -38,10 +38,10 @@ __forceinline uint32_t hash_key(Key128 k) {
 }
 }  // namespace
 
-extern "C" uint32_t sub_140b71400(Table* self, Opaque_140b71400_a2* a2, const Key128* key, u64 val) {
+extern "C" uint32_t sub_140b71400(Table* self, Opaque_140b71400_a2* pairStorage /* src: GUESS (low) */, const Key128* key, u64 val) {
     int32_t mask = self->mask;
     if (2 * (self->count & 0x7FFFFFFF) > mask) {
-        hkpPairCollisionFilter_ResizePairTable(self, a2, 2 * mask + 2);
+        hkpPairCollisionFilter_ResizePairTable(self, pairStorage, 2 * mask + 2);
     }
 
     Key128 k = *key;

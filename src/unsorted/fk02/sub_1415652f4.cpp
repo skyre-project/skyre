@@ -4,6 +4,6 @@
 #include "skd_derived.h"
 struct BSImagespaceShader;
 
-extern "C" BSImagespaceShader* sub_1415652f4(NiBoneMatrixSetterI* self, char a2) {
-    return (BSImagespaceShader*)(SKD_DERIVED(BSImagespaceShader, self)->DeletingDtor(a2));
+extern "C" BSImagespaceShader* sub_1415652f4(NiBoneMatrixSetterI* self, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShader*)(SKD_DERIVED(BSImagespaceShader, self)->DeletingDtor(deleteFlags));
 }

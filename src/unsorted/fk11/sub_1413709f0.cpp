@@ -106,9 +106,9 @@ struct TempRecord {
 };
 }
 
-extern "C" __int64 sub_1413709f0(void** a1, Struct_1413709f0_a2* a2) {
+extern "C" __int64 sub_1413709f0(void** client /* src: GUESS (medium) */, Struct_1413709f0_a2* reply /* src: GUESS (medium) */) {
     long long view[2];
-    Struct_1413709f0_vp* vp = (Struct_1413709f0_vp*)bnet_HttpResponse_GetErrorMessage(a2, view);
+    Struct_1413709f0_vp* vp = (Struct_1413709f0_vp*)bnet_HttpResponse_GetErrorMessage(reply, view);
 
     FixedStr512 decoded;
     const char* p = (const char*)vp->unk00;
@@ -142,17 +142,17 @@ extern "C" __int64 sub_1413709f0(void** a1, Struct_1413709f0_a2* a2) {
         }
     }
 
-    TempRecord rec(a2->unk0C, a2->unk10, decoded);
+    TempRecord rec(reply->unk0C, reply->unk10, decoded);
 
-    Struct_1413709f0_dst* dst = (Struct_1413709f0_dst*)a1[0x4605];
+    Struct_1413709f0_dst* dst = (Struct_1413709f0_dst*)client[0x4605];
     dst->unk8A8 = rec.f0;
     dst->unk8AC = rec.f4;
     ((FixedStr512*)((Struct_1413709f0_dst_2*)dst)->unk8B0)->copy_from(rec.s1);
     rec.s1.clear();
     ((FixedStr512*)((Struct_1413709f0_dst_2*)dst)->unkAC0)->copy_from(rec.s2);
 
-    Struct_1413709f0_vtbl* vtbl = (Struct_1413709f0_vtbl*)*a1;
+    Struct_1413709f0_vtbl* vtbl = (Struct_1413709f0_vtbl*)*client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

@@ -4,6 +4,6 @@
 #include <intrin.h>
 struct Opaque_140b3a920_a2;
 
-extern "C" void sub_140b3a920(hkpSphereShape* a1, Opaque_140b3a920_a2* a2, __m128* a3) {
-    *a3 = _mm_setzero_ps();
+extern "C" void sub_140b3a920(hkpSphereShape* a1, Opaque_140b3a920_a2* a2, __m128* centreOut /* src: GUESS (medium) */) {
+    *centreOut = _mm_setzero_ps();
 }

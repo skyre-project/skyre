@@ -139,16 +139,16 @@ struct FunctorPtr {
 
 }  // namespace
 
-extern "C" void sub_1409ffb50(VObj* a1, unsigned int a2, Actor* a3, TESForm* a4) {
+extern "C" void sub_1409ffb50(VObj* vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, Actor* targetActor /* src: GUESS (low) */, TESForm* sourceBase /* src: GUESS (low) */) {
     unsigned int outHandle;
     void* item = nullptr;
 
-    if (a4) {
-        if (a4->IsBoundObject()) {
-            item = a4;
+    if (sourceBase) {
+        if (sourceBase->IsBoundObject()) {
+            item = sourceBase;
         } else {
-            if (((char*)a4)[0x1a] != 0x35) {
-                SkyrimScript_LogFormError(a4, "Does not have 3d or is not a leveled item list and cannot be used as an ash pile", (BSScript__IVirtualMachine*)a1, a2, 2);
+            if (((char*)sourceBase)[0x1a] != 0x35) {
+                SkyrimScript_LogFormError(sourceBase, "Does not have 3d or is not a leveled item list and cannot be used as an ash pile", (BSScript__IVirtualMachine*)vm, stackId, 2);
                 return;
             }
 
@@ -158,8 +158,8 @@ extern "C" void sub_1409ffb50(VObj* a1, unsigned int a2, Actor* a3, TESForm* a4)
                 BSTArrayBase_InitialReserve(&arr.size, &func, 0x10, 0x28);
             }
 
-            unsigned short lvl = a3->GetCalcLevel(false);
-            TESLeveledList_CalculateCurrentFormList((TESLeveledList*)&((Struct_1409ffb50_a4*)a4)->unk30, lvl, 1, &arr.alloc, 0, 1);
+            unsigned short lvl = targetActor->GetCalcLevel(false);
+            TESLeveledList_CalculateCurrentFormList((TESLeveledList*)&((Struct_1409ffb50_a4*)sourceBase)->unk30, lvl, 1, &arr.alloc, 0, 1);
 
             unsigned int idx = 0;
             unsigned int count = arr.size;
@@ -176,7 +176,7 @@ extern "C" void sub_1409ffb50(VObj* a1, unsigned int a2, Actor* a3, TESForm* a4)
             }
 
             if (!item) {
-                SkyrimScript_LogFormError(a4, "Leveled list didn't produce a valid item - using default ash pile instead", (BSScript__IVirtualMachine*)a1, a2, 1);
+                SkyrimScript_LogFormError(sourceBase, "Leveled list didn't produce a valid item - using default ash pile instead", (BSScript__IVirtualMachine*)vm, stackId, 1);
                 item = pAshPile1;
             }
         }
@@ -185,13 +185,13 @@ extern "C" void sub_1409ffb50(VObj* a1, unsigned int a2, Actor* a3, TESForm* a4)
     }
 
     if (item) {
-        AshPileFunctor* func = new AshPileFunctor(a3, &outHandle, a2, item, a1);
+        AshPileFunctor* func = new AshPileFunctor(targetActor, &outHandle, stackId, item, vm);
         FunctorPtr sp(func);
         bool failed = !GameVM_pInstance->QueuePostRenderCall((void**)&sp.p);
         sp.~FunctorPtr();
         sp.p = nullptr;
         if (failed) {
-            SkyrimScript_LogFormError((const TESForm*)a3, "Unable to queue post-render task to turn actor into an ash pile", (BSScript__IVirtualMachine*)a1, a2, 2);
+            SkyrimScript_LogFormError((const TESForm*)targetActor, "Unable to queue post-render task to turn actor into an ash pile", (BSScript__IVirtualMachine*)vm, stackId, 2);
         }
     }
 }

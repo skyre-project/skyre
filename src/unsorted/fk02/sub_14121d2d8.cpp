@@ -3,6 +3,6 @@
 #include "types/MovementPathManagerAgentStaticAvoider.h"
 #include "skd_derived.h"
 
-extern "C" MovementPathManagerAgentStaticAvoider* sub_14121d2d8(IMovementQueryStaticAvoider* a1, char a2) {
-    return (MovementPathManagerAgentStaticAvoider*)SKD_DERIVED(MovementPathManagerAgentStaticAvoider, a1)->DeletingDtor(a2);
+extern "C" MovementPathManagerAgentStaticAvoider* sub_14121d2d8(IMovementQueryStaticAvoider* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementPathManagerAgentStaticAvoider*)SKD_DERIVED(MovementPathManagerAgentStaticAvoider, subobject)->DeletingDtor(deleteFlags);
 }

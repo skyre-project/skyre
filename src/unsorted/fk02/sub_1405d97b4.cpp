@@ -4,6 +4,6 @@
 #include "types/ExtraMagicCaster.h"
 #include "skd_derived.h"
 
-extern "C" BSExtraData* sub_1405d97b4(MagicCaster* a1, char a2) {
-    return (BSExtraData*)SKD_DERIVED(ExtraMagicCaster, a1)->DeletingDtor(a2);
+extern "C" BSExtraData* sub_1405d97b4(MagicCaster* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSExtraData*)SKD_DERIVED(ExtraMagicCaster, subobject)->DeletingDtor(deleteFlags);
 }

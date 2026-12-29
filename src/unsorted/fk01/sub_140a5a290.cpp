@@ -61,38 +61,39 @@ __forceinline bool UnpackBool(const unsigned* v) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a5a290(NativeFunction2* a1, unsigned* a2, Opaque_140a5a290_a3* a3, unsigned a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned off = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned count = a6->size;
-    bool arg0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140a5a290(NativeFunction2* boundFunction /* src: GUESS (medium) */, unsigned* objectVar /* src: GUESS (medium) */, Opaque_140a5a290_a3* callContext /* src: GUESS (medium) */, unsigned typeId /* src: GUESS (medium) */, unsigned long long* resultVar /* src: GUESS (medium) */, BSScript__StackFrame* callFrame /* src: GUESS (medium) */) {
+    unsigned off = BSScript_Stack_GetPageForFrame(callFrame->parent, callFrame);
+    unsigned count = callFrame->size;
+    bool firstFlag;
     if (count) {
-        const unsigned* v = (const unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, off);
-        arg0 = UnpackBool(v);
-        count = a6->size;
+        const unsigned* v = (const unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, 0, off);
+        firstFlag = UnpackBool(v);
+        count = callFrame->size;
     } else {
-        arg0 = false;
+        firstFlag = false;
     }
 
-    bool arg1;
+    bool secondFlag;
     if (count > 1u) {
-        const unsigned* v = (const unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)1, off);
-        arg1 = UnpackBool(v);
+        const unsigned* v = (const unsigned*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, (void*)1, off);
+        secondFlag = UnpackBool(v);
     } else {
-        arg1 = false;
+        secondFlag = false;
     }
 
     typedef void (*Callback)(void*, unsigned, long long, bool, bool);
-    Callback cb = (Callback)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    Callback cb = (Callback)boundFunction->stub;  // src: GUESS (confidence: low) (read off the code: member none)
     unsigned char res = 1;
-    long long obj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(a2);
+    long long obj = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(objectVar);
     if (obj)
-        cb(a3, a4, obj, arg0, arg1);
+        cb(callContext, typeId, obj, firstFlag, secondFlag);
     else
         res = 0;
 
     {
         Variant tmp((const unsigned long long*)BSScript_GetNoneVariable());
-        BSScript_Variable_Assign(a5, &tmp.type);
+        BSScript_Variable_Assign(resultVar, &tmp.type);
     }
     return (unsigned int)(unsigned char)(res);
 }

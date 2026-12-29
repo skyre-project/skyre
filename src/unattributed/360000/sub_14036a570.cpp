@@ -36,11 +36,11 @@ __forceinline unsigned char tlsFlag() {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14036a570(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* actorA /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_14036a570(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* actorA /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, int* off /* src: GUESS (medium) */) {
     Actor* mountTarget = 0;  // src: GUESS (medium) [retyped mountTarget -> Actor: GUESS (confidence: low), read off the code]
     unsigned char mountOk = 1;  // src: GUESS (medium)  // stays 1 unless the mount call fails
     Struct_14036a570_ptarget* ptarget /* name src: FO4_PDB */ = 0;  // name was: pairResult (GUESS high)
-    Script_ParseParameters(self, (char*)data, off, actorA, a4, a5, ctx, &ptarget);
+    Script_ParseParameters(self, (char*)data, off, actorA, secondRef, scriptObj, ctx, &ptarget);
     if (actorA && ptarget && ((long long)actorA) != (long long)ptarget) {
         TESForm* mountSource = 0;  // src: GUESS (medium)
         if (actorA->formType == 0x3e)

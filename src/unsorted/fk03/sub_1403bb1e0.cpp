@@ -3,10 +3,10 @@
 #include "types/Struct_140be0b90.h"
 #include <stdint.h>
 
-extern "C" uint32_t sub_1403bb1e0(const Struct_140be0b90* a1) {
-    uint16_t len = a1->unk110;
+extern "C" uint32_t sub_1403bb1e0(const Struct_140be0b90* string /* src: GUESS (medium) */) {
+    uint16_t len = string->unk110;
     if (len == 0xFFFF) {
-        const char* str = (const char* const)a1->unk108;
+        const char* str = (const char* const)string->unk108;
         size_t n = ~0ULL;
         do {
             ++n;

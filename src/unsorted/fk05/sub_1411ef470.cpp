@@ -28,44 +28,44 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsi
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool sub_140ce10a0(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);
 
-extern "C" bool sub_1411ef470(ScrapArr* a1, ScrapArr* a2) {
-    unsigned count = a1->size;
-    if (a2->size >= count) {
+extern "C" bool sub_1411ef470(ScrapArr* source /* src: GUESS (medium) */, ScrapArr* target /* src: GUESS (medium) */) {
+    unsigned count = source->size;
+    if (target->size >= count) {
         unsigned idx = 0;
-        uint64_t* cur = count ? a1->data : nullptr;
+        uint64_t* cur = count ? source->data : nullptr;
         uint64_t* end = count ? (cur + count) : nullptr;
         for (; cur != end; ++cur) {
-            a2->data[idx++] = *cur;
+            target->data[idx++] = *cur;
         }
-        unsigned newSize = a1->size;
-        if (!newSize || newSize == a2->size || newSize <= a2->cap ||
-            (a2->cap ? sub_140ce10a0(a2, newSize, a2->size, 0, 0, 8)
-                     : BSScrapArrayAllocator_Allocate(a2, newSize, 8))) {
-            a2->size = newSize;
+        unsigned newSize = source->size;
+        if (!newSize || newSize == target->size || newSize <= target->cap ||
+            (target->cap ? sub_140ce10a0(target, newSize, target->size, 0, 0, 8)
+                     : BSScrapArrayAllocator_Allocate(target, newSize, 8))) {
+            target->size = newSize;
         }
         return true;
     }
 
-    unsigned cap = a2->cap;
+    unsigned cap = target->cap;
     if (cap < count) {
-        IAllocatorFunctor fn(a2);
-        if (!BSTArrayBase_SetAllocSize(&a2->size, &fn, cap, count, 8))
+        IAllocatorFunctor fn(target);
+        if (!BSTArrayBase_SetAllocSize(&target->size, &fn, cap, count, 8))
             return false;
     }
 
-    unsigned curSize = a2->size;
+    unsigned curSize = target->size;
     unsigned i = 0;
-    unsigned n = a1->size;
-    uint64_t* cur = n ? a1->data : nullptr;
+    unsigned n = source->size;
+    uint64_t* cur = n ? source->data : nullptr;
     uint64_t* end = n ? (cur + n) : nullptr;
     for (; cur != end; ++cur) {
         if (i < curSize) {
-            a2->data[i++] = *cur;
+            target->data[i++] = *cur;
         } else {
-            IAllocatorFunctor fn(a2);
-            unsigned slot = BSTArrayBase_AddUninitialized(&a2->size, &fn, a2->cap, 8);
+            IAllocatorFunctor fn(target);
+            unsigned slot = BSTArrayBase_AddUninitialized(&target->size, &fn, target->cap, 8);
             if (slot != 0xFFFFFFFFu) {
-                a2->data[slot] = *cur;
+                target->data[slot] = *cur;
             }
         }
     }

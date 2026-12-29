@@ -134,22 +134,23 @@ struct TempArray {
 };
 }  // namespace
 
-extern "C" void sub_140902810(BarterMenu* a1) {
-    BarterMenu* self = a1;
-    Struct_140902810_arr* arr = (Struct_140902810_arr*)&a1->pendingRefreshItems;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
+    BarterMenu* self = menuState;
+    Struct_140902810_arr* arr = (Struct_140902810_arr*)&menuState->pendingRefreshItems;
 
-    __int64* it1 = nullptr;
+    __int64* firstItem = nullptr;
     if (arr->unk10)
-        it1 = (long long*)arr->unk00;
+        firstItem = (long long*)arr->unk00;
 
     while (true) {
         unsigned int cnt = arr->unk10;
         __int64* end = cnt ? ((long long*)arr->unk00 + cnt) : nullptr;
-        if (it1 == end)
+        if (firstItem == end)
             break;
-        __int64 val = *it1;
+        __int64 val = *firstItem;
         ItemList_RemoveItems(self->itemList, &val);
-        ++it1;
+        ++firstItem;
     }
 
     FilterCtx ctx;
@@ -158,26 +159,26 @@ extern "C" void sub_140902810(BarterMenu* a1) {
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&hTmp, (char**)pRef);
     ctx.flag0 = 0;
 
-    char* g1 = g_pPlayer + 0xB8;
-    float f1 = (*(float (**)(char*, unsigned int))(*(void***)g1 + 1))(g1, 0x5D);
-    ctx.flag1 = (f1 != 0.0f);
+    char* playerNodeA = g_pPlayer + 0xB8;
+    float flagScaleA = (*(float (**)(char*, unsigned int))(*(void***)playerNodeA + 1))(playerNodeA, 0x5D);
+    ctx.flag1 = (flagScaleA != 0.0f);
 
-    char* g2 = g_pPlayer + 0xB8;
-    float f2 = (*(float (**)(char*, unsigned int))(*(void***)g2 + 1))(g2, 0x5E);
-    ctx.flag2 = (f2 != 0.0f);
+    char* playerNodeB = g_pPlayer + 0xB8;
+    float flagScaleB = (*(float (**)(char*, unsigned int))(*(void***)playerNodeB + 1))(playerNodeB, 0x5E);
+    ctx.flag2 = (flagScaleB != 0.0f);
     ctx.flag0 = 0;
 
-    __int64* it2 = nullptr;
+    __int64* itemCursor = nullptr;
     if (arr->unk10)
-        it2 = (long long*)arr->unk00;
+        itemCursor = (long long*)arr->unk00;
 
     while (true) {
         unsigned int cnt = arr->unk10;
         __int64* end = cnt ? ((long long*)arr->unk00 + cnt) : nullptr;
-        if (it2 == end)
+        if (itemCursor == end)
             break;
 
-        long long elem = *it2;
+        long long elem = *itemCursor;
         InventoryChanges* mgr = (InventoryChanges*)TESObjectREFR_GetInventoryChanges(g_pPlayer);
         ItemList* sub30 = self->itemList;
         if (mgr) {
@@ -208,8 +209,8 @@ extern "C" void sub_140902810(BarterMenu* a1) {
                 TESForm* itemObj = (TESForm*)(entry->obj);
                 if (ok && !ItemChange_IsQuestObject((char*)entry) &&
                     Actor_CalculateSellsBuysObject(ctx.ref.p, itemObj, ctx.flag0 == 0, 0, 1, ctx.flag2)) {
-                    Struct_140902810_f168* f168 = ((Struct_140902810_p*)ctx.ref.p)->unk168;
-                    if (!f168 || f168->unkB0 != 0 || ctx.flag1) {
+                    Struct_140902810_f168* extraBlock = ((Struct_140902810_p*)ctx.ref.p)->unk168;
+                    if (!extraBlock || extraBlock->unkB0 != 0 || ctx.flag1) {
                         char* res = Menu_AddListEntry((char*)sub30, *cur, &pRef);
                         ItemList_WriteSoulLevel((long long*)*cur, res + 0x18);
                         ++cur;
@@ -281,7 +282,7 @@ extern "C" void sub_140902810(BarterMenu* a1) {
                 tsize = tarr.size;
             }
         }
-        ++it2;
+        ++itemCursor;
     }
 
     if (arr->unk00) {
@@ -289,7 +290,7 @@ extern "C" void sub_140902810(BarterMenu* a1) {
         arr->unk10 = 0;
     }
 
-    ItemList_RemoveItemsByFilter((char*)self->itemList, &a1);
+    ItemList_RemoveItemsByFilter((char*)self->itemList, &menuState);
 
     RefHolder ref2;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, &ref2.p);

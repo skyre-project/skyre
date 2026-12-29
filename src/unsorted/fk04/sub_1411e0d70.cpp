@@ -25,29 +25,30 @@ struct Entry {
 };
 }
 
-extern "C" void sub_1411e0d70(Struct_1411e0d70_a1* a1, uint16_t a2) {
-    Entry* p = (Entry*)((char*)a1->unk28 + ((size_t)a2 << 4));
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1411e0d70(Struct_1411e0d70_a1* table /* src: GUESS (low) */, uint16_t index /* src: GUESS (low) */) {
+    Entry* p = (Entry*)((char*)table->unk28 + ((size_t)index << 4));
     uint32_t flags = p->flags;
 
-    uint16_t v0 = p->v0;
+    uint16_t firstVertex = p->v0;
     p->v0 = p->v1;
-    p->v1 = v0;
+    p->v1 = firstVertex;
 
-    uint16_t e0 = p->e0;
+    uint16_t firstEdge = p->e0;
     p->e0 = p->e1;
-    p->e1 = e0;
+    p->e1 = firstEdge;
 
-    bool b0 = (flags & 1) != 0;
-    bool b1 = ((flags >> 1) & 1) != 0;
+    bool firstFlag = (flags & 1) != 0;
+    bool secondFlag = ((flags >> 1) & 1) != 0;
 
-    uint32_t newFlags = b0 ? (flags | 2) : (flags & ~2u);
-    newFlags = b1 ? (newFlags | 1) : (newFlags & ~1u);
+    uint32_t newFlags = firstFlag ? (flags | 2) : (flags & ~2u);
+    newFlags = secondFlag ? (newFlags | 1) : (newFlags & ~1u);
     p->flags = newFlags;
 
     if ((newFlags & 0x0FFF0000u) > 0) {
-        uint16_t f0 = newFlags >> 16;
-        uint16_t f1 = newFlags >> 22;
-        sub_1411fe0d0(p, 0, f1 & 0xF, (f1 & 0x20) > 0, (f1 & 0x10) > 0);
-        sub_1411fe0d0(p, 1, f0 & 0xF, (f0 & 0x20) > 0, (f0 & 0x10) > 0);
+        uint16_t secondFlags = newFlags >> 16;
+        uint16_t firstFlags = newFlags >> 22;
+        sub_1411fe0d0(p, 0, firstFlags & 0xF, (firstFlags & 0x20) > 0, (firstFlags & 0x10) > 0);
+        sub_1411fe0d0(p, 1, secondFlags & 0xF, (secondFlags & 0x20) > 0, (secondFlags & 0x10) > 0);
     }
 }

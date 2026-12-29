@@ -51,12 +51,12 @@ struct Variant {
 };
 }
 
-extern "C" bool sub_1409edb60(SingleSimpleArgument* self, Arr* a2) throw(...) {
+extern "C" bool sub_1409edb60(SingleSimpleArgument* self, Arr* output /* src: GUESS (medium) */) throw(...) {
     TagScope scope(0x14);
-    BSTArray_T_SetSize(a2, 1u);
+    BSTArray_T_SetSize(output, 1u);
     {
         Variant v(((const char*)self)[8] != 0);
-        BSScript_Variable_Assign(a2->data, &v);
+        BSScript_Variable_Assign(output->data, &v);
     }
     return true;
 }

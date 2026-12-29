@@ -79,7 +79,7 @@ struct TESWaterSystem {
     NiAVObject* defaultDisplacementWaterObject; // 128  NiPointer<NiAVObject>
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char AddWater(BSGeometry* a2, TESWaterForm* a3, float a4, char* a5, char a6, char a7); // sub_14052afb0
+    SKD_METHOD char AddWater(BSGeometry* sourceGeom /* src: GUESS (medium) */, TESWaterForm* waterType /* src: GUESS (medium) */, float planeHeight /* src: GUESS (medium) */, char* appendRefs /* src: GUESS (medium) */, char refreshNow /* src: GUESS (medium) */, char withDebugView /* src: GUESS (medium) */); // sub_14052afb0
     SKD_METHOD bool RemoveWater(BSTriShape* key /* src: GUESS (medium) */); // sub_14052c080
     SKD_METHOD void AddLODWater(BSTriShape* lodParams /* src: GUESS (low) */, TESWorldSpace* worldSpace /* src: GUESS (high) */, NiNode* parentNode /* src: GUESS (medium) */, BSMultiBoundNode* updateTarget /* src: GUESS (low) */, bool useWorldHeight /* src: GUESS (medium) */); // sub_14052d0d0
     SKD_METHOD long long RemoveLODWater(NiAVObject* child /* src: GUESS (medium) */, NiNode* parent /* src: GUESS (medium) */); // sub_14052d200

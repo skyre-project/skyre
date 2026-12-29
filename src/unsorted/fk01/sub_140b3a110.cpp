@@ -9,10 +9,10 @@ namespace {
 struct EmptyTag {};
 }
 
-extern "C" void sub_140b3a110(hkpAllCdPointCollector* a1) {
-    int count = a1->hits.size;
+extern "C" void sub_140b3a110(hkpAllCdPointCollector* hitList /* src: GUESS (medium) */) {
+    int count = hitList->hits.size;
     if (count > 1) {
         EmptyTag tag;
-        quicksort_partition_records64(a1->hits.data, 0, count - 1, *(unsigned char*)&tag);
+        quicksort_partition_records64(hitList->hits.data, 0, count - 1, *(unsigned char*)&tag);
     }
 }

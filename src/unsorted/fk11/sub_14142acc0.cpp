@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_14142acc0_a1) == 0x28, "Struct_14142acc0_a1 layout")
 }
 
 // Maps a token/value type tag to an internal type code, scanning numeric text for '.' in case 4.
-extern "C" int sub_14142acc0(const Struct_14142acc0_a1* a1) {
-    switch ((const int)a1->unk00) {
+extern "C" int sub_14142acc0(const Struct_14142acc0_a1* typeTag /* src: GUESS (medium) */) {
+    switch ((const int)typeTag->unk00) {
     case 1:
         return 1;
     case 2:
@@ -22,8 +22,8 @@ extern "C" int sub_14142acc0(const Struct_14142acc0_a1* a1) {
     case 3:
         return 3;
     case 4: {
-        const char* p = (const char* const)a1->unk18;
-        const char* end = p + (const uint64_t)a1->unk20;
+        const char* p = (const char* const)typeTag->unk18;
+        const char* end = p + (const uint64_t)typeTag->unk20;
         for (; p < end; ++p) {
             if (*p == '.')
                 return 5;

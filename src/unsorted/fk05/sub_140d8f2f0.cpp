@@ -97,23 +97,23 @@ struct TextFormat {
 
 }  // namespace
 
-extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Struct_140d8f2f0_a4* a4) {
-    LinkData* linkData = (LinkData*)a1->unk170;
+extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int action /* src: GUESS (low) */, unsigned int slotIndex /* src: GUESS (low) */, Struct_140d8f2f0_a4* range /* src: GUESS (low) */) {
+    LinkData* linkData = (LinkData*)view->unk170;
     if (!linkData || !linkData->styleSheet)
         return;
 
     const char* stateStr = nullptr;
     UrlEntry* entry = nullptr;
 
-    switch (a2) {
+    switch (action) {
     case 0: {
-        MouseSlot* slot = &linkData->slots[a3];
+        MouseSlot* slot = &linkData->slots[slotIndex];
         if (slot->indexPlus1 != 0) {
             if (slot->active)
                 return;
             slot->active = 1;
-            LinkData* ld = (LinkData*)a1->unk170;
-            entry = &ld->entries[ld->slots[a3].indexPlus1 - 1];
+            LinkData* ld = (LinkData*)view->unk170;
+            entry = &ld->entries[ld->slots[slotIndex].indexPlus1 - 1];
             uint32_t c = entry->activeCount;
             if (c != 0) {
                 entry->activeCount = c + 1;
@@ -124,8 +124,8 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
             uint32_t idx = 0;
             if (!count)
                 return;
-            uint64_t rStart = a4->unk00;
-            uint64_t rEnd = rStart + a4->unk08;
+            uint64_t rStart = range->unk00;
+            uint64_t rEnd = rStart + range->unk08;
             UrlEntry* entries = linkData->entries;
             for (;;) {
                 entry = &entries[idx];
@@ -135,7 +135,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
                     return;
             }
             slot->indexPlus1 = idx + 1;
-            ((LinkData*)a1->unk170)->slots[a3].active = 1;
+            ((LinkData*)view->unk170)->slots[slotIndex].active = 1;
         }
         if (!entry)
             return;
@@ -148,16 +148,16 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
     }
 
     case 1: {
-        if (linkData->slots[a3].indexPlus1 == 0)
+        if (linkData->slots[slotIndex].indexPlus1 == 0)
             return;
-        if (!linkData->slots[a3].active)
+        if (!linkData->slots[slotIndex].active)
             return;
-        linkData->slots[a3].active = 0;
-        LinkData* ld = (LinkData*)a1->unk170;
-        uint32_t idx = ld->slots[a3].indexPlus1 - 1;
-        if (!ld->slots[a3].hover) {
-            ld->slots[a3].indexPlus1 = 0;
-            ld = (LinkData*)a1->unk170;
+        linkData->slots[slotIndex].active = 0;
+        LinkData* ld = (LinkData*)view->unk170;
+        uint32_t idx = ld->slots[slotIndex].indexPlus1 - 1;
+        if (!ld->slots[slotIndex].hover) {
+            ld->slots[slotIndex].indexPlus1 = 0;
+            ld = (LinkData*)view->unk170;
         }
         entry = &ld->entries[idx];
         uint32_t c = entry->activeCount;
@@ -173,13 +173,13 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
     }
 
     case 2: {
-        MouseSlot* slot = &linkData->slots[a3];
+        MouseSlot* slot = &linkData->slots[slotIndex];
         if (slot->indexPlus1 != 0) {
             if (slot->hover)
                 return;
             slot->hover = 1;
-            LinkData* ld = (LinkData*)a1->unk170;
-            entry = &ld->entries[ld->slots[a3].indexPlus1 - 1];
+            LinkData* ld = (LinkData*)view->unk170;
+            entry = &ld->entries[ld->slots[slotIndex].indexPlus1 - 1];
             uint32_t c = entry->hoverCount;
             if (c != 0) {
                 entry->hoverCount = c + 1;
@@ -190,8 +190,8 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
             uint32_t idx = 0;
             if (!count)
                 return;
-            uint64_t rStart = a4->unk00;
-            uint64_t rEnd = rStart + a4->unk08;
+            uint64_t rStart = range->unk00;
+            uint64_t rEnd = rStart + range->unk08;
             UrlEntry* entries = linkData->entries;
             for (;;) {
                 entry = &entries[idx];
@@ -201,7 +201,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
                     return;
             }
             slot->indexPlus1 = idx + 1;
-            ((LinkData*)a1->unk170)->slots[a3].hover = 1;
+            ((LinkData*)view->unk170)->slots[slotIndex].hover = 1;
         }
         if (!entry)
             return;
@@ -216,16 +216,16 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
     }
 
     case 3: {
-        if (linkData->slots[a3].indexPlus1 == 0)
+        if (linkData->slots[slotIndex].indexPlus1 == 0)
             return;
-        if (!linkData->slots[a3].hover)
+        if (!linkData->slots[slotIndex].hover)
             return;
-        linkData->slots[a3].hover = 0;
-        LinkData* ld = (LinkData*)a1->unk170;
-        uint32_t idx = ld->slots[a3].indexPlus1 - 1;
+        linkData->slots[slotIndex].hover = 0;
+        LinkData* ld = (LinkData*)view->unk170;
+        uint32_t idx = ld->slots[slotIndex].indexPlus1 - 1;
         entry = &ld->entries[idx];
-        if (!ld->slots[a3].active)
-            ld->slots[a3].indexPlus1 = 0;
+        if (!ld->slots[slotIndex].active)
+            ld->slots[slotIndex].indexPlus1 = 0;
         uint32_t c = entry->hoverCount;
         if (c != 0) {
             --c;
@@ -247,24 +247,24 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
         uint64_t len = entry->length;
         if (start + len < start)
             len = 0;
-        Struct_140d8f2f0_doc* doc = (Struct_140d8f2f0_doc*)a1->unk118;
+        Struct_140d8f2f0_doc* doc = (Struct_140d8f2f0_doc*)view->unk118;
         GFxStyledText_Remove((long long*)doc->unk10, start, len);
-        doc = (Struct_140d8f2f0_doc*)a1->unk118;
+        doc = (Struct_140d8f2f0_doc*)view->unk118;
         GFxStyledText_InsertStyledText(doc->unk10, entry->savedFmt, start, ~0ULL);
     }
 
     if (!stateStr)
         return;
 
-    long long styleState = GFxTextStyleManager_GetStyle_35360(((LinkData*)a1->unk170)->styleSheet + 0x68, 0, (char*)stateStr, ~0ULL);
+    long long styleState = GFxTextStyleManager_GetStyle_35360(((LinkData*)view->unk170)->styleSheet + 0x68, 0, (char*)stateStr, ~0ULL);
     if (!styleState)
         return;
 
-    long long styleA = GFxTextStyleManager_GetStyle_35360(((LinkData*)a1->unk170)->styleSheet + 0x68, 0, "a", ~0ULL);
-    Struct_140d403b0* styleLink = (Struct_140d403b0*)GFxTextStyleManager_GetStyle_35360(((LinkData*)a1->unk170)->styleSheet + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (confidence: low) (read off the code: styleLink -> Struct_140d403b0)
+    long long styleA = GFxTextStyleManager_GetStyle_35360(((LinkData*)view->unk170)->styleSheet + 0x68, 0, "a", ~0ULL);
+    Struct_140d403b0* styleLink = (Struct_140d403b0*)GFxTextStyleManager_GetStyle_35360(((LinkData*)view->unk170)->styleSheet + 0x68, 0, "a:link", ~0ULL);  // src: GUESS (confidence: low) (read off the code: styleLink -> Struct_140d403b0)
 
     void* mgr = GMemory_pGlobalHeap;
-    uint64_t heap = (*(uint64_t (**)(void*, char*))(*(char**)mgr + 0x78))(mgr, (char*)a1);
+    uint64_t heap = (*(uint64_t (**)(void*, char*))(*(char**)mgr + 0x78))(mgr, (char*)view);
 
     TextFormat fmt(heap);
     uint64_t tempFmt[10];
@@ -285,5 +285,5 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* a1, int a2, unsigned int a3, Str
         GFxTextFormat_dtor((char*)tempFmt);
     }
 
-    GFxTextDocView_SetTextFormat((char*)a1->unk118, (char*)&fmt, entry->start, entry->start + entry->length);
+    GFxTextDocView_SetTextFormat((char*)view->unk118, (char*)&fmt, entry->start, entry->start + entry->length);
 }

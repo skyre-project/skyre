@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_14125d340_a1) == 0x260, "Struct_14125d340_a1 layout"
 extern "C" char sub_141292b40(char* Source);
 extern "C" char DAT_141b58020[];
 
-extern "C" char sub_14125d340(BSPlatform__BSUserContent* a1) {
-    if ((char)a1->unk258 == 1)
+extern "C" char sub_14125d340(BSPlatform__BSUserContent* content /* src: GUESS (low) */) {
+    if ((char)content->unk258 == 1)
         return 1;
-    char* s = a1->downloadFilePath.data;
+    char* s = content->downloadFilePath.data;
     return sub_141292b40(s ? s : str_Empty_19);
 }

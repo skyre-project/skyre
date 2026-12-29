@@ -59,9 +59,9 @@ struct HandleGuard {
 
 }  // namespace
 
-extern "C" bool sub_1408f1570(s64* a1, CombatPathT* combatPathT) {
+extern "C" bool sub_1408f1570(s64* request /* src: GUESS (low) */, CombatPathT* combatPathT) {
     HandleGuard ref(combatPathT->actor);
-    NiPtr ptr(*(RefObj**)(*a1 + 0x118));
-    BSPathingRequest_CopyTo((BSPathingRequest*)*a1, (BSPathingRequest*)ptr.p);
+    NiPtr ptr(*(RefObj**)(*request + 0x118));
+    BSPathingRequest_CopyTo((BSPathingRequest*)*request, (BSPathingRequest*)ptr.p);
     return ref.p && Actor_SetPathfindingGoal_a56b0((Actor*)ref.p, &NiPtr(ptr.p));
 }

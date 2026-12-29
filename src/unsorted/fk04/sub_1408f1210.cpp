@@ -78,10 +78,10 @@ __forceinline bool CallWithSmartPtr(char* self, SmartPtr tmp) {
 
 }  // namespace
 
-extern "C" bool sub_1408f1210(s64* a1, Struct_1408f1210_a2* a2) {
-    HandleRefPtr ref(a2->unk10);
-    SmartPtr ptr(*(RefObject**)(*a1 + 0x118));
-    BSPathingRequest_CopyTo((BSPathingRequest*)*a1, (BSPathingRequest*)ptr.p);
+extern "C" bool sub_1408f1210(s64* request /* src: GUESS (low) */, Struct_1408f1210_a2* pathState /* src: GUESS (low) */) {
+    HandleRefPtr ref(pathState->unk10);
+    SmartPtr ptr(*(RefObject**)(*request + 0x118));
+    BSPathingRequest_CopyTo((BSPathingRequest*)*request, (BSPathingRequest*)ptr.p);
     bool result = ref.p && CallWithSmartPtr(ref.p, ptr);
     return result;
 }

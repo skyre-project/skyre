@@ -60,27 +60,27 @@ __forceinline Str::~Str() {
 }
 }
 
-extern "C" void sub_1410aa6c0(ArrData* a1, const TargetStruct* a2, int a3) {
-    if (!a2)
+extern "C" void sub_1410aa6c0(ArrData* array /* src: GUESS (medium) */, const TargetStruct* source /* src: GUESS (medium) */, int newCount /* src: GUESS (medium) */) {
+    if (!source)
         return;
-    TargetStruct* d = (TargetStruct*)a1->data;
-    if (d == a2)
+    TargetStruct* d = (TargetStruct*)array->data;
+    if (d == source)
         return;
 
-    int cap = a1->capAndFlags & 0x3FFFFFFF;
-    if (cap < a3) {
+    int cap = array->capAndFlags & 0x3FFFFFFF;
+    if (cap < newCount) {
         int newCap = 2 * cap;
-        int req = a3;
-        if (a3 < newCap)
+        int req = newCount;
+        if (newCount < newCap)
             req = newCap;
-        hkArrayUtil_reserve(&off_1420BCE08, a1, req, 0x60);
+        hkArrayUtil_reserve(&off_1420BCE08, array, req, 0x60);
     }
 
-    int curSize = a1->size;
-    int idx = curSize - a3 - 1;
+    int curSize = array->size;
+    int idx = curSize - newCount - 1;
     s64 count = idx;
     if (idx >= 0) {
-        TargetStruct* p = (TargetStruct*)a1->data + a3 + count;
+        TargetStruct* p = (TargetStruct*)array->data + newCount + count;
         do {
             p->TargetStruct::~TargetStruct();
             --p;
@@ -88,9 +88,9 @@ extern "C" void sub_1410aa6c0(ArrData* a1, const TargetStruct* a2, int a3) {
         } while (count >= 0);
     }
 
-    int curSize2 = a1->size;
-    TargetStruct* base = (TargetStruct*)a1->data;
-    int diff = a3 - curSize2;
+    int curSize2 = array->size;
+    TargetStruct* base = (TargetStruct*)array->data;
+    int diff = newCount - curSize2;
     s64 grow = diff;
     if (diff > 0) {
         TargetStruct* p = base + curSize2;
@@ -102,11 +102,11 @@ extern "C" void sub_1410aa6c0(ArrData* a1, const TargetStruct* a2, int a3) {
         } while (grow);
     }
 
-    TargetStruct* dst = (TargetStruct*)a1->data;
-    a1->size = a3;
-    if (a3 > 0) {
-        intptr_t delta = (const char*)a2 - (const char*)dst;
-        s64 n = a3;
+    TargetStruct* dst = (TargetStruct*)array->data;
+    array->size = newCount;
+    if (newCount > 0) {
+        intptr_t delta = (const char*)source - (const char*)dst;
+        s64 n = newCount;
         do {
             hkpCompressedMeshShape_Chunk_assign(dst, (const char*)dst + delta);
             ++dst;

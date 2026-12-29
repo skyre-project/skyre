@@ -103,15 +103,15 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" void* sub_14133c730(Struct_14133c730_a1* a1) {
-    SharedOwnerGuard owner_guard{reinterpret_cast<SharedCtrl**>((void**)&a1->unk08)};
+extern "C" void* sub_14133c730(Struct_14133c730_a1* holder /* src: GUESS (low) */) {
+    SharedOwnerGuard owner_guard{reinterpret_cast<SharedCtrl**>((void**)&holder->unk08)};
 
-    SharedCtrl* ctrl = reinterpret_cast<SharedCtrl*>(a1->unk08);
+    SharedCtrl* ctrl = reinterpret_cast<SharedCtrl*>(holder->unk08);
     if (ctrl) {
         _InterlockedIncrement(&ctrl->uses);
-        ctrl = reinterpret_cast<SharedCtrl*>(a1->unk08);
+        ctrl = reinterpret_cast<SharedCtrl*>(holder->unk08);
     }
-    Struct_14133c730_obj* obj = (Struct_14133c730_obj*)a1->unk00;
+    Struct_14133c730_obj* obj = (Struct_14133c730_obj*)holder->unk00;
 
     CallbackFrame cb;
     cb.cap_obj = obj;
